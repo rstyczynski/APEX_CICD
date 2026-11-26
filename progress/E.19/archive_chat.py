@@ -31,11 +31,13 @@ for private_label in PRIVATE_LABELS:
  raw=re.sub(re.escape(private_label),'[REDACTED unrelated private metadata]',raw,flags=re.I)
 (root/(base+'.jsonl')).write_text(raw)
 parsed=[json.loads(l) for l in raw.splitlines() if l]
-md=['# Accessible native session snapshot','',f'Thread: {thread}. Export: {ts}. {context}.','', 'Coverage: all complete JSONL records accessible at snapshot time. Native writer may lag; records after export are absent. No completeness claim. Credential-shaped values explicitly redacted where matched. {redacted} unrelated browser tool-result records explicitly redacted.','']
-for i,r in enumerate(parsed,1):
- md.extend([f'## Record {i}: {r.get("type","unknown")}','', '```json',json.dumps(r,ensure_ascii=False,indent=2),'```',''])
-(root/(base+'.md')).write_text('\n'.join(md))
+from chat_markdown import render
+markdown,counts=render(parsed,thread,ts,context)
+(root/(base+'.md')).write_text(markdown)
+conversation,_=render(parsed,thread,ts,context,include_tools=False)
+conversation+='\n[Full formatted archive with tool activity](progress/E.19/chat/'+base+'.md)\n'
+(Path(__file__).resolve().parents[2]/'chat.md').write_text(conversation)
 index=root/'index.md'
 if not index.exists():index.write_text('# E.19 chat snapshots\n\nNative local session JSONL read interface. Snapshots preserve accessible records chronologically; readable companions retain structured content. No reconstruction. Coverage excludes pending writer buffers, future messages and any inaccessible records.\n\n')
 with index.open('a') as f:f.write(f'- [{base}.jsonl]({base}.jsonl), [readable]({base}.md): thread {thread}; exported {ts}; {context}; records 1–{len(records)} across {len(files)} matching native files; writer lag and later messages excluded.\n')
-print(f'Archived {len(records)} records from {len(files)} matching files')
+print(f'Archived {len(records)} records from {len(files)} matching files; readable conversation: {dict(counts)}')
