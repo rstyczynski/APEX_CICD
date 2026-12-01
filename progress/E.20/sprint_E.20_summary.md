@@ -21,3 +21,5 @@ Changed source is limited to E.20 helpers under sprint-work/E.20, the multiple-s
 ## Boundaries and deferred work
 
 No mandatory sprint criterion remains unverified. No new follow-up PBI is registered. B is intentionally deferred delivery work, preserved as required; a later release must integrate/qualify against the then-current baseline. Shared-application conflicts, production authoring automation/FR-13, production readiness and the Lifecycle Architecture milestone are outside the accepted experiment. Combined graph verification does not independently establish full source-stage completeness: original full author verification plus exact source/stage identity supplies that proof. Linked-worktree staging and diagnostic duplicate restaging remain rejected evidence. Chat export is the full accessible coverage reported per snapshot, without claiming unavailable or later content. No Product Owner reaction or extra acceptance message is invented.
+
+The [publication receipt](sprint_E.20_publication.md) identifies completion commits, verified origin publication and the post-closure archive refresh.

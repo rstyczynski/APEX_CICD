@@ -15,3 +15,5 @@ The root README entry and shared [architecture](../../docs/architecture.md#e20-m
 Use narrative records rather than duplicated specifications, retaining the mandatory four-column progress board. Keep one current local PPTX/Markdown pair as required by the local method; earlier deck receipts are labeled historical and do not qualify the current file. Preserve failed trials and explain their actual scope rather than hiding them behind final success. The complete full regression and final factual/lifecycle audit pass; no minor quality exception or test waiver was used.
 
 The [closure](sprint_E.20_closure.md) and [manager report](sprint_E.20_summary.md) own final lifecycle/commit outcomes. [Current deck validation](tests/presentation-validation-6.json) and [full-size review](tests/slide-verification.md) qualify the delivered file; earlier validation receipts are historical.
+
+The [publication receipt](sprint_E.20_publication.md) identifies completion commits, verified origin publication and the post-closure archive refresh.
