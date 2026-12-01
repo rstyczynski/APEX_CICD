@@ -1,0 +1,21 @@
+# Sprint E.21 final wrap-up
+
+## Result and completion marker
+
+E.21 is Done after all twenty PBI-089 criteria, all six required gates, live demonstration, complete operating documentation, forty-slide paired presentation, fifteen-capture offline gallery, readable accessible-history archive and final audit. [Closure](sprint_E.21_closure.md) and [handover](sprint_E.21_handover.md) record the delegated YOLO decision and exact lifecycle boundaries. No remaining mandatory outcome or evidenced external blocker remains.
+
+The durable completion commit is 509aa54974da36ec5e120ced85a7c80d7a479d34, feat(E.21): complete verified apxTest delivery and YOLO sprint closure. It contains the tested assembled source mirror, final evidence, handover, audit and canonical PLAN/board closure. Earlier increments c929440, caa6438 and78018ee preserve the implementation and demonstration history. The completion commit was successfully pushed to origin/main at https://github.com/rstyczynski/APEX_CICD before this wrap-up (2026-12-01T18:18:11.526550+00:00). This documentation/archive follow-up is committed and pushed separately; its identity is available from native Git history.
+
+The dedicated product repository's main is e914c5a2be19b1de260d6de3a7414f2f6b459634, an ordinary protected merge after native release run46700946640. The companion regression/browser repository's main is b445fc9f074dd7c98e4ea7e055d6c72256c238a5, with successful final gallery run46711711516. Native Git and the 36-file mirror receipt establish actual tested/delivered identity. No progress was pushed to a former sprint repository.
+
+## Verification and delivered evidence
+
+New smoke/unit/integration pass 1/1/1 manifest entries; full regression passes 20/22/30. The current unit entry contains27 synthetic cases, separate from actual native Oracle/GitHub behavior. Native utPLSQL discovers and executes six E.5 and nine E.6 tests. Fresh/upgrade/repeat packaged deployments each pass all fifteen cases, with forty full retained rows and upgrade-column state verified after tests. Actual failed assertions block required Testing/merge; corrections and changed integration bases require fresh runs. Native GitHub attestations and five real CLI/action parity cells establish publisher/authentication refusals, including a valid signature from an unauthorized workflow. All checks retain their scope and versions in the [test record](sprint_E.21_tests.md).
+
+Phase1 contract/actor analysis is in [setup](sprint_E.21_setup.md). Phase2 decisions and test specification are in [accepted design](sprint_E.21_design.md). Phase3 behavior and fixes are in [implementation](sprint_E.21_implementation.md) and [failures/recovery](sprint_E.21_bugs.md). Phase4 exact logs are in the test record and selected-gates receipt. Phase5 final review is in [documentation](sprint_E.21_documentation.md), [audit](sprint_E.21_documentation_audit.md), [complete walkthrough](sprint_E.21_increment_demo.md) and [manual](user_manual.md), with working PBI-089 traceability links.
+
+The [offline gallery](screenshots/index.html) passes actual Chromium rendering/navigation with all fifteen captures decoded and identical local HTML bytes. The [chat index](chat/index.html) links timestamp/thread snapshots, readable conversation, separate tools and structured sources, with explicit accessible range, truncation, privacy redactions and later-message lag. Its final refresh captures the actual accessible history through publication; its own later commit/tool results and final response can only appear on a subsequent continuation/export. No full-history completeness claim is made. Native Chrome/Safari intermediate capture gaps remain recorded; native PowerPoint representative captures and all-slide artifact inspection are distinguished.
+
+## Preserved decisions
+
+Root BACKLOG retains the Product Owner's expressly preserved Proposed status; PLAN E.21 and all assigned board rows are Done. No later sprint starts. Broader production readiness, Lifecycle Architecture acceptance, independent new-host/operator reproduction, browser/password authentication and a universal coverage threshold are not claimed. No mandatory check is waived and no new backlog scope is invented. The prepared-host credential exception and all historical evidence remain unchanged.
