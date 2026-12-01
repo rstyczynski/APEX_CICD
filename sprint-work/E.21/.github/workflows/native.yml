@@ -1,6 +1,16 @@
 name: Native apxTest release qualification
 on:
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: Immutable release candidate (or branch resolved and recorded)
+        default: main
+        required: true
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
@@ -13,8 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ vars.APXTEST_CONTROLLER }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Checkout release candidate as data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind candidate and approved controller identities
+        run: |
+          echo "APXTEST_ROOT=$GITHUB_WORKSPACE/candidate" >> "$GITHUB_ENV"
+          echo "APXTEST_POLICY_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
@@ -24,6 +46,7 @@ jobs:
       - name: Start isolated Oracle database
         run: |
           docker run -d --name e21-db -e ORACLE_RANDOM_PASSWORD=yes -p 127.0.0.1:1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 40 gvenzl/oracle-free@sha256:3251b285857ba46166279bcf9d4d00c0628335021bd2d0362dedf8b397e76eb5
+          # shellcheck disable=SC2016
           timeout 480 bash -c 'until test "$(docker inspect --format="{{.State.Health.Status}}" e21-db)" = healthy; do sleep 5; done'
       - name: Install pinned native utPLSQL
         run: |
@@ -63,8 +86,6 @@ jobs:
           echo "::add-mask::$pw"
           docker exec e21-db resetPassword "$pw"
           echo "NATIVE_ADMIN_PASSWORD=$pw" >> "$GITHUB_ENV"
-          echo "APXTEST_ROOT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
-          echo "APXTEST_POLICY_COMMIT=$GITHUB_SHA" >> "$GITHUB_ENV"
       - name: Save ephemeral native connection
         working-directory: ${{ runner.temp }}/native
         run: |
@@ -94,11 +115,15 @@ jobs:
           project export -schemas E21_E5,E21_E6
           SQL
           git add .
-          git commit -m 'feat: committed E5 and E6 APIs'
+          cp -R "$GITHUB_WORKSPACE/candidate/fixtures" .
+          cp -R "$GITHUB_WORKSPACE/candidate/policy" .
+          cp "$GITHUB_WORKSPACE/candidate/.testignore" "$GITHUB_WORKSPACE/candidate/toolchain.json" .
+          git add .
+          git commit -m 'feat: committed E5 and E6 APIs and native tests'
       - name: Developer apxTest before native staging
         run: |
-          node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/developer-apxTest"
-          node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/developer-apxTest/evidence.json"
+          APXTEST_ROOT="$RUNNER_TEMP/native" APXTEST_POLICY_REPO="$GITHUB_WORKSPACE" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/developer-apxTest"
+          APXTEST_ROOT="$RUNNER_TEMP/native" APXTEST_POLICY_REPO="$GITHUB_WORKSPACE" node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/developer-apxTest/evidence.json"
         env:
           APXTEST_UT_OWNER: UT3
       - name: Stage initial native changes
@@ -222,6 +247,7 @@ jobs:
         run: |
           APXTEST_PREPARED_JSON="$RUNNER_TEMP/prepared-repeat.json" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/repeat-apxTest"
           node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/repeat-apxTest/evidence.json"
+          node platform/native.cjs assert-retained | tee result/retained-after-final-tests.txt
       - name: Preserve native source history and reports
         if: always()
         run: |

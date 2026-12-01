@@ -1,0 +1,10 @@
+{
+  "origin": {
+    "repository": "rstyczynski/APEX_CICD_E.21",
+    "workflow": ".github/workflows/testing.yml",
+    "controller": "59a2e0da5308cfdb4c604232f027a77d2119366c",
+    "run": "46684381230",
+    "candidate": "59a2e0da5308cfdb4c604232f027a77d2119366c"
+  },
+  "signature": "eNznFOBh+LeEeSz7y/NSy34kfbd5gOccSmIMEgOX9Z5xQIgGf5wjdWemXdPxp2UN6j+xYs8nf0ZNJa/LWJV1Dw=="
+}

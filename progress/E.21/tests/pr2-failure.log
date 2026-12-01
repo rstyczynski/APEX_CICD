@@ -1,0 +1,24 @@
+Native utPLSQL candidate	Execute selective PR feedback	﻿2026-12-01T16:04:40.8259873Z ##[group]Run node controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest-feedback"
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8260831Z ^[[36;1mnode controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest-feedback"^[[0m
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8261583Z ^[[36;1mnode controller/bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/apxTest-feedback/evidence.json" --required 'e6'^[[0m
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8302453Z shell: /usr/bin/bash -e {0}
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8302711Z env:
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8302917Z   ORACLE_CONTAINER: e21-db
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8303253Z   APXTEST_POLICY_COMMIT: a9b710f7faa996d36872c2a7889e7afb1b6f6ac2
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8303732Z   APXTEST_ROOT: /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/candidate
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8304116Z   APXTEST_UT_OWNER: UT3
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8304623Z   APXTEST_CONNECT: 127.0.0.1:1521/FREEPDB1
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8305064Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8305546Z   APXTEST_BASE: a9b710f7faa996d36872c2a7889e7afb1b6f6ac2
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:40.8305904Z ##[endgroup]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3448582Z Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3459255Z e6: 8 native tests; 2 failures; 0 errors; 0 disabled
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3460350Z E21_F52472B942E6: schema, fixtures, fault trigger and APEX sessions removed
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3460968Z 
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3461470Z Evidence: /home/runner/work/_temp/apxTest-feedback/evidence.json
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:04:50.3556941Z ##[error]Process completed with exit code 1.
+Testing	Require successful fresh native execution	﻿2026-12-01T16:05:05.9128326Z ##[group]Run test 'failure' = success
+Testing	Require successful fresh native execution	2026-12-01T16:05:05.9129548Z ^[[36;1mtest 'failure' = success^[[0m
+Testing	Require successful fresh native execution	2026-12-01T16:05:05.9176049Z shell: /usr/bin/bash -e {0}
+Testing	Require successful fresh native execution	2026-12-01T16:05:05.9177021Z ##[endgroup]
+Testing	Require successful fresh native execution	2026-12-01T16:05:05.9320018Z ##[error]Process completed with exit code 1.

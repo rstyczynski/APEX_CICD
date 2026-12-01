@@ -1,0 +1,2 @@
+REJECT: e5: Report digest mismatch
+Rerun: apxTest run --all --out <external-output-directory>

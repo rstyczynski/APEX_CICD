@@ -20,6 +20,9 @@ on:
         default: bulk
       correlation:
         required: true
+      candidate_pr:
+        description: Optional PR whose current proposed merge is validated and gated
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -30,12 +33,18 @@ jobs:
     name: Native utPLSQL candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       candidate: ${{ steps.bind.outputs.candidate }}
       controller: ${{ steps.bind.outputs.controller }}
       base: ${{ steps.bind.outputs.base }}
       required: ${{ steps.bind.outputs.required }}
       feedback: ${{ steps.selection.outputs.required }}
+      head: ${{ steps.bind.outputs.head }}
+      pr: ${{ steps.bind.outputs.pr }}
+      release: ${{ steps.bind.outputs.release }}
     env:
       ORACLE_CONTAINER: e21-db
     steps:
@@ -48,7 +57,7 @@ jobs:
       - name: Checkout candidate as data
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && format('refs/pull/{0}/merge', github.event.pull_request.number) || inputs.candidate }}
+          ref: ${{ (github.event.pull_request.number || inputs.candidate_pr) && format('refs/pull/{0}/merge', github.event.pull_request.number || inputs.candidate_pr) || inputs.candidate }}
           path: candidate
           fetch-depth: 0
           persist-credentials: false
@@ -59,36 +68,22 @@ jobs:
       - name: Install trusted pinned dependencies
         working-directory: controller
         run: npm ci --ignore-scripts
-      - name: Resolve immutable candidate, base and approved policy
+      - name: Resolve and validate native merge parents and immutable policy
         id: bind
         env:
-          BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
-        run: |
-          controller=$(git -C controller rev-parse HEAD)
-          candidate=$(git -C candidate rev-parse HEAD)
-          base=$(git -C candidate rev-parse "$BASE^{commit}")
-          echo "controller=$controller" >> "$GITHUB_OUTPUT"
-          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "APXTEST_POLICY_COMMIT=$controller" >> "$GITHUB_ENV"
-          echo "APXTEST_ROOT=$GITHUB_WORKSPACE/candidate" >> "$GITHUB_ENV"
-          echo "APXTEST_UT_OWNER=UT3" >> "$GITHUB_ENV"
-          echo 'APXTEST_CONNECT=127.0.0.1:1521/FREEPDB1' >> "$GITHUB_ENV"
-          echo 'APXTEST_ADMIN_COMMAND=["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]' >> "$GITHUB_ENV"
-          echo "APXTEST_BASE=$base" >> "$GITHUB_ENV"
-          if test '${{ github.event_name }}' = workflow_dispatch && test '${{ inputs.mode }}' = selective; then
-            node controller/bin/apxTest.cjs run --base "$base" --explain > "$RUNNER_TEMP/selection.json"
-            required=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).suites.join(",")' "$RUNNER_TEMP/selection.json")
-          else
-            required=e5,e6
-          fi
-          test -n "$required"
-          echo "required=$required" >> "$GITHUB_OUTPUT"
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.candidate_pr }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          APXTEST_BASE_INPUT: ${{ inputs.base || github.event.pull_request.base.sha }}
+          MODE: ${{ inputs.mode }}
+        run: node controller/platform/bind.cjs
       - name: Prepare disposable host capacity
         run: df -h
       - name: Start isolated Oracle database
         run: |
           docker run -d --name e21-db -e ORACLE_RANDOM_PASSWORD=yes -p 127.0.0.1:1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 40 gvenzl/oracle-free@sha256:3251b285857ba46166279bcf9d4d00c0628335021bd2d0362dedf8b397e76eb5
+          # shellcheck disable=SC2016
           timeout 480 bash -c 'until test "$(docker inspect --format="{{.State.Health.Status}}" e21-db)" = healthy; do sleep 5; done'
       - name: Install pinned native utPLSQL
         run: |
@@ -116,12 +111,12 @@ jobs:
           required=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).suites.join(",")' "$RUNNER_TEMP/selection.json")
           echo "required=$required" >> "$GITHUB_OUTPUT"
       - name: Execute selective PR feedback
-        if: github.event_name == 'pull_request_target' && steps.selection.outputs.required != ''
+        if: steps.bind.outputs.pr != '' && steps.selection.outputs.required != ''
         run: |
           node controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest-feedback"
           node controller/bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/apxTest-feedback/evidence.json" --required '${{ steps.selection.outputs.required }}'
       - name: Preserve selective reports
-        if: always() && github.event_name == 'pull_request_target' && steps.selection.outputs.required != ''
+        if: always() && steps.bind.outputs.pr != '' && steps.selection.outputs.required != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: raw-feedback-${{ github.run_id }}
@@ -129,7 +124,7 @@ jobs:
           if-no-files-found: warn
       - name: Execute required native suites
         run: |
-          if test '${{ github.event_name }}' = workflow_dispatch && test '${{ inputs.mode }}' = selective; then
+          if test '${{ steps.bind.outputs.pr }}' = '' && test '${{ inputs.mode }}' = selective; then
             node controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest"
           else
             node controller/bin/apxTest.cjs run --all --out "$RUNNER_TEMP/apxTest"
@@ -147,18 +142,31 @@ jobs:
       - name: Remove isolated database
         if: always()
         run: docker rm -f e21-db
+  native-release:
+    name: Native release qualification
+    needs: oracle
+    if: needs.oracle.outputs.release == 'true'
+    uses: rstyczynski/APEX_CICD_E.21/.github/workflows/native.yml@5bf90796fc05962260b1afab1ead7b1f4a22f450
+    with:
+      candidate: ${{ needs.oracle.outputs.candidate }}
   testing:
     name: Testing
-    needs: oracle
+    needs: [oracle, native-release]
     if: always()
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       statuses: write
       pull-requests: read
+      attestations: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Require successful fresh native execution
-        run: test '${{ needs.oracle.result }}' = success
+        run: |
+          test '${{ needs.oracle.result }}' = success
+          test '${{ needs.native-release.result }}' = success || test '${{ needs.native-release.result }}' = skipped
       - name: Checkout independently approved verifier
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -189,12 +197,17 @@ jobs:
           TRUST: ${{ vars.APXTEST_TRUST }}
         run: |
           printf '%s' "$TRUST" > "$RUNNER_TEMP/trust.json"
-          origin=$(jq -cn --arg repository "$GITHUB_REPOSITORY" --arg workflow '.github/workflows/testing.yml' --arg controller '${{ needs.oracle.outputs.controller }}' --arg run "$GITHUB_RUN_ID" --arg candidate '${{ needs.oracle.outputs.candidate }}' '$ARGS.named')
+          origin=$(jq -cn --arg repository "$GITHUB_REPOSITORY" --arg workflow '.github/workflows/testing.yml' --arg controller '${{ needs.oracle.outputs.controller }}' --arg run "$GITHUB_RUN_ID" --arg candidate '${{ needs.oracle.outputs.candidate }}' --arg workflowSha "$GITHUB_WORKFLOW_SHA" '$ARGS.named')
           echo "APXTEST_EXPECTED_ORIGIN=$origin" >> "$GITHUB_ENV"
-      - name: Sign attributable evidence in trusted publisher
+      - name: Attest native evidence using GitHub OIDC identity
+        id: attest
+        uses: actions/attest@badbb428b0055a04f53d6ce00bda98cf1c04e56e
+        with:
+          subject-path: ${{ runner.temp }}/apxTest/evidence.json
+      - name: Retain native attestation bundle
         env:
-          APXTEST_SIGNING_KEY: ${{ secrets.APXTEST_SIGNING_KEY }}
-        run: node controller/platform/sign.cjs "$RUNNER_TEMP/apxTest/evidence.json"
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp "$BUNDLE" "$RUNNER_TEMP/apxTest/evidence.json.sigstore.json"
       - name: Verify authenticated evidence with reusable action
         uses: ./controller/action
         with:
@@ -205,18 +218,24 @@ jobs:
           origin: ${{ env.APXTEST_EXPECTED_ORIGIN }}
           required: ${{ needs.oracle.outputs.required }}
       - name: Download selective PR evidence
-        if: github.event_name == 'pull_request_target' && needs.oracle.outputs.feedback != ''
+        if: needs.oracle.outputs.pr != '' && needs.oracle.outputs.feedback != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093a
         with:
           name: raw-feedback-${{ github.run_id }}
           path: ${{ runner.temp }}/apxTest-feedback
-      - name: Sign selective PR evidence
-        if: github.event_name == 'pull_request_target' && needs.oracle.outputs.feedback != ''
+      - name: Attest selective PR evidence using native GitHub identity
+        if: needs.oracle.outputs.pr != '' && needs.oracle.outputs.feedback != ''
+        id: attest-feedback
+        uses: actions/attest@badbb428b0055a04f53d6ce00bda98cf1c04e56e
+        with:
+          subject-path: ${{ runner.temp }}/apxTest-feedback/evidence.json
+      - name: Retain selective attestation bundle
+        if: needs.oracle.outputs.pr != '' && needs.oracle.outputs.feedback != ''
         env:
-          APXTEST_SIGNING_KEY: ${{ secrets.APXTEST_SIGNING_KEY }}
-        run: node controller/platform/sign.cjs "$RUNNER_TEMP/apxTest-feedback/evidence.json"
+          BUNDLE: ${{ steps.attest-feedback.outputs.bundle-path }}
+        run: cp "$BUNDLE" "$RUNNER_TEMP/apxTest-feedback/evidence.json.sigstore.json"
       - name: Verify selective evidence with same reusable action
-        if: github.event_name == 'pull_request_target' && needs.oracle.outputs.feedback != ''
+        if: needs.oracle.outputs.pr != '' && needs.oracle.outputs.feedback != ''
         uses: ./controller/action
         with:
           evidence: ${{ runner.temp }}/apxTest-feedback/evidence.json
@@ -225,6 +244,13 @@ jobs:
           trust: ${{ runner.temp }}/trust.json
           origin: ${{ env.APXTEST_EXPECTED_ORIGIN }}
           required: ${{ needs.oracle.outputs.feedback }}
+      - name: Preserve authenticated selective evidence
+        if: needs.oracle.outputs.pr != '' && needs.oracle.outputs.feedback != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: accepted-feedback-${{ github.run_id }}
+          path: ${{ runner.temp }}/apxTest-feedback/
+          retention-days: 90
       - name: Preserve authenticated acceptance evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -232,20 +258,23 @@ jobs:
           path: ${{ runner.temp }}/apxTest/
           retention-days: 90
       - name: Publish only current PR candidate status
-        if: github.event_name == 'pull_request_target'
+        if: needs.oracle.outputs.pr != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
-          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          PR: ${{ needs.oracle.outputs.pr }}
+          EXPECTED_HEAD: ${{ needs.oracle.outputs.head }}
+          EXPECTED_BASE: ${{ needs.oracle.outputs.base }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
           test "$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" = "$EXPECTED_HEAD"
           test "$(jq -r .base.sha "$RUNNER_TEMP/pr.json")" = "$EXPECTED_BASE"
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$EXPECTED_HEAD" -f state=success -f context=Testing -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       - name: Publish failed PR Testing outcome
-        if: failure() && github.event_name == 'pull_request_target'
+        if: failure() && (github.event.pull_request.number || inputs.candidate_pr)
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=Testing -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          HEAD: ${{ needs.oracle.outputs.head || github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number || inputs.candidate_pr }}
+        run: |
+          if test -z "$HEAD"; then HEAD=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha); fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=Testing -f target_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

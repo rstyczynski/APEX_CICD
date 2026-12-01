@@ -18,11 +18,11 @@ async function runPrepared(ctx,selection,out){
    await executeSources(conn,ctx.root,cfg.testFiles);
    if(suite==='e5'){const n=await conn.execute("select count(*) from hello_entries where entry_text='unrelated sentinel'");if(n.rows[0][0]!==0)throw Error('Test sentinel collision');await conn.execute("insert into hello_entries(entry_text,active) values ('unrelated sentinel','Y')");await conn.commit();}
    if(suite==='e6'){await conn.execute("insert into country_permissions values (:actor,'PL','Y')",{actor:p.schema});await conn.commit();}
-   const versions=await conn.execute(`select ${ut}.ut.version,(select version_full from product_component_version where product like 'Oracle Database%'),(select version_no from apex_release) from dual`);tools={...tools,utPLSQL:versions.rows[0][0],oracle:versions.rows[0][1],apex:versions.rows[0][2],sqlcl:privateInput.build};
+   const versions=await conn.execute(`select ${ut}.ut.version,(select version_full from product_component_version where product like 'Oracle%Database%'),(select version_no from apex_release) from dual`);tools={...tools,utPLSQL:versions.rows[0][0],oracle:versions.rows[0][1],apex:versions.rows[0][2],sqlcl:privateInput.build};
    const inv=await conn.execute("select object_name,item_name,path,disabled_flag,item_description from table(ut_runner.get_suites_info(:owner)) where item_type='UT_TEST' order by object_name,item_name",{owner:p.schema});
    const discovered=inv.rows.map(([pkg,test,pth,disabled,description])=>({id:(p.schema+'.'+pkg+'.'+test).toLowerCase(),logical:(cfg.logicalSchema+'.'+pkg+'.'+test).toLowerCase(),path:pth,reportId:pth.slice(0,pth.lastIndexOf('.'))+'.'+(description||test.toLowerCase()),disabled:!!disabled}));
    const selector=p.schema+':'+cfg.path,r=await conn.execute('select column_value from table(ut.run(a_path=>:selector,a_reporter=>ut_junit_reporter()))',{selector},{maxRows:100000}),xml=r.rows.map(x=>x[0]).join('\n')+'\n',name=suite+'-junit.xml';fs.writeFileSync(path.join(out,name),xml);const tests=report(xml);
-   results[suite]={report:name,sha256:hash(xml),discovered,executed:tests,selector,sourceMethod:privateInput.method,archiveSha256:p.archiveSha256,definitionBefore:p.expectedDefinition,definitionAfter:await productionDigest(conn)};
+   results[suite]={report:name,sha256:hash(xml),discovered,counts:{tests:tests.length,failures:tests.filter(t=>t.failed).length,errors:tests.filter(t=>t.error).length,disabled:tests.filter(t=>t.disabled).length},executed:tests,selector,sourceMethod:privateInput.method,archiveSha256:p.archiveSha256,definitionBefore:p.expectedDefinition,definitionAfter:await productionDigest(conn)};
    if(results[suite].definitionAfter!==p.expectedDefinition)throw Error('Native definitions changed during tests');if(tests.some(t=>t.failed||t.error||t.disabled))status=1;
    log.push(`${suite}: ${tests.length} tests against native packaged migrations; failures=${tests.filter(t=>t.failed).length}, errors=${tests.filter(t=>t.error).length}`);
   }catch(err){databaseMatch=false;status=1;log.push(suite+': '+err.message);}
@@ -35,6 +35,6 @@ async function runPrepared(ctx,selection,out){
    log.push(suite+': test packages/fault/session/fixtures removed; native production definitions preserved');
   }catch(err){cleanup=false;status=1;log.push('Cleanup: '+err.message);}finally{await conn.close();}}}
  }
- fs.writeFileSync(path.join(out,'execution.log'),log.join('\n')+'\n');return {results,cleanup,databaseMatch,exitStatus:status,tools,environment:{pdb:'FREEPDB1',application:812103,schemas:selection.suites.map(s=>privateInput.suites[s].schema),qualification:privateInput.phase,preparation:privateInput.method}};
+ fs.writeFileSync(path.join(out,'execution.log'),log.join('\n')+'\n');return {results,cleanup,databaseMatch,exitStatus:status,tools,environment:{pdb:'FREEPDB1',application:812103,schemas:selection.suites.map(s=>privateInput.suites[s].schema),qualification:privateInput.phase,preparation:privateInput.method,nativeProjectCommit:privateInput.nativeProjectCommit}};
 }
 module.exports={productionDigest,runPrepared};

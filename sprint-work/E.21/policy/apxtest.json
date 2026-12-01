@@ -12,7 +12,9 @@
     ".testignore",
     "toolchain.json",
     "test/",
-    ".gitignore"
+    ".gitignore",
+    ".dbtools/",
+    "src/"
   ],
   "suites": {
     "e5": {
@@ -64,7 +66,8 @@
         "E6_TEST.TEST_SECURE_GREETINGS.DENIED",
         "E6_TEST.TEST_SECURE_GREETINGS.DUPLICATE_REQUEST",
         "E6_TEST.TEST_SECURE_TRANSACTIONS.SECOND_WRITE_FAILURE",
-        "E6_TEST.TEST_SECURE_TRANSACTIONS.CALLER_ROLLBACK"
+        "E6_TEST.TEST_SECURE_TRANSACTIONS.CALLER_ROLLBACK",
+        "E6_TEST.TEST_SECURE_GREETINGS.WRONG_APPLICATION"
       ],
       "testFiles": [
         "fixtures/e6/test-support.sql",
@@ -72,5 +75,17 @@
         "fixtures/e6/tests.sql"
       ]
     }
+  },
+  "supportedTools": {
+    "utPLSQL": [
+      "v3.1.14.4197-develop",
+      "v.3.2.3.4508"
+    ],
+    "oracle": [
+      "23.26.3.0.0"
+    ],
+    "apex": [
+      "24.2.0"
+    ]
   }
 }

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<testsuites tests="5" disabled="0" errors="0" failures="0" name="" time=".012603" >
+<testsuite tests="5" id="1" package="e5"  disabled="0" errors="0" failures="0" name="e5" time=".01236" >
+<testsuite tests="5" id="2" package="e5.entries"  disabled="0" errors="0" failures="0" name="entries" time=".012189" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="0" name="Hello entry API" time=".01206" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".005534" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".002309" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".00161" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".00108" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".001062" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

@@ -1,0 +1,24 @@
+Native utPLSQL candidate	Explain selected dependencies	﻿2026-12-01T16:28:56.0866965Z ##[group]Run node controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --explain > "$RUNNER_TEMP/selection.json"
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0868277Z ^[[36;1mnode controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --explain > "$RUNNER_TEMP/selection.json"^[[0m
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0868768Z ^[[36;1mcat "$RUNNER_TEMP/selection.json"^[[0m
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0869346Z ^[[36;1mrequired=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).suites.join(",")' "$RUNNER_TEMP/selection.json")^[[0m
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0869963Z ^[[36;1mecho "required=$required" >> "$GITHUB_OUTPUT"^[[0m
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0908106Z shell: /usr/bin/bash -e {0}
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0908394Z env:
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0908595Z   ORACLE_CONTAINER: e21-db
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0908927Z   APXTEST_POLICY_COMMIT: 5bf90796fc05962260b1afab1ead7b1f4a22f450
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0909353Z   APXTEST_ROOT: /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/candidate
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0909685Z   APXTEST_UT_OWNER: UT3
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0909914Z   APXTEST_CONNECT: 127.0.0.1:1521/FREEPDB1
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0910360Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0910807Z   APXTEST_BASE: a9b710f7faa996d36872c2a7889e7afb1b6f6ac2
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.0911114Z ##[endgroup]
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.1389565Z REJECT: Policy change requires independent approval: policy/apxtest.json
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.1391229Z Rerun after correcting inputs: apxTest run --all --out <external-output-directory>
+Native utPLSQL candidate	Explain selected dependencies	2026-12-01T16:28:56.1434307Z ##[error]Process completed with exit code 1.
+Testing	Require successful fresh native execution	﻿2026-12-01T16:29:09.2069004Z ##[group]Run test 'failure' = success
+Testing	Require successful fresh native execution	2026-12-01T16:29:09.2069910Z ^[[36;1mtest 'failure' = success^[[0m
+Testing	Require successful fresh native execution	2026-12-01T16:29:09.2070734Z ^[[36;1mtest 'skipped' = success || test 'skipped' = skipped^[[0m
+Testing	Require successful fresh native execution	2026-12-01T16:29:09.2112844Z shell: /usr/bin/bash -e {0}
+Testing	Require successful fresh native execution	2026-12-01T16:29:09.2113637Z ##[endgroup]
+Testing	Require successful fresh native execution	2026-12-01T16:29:09.2279969Z ##[error]Process completed with exit code 1.

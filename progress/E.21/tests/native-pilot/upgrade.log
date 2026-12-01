@@ -1,0 +1,22 @@
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-01T16:20:36.313433219 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: release/e21_e5/tables/preserved.sql::1796142009091::E21_E5
+Table E21_E5.PRESERVED altered.
+Running Changeset: release/e21_e6/tables/preserved.sql::1796142009187::E21_E6
+Table E21_E6.PRESERVED altered.
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:             157
+Filtered out:                 0
+-------------------------------
+Total change sets:          159
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796142036242.log
+
+Operation completed successfully.
+
+

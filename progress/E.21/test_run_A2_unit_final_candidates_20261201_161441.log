@@ -1,0 +1,44 @@
+Command: bash tests/run.sh --unit --new-only progress/E.21/new_tests.manifest
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (708.317ms)
+✔ reject scoped modified (471.397167ms)
+✔ reject scoped staged (491.147125ms)
+✔ reject scoped new (397.336917ms)
+✔ reject scoped deleted (428.155459ms)
+✔ reject scoped renamed (469.230084ms)
+✔ reject scoped mode (456.252541ms)
+✔ refuse report (479.025209ms)
+✔ refuse partial (376.04225ms)
+✔ refuse missing (419.154916ms)
+✔ refuse disabled (441.567167ms)
+✔ refuse failed (476.715042ms)
+✔ refuse cleanup (469.530333ms)
+✔ refuse dbmatch (445.38125ms)
+✔ refuse freshness (396.368209ms)
+✔ refuse reduced (436.639416ms)
+✔ refuse cancelled (474.755041ms)
+✔ native XML outcomes and zero inventory (0.440667ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (674.231916ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (411.179542ms)
+✔ Git-ignore conflict with dependency refuses (503.178042ms)
+✔ same CLI and action authentication decision: valid (695.915458ms)
+✔ same CLI and action authentication decision: stale (656.531667ms)
+✔ same CLI and action authentication decision: tampered (574.693875ms)
+✔ same CLI and action authentication decision: incomplete (642.39225ms)
+✔ same CLI and action authentication decision: unauthorized (672.847208ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12740.558875
+PASS test_apxtest_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0

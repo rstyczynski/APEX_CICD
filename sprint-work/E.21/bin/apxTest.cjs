@@ -22,11 +22,11 @@ async function main(){
  const out=path.resolve(opts.out||path.join(process.env.RUNNER_TEMP||require('node:os').tmpdir(),'apxTest-'+crypto.randomUUID()));
  if(out===ctx.root||out.startsWith(ctx.root+path.sep))throw Error('Evidence output must be outside the source snapshot');
  fs.mkdirSync(out,{recursive:true});if(fs.existsSync(path.join(out,'evidence.json')))throw Error('Evidence already exists; choose a fresh output directory');
- const started=new Date().toISOString(),runId=crypto.randomUUID();
+ const started=new Date().toISOString(),runId=crypto.randomUUID(),runner=core.runnerSnapshot();
  const result=await require('../lib/oracle.cjs').runNative(ctx,sel,out),afterInputs=core.snapshot(ctx,sel.suites);
- const evidence={format:1,runId,started,finished:new Date().toISOString(),policy:{revision:ctx.revision,sha256:ctx.policyHash},selection:sel,inputs:sel.inputs,afterInputs,freshness:core.equal(sel.inputs,afterInputs),...result,artifacts:{'execution.log':core.hash(fs.readFileSync(path.join(out,'execution.log')))}};
- if(!evidence.freshness)evidence.exitStatus=1;
+ const evidence={origin:process.env.APXTEST_RUN_ORIGIN?JSON.parse(process.env.APXTEST_RUN_ORIGIN):null,runner,runnerAfter:core.runnerSnapshot(),format:1,runId,started,finished:new Date().toISOString(),policy:{revision:ctx.revision,sha256:ctx.policyHash},selection:sel,inputs:sel.inputs,afterInputs,freshness:core.equal(sel.inputs,afterInputs),...result,artifacts:{'execution.log':core.hash(fs.readFileSync(path.join(out,'execution.log')))}};
+ if(!evidence.freshness||!core.equal(evidence.runner,evidence.runnerAfter))evidence.exitStatus=1;
  fs.writeFileSync(path.join(out,'evidence.json'),JSON.stringify(evidence,null,2)+'\n');
  console.log(fs.readFileSync(path.join(out,'execution.log'),'utf8'));console.log('Evidence: '+path.join(out,'evidence.json'));process.exitCode=evidence.exitStatus;
 }
-main().catch(e=>{console.error('REJECT: '+e.message);process.exitCode=1;});
+main().catch(e=>{console.error('REJECT: '+e.message);console.error('Rerun after correcting inputs: apxTest run --all --out <external-output-directory>');process.exitCode=1;});

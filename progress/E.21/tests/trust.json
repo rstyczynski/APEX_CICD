@@ -1,9 +1,11 @@
 {
-  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+bYk2VyTgwmPAWlK8WJ+Lb9hYLJ1Ee8ZRH+KFMDgRtc=\n-----END PUBLIC KEY-----\n",
+  "backend": "github-attestation",
   "repository": "rstyczynski/APEX_CICD_E.21",
   "workflow": ".github/workflows/testing.yml",
   "controllers": [
-    "59a2e0da5308cfdb4c604232f027a77d2119366c",
-    "a9b710f7faa996d36872c2a7889e7afb1b6f6ac2"
+    "060787f9435086d56f0fddafba10aca58d486a81"
+  ],
+  "workflowBlobs": [
+    "16274c24179f46095dbfd04395854e6a206c62da"
   ]
 }

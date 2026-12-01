@@ -13,6 +13,8 @@ create or replace package test_secure_greetings as
  procedure invalid_input;
  --%test(Missing APEX context makes no writes)
  procedure missing_context;
+ --%test(Wrong application context makes no writes)
+ procedure wrong_application;
  --%test(Mismatched country makes no writes)
  procedure mismatch;
  --%test(Denied country makes no writes)
@@ -52,6 +54,7 @@ create or replace package body test_secure_greetings as
  end;
  procedure invalid_input is begin rejected('INVALID','PL','   ',-20410); end;
  procedure missing_context is begin apex_session.delete_session(apex_application.g_instance);apex_application.g_flow_id:=null;apex_application.g_instance:=null;rejected('MISSING','PL','World',-20400);end;
+ procedure wrong_application is begin apex_application.g_flow_id:=812104;rejected('WRONG-APP','PL','World',-20400);apex_application.g_flow_id:=812103;end;
  procedure mismatch is begin rejected('MISMATCH','DE','World',-20401);end;
  procedure denied is begin apex_util.set_session_state('P1_COUNTRY','DE');rejected('DENIED','DE','World',-20402);end;
  procedure duplicate_request is n number;code number:=0;txt varchar2(200);

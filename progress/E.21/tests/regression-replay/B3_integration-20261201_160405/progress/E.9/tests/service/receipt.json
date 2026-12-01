@@ -1,0 +1,9 @@
+{
+  "candidate": {
+    "base": "94e8c5131268ddb194737acd8acdcb70e54fcafc",
+    "head": "fe3646a4ba9b5602a6a5837cb67d236b329720ec",
+    "policy": "1ea8570f3e3dc8b4b98023e9765cfa3ad6d7b13cb4b5a5181402e37b97a70981"
+  },
+  "report": "4ad659bba05fc131c41773405f9e1c33301a668eedd8cc57ccee25a9eafbcc49",
+  "submitter": "developer"
+}

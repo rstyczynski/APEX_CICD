@@ -1,0 +1,35 @@
+✔ valid synthetic feedback; README-only commit preserves scoped identity (897.579541ms)
+✔ reject scoped modified (689.773084ms)
+✔ reject scoped staged (668.17625ms)
+✔ reject scoped new (634.921041ms)
+✔ reject scoped deleted (636.880042ms)
+✔ reject scoped renamed (637.659416ms)
+✔ reject scoped mode (638.255083ms)
+✔ refuse report (643.218ms)
+✔ refuse partial (645.0895ms)
+✔ refuse missing (634.367625ms)
+✔ refuse disabled (635.626292ms)
+✔ refuse failed (633.399291ms)
+✔ refuse cleanup (639.611875ms)
+✔ refuse dbmatch (633.044166ms)
+✔ refuse freshness (637.710625ms)
+✔ refuse reduced (648.48125ms)
+✔ refuse cancelled (633.974125ms)
+✔ native XML outcomes and zero inventory (0.395834ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (921.070958ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (661.061875ms)
+✔ Git-ignore conflict with dependency refuses (736.003125ms)
+✔ same CLI and action decision with mocked provider: valid (1683.311959ms)
+✔ same CLI and action decision with mocked provider: stale (1323.980916ms)
+✔ same CLI and action decision with mocked provider: tampered (1337.509625ms)
+✔ same CLI and action decision with mocked provider: incomplete (1316.180292ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1361.643084ms)
+✔ renames report deletion and addition under immutable baseline (740.157834ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21342.456667

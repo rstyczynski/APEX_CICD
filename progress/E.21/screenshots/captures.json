@@ -1,0 +1,47 @@
+[
+  {
+    "file": "01-hosted-bulk-starting.png",
+    "title": "Hosted bulk validation starts",
+    "scenario": "Developer-requested validation",
+    "caption": "Opening the dedicated E.21 Actions page shows the real manually dispatched bulk run.",
+    "outcome": "Run 46684381230 is in progress. This starting capture establishes no test success.",
+    "requirements": "PBI-089 AC-19 and AC-20",
+    "evidence": "../tests/hosted-pilot-bulk/evidence.json"
+  },
+  {
+    "file": "02-e5-failed-testing-blocked-merge.png",
+    "title": "E.5 assertion failure prevents merge",
+    "scenario": "Failure and protection",
+    "caption": "The actual PR screen shows failed native validation and required Testing checks after the trimming mutation.",
+    "outcome": "Merge pull request is disabled. A separate ordinary CLI merge attempt also returned nonzero. The native backing image had blank padding beyond the application and was cropped to its observed 1462 \u00d7 949 window bounds.",
+    "requirements": "PBI-089 AC-16 and AC-20",
+    "evidence": "../tests/pr1-blocked-merge.log"
+  },
+  {
+    "file": "03-public-e5-failure-pr.png",
+    "title": "Public E.5 failure PR",
+    "scenario": "Public browser observations, 16:48 UTC",
+    "caption": "Actual 1600 \u00d7 1000 Chromium viewport from isolated hosted browser run 46694918015; captured before corrective merges.",
+    "outcome": "The original one-commit trimming mutation is visible with its failed commit check. Public view does not expose authenticated merge controls.",
+    "requirements": "PBI-089 AC-14, AC-19 and AC-20",
+    "evidence": "../tests/ui-first/observations.json"
+  },
+  {
+    "file": "04-public-e6-failure-pr.png",
+    "title": "Public E.6 failure PR",
+    "scenario": "Public browser observations, 16:48 UTC",
+    "caption": "Actual 1600 \u00d7 1000 Chromium viewport from isolated hosted browser run 46694918015; captured before corrective merges.",
+    "outcome": "The original E.6 message mutation and failed commit check are visible. Native assertion results are retained separately.",
+    "requirements": "PBI-089 AC-14, AC-19 and AC-20",
+    "evidence": "../tests/ui-first/observations.json"
+  },
+  {
+    "file": "05-authenticated-bulk-success.png",
+    "title": "Authenticated bulk workflow succeeds",
+    "scenario": "Public browser observations, 16:48 UTC",
+    "caption": "Actual 1600 \u00d7 1000 Chromium viewport from isolated hosted browser run 46694918015; captured before corrective merges.",
+    "outcome": "Run 46693674913 shows successful native execution and Testing. Native release qualification is correctly skipped for this integration candidate.",
+    "requirements": "PBI-089 AC-14, AC-19 and AC-20",
+    "evidence": "../tests/ui-first/observations.json"
+  }
+]

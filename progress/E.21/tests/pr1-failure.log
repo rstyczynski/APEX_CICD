@@ -1,0 +1,24 @@
+Native utPLSQL candidate	Execute selective PR feedback	﻿2026-12-01T16:02:55.3318336Z ##[group]Run node controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest-feedback"
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3318917Z ^[[36;1mnode controller/bin/apxTest.cjs run --base "$APXTEST_BASE" --out "$RUNNER_TEMP/apxTest-feedback"^[[0m
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3319554Z ^[[36;1mnode controller/bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/apxTest-feedback/evidence.json" --required 'e5'^[[0m
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3342337Z shell: /usr/bin/bash -e {0}
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3342552Z env:
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3342710Z   ORACLE_CONTAINER: e21-db
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3342951Z   APXTEST_POLICY_COMMIT: a9b710f7faa996d36872c2a7889e7afb1b6f6ac2
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3343271Z   APXTEST_ROOT: /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/candidate
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3343534Z   APXTEST_UT_OWNER: UT3
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3343741Z   APXTEST_CONNECT: 127.0.0.1:1521/FREEPDB1
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3344168Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3344506Z   APXTEST_BASE: a9b710f7faa996d36872c2a7889e7afb1b6f6ac2
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:02:55.3344794Z ##[endgroup]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7075329Z Native discovery e5: [["TEST_ENTRY_PRESERVATION","PRESERVES_SENTINEL","e5.entries.test_entry_preservation.preserves_sentinel",0,"Sentinel remains after blank rejection"],["TEST_HELLO_ENTRY_API","ACCEPTS_LIMIT","e5.entries.test_hello_entry_api.accepts_limit",0,"Accepts exactly one hundred characters"],["TEST_HELLO_ENTRY_API","REJECTS_ACTIVE","e5.entries.test_hello_entry_api.rejects_active",0,"Rejects invalid active flag without writes"],["TEST_HELLO_ENTRY_API","REJECTS_BLANK","e5.entries.test_hello_entry_api.rejects_blank",0,"Rejects blank input without writes"],["TEST_HELLO_ENTRY_API","REJECTS_LONG","e5.entries.test_hello_entry_api.rejects_long",0,"Rejects one hundred and one characters without writes"],["TEST_HELLO_ENTRY_API","TRIMS_TEXT","e5.entries.test_hello_entry_api.trims_text",0,"Trims valid text"]]
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7077381Z e5: 6 native tests; 1 failures; 0 errors; 0 disabled
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7077753Z E21_3C23C41646E5: schema, fixtures, fault trigger and APEX sessions removed
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7077966Z 
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7078152Z Evidence: /home/runner/work/_temp/apxTest-feedback/evidence.json
+Native utPLSQL candidate	Execute selective PR feedback	2026-12-01T16:03:01.7140419Z ##[error]Process completed with exit code 1.
+Testing	Require successful fresh native execution	﻿2026-12-01T16:03:12.5001000Z ##[group]Run test 'failure' = success
+Testing	Require successful fresh native execution	2026-12-01T16:03:12.5001543Z ^[[36;1mtest 'failure' = success^[[0m
+Testing	Require successful fresh native execution	2026-12-01T16:03:13.1795983Z shell: /usr/bin/bash -e {0}
+Testing	Require successful fresh native execution	2026-12-01T16:03:13.1796985Z ##[endgroup]
+Testing	Require successful fresh native execution	2026-12-01T16:03:13.1918506Z ##[error]Process completed with exit code 1.

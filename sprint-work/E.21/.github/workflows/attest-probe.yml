@@ -1,0 +1,31 @@
+name: Native attestation qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create nonsecret provenance probe
+        run: echo 'E21 native attestation capability qualification' > "$RUNNER_TEMP/probe.txt"
+      - name: Publish native provenance
+        id: attest
+        uses: actions/attest@badbb428b0055a04f53d6ce00bda98cf1c04e56e
+        with:
+          subject-path: ${{ runner.temp }}/probe.txt
+      - name: Verify native provider and inspect authenticated certificate claims
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify "$RUNNER_TEMP/probe.txt" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/attest-probe.yml" --signer-digest "$GITHUB_SHA" --deny-self-hosted-runners --format json > "$RUNNER_TEMP/verification.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-attestation-probe
+          path: |
+            ${{ runner.temp }}/probe.txt
+            ${{ runner.temp }}/verification.json
+            ${{ steps.attest.outputs.bundle-path }}

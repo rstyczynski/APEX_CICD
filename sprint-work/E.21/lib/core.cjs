@@ -6,14 +6,16 @@ function exec(cmd,args,opts={}){const p=spawnSync(cmd,args,{encoding:'utf8',time
 const git=(cwd,...args)=>exec('git',['-C',cwd,...args]);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function runnerSnapshot(){const root=path.resolve(__dirname,'..'),result=[];function add(relative){const full=path.join(root,relative);for(const n of fs.readdirSync(full).sort()){const rel=relative+'/'+n,p=path.join(root,rel);if(fs.statSync(p).isDirectory())add(rel);else result.push({path:rel,sha256:hash(fs.readFileSync(p))});}}for(const dir of ['lib','bin','action'])add(dir);for(const p of ['package.json','package-lock.json'])result.push({path:p,sha256:hash(fs.readFileSync(path.join(root,p)))});return result;}
 function context(root,revision){
  root=git(root,'rev-parse','--show-toplevel').trim();
  revision=revision||process.env.APXTEST_POLICY_COMMIT||git(root,'config','--get','apxtest.policyRevision').trim();
  if(!/^[a-f0-9]{40}$/.test(revision))throw Error('An independently approved immutable APXTEST_POLICY_COMMIT is required');
- const policy=JSON.parse(git(root,'show',`${revision}:policy/apxtest.json`));
- const exclusions=git(root,'show',`${revision}:.testignore`);
+ const policyRepo=process.env.APXTEST_POLICY_REPO||root;
+ const policy=JSON.parse(git(policyRepo,'show',`${revision}:policy/apxtest.json`));
+ const exclusions=git(policyRepo,'show',`${revision}:.testignore`);
  for(const file of ['policy/apxtest.json','.testignore']){
-  if(!fs.existsSync(path.join(root,file))||hash(fs.readFileSync(path.join(root,file)))!==hash(git(root,'show',`${revision}:${file}`)))throw Error(`Policy change requires independent approval: ${file}`);
+  if(!fs.existsSync(path.join(root,file))||hash(fs.readFileSync(path.join(root,file)))!==hash(git(policyRepo,'show',`${revision}:${file}`)))throw Error(`Policy change requires independent approval: ${file}`);
  }
  return {root,policy,revision,exclusions,policyHash:hash(JSON.stringify(policy)+'\n'+exclusions)};
 }
@@ -41,7 +43,8 @@ function selection(ctx,opts={}){
   if(excluded&&suites.length)throw Error(`Exclusion conflicts with declared dependency: ${f}`);
   if(!opts.all&&!excluded&&!suites.length)throw Error(`Unmapped changed file: ${f}; add reviewed mapping or exclusion`);
   for(const s of suites)selected.add(s);
-  reasons.push({...change,suites,rule:suites.length?'policy/apxtest.json suites.*.scope/shared':null,exclusion});
+  const matches=suites.map(s=>({suite:s,rules:[...ctx.policy.shared.map((prefix,i)=>({prefix,location:'policy/apxtest.json#/shared/'+i})),...ctx.policy.suites[s].scope.map((prefix,i)=>({prefix,location:'policy/apxtest.json#/suites/'+s+'/scope/'+i}))].filter(r=>belongs(f,[r.prefix]))}));
+  reasons.push({...change,suites,matches,rule:suites.length?'policy/apxtest.json suites.*.scope/shared':null,exclusion});
  }
  let partial=false,explicit=null;
  if(opts.all)for(const s of Object.keys(ctx.policy.suites))selected.add(s);
@@ -55,6 +58,7 @@ function report(xml){if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('DTD/entitie
 function verify(evidence,opts={}){
  const e=read(evidence),ctx=context(opts.root||process.cwd(),opts.policyRevision),reasons=[],requireSuites=opts.required||[...(e.selection?.all?Object.keys(ctx.policy.suites):(e.selection?.suites||[]))],reject=x=>reasons.push(x);
  if(e.selection?.base&&!opts.required){try{requireSuites.splice(0,requireSuites.length,...new Set([...requireSuites,...selection(ctx,{base:e.selection.base}).suites]));}catch(err){reject('Current selection: '+err.message);}}
+ if(!equal(e.runner,runnerSnapshot())||!equal(e.runner,e.runnerAfter))reject('Actual runner inputs changed or runner freshness unverified');
  if(e.format!==1)reject('Unsupported or missing evidence format');
  if(e.policy?.revision!==ctx.revision||e.policy?.sha256!==ctx.policyHash)reject('Approved policy identity mismatch');
  if(!e.selection?.suites?.length)reject('No required suites executed');
@@ -63,30 +67,26 @@ function verify(evidence,opts={}){
  if(!e.freshness||!equal(e.inputs,e.afterInputs))reject('Relevant inputs changed during execution');
  if(!e.artifacts?.['execution.log'])reject('Execution log digest missing');else try{if(hash(fs.readFileSync(path.join(path.dirname(evidence),'execution.log')))!==e.artifacts['execution.log'])reject('Execution log digest mismatch');}catch{reject('Execution log missing');}
  if(e.cleanup!==true)reject('Cleanup incomplete');if(e.databaseMatch!==true)reject('Database/source match unverified');if(e.exitStatus!==0)reject('Native execution failed');
+ for(const [tool,allowed] of Object.entries(ctx.policy.supportedTools||{}))if(!allowed.includes(e.tools?.[tool]))reject('Unsupported or missing actual tool version: '+tool);
  if(!e.runId||!e.started||!e.finished||!e.environment||!e.tools)reject('Incomplete execution metadata');
  for(const s of requireSuites){const cfg=ctx.policy.suites[s],r=e.results?.[s];
   if(!r){reject(`Missing required suite ${s}`);continue;}
   if(e.selection.partial)reject(`Partial native selector cannot satisfy required suite ${s}`);
   try{const p=path.resolve(path.dirname(evidence),r.report);if(path.dirname(p)!==path.dirname(path.resolve(evidence)))throw Error('Report escapes evidence directory');
    const xml=fs.readFileSync(p,'utf8');if(hash(xml)!==r.sha256)throw Error('Report digest mismatch');const tests=report(xml),discovered=r.discovered;
+   const counts={tests:tests.length,failures:tests.filter(t=>t.failed).length,errors:tests.filter(t=>t.error).length,disabled:tests.filter(t=>t.disabled).length};if(!equal(r.counts,counts))throw Error('Native result counts mismatch');
    if(!Array.isArray(discovered)||!discovered.length)throw Error('Missing native discovered inventory');
    const keys=tests.map(t=>(t.class+'.'+t.name).toLowerCase()).sort(),expected=discovered.map(x=>(x.reportId||x.id).toLowerCase()).sort();
-   if(!equal(keys,expected)||new Set(keys).size!==keys.length)throw Error('Discovered/executed inventory mismatch');
+   if(!equal(keys,expected))throw Error('Discovered/executed inventory mismatch');
    if(tests.some(t=>t.failed||t.error||t.disabled)||discovered.some(t=>t.disabled))throw Error('Failed, errored or disabled native tests');
    const actual=r.discovered.map(x=>x.logical.toLowerCase());for(const id of cfg.inventory)if(!actual.includes(id.toLowerCase()))throw Error('Approved inventory reduced: '+id);
   }catch(err){reject(`${s}: ${err.message}`);}
  }
  let assurance='local developer feedback';
  if(opts.enforce){
-  try{const trust=read(opts.trust||process.env.APXTEST_TRUST),sig=read(evidence+'.signature.json');
-   if(!trust.publicKey||!opts.expectedOrigin)throw Error('Independent trust and expected origin required');
-   const signed=JSON.stringify(sig.origin)+'\n'+hash(fs.readFileSync(evidence));
-   if(!crypto.verify(null,Buffer.from(signed),trust.publicKey,Buffer.from(sig.signature,'base64')))throw Error('Unauthorized publisher or substituted evidence');
-   for(const k of ['repository','workflow','controller','run','candidate'])if(!opts.expectedOrigin[k]||sig.origin[k]!==opts.expectedOrigin[k])throw Error('Authenticated origin mismatch: '+k);
-   if(sig.origin.repository!==trust.repository||sig.origin.workflow!==trust.workflow||!trust.controllers.includes(sig.origin.controller))throw Error('Unapproved runner/workflow controller');
-   if(sig.origin.candidate!==e.selection.candidate)throw Error('Signed candidate mismatch');assurance='authenticated approved-runner evidence';
-  }catch(err){reject('Authenticity: '+err.message);}
+  try{assurance=require('./auth.cjs').authenticate(evidence,e,ctx,opts);}catch(err){reject('Authenticity: '+err.message);}
  }
+
  return {accepted:reasons.length===0,assurance,reasons,rerun:'apxTest run --all --out <external-output-directory>'};
 }
-module.exports={hash,exec,git,read,equal,context,belongs,files,snapshot,dirty,selection,report,verify};
+module.exports={runnerSnapshot,hash,exec,git,read,equal,context,belongs,files,snapshot,dirty,selection,report,verify};

@@ -17,8 +17,9 @@ async function runNative(ctx,selection,out){
  try{
  for(const suite of selection.suites){const cfg=ctx.policy.suites[suite],schema='E21_'+suffix+suite.toUpperCase();
   if(!/^[A-Z][A-Z0-9_]{1,29}$/.test(schema))throw Error('Invalid isolated schema');
+  made.push(schema);environment.schemas.push(schema);
   const output=admin(`create user ${schema} identified by "${pw}" quota 30m on users;\ngrant create session,create table,create procedure,create trigger,create synonym,create sequence to ${schema};\nbegin apex_instance_admin.add_schema(p_workspace=>'E21_APP',p_schema=>'${schema}');end;\n/\nbegin for r in (select object_name,object_type from dba_objects where owner='${framework}' and object_type in ('PACKAGE','TYPE') and status='VALID') loop execute immediate 'grant execute on ${framework}.'||r.object_name||' to ${schema}'; end loop;end;\n/`);
-  if(!output.includes('APX_ADMIN_DONE')||/^\s*(ORA-|PLS-|SP2-)/m.test(output))throw Error('Fixture schema creation failed');made.push(schema);environment.schemas.push(schema);
+  if(!output.includes('APX_ADMIN_DONE')||/^\s*(ORA-|PLS-|SP2-)/m.test(output))throw Error('Fixture schema creation failed');
   const conn=await db.getConnection({user:schema,password:pw,connectString:environment.connect});conn.callTimeout=60000;
   try{
    stage='synonyms';await conn.execute(`create synonym ut for ${framework}.ut`);
@@ -26,7 +27,7 @@ async function runNative(ctx,selection,out){
    stage='fixture install';await executeSources(conn,ctx.root,cfg.install);
    const errors=await conn.execute("select name,line,text from user_errors order by name,sequence");if(errors.rows.length)throw Error('Fixture compilation failed: '+JSON.stringify(errors.rows));
    if(suite==='e6'){await conn.execute("insert into country_permissions values (:actor,'PL','Y')",{actor:schema});await conn.commit();}
-   stage='versions';const versions=await conn.execute(`select ${framework}.ut.version, (select version_full from product_component_version where product like 'Oracle Database%'), (select version_no from apex_release) from dual`);tools={...tools,utPLSQL:versions.rows[0][0],oracle:versions.rows[0][1],apex:versions.rows[0][2]};
+   stage='versions';const versions=await conn.execute(`select ${framework}.ut.version, (select version_full from product_component_version where product like 'Oracle%Database%'), (select version_no from apex_release) from dual`);tools={...tools,utPLSQL:versions.rows[0][0],oracle:versions.rows[0][1],apex:versions.rows[0][2]};
    // Native inventory contains all installed annotated tests, before filtering execution.
    stage='discovery';const inv=await conn.execute(`select object_name,item_name,path,disabled_flag,item_description from table(ut_runner.get_suites_info(:owner)) where item_type='UT_TEST' order by object_name,item_name`,{owner:schema});
    log.push('Native discovery '+suite+': '+JSON.stringify(inv.rows));
@@ -36,7 +37,7 @@ async function runNative(ctx,selection,out){
    stage='definitions';const before=await definitions(conn);
    stage='ut.run';const r=await conn.execute(`select column_value from table(ut.run(a_path=>:selector,a_reporter=>ut_junit_reporter()))`,{selector},{maxRows:100000});
    const xml=r.rows.map(x=>x[0]).join('\n'),name=suite+'-junit.xml';fs.writeFileSync(path.join(out,name),xml+'\n');
-   const tested=report(xml);results[suite]={report:name,sha256:hash(xml+'\n'),discovered,executed:tested,selector,sourceMethod:'Fresh isolated install from committed candidate fixture files; before/after USER_SOURCE and USER_TAB_COLUMNS/constraints/triggers digest',definitionBefore:before,definitionAfter:await definitions(conn)};
+   const tested=report(xml);results[suite]={report:name,sha256:hash(xml+'\n'),discovered,counts:{tests:tested.length,failures:tested.filter(t=>t.failed).length,errors:tested.filter(t=>t.error).length,disabled:tested.filter(t=>t.disabled).length},executed:tested,selector,sourceMethod:'Fresh isolated install from committed candidate fixture files; before/after USER_SOURCE and USER_TAB_COLUMNS/constraints/triggers digest',definitionBefore:before,definitionAfter:await definitions(conn)};
    if(results[suite].definitionAfter!==before){databaseMatch=false;status=1;}
    if(tested.some(t=>t.failed||t.error||t.disabled))status=1;
    log.push(`${suite}: ${tested.length} native tests; ${tested.filter(t=>t.failed).length} failures; ${tested.filter(t=>t.error).length} errors; ${tested.filter(t=>t.disabled).length} disabled`);

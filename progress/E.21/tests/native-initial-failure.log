@@ -1,0 +1,18 @@
+qualify	Save ephemeral native connection	﻿2026-12-01T16:08:06.9508609Z ##[group]Run bash "$GITHUB_WORKSPACE/platform/sql.sh" - connection <<SQL
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9509024Z ^[[36;1mbash "$GITHUB_WORKSPACE/platform/sql.sh" - connection <<SQL^[[0m
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9509411Z ^[[36;1mconnect -save native -savepwd SYSTEM/${NATIVE_ADMIN_PASSWORD}@//127.0.0.1:1521/FREEPDB1^[[0m
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9509723Z ^[[36;1mSQL^[[0m
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9535018Z shell: /usr/bin/bash -e {0}
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9535299Z env:
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9535503Z   ORACLE_CONTAINER: e21-db
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9535867Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9536310Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9536657Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9536971Z   SQL_EXE: /home/runner/work/_temp/tools/sqlcl/bin/sql
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9537401Z   NATIVE_PASSWORD: ***
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9537650Z   NATIVE_ADMIN_PASSWORD: ***
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9537925Z   APXTEST_ROOT: /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9538223Z   APXTEST_POLICY_COMMIT: 71765f8f8895447a1e15c48f33965f6e798df811
+qualify	Save ephemeral native connection	2026-12-01T16:08:06.9538461Z ##[endgroup]
+qualify	Save ephemeral native connection	2026-12-01T16:08:15.5559614Z /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/platform/sql.sh: line 8: rg: command not found
+qualify	Save ephemeral native connection	2026-12-01T16:08:15.5569026Z ##[error]Process completed with exit code 127.

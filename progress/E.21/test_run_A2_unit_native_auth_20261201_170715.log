@@ -1,0 +1,45 @@
+Command: bash tests/run.sh --unit --new-only progress/E.21/new_tests.manifest
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (896.337ms)
+✔ reject scoped modified (565.391125ms)
+✔ reject scoped staged (639.7225ms)
+✔ reject scoped new (577.777417ms)
+✔ reject scoped deleted (556.106791ms)
+✔ reject scoped renamed (564.779708ms)
+✔ reject scoped mode (559.789042ms)
+✔ refuse report (572.203375ms)
+✔ refuse partial (609.748584ms)
+✔ refuse missing (612.702625ms)
+✔ refuse disabled (604.014583ms)
+✔ refuse failed (617.851375ms)
+✔ refuse cleanup (655.314125ms)
+✔ refuse dbmatch (598.313458ms)
+✔ refuse freshness (788.352416ms)
+✔ refuse reduced (599.755917ms)
+✔ refuse cancelled (585.087042ms)
+✔ native XML outcomes and zero inventory (0.461041ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (877.989459ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (611.971959ms)
+✔ Git-ignore conflict with dependency refuses (658.204083ms)
+✔ same CLI and action decision with mocked provider: valid (1627.862375ms)
+✔ same CLI and action decision with mocked provider: stale (1261.61825ms)
+✔ same CLI and action decision with mocked provider: tampered (1228.248958ms)
+✔ same CLI and action decision with mocked provider: incomplete (1257.383958ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1252.615708ms)
+✔ renames report deletion and addition under immutable baseline (668.739125ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20129.955916
+PASS test_apxtest_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0

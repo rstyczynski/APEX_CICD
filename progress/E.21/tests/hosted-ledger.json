@@ -1,0 +1,105 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.21",
+  "controller": "060787f9435086d56f0fddafba10aca58d486a81",
+  "runs": {
+    "e5_failure": {
+      "id": 46684919254,
+      "expected": "failure",
+      "artifact": "hosted-e5-failure",
+      "head": "6d1aeeaf85ab2179a575dda5794c1e5f1a27d56d"
+    },
+    "e6_failure": {
+      "id": 46684943096,
+      "expected": "failure",
+      "artifact": "hosted-e6-failure",
+      "head": "3f8c74c4d7c73c145650857b64824f9dcc7452c8"
+    },
+    "integration": {
+      "id": 46693666349,
+      "expected": "success",
+      "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81",
+      "artifact": "authenticated-integration",
+      "required": [
+        "e5",
+        "e6"
+      ],
+      "base": "a9b710f7faa996d36872c2a7889e7afb1b6f6ac2",
+      "head": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "manual_bulk": {
+      "id": 46693674913,
+      "expected": "success",
+      "artifact": "authenticated-manual-bulk",
+      "required": [
+        "e5",
+        "e6"
+      ],
+      "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+      "base": "a9b710f7faa996d36872c2a7889e7afb1b6f6ac2",
+      "head": "060787f9435086d56f0fddafba10aca58d486a81",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "e5_recovery": {
+      "id": 46696225812,
+      "expected": "success",
+      "artifact": "authenticated-e5-recovery",
+      "required": [
+        "e5",
+        "e6"
+      ],
+      "head": "a38bf79117b3b617bdbf3c2e18e28746a5c7c6eb",
+      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+      "candidate": "1180d8f8a5127f12622583b4f4b57cad42e32225",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "e6_recovery": {
+      "id": 46696248039,
+      "expected": "success",
+      "artifact": "authenticated-e6-recovery",
+      "required": [
+        "e5",
+        "e6"
+      ],
+      "head": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+      "candidate": "e5db79b5c1b1e0652250a6c456dc833fc87ed86e",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "manual_e5": {
+      "id": 46696217244,
+      "expected": "success",
+      "artifact": "authenticated-manual-e5",
+      "required": [
+        "e5"
+      ],
+      "candidate": "a38bf79117b3b617bdbf3c2e18e28746a5c7c6eb",
+      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "manual_e6": {
+      "id": 46696237638,
+      "expected": "success",
+      "artifact": "authenticated-manual-e6",
+      "required": [
+        "e6"
+      ],
+      "candidate": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+    },
+    "release": {
+      "id": null,
+      "expected": "success",
+      "artifact": "authenticated-release",
+      "required": [
+        "e5",
+        "e6"
+      ]
+    },
+    "equivalence": {
+      "id": 46696444785,
+      "expected": "success"
+    }
+  }
+}
