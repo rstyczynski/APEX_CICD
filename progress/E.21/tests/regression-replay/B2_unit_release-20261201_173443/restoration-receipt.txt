@@ -1,0 +1,3 @@
+Historical files present before gate: 6895
+Generated/changed files retained under E.21: 2
+Exact pre-run bytes restored: True

@@ -499,4 +499,4 @@ E.17-specific [Product Owner amendment of 2026-11-26](../progress/E.17/sprint_E.
 
 ## E.21 test-evidence elaboration
 
-PBI-089 criteria remain owned by the backlog. The [E.21 checklist](../progress/E.21/sprint_E.21_checklist.md) records execution coverage; [design](../progress/E.21/sprint_E.21_design.md) records implementation choices. Pending hosted/native qualification is not production acceptance.
+PBI-089 criteria remain owned by the backlog. The [E.21 checklist](../progress/E.21/sprint_E.21_checklist.md) records execution coverage; [design](../progress/E.21/sprint_E.21_design.md) records implementation choices. Verified hosted/native test-evidence qualification is scoped to PBI-089; production acceptance remains a separate decision.

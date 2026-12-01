@@ -26,9 +26,9 @@ An executable delivery example for Oracle APEX and Oracle Database. A small Foun
 
 The prototype runs on one Podman host using supported Oracle automation interfaces and small Bash/Python scripts. The source is public at [rstyczynski/APEX_CICD](https://github.com/rstyczynski/APEX_CICD). E.15 adds a bounded hosted GitHub/Oracle experiment; its assigned hosted experiment is verified; production qualification remains future work.
 
-## Sprint E.21 in progress
+## Sprint E.21 — apxTest delivery
 
-apxTest now selects E.5/E.6 native suites and shares evidence verification between CLI and a real GitHub Action. Actual PR/manual selective and full-suite runs pass, including assertion-failure recovery and native GitHub attestations. Final release qualification, current full regression and handover are in progress. Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.md), [operating reference](progress/E.21/user_manual.md), [checklist](progress/E.21/sprint_E.21_checklist.md) and [verification](progress/E.21/sprint_E.21_tests.md). The [gallery](progress/E.21/screenshots/index.html) and [chat archive](progress/E.21/chat/index.md) preserve actual observations and accessible session history.
+apxTest now selects E.5/E.6 native suites and shares evidence verification between CLI and a real GitHub Action. Actual PR/manual selective and full-suite runs pass, including assertion-failure recovery and native GitHub attestations. Release PR validation and native fresh/upgrade/repeat qualification pass, including all 40 retained rows. All six final gates pass, including full regression 30/30. The protected release PR merged normally; [handover](progress/E.21/sprint_E.21_handover.md) and [closure](progress/E.21/sprint_E.21_closure.md) record the completed delivery and its boundaries. Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.md), [operating reference](progress/E.21/user_manual.md), [checklist](progress/E.21/sprint_E.21_checklist.md) and [verification](progress/E.21/sprint_E.21_tests.md). The [gallery](progress/E.21/screenshots/index.html) and [chat archive](progress/E.21/chat/index.md) preserve actual observations and accessible session history.
 
 ## Laboratory design validation — Elaboration
 

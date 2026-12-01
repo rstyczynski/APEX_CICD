@@ -49,3 +49,11 @@ progress/E.19/sprint_E.19_increment_demo.md whitespace=-blank-at-eol
 progress/E.20/tests/** whitespace=-blank-at-eol,-blank-at-eof
 progress/E.20/chat/** whitespace=-blank-at-eol,-blank-at-eof
 progress/E.20/sprint_E.20_increment_demo.md whitespace=-blank-at-eol
+
+# E.21 preserves native report hashes, exported chat text, replay receipts and
+# complete SQL listings. Utility/application code keeps strict source checks.
+progress/E.21/tests/** whitespace=-blank-at-eol,-blank-at-eof
+progress/E.21/chat/** whitespace=-blank-at-eol,-blank-at-eof
+progress/E.21/user_manual.md whitespace=-blank-at-eol
+progress/E.21/sprint_E.21_increment_demo.md whitespace=-blank-at-eol
+sprint-work/E.21/platform/application.sql whitespace=-blank-at-eol

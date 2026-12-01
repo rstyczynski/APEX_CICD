@@ -98,7 +98,8 @@
       ],
       "base": "060787f9435086d56f0fddafba10aca58d486a81",
       "head": "594eaabae947fd07616c7de9f08463824ba5b560",
-      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81",
+      "candidate": "87b57229409b4234a54c61c39ce3c8eac4b5b709"
     },
     "equivalence": {
       "id": 46696444785,

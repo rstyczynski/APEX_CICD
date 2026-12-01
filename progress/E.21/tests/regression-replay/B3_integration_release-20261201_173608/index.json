@@ -1,0 +1,1316 @@
+[
+  {
+    "original": "progress/E.13/tests/run_91729/interruption-check.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/interruption-check.log",
+    "sha256": "a5f59bcec5f0555a225acec63bacd35e10b57bc48453c45b403397b4d7437925",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/interruption.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/interruption.log",
+    "sha256": "1fc979791dd7e2cfd9ef6b5b5f7ad9f7d236f4aed5c433077462ed7f479f6e72",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/failure-recovery.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/failure-recovery.log.sql",
+    "sha256": "c2fb0b62734e1fbda54d49f9861388f55707f6a7abdc64ab8c7cc383aeb8d6d5",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/setup.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/setup.log.sql",
+    "sha256": "df66ff2c9d542536015b02cacb9ae3eb506cf73c9099d98598d4ed0e6006b895",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/assertions.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/assertions.log",
+    "sha256": "8b66ac3e9f40929468018be6066ded042b604a3b1b3f18ffeca7bdad7e2b54ad",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/hello.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/hello.log",
+    "sha256": "451aac849d4450fab04beeae00b4196f07b9e8fcbd2127a74ed0ef0c3e6c9f04",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/setup.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/setup.log",
+    "sha256": "b306379ed2814940271e668f581d41332766d8cc9ad5e87d5c0c00a67462da8c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/world.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/world.log.sql",
+    "sha256": "ace54a3621318024775060bdda5322d1271674baef865440aea673e436a68569",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/hello.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/hello.log.sql",
+    "sha256": "ecb8b2a9570a4348283754ec6f9054ed2a3b4cdeab3dd4b7c3bbb116ee2ae2d4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/world.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/world.log",
+    "sha256": "2f9e25402705bea0d29417a876e5e9cd229f93c0abcfcd07b68f3d90b3d966b8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/interruption-check.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/interruption-check.log.sql",
+    "sha256": "91a5abdfe8f212eee36e238ad75752164d966a00622c3e7fce30b21fa17e8c55",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/assertions.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/assertions.log.sql",
+    "sha256": "6fe46a4f0216c029fcb7ea26af6c5a44c9e740bdb582ba96b1e9d87b9b677c2f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/failure-recovery.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/failure-recovery.log",
+    "sha256": "061eccf25ba6256486119f349b6c35c3f730a66e593dca6c25e33fa6b4526a65",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.13/tests/run_91729/receipt.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.13/tests/run_91729/receipt.json",
+    "sha256": "2805b932fefd82e016042ef4404d3a8f5793235fefb00ae908b2b852b71c9ac8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-traffic.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-traffic.log",
+    "sha256": "b92738fc55e589447d8c11e0baf9f773d9a22d6c86a1f1d07a5991ae9bed7af8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-interruption.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-interruption.log",
+    "sha256": "97088e3c2053090994e3e0100905dc172d3925dc0abfe752ec810cfb44b7d042",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-reject.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-reject.log.sql",
+    "sha256": "f6f7817fd339a7e209fea29e71041d1ab6e685e15f7508d41bdbee33b15f35d6",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/window-setup.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/window-setup.log",
+    "sha256": "590a36d6da971e6a624f53573b0338f2142ba447cfa7a7c114bebeffb23b030a",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/setup.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/setup.log.sql",
+    "sha256": "df66ff2c9d542536015b02cacb9ae3eb506cf73c9099d98598d4ed0e6006b895",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/assertions.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/assertions.log",
+    "sha256": "2c4dcd7e395207e20bc4807de93c4dbfcec496b4a91dc2bb0bae38dd059c4455",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-complete.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-complete.log.sql",
+    "sha256": "71450f4b6572d9d3272d1ce08e9ab23c0a371072e636981e2b835956992cfb15",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-start.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-start.log",
+    "sha256": "81a25c7138e8a2a094187eb487119e75e5f83dc21da9c4d1d75ecc62f21f9ff8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-recovery.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-recovery.log.sql",
+    "sha256": "c24dffb5bfd2b0a220c185ea8f8b8ba2a6a40f5ba45dce85346fd01d4acef110",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/setup.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/setup.log",
+    "sha256": "6d1e8b577462d24c03e1f7e8507351e9014bda5c98ac09359f1eca26a29395ae",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-recovery.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-recovery.log",
+    "sha256": "8605473399a0a49b9bd8e648a031a988b04f698b80753a0fcc66d016988a7a4e",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-interruption.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-interruption.log",
+    "sha256": "97088e3c2053090994e3e0100905dc172d3925dc0abfe752ec810cfb44b7d042",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-reject.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-reject.log",
+    "sha256": "4210a4a50fd5d1b306293845ffe38c51c24eae50967a008f7ea6b8c24204d8ae",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-complete.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-complete.log",
+    "sha256": "c1a17055f98d56564bb530eec6d62bfdff748dd71376f360381bb355f284d80e",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-traffic.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-traffic.log.sql",
+    "sha256": "b4588ccd5a11d6ee234c2d317141170c9e5aaedcfae5d78c391563d961ecd4e9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/window-setup.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/window-setup.log.sql",
+    "sha256": "a3d213f031424c915ad07556740e8862ed8ba2a0a90e606e35cf903ad72a9c8d",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-recovery.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-recovery.log",
+    "sha256": "86023713898a7dc76cd0a8085dcb9155f87a8c2ebaeb37a20e238a12e33765ff",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-reject.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-reject.log",
+    "sha256": "bd09613efa283a6732475a6b64f02f45a57e36b0a48733f08f2292d0b6bc2252",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-complete.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-complete.log",
+    "sha256": "58c79f431ad8bc540fee37413fb218cbe1a9d4de02376b3f5e9d44d82a28cb53",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-start.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-start.log.sql",
+    "sha256": "b8a543359f8bd4b5fa3c8a6b5c465f6c7adc8ad006becec895f71fad69c35381",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-complete.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-complete.log.sql",
+    "sha256": "a22df99dd4621232b3805b48d62a81b8910ba904a913c9620eb6cb3a4c97ab58",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-traffic.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-traffic.log",
+    "sha256": "901628487fccce932c94955d4b4fe66c915ae65c61f34a7585a09eac7b219188",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-traffic.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-traffic.log.sql",
+    "sha256": "aa6f35c50b683ac068a4a2ea5e2ba1b1dbc1055a77aec95b1d0d6e0036dab913",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/Hello-start.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/Hello-start.log.sql",
+    "sha256": "12a357c86336d4fce26e4d2e48308592037c6dffdb98519f97fbd13cc6ab2849",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-start.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-start.log",
+    "sha256": "43d99f40f6c28018adf7fa3cc78ee17d1cee51ad577808e7484471fb6498a8b1",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-reject.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-reject.log.sql",
+    "sha256": "3c731f61e1fe14e3947215a5d28a9d10f58c8ba34bef73734ace8f14ef99e97d",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/World-recovery.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/World-recovery.log.sql",
+    "sha256": "33315fcc1ad0a26d4f77aa835b9a36ed1522d31714065b4e4b6f353704fa020b",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/assertions.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/assertions.log.sql",
+    "sha256": "516d989343d1fe0a79627f6f75816c63308d31248ec0d12b5bbd2761bf56c671",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.14/tests/run_91739/receipt.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.14/tests/run_91739/receipt.json",
+    "sha256": "a2ecc2df1bd3a3e25a458df7b2ab12adadd3aff9b1ef6da7ae5dc2f67c062568",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-after.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-after.log",
+    "sha256": "8f176cc7237b1a32f727d467e6038d0c428f0d7e8dedb023e9ab72e069ac2c03",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/catchup.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/catchup.log",
+    "sha256": "b36ff570b14ecfa4e7f542a54684fbc6f233585c1d72d35d9f016e4d95b7298e",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/assertions.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/assertions.log",
+    "sha256": "c187c9410ff32176d3197dcff57ab86414cc3c16c805e99b7cad69aa270517d9",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/legacy-before.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-before.log",
+    "sha256": "421837612c4dbe9fb16f41b9582f0a5012395946b4ab0f2a768f6ed290b2f1aa",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/version.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/version.log",
+    "sha256": "55773324e19ca5102925a829147f5cbe0e418d67ec01025e5f5374b719a47f94",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/hello.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/hello.log",
+    "sha256": "2416209fd0825678c6274045fa7179dc8dadfefdc20de519fa3814b1ca7b6185",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/concurrent.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/concurrent.log",
+    "sha256": "dd3ae9ab4220a42782fef1e284b8a8016af0ae134cd8485f70edc282c5606dcf",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/unsupported-language.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/unsupported-language.log",
+    "sha256": "1c9d52105c717ea6b5520c7c9e985bc28126a78932294e2b6be0aafe34471c86",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/baseline.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/baseline.log",
+    "sha256": "03daf522640a6e37533354f5f0896757a9f7af88a1b4712aef3e7ec5f223f46b",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/rollback-check.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/rollback-check.log.sql",
+    "sha256": "d554fea8988058150f3324333320932d36912a5cb9f2679c7b44ab67e73bcb5f",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/experiment.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/experiment.json",
+    "sha256": "af103100a33c2a343b4a0c97425d7fd28906d6f6570a043933622d045b3d0868",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/world.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/world.log",
+    "sha256": "5094f9b4f596ef9054687a08a697a03f9913fa1358210f818ce6315a39c7bb63",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/rollback-check.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/rollback-check.log",
+    "sha256": "0cccef7d93f367694104c04570e0e776ba6f770b40d78bf220eb1c9d347c962b",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/expand-backfill.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/expand-backfill.log",
+    "sha256": "842f83b500515d614396070a0c639831ffb90ce7c8bf6eaa427c9d6951cf1dfe",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/inventory.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/inventory.log",
+    "sha256": "014cea670a3c28825504cd6830aee7b9b57697195e1fca772cb52c73fc7b3b5c",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/legacy-after.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/legacy-after.log",
+    "sha256": "8f176cc7237b1a32f727d467e6038d0c428f0d7e8dedb023e9ab72e069ac2c03",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/interruption.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/interruption.log",
+    "sha256": "828cf298dfcf3cafcd87e827891500f693b99d74fa6f66a8807d020a8dd53553",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/legacy-after.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/legacy-after.log.sql",
+    "sha256": "cef60d5706621bc944be31bd0a12df9d82af7ae8f2f1c1806c01b7cea5997a5c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/catchup.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/catchup.log",
+    "sha256": "b36ff570b14ecfa4e7f542a54684fbc6f233585c1d72d35d9f016e4d95b7298e",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/assertions.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/assertions.log",
+    "sha256": "c187c9410ff32176d3197dcff57ab86414cc3c16c805e99b7cad69aa270517d9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/legacy-before.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/legacy-before.log",
+    "sha256": "421837612c4dbe9fb16f41b9582f0a5012395946b4ab0f2a768f6ed290b2f1aa",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/expand-backfill.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/expand-backfill.log.sql",
+    "sha256": "2b8eb2bd5bada08245b777d6cc9618fd5bc6116b8dd9023f30aecd9a716aa633",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/version.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/version.log",
+    "sha256": "55773324e19ca5102925a829147f5cbe0e418d67ec01025e5f5374b719a47f94",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/version.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/version.log.sql",
+    "sha256": "ed5346b34969426b85cb3db62312238bfcef64a20ff4e6d024944f3f2d5b4e5e",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/baseline.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/baseline.log.sql",
+    "sha256": "62205a44b99f4d3ac9fb94d784045a1b29311d57adca8a98db86cffc1653652a",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/hello.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/hello.log",
+    "sha256": "2416209fd0825678c6274045fa7179dc8dadfefdc20de519fa3814b1ca7b6185",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/concurrent.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/concurrent.log",
+    "sha256": "dd3ae9ab4220a42782fef1e284b8a8016af0ae134cd8485f70edc282c5606dcf",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/unsupported-language.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/unsupported-language.log",
+    "sha256": "1c9d52105c717ea6b5520c7c9e985bc28126a78932294e2b6be0aafe34471c86",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/baseline.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/baseline.log",
+    "sha256": "03daf522640a6e37533354f5f0896757a9f7af88a1b4712aef3e7ec5f223f46b",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/rollback-check.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/rollback-check.log.sql",
+    "sha256": "d554fea8988058150f3324333320932d36912a5cb9f2679c7b44ab67e73bcb5f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/unsupported-language.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/unsupported-language.log.sql",
+    "sha256": "7a0604d3032a67ae344da80b094ad5aa9fa770cff6299b8c9b27baf911b0bc9f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/world.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/world.log.sql",
+    "sha256": "822c0a786bedf84ae9e16afb4c530f4d511f04d9341f6d96fb1ed1717c5917bd",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/experiment.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/experiment.json",
+    "sha256": "af103100a33c2a343b4a0c97425d7fd28906d6f6570a043933622d045b3d0868",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/legacy-before.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/legacy-before.log.sql",
+    "sha256": "cef60d5706621bc944be31bd0a12df9d82af7ae8f2f1c1806c01b7cea5997a5c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/hello.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/hello.log.sql",
+    "sha256": "d1e13826d0f52659cd114b0ea8c8b036acdd4071cb86a6d96c3bef234a3d8a08",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/concurrent.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/concurrent.log.sql",
+    "sha256": "bbfe68dd3d90bd65d0c34e0227b1fb6f6d81875003ee074ebae0ad035d905ad5",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/world.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/world.log",
+    "sha256": "5094f9b4f596ef9054687a08a697a03f9913fa1358210f818ce6315a39c7bb63",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/inventory.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/inventory.log.sql",
+    "sha256": "e414156815e996cc90b5d4678185802020534781f9adb48f614262d238be9858",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/rollback-check.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/rollback-check.log",
+    "sha256": "0cccef7d93f367694104c04570e0e776ba6f770b40d78bf220eb1c9d347c962b",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/catchup.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/catchup.log.sql",
+    "sha256": "47ec00b375a335136ca10a96264f007915c7b1f73f3a7a4ad7ca650f3a7f82d7",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/assertions.log.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/assertions.log.sql",
+    "sha256": "d0146a6981fd8ddacb1d4fea608a4fd20be7a13fa389701022cfb0a4dcc7d280",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/expand-backfill.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/expand-backfill.log",
+    "sha256": "842f83b500515d614396070a0c639831ffb90ce7c8bf6eaa427c9d6951cf1dfe",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/runs/E12_RUN_91706/inventory.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/runs/E12_RUN_91706/inventory.log",
+    "sha256": "014cea670a3c28825504cd6830aee7b9b57697195e1fca772cb52c73fc7b3b5c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/integration_test-repeat-before.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/integration_test-repeat-before.json",
+    "sha256": "73cf6e73cda0a041e5f6485c1ffebd15e64121c33a6b9384dada6c141c265c39",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/ords-install.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/ords-install.log",
+    "sha256": "c865b156a5df639532498dec20ac38df29e90e6c606da79cbeda5cd0c934a452",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/rejected-stale-candidate.tar",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/rejected-stale-candidate.tar",
+    "sha256": "852ca0fc209aa83807893e99c21d2aea4accc5eb2eb1da37a20d4522f9011eb9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/lab-1.0.1-0cc6c6802e0e.tar.sha256",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/lab-1.0.1-0cc6c6802e0e.tar.sha256",
+    "sha256": "cd865afa85ab784779668da8d042c9c5e6bf4375bb9c30bb42d170de725ae644",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/patch-selected.txt",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/patch-selected.txt",
+    "sha256": "425d5942872baa2d5d1cc6a80bfc81057fa678a9d4dc804d2248c3f75deded14",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/user_acceptance_test-repeat-after.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/user_acceptance_test-repeat-after.json",
+    "sha256": "9ea82a9bd63b101cb0b303fb9f672841ea26907d5351715d11e86fb0cdecdaff",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-1.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-1.html",
+    "sha256": "badbb065eac459a6d0b6797405e90d7edcaea3e7ffc14815f2774832212e5997",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/accepted-pr.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/accepted-pr.json",
+    "sha256": "3bb7e072fcaa7e4c5c263f89fe7d1461d9e33d0d49831b3f3c99854f1704d818",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/rejected-stale-candidate.tar.sha256",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/rejected-stale-candidate.tar.sha256",
+    "sha256": "fcff32365800623d7db561d3eb45b3861cd5a1be8095e85d7ee8dd70d057de74",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-user_acceptance_test-1.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-user_acceptance_test-1.html",
+    "sha256": "f199a0086ac9c8d4c291dc5e621202dc1b77aabd22a09bf9d711bfdbaf092ff7",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/stable-native-exports.zip",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/stable-native-exports.zip",
+    "sha256": "eaa361a7cfb4028b35cc58d8f7e65f3eb4d7ed23e33f3031f5e66254a20dd35f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/assembly-rejection.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/assembly-rejection.html",
+    "sha256": "8e333f633ef594659ddedd3f120aaf086567566d67d5e57a54be1ba803d6f2c8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/operations.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/operations.log",
+    "sha256": "75ff1168d957742cedc61b2e0e75c1660e2a01cc4accae1564cd3a739d4d2253",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-sha256.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-sha256.json",
+    "sha256": "f503e1d378bc271c70ec63abd0863e1297cdda97071d226c258011366b1a0fe4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/sqlcl-version.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/sqlcl-version.log",
+    "sha256": "6f1a0385dabd5f9e9a5b99bb89c8de8528a04f81898726786c44ca9d67c9d80f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-4.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-4.html",
+    "sha256": "5c4c2ed67941aa8a4c3caa6e46e72adbf49bfd276ea5639a77e526f58f4ec6bc",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/integration_test-repeat-after.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/integration_test-repeat-after.json",
+    "sha256": "73cf6e73cda0a041e5f6485c1ffebd15e64121c33a6b9384dada6c141c265c39",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/uat-before.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/uat-before.json",
+    "sha256": "d223194d911e1ab6945ed15a512b0d028fbfc21846ea0fafddd0ef9661ec3f9f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-before.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-before.json",
+    "sha256": "f503e1d378bc271c70ec63abd0863e1297cdda97071d226c258011366b1a0fe4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-user_acceptance_test-2.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-user_acceptance_test-2.html",
+    "sha256": "16024f7ca40d2e4927d43c3db6d751388a2070069b5a8ba90c31fd0a51f2c966",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-2.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-2.html",
+    "sha256": "ed757c90c138d573e1f62ae25f8e794e3f5c4358d1113000bc64bcc0db9b6e9c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/ords-uninstall.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/ords-uninstall.log",
+    "sha256": "459defd372a6071978b887dabc13bf7bb791f0c5c2a34ac6f04ecb57b5643b44",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/runtime.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/runtime.log",
+    "sha256": "dd8c30c557078e9c30b5341f06e52842e52d0c11a92b994a042e409f5b19953d",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/q-before.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/q-before.json",
+    "sha256": "f1787e7413d45bd1ac85b22e3f21bcfa2626d4ce30a55a51b9d4073679a01782",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/lab-1.0.1-0cc6c6802e0e.tar",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/lab-1.0.1-0cc6c6802e0e.tar",
+    "sha256": "a14d5db8af5bb9f70ee1615c1be29a358827decc27d54d8188601fba9e6324eb",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/native-export-stability.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/native-export-stability.json",
+    "sha256": "b59abe8476f43959479879f434051105b13dcdc25b77c8822f69d8eb12822554",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-after.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/source-snapshot-after.json",
+    "sha256": "f503e1d378bc271c70ec63abd0863e1297cdda97071d226c258011366b1a0fe4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/environment.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/environment.json",
+    "sha256": "d153b8f3127799eddee111256ceb9371bc4373a0ddc50ca02c1d16e8d83540c1",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-active.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-active.json",
+    "sha256": "a5a7c24763287c82ee9bd65518a14df6d4561ac2e0c2144a85a6350c1949921a",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/user_acceptance_test-repeat-before.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/user_acceptance_test-repeat-before.json",
+    "sha256": "9ea82a9bd63b101cb0b303fb9f672841ea26907d5351715d11e86fb0cdecdaff",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-3.html",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/http-integration_test-3.html",
+    "sha256": "4bb1cf82e77d389dfa3f7ed2d0d5825779cdecb0987695952a32bdf286a91a92",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/capture.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/capture.log",
+    "sha256": "6060104201594fad4e53d37a0f9d1884edab1197bb05ec28ba90f4ba4559fdce",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/data-before-restore.txt",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/data-before-restore.txt",
+    "sha256": "d44319a04ea4f2c085fd87f7d692b10f2b227419f675a191e3bc753b62ca2416",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/data-before.txt",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/data-before.txt",
+    "sha256": "d44319a04ea4f2c085fd87f7d692b10f2b227419f675a191e3bc753b62ca2416",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/restore.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/restore.log",
+    "sha256": "08d664f2c5678d91d3e5e011eb954ec823644e00eb4fe7a73b85abc3b922141e",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/inject.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/inject.log",
+    "sha256": "7dd96fdbd9d036ebd4c73adebc800479dd904a96ef33c00c0ec4109f2381e511",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/install.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/install.sql",
+    "sha256": "85b776a1485d01b2f2d8a25110706f860655b4bacb2904ff115c01f1cbe47ec4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/plugin_settings.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/plugin_settings.sql",
+    "sha256": "769f2aef6e5ba3a0833d0fbd495d9dbdb97a60ed01e88d60ab90b480d588ac13",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/delete_application.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/delete_application.sql",
+    "sha256": "fb246c9a949d45cdcd6487a2516ee683303a045682ee5190a70fd2450cbe1393",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/create_application.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/create_application.sql",
+    "sha256": "c7fe4cec1a523632ca3b2c7777267243dd996920f193d533c170b53783954f4d",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/user_interfaces.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/user_interfaces.sql",
+    "sha256": "0307cd367b9d8064a2752e25af2d88f1da25e24db6d18632e196d454ec94734d",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/set_environment.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/set_environment.sql",
+    "sha256": "68ac3ed979d85220a2b2b31ffd68048afe9254bcbb68fe5f1de8279062e3ced2",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/end_environment.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/end_environment.sql",
+    "sha256": "11da7a7db8ec9ed63adcfffd444f2e5ac0f1742afb6a93d8e163391727349167",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/user_interfaces/combined_files.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/user_interfaces/combined_files.sql",
+    "sha256": "473edad6a72220a5530b7d8a539de55d1eb16e20b20f011e2a5fc8073f183739",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00010.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00010.sql",
+    "sha256": "7eb511052c2063a638ef802b0e190cae2104afaeecc963badb0af96fb628c84f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00210.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00210.sql",
+    "sha256": "6e83c7e8aff1df8e1da6b5e280a0100bc974549e9b9a6eef1e6ca12c6b6309b6",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00211.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00211.sql",
+    "sha256": "4547b18faa0af812090e1021c92b9b6f9e252115d4f4ec8f0d15aa8b58914284",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00201.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00201.sql",
+    "sha256": "c9a4dd5487522df1b228191d738c7ec9e81ce0e6a5d451a4913c2add718e4f1a",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_09999.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_09999.sql",
+    "sha256": "ce2e1e9bbeef63f78c59400e62088ca2b2b3d5085b464361c6e708d239c22107",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00200.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00200.sql",
+    "sha256": "146f006c904801b80be5294716ea297a2a331e06f041f4a5c5e3d1b3fdee5868",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00000.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00000.sql",
+    "sha256": "a88c61b5e867c9b926b81a5f7d7d357f98b87c9354501ce9f8f6b3f60e013939",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_groups.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_groups.sql",
+    "sha256": "5edf91f11483f94abc8b071365a9179065cd3707b344f2801a4bad9ad39fe178",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00001.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00001.sql",
+    "sha256": "ed8869e65b64cb6702ef385e6607b3f0749a3fb312b89d1dec50867e29658a59",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00111.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00111.sql",
+    "sha256": "8171764d64dca773f66988b102bf78afa2060089cc20398ccc041c55ccd45975",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00110.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00110.sql",
+    "sha256": "e4dd6270a392fcd77698535cc150eba66cb87afa507155ce899e9d8a56665327",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00100.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00100.sql",
+    "sha256": "73e1ed1d64489b085516196de3be382eb054f6dacecf00acaf53d3a6b93f02be",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00101.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00101.sql",
+    "sha256": "92e0ec6d1e14fa7ff531da10c48b853859973056838c208c9efddeafbe568ea9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00020.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/pages/page_00020.sql",
+    "sha256": "630670466ac6cf0551e3df0147766f7725df4c245b1b4d590903d9a5e7be3a85",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/logic/build_options.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/logic/build_options.sql",
+    "sha256": "8887b1c40a90a5857c4e4e086dd2ad2c75851aa95ed54bad10c690180e9277be",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/logic/application_settings.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/logic/application_settings.sql",
+    "sha256": "c2f65a8c306567a65242da9d0f3b9055ac0a15796f53799cb36297412581d30f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/navigation_bar.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/navigation_bar.sql",
+    "sha256": "f5ebc582d1dff0acd024320ca4cf547846c403833f88045f73c3b535d48876bf",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/breadcrumbentry.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/breadcrumbentry.sql",
+    "sha256": "f1946544456ab461e4fdea4e26da0c347f1b649379bc5c0b58f87c018eb87cdd",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/listentry.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/listentry.sql",
+    "sha256": "c634ccccf4ab8052610d873afa35535de2cb7076d7b173e24812c01af26a5cc6",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/theme_files.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/theme_files.sql",
+    "sha256": "65adad1fca1f0aa5c6e16b396571c58924e6d5d2e6c7760ea1ef9a1803c3e675",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/template_options.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/template_options.sql",
+    "sha256": "b2f73f329b6f57260267b446afd1fe00423c26fdc04681074d966afe04a0781a",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/themes.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/themes.sql",
+    "sha256": "eacb0d7c5433d532f4a1d6da46ecb89580b32e9d1147754915ce25c0cbd531ac",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/template_opt_groups.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/template_opt_groups.sql",
+    "sha256": "eb3436356be2e4a268ba7e1077d71465bc5cb066403a5a32fe5d104d1cf3f9db",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/theme_style.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/theme_style.sql",
+    "sha256": "f4e29c0659eee61dc62c5dc90ecddae23c88f19d4e944101b4c937a4dc3fa1bb",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_256_rounded_png.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_256_rounded_png.sql",
+    "sha256": "02f8fe0275be2d38c8076ee4d3839865ce912497780ddf43c75a957fe91e5acc",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_32_png.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_32_png.sql",
+    "sha256": "ff81b64227ecda4a8945d1f3cb88db78507d2ad03bbf337f83edabcf94eb838b",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_512_png.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_512_png.sql",
+    "sha256": "78c9e36d3d697fcb536278505cb3fecc8b1fb7abddd602668e603f5fcc844c55",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_192_png.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_192_png.sql",
+    "sha256": "6e82afad0069082d5029255559f41aa9e261ffbcdf4e5a06164caee2e5fec454",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_144_rounded_png.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/files/icons_app_icon_144_rounded_png.sql",
+    "sha256": "43f100425492e466d193e268531ba93e2d3ffc22b478e0be91b4a942401ed064",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/language.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/language.sql",
+    "sha256": "d5af40822edab031a0ec12f7b7fa11b85fbfd309a7f2e1d7e750fa5cfdaf937f",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/messages.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/messages.sql",
+    "sha256": "d83650b6b7b2bab17c75c7e3d06045f75a05b118253da54849c8236e97b853ca",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/dyntranslations.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/globalization/dyntranslations.sql",
+    "sha256": "e2235926b0da23196235627cb09d545212187b530c9a1f68dd93991247b7d0e8",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/templates/popuplov.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/templates/popuplov.sql",
+    "sha256": "c67090bd941f0c55a88b46714f7b4f32b44a1c7254eeae85275a10719f633cf2",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/lovs/world_entries_entry_text.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/lovs/world_entries_entry_text.sql",
+    "sha256": "eb72c6bd4e4b1a8eed465b6490d2696120f6627f58e3a314e43353705aa42e36",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/lovs/hello_entries_entry_text.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/user_interface/lovs/hello_entries_entry_text.sql",
+    "sha256": "7be72bfaff2fd5f91c866bf3f51724e968bfb542ffce783342239b650a3765f4",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/tabs/parent.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/tabs/parent.sql",
+    "sha256": "548ddb9c9b6b118436c8ef808b37cc933a5fecc904c710c07acc40eccc8420c9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/tabs/standard.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/tabs/standard.sql",
+    "sha256": "3c7139d1bddecccb0b94a458586602bce2e4dd44052f643feba45d8fff42b125",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/lists/navigation_bar.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/lists/navigation_bar.sql",
+    "sha256": "7cbd77a178bc9c4ba9f34a227e6fa7b938ae4294d02f58848597411dc1b92d1c",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/lists/navigation_menu.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/lists/navigation_menu.sql",
+    "sha256": "f0cd0d79c729b50e867157c25fae25d47dd36136efee20837ffcf5641628e409",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/breadcrumbs/breadcrumb.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/navigation/breadcrumbs/breadcrumb.sql",
+    "sha256": "5e0bf7144c39f5992dc235ed4e97e851ab2dcc9eb486484cab30edbadfb49beb",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/security/authentications/oracle_apex_accounts.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/security/authentications/oracle_apex_accounts.sql",
+    "sha256": "e4a6afae60699e8b6a9a01b65727014baa1bc87799a5d43d099a500799198fc7",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/security/authorizations/administration_rights.sql",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.12/tests/legacy-regression/run-20261201T183610-77258/drift-demo.zb71pt0z/f810005/application/shared_components/security/authorizations/administration_rights.sql",
+    "sha256": "5db4cbc03f80d60f6ee9256519e78ecc08c31902e4ad3370d6a4cbe1bca992e9",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.5/tests/utplsql-repeat.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.5/tests/utplsql-repeat.log",
+    "sha256": "538cd02f3b697393125798ceff87489b874909aa6490fe8f804aa9092121ed2c",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.5/tests/utplsql-reordered.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.5/tests/utplsql-reordered.log",
+    "sha256": "5fddb0c6224668b6f1884e66484be01c0a6120567c1ea16d4639e4f184009d7c",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.5/tests/backend-results.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.5/tests/backend-results.json",
+    "sha256": "4591c12e9919f3eeac7965b9087608d54b26ea2d25bd2014042c7f9061e7abb1",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.5/tests/utplsql-full.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.5/tests/utplsql-full.log",
+    "sha256": "dd1398a346398bd9811eb06a41cc63bf80d2e688b3d683d61af00074633db534",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.5/tests/mutation-detected.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.5/tests/mutation-detected.log",
+    "sha256": "652991df2e68e7c25b7980a99450468e6474c1b124047be312d7d19001ec2ef7",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/benchmark.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/benchmark.json",
+    "sha256": "fb3c959a03bd45a46f3d1622e92360f181e7acc705c97074683465923d1001f3",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/second-operator/source.bundle",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/second-operator/source.bundle",
+    "sha256": "ff31bf4fff38ffce115ee140d90240967f8034aba5fd1a0942ff19ce3325648d",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/second-operator/benchmark.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/second-operator/benchmark.json",
+    "sha256": "8bc3a34946ddd7a3472f49b8c812a255f972e7ca313c726bae75c1c9b5a0dcb4",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/second-operator/denied-without-certificate.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/second-operator/denied-without-certificate.log",
+    "sha256": "40c8faf6af6aa3b04bcea6989b959710d5c5d87832bb765e4aa7b56fd8505889",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/second-operator/engine-info.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/second-operator/engine-info.json",
+    "sha256": "573a4d7799308654079b4c84a9383f8f0cbe294858941bdc9809656f0ebbcf49",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.11/tests/second-operator/receipt.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.11/tests/second-operator/receipt.json",
+    "sha256": "c94e4527a05bf97bf4e59918d2a5227542c31cca4ef581c6fbc596c229b94ddd",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/compat-restored-consumers.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/compat-restored-consumers.log",
+    "sha256": "24c75d9724aaa7508edfab5cb6837cf1330376d4d09d8a6e3b716a6cae0aa658",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/compat-1.0.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/compat-1.0.log",
+    "sha256": "5c2a17de5eb5bd06ceaa2a6c4ef541887d93b130a56bacccca0af23f5a2691ac",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/compat-1.0.1.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/compat-1.0.1.log",
+    "sha256": "adcdc4c917a8b8b9ab8e8ead3af4df0d519e2a7429ba95d515fdcc6579ecc5b8",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/sessions-after.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/sessions-after.log",
+    "sha256": "4d361364def025cc878281f0b3a76152feae52e8df65f97e741f2d57a7e52a6b",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/compat-1.1.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/compat-1.1.log",
+    "sha256": "f37ee0719f6e58674529c9308c6d1d6a8ba8f8dc4a1b01432f21af24795baa69",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/incompatible-detected.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/incompatible-detected.log",
+    "sha256": "33e3f7b7833d68e2723bccfb76d7e6b9fed60c3a999fa0e3d499e804a5e80f93",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/sessions-before.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.6/tests/sessions-before.log",
+    "sha256": "4d361364def025cc878281f0b3a76152feae52e8df65f97e741f2d57a7e52a6b",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/executions.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/executions.json",
+    "sha256": "aeeab97be3ea8f7b4f98fcbfd9623d5324b00d8213b841766605e007c7c6d58a",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/candidate.bundle",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/candidate.bundle",
+    "sha256": "a7ddbc5020c1fda9a5e1b4ed1f60530b064da2ac1f6255f5480b386037d9d09a",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-state/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-state/result.json",
+    "sha256": "b66727d7fe61609e47766405fd6e4fcd196e473fa6fd7ba2333a343e2217f4d9",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-state/state.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-state/state.log",
+    "sha256": "7ba6030a5d472a9fa0911789babf7daa10de31471dd3d9b9985c085fd251a220",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-state/state-failure.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-state/state-failure.log",
+    "sha256": "7ba6030a5d472a9fa0911789babf7daa10de31471dd3d9b9985c085fd251a220",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-source/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-source/result.json",
+    "sha256": "c11bb9fea6c92dee06f6d9e22814b3c2f7e55e3cd18acfbe08edb78edd8d35db",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/scheduled-None/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/scheduled-None/result.json",
+    "sha256": "4de92057028584ae0de4d5a953802434ae15a5a7220eecaadeede9f8e4917c7a",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-compilation/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-compilation/result.json",
+    "sha256": "f063372b520aa197db3cb24a2e84c9da3fef28183dd5f987a62c65b21daec21a",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-None/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-None/result.json",
+    "sha256": "84ba0da48acdb29cd5f9e555490f5301f5a4504dc1cf26a93b7a358ae298e055",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-backend/backend.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-backend/backend.log",
+    "sha256": "7fab8d634c15c5a740c40bbabea04501c6080e9f576c18e0069da564eb54af67",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-backend/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-backend/result.json",
+    "sha256": "ca682f4b41fe6a1621f83b04846a64414e388db49e47d824638b3ec96e2e43a6",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-backend/backend-failure.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-backend/backend-failure.log",
+    "sha256": "7fab8d634c15c5a740c40bbabea04501c6080e9f576c18e0069da564eb54af67",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/prerelease-None/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/prerelease-None/result.json",
+    "sha256": "5be09bd2e3605ed0a5d7bf9c7b23768dd617f89edc8c1f729dc551e8798ab836",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-migration/migration.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-migration/migration.log",
+    "sha256": "4cb99be09fd5931c8b7e871e5d306ee0e0bb3bd62877fd6048aaa03cff54fe54",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-migration/result.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-migration/result.json",
+    "sha256": "2d835b6f17775ffd345c5941f60bb24a6a675420c86a192e42ee4c52488965b9",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.8/tests/pr-migration/migration-failure.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.8/tests/pr-migration/migration-failure.log",
+    "sha256": "4cb99be09fd5931c8b7e871e5d306ee0e0bb3bd62877fd6048aaa03cff54fe54",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/journey.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/journey.json",
+    "sha256": "98972888ae2081e2a77419579286a39f9fbd02d182e83ecc8b33ad5e5ef3def2",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/candidate.bundle",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/candidate.bundle",
+    "sha256": "f3817eb1754168089969be49063c796be8c946ef31e1d2c626ed44ba250c540c",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/fc866496522ef6c38a409449daee99ea5fc86804d98f557f3ef0aa65f044e9d1.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/fc866496522ef6c38a409449daee99ea5fc86804d98f557f3ef0aa65f044e9d1.json",
+    "sha256": "1eb1dc347a129c8e4d4ca08e3e2f75c87a51e621d7c0c3512e0e2a36571c2416",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.9/tests/service/events.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/events.json",
+    "sha256": "df48e316dfa73178d43ce31111ab198ce34b4641e4e9ff8f20dbb150fbf0fd63",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/results.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/results.json",
+    "sha256": "3cb2523276ca4afa97a727f541feace4a358848ca4778d02fd099994e7a471de",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/direct-write.raw.gz",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/direct-write.raw.gz",
+    "sha256": "56f26680549a88fdceac6bb1170acb03ab443f5083fa878b746f0dbe03708102",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/f756310f5e111ed8273e905006482dc1f51ce24ce5c87889f5d0bf0a81539053.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/f756310f5e111ed8273e905006482dc1f51ce24ce5c87889f5d0bf0a81539053.json",
+    "sha256": "311b6fb2c88025fa763babb7a7714c1d1e5e4883ade8c0d35972af571bcfef81",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.9/tests/service/candidate.bundle",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/candidate.bundle",
+    "sha256": "b70a70317618496f28f9433d941715c5d106ecbdd27ac802036a9c7dab0fe53a",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/direct-write.log",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/direct-write.log",
+    "sha256": "3f62d807e46ab02f07b85ae36248f807327c2543fb30c6a09ef6675c0b4d315f",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/service/ad591b29dd8b7de10c0074df70416e92b8e0f281b2222f733b9848306939eef5.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/ad591b29dd8b7de10c0074df70416e92b8e0f281b2222f733b9848306939eef5.json",
+    "sha256": "e67ffe7a1dafb4b57b2883880e05f4c6911e9a644c77092516490dba8ba7ae28",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.9/tests/service/c479b233d19050089724b702867ca86b5272cf62c233451fa688fad1b116436e.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/c479b233d19050089724b702867ca86b5272cf62c233451fa688fad1b116436e.json",
+    "sha256": "92968850d8d72aabdcfe6a7746705362286739e03c32c7fb4741a5f41982a7c0",
+    "restored_previous": false
+  },
+  {
+    "original": "progress/E.9/tests/service/receipt.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/service/receipt.json",
+    "sha256": "fb1bc86b443a9ccf306756b825759f6ac6a05fa3224caf16520d80b3ddf99a98",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.9/tests/reports/db2b4c02c8c784a5def3862a58a0b465ebd46b751ccbec665fffdc9df8c10535.json",
+    "retained": "tests/regression-replay/B3_integration_release-20261201_173608/progress/E.9/tests/reports/db2b4c02c8c784a5def3862a58a0b465ebd46b751ccbec665fffdc9df8c10535.json",
+    "sha256": "49a1877b515e5ed343cad35b50dd88c4f02a6183da4093a3fe2db62ead5bd1bb",
+    "restored_previous": false
+  }
+]

@@ -2,7 +2,7 @@
 
 ## PBI-089 — current increment
 
-The JavaScript utility, reusable action and real Oracle/GitHub workflows are implemented. Integration and manual selective/bulk runs have passed; final release qualification and handover are still in progress. Completion is governed by the [requirement checklist](sprint_E.21_checklist.md), not this statement.
+The JavaScript utility, reusable action and real Oracle/GitHub workflows are implemented. Integration/manual selective/bulk and final release/native migration qualification pass; all six final gates pass, with handover and closure recorded separately. Completion is governed by the [requirement checklist](sprint_E.21_checklist.md), not this statement.
 
 The maintained source is [sprint-work/E.21](../../sprint-work/E.21/); its dedicated remote is [APEX_CICD_E.21](https://github.com/rstyczynski/APEX_CICD_E.21). `lib/core.cjs` owns selection/input identities and shared verification. `lib/oracle.cjs` prepares random isolated schemas, discovers native tests, captures reports and cleans fixtures. `lib/prepared.cjs` qualifies actual SQLcl-installed targets. `lib/auth.cjs` adds independent policy checks around native GitHub/Sigstore verification. `bin/apxTest.cjs` exposes run/verify; `action/index.cjs` calls the same verifier. `platform/bind.cjs` binds exact proposed-merge parents before any database preparation. GitHub Actions retains visible sequencing in testing.yml/native.yml/contracts.yml.
 

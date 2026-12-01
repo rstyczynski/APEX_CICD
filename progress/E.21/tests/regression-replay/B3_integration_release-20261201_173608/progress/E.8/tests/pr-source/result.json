@@ -1,0 +1,36 @@
+{
+  "success": false,
+  "first_failure": "source",
+  "failures": [
+    "source",
+    "migration",
+    "compilation",
+    "state",
+    "backend"
+  ],
+  "identity": {
+    "merge": "9fa4a17b79cd028de08cd51bd8bf3505f6c0d32a",
+    "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+    "cadence": "pr",
+    "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8"
+  },
+  "reports": {
+    "source": {
+      "merge": "9fa4a17b79cd028de08cd51bd8bf3505f6c0d32a",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "pr",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "failure",
+      "count": 1
+    }
+  },
+  "base": "10c2e92a63014dd994576faaf4a9f11144d18711",
+  "head": "fe6907c00df7c91b4fe5cf7c37f535498cedc8de",
+  "ancestor": "160523b0a2ad1b388e7ca33cca9a1e434a074b6e",
+  "stages": [
+    "source"
+  ],
+  "fault": "source",
+  "elapsed_seconds": 0.056,
+  "schema": "E8_D0B3FC5A9B"
+}

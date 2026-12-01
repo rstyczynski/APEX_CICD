@@ -1,0 +1,9 @@
+{
+  "run": 46711711516,
+  "source": "b445fc9f074dd7c98e4ea7e055d6c72256c238a5",
+  "gallerySha256": "723629b8a3c39cd313631bc8f5ae880f3c907bba5da9698d8dbee76a71e4d62f",
+  "sameBytesAsCheckoutGallery": true,
+  "captures": 15,
+  "method": "Actual isolated GitHub-hosted Chromium file navigation; every image decoded, representative Next/Previous/Full resolution exercised, all local targets independently checked by link audit",
+  "observations": "ui-final-handover/observations.json"
+}

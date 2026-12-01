@@ -8,9 +8,10 @@ create or replace package body secure_greetings as
   l_country varchar2(2);
   l_message varchar2(200);
   l_count number;
+  c_application_id constant pls_integer:=812103;
  begin
   savepoint greeting_operation;
-  if apex_application.g_flow_id<>812103 or apex_application.g_flow_id is null
+  if apex_application.g_flow_id<>c_application_id or apex_application.g_flow_id is null
      or apex_application.g_instance is null or apex_application.g_instance=0
      or l_actor is null or l_actor in ('NOBODY','ANONYMOUS','APEX_PUBLIC_USER') then
    raise_application_error(-20400,'An authenticated application context is required.');

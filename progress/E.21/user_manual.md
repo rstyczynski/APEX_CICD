@@ -32,10 +32,11 @@ end hello_entry_api;
 /
 create or replace package body hello_entry_api as
   function validation_error(p_text varchar2) return varchar2 is
+    l_text varchar2(32767):=trim(p_text);
   begin
-    if trim(p_text) is null then
+    if l_text is null then
       return 'Entry Text must have some value.';
-    elsif length(trim(p_text)) > 100 then
+    elsif length(l_text) > 100 then
       return 'Entry Text must not exceed 100 characters.';
     end if;
     return null;
@@ -170,9 +171,10 @@ create or replace package body secure_greetings as
   l_country varchar2(2);
   l_message varchar2(200);
   l_count number;
+  c_application_id constant pls_integer:=812103;
  begin
   savepoint greeting_operation;
-  if apex_application.g_flow_id<>812103 or apex_application.g_flow_id is null
+  if apex_application.g_flow_id<>c_application_id or apex_application.g_flow_id is null
      or apex_application.g_instance is null or apex_application.g_instance=0
      or l_actor is null or l_actor in ('NOBODY','ANONYMOUS','APEX_PUBLIC_USER') then
    raise_application_error(-20400,'An authenticated application context is required.');
@@ -1745,7 +1747,7 @@ The reusable action declares evidence/root/policy/trust/origin/required inputs a
 
 ## Consume an authenticated hosted result from the CLI
 
-This fixed integration example checks actual run46693666349. The candidate commit comes from the independently recorded PR3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
+This fixed integration example checks actual run 46693666349. The candidate commit comes from the independently recorded PR3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
 
 ```bash
 cd "$E21_PROGRESS_ROOT"

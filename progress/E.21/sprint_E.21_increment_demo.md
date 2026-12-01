@@ -1,18 +1,18 @@
 # Sprint E.21 complete increment walkthrough
 
-## Goal and starting state — slides1–8
+## Goal and starting state — slides 1–8
 
 The developer needs to know which native suites a change requires and whether the resulting evidence still describes the source about to merge. PBI-089 delivers one JavaScript CLI/verifier family for E.5 HELLO_ENTRY_API and E.6 SECURE_GREETINGS, plus an actual reusable verifier action. You will create a committed E.6-only input, explain and execute it, inspect native inventory, demonstrate incomplete evidence refusal, run both APIs together, test README reuse versus relevant dependency changes, repeat an E.5-only variation, and inspect authenticated hosted integration/release results. All twenty mandatory criteria remain in the [checklist](sprint_E.21_checklist.md).
 
 Start from this progress checkout and the declared prepared Oracle/APEX/utPLSQL host, with Git/npm/Node on PATH. The sequence creates disposable independent candidate clones and outputs. No retained E.5/E.6 target or historical evidence changes. Hosted jobs instead create fresh Oracle/APEX/utPLSQL from explicit platform inputs. The tested starting policy/controller is060787f9435086d56f0fddafba10aca58d486a81. Actual source, versions and timestamps are in the linked receipts. The native SQLcl path checks its qualified25.4.1 release/build before export or distribution changes.
 
-## Architecture before the user journey — slides5–7
+## Architecture before the user journey — slides 5–7
 
 Git supplies committed candidate/base/merge-base and working-tree state. JavaScript computes approved mappings and complete content identities. The isolated Oracle adapter establishes installed definitions and declared APEX context. Native utPLSQL discovers annotated packages/procedures and executes JUnit reporting. The shared core verifies inventory, outcomes, freshness, cleanup and current dependencies. GitHub/Sigstore authenticates workflow/run identity in a separate publisher job under independent trust. SQLcl PROJECT alone exports/stages/verifies/releases/packages/deploys migrations, with each operation visible in Actions. No model inference runs. Reviewed dependency scope and human assertion/policy review remain explicit.
 
 ## Stage1 — obtain source and prepared-host inputs
 
-Slides9–12 show acquisition, configuration and a committed selective input. The following operating sequence is complete in one named Bash session. It includes all fixture SQL before the first executing command so the reader does not have to assemble hidden SQL from separate records. Optional `code` commands only view files; VS Code must provide that executable. They are not functional test assertions.
+Slides 9–12 show acquisition, configuration and a committed selective input. The following operating sequence is complete in one named Bash session. It includes all fixture SQL before the first executing command so the reader does not have to assemble hidden SQL from separate records. Optional `code` commands only view files; VS Code must provide that executable. They are not functional test assertions.
 
 ## Supported tasks and boundaries
 
@@ -44,10 +44,11 @@ end hello_entry_api;
 /
 create or replace package body hello_entry_api as
   function validation_error(p_text varchar2) return varchar2 is
+    l_text varchar2(32767):=trim(p_text);
   begin
-    if trim(p_text) is null then
+    if l_text is null then
       return 'Entry Text must have some value.';
-    elsif length(trim(p_text)) > 100 then
+    elsif length(l_text) > 100 then
       return 'Entry Text must not exceed 100 characters.';
     end if;
     return null;
@@ -182,9 +183,10 @@ create or replace package body secure_greetings as
   l_country varchar2(2);
   l_message varchar2(200);
   l_count number;
+  c_application_id constant pls_integer:=812103;
  begin
   savepoint greeting_operation;
-  if apex_application.g_flow_id<>812103 or apex_application.g_flow_id is null
+  if apex_application.g_flow_id<>c_application_id or apex_application.g_flow_id is null
      or apex_application.g_instance is null or apex_application.g_instance=0
      or l_actor is null or l_actor in ('NOBODY','ANONYMOUS','APEX_PUBLIC_USER') then
    raise_application_error(-20400,'An authenticated application context is required.');
@@ -1757,7 +1759,7 @@ The reusable action declares evidence/root/policy/trust/origin/required inputs a
 
 ## Stage8 — consume authenticated evidence
 
-This fixed integration example checks actual run46693666349. The candidate commit comes from the independently recorded PR3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
+This fixed integration example checks actual run 46693666349. The candidate commit comes from the independently recorded PR3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
 
 ```bash
 cd "$E21_PROGRESS_ROOT"
@@ -1791,16 +1793,16 @@ Evidence contains synthetic identifiers and nonsecret versions, report hashes, r
 
 ## Stage9 — inspect combined integration and release
 
-PBI-089 AC-16/17/20 requires fresh bulk on actual proposed merges, not a combination of developer passes. Integration PR3 validated candidate23ba703 at run46693666349 and merged normally. E.5 PR1 had a real trimming assertion failure then correction, E.6 PR2 had a real message assertion failure then correction; after E.5 advanced develop, ordinary E.6 merge failed until a new current candidate passed run46699193765. Release PR4 assembles both contributions against main. [Hosted ledger](tests/hosted-ledger.json) records exact immutable base/head/candidate identities and final run46700946640. The final result is still in progress at this draft; use the test record and handover for the verified final disposition.
+PBI-089 AC-16/17/20 requires fresh bulk on actual proposed merges, not a combination of developer passes. Integration PR3 validated candidate 23ba703 at run 46693666349 and merged normally. E.5 PR1 had a real trimming assertion failure then correction, E.6 PR2 had a real message assertion failure then correction; after E.5 advanced develop, ordinary E.6 merge failed until a new current candidate passed run 46699193765. Release PR4 assembles both contributions against main. [Hosted ledger](tests/hosted-ledger.json) records exact immutable base/head/candidate identities and final run 46700946640. The release validation passed its actual proposed merge with all15 native cases, authenticated evidence and native fresh/upgrade/repeat qualification. Final full regression and handover remain in progress.
 
-The GitHub CLI inspections below are read-only. They show actual job/step results and PR source identity rather than initiating another release. Native qualification must pass full15-test checks against packaged fresh/upgrade/repeat targets and retain all40 full synthetic rows. Native SQLcl version/build, source-project commit, archive hashes and cleanup are recorded. No production readiness or browser authentication claim follows from these API tests.
+The GitHub CLI inspections below are read-only. They show actual job/step results and PR source identity rather than initiating another release. Native qualification must pass full 15-test checks against packaged fresh/upgrade/repeat targets and retain all 40 full synthetic rows. Native SQLcl version/build, source-project commit, archive hashes and cleanup are recorded. No production readiness or browser authentication claim follows from these API tests.
 
 ```bash
 gh pr view 4 --repo rstyczynski/APEX_CICD_E.21
 gh run view 46700946640 --repo rstyczynski/APEX_CICD_E.21
 ```
 
-[Gallery](screenshots/index.html) captures01–08 show actual starting, failure, correction/merge and release-start states with captions and source records. Capture02 shows the authenticated blocked merge. Later public Chromium captures cannot show authenticated merge controls. The native window-capture failure and resulting gaps are explicit in the [evidence index](screenshots/evidence-index.md). Screenshots do not replace functional checks.
+[Gallery](screenshots/index.html) captures01–09 show actual starting, failure, correction/merge and release-start and completed native-release states with captions and source records. Capture02 shows the authenticated blocked merge. Later public Chromium captures cannot show authenticated merge controls. The native window-capture failure and resulting gaps are explicit in the [evidence index](screenshots/evidence-index.md). Screenshots do not replace functional checks.
 
 ## Stage10 — failures, recovery and handover
 
@@ -1810,4 +1812,45 @@ The final six ordered gates, native migration results and evidence limits belong
 
 ## Slide map
 
-The canonical paired [PPTX](sprint_E.21_increment_demo.pptx) uses editable Arial explanatory text, Courier commands, native bullets, section dividers and final Q&A. The final slide map is generated from the built presentation and reconciled before handover. No parallel current deck is delivered.
+The canonical paired [PPTX](sprint_E.21_increment_demo.pptx) uses editable Arial explanatory text, Courier commands, native bullets, shared body master, section dividers and final Q&A. All forty final slides were rendered; every slide and each changed slide/ending were visually inspected. Native PowerPoint representative views and a disposable shared-master editing test are separately documented in the [handover](sprint_E.21_handover.md#presentation-inspection). No parallel current deck is delivered.
+
+1. apxTest for E.5 and E.6.
+2. Agenda.
+3. Goal and native responsibilities.
+4. One verifier serves local and hosted validation.
+5. Native technologies retain their responsibilities.
+6. Approved policy and OIDC identity bind acceptance.
+7. Qualified tools and declared test scope.
+8. Developer and senior-developer journey.
+9. Prepare source before running apxTest.
+10. Configure the prepared-host fixture transport.
+11. Commit the actual E.6 selection input.
+12. Explain an E.6-only committed change.
+13. E.6 executes nine native assertions.
+14. A passing single test cannot approve its suite.
+15. Bulk discovers both complete native suites.
+16. README reuse and relevant-change refusal.
+17. Start an independent E.5-only local variation.
+18. E.5 executes six native assertions.
+19. Developers can request the same hosted validation.
+20. A real assertion failure blocks the E.5 PR.
+21. Hosted bulk and the shared action succeed.
+22. Changed integration bases require fresh validation.
+23. Release validates the actual proposed merge.
+24. The actual release workflow passes all three jobs.
+25. SQLcl PROJECT owns release operations.
+26. Fresh installation, upgrade and repeat retain data.
+27. Failures, repairs and limits.
+28. Fixture creation needed a declared sequence grant.
+29. Annotation grouping hid native test packages.
+30. APEX session cleanup uses the fixture identity.
+31. The XML dependency pin failed its security audit.
+32. Native OIDC replaces the initial signing secret.
+33. A stale GitHub merge ref triggered policy rejection.
+34. The native host lacked the optional rg executable.
+35. Verification and handover.
+36. Each test layer establishes a different result.
+37. Six ordered quality gates.
+38. Navigate screenshots and actual conversation records.
+39. Assigned outcomes and remaining boundaries.
+40. Q&A.

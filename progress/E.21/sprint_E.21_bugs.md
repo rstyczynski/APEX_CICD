@@ -22,7 +22,7 @@ PBI-089, fixed. Native qualification46686243704 stopped on missing rg before com
 
 ## BUG-6 — Static publisher credential boundary
 
-PBI-089 AC-14, fixed by replacing the design. The initial Ed25519 repository secret was unsuitable as an independent publisher root because candidate workflow access could expose signing capability. It was removed, and the static trust file is retained as retired history. Native GitHub OIDC artifact attestations now establish allowed workflow/run identity. The actual contracts run46696444785 creates a valid wrong-workflow certificate and proves both CLI and action reject it. This is a trust-design correction, not an observed credential leak.
+PBI-089 AC-14, fixed by replacing the design. The initial Ed25519 repository secret was unsuitable as an independent publisher root because candidate workflow access could expose signing capability. It was removed, and the static trust file is retained as retired history. Native GitHub OIDC artifact attestations now establish allowed workflow/run identity. The actual contracts run 46696444785 creates a valid wrong-workflow certificate and proves both CLI and action reject it. This is a trust-design correction, not an observed credential leak.
 
 ## BUG-7 — Stale proposed-merge ref
 

@@ -101,13 +101,13 @@
         {
           "type": "Tlog",
           "uri": "https://rekor.sigstore.dev",
-          "timestamp": "2026-12-01T17:13:24Z"
+          "timestamp": "2026-12-01T18:13:24+01:00"
         }
       ],
       "verifiedIdentity": {
         "subjectAlternativeName": {
           "subjectAlternativeName": "",
-          "regexp": "^https://github\\.com/rstyczynski/APEX_CICD_E\\.21/\\.github/workflows/testing\\.yml(@(refs/.*|[0-9a-fA-F]+))?$"
+          "regexp": "^https://github.com/rstyczynski/APEX_CICD_E.21/.github/workflows/testing.yml"
         },
         "issuer": {
           "issuer": "",

@@ -1,0 +1,20 @@
+{
+  "operator": "uid=1000(podman) gid=1000(podman) groups=1000(podman)",
+  "client_certificate_sha256": "sha256 Fingerprint=19:8E:5D:B5:BC:84:10:7F:87:CA:8B:E8:61:A8:6E:FB:F7:8D:35:87:F0:3A:F7:FE:E4:5E:7C:DD:FD:99:02:D1",
+  "source_sha256": {
+    "isolated_execution.py": "defda5eebaefa2ce95a351901072e72cb4c83c7e74ae757add2f4eea0935ed33",
+    "reproducible_delivery.py": "4981e97cfb0552487724c19c5c7f4030b560ea4c078eeef03c890fd36d7296b9"
+  },
+  "source_base_revision": "78018eea7e5fccdbdff82b4be80155d9a432382c",
+  "selected_source_snapshot": "d5a561f3823def106f87f6fa736b026d2421a296",
+  "image": "quay.io/podman/stable@sha256:4a53c9400861c466b5c0f8e36eadd93cb644c8234ec4507bc9d40924e34a45ff",
+  "authentication": "fresh ephemeral CA/server/client keys; absent-client TLS handshake rejected",
+  "isolation": "no host mounts or runtime socket; distinct HOME, uid, source repo, engine and image store",
+  "command": "python3 /home/podman/source/scripts/reproducible_delivery.py --connection second-operator --output /home/podman/result.json",
+  "empty_before": true,
+  "empty_after": true,
+  "private_access_removed_on_cleanup": "outer container and tmpfs must be removed by provisioning controller",
+  "resource_limit_boundary": "Nested runtime cgroups disabled: requested CPU/memory/PID limits are not qualified; candidate shell, credential and filesystem checks unchanged",
+  "scope": "technical second operator only; no claim of another human, host or full APEX/SQLcl delivery",
+  "cleanup_verified": true
+}

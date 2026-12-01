@@ -1,0 +1,2 @@
+REJECT: Cleanup incomplete; Native execution failed
+Rerun: apxTest run --all --out <external-output-directory>

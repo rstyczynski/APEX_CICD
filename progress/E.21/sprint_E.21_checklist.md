@@ -10,7 +10,7 @@ Mandatory source: PBI-089 criterion 1. Status: VERIFIED within stated test scope
 
 ## AC-02: Developer sequence and committed identity
 
-Mandatory source: PBI-089 criterion 2. Status: IN PROGRESS. Native qualification exposes export, commit, apxTest run/verify, stage and PROJECT verify in order. Real local matrix accepts later README commit and rejects relevant changes. The utility performs no Git/application writes. Final release qualification is still pending. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
+Mandatory source: PBI-089 criterion 2. Status: VERIFIED within stated test scope. Native qualification exposes export, commit, apxTest run/verify, stage and PROJECT verify in order. Real local matrix accepts later README commit and rejects relevant changes. The utility performs no Git/application writes. Final release run 46700946640 passed, including actual committed exported-source testing before native staging. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
 
 ## AC-03: Immutable change baseline
 
@@ -66,23 +66,23 @@ Mandatory source: PBI-089 criterion 15. Status: VERIFIED within stated test scop
 
 ## AC-16: Current integration and release gates
 
-Mandatory source: PBI-089 criterion 16. Status: IN PROGRESS. Integration proposed merge runs all15 independent of selective feedback. Actual assertion failures prevent Testing, strict protections include admins, and changed-base ordinary merge is refused. Senior summary is in handover/PR records. Final release is pending. [Primary evidence](tests/hosted-ledger.json).
+Mandatory source: PBI-089 criterion 16. Status: VERIFIED within stated test scope. Integration proposed merge runs all 15 independent of selective feedback. Actual assertion failures prevent Testing, strict protections include admins, and changed-base ordinary merge is refused. Senior summary is in handover/PR records. Final release candidate 87b5722 passed its own fresh full-suite and native qualification run 46700946640. [Primary evidence](tests/hosted-ledger.json).
 
 ## AC-17: Native packaged migration qualification
 
-Mandatory source: PBI-089 criterion 17. Status: IN PROGRESS. Native pilot46689778173 qualified actual export/stage/verify/release/package/deploy and full tests against fresh/upgrade/repeat with retained rows. Final release-bound qualification is pending and cannot be replaced by the pilot. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
+Mandatory source: PBI-089 criterion 17. Status: VERIFIED within stated test scope. Native pilot46689778173 qualified actual export/stage/verify/release/package/deploy and full tests against fresh/upgrade/repeat with retained rows. Final release-bound run 46700946640 separately passed all native phases; [retained rows](tests/native-release/retained-after-final-tests.txt) and native phase manifests are authoritative for that candidate. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
 
 ## AC-18: E6 behavioral and refusal demonstration
 
-Mandatory source: PBI-089 criterion 18. Status: IN PROGRESS. Nine native cases cover expected pair/message/country/actor, invalid input, missing/wrong-app/mismatched/denied context, original-row duplicate preservation, second-write rollback preserving earlier work, and caller rollback. Real freshness/cleanup/tamper/inventory negatives plus native unauthorized publisher trial complete refusal coverage; release remains pending. [Primary evidence](tests/authenticated-integration/e6-junit.xml).
+Mandatory source: PBI-089 criterion 18. Status: VERIFIED within stated test scope. Nine native cases cover expected pair/message/country/actor, invalid input, missing/wrong-app/mismatched/denied context, original-row duplicate preservation, second-write rollback preserving earlier work, and caller rollback. Real freshness/cleanup/tamper/inventory negatives plus native unauthorized publisher trial complete refusal coverage; final release run 46700946640 separately passed. [Primary evidence](tests/authenticated-integration/e6-junit.xml).
 
 ## AC-19: Reusable action and manual access
 
-Mandatory source: PBI-089 criterion 19. Status: VERIFIED within stated test scope. Actual visible verifier-action steps run in PR and manual workflows. Contracts run46696444785 establishes five CLI/action equivalent decisions, including four refusals. Manual selective E5/E6 and bulk resolve exact source identities. Sequencing stays native Actions. [Primary evidence](../../sprint-work/E.21/.github/workflows/contracts.yml).
+Mandatory source: PBI-089 criterion 19. Status: VERIFIED within stated test scope. Actual visible verifier-action steps run in PR and manual workflows. Contracts run 46696444785 establishes five CLI/action equivalent decisions, including four refusals. Manual selective E5/E6 and bulk resolve exact source identities. Sequencing stays native Actions. [Primary evidence](../../sprint-work/E.21/.github/workflows/contracts.yml).
 
 ## AC-20: E5/E6 selective and bulk matrix
 
-Mandatory source: PBI-089 criterion 20. Status: IN PROGRESS. Native CLI matrix and hosted ledger retain genuine failing assertions for each API, corrections, E5-only/E6-only feedback/manual runs and mandatory combined integration. E5 six cases cover trim/blank/100/overlength/active/preservation. Final release candidate remains pending. [Primary evidence](tests/hosted-ledger.json).
+Mandatory source: PBI-089 criterion 20. Status: VERIFIED within stated test scope. Native CLI matrix and hosted ledger retain genuine failing assertions for each API, corrections, E5-only/E6-only feedback/manual runs and mandatory combined integration. E5 six cases cover trim/blank/100/overlength/active/preservation. Final release candidate 87b5722 passed full native inventory and packaged-migration qualification. [Primary evidence](tests/hosted-ledger.json).
 
 ## Implementation choices, distinct from acceptance requirements
 
@@ -90,4 +90,6 @@ The particular JSON schema, six/nine reviewed inventory floors, two supported No
 
 ## Additional delivery requirements
 
-Six final gates: A1/A2 pass after native-auth change; A3 and final full B1/B2/B3 await the release receipt. Earlier full regression30/30 remains attributable to its recorded source. Screenshots01–05 are actual captures; native Chrome/Safari window capture became unavailable (cgWindowNotFound), so isolated hosted Chromium captures supplement the preserved authenticated failure screen. Gallery01–02 was rendered and navigation exercised in real browser; updated final gallery awaits repeat. Chat archive uses supported native thread/read plus persisted actual records, with explicit accessible range/truncation/lag and privacy redactions. Full SQL manual rehearsal passed; live walkthrough, deck inspection, final links/audits, publication and closure remain in progress. No complete chat-history export is claimed.
+All six final gates pass: new-code 1/1/1 manifest entries and full regression 20/22/30, with zero failed entries and no waived mandatory assertion. Actual native release candidate 87b5722 passes all fifteen tests, fresh installation, upgrade and repeat, with all forty complete retained rows. The normal protected release merge is e914c5a. [Selected gate receipts](tests/selected-gates.json) and [test record](sprint_E.21_tests.md) identify exact applicability.
+
+Screenshots preserve real starting/failure/recovery/release states and native PowerPoint review. Chrome/Safari window-capture gaps are explicitly recorded; actual hosted Chromium supplies supported public UI observations and offline gallery verification. The archive uses supported native thread/read plus accessible persisted tool records, with timestamped matching readable views and exact coverage, truncation, lag and redactions. It is not claimed complete. The full SQL manual rehearsal and actual live CLI demonstration passed. Final handover quality and lifecycle/publication evidence are owned by the [handover](sprint_E.21_handover.md), [documentation audit](sprint_E.21_documentation_audit.md) and closure record.

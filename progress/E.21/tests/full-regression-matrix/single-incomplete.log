@@ -1,0 +1,2 @@
+REJECT: Partial native selector cannot satisfy required suite e6; e6: Discovered/executed inventory mismatch
+Rerun: apxTest run --all --out <external-output-directory>

@@ -1,0 +1,10 @@
+{
+  "dedicatedRepository": "rstyczynski/APEX_CICD_E.21",
+  "source": "594eaabae947fd07616c7de9f08463824ba5b560",
+  "candidate": "87b57229409b4234a54c61c39ce3c8eac4b5b709",
+  "mergedMain": "e914c5a2be19b1de260d6de3a7414f2f6b459634",
+  "files": 36,
+  "identicalGitTrees": true,
+  "bytesAndExecutableModesVerified": true,
+  "method": "Compared immutable assembled develop and actual normal main merge with native Git; compared every tracked blob byte and executable mode with progress mirror"
+}

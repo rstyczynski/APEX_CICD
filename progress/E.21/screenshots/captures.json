@@ -70,5 +70,68 @@
     "outcome": "Actual release run46700946640 is in progress. Native candidate execution has started; native release qualification and Testing have not passed at this capture.",
     "requirements": "PBI-089 AC-16, AC-17, AC-20",
     "evidence": "../tests/ui-release-start/observations.json"
+  },
+  {
+    "file": "09-release-native-and-testing-success.png",
+    "title": "Release native qualification and Testing succeed",
+    "scenario": "Release outcome, 17:32 UTC",
+    "caption": "Actual 1600 \u00d7 1000 public Chromium viewport from hosted browser run46704227520, opened after release validation completed.",
+    "outcome": "Run46700946640 shows native candidate, native release qualification and Testing successful. The visible overall duration is16m33s; this is one complete hosted workflow, not an isolated performance benchmark.",
+    "requirements": "PBI-089 AC-14, AC-16, AC-17 and AC-20",
+    "evidence": "../tests/release-run.json"
+  },
+  {
+    "file": "10-powerpoint-draft-cover.png",
+    "title": "Native PowerPoint opens the 40-slide deck",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "The canonical revision-4 draft opens in Microsoft PowerPoint without a repair prompt. Cover text is unchanged in the final deck.",
+    "outcome": "Native opening and readable cover observed; this capture does not establish review of all slides.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "11-powerpoint-shared-master-slide4.png",
+    "title": "Shared master edit appears on slide 4",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "In a disposable copy, the existing body-master slide-number field was changed to CHECK through native Slide Master controls.",
+    "outcome": "Slide 4 inherits the test-only CHECK label. It wraps in the narrow slide-number frame; this injected label is absent from the delivered deck.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "12-powerpoint-shared-master-slide5.png",
+    "title": "The same master edit appears on slide 5",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "After leaving Slide Master, the second body slide is selected in the same disposable copy.",
+    "outcome": "Slide 5 inherits the same test-only CHECK label, establishing native shared-master editability and inheritance across two slides.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "13-powerpoint-corrected-architecture.png",
+    "title": "Corrected architecture is readable in PowerPoint",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "Revision 5 is opened in native PowerPoint after splitting the SQLcl responsibility label onto two lines.",
+    "outcome": "All four responsibility rows, descriptions and page number are visible without overlap.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "14-powerpoint-native-command-listing.png",
+    "title": "Native SQLcl command listing in PowerPoint",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "The actual revision-5 slide 25 shows the SQLcl commands used by the native workflow.",
+    "outcome": "Export, stage, verify, release and gen-artifact options are legible in Courier. Final revision shortens the title to add right margin; command text remains identical.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "15-powerpoint-native-closing.png",
+    "title": "Native closing slide in PowerPoint",
+    "scenario": "Native PowerPoint handover review, 18:50\u201319:20 Warsaw",
+    "caption": "The final Q&A slide is selected in the actual 40-slide revision-5 deck.",
+    "outcome": "Closing text and inherited slide number 40 are readable. The deck is closed without saving native-app changes.",
+    "requirements": "Product Owner screenshot and handover instructions; local P9",
+    "evidence": "../tests/deck-validation/native-powerpoint.json"
   }
 ]

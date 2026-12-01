@@ -1,0 +1,38 @@
+{
+  "A1_smoke": {
+    "log": "test_run_A1_smoke_release_20261201_172937.log",
+    "exit": 0,
+    "entries": 1,
+    "failed": 0
+  },
+  "A2_unit": {
+    "log": "test_run_A2_unit_release_20261201_172946.log",
+    "exit": 0,
+    "entries": 1,
+    "failed": 0
+  },
+  "A3_integration": {
+    "log": "test_run_A3_integration_release_20261201_173221.log",
+    "exit": 0,
+    "entries": 1,
+    "failed": 0
+  },
+  "B1_smoke": {
+    "log": "test_run_B1_smoke_release_20261201_173425.log",
+    "exit": 0,
+    "entries": 20,
+    "failed": 0
+  },
+  "B2_unit": {
+    "log": "test_run_B2_unit_release_20261201_173443.log",
+    "exit": 0,
+    "entries": 22,
+    "failed": 0
+  },
+  "B3_integration": {
+    "log": "test_run_B3_integration_release_20261201_173608.log",
+    "exit": 0,
+    "entries": 30,
+    "failed": 0
+  }
+}

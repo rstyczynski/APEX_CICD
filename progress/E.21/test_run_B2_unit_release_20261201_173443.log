@@ -1,0 +1,143 @@
+Command: bash tests/run.sh --unit
+RUN unit:test_greeting.sh:test_UT1_composition
+
+PASS UT-1: defaults, trim, Unicode, prefixes, explicit selections, invalid/default deactivation rejection and 261-character boundary. Fixtures rolled back.
+
+
+PASS test_UT1_composition
+RUN unit:test_greeting.sh:test_UT2_history
+
+PASS UT-2: changed settings affect new greetings; all original snapshot fields preserved; update/delete denied. Fixtures rolled back.
+
+
+PASS test_UT2_history
+RUN unit:test_backend.sh:test_UT1_backend_runtime
+PASS real utPLSQL suite
+PASS test_UT1_backend_runtime
+RUN unit:test_contracts.sh:test_UT1_component_contracts
+PASS 3 real utPLSQL consumers
+PASS test_UT1_component_contracts
+RUN unit:test_candidate.sh:test_candidate_policy
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+PASS test_candidate_policy
+RUN unit:test_review.sh:test_review_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+PASS test_review_policy
+RUN unit:test_execution.sh:test_execution_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+PASS test_execution_policy
+RUN unit:test_reproducibility.sh:test_reproducibility_policy
+PASS wrong version, corrupt cache, valid cache and nearest-rank statistics
+PASS default and explicit connection selection
+PASS test_reproducibility_policy
+RUN unit:test_foundation.sh:test_foundation_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_foundation_unit
+RUN unit:test_runner.sh:test_runner_final_record
+PASS actual runner final record with/without newline and manifest protected from stdin-draining child
+PASS test_runner_final_record
+RUN unit:test_regression_boundary.sh:test_regression_private_boundary
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.066s
+
+OK
+PASS test_regression_private_boundary
+RUN unit:test_runner.sh:test_private_sql_binding
+PASS invalid descriptors rejected before credential access; private profile keeps pinned tool path
+PASS test_private_sql_binding
+RUN unit:test_foundation.sh:test_bridge_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_bridge_unit
+RUN unit:test_foundation.sh:test_windows_unit
+PASS synthetic route validation only
+PASS test_windows_unit
+RUN unit:test_hosted.sh:test_hosted_input
+PASS bounded SQL input contract; no Oracle execution claimed
+PASS test_hosted_input
+RUN unit:test_hosted.sh:test_hosted_receipt
+PASS receipt binding contract only; actual GitHub/Oracle evidence is separate
+PASS test_hosted_receipt
+RUN unit:test_native_provenance.sh:test_native_guard
+PASS provenance, measured tool/metadata and native-output checks; no Oracle mutation claimed
+PASS test_native_guard
+RUN unit:test_clean_host.sh:test_clean_host_receipt
+PASS synthetic reader contracts: missing, stale, failed access, lost data and substituted archive rejected; no platform behavior claimed
+PASS test_clean_host_receipt
+RUN unit:test_pipeline_capacity.sh:test_pipeline_capacity_arithmetic
+PASS synthetic arithmetic and failed-run refusal; no performance claim
+PASS test_pipeline_capacity_arithmetic
+RUN unit:test_javascript_actions.sh:test_javascript_actions_contracts
+✔ tool requires log and matching native metadata (2.939583ms)
+✔ output rejects error signatures and empty/missing files (5.605042ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.713334ms)
+✔ candidate binds open PR and valid source identities (2.84325ms)
+✔ trusted review binds exact sole candidate file and decision (4.404ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.693792
+PASS test_javascript_actions_contracts
+RUN unit:test_pipeline.sh:test_E20_UT_evidence_contract
+PASS valid synthetic evidence plus seven explicit refusal contracts; no Oracle claim
+PASS test_E20_UT_evidence_contract
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (782.526167ms)
+✔ reject scoped modified (583.333458ms)
+✔ reject scoped staged (552.067958ms)
+✔ reject scoped new (553.7935ms)
+✔ reject scoped deleted (557.579375ms)
+✔ reject scoped renamed (582.898375ms)
+✔ reject scoped mode (581.65475ms)
+✔ refuse report (576.42925ms)
+✔ refuse partial (563.915916ms)
+✔ refuse missing (633.3785ms)
+✔ refuse disabled (570.00175ms)
+✔ refuse failed (543.702125ms)
+✔ refuse cleanup (563.353625ms)
+✔ refuse dbmatch (586.116416ms)
+✔ refuse freshness (579.20775ms)
+✔ refuse reduced (577.068084ms)
+✔ refuse cancelled (569.406333ms)
+✔ native XML outcomes and zero inventory (0.432625ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (834.987917ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (575.377875ms)
+✔ Git-ignore conflict with dependency refuses (637.069792ms)
+✔ same CLI and action decision with mocked provider: valid (1373.210375ms)
+✔ same CLI and action decision with mocked provider: stale (1290.526ms)
+✔ same CLI and action decision with mocked provider: tampered (1161.235459ms)
+✔ same CLI and action decision with mocked provider: incomplete (1239.912167ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1192.478208ms)
+✔ renames report deletion and addition under immutable baseline (619.292292ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18964.054875
+PASS test_apxtest_contract
+Tests: 22; failed: 0
+
+Gate process exit: 0

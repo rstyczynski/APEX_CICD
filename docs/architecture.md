@@ -458,4 +458,4 @@ The [E.20 accepted design](../progress/E.20/sprint_E.20_design.md) tests three i
 
 ## E.21 apxTest elaboration
 
-The [E.21 design](../progress/E.21/sprint_E.21_design.md) adds narrow JavaScript selection/evidence glue around native Git, utPLSQL, SQLcl PROJECT and visible Actions steps. The [implementation record](../progress/E.21/sprint_E.21_implementation.md) distinguishes verified Oracle/hosted behavior from final release qualification and handover.
+The [E.21 design](../progress/E.21/sprint_E.21_design.md) adds narrow JavaScript selection/evidence glue around native Git, utPLSQL, SQLcl PROJECT and visible Actions steps. The [implementation record](../progress/E.21/sprint_E.21_implementation.md) records verified Oracle/hosted behavior and native release qualification, with handover/lifecycle disposition tracked separately.

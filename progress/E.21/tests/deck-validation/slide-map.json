@@ -1,0 +1,162 @@
+[
+  {
+    "slide": 1,
+    "title": "apxTest for E.5 and E.6"
+  },
+  {
+    "slide": 2,
+    "title": "Agenda"
+  },
+  {
+    "slide": 3,
+    "title": "Goal and native responsibilities"
+  },
+  {
+    "slide": 4,
+    "title": "One verifier serves local and hosted validation"
+  },
+  {
+    "slide": 5,
+    "title": "Native technologies retain their responsibilities"
+  },
+  {
+    "slide": 6,
+    "title": "Approved policy and OIDC identity bind acceptance"
+  },
+  {
+    "slide": 7,
+    "title": "Qualified tools and declared test scope"
+  },
+  {
+    "slide": 8,
+    "title": "Developer and senior-developer journey"
+  },
+  {
+    "slide": 9,
+    "title": "Prepare source before running apxTest"
+  },
+  {
+    "slide": 10,
+    "title": "Configure the prepared-host fixture transport"
+  },
+  {
+    "slide": 11,
+    "title": "Commit the actual E.6 selection input"
+  },
+  {
+    "slide": 12,
+    "title": "Explain an E.6-only committed change"
+  },
+  {
+    "slide": 13,
+    "title": "E.6 executes nine native assertions"
+  },
+  {
+    "slide": 14,
+    "title": "A passing single test cannot approve its suite"
+  },
+  {
+    "slide": 15,
+    "title": "Bulk discovers both complete native suites"
+  },
+  {
+    "slide": 16,
+    "title": "README reuse and relevant-change refusal"
+  },
+  {
+    "slide": 17,
+    "title": "Start an independent E.5-only local variation"
+  },
+  {
+    "slide": 18,
+    "title": "E.5 executes six native assertions"
+  },
+  {
+    "slide": 19,
+    "title": "Developers can request the same hosted validation"
+  },
+  {
+    "slide": 20,
+    "title": "A real assertion failure blocks the E.5 PR"
+  },
+  {
+    "slide": 21,
+    "title": "Hosted bulk and the shared action succeed"
+  },
+  {
+    "slide": 22,
+    "title": "Changed integration bases require fresh validation"
+  },
+  {
+    "slide": 23,
+    "title": "Release validates the actual proposed merge"
+  },
+  {
+    "slide": 24,
+    "title": "The actual release workflow passes all three jobs"
+  },
+  {
+    "slide": 25,
+    "title": "SQLcl PROJECT owns release operations"
+  },
+  {
+    "slide": 26,
+    "title": "Fresh installation, upgrade and repeat retain data"
+  },
+  {
+    "slide": 27,
+    "title": "Failures, repairs and limits"
+  },
+  {
+    "slide": 28,
+    "title": "Fixture creation needed a declared sequence grant"
+  },
+  {
+    "slide": 29,
+    "title": "Annotation grouping hid native test packages"
+  },
+  {
+    "slide": 30,
+    "title": "APEX session cleanup uses the fixture identity"
+  },
+  {
+    "slide": 31,
+    "title": "The XML dependency pin failed its security audit"
+  },
+  {
+    "slide": 32,
+    "title": "Native OIDC replaces the initial signing secret"
+  },
+  {
+    "slide": 33,
+    "title": "A stale GitHub merge ref triggered policy rejection"
+  },
+  {
+    "slide": 34,
+    "title": "The native host lacked the optional rg executable"
+  },
+  {
+    "slide": 35,
+    "title": "Verification and handover"
+  },
+  {
+    "slide": 36,
+    "title": "Each test layer establishes a different result"
+  },
+  {
+    "slide": 37,
+    "title": "Six ordered quality gates"
+  },
+  {
+    "slide": 38,
+    "title": "Navigate screenshots and actual conversation records"
+  },
+  {
+    "slide": 39,
+    "title": "Assigned outcomes and remaining boundaries"
+  },
+  {
+    "slide": 40,
+    "title": "Q&A"
+  }
+]

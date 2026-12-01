@@ -1,0 +1,2 @@
+REJECT: e5: Approved inventory reduced: E5_TEST.TEST_ENTRY_PRESERVATION.PRESERVES_SENTINEL
+Rerun: apxTest run --all --out <external-output-directory>

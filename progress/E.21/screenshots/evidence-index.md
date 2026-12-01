@@ -39,3 +39,43 @@ Each full-resolution capture was inspected directly. Slides use deterministic cr
 ## Capture limitations
 
 Some intermediate native test actions and recovery clicks lack application-window screenshots because the native host could no longer resolve the target window. Their actual native reports, GitHub run metadata and ordinary merge refusals remain functional evidence. Later merged-PR captures record later public states only. The starting release UI also contains a service notice about a future public pull_request_target policy change; it is not a failed test or evidence of future execution permission. Current execution receipts establish current behavior, and future platform execution policy must be checked before later replay.
+
+## 09: Release native qualification and Testing succeed
+
+[Actual full viewport](09-release-native-and-testing-success.png) from browser run46704227520 shows all three jobs green for release run46700946640 after completion. Applicable AC-14/16/17/20. [Observation metadata](../tests/ui-release-success/observations.json), [native evidence](../tests/authenticated-release/evidence.json) and [retained rows](../tests/native-release/retained-after-final-tests.txt) distinguish visible workflow status from functional proof. The actual workflow duration16m33s includes setup and multiple jobs and is not an isolated benchmark. [Slide crop](09-release-slide-crop.png) enlarges status and all three job names without altering content.
+
+## Nine-capture offline gallery verification (before native PowerPoint review)
+
+Actual hosted browser run46705014127 at companion source1d21d8f renders the then-current nine-capture gallery from identical HTML bytes. All images decode and real Next/Previous/Full resolution navigation succeeds. [Overview](validation-final/gallery-overview.png), [Next interaction](validation-final/gallery-next.png), [Full-resolution opening](validation-final/gallery-full-resolution.png), [actual browser observations](validation-final/observations.json) and [HTML identity receipt](../tests/gallery-verification.json) preserve the checks. Final local link/anchor validation separately checks every image/evidence destination in the progress checkout.
+
+## Native PowerPoint observations
+
+Direct application-window capture subsequently worked for Microsoft PowerPoint. This does not resolve the earlier Chrome/Safari window-capture gaps. No unrelated home/recent-file views are included. The [native review receipt](../tests/deck-validation/native-powerpoint.json) separates representative native rendering from the complete artifact-render review.
+
+### Native PowerPoint opens the 40-slide deck
+
+[Full-resolution capture](10-powerpoint-draft-cover.png). The canonical revision-4 draft opens in Microsoft PowerPoint without a repair prompt. Cover text is unchanged in the final deck. Observed: Native opening and readable cover observed; this capture does not establish review of all slides. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+### Shared master edit appears on slide 4
+
+[Full-resolution capture](11-powerpoint-shared-master-slide4.png). In a disposable copy, the existing body-master slide-number field was changed to CHECK through native Slide Master controls. Observed: Slide 4 inherits the test-only CHECK label. It wraps in the narrow slide-number frame; this injected label is absent from the delivered deck. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+### The same master edit appears on slide 5
+
+[Full-resolution capture](12-powerpoint-shared-master-slide5.png). After leaving Slide Master, the second body slide is selected in the same disposable copy. Observed: Slide 5 inherits the same test-only CHECK label, establishing native shared-master editability and inheritance across two slides. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+### Corrected architecture is readable in PowerPoint
+
+[Full-resolution capture](13-powerpoint-corrected-architecture.png). Revision 5 is opened in native PowerPoint after splitting the SQLcl responsibility label onto two lines. Observed: All four responsibility rows, descriptions and page number are visible without overlap. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+### Native SQLcl command listing in PowerPoint
+
+[Full-resolution capture](14-powerpoint-native-command-listing.png). The actual revision-5 slide 25 shows the SQLcl commands used by the native workflow. Observed: Export, stage, verify, release and gen-artifact options are legible in Courier. Final revision shortens the title to add right margin; command text remains identical. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+### Native closing slide in PowerPoint
+
+[Full-resolution capture](15-powerpoint-native-closing.png). The final Q&A slide is selected in the actual 40-slide revision-5 deck. Observed: Closing text and inherited slide number 40 are readable. The deck is closed without saving native-app changes. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+## Final fifteen-capture gallery verification
+
+Actual hosted browser run46711711516 passes at companion source b445fc9. The offline HTML is byte-identical to this checkout and all fifteen captures decode. Real Next/Previous/Full resolution interactions pass. [Overview](validation-handover/gallery-overview.png), [Next](validation-handover/gallery-next.png), [Full-resolution opening](validation-handover/gallery-full-resolution.png), [observations](validation-handover/observations.json) and [identity receipt](../tests/gallery-verification.json) preserve the final repeat. Authored local links/anchors are checked independently; validation captures are supporting evidence rather than recursively added gallery entries.

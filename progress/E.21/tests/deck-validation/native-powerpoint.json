@@ -1,0 +1,27 @@
+{
+  "application": "Microsoft PowerPoint for Mac",
+  "method": "Supported CUA native accessibility actions and direct application-window screenshots",
+  "slides": 40,
+  "opening": "No repair prompt",
+  "canonicalUnchangedByNativeOpening": true,
+  "revision5Sha256": "56e7704f3ab26692e94001d573729b410d49681da38c6048a0c4fc1613e36131",
+  "nativeReviewed": [
+    1,
+    5,
+    25,
+    40
+  ],
+  "sharedMasterTest": {
+    "scope": "Disposable copy only; original canonical never edited",
+    "edited": "Existing native slide-number master field",
+    "value": "CHECK",
+    "inheritedOn": [
+      4,
+      5
+    ],
+    "savedCopyMasterParts": [
+      "ppt/slideMasters/slideMaster2.xml"
+    ]
+  },
+  "limits": "All slides individually artifact-rendered and inspected; native application review is representative, not all forty. CHECK intentionally wraps in its narrow test-only field. Revision 6 shortens slide 25 title and updates closure/capture wording; changed slides are rendered and checked separately."
+}
