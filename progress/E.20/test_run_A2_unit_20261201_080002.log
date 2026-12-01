@@ -1,0 +1,7 @@
+Command: bash tests/run.sh --unit --new-only progress/E.20/new_tests.manifest
+RUN unit:test_pipeline.sh:test_E20_UT_evidence_contract
+PASS valid synthetic evidence plus seven explicit refusal contracts; no Oracle claim
+PASS test_E20_UT_evidence_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0

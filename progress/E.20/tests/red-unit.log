@@ -1,0 +1,4 @@
+RUN unit:test_pipeline.sh:test_E20_UT_evidence_contract
+RED: E.20 feature evidence and reader not implemented
+FAIL test_E20_UT_evidence_contract
+Tests: 1; failed: 1

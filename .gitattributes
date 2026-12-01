@@ -44,3 +44,8 @@ progress/E.18/tests/** whitespace=-blank-at-eol,-blank-at-eof
 progress/E.19/tests/** whitespace=-blank-at-eol,-blank-at-eof
 sprint-work/E.19/application.sql whitespace=-blank-at-eol
 progress/E.19/sprint_E.19_increment_demo.md whitespace=-blank-at-eol
+
+# E.20 preserves exact native output, generated SQL, chat text and replay receipts.
+progress/E.20/tests/** whitespace=-blank-at-eol,-blank-at-eof
+progress/E.20/chat/** whitespace=-blank-at-eol,-blank-at-eof
+progress/E.20/sprint_E.20_increment_demo.md whitespace=-blank-at-eol

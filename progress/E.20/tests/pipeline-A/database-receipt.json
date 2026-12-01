@@ -1,0 +1,11 @@
+{
+  "feature": "A",
+  "source": "2ce34b7d708dc1f9ed8d336bceb5e45b7a78851c",
+  "run": "46602029286",
+  "retained_rows": 3,
+  "changed_tables": [
+    "E20_OWNER.FEATURE_A"
+  ],
+  "observed_note": "A shipped",
+  "apex_browser": false
+}

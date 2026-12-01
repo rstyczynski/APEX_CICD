@@ -1,0 +1,73 @@
+name: Independent feature verification
+run-name: Feature ${{ inputs.feature }} verification
+on:
+  workflow_dispatch:
+    inputs:
+      feature:
+        type: choice
+        options: [A, B, C]
+        required: true
+permissions:
+  contents: read
+jobs:
+  feature:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FEATURE: ${{ inputs.feature }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check declared feature source and native staging contract
+        run: node pipeline.cjs source
+      - name: Start isolated Oracle database
+        run: |
+          docker run -d --name e20 -e ORACLE_RANDOM_PASSWORD=yes --health-cmd healthcheck.sh --health-interval 5s --health-timeout 5s --health-retries 60 gvenzl/oracle-free@sha256:3251b285857ba46166279bcf9d4d00c0628335021bd2d0362dedf8b397e76eb5
+          # shellcheck disable=SC2016
+          timeout 420 bash -c 'until test "$(docker inspect --format="{{.State.Health.Status}}" e20)" = healthy; do sleep 5; done'
+      - name: Apply exact native baseline table migrations and seed retained rows
+        run: |
+          docker cp dist/releases/1.0.0/changes/baseline-build/e20_owner/tables e20:/tmp/baseline
+          docker exec -i e20 sqlplus -s / as sysdba <<'SQL' | tee baseline.log
+          whenever sqlerror exit failure rollback
+          alter session set container=FREEPDB1;
+          create user E20_OWNER no authentication quota unlimited on users;
+          grant create session,create table to E20_OWNER;
+          @/tmp/baseline/feature_a.sql
+          @/tmp/baseline/feature_b.sql
+          @/tmp/baseline/feature_c.sql
+          insert into E20_OWNER.feature_a values(1,'retained A');
+          insert into E20_OWNER.feature_b values(1,'retained B');
+          insert into E20_OWNER.feature_c values(1,'retained C');
+          commit;
+          exit
+          SQL
+          if grep -Eq 'ORA-[0-9]{5}|PLS-[0-9]{5}|SP2-[0-9]+' baseline.log; then exit 1; fi
+      - name: Apply this branch exact native feature migration
+        run: |
+          file=$(find "dist/releases/next/changes/feature-${FEATURE,,}" -name "feature_${FEATURE,,}.sql")
+          test -f "$file"
+          sha256sum "$file" | tee feature-migration.sha256
+          docker cp "$file" e20:/tmp/feature.sql
+          docker exec -i e20 sqlplus -s / as sysdba <<'SQL' | tee migration.log
+          whenever sqlerror exit failure rollback
+          alter session set container=FREEPDB1;
+          @/tmp/feature.sql
+          exit
+          SQL
+          if grep -Eq 'ORA-[0-9]{5}|PLS-[0-9]{5}|SP2-[0-9]+' migration.log; then exit 1; fi
+      - name: Verify executable feature query and untouched tables
+        run: node pipeline.cjs database
+      - name: Preserve attributable pipeline evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: feature-${{ inputs.feature }}-${{ github.run_id }}
+          path: |
+            *.log
+            *.sha256
+            *-receipt.json
+      - name: Clean isolated Oracle execution
+        if: always()
+        run: docker rm -f e20

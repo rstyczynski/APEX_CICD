@@ -1,0 +1,13 @@
+{
+  "author": "B",
+  "feature": "B",
+  "phase": "author",
+  "url": "http://127.0.0.1:8080/ords/e4b/f?p=820202:1",
+  "expected": "Feature B · row 1: retained B · B shipped",
+  "observed": "Feature B · row 1: retained B · B shipped",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "authenticated": true
+}

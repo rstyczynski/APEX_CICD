@@ -1,0 +1,30 @@
+feature	Verify executable feature query and untouched tables	﻿2026-12-01T07:50:06.4430783Z ##[group]Run node pipeline.cjs database
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:06.4431173Z ^[[36;1mnode pipeline.cjs database^[[0m
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:06.4475370Z shell: /usr/bin/bash -e {0}
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:06.4475630Z env:
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:06.4475818Z   FEATURE: B
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:06.4476018Z ##[endgroup]
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0457150Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0458008Z Session altered.
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0458478Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0458611Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0458987Z PL/SQL procedure successfully completed.
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0461716Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0461864Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0490711Z /home/runner/work/APEX_CICD_E.20/APEX_CICD_E.20/pipeline.cjs:6
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0502720Z function must(ok,msg){if(!ok)throw Error(msg);}
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0523149Z                              ^
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0531825Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0536076Z Error: actual Oracle feature verification failed
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0537997Z     at must (/home/runner/work/APEX_CICD_E.20/APEX_CICD_E.20/pipeline.cjs:6:36)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0544786Z     at Object.<anonymous> (/home/runner/work/APEX_CICD_E.20/APEX_CICD_E.20/pipeline.cjs:26:2)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0545970Z     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0546908Z     at Object..js (node:internal/modules/cjs/loader:1913:10)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0547731Z     at Module.load (node:internal/modules/cjs/loader:1505:32)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0548580Z     at Function._load (node:internal/modules/cjs/loader:1309:12)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0549495Z     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0550578Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0551609Z     at node:internal/main/run_main_module:36:49
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0552174Z 
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0552439Z Node.js v22.23.5
+feature	Verify executable feature query and untouched tables	2026-12-01T07:50:07.0564348Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,7 @@
+Command: bash tests/run.sh --smoke --new-only progress/E.20/new_tests.manifest
+RUN smoke:test_pipeline.sh:test_E20_SM_native_feature_contract
+PASS declared table sets, pinned native guard and source/workflow syntax
+PASS test_E20_SM_native_feature_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0

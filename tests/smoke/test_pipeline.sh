@@ -92,3 +92,7 @@ test_E4_SM1_native_artifact() {
   done
   echo 'PASS E4 archive bytes, selected content and native verification transcripts; evidence reader, no target operation'
 }
+
+test_E20_SM_native_feature_contract() {
+  python3 tests/multiple_staging.py smoke
+}

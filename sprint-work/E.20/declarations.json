@@ -1,0 +1,5 @@
+{
+  "A": {"tables": ["E20_OWNER.FEATURE_A"], "application": 820201},
+  "B": {"tables": ["E20_OWNER.FEATURE_B"], "application": 820202},
+  "C": {"tables": ["E20_OWNER.FEATURE_C"], "application": 820203}
+}

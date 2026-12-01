@@ -1,0 +1,127 @@
+
+-----  DISPLAY ARGUMENTS  -----
+
+  BRANCH-NAME:    main
+  DEBUG:          true
+  VERBOSE:        false
+
+-----  END ARGUMENTS -----
+
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+[0;34msource branch: refs/heads/release-ac
+ master branch: refs/heads/main[0m
+
+Stage is Comparing:
+[0;33mOld Branch	refs/heads/main[0m
+[0;32mNew Branch	refs/heads/release-ac[0m
+
+src/database/e20_owner/tables/feature_a.sql -> src/database/e20_owner/tables/feature_a.sql
+src/database/e20_owner/tables/feature_c.sql -> src/database/e20_owner/tables/feature_c.sql
+[0;34m/* Query ALL_OBJECTS: */
+select owner,object_name,subobject_name,object_type, object_id from All_objects     where 1=1
+--- filters ---
+    and (object_name not in ('JAVASCRIPT')) --<-- 
+    and (subobject_name is null) --<-- e.g. SQL_PLAN_ROW_TYPE
+    and (All_objects.owner in ('E20_OWNER')) --<--  object owners
+[0m
+[0;34mElapsed = 0s[0m
+[0;34m/* Query ALL_OBJECTS: */
+select object_id,referenced_object_id,level from public_dependency 
+start with referenced_object_id in (79050,79054)
+CONNECT BY NOCYCLE  PRIOR object_id = referenced_object_id
+[0m
+[0;34mElapsed = 0s[0m
+=============== SORTED OBJECTS =================
+TABLE  E20_OWNER.FEATURE_A
+TABLE  E20_OWNER.FEATURE_C
+
+[0;37m[0m
+[0;37m[0m
+[0;32mStage processing completed, please review and commit your changes to repository[0m
+[0;37m[0m
+[0;33mChanges not staged for commit[0m
+[0;31m	modified: dist/releases/next/release.changelog.xml[0m
+
+[0;33m Untracked files:[0m
+[0;31m	dist/releases/next/changes/release-ac[0m
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+-------- Results Summary ----------
+[0;31mErrors:     0[0m
+[0;33mWarnings:   1[0m
+[0;32mInfo:       14[0m
+---------------------------------
+
+ ------- ----------- -------------------------------------- ---------------------------------- 
+  Level   Group       Test Name                              Message                           
+          Name                                                                                 
+ ------- ----------- -------------------------------------- ---------------------------------- 
+  [0;32mINFO[0m    init        verifyprojectname                      The final project name will be    
+                                                             "e20"                             
+                                                                                               
+  [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+                                                             version:                          
+                                                             There are no differences found.   
+                                                                                               
+  [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+                                                             verified, all staged apps have    
+                                                             an entry in apex changelog.       
+                                                                                               
+  [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+                                                             verified, everything is as        
+                                                             expected.                         
+                                                                                               
+  [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+                                                             contents in dist match the Apex   
+                                                             applications in src, no issues    
+                                                             found.                            
+                                                                                               
+  [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+                                                             generated format: liquibase       
+                                                             All included scripts are          
+                                                             present, not cross-referencing    
+                                                             and readable (17 checked)         
+                                                                                               
+  [0;33mWARN[0m    stage       stagesoftobjectisolationsprintchange   There are no soft objects         
+                                                             present in changes folder,        
+                                                             SoftObjectIsolation value cannot  
+                                                             be verified.                      
+                                                                                               
+  [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+                                                             OK: Code folder is absent.        
+                                                                                               
+  [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+                                                             generated format: liquibase       
+                                                             dist/releases/main.changelog.xml  
+                                                             - There are no duplicate          
+                                                             entries.                          
+                                                             Release Changelogs - There are    
+                                                             no duplicate entries.             
+                                                             Stage Changelogs - There are no   
+                                                             duplicate entries.                
+                                                                                               
+  [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+                                                             no issues.                        
+                                                                                               
+  [0;32mINFO[0m    stage       stagesourcediff                        All modified files are            
+                                                             represented in dist folder        
+                                                             All changes in dist folder are    
+                                                             represented in src folder         
+                                                                                               
+  [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed        
+                                                                                               
+  [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is             
+                                                             successful.                       
+                                                                                               
+  [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of                
+                                                             project.sqlformat.xml file        
+                                                             passed successfully.              
+                                                             Keys and values for               
+                                                             project.sqlformat.xml are all     
+                                                             valid.                            
+                                                                                               
+  [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+                                                             issues.                           
+                                                                                               
+

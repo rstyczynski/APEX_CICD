@@ -1,0 +1,27 @@
+
+-----  DISPLAY ARGUMENTS  -----
+
+  BRANCH-NAME:    main
+  DEBUG:          true
+  VERBOSE:        true
+
+-----  END ARGUMENTS -----
+
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+[0;37m[0m
+[0;37mStarting execution of stage command using the current branch[0m
+[0;34msource branch: refs/heads/feature-a
+ master branch: refs/heads/main[0m
+
+Stage is Comparing:
+[0;33mOld Branch	refs/heads/main[0m
+[0;32mNew Branch	refs/heads/feature-a[0m
+
+[0;32mUpdated change:[0mdist/releases/apex/apex.changelog.xml
+[0;37m[0m
+[0;37mCompleted executing stage command on branch: feature-a[0m
+[0;37m[0m
+[0;32mStage processing completed, please review and commit your changes to repository[0m
+[0;37m[0m
+[0;33m Untracked files:[0m

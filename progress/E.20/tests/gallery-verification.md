@@ -1,0 +1,7 @@
+# Actual offline gallery and archive verification
+
+On 2026-12-01, the browser-tab host returned unavailable. Native Chrome access through CUA worked. The developer opened the actual local gallery in Chrome, inspected the framed selected A result at display size, followed Next to capture-20, followed Previous back to capture-19 and opened the original selected-i-a-result.png. Chrome identified the full-resolution image as 1440 × 900. The actual framed application header/result is legible; original full viewport context remains linked. No server or external gallery asset was used.
+
+The developer then opened actual chat/index.html, followed the first snapshot HTML conversation link and its separate Tool activity link. Chrome displayed the role-based conversation and linked native tool timeline. This establishes real navigation/rendering in Chrome, in addition to the static local-link/escape checks. The accessible-state selection initially exposed unrelated personal browser content; that content is explicitly redacted from versioned chat snapshots. No unrelated browser screenshot is used as sprint evidence. Product screenshots are direct isolated test viewports with blank-login and observed-result captures; entered credentials are excluded.
+
+The archive covers actual accessible records at each snapshot timestamp and excludes future messages and writer-buffer lag. No complete-export claim or simulated `/export` command is made. Later snapshots retain the same readable format and local navigation; final link checks revalidate them.

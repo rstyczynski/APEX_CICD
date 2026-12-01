@@ -1,0 +1,13 @@
+{
+  "author": "I",
+  "feature": "C",
+  "phase": "target-baseline",
+  "url": "http://127.0.0.1:8080/ords/e4i/f?p=820203:1",
+  "expected": "Feature C · row 1: retained C · baseline",
+  "observed": "Feature C · row 1: retained C · baseline",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "authenticated": true
+}

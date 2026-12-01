@@ -1,0 +1,28 @@
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** TABLES ***
+E20_OWNER.FEATURE_A
+E20_OWNER.FEATURE_B
+E20_OWNER.FEATURE_C
+*** APEX_APPLICATIONS ***
+application_id=820201
+application_id=820202
+application_id=820203
+[0;32m-------------------------------
+TABLE                         3
+-------------------------------[0m
+Listed 3 objects
+Elapsed 3 sec
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** APEX_APPLICATIONS ***
+Exporting Workspace E20 - application 820201:E.20 Feature A
+Exporting Workspace E20 - application 820202:E.20 Feature B
+*** TABLES ***
+Exporting Workspace E20 - application 820203:E.20 Feature C
+[0;32m-------------------------------
+APEX_APPLICATION              3
+TABLE                         3
+-------------------------------[0m
+Exported 6 objects
+Elapsed 6 sec

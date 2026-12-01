@@ -663,3 +663,11 @@ Inventory the existing Python support scripts used by delivery workflows and con
 Test: Demonstrate every inventoried in-scope check through its catalogued action in a real GitHub workflow without Python, with passing valid cases, rejected malformed or missing inputs and source, artifact and tool mismatches before target mutation, plus passing applicable acceptance and regression tests and documented scope dispositions.
 
 Status: Proposed
+
+### PBI-088. Verify multiple feature staging with UI and database changes
+
+Extend the E.4 experiment with three developers independently delivering features that each include APEX UI and database changes, so multiple staging is verified with executable database migrations. Declare each developer's exact set of tables before work begins and require pairwise non-overlapping table changes, with each feature independently testable by a pipeline. Verify selected contributions retain their separate native SQLcl staging directories and execute together in one numbered release, while deferred work remains intact. This experiment verifies multiple staging and release assembly; conflict detection and resolution are outside its scope.
+
+Test: Demonstrate three independently staged UI and database features with explicit disjoint table sets and passing pipeline tests for each, then release A/C together with both database migrations and UI behavior verified, B excluded and preserved, existing data retained and repeat deployment safe.
+
+Status: Proposed

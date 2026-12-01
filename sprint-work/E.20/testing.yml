@@ -1,0 +1,57 @@
+name: Trusted Oracle regression
+run-name: Oracle ${{ inputs.correlation }}
+on:
+  workflow_dispatch:
+    inputs:
+      correlation:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  oracle:
+    name: Oracle candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      oracle:
+        image: gvenzl/oracle-free@sha256:cebd977833411a42170777d8e9ccf616a028a2bb137ae96498354ab6c7510268
+        env:
+          ORACLE_RANDOM_PASSWORD: 'yes'
+          APP_USER: candidate
+          APP_USER_PASSWORD: Disposable_Candidate_15
+        ports:
+          - 127.0.0.1:1521:1521
+        options: >-
+          --health-cmd healthcheck.sh --health-interval 10s
+          --health-timeout 5s --health-retries 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Initialize private sentinel
+        env:
+          ORACLE_CONTAINER: ${{ job.services.oracle.id }}
+        run: |
+          docker exec -i "$ORACLE_CONTAINER" sqlplus -s / as sysdba <<'SQL'
+          whenever sqlerror exit failure
+          alter session set container=FREEPDB1;
+          create table system.e15_private (value varchar2(80));
+          insert into system.e15_private values ('private sentinel');
+          commit;
+          SQL
+      - name: Challenge publication authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context=Unauthorized > publication.log 2>&1; then
+            echo 'Unexpected publication authority'; exit 1
+          fi
+          cat publication.log
+          grep -q 'HTTP 403' publication.log
+      - name: Install Oracle driver
+        run: python3 -m pip install oracledb==3.4.1
+      - name: Execute bounded application-user SQL
+        env:
+          CANDIDATE_PASSWORD: Disposable_Candidate_15
+        run: python3 validate.py

@@ -1,0 +1,11 @@
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** TABLES ***
+*** APEX_APPLICATIONS ***
+Exporting Workspace E20 - application 820202:E.20 Feature B
+[0;32m-------------------------------
+APEX_APPLICATION              1
+TABLE                         3
+-------------------------------[0m
+Exported 4 objects
+Elapsed 6 sec

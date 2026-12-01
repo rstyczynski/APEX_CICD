@@ -115,3 +115,7 @@ JS
   grep -q 'Operation completed successfully' progress/E.4/tests/repeat-deploy.log
   echo 'PASS E4 synchronization/repeat receipts and status lifecycle; local evidence reader, no deployment replay'
 }
+
+test_E20_IT_native_selection() {
+  python3 tests/multiple_staging.py integration
+}

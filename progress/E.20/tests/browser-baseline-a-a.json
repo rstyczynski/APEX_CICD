@@ -1,0 +1,13 @@
+{
+  "author": "A",
+  "feature": "A",
+  "phase": "baseline",
+  "url": "http://127.0.0.1:8080/ords/e4a/f?p=820201:1",
+  "expected": "Feature A · row 1: retained A · baseline",
+  "observed": "Feature A · row 1: retained A · baseline",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "authenticated": true
+}

@@ -532,3 +532,16 @@ ownership of their native responsibilities.
 Backlog Items:
 
 * PBI-087. Provide JavaScript support checks as catalogued GitHub Actions
+
+## Sprint E.20 - Verify multiple feature staging with UI and database changes
+
+Status: Progress
+Mode: YOLO
+Test: smoke, unit, integration
+Regression: smoke, unit, integration
+
+Extend the E.4 experiment with three independently staged and pipeline-tested UI and database features, each changing an explicit non-overlapping set of tables. Verify A/C are delivered together in one numbered native SQLcl release while B remains deferred and preserved; conflict detection and resolution are outside this experiment's scope.
+
+Backlog Items:
+
+* PBI-088. Verify multiple feature staging with UI and database changes

@@ -1,0 +1,231 @@
+
+Table FEATURE_A created.
+
+
+Table FEATURE_B created.
+
+
+Table FEATURE_C created.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+APPLICATION 810503 - APEX Delivery Laboratory
+--application/delete_application
+--application/create_application
+--application/user_interfaces
+--application/shared_components/navigation/lists/navigation_menu
+--application/shared_components/navigation/lists/navigation_bar
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_144_rounded_png
+--application/shared_components/files/icons_app_icon_32_png
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/files/icons_app_icon_256_rounded_png
+--application/shared_components/files/icons_app_icon_512_png
+--application/plugin_settings
+--application/shared_components/security/authorizations/administration_rights
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/hello_entries_entry_text
+--application/shared_components/user_interface/lovs/world_entries_entry_text
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/templates/popuplov
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/oracle_apex_accounts
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_09999
+--application/end_environment
+...done
+old:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>&1,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>&1,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature &2',p_alias=>'HOME',p_step_title=>'E.20 Feature &2',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(&1.01),p_plug_name=>'Feature &2 — &3',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,&4 as note from feature_&2 order by id) loop sys.htp.p('<p>Feature &2 · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+new:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>820201,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>820201,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature A',p_alias=>'HOME',p_step_title=>'E.20 Feature A',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(82020101),p_plug_name=>'Feature A — baseline',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,'baseline' as note from feature_A order by id) loop sys.htp.p('<p>Feature A · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+APPLICATION 810503 - APEX Delivery Laboratory
+--application/delete_application
+--application/create_application
+--application/user_interfaces
+--application/shared_components/navigation/lists/navigation_menu
+--application/shared_components/navigation/lists/navigation_bar
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_144_rounded_png
+--application/shared_components/files/icons_app_icon_32_png
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/files/icons_app_icon_256_rounded_png
+--application/shared_components/files/icons_app_icon_512_png
+--application/plugin_settings
+--application/shared_components/security/authorizations/administration_rights
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/hello_entries_entry_text
+--application/shared_components/user_interface/lovs/world_entries_entry_text
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/templates/popuplov
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/oracle_apex_accounts
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_09999
+--application/end_environment
+...done
+old:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>&1,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>&1,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature &2',p_alias=>'HOME',p_step_title=>'E.20 Feature &2',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(&1.01),p_plug_name=>'Feature &2 — &3',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,&4 as note from feature_&2 order by id) loop sys.htp.p('<p>Feature &2 · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+new:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>820202,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>820202,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature B',p_alias=>'HOME',p_step_title=>'E.20 Feature B',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(82020201),p_plug_name=>'Feature B — baseline',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,'baseline' as note from feature_B order by id) loop sys.htp.p('<p>Feature B · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+APPLICATION 810503 - APEX Delivery Laboratory
+--application/delete_application
+--application/create_application
+--application/user_interfaces
+--application/shared_components/navigation/lists/navigation_menu
+--application/shared_components/navigation/lists/navigation_bar
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_144_rounded_png
+--application/shared_components/files/icons_app_icon_32_png
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/files/icons_app_icon_256_rounded_png
+--application/shared_components/files/icons_app_icon_512_png
+--application/plugin_settings
+--application/shared_components/security/authorizations/administration_rights
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/hello_entries_entry_text
+--application/shared_components/user_interface/lovs/world_entries_entry_text
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/templates/popuplov
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/oracle_apex_accounts
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_09999
+--application/end_environment
+...done
+old:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>&1,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>&1,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature &2',p_alias=>'HOME',p_step_title=>'E.20 Feature &2',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(&1.01),p_plug_name=>'Feature &2 — &3',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,&4 as note from feature_&2 order by id) loop sys.htp.p('<p>Feature &2 · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+new:begin
+ apex_application_install.clear_all;
+ apex_application_install.set_workspace('E20');
+ apex_util.set_workspace(p_workspace=>'E20');
+ wwv_flow_imp.import_begin(p_version_yyyy_mm_dd=>'2024.11.30',p_release=>'24.2.0',p_default_workspace_id=>8202000000000000,p_default_application_id=>820203,p_default_id_offset=>0,p_default_owner=>'E20_OWNER');
+ wwv_flow_imp_page.remove_page(p_flow_id=>820203,p_page_id=>1);
+ wwv_flow_imp_page.create_page(p_id=>1,p_name=>'Feature C',p_alias=>'HOME',p_step_title=>'E.20 Feature C',p_autocomplete_on_off=>'OFF',p_page_template_options=>'#DEFAULT#',p_protection_level=>'C');
+ wwv_flow_imp_page.create_page_plug(p_id=>wwv_flow_imp.id(82020301),p_plug_name=>'Feature C — baseline',p_region_template_options=>'#DEFAULT#',p_plug_template=>4501440665235496320,p_plug_display_sequence=>10,p_plug_display_point=>'BODY',p_plug_source_type=>'NATIVE_PLSQL',p_plug_source=>q'~begin for r in (select id,message,'baseline' as note from feature_C order by id) loop sys.htp.p('<p>Feature C · row '||r.id||': '||apex_escape.html(r.message)||' · '||apex_escape.html(r.note)||'</p>'); end loop; end;~');
+ wwv_flow_imp.import_end;
+ commit;
+end;
+
+PL/SQL procedure successfully completed.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+Commit complete.
+
