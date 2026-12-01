@@ -1,0 +1,217 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "title": "apxTest for E.5 and E.6"
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "title": "Agenda"
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "title": "Goal and native responsibilities"
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "title": "One verifier serves local and hosted validation"
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "title": "Native technologies retain their responsibilities"
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "title": "Approved policy and OIDC identity bind acceptance"
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "title": "Qualified tools and declared test scope"
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 7,
+    "title": "Developer and senior-developer journey"
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 8,
+    "title": "Prepare source before running apxTest"
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 9,
+    "title": "Configure the prepared-host fixture transport"
+  },
+  {
+    "id": "sl/jetc3ut0",
+    "index": 10,
+    "title": "Commit the actual E.6 selection input"
+  },
+  {
+    "id": "sl/8f2psfyx",
+    "index": 11,
+    "title": "Explain an E.6-only committed change"
+  },
+  {
+    "id": "sl/hgzapcr6",
+    "index": 12,
+    "title": "E.6 executes nine native assertions"
+  },
+  {
+    "id": "sl/6lsnupw7",
+    "index": 13,
+    "title": "A passing single test cannot approve its suite"
+  },
+  {
+    "id": "sl/vaxsvy10",
+    "index": 14,
+    "title": "Bulk discovers both complete native suites"
+  },
+  {
+    "id": "sl/gny5sjyp",
+    "index": 15,
+    "title": "README reuse and relevant-change refusal"
+  },
+  {
+    "id": "sl/14bup87q",
+    "index": 16,
+    "title": "Start an independent E.5-only local variation"
+  },
+  {
+    "id": "sl/y5wne50z",
+    "index": 17,
+    "title": "E.5 executes six native assertions"
+  },
+  {
+    "id": "sl/nid43ytk",
+    "index": 18,
+    "title": "Developers can request the same hosted validation"
+  },
+  {
+    "id": "sl/zyxsni5k",
+    "index": 19,
+    "title": "A real assertion failure blocks the E.5 PR"
+  },
+  {
+    "id": "sl/m1wvqtk3",
+    "index": 20,
+    "title": "Hosted bulk and the shared action succeed"
+  },
+  {
+    "id": "sl/5onypobq",
+    "index": 21,
+    "title": "Changed integration bases require fresh validation"
+  },
+  {
+    "id": "sl/c7uhcr6t",
+    "index": 22,
+    "title": "Release validates the actual proposed merge"
+  },
+  {
+    "id": "sl/7qto7e10",
+    "index": 23,
+    "title": "Earlier release workflow evidence"
+  },
+  {
+    "id": "sl/69wfm9o7",
+    "index": 24,
+    "title": "SQLcl PROJECT owns release operations"
+  },
+  {
+    "id": "sl/l0bepsfm",
+    "index": 25,
+    "title": "Fresh installation, upgrade and repeat retain data"
+  },
+  {
+    "id": "sl/4vyxknqp",
+    "index": 26,
+    "title": "Failures, repairs and limits"
+  },
+  {
+    "id": "sl/3mdove10",
+    "index": 27,
+    "title": "Fixture creation needed a declared sequence grant"
+  },
+  {
+    "id": "sl/i5o3q10v",
+    "index": 28,
+    "title": "Annotation grouping hid native test packages"
+  },
+  {
+    "id": "sl/wnqh07ex",
+    "index": 29,
+    "title": "APEX session cleanup uses the fixture identity"
+  },
+  {
+    "id": "sl/lcn6tkb6",
+    "index": 30,
+    "title": "The XML dependency pin failed its security audit"
+  },
+  {
+    "id": "sl/6l0j294r",
+    "index": 31,
+    "title": "Native OIDC replaces the initial signing secret"
+  },
+  {
+    "id": "sl/nax4b2dk",
+    "index": 32,
+    "title": "A stale GitHub merge ref triggered policy rejection"
+  },
+  {
+    "id": "sl/ofu103u5",
+    "index": 33,
+    "title": "The native host lacked the optional rg executable"
+  },
+  {
+    "id": "sl/1vvvwr",
+    "index": 34,
+    "title": "Hidden Git edits must match the recorded commit"
+  },
+  {
+    "id": "sl/wihbtk",
+    "index": 35,
+    "title": "Native definitions use a separate source reference"
+  },
+  {
+    "id": "sl/ne7l85",
+    "index": 36,
+    "title": "Corrected native qualification and required checks"
+  },
+  {
+    "id": "sl/1obmtofm",
+    "index": 37,
+    "title": "Verification and handover"
+  },
+  {
+    "id": "sl/m9s3ehgf",
+    "index": 38,
+    "title": "Each test layer establishes a different result"
+  },
+  {
+    "id": "sl/jyhsreh4",
+    "index": 39,
+    "title": "Six ordered quality gates"
+  },
+  {
+    "id": "sl/ofahkri5",
+    "index": 40,
+    "title": "Navigate screenshots and actual conversation records"
+  },
+  {
+    "id": "sl/twb2lg7e",
+    "index": 41,
+    "title": "Assigned outcomes and remaining boundaries"
+  },
+  {
+    "id": "sl/5ojatgfe",
+    "index": 42,
+    "title": "Q&A"
+  }
+]

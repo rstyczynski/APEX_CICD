@@ -1,0 +1,347 @@
+{
+  "method": "Exact byte/pixel allowlist of reviewed accessible sprint tool images; unreviewed media remains redacted.",
+  "images": [
+    {
+      "sha256": "b8237dc496c342420310506941770a5f4e9fa14e0f5d745cecb041871671c965",
+      "pixelIdentity": "(1600, 1000)f09a631131fc22641e0169f0cb899de1fb6705402d948d2e349dd937fc10d7fa",
+      "sourceRecord": 589,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "9840c67839e4a5ddf909546e70e7d6aaee2b9d9273f5048c651ab248d86d562a",
+      "pixelIdentity": "(1600, 1000)80e0198da25d626942b19ac4cd603707ae2a0e0e31060db4837ce5a0887394ea",
+      "sourceRecord": 589,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "076a3172206f9a015a12ddcfe850d4afb31fa6c02390ebfbabd6d7d7868fdbf7",
+      "pixelIdentity": "(1600, 1000)07ab679ed5edaf6fcc41113e32bd6de5d45815ba073c68e4870841c262b4863f",
+      "sourceRecord": 1648,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "e5c6edf7c32784e3e3ad6c73180dce8ebb4898c1f1760ea33479472cc5a4cba6",
+      "pixelIdentity": "(1600, 1000)6e53938f08dcf450ce00c078d5581476f09609e8f654d2de7dd6647028eb27dd",
+      "sourceRecord": 1750,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "22bcd9fb16c5da15214ad1fbe2965729d0a14ca02f187c8ec4cf2fc3de508f78",
+      "pixelIdentity": "(1280, 720)bd4c5f1dd9b69cd599edabb3350947efe2aa090f29729ad30a75e26da2983300",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "dc2f90c943078e208549de6fdcfd2d809b861c3737ded38b0b849618d8e9a010",
+      "pixelIdentity": "(1280, 720)e0096a9ed994c035255359221c8ec208bad9a4b05be67bd12f4dc5f5b42c7533",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "d9f9bea4c8b118bf83e9b56015adbac9a80061aa56422cf791ef5b30780304e2",
+      "pixelIdentity": "(1280, 720)35ae3590b959ab4ca697d8777aceeb00c159de1e85b5411630699c2aa234c557",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "2b6ead9813a717327a5ca04e1e79d48190c3115d9bad54e55c3fcd77bce7e0d9",
+      "pixelIdentity": "(1280, 720)404d4642d0add9bfbe8befaa6e76a13d50f86fd0aa9455fdcae85918a79718f7",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "992bc138771fe43eb9d29b3dbe9f1400d60752ed7225889efbb08eaa6b95640d",
+      "pixelIdentity": "(1280, 720)393a14a92eb8b6d9f6f4c11169488ce9008a5cf4f1440c260f9c4e61a86014de",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "daa365466f3fe884a6b0b183447052c2909b4a6ec5cac976f1c16d9d3e29b300",
+      "pixelIdentity": "(1280, 720)2e0b185a9f296d1eb0044997fd6be25083f4b6d6981eaa0a53c75f87240439a2",
+      "sourceRecord": 1843,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "02c6a633448c8139db48635f9cc212545392fd7d72d8d0ecb55515f6847b6e8e",
+      "pixelIdentity": "(920, 366)5026118e855b70958265ce528a5d5df71bd55cefd6d2444f3f96286346683e09",
+      "sourceRecord": 1910,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "f0a3c168533e829e4e3dd394b273eed81bad3c69e195949ba75510e83c9261cb",
+      "pixelIdentity": "(1280, 720)fb21726f408a6bac562564b5e8668f208fc95167b6b6a7829965d174868e2940",
+      "sourceRecord": 1933,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "7dc0b29200274ef296bef4c0107a686c8b7fc2435355c35d7c38ef645752f3fd",
+      "pixelIdentity": "(1280, 720)7bf73726a454d510fea8aeb92e5e3e2c41ebe7eb0815edabfc5b395655285e0f",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "24d5276c4a6e60c1d58cfe200d678f7c67c08eb80925a8fb529b6b8aafd2ce0c",
+      "pixelIdentity": "(1280, 720)7205b4ab06636b97920a129e088b3208408a7f2f1a82a7374db88b092339e0da",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "ad4cf530b21e7cf67782dee942a15cc274108fe9d12c30fac8112a58d2ef5f17",
+      "pixelIdentity": "(1280, 720)4524cfc3edda7fd7d74a5f54b85ac5be9bd3dfc71c3e04c245fa7a0d56cd5db9",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "a7d00811c47eeea41487ea30d93a9fdef4e84863b9acdc51a217fc35d13ac253",
+      "pixelIdentity": "(1280, 720)28251f46a7ca4db222c3dd98e1e2286b47b2858cb0d577317d420bb4a4416497",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "b2a6d0bf663eec0b8e0c0b32bf8ac6dad2e618483d15d5e6788a23e4e1310655",
+      "pixelIdentity": "(1280, 720)ab9242e5890d54864b3dcdbf71d6a34289e04de5ce3258e20eee170d0ea82b19",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "61edbca051f0cdb6fd3d3f3df1a4e7ff8929a3478b2467d39686cee5fd583b37",
+      "pixelIdentity": "(1280, 720)a1817a07539b8b03140cfcd12f770ba0c2026a02cf318d911fc7183ad62b3b4e",
+      "sourceRecord": 1991,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "a8ab502d102348808e2a0c8cee6a7fb453de66d19f0d0202f5362d26b3750a54",
+      "pixelIdentity": "(1280, 720)66ce9486bd37520126f7e9c54731f82d1aa04f3520fd3c69bb5e2f0da9ce2b79",
+      "sourceRecord": 2003,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "a7a238d576f3878f6b991e69d58f4a48b48379c86fe810282a0376f08c118498",
+      "pixelIdentity": "(1280, 720)00fff6894063acf7117a2d24b33a07a166fb899c8c211a010a2a9bb5e8328a3a",
+      "sourceRecord": 2003,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "c98c40f812afa9844bacd348f6e0ba828077266bb2402f34736b026aba247ee4",
+      "pixelIdentity": "(1280, 720)cb41095ca5a0fe9dc03fe8378173099c22ce4682be8702d4be28cf93592a4a81",
+      "sourceRecord": 2003,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "6e9fa0b6a7b0ad8220c7e8ba5c3b70038cc887b13176d9fb82962498a6886f68",
+      "pixelIdentity": "(1280, 720)4efc60060726b926879f58125bd2abd3f9bfc473436efcd3dae05ba6632833f7",
+      "sourceRecord": 2003,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "0d6f724a406780ac6081004dfc1a15905e5ab5b8dc4ccdcdef3353505c674872",
+      "pixelIdentity": "(1280, 720)00dcb521a5c2d7368638ba65f86d7af3d33c8058d38314db1c62c1c83463dcd5",
+      "sourceRecord": 2003,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "3f8ec1197a452e7c3a559ee60b1e81d21bad117ab6ea41b9093a8c4a2a735dad",
+      "pixelIdentity": "(1280, 720)4627bc9ae6e25eaa658fac10e49a157dd0a1a8848168416d2c0353361703a598",
+      "sourceRecord": 4502,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "62cbec3b228de662f351190585f4405d96fad9cf14e6d36fd48129e2049d6b68",
+      "pixelIdentity": "(3024, 1964)9e56ce2a09bd41eb5a0e18a17b21668e8abf9e7e290412189ff634225b993974",
+      "sourceRecord": 2086,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "76f38633aeb731ddd202067ae497acd2befc47e8a02313569f3fae5b27af2945",
+      "pixelIdentity": "(3024, 1964)fe1adc479aa6920096f1fecf87f328cf17cec970e2d56d646d2f9bd0338007ab",
+      "sourceRecord": 2098,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "0b2d50a30ac3b107c7a3fba35b738cba4ab2e75246b679591d8f76893dd103a5",
+      "pixelIdentity": "(1280, 720)e0096a9ed994c035255359221c8ec208bad9a4b05be67bd12f4dc5f5b42c7533",
+      "sourceRecord": 2878,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "2f060e6cbff4bd2e6f7fb6fcda01ff623b8c3b15baea596eb21ee55011a4b0fc",
+      "pixelIdentity": "(1280, 720)35ae3590b959ab4ca697d8777aceeb00c159de1e85b5411630699c2aa234c557",
+      "sourceRecord": 2878,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "c30706687279cd579f105e8fa222fb0a0d152e06e1b1d0b99eb2bea7d4678cfb",
+      "pixelIdentity": "(920, 366)5026118e855b70958265ce528a5d5df71bd55cefd6d2444f3f96286346683e09",
+      "sourceRecord": 2878,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "8607904b0d5af079a588f00da76891482aa8524a50094bf96ca09684b324f862",
+      "pixelIdentity": "(1600, 1000)9a3271b8c3c900035299083fe5122dce0a3d053768339a7736346f03efd579c5",
+      "sourceRecord": 2967,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "9a2cdce6927ccca4b55facb36bc872859d88e3f99e82b4e10c87cc6d04d7f5cc",
+      "pixelIdentity": "(1600, 1000)10d4f2206812993518d272157f0b4d6c32b4276e087a04f2232ae60370064a8c",
+      "sourceRecord": 3831,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "0a8e5a1b6825204c85e9c3a7779c55b5ac31e0b478d17d713ca35f9fe524cfe4",
+      "pixelIdentity": "(1600, 1000)ecc88a6d4db1d9de6b81a87082a19388ebce2022e39a55cfd944d30fb8ce1fca",
+      "sourceRecord": 4061,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "4735af2ae574bde5a2ba2d085548f4364f82b1786c6cf35fb106a6f27645e720",
+      "pixelIdentity": "(1020, 300)5b1f4f5c6241530c1230ff04f2be2bec82fa489c251fc3c35148718a9bd20a9b",
+      "sourceRecord": 4404,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "397b78e7d2e4826f6db9164450d79fb7995860d3999b2a2eac3665979b975874",
+      "pixelIdentity": "(1600, 1000)db1170a232142a0a5b5a1ad4b42fcc6d8b0c39164fca945b2c3a2fc508c5e535",
+      "sourceRecord": 4433,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "9df47f2846e430c2216a602472b54205171ae737dad671182df5fb7284c8379a",
+      "pixelIdentity": "(970, 350)12fd7ce0b3c12db760e13164fb511b160f1afc85d841127266f008fc2bce92d8",
+      "sourceRecord": 4442,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "5f644b571f55beae70eb2e043c7915b2b98d8c41a10e8174de133e4bd1490bc0",
+      "pixelIdentity": "(1280, 720)056720267b2851bbc6830f7bd40fd77e037a9ce0ba710929629735534ca75245",
+      "sourceRecord": 4473,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "fed3cf5bd91c26b0da92b67b7db9e4ec4feecec6b535fd148c53d1daac3544f2",
+      "pixelIdentity": "(1280, 720)c3b320185cfb965483b51087734dc619b27a84a42d3ab26acc51d65dbdb71270",
+      "sourceRecord": 4473,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "ba6f99d63187a9701818d3d0ae83434016733720aca4952e9ed0bdb42a529d22",
+      "pixelIdentity": "(1280, 720)8df87c5fcfbc80c616d8ed70ada9e0f186195808e61c21a2b1585f864a0b35ba",
+      "sourceRecord": 4473,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "5e9de5ae3b5ffa3f5d326552426b826b05a4ae0c7590f1760fffb5dfa9df4f51",
+      "pixelIdentity": "(1280, 720)9a950cb7f4b3887b9224dcaaa30f91633da1d97c139f550b4fd2ac05f323deb0",
+      "sourceRecord": 4473,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "ce8d885d3d93f17587b33b6f982e6db7f3e2d6ee92975836bde2abbf2de3dad8",
+      "pixelIdentity": "(1280, 720)942bd9e337d9f2d676cdbef2bdbc79448bf4cd41597ed3e945b034ca4af1971c",
+      "sourceRecord": 4483,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "71bab3845db664a0dc8654cb71a163ca0e3bc604e789a08234de3d349a83769a",
+      "pixelIdentity": "(1280, 720)d95c4f3a86ae8a7bf70dd72d72e3ce2cdd7bc40751973e7d0bc1b5c682a56ba1",
+      "sourceRecord": 4483,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "5134c2dd9bd96efd07b77b2d8b6bbc5a913295e055b5277bc2adfe745464c05e",
+      "pixelIdentity": "(1280, 720)e303c52c7af18d600898282a579e01c16785c858db13fa6ecfe56ca533725a99",
+      "sourceRecord": 4483,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "b483692cf419d5e32eb9fd395a9769da0c2b333558481b8704ebaf8a8c92d249",
+      "pixelIdentity": "(1280, 720)be82f56c1ceaa7975b4bdbd8035e67806f750c63d11b180b073ca00fb7e70368",
+      "sourceRecord": 4483,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "ab5a0c41792f8b09276da18c9bc493f1290045708557c60e1a5273fe65b5e33a",
+      "pixelIdentity": "(1280, 720)d24372f88d1efc95d26f45c59a08d938961e94589eef53d5bd43adf26e94c72b",
+      "sourceRecord": 4492,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "b6d7e183b1f5371d781c4c661b736d97eeeb09f08a92198f413932bbf9aa009a",
+      "pixelIdentity": "(1280, 720)0f6709b02b36d2a593e1f075efba1d1934f6676b1dbf2ba42ba9bc914a8e8a02",
+      "sourceRecord": 4492,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "dbf9a137457deadf8e029c12f0148badabfe27506fa94e6c413204d01f2f383b",
+      "pixelIdentity": "(1280, 720)ea9f828b480215bfb27825923fb281010d7d66a7ce715cf78c546475db27b9a1",
+      "sourceRecord": 4502,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "276a45c8654beca8ae56f66006def30377d5f0f17f6725bf805de38d6db133e0",
+      "pixelIdentity": "(1280, 720)2383990ea061401b4555a017e9e32e7c5109ba08744f47d035d7d13451330073",
+      "sourceRecord": 4502,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "bbdbe3d4299136a457dd862763e512f1c497b174c9d3e8dd1c7449b709bdfe89",
+      "pixelIdentity": "(3024, 1964)f2db81ad324a40ad9ac98ac23bb520d2a785d13b7761b51490c5978919f84a40",
+      "sourceRecord": 4567,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "e49c319d351aa4894557670c36833b3122dae4b2356ab6273d1f77830ac09b89",
+      "pixelIdentity": "(3024, 1964)ee605fa9525800cd56faaa0b317dafa39f5b7b8c7d0c5007422c494892fed13c",
+      "sourceRecord": 4574,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "9b300872a621469bc71d40ae074bbf31321d297258af16f93a87975427929750",
+      "pixelIdentity": "(3024, 1964)dea70ff90caf75d450787357b1fa13978cf8dc106c9606716a2ce0975912baf2",
+      "sourceRecord": 4581,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "93102dbf445fa02b594b716437e208f470425d69f25086e8951a87e33ade678c",
+      "pixelIdentity": "(1280, 720)c5946b850edb5ed97c2761a75c58a0494291843ce1299eb2d7032b13accce54c",
+      "sourceRecord": 4606,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "a28602a948f4c568f39d1855695d9ec0d4882c614edad17324086c76c3b6724f",
+      "pixelIdentity": "(1280, 720)8fd3ec12737e64c3c45aac8c9c6fd18faecd762f0d88c26ea4b514e6833db7d5",
+      "sourceRecord": 4606,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "b312338fccc47ceb52b68ae9297f940b5d6315e156e0cb91828b1b967537f4bf",
+      "pixelIdentity": "(1600, 1000)042b3eb6b5374ca1703b13f8c9ca32b3f52f83bd0a6d01b1b32ab80e37b7cbed",
+      "sourceRecord": 4619,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "c368a9918248d6b514a749156514058067538e3e9f744332e2e8ed1d01fa5b5f",
+      "pixelIdentity": "(1020, 300)de86177688946340e9ee5891b2f5d817e7445c8be5521380dddcfb2db62f28c5",
+      "sourceRecord": 4426,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "7974c3cb92c95e98b89630544d805dba338bd5ba5ebe0d61eb0b39f4971e1c5e",
+      "pixelIdentity": "(1280, 720)ecc6a69586f9fc4f1d18839598185579d34552dbafd56c2f0e76e43b7b84f5a9",
+      "sourceRecord": 4492,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "d3193ce5c47f6884307545eec2f3d1b67fd8e8d60bda285fbec1586b3fcbcbfb",
+      "pixelIdentity": "(1280, 720)b276ba78c8bee28d1327760b798f6ffc4100fcf424206ad3d1ab4c1424579308",
+      "sourceRecord": 4502,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    },
+    {
+      "sha256": "fcc75fbcd630ee0b32fbcc048cb002fb458ba297cddffee0c033caebc107a476",
+      "pixelIdentity": "(1600, 1000)964719467e43bc1cff8b8ab192bf70ba9649d2f84649bb98b517d1bc8ddcdf45",
+      "sourceRecord": 4734,
+      "review": "Exact reviewed sprint gallery/render or previously individually reviewed image; no content synthesis."
+    }
+  ]
+}

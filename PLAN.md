@@ -548,7 +548,7 @@ Backlog Items:
 
 ## Sprint E.21 - Deliver apxTest CLI and PR evidence validation
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
@@ -568,3 +568,5 @@ Activated on 2026-12-01 by explicit Product Owner end-to-end execution authoriza
 Closed on 2026-12-01 after all six passing gates, verified PBI-089 outcomes and delegated YOLO handover/documentation acceptance. [Closure](progress/E.21/sprint_E.21_closure.md) records evidence and preserved lifecycle boundaries.
 
 Resumed by explicit Product Owner instruction on 2026-12-01 for two independently reported apxTest gaps. The earlier closure is historical and superseded pending direct committed-input and independent database-baseline validation. [Correction record](progress/E.21/sprint_E.21_corrections.md) owns the new evidence.
+
+Reclosed at 2026-12-01T22:40:53.225098+00:00 after direct final-source verification of both resumed gaps and the reproduced directory-boundary extension. All required gates, real Oracle/native checks, current protected merges, live demonstration,43-slide handover,30-capture offline gallery and documentation audit pass. [Renewed closure](progress/E.21/sprint_E.21_closure.md) and [current tests](progress/E.21/sprint_E.21_tests.md) supersede earlier completion claims. Root PBI-089 remains Proposed by Product Owner instruction; no later sprint starts.

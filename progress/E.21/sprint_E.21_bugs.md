@@ -18,7 +18,7 @@ PBI-089, high, fixed. npm audit identified known defects in the initial fast-xml
 
 ## BUG-5 — Native host prerequisite
 
-PBI-089, fixed. Native qualification46686243704 stopped on missing rg before completing the native path. Replaced that small check with portable grep. Subsequent native qualification46688027944 and46689778173 succeeded. [Original failure](tests/native-initial-failure.log) remains attributable; the final release receipt establishes the final candidate separately.
+PBI-089, fixed. Native qualification46686243704 stopped on missing rg before completing the native path. Replaced that small check with portable grep. Subsequent native qualification46688027944 and 46689778173 succeeded. [Original failure](tests/native-initial-failure.log) remains attributable; the final release receipt establishes the final candidate separately.
 
 ## BUG-6 — Static publisher credential boundary
 
@@ -42,4 +42,4 @@ PBI-089 AC-8/10/11/12/17/18. The prior prepared digest omitted semantic DDL and 
 
 BUG-9 audit extension: [broken-symlink-red.log](tests/broken-symlink-red.log) proves new scoped dangling symlink membership was omitted by existsSync. The lstat correction and focused JavaScript regression are pending after the currently frozen gate completes. No final closure is authorized by the prior37-case result.
 
-BUG-9 directory-boundary extension: real15-test Oracle evidence at02f944c remains incorrectly accepted after actual SQL changes behind fixtures/e5 -> ../docs/e5-linked. Fix e79a355 includes the directory boundary and rejects committed scoped symlinks. The precise pre-execution refusal and40 JavaScript contracts pass; all required final-source qualification is renewed. [Counterexample](tests/directory-link-target-probe.log), [corrected refusal](tests/directory-link-target-fixed.log) and [correction record](sprint_E.21_corrections.md#final-audit-extension-directory-boundary-source-bypass).
+BUG-9 directory-boundary extension: real15-test Oracle evidence at 02f944c remains incorrectly accepted after actual SQL changes behind fixtures/e5 -> ../docs/e5-linked. Fix e79a355 includes the directory boundary and rejects committed scoped symlinks. The precise pre-execution refusal and 40 JavaScript contracts pass; all required final-source qualification is renewed. [Counterexample](tests/directory-link-target-probe.log), [corrected refusal](tests/directory-link-target-fixed.log) and [correction record](sprint_E.21_corrections.md#final-audit-extension-directory-boundary-source-bypass).

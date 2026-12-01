@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime,json,re
 r=Path(__file__).parent
-patterns={'githubCredential':r'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b','ephemeralOraclePassword':r'\bAa1_[a-f0-9]{40}\b','privateKeyBlock':r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\s+[A-Za-z0-9+/=\r\n]{80,}'}
+patterns={'signedArtifactQuery':r'[?&]sig=[A-Za-z0-9%_+/.=-]{15,}','githubCredential':r'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b','ephemeralOraclePassword':r'\bAa1_[a-f0-9]{40}\b','privateKeyBlock':r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\s+[A-Za-z0-9+/=\r\n]{80,}'}
 found=[];count=0
 for p in r.rglob('*'):
  if not p.is_file() or p.is_symlink() or '__pycache__' in p.parts:continue

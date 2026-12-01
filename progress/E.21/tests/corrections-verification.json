@@ -1,10 +1,14 @@
 {
-  "complete": false,
-  "nativeRun": 46745491877,
-  "integrationRun": 46740939394,
-  "releaseRun": 46745491877,
-  "productSource": "02f944c84562abd83023b600605015e2bcfaa91a",
-  "candidate": "d6db4fad3de56e0a9b0eee2891dbb738e5a77983",
-  "predecessorNativeRun": 46732821126,
-  "reasonPending": "Final-source complete B3, fresh PR7 release/migration qualification, ordinary protected release merge and develop sync, final material audit and closure remain pending."
+  "complete": true,
+  "meaning": "All functional acceptance and six gates verified; final deck/gallery/documentation inspection and lifecycle closure follow this candidate build.",
+  "nativeRun": 46755497213,
+  "integrationRun": 46753182369,
+  "releaseRun": 46755497213,
+  "productSource": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "candidate": "5bc61d27fbcd86c56b000db6ed609a5441b6d026",
+  "signerWorkflow": "3ddf56dc5fdcaae364d2732b42a3db4d9150ff33",
+  "normalMainMerge": "a58e1224283401fb14bc106c6a58daa93994ea76",
+  "contractsRun": 46759478454,
+  "contracts": 40,
+  "predecessorNativeRun": 46745491877
 }

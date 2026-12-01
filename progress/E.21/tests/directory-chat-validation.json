@@ -1,0 +1,12 @@
+{
+  "snapshot": "20261201T224208503724Z_01a232ff-eff1-7343-beb4-69bb1c36517d",
+  "readableConversationTurns": 77,
+  "chronological": true,
+  "roles": {
+    "User": 2,
+    "Assistant": 75
+  },
+  "htmlNoActiveRecordedScriptsOrHandlers": true,
+  "sameTimestampThreadReadableAndStructuredFiles": true,
+  "coverage": "Accessible records only; exact coverage, buffering/truncation/redactions and later-message limits in snapshot/index. No completeness claim."
+}

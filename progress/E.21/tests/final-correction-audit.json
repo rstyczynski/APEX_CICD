@@ -1,0 +1,34 @@
+{
+  "verified": "2026-12-01T22:43:42.038019+00:00",
+  "source": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "deliveredMain": "a58e1224283401fb14bc106c6a58daa93994ea76",
+  "mandatoryCriteriaVerified": 20,
+  "sixGatesAllPass": true,
+  "javascriptContracts": 40,
+  "nativePhasesTests": [
+    15,
+    15,
+    15
+  ],
+  "packagedDdlChallenges": 20,
+  "retainedCompleteRows": 40,
+  "actualCliActionCases": 5,
+  "slides": 43,
+  "galleryCaptures": 30,
+  "archive": {
+    "snapshot": "20261201T224208503724Z_01a232ff-eff1-7343-beb4-69bb1c36517d",
+    "readableConversationTurns": 77,
+    "chronological": true,
+    "roles": {
+      "User": 2,
+      "Assistant": 75
+    },
+    "htmlNoActiveRecordedScriptsOrHandlers": true,
+    "sameTimestampThreadReadableAndStructuredFiles": true,
+    "coverage": "Accessible records only; exact coverage, buffering/truncation/redactions and later-message limits in snapshot/index. No completeness claim."
+  },
+  "lifecycle": "PLAN Done; six assigned execution rows Done; root backlog Proposed retained",
+  "mandatoryOutcomesUnverified": [],
+  "externalBlockers": [],
+  "publication": "Product normal merge/tag pushes complete; root completion commit/push is final step."
+}

@@ -1,5 +1,6 @@
 """Read accessible native session history; preserve actual turns without reconstruction."""
-import collections,datetime,html,json,os,re
+import base64,collections,datetime,hashlib,html,io,json,os,re
+from PIL import Image
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 PRIVATE_LABELS=tuple(json.loads(os.environ['APEX_ARCHIVE_PRIVATE_LABELS']))
@@ -12,6 +13,29 @@ THREAD=os.environ['CODEX_THREAD_ID']
 STAMP=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
 BASE=f'{STAMP}_{THREAD}'
 CONTEXT=os.environ.get('E21_ARCHIVE_CONTEXT','initial E.21 execution; no automatic retry observed')
+
+MEDIA=ROOT/(BASE+'-assets')
+media_policy=json.loads((ROOT/'media-policy.json').read_text()) if (ROOT/'media-policy.json').exists() else {'images':[]}
+media_hashes={v['sha256'] for v in media_policy['images']}
+media_pixels={v['pixelIdentity'] for v in media_policy['images']}
+media_omissions=0
+def preserve_image(value):
+ global media_omissions
+ url=value.get('image_url',value.get('url',''))
+ if isinstance(url,dict):url=url.get('url','')
+ if not url and value.get('data'):url='data:'+value.get('mimeType','image/png')+';base64,'+value['data']
+ try:
+  if not isinstance(url,str) or not url.startswith('data:'):raise ValueError('image bytes not accessible')
+  data=base64.b64decode(url.split(',',1)[1]);digest=hashlib.sha256(data).hexdigest();im=Image.open(io.BytesIO(data));rgb=im.convert('RGB');identity=str(rgb.size)+hashlib.sha256(rgb.tobytes()).hexdigest()
+  if digest not in media_hashes and identity not in media_pixels:raise ValueError('unreviewed native UI media')
+  extension={'PNG':'png','JPEG':'jpg','WEBP':'webp'}.get(im.format)
+  if not extension:raise ValueError('unsupported image container')
+  MEDIA.mkdir(exist_ok=True);name=digest+'.'+extension;asset=MEDIA/name
+  if not asset.exists():asset.write_bytes(data)
+  return {'type':'text','text':'[Returned sprint image]('+MEDIA.name+'/'+name+')'}
+ except Exception as error:
+  media_omissions+=1
+  return {'type':'text','text':'[Image omitted: '+str(error)+'; no claim of complete media coverage.]'}
 
 def text(v):
  if isinstance(v,str):return v
@@ -30,7 +54,7 @@ def pretty(v):
    return v
  if isinstance(v,list):return '\n\n'.join(map(pretty,v))
  if isinstance(v,dict):
-  if v.get('type') in ('image','image_url','input_image'):return '[Returned image; reference retained in structured source.]'
+  if v.get('type') in ('image','image_url','input_image'):return pretty(preserve_image(v))
   return '\n\n'.join(k.replace('_',' ').capitalize()+': '+(x if k in ('code','cmd','command','input') and isinstance(x,str) else pretty(x)) for k,x in v.items())
  return str(v)
 
@@ -63,7 +87,7 @@ def native_api_snapshot():
  def clean(v):
   if isinstance(v,dict):
    if v.get('type') in ('reasoning','Reasoning'):return None
-   if v.get('type') in ('image','image_url','input_image'):return {'type':'text','text':'[REDACTED native window image; isolated product viewport evidence is retained separately]'}
+   if v.get('type') in ('image','image_url','input_image'):return preserve_image(v)
    return {k:clean(x) for k,x in v.items() if k not in ('memoryCitation',)}
   if isinstance(v,list):return [clean(x) for x in v if not (isinstance(x,dict) and x.get('type') in ('reasoning','Reasoning'))]
   if isinstance(v,str):
@@ -124,7 +148,7 @@ def main():
      value=json.loads(item['content']) if isinstance(item['content'],str) else item['content']
      def scrub(v):
       if isinstance(v,dict):
-       if v.get('type') in ('image','image_url','input_image'):return {'type':'text','text':'[REDACTED native window image containing unrelated tabs; isolated product viewport evidence is retained separately]'}
+       if v.get('type') in ('image','image_url','input_image'):return preserve_image(v)
        return {k:scrub(x) for k,x in v.items()}
       if isinstance(v,list):return [scrub(x) for x in v]
       return v
@@ -133,8 +157,17 @@ def main():
    if label=='result' and isinstance(item['content'],str):
     item['content']=PRIVATE_LINE_PATTERN.sub('[REDACTED unrelated personal browser content observed during app selection]',item['content'])
    def private_scrub(v):
-    if isinstance(v,str):return PRIVATE_LINE_PATTERN.sub('[REDACTED unrelated personal browser content observed during app selection]',v) if label=='result' else v
-    if isinstance(v,dict):return {k:private_scrub(x) for k,x in v.items()}
+    if isinstance(v,str):
+     if label=='result':
+      try:
+       decoded=json.loads(v)
+       if isinstance(decoded,(dict,list)):return private_scrub(decoded)
+      except (ValueError,RecursionError):pass
+      return PRIVATE_LINE_PATTERN.sub('[REDACTED unrelated personal browser content observed during app selection]',v)
+     return v
+    if isinstance(v,dict):
+     if v.get('type') in ('image','image_url','input_image'):return preserve_image(v)
+     return {k:private_scrub(x) for k,x in v.items()}
     if isinstance(v,list):return [private_scrub(x) for x in v]
     return v
    item=private_scrub(item)
@@ -149,6 +182,7 @@ def main():
  method=('Supported native thread/read snapshot, with '+', '.join(str(v)+' '+k for k,v in api_counts.items())+' accessible non-reasoning items, plus supplemental native persisted records for original tool arguments/results and initial project-instructions context.' if api is not None else 'Native thread/read unavailable: '+str(api_error)+'. Supplemental persisted-record fallback only.')
  message_range=(f'Conversation messages 1–{len(turns)}, user messages 1–{sum(t[2]=="User" for t in turns)}, assistant messages 1–{sum(t[2]=="Assistant" for t in turns)}; message timestamps {turns[0][1] if turns else "unavailable"} through {turns[-1][1] if turns else "unavailable"}. Upstream tool-output truncation notices are retained as received; omitted tool text is not reconstructed.')
  coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use persisted timestamps and actual message text, cross-checked against the API where available. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete. {message_range}'
+ coverage+=' Reviewed accessible sprint tool images are linked as separate local assets ('+str(len(list(MEDIA.glob('*'))) if MEDIA.exists() else 0)+' unique files); unreviewed/private or inaccessible media is explicitly omitted. This does not restore images absent from the source history.'
  api_nav=(f' · <a href="{BASE}-api.json">Native history API source</a>' if api is not None else '')
  nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a>{api_nav}</nav>'
  md=['# E.21 conversation','',coverage,'',f'[Index](index.md) · [HTML]({BASE}.html) · [Tool activity]({BASE}-tools.md)',''];body=nav+'<h1>E.21 conversation</h1><p>'+html.escape(coverage)+'</p>'
@@ -164,7 +198,8 @@ def main():
   title=f'{name} {label} · {stamp} · source record {n}'
   fence='`'*max(3,max([len(m.group())+1 for m in re.finditer(r'`{3,}',value)]+[3]))
   toolmd.extend(['## '+title,'',fence+'text',value,fence,''])
-  toolhtml+=f'<details id="r{n}"><summary>{html.escape(title)}</summary><pre>{html.escape(value)}</pre></details>'
+  media_links=''.join('<p><a href="'+html.escape(rel)+'"><img loading="lazy" style="max-width:100%;height:auto" src="'+html.escape(rel)+'" alt="Actual returned sprint tool image"></a></p>' for rel in re.findall(r'\[Returned sprint image\]\(('+re.escape(MEDIA.name)+r'/[a-f0-9]{64}\.(?:png|jpg|webp))\)',value))
+  toolhtml+=f'<details id="r{n}"><summary>{html.escape(title)}</summary><pre>{html.escape(value)}</pre>{media_links}</details>'
  (ROOT/(BASE+'.md')).write_text('\n'.join(md));(ROOT/(BASE+'.html')).write_text(page('E.21 conversation',body))
  (ROOT/(BASE+'-tools.md')).write_text('\n'.join(toolmd));(ROOT/(BASE+'-tools.html')).write_text(page('E.21 tool activity',toolhtml))
  manifest=ROOT/'snapshots.json';snapshots=json.loads(manifest.read_text()) if manifest.exists() else []

@@ -151,5 +151,122 @@
     "outcome": "The native workflow identity and in-progress state are visible. Later native source/target reports own the final outcome.",
     "requirements": "PBI-089 AC-10/17; Product Owner screenshot instructions",
     "evidence": "../tests/ui-corrections-start/observations.json"
+  },
+  {
+    "file": "18-corrected-release-pr-open.png",
+    "title": "Corrected release PR6 open",
+    "scenario": "Corrected release PR binding",
+    "caption": "Actual public release PR6 page observed in hosted Chromium run46733163111. This is a later browser observation of the CLI-created PR, not a capture of the creation action.",
+    "outcome": "The release proposal and its develop-to-main relationship are visible. Its later acceptance requires the separate bound run and ordinary protected merge.",
+    "requirements": "PBI-089 AC-16/17/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-corrected-release-start/observations.json"
+  },
+  {
+    "file": "19-bound-release-validation-start.png",
+    "title": "Current PR-bound release validation starts",
+    "scenario": "Corrected release PR binding",
+    "caption": "Actual run46732821126 page captured while the corrected workflow is running. It uses the supported candidate_pr input with independent GitHub parent checks.",
+    "outcome": "The current workflow/run identity and in-progress state are visible; this observation does not establish later success.",
+    "requirements": "PBI-089 AC-16/17/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-corrected-release-start/observations.json"
+  },
+  {
+    "file": "20-corrected-native-release-success.png",
+    "title": "Corrected native release succeeds",
+    "scenario": "Corrected release qualification outcome",
+    "caption": "Actual public run46732821126 captured in hosted Chromium run46737400389, at 1600\u00d71000. The deck detail is a deterministic crop at (20,180)\u2013(1580,625); the full viewport remains available.",
+    "outcome": "All three native candidate, native release qualification and Testing jobs pass. This feature-branch run proves functionality; the separate actual-PR-head run must clear both required GitHub check channels.",
+    "requirements": "PBI-089 AC-10/16/17/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-corrected-release-success/observations.json"
+  },
+  {
+    "file": "21-powerpoint-corrected-native-evidence.png",
+    "title": "Corrected workflow screenshot in native PowerPoint",
+    "scenario": "Native corrected43-slide draft review",
+    "caption": "Direct Microsoft PowerPoint Slide Show window capture through supported CUA, 2026-12-01 at approximately20:37UTC. Cropped only black letterbox bands to the actual slide bounds. The draft retains pending regression/closure labels on other slides.",
+    "outcome": "The actual embedded workflow screenshot, caption and inherited page37 are readable in native Slide Show. No missing-image placeholder or repair prompt is observed.",
+    "requirements": "Product Owner screenshot/handover instructions; local P9",
+    "evidence": "../tests/deck-corrections-native.json"
+  },
+  {
+    "file": "22-powerpoint-independent-reference.png",
+    "title": "Independent reference explanation in native PowerPoint",
+    "scenario": "Native corrected43-slide draft review",
+    "caption": "Direct Microsoft PowerPoint Slide Show window capture through supported CUA, 2026-12-01 at approximately20:37UTC. Cropped only black letterbox bands to the actual slide bounds. The draft retains pending regression/closure labels on other slides.",
+    "outcome": "The separate reference construction, native metadata, frozen source expectation and stability distinction are readable on native slide36.",
+    "requirements": "Product Owner screenshot/handover instructions; local P9",
+    "evidence": "../tests/deck-corrections-native.json"
+  },
+  {
+    "file": "23-membership-pr7-open.png",
+    "title": "Final membership PR7 open for integration",
+    "scenario": "Final source integration qualification",
+    "caption": "Actual public Chromium viewport1600\u00d71000 at2026-12-01T20:59:50.993Z, before PR7 was promoted from develop to the release target. Browser attempt46743845773 later timed out navigating PR6 and did not verify the gallery.",
+    "outcome": "PR7 is open into develop with the39-contract membership correction. This public view shows no authenticated merge controls and establishes no test success. The later page-load timeout and retry are recorded separately.",
+    "requirements": "PBI-089 AC-2/8/16/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-membership-recovery/observations.json"
+  },
+  {
+    "file": "24-directory-pr9-starting.png",
+    "title": "Directory-boundary correction enters real PR validation",
+    "scenario": "Final directory-boundary source qualification",
+    "caption": "Actual public PR9 viewport1600\u00d71000 captured2026-12-01T21:53:26.320Z by hosted Chromium run46753711596, before integration completed.",
+    "outcome": "The current40-contract correction is open into develop. This starting state does not establish passing checks or merge authority; subsequent integration receipt records success.",
+    "requirements": "PBI-089 AC-2/8/16/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-directory-integration/e21-ui-46753711596/observations.json"
+  },
+  {
+    "file": "25-directory-pr10-starting.png",
+    "title": "Current release PR10 awaits complete native qualification",
+    "scenario": "Final directory-boundary release qualification",
+    "caption": "Actual public PR10 viewport1600\u00d71000 captured2026-12-01T22:18:39.617Z by hosted Chromium run46757329215. The displayed workflow state is the observed starting/pending state, not final success.",
+    "outcome": "The release combines the corrected develop source into main. Independent base/head/candidate identities and eventual check results are retained separately; public UI supplies no authenticated merge control.",
+    "requirements": "PBI-089 AC-16/17/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-directory-release-start/e21-ui-46757329215/observations.json"
+  },
+  {
+    "file": "26a-directory-release-merged.png",
+    "title": "Ordinary protected release merge is visible",
+    "scenario": "Final directory-boundary release qualification",
+    "caption": "Actual public PR10 viewport1600\u00d71000 captured2026-12-01T22:30:34.194Z after ordinary merge. The helper's generic starting filename denotes page navigation, not an open-state claim.",
+    "outcome": "The public PR displays Merged into main. The exact native Git merge receipt and tree identities separately establish delivered source; no authenticated merge controls or earlier click sequence are invented.",
+    "requirements": "PBI-089 AC-16/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-directory-release-readable/e21-ui-46760069818/observations.json"
+  },
+  {
+    "file": "26-directory-native-release-success.png",
+    "title": "Final corrected release passes all three jobs",
+    "scenario": "Final directory-boundary release qualification",
+    "caption": "Actual public release run46755497213 captured in a1600\u00d71000 Chromium viewport by hosted browser run46760069818, after native-candidate and Testing graph labels became visible. The presentation derivative crops(340,270)\u2013(1310,620), retaining the PR10 Success summary and all three green workflow graph nodes. The asynchronous sidebar still shows a spinner; no sidebar-job completion is claimed.",
+    "outcome": "Native candidate, native SQLcl release qualification and authenticated Testing all show success. Native artifacts independently prove3\u00d715 tests,20 drift challenges,40 retained rows and cleanup; this screenshot supports the visible status only.",
+    "requirements": "PBI-089 AC-10/16/17/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-directory-release-readable/e21-ui-46760069818/observations.json"
+  },
+  {
+    "file": "27-powerpoint-final-release.png",
+    "title": "Final release evidence in native PowerPoint",
+    "scenario": "Final43-slide native handover inspection",
+    "caption": "Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide37/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained.",
+    "outcome": "The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256.",
+    "requirements": "Product Owner screenshot/handover instructions; local P9",
+    "evidence": "../tests/deck-directory-validation/native-powerpoint.json"
+  },
+  {
+    "file": "28-powerpoint-final-outcomes.png",
+    "title": "Final execution and backlog boundaries in PowerPoint",
+    "scenario": "Final43-slide native handover inspection",
+    "caption": "Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide42/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained.",
+    "outcome": "The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256.",
+    "requirements": "Product Owner screenshot/handover instructions; local P9",
+    "evidence": "../tests/deck-directory-validation/native-powerpoint.json"
+  },
+  {
+    "file": "29-powerpoint-final-closing.png",
+    "title": "Final native closing slide",
+    "scenario": "Final43-slide native handover inspection",
+    "caption": "Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide43/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained.",
+    "outcome": "The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256.",
+    "requirements": "Product Owner screenshot/handover instructions; local P9",
+    "evidence": "../tests/deck-directory-validation/native-powerpoint.json"
   }
 ]

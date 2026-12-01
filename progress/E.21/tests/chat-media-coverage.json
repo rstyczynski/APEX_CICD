@@ -1,6 +1,6 @@
 {
-  "references": 31,
-  "approvedByteIdentities": 31,
+  "references": 59,
+  "approvedByteIdentities": 57,
   "unreviewed": [],
   "method": "Exact byte/pixel or black-letterbox-crop match to reviewed sprint media. Unknown media is not approved."
 }

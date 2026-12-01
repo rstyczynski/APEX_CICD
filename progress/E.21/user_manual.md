@@ -1,5 +1,161 @@
 # apxTest operating reference — Sprint E.21
 
+## Current correction walkthrough — slides 35–37
+
+Use this sequence for the corrected implementation at immutable source/controller e79a355e42352f3b9a98b3a161ba5ebd96b4388b. Start in a fresh Bash session in this APEX_CICD progress checkout. It requires the already prepared macOS Oracle/APEX host described below, Git/npm/Node and the existing apex-cicd Podman connection. It creates a new temporary clone and isolated Oracle fixtures. The versioned fixture SQL below remains the complete application/test input; no saved connection or credentials belong in checkout scratch. The [correction record](sprint_E.21_corrections.md) owns requirement/evidence applicability.
+
+First run both complete native suites, then demonstrate that Git's hidden-edit flags cannot authorize uncommitted SQL. The expected initial result is six E.5 and nine E.6 tests, zero failures/errors/disabled, successful cleanup and ACCEPT: local developer feedback. Each hidden edit must print the exact scoped path in a refusal before creating its output directory. Restoring only the injected SQL and flag makes the original evidence acceptable. A later README-only commit must also remain acceptable. These actions are actual developer Git operations; apxTest performs no Git writes.
+
+```bash
+E21_PROGRESS_ROOT=$(git rev-parse --show-toplevel)
+E21_CORRECTION_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e21-corrected-guide.XXXXXXXX")
+git clone --quiet https://github.com/rstyczynski/APEX_CICD_E.21.git "$E21_CORRECTION_WORK/candidate"
+cd "$E21_CORRECTION_WORK/candidate"
+git checkout --detach e79a355e42352f3b9a98b3a161ba5ebd96b4388b
+npm ci --ignore-scripts
+export APXTEST_ROOT="$PWD"
+export APXTEST_POLICY_COMMIT=e79a355e42352f3b9a98b3a161ba5ebd96b4388b
+export APXTEST_CONNECT=127.0.0.1:1521/FREEPDB1
+export APXTEST_ADMIN_COMMAND='["podman","--connection","apex-cicd","exec","-i","apex-db","sqlplus","-s","/ as sysdba"]'
+node bin/apxTest.cjs run --all --out "$E21_CORRECTION_WORK/bulk"
+node bin/apxTest.cjs verify --evidence "$E21_CORRECTION_WORK/bulk/evidence.json"
+E21_COMMITTED_HEAD=$(git rev-parse HEAD)
+for E21_FLAG in assume-unchanged skip-worktree; do
+  git update-index "--$E21_FLAG" fixtures/e6/schema.sql
+  printf '\n-- Hidden source edit for the correction demonstration\n' >> fixtures/e6/schema.sql
+  test -z "$(git diff --name-only HEAD)"
+  if node bin/apxTest.cjs run --all --out "$E21_CORRECTION_WORK/blocked-$E21_FLAG"; then
+    printf 'Unexpected acceptance\n'
+    false
+  else
+    printf 'Observed required hidden-input refusal: %s\n' "$E21_FLAG"
+  fi
+  test ! -d "$E21_CORRECTION_WORK/blocked-$E21_FLAG"
+  test "$(git rev-parse HEAD)" = "$E21_COMMITTED_HEAD"
+  git show HEAD:fixtures/e6/schema.sql > fixtures/e6/schema.sql
+  git update-index "--no-$E21_FLAG" fixtures/e6/schema.sql
+  node bin/apxTest.cjs verify --evidence "$E21_CORRECTION_WORK/bulk/evidence.json"
+done
+printf '\nUnrelated README-only demonstration\n' >> README.md
+git add README.md
+git -c user.name='E21 demonstration' -c user.email=e21@example.invalid commit -m 'docs: unrelated correction demonstration'
+node bin/apxTest.cjs verify --evidence "$E21_CORRECTION_WORK/bulk/evidence.json"
+E21_LINK_WORK="$E21_CORRECTION_WORK/linked-candidate"
+git clone --quiet "$E21_CORRECTION_WORK/candidate" "$E21_LINK_WORK"
+mkdir -p "$E21_LINK_WORK/docs"
+mv "$E21_LINK_WORK/fixtures/e5" "$E21_LINK_WORK/docs/e5-linked"
+ln -s ../docs/e5-linked "$E21_LINK_WORK/fixtures/e5"
+git -C "$E21_LINK_WORK" add docs/e5-linked fixtures/e5
+git -C "$E21_LINK_WORK" -c user.name='E21 demonstration' -c user.email=e21@example.invalid commit -m 'test: committed directory-link input'
+if APXTEST_ROOT="$E21_LINK_WORK" node "$E21_CORRECTION_WORK/candidate/bin/apxTest.cjs" run --all --out "$E21_CORRECTION_WORK/blocked-directory-link"; then
+  printf 'Unexpected acceptance of a committed directory link\n'
+  false
+else
+  printf 'Observed required refusal of committed Git mode120000 at fixtures/e5\n'
+fi
+test ! -d "$E21_CORRECTION_WORK/blocked-directory-link"
+if APXTEST_ROOT="$E21_LINK_WORK" node "$E21_CORRECTION_WORK/candidate/bin/apxTest.cjs" verify --evidence "$E21_CORRECTION_WORK/bulk/evidence.json"; then
+  printf 'Unexpected reuse after the directory-link change\n'
+  false
+else
+  printf 'Observed required evidence refusal for the linked candidate\n'
+fi
+printf 'Verified demonstration source/output: %s\n' "$E21_CORRECTION_WORK"
+```
+
+The [current guide rehearsal](tests/directory-guide-rehearsal.log) records the actual command sequence. The [live CLI record](tests/live-directory-corrections.log) additionally shows both run and verification refusals with each hidden flag.
+
+For the database gap, expected definitions now come from newly created, separate Oracle reference schemas built from committed production files and the declared qualification-table DDL. Oracle DBMS_METADATA extracts complete supported logical DDL and dependent object/column grants. The workflow compares the source-authoring schema against that reference, freezes it before deployment, and later compares fresh/upgrade/repeat targets to the same frozen expectation. The native SQLcl configuration explicitly disables export formatting so source text identity survives export/package/deploy. SQLcl PROJECT retains every native delivery operation. The exact bookkeeping exclusions, supported definition types and conservative limits are in the [utility reference](../../sprint-work/E.21/README.md#committed-inputs-and-independent-native-definitions).
+
+The [real E.5 packaged CLI demonstration](tests/live-native-drift.log) disables HELLO_TEXT_VALID after native deployment. The CLI refuses against the independent source baseline; [its receipt](tests/live-native-drift-receipt.json) proves the clean native match and restoration. This E.5-only demonstration is separate from required full two-suite qualification. The full qualification tests fresh installation, upgrade and repeat with fifteen tests per phase, eighteen real DDL challenges, retained-data checks and cleanup. Current run/candidate identities and final gate applicability appear in the [correction record](sprint_E.21_corrections.md) and [test record](sprint_E.21_tests.md).
+
+The [offline gallery](screenshots/index.html) links actual correction PR/workflow observations and full-resolution captures. [Chat snapshots](chat/index.html) preserve accessible requests, responses and separate tool activity with exact coverage and limitations. The original delivery sequence below is retained as historical, version-specific evidence; its old authenticated-consumer constants must not be used to claim current-run acceptance. The current authenticated replay below uses the final independently recorded release.
+
+## Current release evidence replay — slides 37–40
+
+Continue in the same Bash session after the first walkthrough. This uses the retained proposed-merge candidate and the authenticated reports shipped in this progress checkout. Expected origin values below were independently recorded from PR 10 and the current main workflow before publication. The approved controller and signer workflow are different recorded Git states; neither is inferred from an untrusted manifest. The expected visible result is ACCEPT for complete authenticated e5/e6 evidence. An authenticated developer-only bulk dispatch has a different scope and does not authorize this PR.
+
+```bash
+E21_RELEASE_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e21-release-consumer.XXXXXXXX")
+git clone --quiet https://github.com/rstyczynski/APEX_CICD_E.21.git "$E21_RELEASE_WORK/candidate"
+git -C "$E21_RELEASE_WORK/candidate" fetch origin refs/tags/e21-evidence-release-5bc61d27
+git -C "$E21_RELEASE_WORK/candidate" switch --detach 5bc61d27fbcd86c56b000db6ed609a5441b6d026
+export APXTEST_ROOT="$E21_RELEASE_WORK/candidate"
+export APXTEST_POLICY_COMMIT=e79a355e42352f3b9a98b3a161ba5ebd96b4388b
+export APXTEST_TRUST="$E21_PROGRESS_ROOT/progress/E.21/tests/directory-trust.json"
+export APXTEST_EXPECTED_ORIGIN='{
+ "repository":"rstyczynski/APEX_CICD_E.21",
+ "workflow":".github/workflows/testing.yml",
+ "controller":"e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+ "run":"46755497213",
+ "candidate":"5bc61d27fbcd86c56b000db6ed609a5441b6d026",
+ "workflowSha":"3ddf56dc5fdcaae364d2732b42a3db4d9150ff33"
+}'
+node "$E21_CORRECTION_WORK/candidate/bin/apxTest.cjs" verify \
+  --evidence "$E21_PROGRESS_ROOT/progress/E.21/tests/directory-release-authenticated/evidence.json" \
+  --enforce --required e5,e6
+```
+
+The supported developer workflow was also exercised at this exact source:
+
+```bash
+gh workflow run testing.yml -R rstyczynski/APEX_CICD_E.21 \
+  --ref fix/scoped-directory-inputs \
+  -f candidate=e79a355e42352f3b9a98b3a161ba5ebd96b4388b \
+  -f base=e79a355e42352f3b9a98b3a161ba5ebd96b4388b \
+  -f mode=bulk -f correlation=e21-directory-manual-bulk
+```
+
+[Actual developer dispatch46753183637](https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46753183637) passes native candidate and Testing; PR-only migration qualification is correctly skipped. The [current test record](sprint_E.21_tests.md) owns the final release outcome and command rehearsal receipt.
+
+## Current selective, package and procedure journey — slides 9–18
+
+This independent Bash sequence starts from immutable corrected source, commits a harmless E.6 comment, explains and executes only E.6, then exercises native suite/package/procedure selection. A passing single procedure must fail required-suite verification. It finally branches again at the same immutable base, commits an E.5-only comment and executes only E.5. Expected counts are9 for E.6,7 for its first package,1 for creates_pair and 6 for E.5; counts are observed reviewed fixture inventories. Explain performs no database access and does not establish assertion adequacy. Commands use only synthetic fixtures and isolated schemas. [Actual rehearsal](tests/directory-selective-guide-rehearsal.log) and [retained outputs](tests/directory-selective-guide/) support this current journey. Run this in its own fresh Bash session from any directory; it establishes all required variables itself.
+
+```bash
+E21_SELECT_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e21-selective-guide.XXXXXXXX")
+git clone --quiet https://github.com/rstyczynski/APEX_CICD_E.21.git "$E21_SELECT_WORK/candidate"
+cd "$E21_SELECT_WORK/candidate"
+E21_BASE=e79a355e42352f3b9a98b3a161ba5ebd96b4388b
+git switch -c demo-e6 "$E21_BASE"
+npm ci --ignore-scripts
+export PATH="$PWD/bin:$PATH"
+export APXTEST_ROOT="$PWD"
+export APXTEST_POLICY_COMMIT="$E21_BASE"
+export APXTEST_CONNECT=127.0.0.1:1521/FREEPDB1
+export APXTEST_ADMIN_COMMAND='["podman","--connection","apex-cicd","exec","-i","apex-db","sqlplus","-s","/ as sysdba"]'
+printf '\n-- Demonstration: E6-only committed input\n' >> fixtures/e6/api.sql
+git add fixtures/e6/api.sql
+git -c user.name='E21 demonstration' -c user.email=e21@example.invalid commit -m 'demo: E6-only committed input'
+apxTest run --base "$E21_BASE" --explain
+apxTest run --base "$E21_BASE" --out "$E21_SELECT_WORK/e6-selected"
+apxTest verify --evidence "$E21_SELECT_WORK/e6-selected/evidence.json" --required e6
+apxTest run --suite E6_TEST:e6.requests --out "$E21_SELECT_WORK/e6-suite"
+apxTest run --suite E6_TEST.TEST_SECURE_GREETINGS --out "$E21_SELECT_WORK/e6-package"
+apxTest run --test E6_TEST.TEST_SECURE_GREETINGS.creates_pair --out "$E21_SELECT_WORK/e6-single"
+if apxTest verify --evidence "$E21_SELECT_WORK/e6-single/evidence.json" --required e6; then
+  printf 'Unexpected acceptance of a single test as the required suite\n'
+  false
+else
+  printf 'Observed required partial-scope refusal\n'
+fi
+git switch -c demo-e5 "$E21_BASE"
+printf '\n-- Demonstration: E5-only committed input\n' >> fixtures/e5/api.sql
+git add fixtures/e5/api.sql
+git -c user.name='E21 demonstration' -c user.email=e21@example.invalid commit -m 'demo: E5-only committed input'
+apxTest run --base "$E21_BASE" --explain
+apxTest run --base "$E21_BASE" --out "$E21_SELECT_WORK/e5-selected"
+apxTest verify --evidence "$E21_SELECT_WORK/e5-selected/evidence.json" --required e5
+printf 'Selective demonstration outputs: %s\n' "$E21_SELECT_WORK"
+```
+
+## Predecessor release replay — historical
+
+The earlier02f944c authenticated recipe and its exact former shell session are retained in [the source-qualified helper](tests/rehearse_release_consumer.sh) and [actual execution record](tests/membership-final-walkthrough.log). They cannot be combined with the current controller clone; runner/input identities deliberately refuse that substitution. Use the complete current release replay above.
+
+## Original delivery walkthrough — historical source/version
+
+
 [Complete presentation walkthrough](sprint_E.21_increment_demo.md) · [Requirements and evidence](sprint_E.21_checklist.md) · [Gallery](screenshots/index.html) · [Chat archive](chat/index.md)
 
 ## Supported tasks and boundaries
@@ -1637,6 +1793,10 @@ prompt  ...done
 -- sqlcl_snapshot {"hash":"deb1d4b2f969b0c0a7a71bdd828d4e280bdd4a3c","type":"APEX_APPLICATIONS","name":"f810603","schemaName":"E6_APP","sxml":""}
 ```
 
+## Historical original command rehearsal — source 060787f
+
+The remaining original command journey records the initial accepted implementation and its then-current workflow identities. It remains version-scoped reference, not instructions for qualifying current source. Use the corrected bulk, selective and authenticated release journeys above for current execution. The complete fixture SQL is unchanged and remains current input. Historical runs do not establish that the subsequently discovered gaps were fixed.
+
 ## One Bash session: prepare the local candidate
 
 The following native Git operations create a disposable independent clone, select its actual develop base and commit a comment-only E.6 source change. npm installs locked dependencies. The CLI will not perform any of these Git writes for you. The separately approved controller supplies policy; candidate edits cannot approve a weaker policy. The temporary directory is diagnostic scratch, never a saved connection store.
@@ -1747,7 +1907,7 @@ The reusable action declares evidence/root/policy/trust/origin/required inputs a
 
 ## Consume an authenticated hosted result from the CLI
 
-This fixed integration example checks actual run 46693666349. The candidate commit comes from the independently recorded PR3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
+This fixed integration example checks actual run 46693666349. The candidate commit comes from the independently recorded PR 3 proposed merge; workflow/controller/run identities come from the approved run ledger and external trust policy, not from reading and trusting manifest claims. Native Git acquires that exact source into another disposable checkout. The trusted060787f executable owns verification, while APXTEST_ROOT names the separately checked-out candidate. `gh attestation verify` needs access to its supported trust-root cache/network. It validates the retained Sigstore bundle, then the narrow adapter enforces workflow/controller/run/candidate policy. A later different candidate must supply its own independently resolved identities and fresh evidence.
 
 ```bash
 cd "$E21_PROGRESS_ROOT"

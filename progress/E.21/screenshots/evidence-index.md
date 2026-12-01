@@ -83,3 +83,47 @@ Actual hosted browser run46711711516 passes at companion source b445fc9. The off
 ## Resumed correction captures
 
 Captures 16–17 record actual public PR5 and native qualification starting states in hosted Chromium run46725191413, with browser viewport 1600×1000 and timestamps in [the observation record](../tests/ui-corrections-start/observations.json). Their criteria are PBI-089 AC-2/10/16/17/19. They do not prove later functional success or authenticated merge controls. The current native CUA attempt returned “The browser access host is unavailable”; no local application capture is claimed. The hosted regression also decoded all existing gallery images and tested Next, Previous and full-resolution links. A repeat will verify the expanded gallery before handover.
+
+Captures18–19 show the actual public PR6 open state and corrected bound validation in progress from [run46733163111](../tests/ui-corrected-release-start/observations.json). The original seventeen-image gallery decoded, and Next/Previous/full-resolution navigation passed in that same browser test. The final expanded gallery is rechecked separately.
+
+Capture20 records all three successful jobs in actual corrected native release46732821126. [Full viewport](20-corrected-native-release-success.png), [presentation crop](20-corrected-native-release-success-detail.png) and [timestamped browser observations](../tests/ui-corrected-release-success/observations.json) retain the context. This functional run is distinct from the later actual-head protection check.
+
+Captures21–22 show actual corrected draft slides37/36 in native Microsoft PowerPoint Slide Show, with only black letterbox bands cropped. [Native receipt](../tests/deck-corrections-native.json) binds the unchanged draft hash and43-slide count. The embedded screenshot renders and both slides are legible. The draft remains a draft pending complete regression/closure; no later final-state observation is invented.
+
+Capture23 preserves the actual PR7 open integration state before promotion. Its browser attempt failed later on PR6 because networkidle did not complete within60seconds; [exact failure](../tests/ui-membership-recovery-failure.log) and [partial observations](../tests/ui-membership-recovery/observations.json) are retained. The capture is valid; that incomplete browser run is not counted as a gallery pass. Navigation now waits for DOM content and a visible heading, followed by actual screenshot/font/image rendering and existing gallery interaction checks.
+
+## Current directory-boundary correction captures
+
+### Directory-boundary correction enters real PR validation
+
+[Full-resolution capture](24-directory-pr9-starting.png). Actual public PR9 viewport1600×1000 captured2026-12-01T21:53:26.320Z by hosted Chromium run46753711596, before integration completed. Observed: The current40-contract correction is open into develop. This starting state does not establish passing checks or merge authority; subsequent integration receipt records success. Applicable authority: PBI-089 AC-2/8/16/19; Product Owner screenshot instructions. [Associated record](../tests/ui-directory-integration/e21-ui-46753711596/observations.json).
+
+### Current release PR10 awaits complete native qualification
+
+[Full-resolution capture](25-directory-pr10-starting.png). Actual public PR10 viewport1600×1000 captured2026-12-01T22:18:39.617Z by hosted Chromium run46757329215. The displayed workflow state is the observed starting/pending state, not final success. Observed: The release combines the corrected develop source into main. Independent base/head/candidate identities and eventual check results are retained separately; public UI supplies no authenticated merge control. Applicable authority: PBI-089 AC-16/17/19; Product Owner screenshot instructions. [Associated record](../tests/ui-directory-release-start/e21-ui-46757329215/observations.json).
+
+## Final corrected release and native presentation observations
+
+### Ordinary protected release merge is visible
+
+[Full-resolution capture](26a-directory-release-merged.png). Actual public PR10 viewport1600×1000 captured2026-12-01T22:30:34.194Z after ordinary merge. The helper's generic starting filename denotes page navigation, not an open-state claim. Observed: The public PR displays Merged into main. The exact native Git merge receipt and tree identities separately establish delivered source; no authenticated merge controls or earlier click sequence are invented. Applicable authority: PBI-089 AC-16/19; Product Owner screenshot instructions. [Associated record](../tests/ui-directory-release-readable/e21-ui-46760069818/observations.json).
+
+### Final corrected release passes all three jobs
+
+[Full-resolution capture](26-directory-native-release-success.png). Actual public release run46755497213 captured in a1600×1000 Chromium viewport by hosted browser run46760069818, after native-candidate and Testing graph labels became visible. The presentation derivative crops(340,270)–(1310,620), retaining the PR10 Success summary and all three green workflow graph nodes. The asynchronous sidebar still shows a spinner; no sidebar-job completion is claimed. Observed: Native candidate, native SQLcl release qualification and authenticated Testing all show success. Native artifacts independently prove3×15 tests,20 drift challenges,40 retained rows and cleanup; this screenshot supports the visible status only. Applicable authority: PBI-089 AC-10/16/17/19; Product Owner screenshot instructions. [Associated record](../tests/ui-directory-release-readable/e21-ui-46760069818/observations.json).
+
+### Final release evidence in native PowerPoint
+
+[Full-resolution capture](27-powerpoint-final-release.png). Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide37/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained. Observed: The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256. Applicable authority: Product Owner screenshot/handover instructions; local P9. [Associated record](../tests/deck-directory-validation/native-powerpoint.json).
+
+### Final execution and backlog boundaries in PowerPoint
+
+[Full-resolution capture](28-powerpoint-final-outcomes.png). Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide42/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained. Observed: The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256. Applicable authority: Product Owner screenshot/handover instructions; local P9. [Associated record](../tests/deck-directory-validation/native-powerpoint.json).
+
+### Final native closing slide
+
+[Full-resolution capture](29-powerpoint-final-closing.png). Direct Microsoft PowerPoint Slide Show window capture through supported CUA,2026-12-01 at approximately22:34UTC, slide43/43. Only black letterbox bands were cropped; original app captures and exact bounds are retained. Observed: The final corrected file opens without repair and displays readable actual content. The release screenshot and caption, explicit execution/backlog distinction and closing lifecycle boundary are inspected separately. The file is closed without saving and retains its validated SHA-256. Applicable authority: Product Owner screenshot/handover instructions; local P9. [Associated record](../tests/deck-directory-validation/native-powerpoint.json).
+
+## Final30-capture gallery verification
+
+Actual hosted Chromium run46761388978 passes on the exact final local HTML and all30 image bytes. All image elements decode, Next/Previous navigate correctly and full-resolution opening works from file:// without a server or external assets. [Identity/navigation receipt](../tests/directory-gallery-verification.json), [actual browser observations](../tests/ui-final-gallery/e21-ui-46761388978/observations.json) and [overview](../tests/ui-final-gallery/e21-ui-46761388978/gallery-overview.png) preserve the result. Supporting validation captures are not recursively added to the gallery. The separate authored-link audit checks all evidence paths and anchors in the complete checkout.

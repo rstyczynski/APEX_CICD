@@ -1,0 +1,399 @@
+{
+  "slides": 43,
+  "renderSize": "1280x720",
+  "currentFinalChangedIndividuallyInspected": [
+    9,
+    10,
+    12,
+    13,
+    17,
+    18,
+    19,
+    21,
+    35,
+    36,
+    37,
+    39,
+    40,
+    42
+  ],
+  "pixelIdenticalToPreviouslyReviewedDraft": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    14,
+    15,
+    16,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    38,
+    41,
+    43
+  ],
+  "endingRechecked": 43,
+  "finalChecks": "All changed command/correction/verification/outcome slides and the ending inspected individually; slide37/42 rechecked after last caption/status clarification. No clipping, overlap, broken image or unreadable command observed. Native representative opening/slideshow is recorded separately.",
+  "slidesHashes": {
+    "1": {
+      "pngSha256": "7dc0b29200274ef296bef4c0107a686c8b7fc2435355c35d7c38ef645752f3fd",
+      "pixelsSha256": "7bf73726a454d510fea8aeb92e5e3e2c41ebe7eb0815edabfc5b395655285e0f",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "2": {
+      "pngSha256": "24d5276c4a6e60c1d58cfe200d678f7c67c08eb80925a8fb529b6b8aafd2ce0c",
+      "pixelsSha256": "7205b4ab06636b97920a129e088b3208408a7f2f1a82a7374db88b092339e0da",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "3": {
+      "pngSha256": "ad4cf530b21e7cf67782dee942a15cc274108fe9d12c30fac8112a58d2ef5f17",
+      "pixelsSha256": "4524cfc3edda7fd7d74a5f54b85ac5be9bd3dfc71c3e04c245fa7a0d56cd5db9",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "4": {
+      "pngSha256": "a7d00811c47eeea41487ea30d93a9fdef4e84863b9acdc51a217fc35d13ac253",
+      "pixelsSha256": "28251f46a7ca4db222c3dd98e1e2286b47b2858cb0d577317d420bb4a4416497",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "5": {
+      "pngSha256": "b2a6d0bf663eec0b8e0c0b32bf8ac6dad2e618483d15d5e6788a23e4e1310655",
+      "pixelsSha256": "ab9242e5890d54864b3dcdbf71d6a34289e04de5ce3258e20eee170d0ea82b19",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "6": {
+      "pngSha256": "61edbca051f0cdb6fd3d3f3df1a4e7ff8929a3478b2467d39686cee5fd583b37",
+      "pixelsSha256": "a1817a07539b8b03140cfcd12f770ba0c2026a02cf318d911fc7183ad62b3b4e",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "7": {
+      "pngSha256": "c1d665676e22217db8c4dfee592fa12593f7f1da91c96e6cfe79ee2201bbd608",
+      "pixelsSha256": "c54232620569372ae1829003fd8eca7be4725db6a66340b4115306cb075ca8c2",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "8": {
+      "pngSha256": "875542a0fbf1e7f9806584475f3df34c76c6af9174c9b372a9da2d05f4a75122",
+      "pixelsSha256": "0fb78c38e26cb47880dfcacd06392b6e39c18425ebac6244f44aac7834d905b8",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "9": {
+      "pngSha256": "5f644b571f55beae70eb2e043c7915b2b98d8c41a10e8174de133e4bd1490bc0",
+      "pixelsSha256": "056720267b2851bbc6830f7bd40fd77e037a9ce0ba710929629735534ca75245",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "10": {
+      "pngSha256": "fed3cf5bd91c26b0da92b67b7db9e4ec4feecec6b535fd148c53d1daac3544f2",
+      "pixelsSha256": "c3b320185cfb965483b51087734dc619b27a84a42d3ab26acc51d65dbdb71270",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "11": {
+      "pngSha256": "121053442abb851877a5d48f27cfd63bb3422daa6e699022536933b3672034a1",
+      "pixelsSha256": "4b7a3b016059f76bcfe77e304e59618c7442e5b43e79d6f3a78e50074c0e5006",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "12": {
+      "pngSha256": "ba6f99d63187a9701818d3d0ae83434016733720aca4952e9ed0bdb42a529d22",
+      "pixelsSha256": "8df87c5fcfbc80c616d8ed70ada9e0f186195808e61c21a2b1585f864a0b35ba",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "13": {
+      "pngSha256": "5e9de5ae3b5ffa3f5d326552426b826b05a4ae0c7590f1760fffb5dfa9df4f51",
+      "pixelsSha256": "9a950cb7f4b3887b9224dcaaa30f91633da1d97c139f550b4fd2ac05f323deb0",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "14": {
+      "pngSha256": "343d13b20e68e0adcb1986b7ff9cb5919f53a2061b9073ebe92c8c54d65f94b9",
+      "pixelsSha256": "5754fc78efbf64445ddece7ea560a974f0ffe45fbdb1e3c9a9f263863d5f62ad",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "15": {
+      "pngSha256": "6ecf1448132e2784f49ec16ba3c8c7cf16d2e3d799024142566e66dc340eda00",
+      "pixelsSha256": "2b49f280b970c5ad13982a75340800bfa44f7727ac6068db1980acdf6f5a464c",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "16": {
+      "pngSha256": "f638b29990c51e52f6295a13b3378dd2dca8c5f50981f00ef0669237030cea05",
+      "pixelsSha256": "e25c38457ec1754e135d1907594dc12abbd6947a5f064295daff8004d86631aa",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "17": {
+      "pngSha256": "ce8d885d3d93f17587b33b6f982e6db7f3e2d6ee92975836bde2abbf2de3dad8",
+      "pixelsSha256": "942bd9e337d9f2d676cdbef2bdbc79448bf4cd41597ed3e945b034ca4af1971c",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "18": {
+      "pngSha256": "71bab3845db664a0dc8654cb71a163ca0e3bc604e789a08234de3d349a83769a",
+      "pixelsSha256": "d95c4f3a86ae8a7bf70dd72d72e3ce2cdd7bc40751973e7d0bc1b5c682a56ba1",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "19": {
+      "pngSha256": "5134c2dd9bd96efd07b77b2d8b6bbc5a913295e055b5277bc2adfe745464c05e",
+      "pixelsSha256": "e303c52c7af18d600898282a579e01c16785c858db13fa6ecfe56ca533725a99",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "20": {
+      "pngSha256": "a8ab502d102348808e2a0c8cee6a7fb453de66d19f0d0202f5362d26b3750a54",
+      "pixelsSha256": "66ce9486bd37520126f7e9c54731f82d1aa04f3520fd3c69bb5e2f0da9ce2b79",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "21": {
+      "pngSha256": "b483692cf419d5e32eb9fd395a9769da0c2b333558481b8704ebaf8a8c92d249",
+      "pixelsSha256": "be82f56c1ceaa7975b4bdbd8035e67806f750c63d11b180b073ca00fb7e70368",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "22": {
+      "pngSha256": "a7bf8f6295894e2282c4f328c780ce35df16b2706e6fdee3d081c517aef1cef0",
+      "pixelsSha256": "ebe0e85ee95ed5b52cf62a50caf60601b63d5410842395cd015ad2d45c0fd46c",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "23": {
+      "pngSha256": "335cac25afd6975a05b3403baf3f8c3fda225a73f6c7f0234dd7b4159ae960a9",
+      "pixelsSha256": "6fe8a230bec738da85a04cac742b9405203a4c0620cfbc3d958c2035f1b161e1",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "24": {
+      "pngSha256": "a7a238d576f3878f6b991e69d58f4a48b48379c86fe810282a0376f08c118498",
+      "pixelsSha256": "00fff6894063acf7117a2d24b33a07a166fb899c8c211a010a2a9bb5e8328a3a",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "25": {
+      "pngSha256": "d7fb0e05d2630a0c9923b90d8289a1f30d9aedab5bf538b8bc84107da2e983bd",
+      "pixelsSha256": "518e4991c07e066dc0bbc2c8d04936027ca96e0ead7ddd73d166b54d2f624366",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "26": {
+      "pngSha256": "f93ffeee6a688f670db7d113c319c9d9a85c303cdc877148e8ee7fecaac6b772",
+      "pixelsSha256": "00dab2a371d449c14d86e91517c11f23ad2f659cbb495900bf33ddcbf6aa14dc",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "27": {
+      "pngSha256": "47a5290e5907bfec42d4fbc0ea2a5782baab4546edc6714d9e5480c44b36a35c",
+      "pixelsSha256": "9990a918fb24bb51a009a308f04de133826c986caf6b5c4d9ffd1f67266e053d",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "28": {
+      "pngSha256": "bc3854b681044682ccc6e4deff9db3ab180f75aaccdf07ee2d0767374ceb66de",
+      "pixelsSha256": "cec570b9dc455758d1a6e9b30130888143584b67c0a9bdda66abc4f0d8662280",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "29": {
+      "pngSha256": "68798055b7e828a362b8d2077c23eac0218c83b3bf55addaeb0be2b03ce6c92d",
+      "pixelsSha256": "13f36f5a4fd8196518ee38ecd075595b380db154aac104be06c7bac1b221a405",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "30": {
+      "pngSha256": "93f3d3da3cbebfa99032c9849c015b2c44e01cea17bac5e51eb9d3ab3cc497da",
+      "pixelsSha256": "d66caeeb31a5cc3cda97b99fa656f0e898e787f996bc4fba6c383deb8603eb91",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "31": {
+      "pngSha256": "9c86deebf5f49c4e7458b38b97f825d800662bce94d1b6d90fa81199f419b072",
+      "pixelsSha256": "e0289bd0b26c1a4d16345d5e32e4ea0dd0a56196c21b70b161dab5f597f6d394",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "32": {
+      "pngSha256": "ace6e5d997e87f5872afa0e9e624d9bd226003045ee67489626288fc49abc2c4",
+      "pixelsSha256": "c2fe7ec87d18349bacfa9e7cce401d3c31323f7013160f868c1fa6ec10a05b33",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "33": {
+      "pngSha256": "9e9db00af53fec54dad5d211109b3aca823c08dc302725b6caed0b2f894dc50e",
+      "pixelsSha256": "a7d480c5011325ca99dfa18a3c22f6985ffe50f3506d2f24ad83058226685831",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "34": {
+      "pngSha256": "bb4e9046b868d1df0dffcb5f22a14019bfcadf2ee476c20e9cb41ee046d275d0",
+      "pixelsSha256": "6001f0d28998dd37efd732b0c80987fbea43d0075e2ef47d434f339509957ab4",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "35": {
+      "pngSha256": "ab5a0c41792f8b09276da18c9bc493f1290045708557c60e1a5273fe65b5e33a",
+      "pixelsSha256": "d24372f88d1efc95d26f45c59a08d938961e94589eef53d5bd43adf26e94c72b",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "36": {
+      "pngSha256": "b6d7e183b1f5371d781c4c661b736d97eeeb09f08a92198f413932bbf9aa009a",
+      "pixelsSha256": "0f6709b02b36d2a593e1f075efba1d1934f6676b1dbf2ba42ba9bc914a8e8a02",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "37": {
+      "pngSha256": "93102dbf445fa02b594b716437e208f470425d69f25086e8951a87e33ade678c",
+      "pixelsSha256": "c5946b850edb5ed97c2761a75c58a0494291843ce1299eb2d7032b13accce54c",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "38": {
+      "pngSha256": "6e9fa0b6a7b0ad8220c7e8ba5c3b70038cc887b13176d9fb82962498a6886f68",
+      "pixelsSha256": "4efc60060726b926879f58125bd2abd3f9bfc473436efcd3dae05ba6632833f7",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "39": {
+      "pngSha256": "dbf9a137457deadf8e029c12f0148badabfe27506fa94e6c413204d01f2f383b",
+      "pixelsSha256": "ea9f828b480215bfb27825923fb281010d7d66a7ce715cf78c546475db27b9a1",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "40": {
+      "pngSha256": "276a45c8654beca8ae56f66006def30377d5f0f17f6725bf805de38d6db133e0",
+      "pixelsSha256": "2383990ea061401b4555a017e9e32e7c5109ba08744f47d035d7d13451330073",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "41": {
+      "pngSha256": "daa365466f3fe884a6b0b183447052c2909b4a6ec5cac976f1c16d9d3e29b300",
+      "pixelsSha256": "2e0b185a9f296d1eb0044997fd6be25083f4b6d6981eaa0a53c75f87240439a2",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "42": {
+      "pngSha256": "a28602a948f4c568f39d1855695d9ec0d4882c614edad17324086c76c3b6724f",
+      "pixelsSha256": "8fd3ec12737e64c3c45aac8c9c6fd18faecd762f0d88c26ea4b514e6833db7d5",
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "43": {
+      "pngSha256": "3f8ec1197a452e7c3a559ee60b1e81d21bad117ab6ea41b9093a8c4a2a735dad",
+      "pixelsSha256": "4627bc9ae6e25eaa658fac10e49a157dd0a1a8848168416d2c0353361703a598",
+      "size": [
+        1280,
+        720
+      ]
+    }
+  }
+}
