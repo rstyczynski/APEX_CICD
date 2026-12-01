@@ -1,6 +1,7 @@
 """Exercise the sprint launcher without starting Codex or changing sprint state."""
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -37,6 +38,15 @@ sys.exit(130 if mode in ("interrupt", "signal") else 7 if mode == "error" else 0
 
 
 class SprintFinalizeTest(unittest.TestCase):
+    def setUp(self):
+        checkout = tempfile.TemporaryDirectory(prefix="test-sprint-checkout-")
+        self.addCleanup(checkout.cleanup)
+        self.project_root = Path(checkout.name).resolve()
+        (self.project_root / "bin").mkdir()
+        shutil.copy2(SCRIPT, self.project_root / "bin/sprint-finalize.sh")
+        shutil.copytree(ROOT / "etc", self.project_root / "etc")
+        self.script = self.project_root / "bin/sprint-finalize.sh"
+
     def run_launcher(self, mode, *args):
         with tempfile.TemporaryDirectory(prefix="test-sprint-finalize-") as directory:
             root = Path(directory)
@@ -46,7 +56,7 @@ class SprintFinalizeTest(unittest.TestCase):
             capture = root / "calls.jsonl"
             env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"],
                        CAPTURE=str(capture), MOCK_MODE=mode, TMPDIR=directory)
-            result = subprocess.run(["bash", str(SCRIPT), *args], cwd=directory,
+            result = subprocess.run(["bash", str(self.script), *args], cwd=directory,
                                     env=env, capture_output=True, text=True, timeout=30)
             calls = [json.loads(line) for line in capture.read_text().splitlines()] if capture.exists() else []
             return result, calls
@@ -62,7 +72,7 @@ class SprintFinalizeTest(unittest.TestCase):
         self.assertNotIn("--new", calls[1]["args"])
         states = []
         for call in calls:
-            self.assertEqual(call["cwd"], str(ROOT))
+            self.assertEqual(call["cwd"], str(self.project_root))
             args = call["args"]
             states.append(args[args.index("--state") + 1])
             prompt = args[args.index("--prompt") + 1]
@@ -105,7 +115,7 @@ class SprintFinalizeTest(unittest.TestCase):
                        CAPTURE=str(capture), MOCK_MODE="signal", TMPDIR=directory)
 
             def invoke(*args):
-                return subprocess.run(["bash", str(SCRIPT), "--sprint", "E.18", *args],
+                return subprocess.run(["bash", str(self.script), "--sprint", "E.18", *args],
                                       cwd=directory, env=env, capture_output=True,
                                       text=True, timeout=30)
 
@@ -116,7 +126,7 @@ class SprintFinalizeTest(unittest.TestCase):
             run_dir = Path(state).parent
             log = (run_dir / "attempt-1.txt").read_bytes()
             env["MOCK_MODE"] = "retry"
-            result = invoke("--continue", str(run_dir), "--extra-prompt", "Error fixed.")
+            result = invoke("--continue", "--extra-prompt", "Error fixed.")
             self.assertEqual(result.returncode, 0, result.stderr)
             calls = [json.loads(line)["args"] for line in capture.read_text().splitlines()]
             self.assertEqual(len(calls), 2)
@@ -130,6 +140,10 @@ class SprintFinalizeTest(unittest.TestCase):
             self.assertEqual((run_dir / "attempt-1.txt").read_bytes(), log)
             self.assertEqual(len(list(run_dir.glob("continue.*/attempt-1.txt"))), 1)
 
+            # Another sprint must never silently attach to this sprint's thread.
+            result = invoke("--continue", "--sprint", "E.19")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("No saved run for Sprint E.19", result.stderr)
             result = invoke("--continue", str(run_dir), "--sprint", "E.19")
             self.assertEqual(result.returncode, 2)
             self.assertIn("Cannot continue Sprint E.19", result.stderr)
@@ -139,11 +153,25 @@ class SprintFinalizeTest(unittest.TestCase):
             self.assertIn("thread.json", result.stderr)
             self.assertEqual(len(capture.read_text().splitlines()), 2)
 
+            # A new run supersedes the previous one for the same sprint.
+            result = invoke()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            latest = json.loads(capture.read_text().splitlines()[-1])["args"]
+            latest_state = latest[latest.index("--state") + 1]
+            self.assertNotEqual(latest_state, state)
+            result = invoke("--continue")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            resumed = json.loads(capture.read_text().splitlines()[-1])["args"]
+            self.assertEqual(resumed[resumed.index("--state") + 1], latest_state)
+            self.assertNotIn("--new", resumed)
+
     def test_help_and_invalid_arguments_never_launch(self):
         for args, expected in (([], 2), (["--help"], 0), (["--sprint"], 2),
                                (["--extra-prompt", "Check compatibility."], 2),
                                (["--extra-prompt"], 2), (["--unknown"], 2),
                                (["--continue"], 2),
+                               (["--sprint", "E.18", "--continue"], 2),
+                               (["--sprint", "../E.18"], 2),
                                (["--sprint", ""], 2)):
             with self.subTest(args=args):
                 result, calls = self.run_launcher("retry", *args)

@@ -8,5 +8,10 @@ acceptance criteria and plain-text final-answer requirements remain in force.
 Do not treat this retry as permission to bypass an external blocker,
 mandatory approval, failed check or missing evidence.
 
+Immediately archive the accessible history, including the preceding attempt and
+interruption. Use readable Markdown and offline HTML with labeled User/Assistant
+requests and responses; keep tool activity separate and raw JSON/JSONL only in
+structured source files. Refresh both chat indexes and state any coverage limits.
+
 Original task:
 ${prompt}

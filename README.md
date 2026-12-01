@@ -116,22 +116,34 @@ only when the CLI succeeds and the marked final answer ends with
 After Ctrl-C, fix the problem and use the printed resume command:
 
 ```bash
-bash bin/sprint-finalize.sh --sprint E.17 --continue /path/to/sprint-finalize.XXXXXX \
+bash bin/sprint-finalize.sh --sprint E.17 --continue \
   --extra-prompt "The environment error is fixed; retry the failed check."
 ```
 
-Pass the original run directory to `--continue`. It reuses the saved thread and
-original instructions, appends any new extra instructions, and retains earlier
-logs. Each continuation gets a separate log subdirectory and up to ten attempts.
+`--continue` automatically resumes the last run for that sprint in this checkout.
+A pointer under ignored `.codex-cli/sprint-finalize/` remembers its log directory.
+It reuses the saved thread and original instructions, appends any new extra
+instructions, and retains earlier logs. Each continuation gets a separate log
+subdirectory and up to ten attempts. If no run is registered, it exits with an
+error. You can still pass an explicit directory with `--continue RUN_DIR` to
+select an older run or register a run created before automatic lookup was added.
 The directory must contain `thread.json`, `sprint.txt` and `prompt.txt` for the
 selected sprint; retain it until the work is complete. Runs created before this
-resume feature lack the required metadata and cannot use this option.
+directory-based resume feature lack the required metadata and cannot use this option.
 
 Running it submits the included Product Owner authorization to activate/resume
 the selected sprint in YOLO mode, accept CLI approvals, create sprint companion
 repositories, commit work and push the progress repository on finalization.
 The prompt requires the repository's RUP procedures, acceptance evidence and
 recorded closure. Adding or viewing the script does not execute a sprint.
+
+Chat archives under `progress/<sprint>/chat/` must include readable Markdown and
+offline HTML snapshots with labeled User/Assistant requests and responses. Tool
+activity stays separate in linked files or collapsed sections; raw JSON/JSONL is
+retained only as structured source, never dumped into the readable views. Both
+chat indexes link the available formats and record coverage, redactions and retry
+context. Use native export when available, otherwise render supported history reads;
+an ordinary `/export chat.md` message is not proof that a native export ran.
 
 ## Run the walkthrough
 
