@@ -545,3 +545,20 @@ Extend the E.4 experiment with three independently staged and pipeline-tested UI
 Backlog Items:
 
 * PBI-088. Verify multiple feature staging with UI and database changes
+
+## Sprint E.21 - Deliver apxTest CLI and PR evidence validation
+
+Status: Planned
+Mode: YOLO
+Test: smoke, unit, integration
+Regression: smoke, unit, integration
+
+By explicit Product Owner direction on 2026-12-01, assign PBI-089 to this next Elaboration sprint in YOLO mode, retaining its backlog status Proposed. This supersedes the item's initial unscheduled state and authorizes planning/publication only; do not activate the sprint, implement the CLI/action/workflows or claim any test execution as part of this change. Preserve the existing lifecycle decision boundary: delivering and validating this capability in the E.x sequence does not accept broader production readiness or the Lifecycle Architecture milestone.
+
+Deliver the [PBI-089 single-change and bulk testing contract](BACKLOG.md#pbi-089-provide-apxtest-for-single-change-and-bulk-test-verification), using both the [E.5 API example](progress/E.5/sprint_E.5_increment_demo.md) and [E.6 multi-table database API example](progress/E.6/sprint_E.6_increment_demo.md) in isolated fixtures. Demonstrate selective and combined full-suite test execution and evidence verification from the developer CLI and in real GitHub PR pipelines, preserving the existing native release and integration boundaries. A reusable JavaScript GitHub Actions wrapper must invoke the same verifier used by the CLI and be used by the actual workflow; developers can also request validation through a documented manually dispatched workflow. Current proposed merges into develop and release PR targets require fresh bulk evidence for all required suites; individual developer passes and selective PR feedback do not substitute for the combined run.
+
+Require the complete acceptance criteria and both exact bulk commands recorded in PBI-089, including dependency-scoped freshness, approved exclusions/policy, authenticated evidence, test-inventory completeness, cleanup and positive/negative outcomes for both API examples. Smoke, unit and integration gates apply to new work and full regression; exact execution commands, supported tool versions, runner setup and evidence-authentication mechanism are refined when the sprint is explicitly activated. The [progress board](PROGRESS_BOARD.md) records the assignment as Planned; no execution artifacts or historical E.5/E.6 records are changed by scheduling.
+
+Backlog Items:
+
+* PBI-089. Provide apxTest for single-change and bulk test verification
