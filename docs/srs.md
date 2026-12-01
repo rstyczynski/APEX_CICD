@@ -502,3 +502,13 @@ E.17-specific [Product Owner amendment of 2026-11-26](../progress/E.17/sprint_E.
 PBI-089 criteria remain owned by the backlog. The [E.21 checklist](../progress/E.21/sprint_E.21_checklist.md) records execution coverage; [design](../progress/E.21/sprint_E.21_design.md) records implementation choices. Verified hosted/native test-evidence qualification is scoped to PBI-089; production acceptance remains a separate decision.
 
 The [E.21 resumed corrections](../progress/E.21/sprint_E.21_corrections.md) address the existing PBI-089 committed-source and database/source-match requirements. They add no acceptance threshold. Earlier evidence cannot establish the corrected behavior; the correction record owns renewed verification and its limitations.
+
+## Executing-tool evidence and validation refinement
+
+[PBI-090](../BACKLOG.md#pbi-090-record-the-apxtest-version-in-test-evidence)
+and [PBI-092](../BACKLOG.md#pbi-092-shorten-sprint-validation-while-preserving-required-coverage)
+add tool attribution and deliberate validation requirements; their accepted
+criteria remain in the backlog. The [E.22 design](../progress/E.22/sprint_E.22_design.md)
+traces their implementation and [checklist](../progress/E.22/sprint_E.22_checklist.md)
+tracks observed acceptance. Wider product requirements and Lifecycle
+Architecture acceptance are not implied by this bounded increment.

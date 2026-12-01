@@ -1,0 +1,277 @@
+name: Native apxTest release qualification
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Immutable release candidate (or branch resolved and recorded)
+        default: main
+        required: true
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ORACLE_CONTAINER: e21-db
+      APXTEST_ADMIN_COMMAND: '["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ vars.APXTEST_CONTROLLER }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout release candidate as data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind candidate and approved controller identities
+        run: |
+          echo "APXTEST_ROOT=$GITHUB_WORKSPACE/candidate" >> "$GITHUB_ENV"
+          echo "APXTEST_POLICY_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - name: Prepare disposable host capacity
+        run: df -h
+      - name: Start isolated Oracle database
+        run: |
+          docker run -d --name e21-db -e ORACLE_RANDOM_PASSWORD=yes -p 127.0.0.1:1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 40 gvenzl/oracle-free@sha256:3251b285857ba46166279bcf9d4d00c0628335021bd2d0362dedf8b397e76eb5
+          # shellcheck disable=SC2016
+          timeout 480 bash -c 'until test "$(docker inspect --format="{{.State.Health.Status}}" e21-db)" = healthy; do sleep 5; done'
+      - name: Install pinned native utPLSQL
+        run: |
+          git clone https://github.com/utPLSQL/utPLSQL.git "$RUNNER_TEMP/utplsql"
+          git -C "$RUNNER_TEMP/utplsql" checkout 072dfbc1d0ed37f8da9c0ff87823906483ea3887
+          docker cp "$RUNNER_TEMP/utplsql/source" e21-db:/tmp/utplsql
+          docker exec --user root e21-db chown -R oracle:oinstall /tmp/utplsql
+          docker exec -i --workdir /tmp/utplsql e21-db sqlplus -s / as sysdba <<'SQL'
+          whenever sqlerror exit failure
+          alter session set container=FREEPDB1;
+          @install_headless.sql
+          exit
+          SQL
+      - name: Download checksum pinned APEX
+        run: node platform/prepare.cjs download
+      - name: Install native APEX
+        run: node platform/prepare.cjs install
+      - name: Prepare isolated context application
+        run: node platform/prepare.cjs application
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install qualified checksum pinned SQLcl
+        run: |
+          curl --fail --location --retry 3 https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip -o "$RUNNER_TEMP/sqlcl.zip"
+          echo "b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9  $RUNNER_TEMP/sqlcl.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sqlcl.zip" -d "$RUNNER_TEMP/tools"
+          chmod +x "$RUNNER_TEMP/tools/sqlcl/bin/sql"
+          echo "SQL_EXE=$RUNNER_TEMP/tools/sqlcl/bin/sql" >> "$GITHUB_ENV"
+      - name: Create isolated native schemas and author definitions
+        run: |
+          node platform/native.cjs schemas
+          node platform/native.cjs author
+          mkdir -p "$RUNNER_TEMP/native" result
+          pw=$(openssl rand -hex 24)
+          echo "::add-mask::$pw"
+          docker exec e21-db resetPassword "$pw"
+          echo "NATIVE_ADMIN_PASSWORD=$pw" >> "$GITHUB_ENV"
+      - name: Save ephemeral native connection
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" - connection <<SQL
+          connect -save native -savepwd SYSTEM/${NATIVE_ADMIN_PASSWORD}@//127.0.0.1:1521/FREEPDB1
+          SQL
+      - name: Initialize native SQLcl project
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native init <<'SQL'
+          project init -name apxtest -schemas E21_E5,E21_E6
+          project config set -name export.format.enable -value false
+          SQL
+          jq -e '.sqlcl.version == "25.4.1.0"' .dbtools/project.config.json
+          jq '.sqlcl.connectionName = "native"' .dbtools/project.config.json > config.json
+          mv config.json .dbtools/project.config.json
+          mkdir -p dist/releases/apex
+          git init -b baseline
+          git config user.name 'E21 native qualification'
+          git config user.email e21@example.invalid
+          git add .
+          git commit -m 'chore: native project metadata'
+          git switch -c release
+      - name: Export initial API source natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native export-1 <<'SQL'
+          project export -schemas E21_E5,E21_E6
+          SQL
+          git add .
+          cp -R "$GITHUB_WORKSPACE/candidate/fixtures" .
+          cp -R "$GITHUB_WORKSPACE/candidate/policy" .
+          cp "$GITHUB_WORKSPACE/candidate/.testignore" "$GITHUB_WORKSPACE/candidate/toolchain.json" .
+          git add .
+          git commit -m 'feat: committed E5 and E6 APIs and native tests'
+      - name: Freeze independent committed-source baseline before deployment
+        run: node platform/native.cjs baseline fresh
+      - name: Developer apxTest before native staging
+        run: |
+          APXTEST_ROOT="$RUNNER_TEMP/native" APXTEST_POLICY_REPO="$GITHUB_WORKSPACE" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/developer-apxTest"
+          APXTEST_ROOT="$RUNNER_TEMP/native" APXTEST_POLICY_REPO="$GITHUB_WORKSPACE" node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/developer-apxTest/evidence.json"
+        env:
+          APXTEST_UT_OWNER: UT3
+      - name: Stage initial native changes
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native stage-1 <<'SQL'
+          project stage -branch-name baseline
+          SQL
+      - name: Verify initial native project
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native verify-1 <<'SQL'
+          project verify -compared-branch-name baseline -verbose
+          SQL
+      - name: Release initial native migrations
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native release-1 <<'SQL'
+          project release -version 1.0.0
+          SQL
+          git add .
+          git commit -m 'chore: native release 1.0.0'
+      - name: Package initial release natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native package-1 <<'SQL'
+          project gen-artifact -name apxtest -version 1.0.0
+          SQL
+          archive=$(find . -name 'apxtest-1.0.0.zip')
+          test -f "$archive"
+          cp "$archive" "$GITHUB_WORKSPACE/result/apxtest-1.0.0.zip"
+          sha256sum "$archive" > "$GITHUB_WORKSPACE/result/archive-1.sha256"
+      - name: Verify test code excluded from native release
+        run: |
+          unzip -l result/apxtest-1.0.0.zip > result/native-contents.txt
+          if grep -Ei 'test_secure|test_hello|test_entry|test_audit|caller_markers' result/native-contents.txt; then exit 1; fi
+      - name: Reset only disposable author schemas for empty-target qualification
+        run: node platform/native.cjs reset
+      - name: Install native archive into empty schemas
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native fresh-install <<SQL
+          project deploy -file $GITHUB_WORKSPACE/result/apxtest-1.0.0.zip
+          SQL
+      - name: Prepare source-bound fresh-install observations
+        run: node platform/native.cjs manifest fresh result/apxtest-1.0.0.zip
+      - name: Challenge definitions against frozen independent source baseline
+        run: node test/definitions-real.cjs
+      - name: Execute full apxTest against native fresh installation
+        run: |
+          APXTEST_PREPARED_JSON="$RUNNER_TEMP/prepared-fresh.json" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/fresh-apxTest"
+          node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/fresh-apxTest/evidence.json"
+      - name: Seed twenty retained rows per native schema
+        run: node platform/native.cjs seed
+      - name: Prepare additive author change in disposable qualification target
+        run: node platform/native.cjs add-column
+      - name: Export and commit compatible upgrade source
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          git branch -f baseline HEAD
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native export-2 <<'SQL'
+          project export -schemas E21_E5,E21_E6
+          SQL
+          git add .
+          git commit -m 'feat: additive retained-data upgrade'
+      - name: Freeze independent committed upgrade definitions before deployment
+        run: node platform/native.cjs baseline upgrade
+      - name: Stage upgrade natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native stage-2 <<'SQL'
+          project stage -branch-name baseline
+          SQL
+      - name: Verify upgrade natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native verify-2 <<'SQL'
+          project verify -compared-branch-name baseline -verbose
+          SQL
+      - name: Release upgrade migrations natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native release-2 <<'SQL'
+          project release -version 1.1.0
+          SQL
+          git add .
+          git commit -m 'chore: native release 1.1.0'
+      - name: Package upgrade natively
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native package-2 <<'SQL'
+          project gen-artifact -name apxtest -version 1.1.0
+          SQL
+          archive=$(find . -name 'apxtest-1.1.0.zip')
+          test -f "$archive"
+          cp "$archive" "$GITHUB_WORKSPACE/result/apxtest-1.1.0.zip"
+          sha256sum "$archive" > "$GITHUB_WORKSPACE/result/archive-2.sha256"
+      - name: Restore target's supported 1.0.0 column shape with retained rows
+        run: node platform/native.cjs restore-previous
+      - name: Deploy packaged native upgrade
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native upgrade <<SQL
+          project deploy -file $GITHUB_WORKSPACE/result/apxtest-1.1.0.zip
+          SQL
+      - name: Check retained data and bind upgraded native definitions
+        run: |
+          node platform/native.cjs assert-retained | tee result/retained-upgrade.txt
+          node platform/native.cjs manifest upgrade result/apxtest-1.1.0.zip
+      - name: Execute full apxTest against native upgraded target
+        run: |
+          APXTEST_PREPARED_JSON="$RUNNER_TEMP/prepared-upgrade.json" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/upgrade-apxTest"
+          node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/upgrade-apxTest/evidence.json"
+      - name: Repeat identical native package safely
+        working-directory: ${{ runner.temp }}/native
+        run: |
+          bash "$GITHUB_WORKSPACE/platform/sql.sh" native repeat <<SQL
+          project deploy -file $GITHUB_WORKSPACE/result/apxtest-1.1.0.zip
+          SQL
+      - name: Check retained data after repeat and bind definitions
+        run: |
+          node platform/native.cjs assert-retained | tee result/retained-repeat.txt
+          node platform/native.cjs manifest repeat result/apxtest-1.1.0.zip
+      - name: Execute full apxTest after native repeat
+        run: |
+          APXTEST_PREPARED_JSON="$RUNNER_TEMP/prepared-repeat.json" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/repeat-apxTest"
+          node bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/repeat-apxTest/evidence.json"
+          node platform/native.cjs assert-retained | tee result/retained-after-final-tests.txt
+      - name: Preserve native source history and reports
+        if: always()
+        run: |
+          git -C "$RUNNER_TEMP/native" bundle create "$GITHUB_WORKSPACE/result/native-history.bundle" --all || true
+          for phase in developer fresh upgrade repeat; do
+            if test -d "$RUNNER_TEMP/$phase-apxTest"; then cp -R "$RUNNER_TEMP/$phase-apxTest" "result/$phase-apxTest"; fi
+          done
+      - name: Remove private inputs and disposable database
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private-sqlcl"
+          rm -f "$RUNNER_TEMP/native-private.json" "$RUNNER_TEMP/prepared-fresh.json" "$RUNNER_TEMP/prepared-upgrade.json" "$RUNNER_TEMP/prepared-repeat.json"
+          docker rm -f e21-db
+          echo 'Private inputs and database removed' > result/platform-cleanup.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-qualification-${{ github.run_id }}
+          path: result/
+          retention-days: 90

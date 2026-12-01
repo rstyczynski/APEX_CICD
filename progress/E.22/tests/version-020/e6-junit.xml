@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<testsuites tests="9" disabled="0" errors="0" failures="0" name="" time=".294898" >
+<testsuite tests="9" id="1" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".294279" >
+<testsuite tests="9" id="2" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".293949" >
+<testsuite tests="2" id="3" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".249715" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".241875" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".007577" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="4" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".043926" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".010978" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".005055" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".003661" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".002863" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".004876" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".004738" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".011275" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

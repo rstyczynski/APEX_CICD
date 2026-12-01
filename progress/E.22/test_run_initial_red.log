@@ -1,0 +1,7 @@
+RUN unit:test_apxtest.sh:test_apxtest_version_contract
+Could not find 'sprint-work/E.22/test/version.test.cjs'
+FAIL test_apxtest_version_contract
+RUN unit:test_validation.sh:test_validation_preflight
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/rstyczynski/projects/APEX_CICD/tests/test_validation.py': [Errno 2] No such file or directory
+FAIL test_validation_preflight
+Tests: 2; failed: 2

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "shared": [
+    "lib/",
+    "bin/",
+    "action/",
+    "policy/",
+    "platform/",
+    ".github/",
+    "package.json",
+    "package-lock.json",
+    ".testignore",
+    "toolchain.json",
+    "test/",
+    ".gitignore",
+    ".dbtools/",
+    "src/"
+  ],
+  "suites": {
+    "e5": {
+      "logicalSchema": "E5_TEST",
+      "path": "e5.entries",
+      "selector": "E5_TEST:e5.entries",
+      "scope": [
+        "fixtures/e5/"
+      ],
+      "install": [
+        "fixtures/e5/schema.sql",
+        "fixtures/e5/api.sql",
+        "fixtures/e5/tests.sql",
+        "fixtures/e5/preservation-tests.sql"
+      ],
+      "inventory": [
+        "E5_TEST.TEST_HELLO_ENTRY_API.TRIMS_TEXT",
+        "E5_TEST.TEST_HELLO_ENTRY_API.REJECTS_BLANK",
+        "E5_TEST.TEST_HELLO_ENTRY_API.ACCEPTS_LIMIT",
+        "E5_TEST.TEST_HELLO_ENTRY_API.REJECTS_LONG",
+        "E5_TEST.TEST_HELLO_ENTRY_API.REJECTS_ACTIVE",
+        "E5_TEST.TEST_ENTRY_PRESERVATION.PRESERVES_SENTINEL"
+      ],
+      "testFiles": [
+        "fixtures/e5/tests.sql",
+        "fixtures/e5/preservation-tests.sql"
+      ]
+    },
+    "e6": {
+      "logicalSchema": "E6_TEST",
+      "path": "e6.requests",
+      "selector": "E6_TEST:e6.requests",
+      "scope": [
+        "fixtures/e6/"
+      ],
+      "install": [
+        "fixtures/e6/schema.sql",
+        "fixtures/e6/contract.sql",
+        "fixtures/e6/api.sql",
+        "fixtures/e6/test-support.sql",
+        "fixtures/e6/fault.sql",
+        "fixtures/e6/tests.sql"
+      ],
+      "inventory": [
+        "E6_TEST.TEST_SECURE_GREETINGS.CREATES_PAIR",
+        "E6_TEST.TEST_SECURE_GREETINGS.INVALID_INPUT",
+        "E6_TEST.TEST_SECURE_GREETINGS.MISSING_CONTEXT",
+        "E6_TEST.TEST_SECURE_GREETINGS.MISMATCH",
+        "E6_TEST.TEST_SECURE_GREETINGS.DENIED",
+        "E6_TEST.TEST_SECURE_GREETINGS.DUPLICATE_REQUEST",
+        "E6_TEST.TEST_SECURE_TRANSACTIONS.SECOND_WRITE_FAILURE",
+        "E6_TEST.TEST_SECURE_TRANSACTIONS.CALLER_ROLLBACK",
+        "E6_TEST.TEST_SECURE_GREETINGS.WRONG_APPLICATION"
+      ],
+      "testFiles": [
+        "fixtures/e6/test-support.sql",
+        "fixtures/e6/fault.sql",
+        "fixtures/e6/tests.sql"
+      ]
+    }
+  },
+  "supportedTools": {
+    "utPLSQL": [
+      "v3.1.14.4197-develop",
+      "v.3.2.3.4508"
+    ],
+    "oracle": [
+      "23.26.3.0.0"
+    ],
+    "apex": [
+      "24.2.0"
+    ]
+  }
+}

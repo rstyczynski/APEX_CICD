@@ -570,3 +570,24 @@ Closed on 2026-12-01 after all six passing gates, verified PBI-089 outcomes and 
 Resumed by explicit Product Owner instruction on 2026-12-01 for two independently reported apxTest gaps. The earlier closure is historical and superseded pending direct committed-input and independent database-baseline validation. [Correction record](progress/E.21/sprint_E.21_corrections.md) owns the new evidence.
 
 Reclosed at 2026-12-01T22:40:53.225098+00:00 after direct final-source verification of both resumed gaps and the reproduced directory-boundary extension. All required gates, real Oracle/native checks, current protected merges, live demonstration,43-slide handover,30-capture offline gallery and documentation audit pass. [Renewed closure](progress/E.21/sprint_E.21_closure.md) and [current tests](progress/E.21/sprint_E.21_tests.md) supersede earlier completion claims. Root PBI-089 remains Proposed by Product Owner instruction; no later sprint starts.
+
+## Sprint E.22 - Validate efficient, traceable sprint testing
+
+Status: Progress
+Mode: YOLO
+Test: unit, integration
+Regression: smoke, unit, integration
+Regression scope: e22_validation
+
+By Product Owner direction on 2026-12-02, assign PBI-090 and PBI-092 together to the next Elaboration sprint: demonstrate attributable apxTest versions and shorter validation with preserved required coverage. PBI-091 is already completed outside a sprint and is not assigned here; this scheduling does not activate execution or accept production readiness or the Lifecycle Architecture milestone.
+
+New unit checks are selected for executing-tool version attribution and validation-selection/trust rules; new integration checks must demonstrate evidence from two actual tool versions, early defect detection and comparable validation workloads with coverage preserved. Existing smoke and unit regression are selected to protect source/runtime readiness and shared validation contracts at low cost, rather than automatically selecting every test level and the entire historical integration aggregate.
+
+Before implementation, the RUP design phase must first audit existing regression groups, requirements, dependencies, environment prerequisites, cost and overlap, then justify the exact new and existing checks, setup reuse and repeat triggers. Reconcile this sprint's Test and Regression levels and any executable component scope with that specification before construction, adding affected existing integration coverage where the audit requires it; the current fields are an initial planning selection, not permission to omit required coverage. Deliver local RUP policy changes through RUPStrikesBack.patch and applicable local skill adapters, leaving the canonical submodule unchanged, with the [backlog criteria](BACKLOG.md#pbi-092-shorten-sprint-validation-while-preserving-required-coverage) and [project test profile](docs/test-profile.md) retaining their respective authority.
+
+Design reconciliation: the [audit and specification](progress/E.22/sprint_E.22_design.md#testing-strategy) add affected native integration and select the audited e22_validation component. Existing current apxTest source/trust/definition/native checks are retained; unchanged historical domains are not automatically replayed. New and existing contract partitions preserve their full union while avoiding duplicate assertions.
+
+Backlog Items:
+
+* PBI-090. Record the apxTest version in test evidence
+* PBI-092. Shorten sprint validation while preserving required coverage

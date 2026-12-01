@@ -522,3 +522,35 @@ procedures. Do not infer acceptance from silence or from passing automated
 tests. Continue the canonical Phase 5 documentation approval and sprint
 status procedure only after the demonstration decision is recorded; this
 patch does not itself mark a sprint complete or authorize a remote push.
+
+## P15. Design validation for coverage and feedback cost
+
+Before construction in every code-bearing sprint, the Designer and Test
+Architect audit applicable regression groups: requirements/risks, source and
+shared-tool dependencies, environment prerequisites, measured or explicitly
+estimated costs, overlap and safe setup/evidence reuse. Trace every selected
+check and every excluded affected group to this audit. Preserve acceptance
+coverage, isolation, cleanup and native technology responsibilities; do not
+inherit every historical suite or every level merely by default. The project
+[test profile](../docs/test-profile.md#deliberate-validation-design) owns the
+operating policy; [E.22](../progress/E.22/sprint_E.22_design.md) records its
+first application and evidence.
+
+The design must justify Test, Regression and executable component scope,
+focused development checks, final qualification and repeat triggers. Reconcile
+PLAN with that specification through the sprint adapter before execution.
+Catch source-identity and trust-boundary defects in fast checks before costly
+setup. Measure savings against comparable workloads with equal required
+coverage. Partition new and existing checks when the same assertions would
+otherwise run twice; retain mandatory gate order and logs, and identify the
+complete union. Existing component memberships alone are not duplicate runs.
+
+Reuse environment preparation only with verified ownership, isolation,
+reset and cleanup. Reuse immutable inputs only with verified pins. Changed
+source, shared tools, policy, trust, dependency mappings or relevant environment
+requires fresh affected tests; an old receipt cannot attest a new candidate.
+Documentation-only reuse states the original tested version and applicability.
+Do not add a competing pipeline scheduler, cached acceptance authority or
+custom substitute for GitHub Actions/SQLcl PROJECT. The local
+[validation adapter](../.agents/skills/rup-strikes-back/references/validation-design.md)
+applies this refinement without changing the canonical submodule.

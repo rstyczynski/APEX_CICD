@@ -14,6 +14,7 @@ import shutil
 with tempfile.TemporaryDirectory() as td:
  root=Path(td);(root/'tests/unit').mkdir(parents=True);(root/'tests/manifests').mkdir()
  shutil.copyfile('tests/run.sh',root/'tests/run.sh')
+ shutil.copyfile('tests/validation_manifest.py',root/'tests/validation_manifest.py')
  (root/'tests/unit/test_probe.sh').write_text('test_sink() { cat >/dev/null; }\ntest_after() { echo FOLLOWING_CASE_EXECUTED; }\n')
  (root/'tests/manifests/component_delivery.manifest').write_text('unit:test_probe.sh:test_sink\nunit:test_probe.sh:test_after\n')
  result=subprocess.run(['bash',str(root/'tests/run.sh'),'--unit'],text=True,capture_output=True)

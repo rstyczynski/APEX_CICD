@@ -1,0 +1,20 @@
+{
+  "name": "apxtest",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Native utPLSQL selection and evidence glue",
+  "bin": {
+    "apxTest": "bin/apxTest"
+  },
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.1",
+    "ignore": "7.0.5",
+    "oracledb": "6.10.0"
+  }
+}

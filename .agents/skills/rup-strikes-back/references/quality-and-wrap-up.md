@@ -22,3 +22,5 @@ Use Courier for directory trees, command listings and code blocks in this projec
 Size the listing frame for its longest line. Do not let paths, filenames or command arguments wrap unintentionally, especially at hyphens. Prefer shortening the displayed scope, moving detail into another slide or separating explanation from the listing before shrinking text below a readable presentation size. Preserve complete filenames and meaningful hierarchy.
 
 Inspect the exported listing slides at presentation size in the intended viewer when available. Check alignment, intact filenames, command line breaks, margins and readability; package/layout checks alone do not establish this. Repair and inspect again after a font change, because monospaced text can be wider than the original font. When inserting slides, update page numbers and the maintained walkthrough's slide map.
+
+Apply [deliberate validation design](validation-design.md) when executing gates: verify coverage union, candidate freshness and repeat triggers, measure comparable savings, and audit local policy/adapter behavior.

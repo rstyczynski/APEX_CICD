@@ -9,3 +9,5 @@ Canonical RUP Strikes Back procedures:
 Read and execute these procedures in the manager's Phase 2 order. Codex remains in the manager context through the design approval gate.
 
 When the local wrapper is present and the iteration is non-code-bearing, apply its rules to define review or experiment evidence rather than manufacturing automated tests or production implementation.
+
+Apply [deliberate validation design](validation-design.md) before construction: audit cost/coverage/dependencies, justify levels and scope, and reconcile PLAN.

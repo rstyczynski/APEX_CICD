@@ -1,0 +1,28 @@
+name: Verify apxTest evidence
+description: Shared apxTest verifier with independent policy and authenticity checks
+inputs:
+  evidence:
+    description: Path to external evidence.json
+    required: true
+  root:
+    description: Candidate Git checkout
+    required: true
+  policy:
+    description: Independently approved immutable policy commit
+    required: true
+  trust:
+    description: External public-key trust file
+    required: true
+  origin:
+    description: Independently expected repository/workflow/controller/run/candidate JSON
+    required: true
+  required:
+    description: Comma separated required suite keys
+    default: e5,e6
+    required: true
+outputs:
+  accepted:
+    description: true only for accepted evidence
+runs:
+  using: node24
+  main: index.cjs

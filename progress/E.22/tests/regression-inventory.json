@@ -1,0 +1,1552 @@
+[
+  {
+    "manifest": "tests/manifests/apex_identity.manifest",
+    "entry": "integration:test_apex_identity.sh:test_IT_identity",
+    "source": "tests/integration/test_apex_identity.sh",
+    "sourceSha256": "67e5f89017bd21e116b9c0f88cc6537b5648fb0e2bf49c43f10c2e544d7dd4b8",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_backend.manifest",
+    "entry": "smoke:test_backend.sh:test_SM1_backend_source",
+    "source": "tests/smoke/test_backend.sh",
+    "sourceSha256": "95080af2e680d97b59713b5bfac890ce2e9cf109a8ffe3fe02e5d75c7ec932b4",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_backend.manifest",
+    "entry": "unit:test_backend.sh:test_UT1_backend_runtime",
+    "source": "tests/unit/test_backend.sh",
+    "sourceSha256": "c685134a378d263f8a1fd217710835d45b23ee1b07d81167c2d4927ad93568bd",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_backend.manifest",
+    "entry": "integration:test_backend.sh:test_IT1_backend_runtime",
+    "source": "tests/integration/test_backend.sh",
+    "sourceSha256": "10ec294ca7fe6af5ecade24b57e9879e07d500d9c0c17f98b83bd6d0785953b9",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_backend.manifest",
+    "entry": "integration:test_backend.sh:test_IT4_backend_page_and_release",
+    "source": "tests/integration/test_backend.sh",
+    "sourceSha256": "10ec294ca7fe6af5ecade24b57e9879e07d500d9c0c17f98b83bd6d0785953b9",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_candidate.manifest",
+    "entry": "smoke:test_candidate.sh:test_candidate_smoke",
+    "source": "tests/smoke/test_candidate.sh",
+    "sourceSha256": "6d42100a06ba6629f7769734322dda9df1f1392df62aceef00052d8b013bd595",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_candidate.manifest",
+    "entry": "unit:test_candidate.sh:test_candidate_policy",
+    "source": "tests/unit/test_candidate.sh",
+    "sourceSha256": "b1e1504dfb4782449263a20b2fb153953193c1d7a65c784b1cdf2c3b527a46a7",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_candidate.manifest",
+    "entry": "integration:test_candidate.sh:test_candidate_lab",
+    "source": "tests/integration/test_candidate.sh",
+    "sourceSha256": "94d4b54183246140b940a244109c61174f98e2d8410a6d9ba36ba19d0d650be3",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_clean_host.manifest",
+    "entry": "smoke:test_clean_host.sh:test_clean_host_source",
+    "source": "tests/smoke/test_clean_host.sh",
+    "sourceSha256": "3d1cea25e12bf735515e372ee72f0bf9201fb9fec699b957460eed7b1fc1582f",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_clean_host.manifest",
+    "entry": "unit:test_clean_host.sh:test_clean_host_receipt",
+    "source": "tests/unit/test_clean_host.sh",
+    "sourceSha256": "ac2489fdecf460b6eaeef998331630d4d7e90fc623d4cfc17e49660d6156ddbb",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_clean_host.manifest",
+    "entry": "integration:test_clean_host.sh:test_clean_host_real",
+    "source": "tests/integration/test_clean_host.sh",
+    "sourceSha256": "03c1e8ff493797f29d6b27d0472971b799c22eef5626e43770cc5e3b19988abe",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_platform.sh:test_SM1_platform",
+    "source": "tests/smoke/test_platform.sh",
+    "sourceSha256": "49daf08b623b4b06618de85bb083d6d22d847275b459c046906fb03964f2ad72",
+    "requirementRisk": "PBI-051/053 runtime readiness and NFR-5; E.12 isolation",
+    "prerequisites": "GitHub variables, ORDS; source subcheck offline",
+    "cost": "seconds/network",
+    "disposition": "Only e12 source parser is affected by runner glue; live platform unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_greeting.sh:test_UT1_composition",
+    "source": "tests/unit/test_greeting.sh",
+    "sourceSha256": "58667e0b59b00f11c957438311071d02a220af8e2e612ab71c124efb19d035f0",
+    "requirementRisk": "PBI-051 composition/history",
+    "prerequisites": "prepared dedicated Oracle lab-dev-c, SQLcl25.3",
+    "cost": "seconds/native",
+    "disposition": "Unchanged legacy application assertions; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_greeting.sh:test_UT2_history",
+    "source": "tests/unit/test_greeting.sh",
+    "sourceSha256": "58667e0b59b00f11c957438311071d02a220af8e2e612ab71c124efb19d035f0",
+    "requirementRisk": "PBI-051 composition/history",
+    "prerequisites": "prepared dedicated Oracle lab-dev-c, SQLcl25.3",
+    "cost": "seconds/native",
+    "disposition": "Unchanged legacy application assertions; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_development.sh:test_IT11_isolation",
+    "source": "tests/integration/test_development.sh",
+    "sourceSha256": "155ca23db709f9ccd2f16426d59d963d909a3e1eca2b0da50bbeb583648d8b0e",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_development.sh:test_IT4_assembly",
+    "source": "tests/integration/test_development.sh",
+    "sourceSha256": "155ca23db709f9ccd2f16426d59d963d909a3e1eca2b0da50bbeb583648d8b0e",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_release.sh:test_IT1_release",
+    "source": "tests/integration/test_release.sh",
+    "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_release.sh:test_IT2_patch",
+    "source": "tests/integration/test_release.sh",
+    "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_controls.sh:test_SM2_compatibility",
+    "source": "tests/integration/test_controls.sh",
+    "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_controls.sh:test_IT7_drift",
+    "source": "tests/integration/test_controls.sh",
+    "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_pipeline.sh:test_SM1_pipeline_contract",
+    "source": "tests/smoke/test_pipeline.sh",
+    "sourceSha256": "e6d5412c473f45443c03facd645e06e7e15a2db0d2383ce204accb3a2496cf66",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_pipeline.sh:test_IT1_manual_release",
+    "source": "tests/integration/test_pipeline.sh",
+    "sourceSha256": "13c4301b0b403a7e239698c0985f5048602acb1a0fe4f0e6e5f6e456b89f098f",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_pipeline.sh:test_IT2_verification_blocks_deploy",
+    "source": "tests/integration/test_pipeline.sh",
+    "sourceSha256": "13c4301b0b403a7e239698c0985f5048602acb1a0fe4f0e6e5f6e456b89f098f",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_pipeline.sh:test_SM58_native_release_boundary",
+    "source": "tests/smoke/test_pipeline.sh",
+    "sourceSha256": "e6d5412c473f45443c03facd645e06e7e15a2db0d2383ce204accb3a2496cf66",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_pipeline.sh:test_IT58_native_release_evidence",
+    "source": "tests/integration/test_pipeline.sh",
+    "sourceSha256": "13c4301b0b403a7e239698c0985f5048602acb1a0fe4f0e6e5f6e456b89f098f",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_backend.sh:test_SM1_backend_source",
+    "source": "tests/smoke/test_backend.sh",
+    "sourceSha256": "95080af2e680d97b59713b5bfac890ce2e9cf109a8ffe3fe02e5d75c7ec932b4",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_backend.sh:test_UT1_backend_runtime",
+    "source": "tests/unit/test_backend.sh",
+    "sourceSha256": "c685134a378d263f8a1fd217710835d45b23ee1b07d81167c2d4927ad93568bd",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_backend.sh:test_IT1_backend_runtime",
+    "source": "tests/integration/test_backend.sh",
+    "sourceSha256": "10ec294ca7fe6af5ecade24b57e9879e07d500d9c0c17f98b83bd6d0785953b9",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_backend.sh:test_IT4_backend_page_and_release",
+    "source": "tests/integration/test_backend.sh",
+    "sourceSha256": "10ec294ca7fe6af5ecade24b57e9879e07d500d9c0c17f98b83bd6d0785953b9",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_contracts.sh:test_SM1_contract_sources",
+    "source": "tests/smoke/test_contracts.sh",
+    "sourceSha256": "914700f4bb9fdf6264249b78c0a74329b781e2c1df74e558eb0603030ef6b275",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_contracts.sh:test_UT1_component_contracts",
+    "source": "tests/unit/test_contracts.sh",
+    "sourceSha256": "8eb6568dd46ec3f1aa641a03f6adb9b615f38a5065d788ac8f664967c800c6e5",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_contracts.sh:test_IT1_compatibility",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_contracts.sh:test_IT2_sessions_transactions",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_contracts.sh:test_IT4_page_release",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_candidate.sh:test_candidate_smoke",
+    "source": "tests/smoke/test_candidate.sh",
+    "sourceSha256": "6d42100a06ba6629f7769734322dda9df1f1392df62aceef00052d8b013bd595",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_candidate.sh:test_candidate_policy",
+    "source": "tests/unit/test_candidate.sh",
+    "sourceSha256": "b1e1504dfb4782449263a20b2fb153953193c1d7a65c784b1cdf2c3b527a46a7",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_candidate.sh:test_candidate_lab",
+    "source": "tests/integration/test_candidate.sh",
+    "sourceSha256": "94d4b54183246140b940a244109c61174f98e2d8410a6d9ba36ba19d0d650be3",
+    "requirementRisk": "PBI-066 candidate source identity and trust",
+    "prerequisites": "offline contracts or owned Oracle candidate area",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Legacy custom controller unchanged; current apxTest own identity/trust contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_review.sh:test_review_smoke",
+    "source": "tests/smoke/test_review.sh",
+    "sourceSha256": "5dbd5360b806d6a69c92ceef4ddaf7d102f8665965dca9e756f74af126691866",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_review.sh:test_review_policy",
+    "source": "tests/unit/test_review.sh",
+    "sourceSha256": "ec24877d0dcad2b87b46f694da9e406d5e695b5f1982104c7bef01b34d8d8c38",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_review.sh:test_review_lab",
+    "source": "tests/integration/test_review.sh",
+    "sourceSha256": "47054e5bd5768c7e3d054e3454b542d924a71940897441fe0fc16ffeda295a2d",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_review.sh:test_review_service",
+    "source": "tests/integration/test_review.sh",
+    "sourceSha256": "47054e5bd5768c7e3d054e3454b542d924a71940897441fe0fc16ffeda295a2d",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_execution.sh:test_execution_smoke",
+    "source": "tests/smoke/test_execution.sh",
+    "sourceSha256": "fa3b19fee6b29847b4afc902a56c25e35b3f79e574487453f023580f363cfcb3",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_execution.sh:test_execution_policy",
+    "source": "tests/unit/test_execution.sh",
+    "sourceSha256": "18458f4a4dfc83e72f96472e75f032b826b4849c3fb8e52a56ed9f4c92430b46",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_execution.sh:test_execution_lab",
+    "source": "tests/integration/test_execution.sh",
+    "sourceSha256": "27be44c62e50b0af2c3fc64ffb494dc4c76a1611581c894b372fe06be5c89070",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_reproducibility.sh:test_reproducibility_smoke",
+    "source": "tests/smoke/test_reproducibility.sh",
+    "sourceSha256": "e01da8576447548faa68197061baef88e169a155405503e541a883a5d3a3b4f0",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_reproducibility.sh:test_reproducibility_policy",
+    "source": "tests/unit/test_reproducibility.sh",
+    "sourceSha256": "2c44ed466f1d44a863f30b8dc51ad06bf76316346a614eef522dce9d08115c40",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_reproducibility.sh:test_reproducibility_lab",
+    "source": "tests/integration/test_reproducibility.sh",
+    "sourceSha256": "b868b5e3f366aaffcd9f90fe0eaab09e69f9699076ed4bf4c7263a1d001d50a2",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_reproducibility.sh:test_second_operator_lab",
+    "source": "tests/integration/test_reproducibility.sh",
+    "sourceSha256": "b868b5e3f366aaffcd9f90fe0eaab09e69f9699076ed4bf4c7263a1d001d50a2",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_foundation.sh:test_foundation_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_foundation.sh:test_foundation_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_foundation.sh:test_foundation_live",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_platform.sh:test_e12_regression_source",
+    "source": "tests/smoke/test_platform.sh",
+    "sourceSha256": "49daf08b623b4b06618de85bb083d6d22d847275b459c046906fb03964f2ad72",
+    "requirementRisk": "PBI-051/053 runtime readiness and NFR-5; E.12 isolation",
+    "prerequisites": "GitHub variables, ORDS; source subcheck offline",
+    "cost": "seconds/network",
+    "disposition": "Only e12 source parser is affected by runner glue; live platform unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_runner.sh:test_runner_final_record",
+    "source": "tests/unit/test_runner.sh",
+    "sourceSha256": "5dd0110a8128072809c1113057a0e6d7e548bfd107e5aca556cd524069c92bcd",
+    "requirementRisk": "PBI-092 runner final-line/stdin and private SQL binding",
+    "prerequisites": "offline Python/Bash and installed qualified path",
+    "cost": "seconds",
+    "disposition": "Retain existing edge contracts; add whole-manifest refusal tests"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_regression_boundary.sh:test_regression_private_boundary",
+    "source": "tests/unit/test_regression_boundary.sh",
+    "sourceSha256": "130b10af1237fb39d86f8837feba28410c27d45fb8e0442df8eb009bfdb4e7fd",
+    "requirementRisk": "PBI-092 historical fixture ownership/private input isolation",
+    "prerequisites": "offline Python",
+    "cost": "seconds",
+    "disposition": "Retain private-boundary contracts; fixture execution source unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_runner.sh:test_private_sql_binding",
+    "source": "tests/unit/test_runner.sh",
+    "sourceSha256": "5dd0110a8128072809c1113057a0e6d7e548bfd107e5aca556cd524069c92bcd",
+    "requirementRisk": "PBI-092 runner final-line/stdin and private SQL binding",
+    "prerequisites": "offline Python/Bash and installed qualified path",
+    "cost": "seconds",
+    "disposition": "Retain existing edge contracts; add whole-manifest refusal tests"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_foundation.sh:test_bridge_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_foundation.sh:test_bridge_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_foundation.sh:test_bridge_live",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_foundation.sh:test_windows_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_foundation.sh:test_windows_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_foundation.sh:test_windows_integration",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_hosted.sh:test_hosted_source",
+    "source": "tests/smoke/test_hosted.sh",
+    "sourceSha256": "19c4a26f2763e7d5f652b4aba67627074fd729104a1152ebc864ee76d3b1edb3",
+    "requirementRisk": "PBI-083 hosted identity/cleanup",
+    "prerequisites": "offline fixtures or retained GitHub/Oracle run and gh",
+    "cost": "seconds/network",
+    "disposition": "Historical custom controller unchanged; exclude immutable old receipt reread"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_hosted.sh:test_hosted_input",
+    "source": "tests/unit/test_hosted.sh",
+    "sourceSha256": "529636fdad31e01a14323084af7bda6269f0400fc3d41c78110071c19898c7ba",
+    "requirementRisk": "PBI-083 hosted identity/cleanup",
+    "prerequisites": "offline fixtures or retained GitHub/Oracle run and gh",
+    "cost": "seconds/network",
+    "disposition": "Historical custom controller unchanged; exclude immutable old receipt reread"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_hosted.sh:test_hosted_oracle",
+    "source": "tests/integration/test_hosted.sh",
+    "sourceSha256": "a7d8e266d91fbed39be928c59f3a37f06c3f934d14237724890e33cccb263885",
+    "requirementRisk": "PBI-083 hosted identity/cleanup",
+    "prerequisites": "offline fixtures or retained GitHub/Oracle run and gh",
+    "cost": "seconds/network",
+    "disposition": "Historical custom controller unchanged; exclude immutable old receipt reread"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_hosted.sh:test_hosted_receipt",
+    "source": "tests/unit/test_hosted.sh",
+    "sourceSha256": "529636fdad31e01a14323084af7bda6269f0400fc3d41c78110071c19898c7ba",
+    "requirementRisk": "PBI-083 hosted identity/cleanup",
+    "prerequisites": "offline fixtures or retained GitHub/Oracle run and gh",
+    "cost": "seconds/network",
+    "disposition": "Historical custom controller unchanged; exclude immutable old receipt reread"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_native_provenance.sh:test_native_source",
+    "source": "tests/smoke/test_native_provenance.sh",
+    "sourceSha256": "ee72a86cf4eb786a1a2d4a5dc0d92b76864634ee3a757837e2763d44fc0a489c",
+    "requirementRisk": "PBI-084 native SQLcl provenance",
+    "prerequisites": "actionlint; offline or actual retained GitHub receipts",
+    "cost": "seconds/network",
+    "disposition": "Current shared emitter qualifies native fresh/upgrade/repeat in E.22 instead"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_native_provenance.sh:test_native_guard",
+    "source": "tests/unit/test_native_provenance.sh",
+    "sourceSha256": "504568e8a3d2ff72cee8f8a765d032af59a4d65bde1985475904dbd93d7bac25",
+    "requirementRisk": "PBI-084 native SQLcl provenance",
+    "prerequisites": "actionlint; offline or actual retained GitHub receipts",
+    "cost": "seconds/network",
+    "disposition": "Current shared emitter qualifies native fresh/upgrade/repeat in E.22 instead"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_native_provenance.sh:test_native_hosted",
+    "source": "tests/integration/test_native_provenance.sh",
+    "sourceSha256": "b4ab058b3f40c0923ad890c1a1ac78c593dda38e82202f3b78c7b0557f3bfda5",
+    "requirementRisk": "PBI-084 native SQLcl provenance",
+    "prerequisites": "actionlint; offline or actual retained GitHub receipts",
+    "cost": "seconds/network",
+    "disposition": "Current shared emitter qualifies native fresh/upgrade/repeat in E.22 instead"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_clean_host.sh:test_clean_host_source",
+    "source": "tests/smoke/test_clean_host.sh",
+    "sourceSha256": "3d1cea25e12bf735515e372ee72f0bf9201fb9fec699b957460eed7b1fc1582f",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_clean_host.sh:test_clean_host_receipt",
+    "source": "tests/unit/test_clean_host.sh",
+    "sourceSha256": "ac2489fdecf460b6eaeef998331630d4d7e90fc623d4cfc17e49660d6156ddbb",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_clean_host.sh:test_clean_host_real",
+    "source": "tests/integration/test_clean_host.sh",
+    "sourceSha256": "03c1e8ff493797f29d6b27d0472971b799c22eef5626e43770cc5e3b19988abe",
+    "requirementRisk": "PBI-085 fresh-host reproduction",
+    "prerequisites": "retained E.17 artifacts/GitHub",
+    "cost": "seconds/network",
+    "disposition": "No host provisioning changes; exclude immutable old evidence reader"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_pipeline_capacity.sh:test_pipeline_capacity_source",
+    "source": "tests/smoke/test_pipeline_capacity.sh",
+    "sourceSha256": "70d296a858a16444d2a9771679d16e2a4c4a04352f6506ed5549335c9a8987f5",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_pipeline_capacity.sh:test_pipeline_capacity_arithmetic",
+    "source": "tests/unit/test_pipeline_capacity.sh",
+    "sourceSha256": "14e8daf3bdf4a95652285248e936e1040e9aad00d54ddbf24c22bdd01867e977",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_pipeline_capacity.sh:test_pipeline_capacity_real",
+    "source": "tests/integration/test_pipeline_capacity.sh",
+    "sourceSha256": "beb827be6680eedc36c2cd68c7a88fd93a57518999266825cc13c6a4707067ce",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_javascript_actions.sh:test_javascript_actions_source",
+    "source": "tests/smoke/test_javascript_actions.sh",
+    "sourceSha256": "1f7968ba0360e0bc8053be57b365f499dd234aa12d9686c644c789a9269af5d1",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_javascript_actions.sh:test_javascript_actions_contracts",
+    "source": "tests/unit/test_javascript_actions.sh",
+    "sourceSha256": "3e787eb6106dbedf351496cf9aa037d1ddde133e8ae3585f6b3e962062f8a8ea",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_javascript_actions.sh:test_javascript_actions_real",
+    "source": "tests/integration/test_javascript_actions.sh",
+    "sourceSha256": "d166c72fbe36f0f65c16c39d5da4328e18b3a8fae356230b825b54c44a2341ff",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_pipeline.sh:test_E20_SM_native_feature_contract",
+    "source": "tests/smoke/test_pipeline.sh",
+    "sourceSha256": "e6d5412c473f45443c03facd645e06e7e15a2db0d2383ce204accb3a2496cf66",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_pipeline.sh:test_E20_UT_evidence_contract",
+    "source": "tests/unit/test_pipeline.sh",
+    "sourceSha256": "0f5ff01c147227aeded5fd03dfa02c870667e0edead1d15073ac521d823d560b",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_pipeline.sh:test_E20_IT_native_selection",
+    "source": "tests/integration/test_pipeline.sh",
+    "sourceSha256": "13c4301b0b403a7e239698c0985f5048602acb1a0fe4f0e6e5f6e456b89f098f",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "smoke:test_apxtest.sh:test_apxtest_source",
+    "source": "tests/smoke/test_apxtest.sh",
+    "sourceSha256": "9e1dd7cc43556ef63df46a56abd5a09729fa72b213e5d7169a3d7dd2b019f02c",
+    "requirementRisk": "PBI-089/090 committed identity, selection, inventory, trust, DDL, cleanup",
+    "prerequisites": "Node dependencies; actual Oracle/APEX/utPLSQL; hosted receipts for old reader",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "Retain all current core/definitions and actual Oracle matrix; E.21 hosted reader stays historical; fresh E.22 hosted native qualification"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "unit:test_apxtest.sh:test_apxtest_contract",
+    "source": "tests/unit/test_apxtest.sh",
+    "sourceSha256": "5c5db1de0852dbcb2fe88987a89fecbe6595ccb76b504b9310f188258f28f568",
+    "requirementRisk": "PBI-089/090 committed identity, selection, inventory, trust, DDL, cleanup",
+    "prerequisites": "Node dependencies; actual Oracle/APEX/utPLSQL; hosted receipts for old reader",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "Retain all current core/definitions and actual Oracle matrix; E.21 hosted reader stays historical; fresh E.22 hosted native qualification"
+  },
+  {
+    "manifest": "tests/manifests/component_delivery.manifest",
+    "entry": "integration:test_apxtest.sh:test_apxtest_real",
+    "source": "tests/integration/test_apxtest.sh",
+    "sourceSha256": "a4c097b5abc22f82246b3bd16b9ce6d00c553a273078ef43b8c220f0da74fc9f",
+    "requirementRisk": "PBI-089/090 committed identity, selection, inventory, trust, DDL, cleanup",
+    "prerequisites": "Node dependencies; actual Oracle/APEX/utPLSQL; hosted receipts for old reader",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "Retain all current core/definitions and actual Oracle matrix; E.21 hosted reader stays historical; fresh E.22 hosted native qualification"
+  },
+  {
+    "manifest": "tests/manifests/component_execution.manifest",
+    "entry": "smoke:test_execution.sh:test_execution_smoke",
+    "source": "tests/smoke/test_execution.sh",
+    "sourceSha256": "fa3b19fee6b29847b4afc902a56c25e35b3f79e574487453f023580f363cfcb3",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_execution.manifest",
+    "entry": "unit:test_execution.sh:test_execution_policy",
+    "source": "tests/unit/test_execution.sh",
+    "sourceSha256": "18458f4a4dfc83e72f96472e75f032b826b4849c3fb8e52a56ed9f4c92430b46",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_execution.manifest",
+    "entry": "integration:test_execution.sh:test_execution_lab",
+    "source": "tests/integration/test_execution.sh",
+    "sourceSha256": "27be44c62e50b0af2c3fc64ffb494dc4c76a1611581c894b372fe06be5c89070",
+    "requirementRisk": "PBI-072/073/074 isolated execution",
+    "prerequisites": "Podman, digest-pinned images; rootless runtime",
+    "cost": "seconds to minutes",
+    "disposition": "Execution engine unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "smoke:test_foundation.sh:test_foundation_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "unit:test_foundation.sh:test_foundation_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "integration:test_foundation.sh:test_foundation_live",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "unit:test_regression_boundary.sh:test_regression_private_boundary",
+    "source": "tests/unit/test_regression_boundary.sh",
+    "sourceSha256": "130b10af1237fb39d86f8837feba28410c27d45fb8e0442df8eb009bfdb4e7fd",
+    "requirementRisk": "PBI-092 historical fixture ownership/private input isolation",
+    "prerequisites": "offline Python",
+    "cost": "seconds",
+    "disposition": "Retain private-boundary contracts; fixture execution source unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "smoke:test_foundation.sh:test_bridge_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "unit:test_foundation.sh:test_bridge_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "integration:test_foundation.sh:test_bridge_live",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "smoke:test_foundation.sh:test_windows_smoke",
+    "source": "tests/smoke/test_foundation.sh",
+    "sourceSha256": "bb0860fc423f6223cadf88902e753a27ffdd1dc247157ace2c39a38f1d526cde",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "unit:test_foundation.sh:test_windows_unit",
+    "source": "tests/unit/test_foundation.sh",
+    "sourceSha256": "6e55186f04f716561cda3b48588f44874b85a494d9fcd5a02ef00add0fa873c9",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_foundation.manifest",
+    "entry": "integration:test_foundation.sh:test_windows_integration",
+    "source": "tests/integration/test_foundation.sh",
+    "sourceSha256": "6db236699a864d57dae6c8d8bbc48da16b4634aa775debe1036de336aa6e88d2",
+    "requirementRisk": "PBI-079/080 compatible/bridge/windows",
+    "prerequisites": "Oracle isolated schemas, PL/SQL",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "No Foundation algorithm/source change; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_javascript_actions.manifest",
+    "entry": "smoke:test_javascript_actions.sh:test_javascript_actions_source",
+    "source": "tests/smoke/test_javascript_actions.sh",
+    "sourceSha256": "1f7968ba0360e0bc8053be57b365f499dd234aa12d9686c644c789a9269af5d1",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_javascript_actions.manifest",
+    "entry": "unit:test_javascript_actions.sh:test_javascript_actions_contracts",
+    "source": "tests/unit/test_javascript_actions.sh",
+    "sourceSha256": "3e787eb6106dbedf351496cf9aa037d1ddde133e8ae3585f6b3e962062f8a8ea",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_javascript_actions.manifest",
+    "entry": "integration:test_javascript_actions.sh:test_javascript_actions_real",
+    "source": "tests/integration/test_javascript_actions.sh",
+    "sourceSha256": "d166c72fbe36f0f65c16c39d5da4328e18b3a8fae356230b825b54c44a2341ff",
+    "requirementRisk": "PBI-087 JS native support guards",
+    "prerequisites": "Node/actionlint/retained E.19 run IDs",
+    "cost": "seconds/network",
+    "disposition": "No shared E.19 guard changes; current action/verifier contracts retained"
+  },
+  {
+    "manifest": "tests/manifests/component_pipeline_capacity.manifest",
+    "entry": "smoke:test_pipeline_capacity.sh:test_pipeline_capacity_source",
+    "source": "tests/smoke/test_pipeline_capacity.sh",
+    "sourceSha256": "70d296a858a16444d2a9771679d16e2a4c4a04352f6506ed5549335c9a8987f5",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_pipeline_capacity.manifest",
+    "entry": "unit:test_pipeline_capacity.sh:test_pipeline_capacity_arithmetic",
+    "source": "tests/unit/test_pipeline_capacity.sh",
+    "sourceSha256": "14e8daf3bdf4a95652285248e936e1040e9aad00d54ddbf24c22bdd01867e977",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_pipeline_capacity.manifest",
+    "entry": "integration:test_pipeline_capacity.sh:test_pipeline_capacity_real",
+    "source": "tests/integration/test_pipeline_capacity.sh",
+    "sourceSha256": "beb827be6680eedc36c2cd68c7a88fd93a57518999266825cc13c6a4707067ce",
+    "requirementRisk": "PBI-086 capacity/cold-warm measurements",
+    "prerequisites": "retained E.18 four hosted run IDs/artifacts",
+    "cost": "seconds/network",
+    "disposition": "No capacity/cache behavior change; historical metrics are not current performance proof"
+  },
+  {
+    "manifest": "tests/manifests/component_release_validation.manifest",
+    "entry": "smoke:test_release_validation.sh:test_SM1_release_sources",
+    "source": "tests/smoke/test_release_validation.sh",
+    "sourceSha256": "7eaa511b68a3d61c7569265aa4cb5c0462a37f0e1261e8bc2dff72e255c17501",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_release_validation.manifest",
+    "entry": "unit:test_release_validation.sh:test_UT1_release_integrity",
+    "source": "tests/unit/test_release_validation.sh",
+    "sourceSha256": "46376b691ff0d15565ceab2155cf42408b945a3097eb32f396fc79a990b5ba0d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_release_validation.manifest",
+    "entry": "integration:test_release_validation.sh:test_IT1_release_upgrade",
+    "source": "tests/integration/test_release_validation.sh",
+    "sourceSha256": "2d5869052a819bc8968d7c65949ad581f3407100372b506772e9068ab02f8716",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/component_reproducibility.manifest",
+    "entry": "smoke:test_reproducibility.sh:test_reproducibility_smoke",
+    "source": "tests/smoke/test_reproducibility.sh",
+    "sourceSha256": "e01da8576447548faa68197061baef88e169a155405503e541a883a5d3a3b4f0",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_reproducibility.manifest",
+    "entry": "unit:test_reproducibility.sh:test_reproducibility_policy",
+    "source": "tests/unit/test_reproducibility.sh",
+    "sourceSha256": "2c44ed466f1d44a863f30b8dc51ad06bf76316346a614eef522dce9d08115c40",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_reproducibility.manifest",
+    "entry": "integration:test_reproducibility.sh:test_reproducibility_lab",
+    "source": "tests/integration/test_reproducibility.sh",
+    "sourceSha256": "b868b5e3f366aaffcd9f90fe0eaab09e69f9699076ed4bf4c7263a1d001d50a2",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_reproducibility.manifest",
+    "entry": "integration:test_reproducibility.sh:test_second_operator_lab",
+    "source": "tests/integration/test_reproducibility.sh",
+    "sourceSha256": "b868b5e3f366aaffcd9f90fe0eaab09e69f9699076ed4bf4c7263a1d001d50a2",
+    "requirementRisk": "PBI-075/076 reproducible cold/warm delivery",
+    "prerequisites": "Podman, pinned Alpine download, isolated runtime",
+    "cost": "seconds to minutes/network",
+    "disposition": "No runtime/cache implementation change; do not infer savings here"
+  },
+  {
+    "manifest": "tests/manifests/component_review.manifest",
+    "entry": "smoke:test_review.sh:test_review_smoke",
+    "source": "tests/smoke/test_review.sh",
+    "sourceSha256": "5dbd5360b806d6a69c92ceef4ddaf7d102f8665965dca9e756f74af126691866",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_review.manifest",
+    "entry": "unit:test_review.sh:test_review_policy",
+    "source": "tests/unit/test_review.sh",
+    "sourceSha256": "ec24877d0dcad2b87b46f694da9e406d5e695b5f1982104c7bef01b34d8d8c38",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_review.manifest",
+    "entry": "integration:test_review.sh:test_review_lab",
+    "source": "tests/integration/test_review.sh",
+    "sourceSha256": "47054e5bd5768c7e3d054e3454b542d924a71940897441fe0fc16ffeda295a2d",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_review.manifest",
+    "entry": "integration:test_review.sh:test_review_service",
+    "source": "tests/integration/test_review.sh",
+    "sourceSha256": "47054e5bd5768c7e3d054e3454b542d924a71940897441fe0fc16ffeda295a2d",
+    "requirementRisk": "PBI-067 exact-review freshness/merge",
+    "prerequisites": "local service/Git fixtures, Oracle for candidate",
+    "cost": "seconds to minutes",
+    "disposition": "Legacy review service/controller unchanged; exclude"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "smoke:test_platform.sh:test_SM1_platform",
+    "source": "tests/smoke/test_platform.sh",
+    "sourceSha256": "49daf08b623b4b06618de85bb083d6d22d847275b459c046906fb03964f2ad72",
+    "requirementRisk": "PBI-051/053 runtime readiness and NFR-5; E.12 isolation",
+    "prerequisites": "GitHub variables, ORDS; source subcheck offline",
+    "cost": "seconds/network",
+    "disposition": "Only e12 source parser is affected by runner glue; live platform unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "smoke:test_pipeline.sh:test_SM1_pipeline_contract",
+    "source": "tests/smoke/test_pipeline.sh",
+    "sourceSha256": "e6d5412c473f45443c03facd645e06e7e15a2db0d2383ce204accb3a2496cf66",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "smoke:test_pipeline.sh:test_SM58_native_release_boundary",
+    "source": "tests/smoke/test_pipeline.sh",
+    "sourceSha256": "e6d5412c473f45443c03facd645e06e7e15a2db0d2383ce204accb3a2496cf66",
+    "requirementRisk": "PBI-053/058 native lifecycle; PBI-088 staging",
+    "prerequisites": "offline actionlint/jq plus retained E.3/E.4/E.20 and GitHub native receipts",
+    "cost": "seconds to minutes",
+    "disposition": "No pipeline/lifecycle source changes; exclude historical qualification readers"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "smoke:test_backend.sh:test_SM1_backend_source",
+    "source": "tests/smoke/test_backend.sh",
+    "sourceSha256": "95080af2e680d97b59713b5bfac890ce2e9cf109a8ffe3fe02e5d75c7ec932b4",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "unit:test_backend.sh:test_UT1_backend_runtime",
+    "source": "tests/unit/test_backend.sh",
+    "sourceSha256": "c685134a378d263f8a1fd217710835d45b23ee1b07d81167c2d4927ad93568bd",
+    "requirementRisk": "PBI-063 backend CRUD/API",
+    "prerequisites": "Oracle, utPLSQL, APEX; new disposable fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "E.5 assertions are retained through current apxTest native fixtures; historical backend harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "smoke:test_contracts.sh:test_SM1_contract_sources",
+    "source": "tests/smoke/test_contracts.sh",
+    "sourceSha256": "914700f4bb9fdf6264249b78c0a74329b781e2c1df74e558eb0603030ef6b275",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "unit:test_contracts.sh:test_UT1_component_contracts",
+    "source": "tests/unit/test_contracts.sh",
+    "sourceSha256": "8eb6568dd46ec3f1aa641a03f6adb9b615f38a5065d788ac8f664967c800c6e5",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "integration:test_contracts.sh:test_IT1_compatibility",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "integration:test_contracts.sh:test_IT2_sessions_transactions",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/component_secure_backend.manifest",
+    "entry": "integration:test_contracts.sh:test_IT4_page_release",
+    "source": "tests/integration/test_contracts.sh",
+    "sourceSha256": "8382ea9e86cc688c4a1272ecde790be89881a682b92dd06a49944b59c8648a25",
+    "requirementRisk": "PBI-065/077 secure backend contracts, transactions/context",
+    "prerequisites": "Oracle/APEX, session fixtures",
+    "cost": "seconds/unit to minutes/native",
+    "disposition": "Current E.6 nine-test inventory and refusal matrix retained; historical harness unchanged"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_C_loop_retries_missing_snapshot",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_C_loop_quit_preserves_checkpoint",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_C_loop_unexpected_sql_failure_stops",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_release_loop_retries_missing_snapshot",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_release_loop_quit_preserves_checkpoint",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_release_loop_unexpected_sql_failure_stops",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_initial_resume_rejects_published_checkpoint",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_initial_resume_rejects_wrong_archive",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_examples_keep_existing_baseline",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_examples_capture_only_after_success",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/development_verification.manifest",
+    "entry": "unit:test_verification_loop.sh:test_examples_failure_does_not_capture",
+    "source": "tests/unit/test_verification_loop.sh",
+    "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/drift_review.manifest",
+    "entry": "unit:test_drift_review.sh:test_read_only_drift_report",
+    "source": "tests/unit/test_drift_review.sh",
+    "sourceSha256": "4d13d16c14892954af1f9f79a3452a143d67ad3b7a071b5391f1029300c3aabd",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/initial_release.manifest",
+    "entry": "integration:test_release.sh:test_IT1_initial_result",
+    "source": "tests/integration/test_release.sh",
+    "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/patch_protections.manifest",
+    "entry": "integration:test_release.sh:test_IT2_patch",
+    "source": "tests/integration/test_release.sh",
+    "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/patch_protections.manifest",
+    "entry": "integration:test_controls.sh:test_SM2_compatibility",
+    "source": "tests/integration/test_controls.sh",
+    "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/patch_protections.manifest",
+    "entry": "integration:test_controls.sh:test_IT7_drift",
+    "source": "tests/integration/test_controls.sh",
+    "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_clean_drift_check_passes",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_changed_drift_check_passes",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_unexpected_error_is_not_drift",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_silent_failure_is_not_drift",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_fixture_requires_actual_drift",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_baseline_requires_clean_target",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_compatibility_still_requires_specific_rejection",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_show_option_combines_with_expected_drift",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_show_is_not_a_compatibility_option",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/protection_outcomes.manifest",
+    "entry": "unit:test_protection_outcome.sh:test_conflicting_drift_options_are_rejected",
+    "source": "tests/unit/test_protection_outcome.sh",
+    "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/recovery_artifact.manifest",
+    "entry": "unit:test_recovery_artifact.sh:test_recovery_artifact_integrity",
+    "source": "tests/unit/test_recovery_artifact.sh",
+    "sourceSha256": "db75ff4df24e5d7e55aebd3c076a4bd7168a741ab1e2fbe6cb78a7cfc6263fb4",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/review_fixes.manifest",
+    "entry": "unit:test_review_fixes.sh:test_external_review_fixes",
+    "source": "tests/unit/test_review_fixes.sh",
+    "sourceSha256": "8e3e6e560ac1f353fb974736d90ff7a2715a68a3ba2bbb32d9daa059467a4e0b",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
+    "entry": "unit:test_lifecycle.sh:test_lab_cleanup_boundary",
+    "source": "tests/unit/test_lifecycle.sh",
+    "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
+    "entry": "integration:test_release.sh:test_IT2_patch",
+    "source": "tests/integration/test_release.sh",
+    "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
+    "entry": "unit:test_lifecycle.sh:test_onboarding_boundaries",
+    "source": "tests/unit/test_lifecycle.sh",
+    "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  },
+  {
+    "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
+    "entry": "unit:test_lifecycle.sh:test_environment_name_boundary",
+    "source": "tests/unit/test_lifecycle.sh",
+    "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
+    "requirementRisk": "Focused optional contract manifest; see linked source",
+    "prerequisites": "source-specific, inspect before selection",
+    "cost": "not newly measured",
+    "disposition": "Not changed in E.22; preserve registry"
+  }
+]

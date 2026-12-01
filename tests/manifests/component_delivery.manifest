@@ -71,3 +71,10 @@ integration:test_pipeline.sh:test_E20_IT_native_selection
 smoke:test_apxtest.sh:test_apxtest_source
 unit:test_apxtest.sh:test_apxtest_contract
 integration:test_apxtest.sh:test_apxtest_real
+unit:test_apxtest.sh:test_apxtest_version_contract
+unit:test_validation.sh:test_validation_preflight
+unit:test_apxtest.sh:test_apxtest_current_contract
+smoke:test_apxtest.sh:test_apxtest_current_source
+integration:test_apxtest.sh:test_apxtest_upgrade
+integration:test_validation.sh:test_validation_savings
+integration:test_apxtest.sh:test_apxtest_current_real

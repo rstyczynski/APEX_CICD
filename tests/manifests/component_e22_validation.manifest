@@ -1,0 +1,7 @@
+smoke:test_apxtest.sh:test_apxtest_current_source
+smoke:test_platform.sh:test_e12_regression_source
+unit:test_apxtest.sh:test_apxtest_current_contract
+unit:test_runner.sh:test_runner_final_record
+unit:test_runner.sh:test_private_sql_binding
+unit:test_regression_boundary.sh:test_regression_private_boundary
+integration:test_apxtest.sh:test_apxtest_current_real

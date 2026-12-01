@@ -461,3 +461,14 @@ The [E.20 accepted design](../progress/E.20/sprint_E.20_design.md) tests three i
 The [E.21 design](../progress/E.21/sprint_E.21_design.md) adds narrow JavaScript selection/evidence glue around native Git, utPLSQL, SQLcl PROJECT and visible Actions steps. The [implementation record](../progress/E.21/sprint_E.21_implementation.md) records verified Oracle/hosted behavior and native release qualification, with handover/lifecycle disposition tracked separately.
 
 The [E.21 correction design](../progress/E.21/sprint_E.21_corrections.md) strengthens committed-input comparison through native Git object/index reads and uses Oracle DBMS_METADATA for logical definitions and dependent grants. Independent committed-source authoring baselines are frozen before native target deployment. Manifests consume the frozen baseline; target before/after/cleanup comparisons establish stability separately. Native SQLcl PROJECT continues to own the complete delivery lifecycle. Supported/excluded definition scopes and the qualification limits are documented in the [utility operating reference](../sprint-work/E.21/README.md#committed-inputs-and-independent-native-definitions). Physical storage and runtime identity counters remain separate environment concerns.
+
+## Traceable tool and validation evidence
+
+The [E.22 design](../progress/E.22/sprint_E.22_design.md) adds executing-module
+apxTest version/manifest attribution beside runner source hashes. Candidate
+metadata does not select the reported tool identity. Historical evidence retains
+its actual version; a newer verifier still requires its own applicable runner
+freshness and trust checks. The [test profile](test-profile.md#deliberate-validation-design)
+and local RUP P15 govern deliberate coverage/cost selection. The manifest
+preflight only validates input selection; GitHub Actions owns orchestration,
+SQLcl PROJECT owns delivery, and utPLSQL owns native assertion execution.

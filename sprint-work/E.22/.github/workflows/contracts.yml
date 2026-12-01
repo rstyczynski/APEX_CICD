@@ -1,0 +1,125 @@
+name: CLI and action decision equivalence
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful current native validation run
+        required: true
+      candidate:
+        description: Independently recorded tested immutable candidate
+        required: true
+      workflow_sha:
+        description: Independently recorded signer workflow source commit
+        required: true
+      controller:
+        description: Independently recorded approved immutable controller
+        required: true
+permissions:
+  contents: read
+  actions: read
+  attestations: write
+  id-token: write
+jobs:
+  equivalent:
+    strategy:
+      matrix:
+        variant: [valid, stale, tampered, incomplete, unauthorized]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout approved verifier
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.controller }}
+          path: controller
+          persist-credentials: false
+      - name: Checkout independently expected candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.candidate }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install trusted dependencies
+        working-directory: controller
+        run: npm ci --ignore-scripts
+      - name: Download original authenticated real native reports
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093a
+        with:
+          name: accepted-evidence-${{ inputs.source_run }}
+          path: ${{ runner.temp }}/apxTest
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+      - name: Bind independent policy and origin
+        env:
+          TRUST: ${{ vars.APXTEST_TRUST }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+          CONTROLLER: ${{ inputs.controller }}
+          CANDIDATE: ${{ inputs.candidate }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .conclusion)" = success
+          printf '%s' "$TRUST" > "$RUNNER_TEMP/trust.json"
+          origin=$(jq -cn --arg repository "$GITHUB_REPOSITORY" --arg workflow '.github/workflows/testing.yml' --arg controller "$CONTROLLER" --arg run "$SOURCE_RUN" --arg candidate "$CANDIDATE" --arg workflowSha '${{ inputs.workflow_sha }}' '$ARGS.named')
+          echo "APXTEST_EXPECTED_ORIGIN=$origin" >> "$GITHUB_ENV"
+      - name: Apply evidence challenge
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          node - <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),dir=path.join(process.env.RUNNER_TEMP,'apxTest');
+          if(process.env.VARIANT==='stale')fs.appendFileSync('candidate/fixtures/e6/api.sql','\n-- changed relevant source\n');
+          if(process.env.VARIANT==='tampered')fs.appendFileSync(path.join(dir,'e5-junit.xml'),'tampered');
+          if(process.env.VARIANT==='incomplete'){const p=path.join(dir,'evidence.json'),e=JSON.parse(fs.readFileSync(p));delete e.results.e6;fs.writeFileSync(p,JSON.stringify(e));}
+          if(process.env.VARIANT==='unauthorized'){const p=path.join(dir,'evidence.json'),e=JSON.parse(fs.readFileSync(p));e.runId+='-unauthorized';fs.writeFileSync(p,JSON.stringify(e));}
+          JS
+      - name: Attest through unauthorized workflow identity
+        if: matrix.variant == 'unauthorized'
+        id: unauthorized
+        uses: actions/attest@badbb428b0055a04f53d6ce00bda98cf1c04e56e
+        with:
+          subject-path: ${{ runner.temp }}/apxTest/evidence.json
+      - name: Retain unauthorized native bundle
+        if: matrix.variant == 'unauthorized'
+        env:
+          BUNDLE: ${{ steps.unauthorized.outputs.bundle-path }}
+        run: cp "$BUNDLE" "$RUNNER_TEMP/apxTest/evidence.json.sigstore.json"
+      - name: CLI verification decision
+        id: cli
+        env:
+          APXTEST_ROOT: ${{ github.workspace }}/candidate
+          APXTEST_POLICY_COMMIT: ${{ inputs.controller }}
+          APXTEST_TRUST: ${{ runner.temp }}/trust.json
+        run: |
+          set +e
+          node controller/bin/apxTest.cjs verify --evidence "$RUNNER_TEMP/apxTest/evidence.json" --enforce --required e5,e6 > "$RUNNER_TEMP/cli.log" 2>&1
+          result=$?
+          cat "$RUNNER_TEMP/cli.log"
+          echo "exit=$result" >> "$GITHUB_OUTPUT"
+      - name: Actual reusable verifier action decision
+        id: action
+        continue-on-error: ${{ matrix.variant != 'valid' }}
+        uses: ./controller/action
+        with:
+          evidence: ${{ runner.temp }}/apxTest/evidence.json
+          root: ${{ github.workspace }}/candidate
+          policy: ${{ inputs.controller }}
+          trust: ${{ runner.temp }}/trust.json
+          origin: ${{ env.APXTEST_EXPECTED_ORIGIN }}
+          required: e5,e6
+      - name: Assert equivalent decisions
+        env:
+          VARIANT: ${{ matrix.variant }}
+          CLI_EXIT: ${{ steps.cli.outputs.exit }}
+          ACTION: ${{ steps.action.outcome }}
+        run: |
+          if test "$VARIANT" = valid; then
+            test "$CLI_EXIT" = 0
+            test "$ACTION" = success
+          else
+            test "$CLI_EXIT" = 1
+            test "$ACTION" = failure
+          fi
+          echo "PASS actual CLI/action equivalence: $VARIANT" >> "$GITHUB_STEP_SUMMARY"

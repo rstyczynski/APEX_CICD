@@ -1,0 +1,4 @@
+unit:test_apxtest.sh:test_apxtest_version_contract
+unit:test_validation.sh:test_validation_preflight
+integration:test_apxtest.sh:test_apxtest_upgrade
+integration:test_validation.sh:test_validation_savings

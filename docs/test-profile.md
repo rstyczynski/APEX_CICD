@@ -433,3 +433,29 @@ The [E.21 test specification](../progress/E.21/sprint_E.21_design.md#test-specif
 The [E.21 correction specification](../progress/E.21/sprint_E.21_corrections.md#testing-strategy) adds hidden Git-index-edit contracts and real independent-source Oracle DDL challenges to the existing apxTest entry points. The existing integration entry invokes both the direct-install definition challenges and the actual selective/bulk/refusal matrix. Native packaged fresh/upgrade/repeat qualification runs in visible GitHub Actions steps and is recorded separately from local direct-install evidence. All six ordered gates remain mandatory.
 
 The [E.21 recovery record](../progress/E.21/sprint_E.21_corrections.md#bounded-legacy-download-recovery-design) documents the measured slow Alpine CDN and finite transport-budget adjustment for the unchanged PBI-075 regression slice. Its archive pin, checksum, cold/warm sample counts, isolated workload and integrity assertions remain required. New timing receipts report the actual environment; historical E.11 measurements are preserved.
+
+## Deliberate validation design
+
+[PBI-092](../BACKLOG.md#pbi-092-shorten-sprint-validation-while-preserving-required-coverage)
+and [local P15](../RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost)
+require each sprint to audit groups, requirements/risks, source/shared-tool
+dependencies, prerequisites, costs and overlap before construction. The design
+justifies Test/Regression/scope and exact checks, then reconciles PLAN through
+the sprint procedure. Historical full-suite selections remain historical;
+they do not automatically bind every later sprint.
+
+Use fast source/trust refusal before expensive setup, focused development
+checks, and fresh affected final qualification. Partition new and existing
+checks only when their complete required union is preserved and explicit.
+Retain ordered mandatory gates and timestamped logs. Reuse verified pinned
+inputs and owned/reset isolated environments; source, tool, trust, policy,
+mapping or relevant environment changes repeat affected tests. Immutable
+historical receipt readers do not establish new candidate behavior.
+
+The [E.22 audit](../progress/E.22/sprint_E.22_regression_audit.md),
+[design](../progress/E.22/sprint_E.22_design.md) and
+[measurements](../progress/E.22/sprint_E.22_tests.md) distinguish source-derived
+cost estimates from measured equal-workload savings. tests/run.sh validates
+the entire manifest before fixtures or test shell code. Use --list with the
+normal suite/manifest/component flags to inspect selection without execution.
+No test result cache or pipeline orchestrator is introduced.
