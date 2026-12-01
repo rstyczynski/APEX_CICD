@@ -1,0 +1,36 @@
+{
+  "source": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "gates": {
+    "A1_smoke": {
+      "exit": 0,
+      "log": "test_run_A1_smoke_directory_final_20261201_214945.log",
+      "summary": "Tests: 1; failed: 0"
+    },
+    "A2_unit": {
+      "exit": 0,
+      "log": "test_run_A2_unit_directory_final_20261201_214945.log",
+      "summary": "Tests: 1; failed: 0"
+    },
+    "A3_integration": {
+      "exit": 0,
+      "log": "test_run_A3_integration_directory_final_20261201_215023.log",
+      "summary": "Tests: 1; failed: 0"
+    },
+    "B1_smoke": {
+      "exit": 0,
+      "log": "test_run_B1_smoke_directory_final_20261201_215340.log",
+      "summary": "Tests: 20; failed: 0"
+    },
+    "B2_unit": {
+      "exit": 0,
+      "log": "test_run_B2_unit_directory_final_20261201_215346.log",
+      "summary": "Tests: 22; failed: 0"
+    },
+    "B3_integration": {
+      "exit": 0,
+      "log": "test_run_B3_integration_directory_final_20261201_215442.log",
+      "summary": "Tests: 30; failed: 0"
+    }
+  },
+  "historicalOutputs": "Historical files present before gate: 6895\nGenerated/changed files retained under E.21: 219\nExact pre-run bytes restored: True\n"
+}

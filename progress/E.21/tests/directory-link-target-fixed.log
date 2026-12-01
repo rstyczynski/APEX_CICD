@@ -1,0 +1,8 @@
+{
+  "kind": "Actual final-source CLI refuses the committed directory-link counterexample before Oracle execution",
+  "controller": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "candidate": "acc4f21b19d31c57fd0429932e10e0be0445c3e5",
+  "exit": 1,
+  "outputCreated": false,
+  "rejection": "REJECT: Unsupported scoped Git mode 120000: fixtures/e5; use committed regular files\nRerun after correcting inputs: apxTest run --all --out <external-output-directory>\n"
+}

@@ -1,0 +1,92 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1984.862916ms)
+✔ reject scoped modified (1287.737875ms)
+✔ reject scoped staged (1291.83025ms)
+✔ reject scoped new (1381.268625ms)
+✔ reject scoped deleted (1393.687041ms)
+✔ reject scoped renamed (1180.591791ms)
+✔ reject scoped mode (1213.245292ms)
+✔ refuse report (1120.157ms)
+✔ refuse partial (1160.652792ms)
+✔ refuse missing (1136.412917ms)
+✔ refuse disabled (1079.557167ms)
+✔ refuse failed (1072.978292ms)
+✔ refuse cleanup (1089.63375ms)
+✔ refuse dbmatch (1103.397166ms)
+✔ refuse freshness (1109.632292ms)
+✔ refuse reduced (1152.233375ms)
+✔ refuse cancelled (1131.869292ms)
+✔ native XML outcomes and zero inventory (0.40875ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1827.358625ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (1200.330583ms)
+✔ Git-ignore conflict with dependency refuses (1362.049334ms)
+✔ same CLI and action decision with mocked provider: valid (2803.033167ms)
+✔ same CLI and action decision with mocked provider: stale (1969.219959ms)
+✔ same CLI and action decision with mocked provider: tampered (1989.208042ms)
+✔ same CLI and action decision with mocked provider: incomplete (2104.925208ms)
+✔ same CLI and action decision with mocked provider: unauthorized (2046.465ms)
+✔ renames report deletion and addition under immutable baseline (1280.750875ms)
+✔ direct committed comparison catches --assume-unchanged content (2579.478375ms)
+✔ direct committed comparison catches --assume-unchanged mode (2585.166584ms)
+✔ direct committed comparison catches --assume-unchanged deletion (2555.353792ms)
+✔ direct committed comparison catches --skip-worktree content (2494.105083ms)
+✔ direct committed comparison catches --skip-worktree mode (2522.97125ms)
+✔ direct committed comparison catches --skip-worktree deletion (2439.986416ms)
+✔ index-only change is rejected even after worktree restored (1494.290916ms)
+✔ recorded evidence must match its original committed inputs (1144.612167ms)
+✔ new scoped broken symlink participates in run, verify and action membership (2554.493209ms)
+✖ committed scoped file symlinks are refused rather than trusting unbound target bytes (1587.499333ms)
+✖ scope directory boundary includes and refuses a committed directory symlink (1380.21175ms)
+✔ native complete DDL and dependent grants affect definition identity (1.501375ms)
+✔ unsupported production object refuses instead of disappearing (0.24375ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 38
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60936.001541
+
+✖ failing tests:
+
+test at test/core.test.cjs:70:1
+✖ committed scoped file symlinks are refused rather than trusting unbound target bytes (1587.499333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at refusesCommittedLink (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-directory-final/test/core.test.cjs:63:9)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-directory-final/test/core.test.cjs:71:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Unsupported scoped Git mode 120000: app\/committed-link.sql/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:73:1
+✖ scope directory boundary includes and refuses a committed directory symlink (1380.21175ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at refusesCommittedLink (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-directory-final/test/core.test.cjs:63:9)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-directory-final/test/core.test.cjs:77:2)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Unsupported scoped Git mode 120000: app/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -19,16 +19,16 @@ function context(root,revision){
  }
  return {root,policy,revision,exclusions,policyHash:hash(JSON.stringify(policy)+'\n'+exclusions)};
 }
-function belongs(file,prefixes){return prefixes.some(p=>p.endsWith('/')?file.startsWith(p):file===p);}
+function belongs(file,prefixes){return prefixes.some(p=>p.endsWith('/')?(file===p.slice(0,-1)||file.startsWith(p)):file===p);}
 function files(root){return [...new Set((git(root,'ls-files','-z','--cached','--others','--exclude-standard')+git(root,'ls-files','-z','--others','--ignored','--exclude-standard')).split('\0').filter(Boolean))].sort();}
 function prefixes(ctx,suites){return [...new Set([...ctx.policy.shared,...suites.flatMap(s=>ctx.policy.suites[s]?.scope||[])])];}
 function snapshot(ctx,suites){const scope=prefixes(ctx,suites),result=[];for(const f of files(ctx.root)){
- if(!belongs(f,scope))continue;const p=path.join(ctx.root,f);if(!fs.existsSync(p))continue;const st=fs.lstatSync(p);if(!st.isFile()&&!st.isSymbolicLink())throw Error('Nonregular input '+f);
+ if(!belongs(f,scope))continue;const p=path.join(ctx.root,f);let st;try{st=fs.lstatSync(p);}catch(error){if(error.code==='ENOENT')continue;throw error;}if(!st.isFile()&&!st.isSymbolicLink())throw Error('Nonregular input '+f);
  result.push({path:f,mode:st.isSymbolicLink()?'120000':st.mode&0o111?'100755':'100644',sha256:hash(st.isSymbolicLink()?fs.readlinkSync(p):fs.readFileSync(p))});
  }return result;}
 const blobHashes=new Map();
 function objectInput(ctx,mode,oid,file){
- if(!['100644','100755','120000'].includes(mode))throw Error('Unsupported scoped Git mode '+mode+': '+file);
+ if(!['100644','100755'].includes(mode))throw Error('Unsupported scoped Git mode '+mode+': '+file+'; use committed regular files');
  if(!blobHashes.has(oid))blobHashes.set(oid,hash(exec('git',['-C',ctx.root,'cat-file','blob',oid],{encoding:null})));
  return {path:file,mode,sha256:blobHashes.get(oid)};
 }

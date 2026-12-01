@@ -1,0 +1,16 @@
+{
+  "kind": "Real Oracle15-test evidence and actual linked-source freshness probe",
+  "controller": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "candidate": "74f3ce438ec84eb385036ed3e385bc7195e5bb58",
+  "tests": 15,
+  "cleanup": true,
+  "databaseMatch": true,
+  "link": "fixtures/e5 -> ../docs/e5-linked",
+  "actualProductionBytesChanged": true,
+  "before": "d912866d72415bd52e26a3cae322f4ce6352e8d24964b0fb062b6fdbf27cddc1",
+  "after": "49a9d18e26f4e66aadab99893af5ebeb3333497f03631770bc7e9814880c37af",
+  "gitStatus": "M docs/e5-linked/api.sql",
+  "verifyExit": 0,
+  "verifyOutput": "ACCEPT: local developer feedback\n"
+}
+REPRODUCED: actual linked production input changed outside declared scope but earlier Oracle evidence was accepted

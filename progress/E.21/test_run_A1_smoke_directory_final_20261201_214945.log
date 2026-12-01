@@ -1,0 +1,16 @@
+Command: bash tests/run.sh --smoke --new-only progress/E.21/new_tests.manifest
+E16_RUN_ID=45810907563
+E17_RUN_ID=45828709006
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+E19_NATIVE_RUN=45874462191
+E19_MATRIX_RUN=45874631585
+E19_TIMING_RUN=45874775525
+HOSTED_ORACLE_REPO=rstyczynski/APEX_CICD_E.21_regression
+RUN smoke:test_apxtest.sh:test_apxtest_source
+apxTest run [--base REF --explain | --all | --suite PATH | --test PATH] [--out DIR]
+apxTest verify --evidence FILE [--enforce]
+Configure APXTEST_POLICY_COMMIT, APXTEST_ROOT, APXTEST_ADMIN_COMMAND, APXTEST_CONNECT; enforced verification also APXTEST_TRUST and APXTEST_EXPECTED_ORIGIN.
+PASS test_apxtest_source
+Tests: 1; failed: 0
+
+Gate process exit: 0

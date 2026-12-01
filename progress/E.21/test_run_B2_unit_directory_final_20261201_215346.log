@@ -1,0 +1,163 @@
+Command: bash tests/run.sh --unit
+E16_RUN_ID=45810907563
+E17_RUN_ID=45828709006
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+E19_NATIVE_RUN=45874462191
+E19_MATRIX_RUN=45874631585
+E19_TIMING_RUN=45874775525
+HOSTED_ORACLE_REPO=rstyczynski/APEX_CICD_E.21_regression
+RUN unit:test_greeting.sh:test_UT1_composition
+
+PASS UT-1: defaults, trim, Unicode, prefixes, explicit selections, invalid/default deactivation rejection and 261-character boundary. Fixtures rolled back.
+
+
+PASS test_UT1_composition
+RUN unit:test_greeting.sh:test_UT2_history
+
+PASS UT-2: changed settings affect new greetings; all original snapshot fields preserved; update/delete denied. Fixtures rolled back.
+
+
+PASS test_UT2_history
+RUN unit:test_backend.sh:test_UT1_backend_runtime
+PASS real utPLSQL suite
+PASS test_UT1_backend_runtime
+RUN unit:test_contracts.sh:test_UT1_component_contracts
+PASS 3 real utPLSQL consumers
+PASS test_UT1_component_contracts
+RUN unit:test_candidate.sh:test_candidate_policy
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+PASS test_candidate_policy
+RUN unit:test_review.sh:test_review_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+PASS test_review_policy
+RUN unit:test_execution.sh:test_execution_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+PASS test_execution_policy
+RUN unit:test_reproducibility.sh:test_reproducibility_policy
+PASS wrong version, corrupt cache, valid cache and nearest-rank statistics
+PASS default and explicit connection selection
+PASS test_reproducibility_policy
+RUN unit:test_foundation.sh:test_foundation_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_foundation_unit
+RUN unit:test_runner.sh:test_runner_final_record
+PASS actual runner final record with/without newline and manifest protected from stdin-draining child
+PASS test_runner_final_record
+RUN unit:test_regression_boundary.sh:test_regression_private_boundary
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.045s
+
+OK
+PASS test_regression_private_boundary
+RUN unit:test_runner.sh:test_private_sql_binding
+PASS invalid descriptors rejected before credential access; private profile keeps pinned tool path
+PASS test_private_sql_binding
+RUN unit:test_foundation.sh:test_bridge_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_bridge_unit
+RUN unit:test_foundation.sh:test_windows_unit
+PASS synthetic route validation only
+PASS test_windows_unit
+RUN unit:test_hosted.sh:test_hosted_input
+PASS bounded SQL input contract; no Oracle execution claimed
+PASS test_hosted_input
+RUN unit:test_hosted.sh:test_hosted_receipt
+PASS receipt binding contract only; actual GitHub/Oracle evidence is separate
+PASS test_hosted_receipt
+RUN unit:test_native_provenance.sh:test_native_guard
+PASS provenance, measured tool/metadata and native-output checks; no Oracle mutation claimed
+PASS test_native_guard
+RUN unit:test_clean_host.sh:test_clean_host_receipt
+PASS synthetic reader contracts: missing, stale, failed access, lost data and substituted archive rejected; no platform behavior claimed
+PASS test_clean_host_receipt
+RUN unit:test_pipeline_capacity.sh:test_pipeline_capacity_arithmetic
+PASS synthetic arithmetic and failed-run refusal; no performance claim
+PASS test_pipeline_capacity_arithmetic
+RUN unit:test_javascript_actions.sh:test_javascript_actions_contracts
+✔ tool requires log and matching native metadata (2.631541ms)
+✔ output rejects error signatures and empty/missing files (3.562209ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.2305ms)
+✔ candidate binds open PR and valid source identities (2.198333ms)
+✔ trusted review binds exact sole candidate file and decision (6.607583ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.618875
+PASS test_javascript_actions_contracts
+RUN unit:test_pipeline.sh:test_E20_UT_evidence_contract
+PASS valid synthetic evidence plus seven explicit refusal contracts; no Oracle claim
+PASS test_E20_UT_evidence_contract
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1119.726042ms)
+✔ reject scoped modified (763.010875ms)
+✔ reject scoped staged (788.459458ms)
+✔ reject scoped new (726.217459ms)
+✔ reject scoped deleted (691.89725ms)
+✔ reject scoped renamed (779.581584ms)
+✔ reject scoped mode (802.037959ms)
+✔ refuse report (685.057458ms)
+✔ refuse partial (785.895625ms)
+✔ refuse missing (715.914833ms)
+✔ refuse disabled (730.340291ms)
+✔ refuse failed (739.962083ms)
+✔ refuse cleanup (682.239083ms)
+✔ refuse dbmatch (722.750541ms)
+✔ refuse freshness (699.701666ms)
+✔ refuse reduced (703.683041ms)
+✔ refuse cancelled (698.892416ms)
+✔ native XML outcomes and zero inventory (0.409459ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1131.225875ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (754.624417ms)
+✔ Git-ignore conflict with dependency refuses (840.906917ms)
+✔ same CLI and action decision with mocked provider: valid (1476.36375ms)
+✔ same CLI and action decision with mocked provider: stale (1502.406042ms)
+✔ same CLI and action decision with mocked provider: tampered (1472.039583ms)
+✔ same CLI and action decision with mocked provider: incomplete (1454.198958ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1542.04125ms)
+✔ renames report deletion and addition under immutable baseline (870.866333ms)
+✔ direct committed comparison catches --assume-unchanged content (1720.091292ms)
+✔ direct committed comparison catches --assume-unchanged mode (1651.454666ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1631.7635ms)
+✔ direct committed comparison catches --skip-worktree content (1521.229125ms)
+✔ direct committed comparison catches --skip-worktree mode (1558.785125ms)
+✔ direct committed comparison catches --skip-worktree deletion (1715.989084ms)
+✔ index-only change is rejected even after worktree restored (981.529834ms)
+✔ recorded evidence must match its original committed inputs (722.949666ms)
+✔ new scoped broken symlink participates in run, verify and action membership (1671.18925ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1255.050667ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1304.390875ms)
+✔ native complete DDL and dependent grants affect definition identity (0.988208ms)
+✔ unsupported production object refuses instead of disappearing (0.750875ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39827.923292
+PASS test_apxtest_contract
+Tests: 22; failed: 0
+
+Gate process exit: 0

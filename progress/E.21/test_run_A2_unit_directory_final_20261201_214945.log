@@ -1,0 +1,65 @@
+Command: bash tests/run.sh --unit --new-only progress/E.21/new_tests.manifest
+E16_RUN_ID=45810907563
+E17_RUN_ID=45828709006
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+E19_NATIVE_RUN=45874462191
+E19_MATRIX_RUN=45874631585
+E19_TIMING_RUN=45874775525
+HOSTED_ORACLE_REPO=rstyczynski/APEX_CICD_E.21_regression
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (990.446833ms)
+✔ reject scoped modified (644.110542ms)
+✔ reject scoped staged (668.134709ms)
+✔ reject scoped new (642.341667ms)
+✔ reject scoped deleted (646.458291ms)
+✔ reject scoped renamed (662.882542ms)
+✔ reject scoped mode (643.556625ms)
+✔ refuse report (644.765334ms)
+✔ refuse partial (637.923125ms)
+✔ refuse missing (641.704375ms)
+✔ refuse disabled (654.241625ms)
+✔ refuse failed (644.923084ms)
+✔ refuse cleanup (653.105959ms)
+✔ refuse dbmatch (684.186875ms)
+✔ refuse freshness (648.882959ms)
+✔ refuse reduced (654.472042ms)
+✔ refuse cancelled (658.436375ms)
+✔ native XML outcomes and zero inventory (0.402459ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1097.6055ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (722.539167ms)
+✔ Git-ignore conflict with dependency refuses (827.310791ms)
+✔ same CLI and action decision with mocked provider: valid (1729.654ms)
+✔ same CLI and action decision with mocked provider: stale (1417.421208ms)
+✔ same CLI and action decision with mocked provider: tampered (1445.065875ms)
+✔ same CLI and action decision with mocked provider: incomplete (1390.055625ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1386.591875ms)
+✔ renames report deletion and addition under immutable baseline (813.151209ms)
+✔ direct committed comparison catches --assume-unchanged content (1603.148458ms)
+✔ direct committed comparison catches --assume-unchanged mode (1546.182416ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1566.567791ms)
+✔ direct committed comparison catches --skip-worktree content (1621.681042ms)
+✔ direct committed comparison catches --skip-worktree mode (1542.717209ms)
+✔ direct committed comparison catches --skip-worktree deletion (1617.124083ms)
+✔ index-only change is rejected even after worktree restored (1016.233791ms)
+✔ recorded evidence must match its original committed inputs (730.113625ms)
+✔ new scoped broken symlink participates in run, verify and action membership (1671.2125ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1193.723459ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1216.923625ms)
+✔ native complete DDL and dependent grants affect definition identity (1.284917ms)
+✔ unsupported production object refuses instead of disappearing (0.2685ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37653.310625
+PASS test_apxtest_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0
