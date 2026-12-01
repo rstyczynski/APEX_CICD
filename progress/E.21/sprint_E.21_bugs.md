@@ -10,8 +10,24 @@ PBI-089, high, fixed. Initial native inventory found five E5 tests and no E6 sui
 
 ## BUG-3 — APEX cleanup identity
 
-PBI-089, high, fixed for current execution. SYS session deletion raised ORA-06598. Cleanup now authenticates as the isolated fixture user for public APEX session deletion, then removes only its workspace mapping/schema. Valid local matrix reports record successful cleanup. An earlier diagnostic's residual fixture must be reconciled before final handover; no cleanup success is retroactively claimed for it.
+PBI-089, high, fixed for current execution. SYS session deletion raised ORA-06598. Cleanup now authenticates as the isolated fixture user for public APEX session deletion, then removes only its workspace mapping/schema. Valid local matrix reports record successful cleanup. The earlier diagnostic residual fixture was subsequently removed through scoped recovery: [receipt](tests/diagnostic-cleanup-receipt.log) records zero residual schemas and zero residual sessions. No cleanup success is retroactively claimed for the failed original run.
 
 ## BUG-4 — XML dependency pin
 
 PBI-089, high, fixed. npm audit identified known defects in the initial fast-xml-parser pin. Updated to 5.12.1, with zero npm-audit vulnerabilities reported. DTD/entity declarations are also refused. No vulnerable-pin completion is claimed.
+
+## BUG-5 — Native host prerequisite
+
+PBI-089, fixed. Native qualification46686243704 stopped on missing rg before completing the native path. Replaced that small check with portable grep. Subsequent native qualification46688027944 and46689778173 succeeded. [Original failure](tests/native-initial-failure.log) remains attributable; the final release receipt establishes the final candidate separately.
+
+## BUG-6 — Static publisher credential boundary
+
+PBI-089 AC-14, fixed by replacing the design. The initial Ed25519 repository secret was unsuitable as an independent publisher root because candidate workflow access could expose signing capability. It was removed, and the static trust file is retained as retired history. Native GitHub OIDC artifact attestations now establish allowed workflow/run identity. The actual contracts run46696444785 creates a valid wrong-workflow certificate and proves both CLI and action reject it. This is a trust-design correction, not an observed credential leak.
+
+## BUG-7 — Stale proposed-merge ref
+
+PBI-089 AC-3/16, fixed. Run46690531566 fetched a stale merge with older base/head parents after rapid branch updates and refused candidate policy. [Full failure log](tests/frozen-pr3-full.log) records the exact commits. The binder now checks both parents against current independently resolved base/head before any database setup, with bounded propagation retry. Fresh integration/recovery runs in the ledger pass. Separately, an ordinary E6 merge after develop advanced returned Required status check Testing is expected; refreshing the base and rerunning succeeded.
+
+## BUG-8 — Dependency evidence runner identity
+
+PBI-089 AC-8/12/13, fixed. Source inputs alone did not identify an external trusted executable checkout. The manifest now snapshots actual running CLI/library/action/package bytes before and after execution, and verification compares its current runner snapshot too. Native authentication unit cases and subsequent hosted runs use this behavior. The final six gates qualify current sources; earlier receipts remain version-scoped.

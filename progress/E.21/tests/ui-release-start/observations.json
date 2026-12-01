@@ -1,0 +1,88 @@
+{
+  "run": "46701252902",
+  "source": "4da8148e8e13f14ac9037e74e88ecb96123ed11e",
+  "method": "Isolated GitHub-hosted Playwright browser test; public GitHub pages and unchanged offline local gallery",
+  "browser": "141.0.7390.37",
+  "records": [
+    {
+      "file": "public-pr1-starting.png",
+      "caption": "Actual public PR 1 starting view",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.21/pull/1",
+      "title": "E.21 E5 selective and assertion recovery trial by rstyczynski · Pull Request #1 · rstyczynski/APEX_CICD_E.21",
+      "timestamp": "2026-12-01T17:17:53.550Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nrstyczynski\nAPEX_CICD_E.21\nRepository navigation\nCode\nIssues\nPull requests\n1\n (1)\nActions\nProjects\nSecurity and quality\nInsights\nE.21 E5 selective and assertion recovery trial\n- #1\n#1\nMerged\nrstyczynski\nmerged 3 commits into\ndevelop\nfrom\nfeature/e5-assertion\n+41\n-2\nLines changed: 41 additions & 2 deletions\nConversation0\n (0)\nCommits3\n (3)\nChecks3\n (3)\nFiles changed2\n (2)\nConversation\nrstyczynski\ncommented\nOwner\n\nControlled E.21 real Oracle assertion failure and correction. The required Testing gate must reject this mutation before recovery.\n\nrstyczynski added 3 commits \ntest: inject E5 trimming regression for real assertion trial\n6d1aeea\nMerge remote-tracking branch 'origin/develop' into feature/e5-assertion\n752e92c\nfix: preserve trimming and normalize E5 validation once\na38bf79\nView details\nrstyczynski merged commit 09582b5 into develop \n4 checks passed\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nReviewers\nNo reviews\nAssignees\nNo one assigned\nLabels\nNone yet\nProjects\nNone yet\nMilestone\nNo milestone\nDevelopment\n\nSuccessfully merging this pull request may close these issues.\n\nNone yet\n\n1 participant\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information"
+    },
+    {
+      "file": "public-pr2-starting.png",
+      "caption": "Actual public PR 2 starting view",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.21/pull/2",
+      "title": "E.21 E6 selective and assertion recovery trial by rstyczynski · Pull Request #2 · rstyczynski/APEX_CICD_E.21",
+      "timestamp": "2026-12-01T17:17:55.151Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nrstyczynski\nAPEX_CICD_E.21\nRepository navigation\nCode\nIssues\nPull requests\n1\n (1)\nActions\nProjects\nSecurity and quality\nInsights\nE.21 E6 selective and assertion recovery trial\n- #2\n#2\nMerged\nrstyczynski\nmerged 4 commits into\ndevelop\nfrom\nfeature/e6-assertion\n+2\n-1\nLines changed: 2 additions & 1 deletion\nConversation0\n (0)\nCommits4\n (4)\nChecks3\n (3)\nFiles changed1\n (1)\nConversation\nrstyczynski\ncommented\nOwner\n\nControlled E.21 real Oracle assertion failure and correction. The required Testing gate must reject this mutation before recovery.\n\nrstyczynski added 4 commits \ntest: inject E6 message regression for real assertion trial\n3f8c74c\nMerge remote-tracking branch 'origin/develop' into feature/e6-assertion\nf24b558\nfix: restore E6 messages and name the required application identity\n7b98bc8\nMerge remote-tracking branch 'origin/develop' into feature/e6-assertion\n26eb946\nView details\nrstyczynski merged commit 594eaab into develop \n4 checks passed\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nReviewers\nNo reviews\nAssignees\nNo one assigned\nLabels\nNone yet\nProjects\nNone yet\nMilestone\nNo milestone\nDevelopment\n\nSuccessfully merging this pull request may close these issues.\n\nNone yet\n\n1 participant\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information"
+    },
+    {
+      "file": "public-workflow-status.png",
+      "caption": "Actual native workflow status at capture time",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46700946640",
+      "title": "apxTest 4 · rstyczynski/APEX_CICD_E.21@594eaab · GitHub",
+      "timestamp": "2026-12-01T17:17:56.379Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nrstyczynski\nAPEX_CICD_E.21\nRepository navigation\nCode\nIssues\nPull requests\n1\n (1)\nActions\nProjects\nSecurity and quality\nInsights\napxTest validation\napxTest 4 #24\nSign in to view logs\nSummary\nAll jobs\nNative utPLSQL candidate\nRun details\nUsage\nWorkflow file\nLockfile\nTriggered via pull request \nrstyczynski\nopened\n#4\nStatus\nIn progress\nTotal duration\n–\nArtifacts\n–\ntesting.yml\non: pull_request_target\nNative utPLSQL candidate\nNative release qualification \n/\n qualify\nTesting\n\nOh hello! Nice to see you.\n\nMade with ❤️ by humans.txt\n\nAnnotations\n1 warning\nWorkflow execution policy warning (evaluate mode): .github/workflows/testing.yml#L1\nOn December 2, 2026, GitHub will restrict `pull_request_target` on public repositories by default. To continue allowing the event trigger, configure an Actions policy. Learn more: https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target\nShow more"
+    },
+    {
+      "file": "gallery-overview.png",
+      "caption": "Offline gallery thumbnail overview in an actual browser viewport",
+      "url": "file:///home/runner/work/APEX_CICD_E.21_regression/APEX_CICD_E.21_regression/progress/E.21/screenshots/index.html",
+      "title": "E.21 screenshot gallery",
+      "timestamp": "2026-12-01T17:17:56.591Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "E.21 actual application captures\n\nChronological screenshots support observations. Functional checks remain in the test record. Evidence index · Conversation archive\n\n\n1. Hosted bulk validation starts\n\n2. E.5 assertion failure prevents merge\nDeveloper-requested validation\nHosted bulk validation starts\n\nPrevious · Next · Full resolution\n\nOpening the dedicated E.21 Actions page shows the real manually dispatched bulk run.\n\nObserved: Run 46684381230 is in progress. This starting capture establishes no test success.\n\nPBI-089 AC-19 and AC-20 · Associated execution evidence\n\nFailure and protection\nE.5 assertion failure prevents merge\n\nPrevious · Next · Full resolution\n\nThe actual PR screen shows failed native validation and required Testing checks after the trimming mutation.\n\nObserved: Merge pull request is disabled. A separate ordinary CLI merge attempt also returned nonzero. The native backing image had blank padding beyond the application and was cropped to its observed 1462 × 949 window bounds.\n\nPBI-089 AC-16 and AC-20 · Associated execution evidence"
+    },
+    {
+      "file": "gallery-next.png",
+      "caption": "Actual Next navigation to the second interaction",
+      "url": "file:///home/runner/work/APEX_CICD_E.21_regression/APEX_CICD_E.21_regression/progress/E.21/screenshots/index.html#capture-1",
+      "title": "E.21 screenshot gallery",
+      "timestamp": "2026-12-01T17:17:56.741Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "E.21 actual application captures\n\nChronological screenshots support observations. Functional checks remain in the test record. Evidence index · Conversation archive\n\n\n1. Hosted bulk validation starts\n\n2. E.5 assertion failure prevents merge\nDeveloper-requested validation\nHosted bulk validation starts\n\nPrevious · Next · Full resolution\n\nOpening the dedicated E.21 Actions page shows the real manually dispatched bulk run.\n\nObserved: Run 46684381230 is in progress. This starting capture establishes no test success.\n\nPBI-089 AC-19 and AC-20 · Associated execution evidence\n\nFailure and protection\nE.5 assertion failure prevents merge\n\nPrevious · Next · Full resolution\n\nThe actual PR screen shows failed native validation and required Testing checks after the trimming mutation.\n\nObserved: Merge pull request is disabled. A separate ordinary CLI merge attempt also returned nonzero. The native backing image had blank padding beyond the application and was cropped to its observed 1462 × 949 window bounds.\n\nPBI-089 AC-16 and AC-20 · Associated execution evidence"
+    },
+    {
+      "file": "gallery-full-resolution.png",
+      "caption": "Actual opening of the full-resolution image",
+      "url": "file:///home/runner/work/APEX_CICD_E.21_regression/APEX_CICD_E.21_regression/progress/E.21/screenshots/01-hosted-bulk-starting.png",
+      "title": "01-hosted-bulk-starting.png (2924×1898)",
+      "timestamp": "2026-12-01T17:17:56.925Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": ""
+    },
+    {
+      "kind": "gallery-check",
+      "imagesDecoded": true,
+      "next": true,
+      "previous": true,
+      "fullResolution": true,
+      "offlineFile": true
+    }
+  ]
+}

@@ -1,89 +1,93 @@
 # E.21 requirement-to-evidence checklist
 
-## Authority and coverage
+## Authority and reading rule
 
-[PBI-089](../../BACKLOG.md#pbi-089-provide-apxtest-for-single-change-and-bulk-test-verification) criteria 1–20 are mandatory. [PLAN](../../PLAN.md#sprint-e21---deliver-apxtest-cli-and-pr-evidence-validation) mandates all three new-code and full regression levels. The current Product Owner execution instructions additionally require screenshots/gallery, readable chat snapshots, runnable demo, slides, audits, commits and closure. Implementation choices will be recorded separately in the design. Pending means unverified, never passed.
+All twenty numbered [PBI-089 acceptance criteria](../../BACKLOG.md#pbi-089-provide-apxtest-for-single-change-and-bulk-test-verification) are mandatory. [PLAN E.21](../../PLAN.md#sprint-e21---deliver-apxtest-cli-and-pr-evidence-validation) mandates new-code smoke/unit/integration and full regression at all three levels. The Product Owner execution instructions additionally require screenshots/gallery, readable chat archive, demonstration, PPTX, audits, commits and truthful recorded closure. [Local P9](../../RUPStrikesBack.patch/RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) governs handover. This checklist distinguishes current results from remaining work. No stricter production/concurrency/browser requirement is invented.
 
-## AC-1: One JavaScript utility family.
+## AC-01: One JavaScript utility family
 
-Source: PBI-089 criterion 1. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 1. Status: VERIFIED within stated test scope. CLI/action share lib/core.cjs and lib/auth.cjs. A1 syntax/declaration checks and A2 27 synthetic contract cases pass. Actual Node/tool versions are in native manifests. Python is used only for repository test/archive/deck support, outside utility runtime. [Primary evidence](../../sprint-work/E.21/package.json).
 
-## AC-2: Developer sequence and source identity.
+## AC-02: Developer sequence and committed identity
 
-Source: PBI-089 criterion 2. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 2. Status: IN PROGRESS. Native qualification exposes export, commit, apxTest run/verify, stage and PROJECT verify in order. Real local matrix accepts later README commit and rejects relevant changes. The utility performs no Git/application writes. Final release qualification is still pending. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
 
-## AC-3: Change detection with an immutable baseline.
+## AC-03: Immutable change baseline
 
-Source: PBI-089 criterion 3. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 3. Status: VERIFIED within stated test scope. Disposable-Git unit cases cover add/delete/rename/staged/unstaged/untracked and merge-base resolution. Real E5/E6-only explanations retain immutable candidate/base. Actual changed-base PR refusal is retained; new candidate is revalidated. [Primary evidence](tests/pr2-stale-base-merge.log).
 
-## AC-4: Deterministic explanation.
+## AC-04: Deterministic explanation
 
-Source: PBI-089 criterion 4. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 4. Status: VERIFIED within stated test scope. Actual local E5/E6 explanation logs show matches, rule locations, deduplicated suites, dirty state and separate complete inputs. Explain performs no database access and explicitly disclaims assertion adequacy/native discovery. [Primary evidence](tests/regression-e21-matrix/e6-explain.log).
 
-## AC-5: Explicit exclusions.
+## AC-05: Explicit exclusions
 
-Source: PBI-089 criterion 5. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 5. Status: VERIFIED within stated test scope. Pinned ignore implements Git-ignore syntax on tracked files. Synthetic Git cases establish exclusions, rule reporting, conflicts and no-tests-required semantics. Actual README evidence reuse is recorded. .testignore is documented as project policy. [Primary evidence](tests/regression-e21-matrix/readme-reuse.log).
 
-## AC-6: Native tests and suite composition.
+## AC-06: Native composition and partial scope
 
-Source: PBI-089 criterion 6. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 6. Status: VERIFIED within stated test scope. Native discovery finds two packages per API. E6 explicit suite/package/procedure runs execute real Oracle; incomplete package/single evidence is rejected for required e6. The full SQL annotations are in the manual. [Primary evidence](tests/manual-rehearsal/e6-single/evidence.json).
 
-## AC-7: Selective command contract.
+## AC-07: Selective command contract
 
-Source: PBI-089 criterion 7. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 7. Status: VERIFIED within stated test scope. Real matrix records exact explain/change-based run and suite/package/test invocations. Manual rehearsal executes the E6 sequence with nine native cases and expected partial refusal. [Primary evidence](tests/manual-rehearsal.log).
 
-## AC-8: Complete test dependency scope.
+## AC-08: Complete dependency scope
 
-Source: PBI-089 criterion 8. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 8. Status: VERIFIED within stated test scope. Reviewed directory membership covers unchanged called packages, all DDL/permissions/constraints, APEX setup, tests/faults, runners/platform/tools/policy. Real stale/new/deleted scoped-path trials refuse evidence. This is declared scope, not automatic dependency inference. [Primary evidence](tests/regression-e21-matrix/matrix.json).
 
-## AC-9: Approved policy and inventory.
+## AC-09: Approved policy and inventory
 
-Source: PBI-089 criterion 9. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 9. Status: VERIFIED within stated test scope. Independent immutable policy prevents candidate self-approval. Unit cases exercise policy substitution/conflicting ignore rules; real native disabled/missing-package cases reject required acceptance. Six/nine are the approved current review floors, not permanent illustrative counts. [Primary evidence](tests/regression-e21-matrix/missing-package-refused.log).
 
-## AC-10: Database/source match and isolation.
+## AC-10: Database/source match and isolation
 
-Source: PBI-089 criterion 10. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 10. Status: VERIFIED within stated test scope. Real random-schema installation, actual definition digests before/after, declared APEX app812103 and scoped cleanup establish backend/context scope. Native prepared adapter binds package/source identity. Browser authentication and concurrency remain separate historical regression scopes. [Primary evidence](tests/authenticated-integration/evidence.json).
 
-## AC-11: Evidence and reports.
+## AC-11: Manifest and native reports
 
-Source: PBI-089 criterion 11. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 11. Status: VERIFIED within stated test scope. Success and both actual assertion failures retain manifests, native XML and execution logs with UUID/UTC/source/policy/inventory/outcomes/tool versions/source-match/cleanup. Digests bind reports and logs. No password or real business data is retained. [Primary evidence](tests/hosted-e5-failure/evidence.json).
 
-## AC-12: Execution freshness and cleanup.
+## AC-12: Execution freshness and cleanup
 
-Source: PBI-089 criterion 12. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 12. Status: VERIFIED within stated test scope. Real asynchronous source edit, unexplained database DDL and controlled fixture cleanup login failure all yield rejected evidence. Scoped recovery drops only recorded random users and verifies remaining count zero. [Primary evidence](tests/regression-e21-matrix/cleanup-recovered.log).
 
-## AC-13: Shared evidence verification.
+## AC-13: Shared verification
 
-Source: PBI-089 criterion 13. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 13. Status: VERIFIED within stated test scope. Actual local run/verify and actual PR reusable-action steps call the same core. Relevant dependency changes, tampered JUnit and incomplete scopes are refused with nonzero status/rerun guidance. Synthetic unit checks cover exhaustive working-tree variants. [Primary evidence](tests/regression-e21-matrix/tampered-native-report.log).
 
-## AC-14: Evidence authenticity.
+## AC-14: Authenticated publisher
 
-Source: PBI-089 criterion 14. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 14. Status: VERIFIED within stated test scope. Native GitHub OIDC/Sigstore bundle validates allowed workflow/run/controller/candidate using external trust. Actual five-cell equivalence includes a valid cryptographic certificate from an unauthorized workflow, which both interfaces reject. Local feedback remains distinct. [Primary evidence](tests/equivalence-run.json).
 
-## AC-15: Bulk command contract.
+## AC-15: Bulk exact command contract
 
-Source: PBI-089 criterion 15. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 15. Status: VERIFIED within stated test scope. Actual local manual rehearsal executes both agreed bulk commands with local RUNNER_TEMP. Native reports discover/run all six E5+nine E6 cases. Actual hosted bulk invokes identical logic and action. [Primary evidence](tests/manual-rehearsal/bulk-output/apxTest/evidence.json).
 
-## AC-16: Integration and release PR gates.
+## AC-16: Current integration and release gates
 
-Source: PBI-089 criterion 16. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 16. Status: IN PROGRESS. Integration proposed merge runs all15 independent of selective feedback. Actual assertion failures prevent Testing, strict protections include admins, and changed-base ordinary merge is refused. Senior summary is in handover/PR records. Final release is pending. [Primary evidence](tests/hosted-ledger.json).
 
-## AC-17: Release qualification and native responsibility boundaries.
+## AC-17: Native packaged migration qualification
 
-Source: PBI-089 criterion 17. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 17. Status: IN PROGRESS. Native pilot46689778173 qualified actual export/stage/verify/release/package/deploy and full tests against fresh/upgrade/repeat with retained rows. Final release-bound qualification is pending and cannot be replaced by the pilot. [Primary evidence](../../sprint-work/E.21/.github/workflows/native.yml).
 
-## AC-18: E.6 acceptance demonstration.
+## AC-18: E6 behavioral and refusal demonstration
 
-Source: PBI-089 criterion 18. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 18. Status: IN PROGRESS. Nine native cases cover expected pair/message/country/actor, invalid input, missing/wrong-app/mismatched/denied context, original-row duplicate preservation, second-write rollback preserving earlier work, and caller rollback. Real freshness/cleanup/tamper/inventory negatives plus native unauthorized publisher trial complete refusal coverage; release remains pending. [Primary evidence](tests/authenticated-integration/e6-junit.xml).
 
-## AC-19: GitHub Actions verifier wrapper and developer workflow access.
+## AC-19: Reusable action and manual access
 
-Source: PBI-089 criterion 19. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 19. Status: VERIFIED within stated test scope. Actual visible verifier-action steps run in PR and manual workflows. Contracts run46696444785 establishes five CLI/action equivalent decisions, including four refusals. Manual selective E5/E6 and bulk resolve exact source identities. Sequencing stays native Actions. [Primary evidence](../../sprint-work/E.21/.github/workflows/contracts.yml).
 
-## AC-20: E.5 and E.6 single-change/bulk validation matrix.
+## AC-20: E5/E6 selective and bulk matrix
 
-Source: PBI-089 criterion 20. Status: pending. Evidence: none yet.
+Mandatory source: PBI-089 criterion 20. Status: IN PROGRESS. Native CLI matrix and hosted ledger retain genuine failing assertions for each API, corrections, E5-only/E6-only feedback/manual runs and mandatory combined integration. E5 six cases cover trim/blank/100/overlength/active/preservation. Final release candidate remains pending. [Primary evidence](tests/hosted-ledger.json).
 
-## Delivery requirements
+## Implementation choices, distinct from acceptance requirements
 
-Screenshots/gallery, chat archive, documentation, live demonstration, PPTX inspection, six quality gates, pre-commit audit and recorded closure: pending.
+The particular JSON schema, six/nine reviewed inventory floors, two supported Node lines, random schema names, prepared application812103, separate publisher job, native GitHub attestations and companion browser/regression repository are elaborated choices. They implement the accepted behavior without becoming universal acceptance thresholds. Choices and their limits are in the accepted design. The initial static-key model and fourteen-test pilot reports are historical and superseded.
+
+## Additional delivery requirements
+
+Six final gates: A1/A2 pass after native-auth change; A3 and final full B1/B2/B3 await the release receipt. Earlier full regression30/30 remains attributable to its recorded source. Screenshots01–05 are actual captures; native Chrome/Safari window capture became unavailable (cgWindowNotFound), so isolated hosted Chromium captures supplement the preserved authenticated failure screen. Gallery01–02 was rendered and navigation exercised in real browser; updated final gallery awaits repeat. Chat archive uses supported native thread/read plus persisted actual records, with explicit accessible range/truncation/lag and privacy redactions. Full SQL manual rehearsal passed; live walkthrough, deck inspection, final links/audits, publication and closure remain in progress. No complete chat-history export is claimed.

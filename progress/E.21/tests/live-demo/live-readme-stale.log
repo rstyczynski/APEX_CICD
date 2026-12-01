@@ -1,0 +1,3 @@
+ACCEPT: local developer feedback
+REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all; Relevant staged, unstaged or untracked inputs prevent committed-source acceptance
+Rerun: apxTest run --all --out <external-output-directory>

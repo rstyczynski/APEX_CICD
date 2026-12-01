@@ -43,5 +43,32 @@
     "outcome": "Run 46693674913 shows successful native execution and Testing. Native release qualification is correctly skipped for this integration candidate.",
     "requirements": "PBI-089 AC-14, AC-19 and AC-20",
     "evidence": "../tests/ui-first/observations.json"
+  },
+  {
+    "file": "06-e5-correction-merged.png",
+    "title": "E.5 correction merges after fresh checks",
+    "scenario": "Recovery and release, 17:18 UTC",
+    "caption": "Actual 1600 \u00d7 1000 public Chromium viewport from hosted browser run46701252902.",
+    "outcome": "The actual public PR shows the failed original commit, corrected green commit and merged result09582b5. This later observation records the outcome, not the earlier merge click.",
+    "requirements": "PBI-089 AC-16, AC-17, AC-20",
+    "evidence": "../tests/ui-release-start/observations.json"
+  },
+  {
+    "file": "07-e6-updated-base-merged.png",
+    "title": "E.6 correction and updated base merge",
+    "scenario": "Recovery and release, 17:18 UTC",
+    "caption": "Actual 1600 \u00d7 1000 public Chromium viewport from hosted browser run46701252902.",
+    "outcome": "The public PR shows the original failure, correction, updated-base commit26eb946 and merge594eaab after checks passed.",
+    "requirements": "PBI-089 AC-16, AC-17, AC-20",
+    "evidence": "../tests/ui-release-start/observations.json"
+  },
+  {
+    "file": "08-release-pr-validation-starts.png",
+    "title": "Release PR validation starts",
+    "scenario": "Recovery and release, 17:18 UTC",
+    "caption": "Actual 1600 \u00d7 1000 public Chromium viewport from hosted browser run46701252902.",
+    "outcome": "Actual release run46700946640 is in progress. Native candidate execution has started; native release qualification and Testing have not passed at this capture.",
+    "requirements": "PBI-089 AC-16, AC-17, AC-20",
+    "evidence": "../tests/ui-release-start/observations.json"
   }
 ]

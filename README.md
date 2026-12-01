@@ -28,7 +28,7 @@ The prototype runs on one Podman host using supported Oracle automation interfac
 
 ## Sprint E.21 in progress
 
-apxTest selection/shared verification and real local Oracle matrix are implemented; hosted PR/native release qualification, full regression and handover remain pending. See the [checklist](progress/E.21/sprint_E.21_checklist.md), [design](progress/E.21/sprint_E.21_design.md) and [verification](progress/E.21/sprint_E.21_tests.md).
+apxTest now selects E.5/E.6 native suites and shares evidence verification between CLI and a real GitHub Action. Actual PR/manual selective and full-suite runs pass, including assertion-failure recovery and native GitHub attestations. Final release qualification, current full regression and handover are in progress. Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.md), [operating reference](progress/E.21/user_manual.md), [checklist](progress/E.21/sprint_E.21_checklist.md) and [verification](progress/E.21/sprint_E.21_tests.md). The [gallery](progress/E.21/screenshots/index.html) and [chat archive](progress/E.21/chat/index.md) preserve actual observations and accessible session history.
 
 ## Laboratory design validation — Elaboration
 

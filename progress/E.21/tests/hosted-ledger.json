@@ -54,16 +54,16 @@
       "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
     },
     "e6_recovery": {
-      "id": 46696248039,
+      "id": 46699193765,
       "expected": "success",
-      "artifact": "authenticated-e6-recovery",
+      "artifact": "authenticated-e6-current-recovery",
       "required": [
         "e5",
         "e6"
       ],
-      "head": "7b98bc8acef233bb430d4cf0062948019982a9eb",
-      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
-      "candidate": "e5db79b5c1b1e0652250a6c456dc833fc87ed86e",
+      "head": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
+      "base": "09582b54941dae0592982e7a3010887e41ba7229",
+      "candidate": "725c3d08776c2392e86620740d0696d3499e47d9",
       "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
     },
     "manual_e5": {
@@ -89,17 +89,33 @@
       "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
     },
     "release": {
-      "id": null,
+      "id": 46700946640,
       "expected": "success",
       "artifact": "authenticated-release",
       "required": [
         "e5",
         "e6"
-      ]
+      ],
+      "base": "060787f9435086d56f0fddafba10aca58d486a81",
+      "head": "594eaabae947fd07616c7de9f08463824ba5b560",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
     },
     "equivalence": {
       "id": 46696444785,
       "expected": "success"
+    },
+    "e6_recovery_before_base_advance": {
+      "id": 46696248039,
+      "expected": "success",
+      "artifact": "authenticated-e6-recovery",
+      "required": [
+        "e5",
+        "e6"
+      ],
+      "head": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+      "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+      "candidate": "e5db79b5c1b1e0652250a6c456dc833fc87ed86e",
+      "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
     }
   }
 }

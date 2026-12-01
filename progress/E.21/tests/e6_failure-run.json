@@ -15,31 +15,7 @@
   "check_suite_node_id": "CS_kwDOWC-9KM8AAAAdZe7lng",
   "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46684943096",
   "html_url": "https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46684943096",
-  "pull_requests": [
-    {
-      "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/pulls/2",
-      "id": 5589338149,
-      "number": 2,
-      "head": {
-        "ref": "feature/e6-assertion",
-        "sha": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
-        "repo": {
-          "id": 1479523624,
-          "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21",
-          "name": "APEX_CICD_E.21"
-        }
-      },
-      "base": {
-        "ref": "develop",
-        "sha": "09582b54941dae0592982e7a3010887e41ba7229",
-        "repo": {
-          "id": 1479523624,
-          "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21",
-          "name": "APEX_CICD_E.21"
-        }
-      }
-    }
-  ],
+  "pull_requests": [],
   "created_at": "2026-12-01T15:55:32Z",
   "updated_at": "2026-12-01T16:05:10Z",
   "actor": {

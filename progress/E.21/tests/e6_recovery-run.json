@@ -1,47 +1,23 @@
 {
-  "id": 46696248039,
+  "id": 46699193765,
   "name": "apxTest 2",
-  "node_id": "WFR_kwLOWC-9KM8AAAAK31Ay5w",
+  "node_id": "WFR_kwLOWC-9KM8AAAAK330lpQ",
   "head_branch": "feature/e6-assertion",
-  "head_sha": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+  "head_sha": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
   "path": ".github/workflows/testing.yml",
   "display_title": "apxTest 2",
-  "run_number": 22,
+  "run_number": 23,
   "event": "pull_request_target",
   "status": "completed",
   "conclusion": "success",
   "workflow_id": 437193127,
-  "check_suite_id": 126294706672,
-  "check_suite_node_id": "CS_kwDOWC-9KM8AAAAdZ8BJ8A",
-  "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039",
-  "html_url": "https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039",
-  "pull_requests": [
-    {
-      "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/pulls/2",
-      "id": 5589338149,
-      "number": 2,
-      "head": {
-        "ref": "feature/e6-assertion",
-        "sha": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
-        "repo": {
-          "id": 1479523624,
-          "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21",
-          "name": "APEX_CICD_E.21"
-        }
-      },
-      "base": {
-        "ref": "develop",
-        "sha": "09582b54941dae0592982e7a3010887e41ba7229",
-        "repo": {
-          "id": 1479523624,
-          "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21",
-          "name": "APEX_CICD_E.21"
-        }
-      }
-    }
-  ],
-  "created_at": "2026-12-01T16:51:33Z",
-  "updated_at": "2026-12-01T16:58:21Z",
+  "check_suite_id": 126302776117,
+  "check_suite_node_id": "CS_kwDOWC-9KM8AAAAdaDtrNQ",
+  "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765",
+  "html_url": "https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765",
+  "pull_requests": [],
+  "created_at": "2026-12-01T17:06:22Z",
+  "updated_at": "2026-12-01T17:13:44Z",
   "actor": {
     "login": "rstyczynski",
     "id": 7749947,
@@ -70,7 +46,7 @@
       "sha": "5bf90796fc05962260b1afab1ead7b1f4a22f450"
     }
   ],
-  "run_started_at": "2026-12-01T16:51:33Z",
+  "run_started_at": "2026-12-01T17:06:22Z",
   "triggering_actor": {
     "login": "rstyczynski",
     "id": 7749947,
@@ -92,19 +68,19 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "jobs_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039/jobs",
-  "logs_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039/logs",
-  "check_suite_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/check-suites/126294706672",
-  "artifacts_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039/artifacts",
-  "cancel_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039/cancel",
-  "rerun_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46696248039/rerun",
+  "jobs_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765/jobs",
+  "logs_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765/logs",
+  "check_suite_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/check-suites/126302776117",
+  "artifacts_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765/artifacts",
+  "cancel_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765/cancel",
+  "rerun_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46699193765/rerun",
   "previous_attempt_url": null,
   "workflow_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/workflows/437193127",
   "head_commit": {
-    "id": "7b98bc8acef233bb430d4cf0062948019982a9eb",
-    "tree_id": "e5a6b4daa01bfa8104328b6739e8a6592f2c5e39",
-    "message": "fix: restore E6 messages and name the required application identity",
-    "timestamp": "2026-12-01T16:51:25Z",
+    "id": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
+    "tree_id": "8f37d467f5537dd41ca5200d8830af576206925e",
+    "message": "Merge remote-tracking branch 'origin/develop' into feature/e6-assertion",
+    "timestamp": "2026-12-01T17:06:10Z",
     "author": {
       "name": "Ryszard Styczynski",
       "email": "rstyczynski@gmail.com"

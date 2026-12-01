@@ -1,0 +1,748 @@
+{
+  "origin": null,
+  "runner": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "b3a1169bbd2efb25f6fead4d634098fa08a9ff313108a29d0e60cb6910769c27"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "889282b79ee365409bb29647090d952426fbf1c7ad58af5ac7738bf021cced81"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "0bb91dd29ff5e431f79bef6f44a3bd9b77b04e6bb297b7be2cd0a08d71795f65"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    }
+  ],
+  "runnerAfter": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "b3a1169bbd2efb25f6fead4d634098fa08a9ff313108a29d0e60cb6910769c27"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "889282b79ee365409bb29647090d952426fbf1c7ad58af5ac7738bf021cced81"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "0bb91dd29ff5e431f79bef6f44a3bd9b77b04e6bb297b7be2cd0a08d71795f65"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    }
+  ],
+  "format": 1,
+  "runId": "087084dd-bf65-46b0-8169-c0ce0b786de3",
+  "started": "2026-12-01T17:11:17.839Z",
+  "finished": "2026-12-01T17:11:19.861Z",
+  "policy": {
+    "revision": "060787f9435086d56f0fddafba10aca58d486a81",
+    "sha256": "e9aeaa8fa19e88072b96c6c7ad605c5c23c77baafdedcc73d86aa0c375ae3d5f"
+  },
+  "selection": {
+    "candidate": "f3e3bacea94451fdac437fe0ce9dbd56a3f2a998",
+    "base": "f3e3bacea94451fdac437fe0ce9dbd56a3f2a998",
+    "mergeBase": "f3e3bacea94451fdac437fe0ce9dbd56a3f2a998",
+    "changed": [],
+    "suites": [
+      "e6"
+    ],
+    "explicit": "E6_TEST:e6.requests",
+    "partial": false,
+    "all": false,
+    "inputs": [
+      {
+        "path": ".github/workflows/attest-probe.yml",
+        "mode": "100644",
+        "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+      },
+      {
+        "path": ".github/workflows/contracts.yml",
+        "mode": "100644",
+        "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+      },
+      {
+        "path": ".github/workflows/native.yml",
+        "mode": "100644",
+        "sha256": "7dbc30c65169e56c6587f3626b27d326f0cc42a8c1d67a209cd7efaca9ab7195"
+      },
+      {
+        "path": ".github/workflows/testing.yml",
+        "mode": "100644",
+        "sha256": "91d2a222586059a4035cfdc73aedd9af31c424d6a9bef5313b3148e44ede382c"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+      },
+      {
+        "path": ".testignore",
+        "mode": "100644",
+        "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+      },
+      {
+        "path": "action/action.yml",
+        "mode": "100644",
+        "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+      },
+      {
+        "path": "action/index.cjs",
+        "mode": "100644",
+        "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+      },
+      {
+        "path": "bin/apxTest",
+        "mode": "100755",
+        "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+      },
+      {
+        "path": "bin/apxTest.cjs",
+        "mode": "100755",
+        "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+      },
+      {
+        "path": "fixtures/e6/api.sql",
+        "mode": "100644",
+        "sha256": "6034756a25afd1800c1e5bfd97f36c71e26df872a168a0d3372e455d5c6bfdd5"
+      },
+      {
+        "path": "fixtures/e6/contract.sql",
+        "mode": "100644",
+        "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+      },
+      {
+        "path": "fixtures/e6/fault.sql",
+        "mode": "100644",
+        "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+      },
+      {
+        "path": "fixtures/e6/schema.sql",
+        "mode": "100644",
+        "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+      },
+      {
+        "path": "fixtures/e6/test-support.sql",
+        "mode": "100644",
+        "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+      },
+      {
+        "path": "fixtures/e6/tests.sql",
+        "mode": "100644",
+        "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+      },
+      {
+        "path": "lib/auth.cjs",
+        "mode": "100644",
+        "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+      },
+      {
+        "path": "lib/core.cjs",
+        "mode": "100644",
+        "sha256": "b3a1169bbd2efb25f6fead4d634098fa08a9ff313108a29d0e60cb6910769c27"
+      },
+      {
+        "path": "lib/oracle.cjs",
+        "mode": "100644",
+        "sha256": "889282b79ee365409bb29647090d952426fbf1c7ad58af5ac7738bf021cced81"
+      },
+      {
+        "path": "lib/prepared.cjs",
+        "mode": "100644",
+        "sha256": "0bb91dd29ff5e431f79bef6f44a3bd9b77b04e6bb297b7be2cd0a08d71795f65"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+      },
+      {
+        "path": "platform/application.sql",
+        "mode": "100644",
+        "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+      },
+      {
+        "path": "platform/bind.cjs",
+        "mode": "100644",
+        "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+      },
+      {
+        "path": "platform/native.cjs",
+        "mode": "100644",
+        "sha256": "0577f92bd8ee1bc2706b5fef75dfe3f9c37f8a0e30f970f147db2adb08cc9ab9"
+      },
+      {
+        "path": "platform/prepare.cjs",
+        "mode": "100644",
+        "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+      },
+      {
+        "path": "platform/sql.sh",
+        "mode": "100644",
+        "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+      },
+      {
+        "path": "policy/apxtest.json",
+        "mode": "100644",
+        "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+      },
+      {
+        "path": "test/core.test.cjs",
+        "mode": "100644",
+        "sha256": "9092cd3341a63ae31aaf0518eedf29274dc2bc0b2fe66fcb87f6b5ba0353d473"
+      },
+      {
+        "path": "test/real.cjs",
+        "mode": "100644",
+        "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+      },
+      {
+        "path": "toolchain.json",
+        "mode": "100644",
+        "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+      }
+    ],
+    "dirty": [],
+    "note": "Configured mappings do not prove assertion adequacy. Explain does not query installed tests."
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "7dbc30c65169e56c6587f3626b27d326f0cc42a8c1d67a209cd7efaca9ab7195"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "91d2a222586059a4035cfdc73aedd9af31c424d6a9bef5313b3148e44ede382c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e6/api.sql",
+      "mode": "100644",
+      "sha256": "6034756a25afd1800c1e5bfd97f36c71e26df872a168a0d3372e455d5c6bfdd5"
+    },
+    {
+      "path": "fixtures/e6/contract.sql",
+      "mode": "100644",
+      "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+    },
+    {
+      "path": "fixtures/e6/fault.sql",
+      "mode": "100644",
+      "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+    },
+    {
+      "path": "fixtures/e6/schema.sql",
+      "mode": "100644",
+      "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+    },
+    {
+      "path": "fixtures/e6/test-support.sql",
+      "mode": "100644",
+      "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+    },
+    {
+      "path": "fixtures/e6/tests.sql",
+      "mode": "100644",
+      "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "b3a1169bbd2efb25f6fead4d634098fa08a9ff313108a29d0e60cb6910769c27"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "889282b79ee365409bb29647090d952426fbf1c7ad58af5ac7738bf021cced81"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "0bb91dd29ff5e431f79bef6f44a3bd9b77b04e6bb297b7be2cd0a08d71795f65"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "0577f92bd8ee1bc2706b5fef75dfe3f9c37f8a0e30f970f147db2adb08cc9ab9"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "9092cd3341a63ae31aaf0518eedf29274dc2bc0b2fe66fcb87f6b5ba0353d473"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "afterInputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "7dbc30c65169e56c6587f3626b27d326f0cc42a8c1d67a209cd7efaca9ab7195"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "91d2a222586059a4035cfdc73aedd9af31c424d6a9bef5313b3148e44ede382c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e6/api.sql",
+      "mode": "100644",
+      "sha256": "6034756a25afd1800c1e5bfd97f36c71e26df872a168a0d3372e455d5c6bfdd5"
+    },
+    {
+      "path": "fixtures/e6/contract.sql",
+      "mode": "100644",
+      "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+    },
+    {
+      "path": "fixtures/e6/fault.sql",
+      "mode": "100644",
+      "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+    },
+    {
+      "path": "fixtures/e6/schema.sql",
+      "mode": "100644",
+      "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+    },
+    {
+      "path": "fixtures/e6/test-support.sql",
+      "mode": "100644",
+      "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+    },
+    {
+      "path": "fixtures/e6/tests.sql",
+      "mode": "100644",
+      "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "b3a1169bbd2efb25f6fead4d634098fa08a9ff313108a29d0e60cb6910769c27"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "889282b79ee365409bb29647090d952426fbf1c7ad58af5ac7738bf021cced81"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "0bb91dd29ff5e431f79bef6f44a3bd9b77b04e6bb297b7be2cd0a08d71795f65"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "0577f92bd8ee1bc2706b5fef75dfe3f9c37f8a0e30f970f147db2adb08cc9ab9"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "9092cd3341a63ae31aaf0518eedf29274dc2bc0b2fe66fcb87f6b5ba0353d473"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "freshness": true,
+  "results": {
+    "e6": {
+      "report": "e6-junit.xml",
+      "sha256": "ed11745d06b305570b12c4a7e85250141e7b9908507b7d69f68f8826f2a5a78d",
+      "discovered": [
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.creates_pair",
+          "logical": "e6_test.test_secure_greetings.creates_pair",
+          "path": "e6.requests.test_secure_greetings.creates_pair",
+          "reportId": "e6.requests.test_secure_greetings.Creates one expected request and audit pair",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.denied",
+          "logical": "e6_test.test_secure_greetings.denied",
+          "path": "e6.requests.test_secure_greetings.denied",
+          "reportId": "e6.requests.test_secure_greetings.Denied country makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.duplicate_request",
+          "logical": "e6_test.test_secure_greetings.duplicate_request",
+          "path": "e6.requests.test_secure_greetings.duplicate_request",
+          "reportId": "e6.requests.test_secure_greetings.Duplicate preserves original rows",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.invalid_input",
+          "logical": "e6_test.test_secure_greetings.invalid_input",
+          "path": "e6.requests.test_secure_greetings.invalid_input",
+          "reportId": "e6.requests.test_secure_greetings.Invalid input makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.mismatch",
+          "logical": "e6_test.test_secure_greetings.mismatch",
+          "path": "e6.requests.test_secure_greetings.mismatch",
+          "reportId": "e6.requests.test_secure_greetings.Mismatched country makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.missing_context",
+          "logical": "e6_test.test_secure_greetings.missing_context",
+          "path": "e6.requests.test_secure_greetings.missing_context",
+          "reportId": "e6.requests.test_secure_greetings.Missing APEX context makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_greetings.wrong_application",
+          "logical": "e6_test.test_secure_greetings.wrong_application",
+          "path": "e6.requests.test_secure_greetings.wrong_application",
+          "reportId": "e6.requests.test_secure_greetings.Wrong application context makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_transactions.caller_rollback",
+          "logical": "e6_test.test_secure_transactions.caller_rollback",
+          "path": "e6.requests.test_secure_transactions.caller_rollback",
+          "reportId": "e6.requests.test_secure_transactions.Caller rollback removes successful writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_8f7eede746e6.test_secure_transactions.second_write_failure",
+          "logical": "e6_test.test_secure_transactions.second_write_failure",
+          "path": "e6.requests.test_secure_transactions.second_write_failure",
+          "reportId": "e6.requests.test_secure_transactions.Second write failure preserves earlier caller work",
+          "disabled": false
+        }
+      ],
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "executed": [
+        {
+          "class": "e6.requests.test_secure_transactions",
+          "name": "Second write failure preserves earlier caller work",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_transactions",
+          "name": "Caller rollback removes successful writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Creates one expected request and audit pair",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Invalid input makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Missing APEX context makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Wrong application context makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Mismatched country makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Denied country makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Duplicate preserves original rows",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        }
+      ],
+      "selector": "E21_8F7EEDE746E6:e6.requests",
+      "sourceMethod": "Fresh isolated install from committed candidate fixture files; before/after USER_SOURCE and USER_TAB_COLUMNS/constraints/triggers digest",
+      "definitionBefore": "15e0869cea4ec9f9ee0066f308d9bc8ef1504fc582791f98d097a9196122b633",
+      "definitionAfter": "15e0869cea4ec9f9ee0066f308d9bc8ef1504fc582791f98d097a9196122b633"
+    }
+  },
+  "cleanup": true,
+  "databaseMatch": true,
+  "exitStatus": 0,
+  "environment": {
+    "connect": "127.0.0.1:1521/FREEPDB1",
+    "pdb": "FREEPDB1",
+    "application": 812103,
+    "schemas": [
+      "E21_8F7EEDE746E6"
+    ]
+  },
+  "tools": {
+    "node": "v26.4.0",
+    "oracledb": "6.10.0",
+    "utPLSQL": "v.3.2.3.4508",
+    "oracle": "23.26.3.0.0",
+    "apex": "24.2.0"
+  },
+  "artifacts": {
+    "execution.log": "60f50c0aafc663518888dcf16487c234e25860ed27cf1a2ef9f1cf38e00efbca"
+  }
+}

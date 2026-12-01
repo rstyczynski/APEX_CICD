@@ -15,8 +15,9 @@ for(const [name,r] of Object.entries(ledger.runs)){
  if(r.base&&e.selection.base!==(e.selection.all?e.selection.candidate:r.base))throw Error(name+': unexpected immutable baseline');
  if(r.head){const commit=JSON.parse(gh(['api',`repos/${ledger.repository}/git/commits/${e.selection.candidate}`]));if(commit.parents.length!==2||commit.parents[0].sha!==r.base||commit.parents[1].sha!==r.head)throw Error(name+': proposed merge parents mismatch');}
  if(r.candidate&&r.candidate!==e.selection.candidate)throw Error(name+': requested immutable candidate mismatch');
- r.candidate=e.selection.candidate;r.workflowSha=e.origin.workflowSha;
- fs.copyFileSync(path.join(target,'evidence.json.verification.json'),path.join(target,'job-verification.json'));
+ if(!r.workflowSha||e.origin.workflowSha!==r.workflowSha)throw Error(name+': independently expected workflow source mismatch');
+ r.candidate=e.selection.candidate;
+ if(!fs.existsSync(path.join(target,'job-verification.json')))fs.copyFileSync(path.join(target,'evidence.json.verification.json'),path.join(target,'job-verification.json'));
  if(name.endsWith('recovery')){
   const feedback=path.join(dir,r.artifact+'-feedback');if(!fs.existsSync(path.join(feedback,'evidence.json'))){fs.mkdirSync(feedback,{recursive:true});gh(['run','download',String(r.id),'--repo',ledger.repository,'-n','accepted-feedback-'+r.id,'-D',feedback]);}
  }
