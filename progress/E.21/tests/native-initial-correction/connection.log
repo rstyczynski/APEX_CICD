@@ -1,0 +1,4 @@
+Name: native
+Connect String: //127.0.0.1:1521/FREEPDB1
+User: SYSTEM
+Password: ******

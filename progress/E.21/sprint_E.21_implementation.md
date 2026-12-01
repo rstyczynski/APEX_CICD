@@ -23,3 +23,7 @@ Native release qualification keeps SQLcl PROJECT export, stage, verify, release,
 ## Scope and limitations
 
 Oracle/APEX-context integration is established through declared schema/session identities. Privileged session creation does not prove browser/password authentication. Existing two-session concurrency remains a distinct regression check. No production readiness, Lifecycle Architecture acceptance, universal coverage threshold or automatic PL/SQL dependency inference is claimed. Setup and commands are in the operating manual; the demonstration and handover retain actual receipts and screenshots. Temporary files under .local-apex are disposable and never a configuration authority.
+
+## Resumed correction implementation
+
+See the [correction design and verification record](sprint_E.21_corrections.md). Native Git tree/blob/index reads compare scoped membership, modes and contents directly. Shared verification compares evidence to its recorded commit as well as current relevant inputs. Oracle DBMS_METADATA produces structured logical DDL statements, with native owner remapping, stable statement ordering and generated-name normalization. Outgoing object/column grants participate in identity. Native source-author baselines are frozen before deployment; target manifests read them without deriving expected definitions from targets. Before/after/post-cleanup comparisons remain separate, and pre-test mismatches avoid test-fixture cleanup writes. Corrected reusable native qualification is pinned in the actual PR workflow.

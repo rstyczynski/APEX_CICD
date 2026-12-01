@@ -1,5 +1,7 @@
 # E.21 requirement-to-evidence checklist
 
+Current correction verification is pending. The historical verified entries below do not establish AC-2/3/8/10/12/13/17/19 for the corrected implementation. See the [resumed correction record](sprint_E.21_corrections.md) for current evidence and disposition.
+
 ## Authority and reading rule
 
 All twenty numbered [PBI-089 acceptance criteria](../../BACKLOG.md#pbi-089-provide-apxtest-for-single-change-and-bulk-test-verification) are mandatory. [PLAN E.21](../../PLAN.md#sprint-e21---deliver-apxtest-cli-and-pr-evidence-validation) mandates new-code smoke/unit/integration and full regression at all three levels. The Product Owner execution instructions additionally require screenshots/gallery, readable chat archive, demonstration, PPTX, audits, commits and truthful recorded closure. [Local P9](../../RUPStrikesBack.patch/RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) governs handover. This checklist distinguishes current results from remaining work. No stricter production/concurrency/browser requirement is invented.
@@ -93,3 +95,7 @@ The particular JSON schema, six/nine reviewed inventory floors, two supported No
 All six final gates pass: new-code 1/1/1 manifest entries and full regression 20/22/30, with zero failed entries and no waived mandatory assertion. Actual native release candidate 87b5722 passes all fifteen tests, fresh installation, upgrade and repeat, with all forty complete retained rows. The normal protected release merge is e914c5a. [Selected gate receipts](tests/selected-gates.json) and [test record](sprint_E.21_tests.md) identify exact applicability.
 
 Screenshots preserve real starting/failure/recovery/release states and native PowerPoint review. Chrome/Safari window-capture gaps are explicitly recorded; actual hosted Chromium supplies supported public UI observations and offline gallery verification. The archive uses supported native thread/read plus accessible persisted tool records, with timestamped matching readable views and exact coverage, truncation, lag and redactions. It is not claimed complete. The full SQL manual rehearsal and actual live CLI demonstration passed. Final handover quality and lifecycle/publication evidence are owned by the [handover](sprint_E.21_handover.md), [documentation audit](sprint_E.21_documentation_audit.md) and closure record.
+
+## Resumed correction scope
+
+The [resumed correction record](sprint_E.21_corrections.md) supersedes previous completion claims for committed-input and independent database-definition checks. Earlier receipts remain version-scoped; renewed verification and closure are pending.

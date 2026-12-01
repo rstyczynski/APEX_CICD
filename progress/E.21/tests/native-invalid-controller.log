@@ -1,0 +1,92 @@
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-01T19:18:19.5570166Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5571990Z with:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5572918Z   ref: 7f88636b51
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5573824Z   fetch-depth: 0
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5574760Z   persist-credentials: false
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5576014Z   repository: rstyczynski/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5584701Z   token: ***
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5585912Z   ssh-strict: true
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5586899Z   ssh-user: git
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5587779Z   clean: true
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5588744Z   sparse-checkout-cone-mode: true
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5589820Z   fetch-tags: false
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5590759Z   show-progress: true
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5591708Z   lfs: false
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5592606Z   submodules: false
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5593529Z   set-safe-directory: true
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5594741Z env:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5595928Z   ORACLE_CONTAINER: e21-db
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5597350Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.5598951Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7780440Z Syncing repository: rstyczynski/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7783527Z ##[group]Getting Git version info
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7784949Z Working directory is '/home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21'
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7787518Z [command]/usr/bin/git version
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7868077Z git version 2.56.1
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7894206Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7902898Z Temporarily overriding HOME='/home/runner/work/_temp/04b50be7-0dba-4d94-b5a9-6ac00c684d96' before making global git config changes
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7906008Z Adding repository directory to the temporary git global config as a safe directory
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.7908612Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8112910Z Deleting the contents of '/home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21'
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8116957Z ##[group]Initializing the repository
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8122807Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8202007Z hint: Using 'master' as the name for the initial branch. This default branch name
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8204192Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8206413Z hint: to use in all of your new repositories, which will suppress this warning,
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8207861Z hint: call:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8208673Z hint:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8209777Z hint: 	git config --global init.defaultBranch <name>
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8210958Z hint:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8212510Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8214381Z hint: 'development'. The just-created branch can be renamed via this command:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8216117Z hint:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8217044Z hint: 	git branch -m <name>
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8218031Z hint:
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8219269Z hint: Disable this message with "git config set advice.defaultBranchName false"
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8227523Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/.git/
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8243336Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8283198Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8285815Z ##[group]Disabling automatic garbage collection
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8288295Z [command]/usr/bin/git config --local gc.auto 0
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8316739Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8318531Z ##[group]Setting up auth
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8323907Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8359286Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8704506Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8745055Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.8977579Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.9024850Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.9027491Z ##[group]Fetching the repository
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:19.9039682Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6187792Z From https://github.com/rstyczynski/APEX_CICD_E.21
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6189818Z  * [new branch]      develop              -> origin/develop
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6191674Z  * [new branch]      feature/e5-assertion -> origin/feature/e5-assertion
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6193863Z  * [new branch]      feature/e6-assertion -> origin/feature/e6-assertion
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6196774Z  * [new branch]      fix/committed-source-baseline -> origin/fix/committed-source-baseline
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6199376Z  * [new branch]      main                 -> origin/main
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6203535Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6205969Z ##[group]Determining the checkout info
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6207706Z [command]/usr/bin/git branch --list --remote origin/7f88636b51
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6246030Z [command]/usr/bin/git tag --list 7f88636b51
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6376116Z ##[group]Removing auth
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6380463Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6413829Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6609910Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6647054Z http.https://github.com/.extraheader
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6654369Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6688225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6874363Z ##[endgroup]
+qualify	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-01T19:18:20.6924600Z ##[error]A branch or tag with the name '7f88636b51' could not be found
+qualify	Remove private inputs and disposable database	﻿2026-12-01T19:18:20.7723036Z ##[group]Run rm -rf "$RUNNER_TEMP/private-sqlcl"
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7724254Z ^[[36;1mrm -rf "$RUNNER_TEMP/private-sqlcl"^[[0m
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7726627Z ^[[36;1mrm -f "$RUNNER_TEMP/native-private.json" "$RUNNER_TEMP/prepared-fresh.json" "$RUNNER_TEMP/prepared-upgrade.json" "$RUNNER_TEMP/prepared-repeat.json"^[[0m
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7728809Z ^[[36;1mdocker rm -f e21-db^[[0m
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7730068Z ^[[36;1mecho 'Private inputs and database removed' > result/platform-cleanup.txt^[[0m
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7762969Z shell: /usr/bin/bash -e {0}
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7763870Z env:
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7764622Z   ORACLE_CONTAINER: e21-db
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7765970Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:20.7767319Z ##[endgroup]
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:23.0648156Z Error response from daemon: No such container: e21-db
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:23.0649393Z /home/runner/work/_temp/c7f4ecfa-5d07-47c2-94f1-59c565eea3b1.sh: line 4: result/platform-cleanup.txt: No such file or directory
+qualify	Remove private inputs and disposable database	2026-12-01T19:18:23.0655072Z ##[error]Process completed with exit code 1.

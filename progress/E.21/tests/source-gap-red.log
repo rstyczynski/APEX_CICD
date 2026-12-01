@@ -1,0 +1,241 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1243.825375ms)
+✔ reject scoped modified (852.59775ms)
+✔ reject scoped staged (889.0725ms)
+✔ reject scoped new (859.70175ms)
+✔ reject scoped deleted (855.600708ms)
+✔ reject scoped renamed (857.592375ms)
+✔ reject scoped mode (869.354375ms)
+✔ refuse report (839.100958ms)
+✔ refuse partial (846.057916ms)
+✔ refuse missing (842.344375ms)
+✔ refuse disabled (890.654708ms)
+✔ refuse failed (826.831458ms)
+✔ refuse cleanup (821.086208ms)
+✔ refuse dbmatch (821.249958ms)
+✔ refuse freshness (896.816ms)
+✔ refuse reduced (911.18425ms)
+✔ refuse cancelled (904.493833ms)
+✔ native XML outcomes and zero inventory (0.406042ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1265.7295ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (891.771166ms)
+✔ Git-ignore conflict with dependency refuses (1030.293417ms)
+✔ same CLI and action decision with mocked provider: valid (2402.086458ms)
+✔ same CLI and action decision with mocked provider: stale (1690.000625ms)
+✔ same CLI and action decision with mocked provider: tampered (1703.9905ms)
+✔ same CLI and action decision with mocked provider: incomplete (1779.284542ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1719.662583ms)
+✔ renames report deletion and addition under immutable baseline (951.129417ms)
+✖ direct committed comparison catches --assume-unchanged content (874.06275ms)
+✖ direct committed comparison catches --assume-unchanged mode (892.720292ms)
+✖ direct committed comparison catches --assume-unchanged deletion (895.632ms)
+✖ direct committed comparison catches --skip-worktree content (868.314458ms)
+✖ direct committed comparison catches --skip-worktree mode (875.580334ms)
+✖ direct committed comparison catches --skip-worktree deletion (940.619833ms)
+✖ index-only change is rejected even after worktree restored (856.024541ms)
+✖ recorded evidence must match its original committed inputs (931.523583ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 27
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35683.014792
+
+✖ failing tests:
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged content (874.06275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged mode (892.720292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged deletion (895.632ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree content (868.314458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree mode (875.580334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree deletion (940.619833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'e5'
+  - ]
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:45:56)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'e5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:52:1
+✖ index-only change is rejected even after worktree restored (856.024541ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(c.selection(f.ctx,{all:true}).dirty.includes('app/api.sql'))
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:52:216)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:53:1
+✖ recorded evidence must match its original committed inputs (931.523583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:53:145)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

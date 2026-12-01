@@ -1,0 +1,15 @@
+[0;37mThe current connection SYSTEM will be used for all operations[0m
+*** TABLES ***
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+*** REF_CONSTRAINTS ***
+*** OBJECT_GRANTS ***
+[0;32m---------------------------------
+GRANT                         288
+PACKAGE_BODY                    3
+PACKAGE_SPEC                    3
+REF_CONSTRAINT                  1
+TABLE                           6
+---------------------------------[0m
+Exported 301 objects
+Elapsed 7 sec

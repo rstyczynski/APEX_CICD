@@ -1,0 +1,47 @@
+{
+  "source": "4cf9867c3b7157bd53df276117437c5d6dc6e07c",
+  "definition": {
+    "format": 2,
+    "objects": [
+      {
+        "name": "HELLO_ENTRY_API",
+        "type": "PACKAGE",
+        "status": "VALID",
+        "ddl": [
+          "CREATE OR REPLACE EDITIONABLE PACKAGE \"APXTEST_SCHEMA\".\"HELLO_ENTRY_API\" authid definer as\n  function validation_error(p_text varchar2) return varchar2;\n  procedure create_entry(p_text varchar2, p_active varchar2 default 'Y', p_id out number);\nend hello_entry_api;",
+          "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"HELLO_ENTRY_API\" as\n  function validation_error(p_text varchar2) return varchar2 is\n    l_text varchar2(32767):=trim(p_text);\n  begin\n    if l_text is null then\n      return 'Entry Text must have some value.';\n    elsif length(l_text) > 100 then\n      return 'Entry Text must not exceed 100 characters.';\n    end if;\n    return null;\n  end;\n  procedure create_entry(p_text varchar2, p_active varchar2 default 'Y', p_id out number) is\n    l_error varchar2(200);\n  begin\n    l_error := validation_error(p_text);\n    if l_error is not null then\n      raise_application_error(-20320, l_error);\n    end if;\n    if p_active is null or p_active not in ('Y', 'N') then\n      raise_application_error(-20321, 'Active must be Y or N.');\n    end if;\n    insert into hello_entries(entry_text, active)\n      values (trim(p_text), p_active) returning entry_id into p_id;\n  end;\nend hello_entry_api;"
+        ]
+      },
+      {
+        "name": "HELLO_ENTRY_API",
+        "type": "PACKAGE BODY",
+        "status": "VALID",
+        "ddl": [
+          "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"HELLO_ENTRY_API\" as\n  function validation_error(p_text varchar2) return varchar2 is\n    l_text varchar2(32767):=trim(p_text);\n  begin\n    if l_text is null then\n      return 'Entry Text must have some value.';\n    elsif length(l_text) > 100 then\n      return 'Entry Text must not exceed 100 characters.';\n    end if;\n    return null;\n  end;\n  procedure create_entry(p_text varchar2, p_active varchar2 default 'Y', p_id out number) is\n    l_error varchar2(200);\n  begin\n    l_error := validation_error(p_text);\n    if l_error is not null then\n      raise_application_error(-20320, l_error);\n    end if;\n    if p_active is null or p_active not in ('Y', 'N') then\n      raise_application_error(-20321, 'Active must be Y or N.');\n    end if;\n    insert into hello_entries(entry_text, active)\n      values (trim(p_text), p_active) returning entry_id into p_id;\n  end;\nend hello_entry_api;"
+        ]
+      },
+      {
+        "name": "HELLO_ENTRIES",
+        "type": "TABLE",
+        "status": "VALID",
+        "ddl": [
+          "ALTER TABLE \"APXTEST_SCHEMA\".\"HELLO_ENTRIES\" ADD CHECK (active in ('Y','N')) ENABLE",
+          "ALTER TABLE \"APXTEST_SCHEMA\".\"HELLO_ENTRIES\" ADD CONSTRAINT \"HELLO_TEXT_VALID\" CHECK (length(trim(entry_text)) between 1 and 100) ENABLE",
+          "ALTER TABLE \"APXTEST_SCHEMA\".\"HELLO_ENTRIES\" ADD PRIMARY KEY (\"ENTRY_ID\")\n  USING INDEX  ENABLE",
+          "CREATE TABLE \"APXTEST_SCHEMA\".\"HELLO_ENTRIES\" \n   (\t\"ENTRY_ID\" NUMBER GENERATED ALWAYS AS IDENTITY MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOKEEP  NOSCALE  NOT NULL ENABLE, \n\t\"ENTRY_TEXT\" VARCHAR2(100 CHAR) NOT NULL ENABLE, \n\t\"ACTIVE\" CHAR(1) DEFAULT 'Y' NOT NULL ENABLE\n   )"
+        ]
+      }
+    ],
+    "grants": [
+      [
+        "PUBLIC",
+        "APXTEST_SCHEMA",
+        "INHERIT PRIVILEGES",
+        "NO",
+        "NO"
+      ]
+    ],
+    "columnGrants": []
+  },
+  "sha256": "0cf5dc168a24475c5680030d814d72b079a3ddea3eb7fb0822cf8a62a35223fe"
+}

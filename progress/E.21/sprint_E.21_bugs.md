@@ -31,3 +31,11 @@ PBI-089 AC-3/16, fixed. Run46690531566 fetched a stale merge with older base/hea
 ## BUG-8 — Dependency evidence runner identity
 
 PBI-089 AC-8/12/13, fixed. Source inputs alone did not identify an external trusted executable checkout. The manifest now snapshots actual running CLI/library/action/package bytes before and after execution, and verification compares its current runner snapshot too. Native authentication unit cases and subsequent hosted runs use this behavior. The final six gates qualify current sources; earlier receipts remain version-scoped.
+
+## BUG-9 — Hidden scoped Git edits
+
+PBI-089 AC-2/3/8/12/13/19. Reproduced by new JavaScript contracts against the previous implementation. Direct worktree/index/commit comparison replaces dirty-summary trust, and evidence must match its recorded commit. The [correction record](sprint_E.21_corrections.md) owns final source-qualified validation.
+
+## BUG-10 — Incomplete and self-derived definition baseline
+
+PBI-089 AC-8/10/11/12/17/18. The prior prepared digest omitted semantic DDL and recorded expected values from the same deployed target. Oracle-native logical DDL and grants now compare targets to independently frozen committed-source authoring baselines. Live probes exposed invalid use of a transform on packages, transient package invalidation after REVOKE, and constraint-order instability after equivalent recreation. Each has an attributable probe and correction. Native packaged qualification and renewed gates determine completion.

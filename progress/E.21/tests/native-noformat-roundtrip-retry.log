@@ -1,0 +1,26 @@
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-01T20:31:28.490145 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+An error has occurred: 
+
+Error starting at line : 1 File @ /private/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/416ee9d8-6e46-4369-8d44-751b1c903ee416187352721180822250/install.sql
+In command -
+CREATE OR REPLACE FORCE EDITIONABLE VIEW "E21_FMT_E4CC3C"."DATABASECHANGELOG_DETAILS" 
+ ( "DEPLOYMENT_ID", "ID", "AUTHOR", "FILENAME", "SQL", "SXML", "DATEEXECUTED", "EXECTYPE", "MD5SUM", "DESCRIPTION", "COMMENTS", "LIQUIBASE", "CONTEXTS", "LABELS"
+  )  AS 
+  SELECT  da.deployment_id,    da.id,    da.author,    da.filename,  da.sql,     da.sxml,    d.dateexecuted,    d.exectype,    d.md5sum,  d.description,    d.comments,    d.liquibase,    d.contexts,    d.labels 
+FROM E21_FMT_E4CC3C.DATABASECHANGELOG d   LEFT JOIN E21_FMT_E4CC3C.DATABASECHANGELOG_ACTIONS da ON d.id = da.id AND d.author = da.author AND d.filename = da.filename ORDER BY   1,7
+Error report -
+ORA-01031: insufficient privileges
+ORA-00942: table or view "E21_FMT_E4CC3C"."DATABASECHANGELOG" does not exist
+
+https://docs.oracle.com/error-help/db/ora-01031/
+01031. 00000 -  "insufficient privileges"
+*Document: YES
+*Cause:    A database operation was attempted without the required
+           privilege(s).
+*Action:   Ask your database administrator or security administrator to grant
+           you the required privilege(s).
+Rollback
+
+

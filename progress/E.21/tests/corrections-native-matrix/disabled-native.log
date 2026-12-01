@@ -1,0 +1,5 @@
+Native discovery e5: [["TEST_ENTRY_PRESERVATION","PRESERVES_SENTINEL","e5.entries.test_entry_preservation.preserves_sentinel",0,"Sentinel remains after blank rejection"],["TEST_HELLO_ENTRY_API","ACCEPTS_LIMIT","e5.entries.test_hello_entry_api.accepts_limit",0,"Accepts exactly one hundred characters"],["TEST_HELLO_ENTRY_API","REJECTS_ACTIVE","e5.entries.test_hello_entry_api.rejects_active",0,"Rejects invalid active flag without writes"],["TEST_HELLO_ENTRY_API","REJECTS_BLANK","e5.entries.test_hello_entry_api.rejects_blank",0,"Rejects blank input without writes"],["TEST_HELLO_ENTRY_API","REJECTS_LONG","e5.entries.test_hello_entry_api.rejects_long",0,"Rejects one hundred and one characters without writes"],["TEST_HELLO_ENTRY_API","TRIMS_TEXT","e5.entries.test_hello_entry_api.trims_text",1,"Trims valid text"]]
+e5: 6 native tests; 0 failures; 0 errors; 1 disabled
+E21_FB31E559DBE5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/corrections-native-matrix/disabled-native/evidence.json

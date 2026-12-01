@@ -79,3 +79,7 @@ Direct application-window capture subsequently worked for Microsoft PowerPoint. 
 ## Final fifteen-capture gallery verification
 
 Actual hosted browser run46711711516 passes at companion source b445fc9. The offline HTML is byte-identical to this checkout and all fifteen captures decode. Real Next/Previous/Full resolution interactions pass. [Overview](validation-handover/gallery-overview.png), [Next](validation-handover/gallery-next.png), [Full-resolution opening](validation-handover/gallery-full-resolution.png), [observations](validation-handover/observations.json) and [identity receipt](../tests/gallery-verification.json) preserve the final repeat. Authored local links/anchors are checked independently; validation captures are supporting evidence rather than recursively added gallery entries.
+
+## Resumed correction captures
+
+Captures 16–17 record actual public PR5 and native qualification starting states in hosted Chromium run46725191413, with browser viewport 1600×1000 and timestamps in [the observation record](../tests/ui-corrections-start/observations.json). Their criteria are PBI-089 AC-2/10/16/17/19. They do not prove later functional success or authenticated merge controls. The current native CUA attempt returned “The browser access host is unavailable”; no local application capture is claimed. The hosted regression also decoded all existing gallery images and tested Next, Previous and full-resolution links. A repeat will verify the expanded gallery before handover.

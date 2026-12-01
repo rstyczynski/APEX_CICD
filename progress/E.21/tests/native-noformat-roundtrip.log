@@ -1,0 +1,18 @@
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-01T20:30:28.919604 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+An error has occurred: 
+
+CREATE OR REPLACE TRIGGER E21_FMT_DC7E16.DATABASECHANGELOG_ACTIONS_TRG BEFORE
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+https://docs.oracle.com/error-help/db/ora-01031/
+
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-01031/
+Rollback
+
+

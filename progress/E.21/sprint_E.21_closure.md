@@ -19,3 +19,7 @@ PLAN E.21 and all six assigned progress-board rows are Done. Root BACKLOG intent
 Some authenticated intermediate browser captures were unavailable because the native Chrome/Safari window host failed; exact errors, actual native reports and later public alternatives are recorded. Native PowerPoint direct capture worked. The history archive preserves all accessible recorded conversation/tool activity with explicit coverage, redactions, upstream truncation and later-message lag; it is not claimed complete. These limitations are disclosed, with no remaining mandatory blocker. [Gallery](screenshots/index.html), [archive](chat/index.html), [walkthrough](sprint_E.21_increment_demo.md) and [presentation](sprint_E.21_increment_demo.pptx) are preserved for review.
 
 Resolved completion marker: 509aa54974da36ec5e120ced85a7c80d7a479d34, published successfully to origin APEX_CICD/main. The [final wrap-up](sprint_E.21_summary.md) records publication and archive timing.
+
+## Resumed correction scope
+
+The [resumed correction record](sprint_E.21_corrections.md) supersedes previous completion claims for committed-input and independent database-definition checks. Earlier receipts remain version-scoped; renewed verification and closure are pending.

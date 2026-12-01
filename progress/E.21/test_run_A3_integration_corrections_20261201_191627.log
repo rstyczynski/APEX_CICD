@@ -1,0 +1,13 @@
+Command: bash tests/run.sh --integration --new-only progress/E.21/new_tests.manifest
+RUN integration:test_apxtest.sh:test_apxtest_real
+PASS e5 check: independent baseline refusal and restoration; package bodies/column types unchanged
+restoration mismatch check-expression
++ actual - expected
+
++ '10659b36c97deb9d1d5af0f78d99bf0917ad289f7990b4301315bfa579480010'
+- '533d16c4cf7a4130df1f25bd6ba1d42994ba05fe06b2fa64ee6cd79e0f6651c2'
+
+FAIL test_apxtest_real
+Tests: 1; failed: 1
+
+Gate process exit: 1

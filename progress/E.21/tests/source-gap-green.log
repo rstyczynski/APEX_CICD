@@ -1,0 +1,127 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (2600.877334ms)
+✔ reject scoped modified (1814.4775ms)
+✔ reject scoped staged (1828.75225ms)
+✔ reject scoped new (1941.856625ms)
+✔ reject scoped deleted (1839.861042ms)
+✔ reject scoped renamed (1744.808417ms)
+✔ reject scoped mode (1743.670708ms)
+✔ refuse report (1776.632875ms)
+✔ refuse partial (1840.618ms)
+✔ refuse missing (1847.825667ms)
+✔ refuse disabled (1863.071625ms)
+✔ refuse failed (1932.89875ms)
+✔ refuse cleanup (1866.528792ms)
+✔ refuse dbmatch (1762.277208ms)
+✔ refuse freshness (1757.145125ms)
+✔ refuse reduced (1729.952667ms)
+✔ refuse cancelled (1764.559917ms)
+✔ native XML outcomes and zero inventory (0.420042ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (2983.93525ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (1901.647958ms)
+✔ Git-ignore conflict with dependency refuses (1966.765167ms)
+✔ same CLI and action decision with mocked provider: valid (3569.308708ms)
+✔ same CLI and action decision with mocked provider: stale (2985.46225ms)
+✔ same CLI and action decision with mocked provider: tampered (3096.387917ms)
+✔ same CLI and action decision with mocked provider: incomplete (2906.072208ms)
+✔ same CLI and action decision with mocked provider: unauthorized (2685.000792ms)
+✔ renames report deletion and addition under immutable baseline (2044.309292ms)
+✖ direct committed comparison catches --assume-unchanged content (2641.74925ms)
+✖ direct committed comparison catches --assume-unchanged mode (2709.76025ms)
+✖ direct committed comparison catches --assume-unchanged deletion (2814.752333ms)
+✖ direct committed comparison catches --skip-worktree content (2627.136625ms)
+✖ direct committed comparison catches --skip-worktree mode (2713.077292ms)
+✖ direct committed comparison catches --skip-worktree deletion (2630.058666ms)
+✔ index-only change is rejected even after worktree restored (2708.402875ms)
+✔ recorded evidence must match its original committed inputs (1751.063ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 29
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76481.798209
+
+✖ failing tests:
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged content (2641.74925ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged mode (2709.76025ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged deletion (2814.752333ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree content (2627.136625ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree mode (2713.077292ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree deletion (2630.058666ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/action/index.cjs:3:164)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

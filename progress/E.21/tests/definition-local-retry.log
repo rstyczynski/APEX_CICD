@@ -1,0 +1,8 @@
+PASS e5 check: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 default: independent baseline refusal and restoration; package bodies/column types unchanged
+restoration mismatch grant
++ actual - expected
+
++ 'ce8d82a396f74de9a9f7b9575211db1e4b875e3980ee56adb0e38378d9991d45'
+- 'a2d8eddd75976ca93209a116097cc703c74caefa6d5d644e75fe090001fdc7ec'
+

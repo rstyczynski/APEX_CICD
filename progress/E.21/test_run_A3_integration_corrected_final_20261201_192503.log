@@ -1,0 +1,33 @@
+Command: bash tests/run.sh --integration --new-only progress/E.21/new_tests.manifest
+E16_RUN_ID=45810907563
+E17_RUN_ID=45828709006
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+E19_NATIVE_RUN=45874462191
+E19_MATRIX_RUN=45874631585
+E19_TIMING_RUN=45874775525
+HOSTED_ORACLE_REPO=rstyczynski/APEX_CICD_E.21_regression
+RUN integration:test_apxtest.sh:test_apxtest_real
+PASS e5 check: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 check-expression: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 column-grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 index: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 trigger: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 P-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 R-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_REQUESTS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS actual E5/E6 selective, bulk, mutations/recovery, dependency staleness and input race; /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/corrections-final-matrix
+PASS actual hosted E5/E6 assertion/recovery, selective/bulk/manual/integration/release, native migration qualification and CLI/action attestation matrix
+PASS test_apxtest_real
+Tests: 1; failed: 0
+
+Gate process exit: 0

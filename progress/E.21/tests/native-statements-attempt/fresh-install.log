@@ -1,0 +1,794 @@
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-01T19:25:50.053130263 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut.sql::1796153124474::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_annotation_cache_manager.sql::1796153124498::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_annotation_manager.sql::1796153124521::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_annotation_parser.sql::1796153124545::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_ansiconsole_helper.sql::1796153124569::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_be_within_helper.sql::1796153124593::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_compound_data_helper.sql::1796153124616::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage.sql::1796153124639::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_block.sql::1796153124662::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_helper.sql::1796153124685::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_helper_block.sql::1796153124707::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_helper_profiler.sql::1796153124730::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_profiler.sql::1796153124752::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_coverage_report_html_helper.sql::1796153124775::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_event_manager.sql::1796153124798::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_expectation_processor.sql::1796153124822::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_file_mapper.sql::1796153124846::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_metadata.sql::1796153124868::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_runner.sql::1796153124896::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_session_context.sql::1796153124920::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_suite_builder.sql::1796153124944::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_suite_cache_manager.sql::1796153124966::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_suite_manager.sql::1796153124988::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_suite_tag_filter.sql::1796153125013::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_teamcity_reporter_helper.sql::1796153125036::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_trigger_check.sql::1796153125061::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.package_spec.ut_utils.sql::1796153125084::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotated_object.sql::1796153125107::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotated_objects.sql::1796153125129::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotation.sql::1796153125150::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotations.sql::1796153125220::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotation_objs_cache_info.sql::1796153125198::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_annotation_obj_cache_info.sql::1796153125174::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_between.sql::1796153125242::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_empty.sql::1796153125262::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_false.sql::1796153125284::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_greater_or_equal.sql::1796153125306::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_greater_than.sql::1796153125328::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_less_or_equal.sql::1796153125349::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_less_than.sql::1796153125378::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_like.sql::1796153125412::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_not_null.sql::1796153125438::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_null.sql::1796153125459::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_true.sql::1796153125481::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_within.sql::1796153125501::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_be_within_pct.sql::1796153125522::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_comparison_matcher.sql::1796153125547::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_compound_data_value.sql::1796153125569::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_console_reporter_base.sql::1796153125590::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_contain.sql::1796153125611::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coverage_cobertura_reporter.sql::1796153125632::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coverage_html_reporter.sql::1796153125652::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coverage_options.sql::1796153125674::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coverage_reporter_base.sql::1796153125696::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coverage_sonar_reporter.sql::1796153125718::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_coveralls_reporter.sql::1796153125738::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_cursor_column.sql::1796153125759::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_cursor_column_tab.sql::1796153125780::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_cursor_details.sql::1796153125801::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value.sql::1796153125822::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_anydata.sql::1796153125844::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_blob.sql::1796153125866::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_boolean.sql::1796153125888::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_clob.sql::1796153125912::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_date.sql::1796153125934::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_dsinterval.sql::1796153125956::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_json.sql::1796153125982::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_number.sql::1796153126003::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_refcursor.sql::1796153126025::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_timestamp.sql::1796153126046::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_timestamp_ltz.sql::1796153126068::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_timestamp_tz.sql::1796153126089::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_varchar2.sql::1796153126110::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_xmltype.sql::1796153126131::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_data_value_yminterval.sql::1796153126152::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_debug_reporter.sql::1796153126173::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_documentation_reporter.sql::1796153126194::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_equal.sql::1796153126215::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_event_item.sql::1796153126236::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_event_listener.sql::1796153126257::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_executable.sql::1796153126278::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_executables.sql::1796153126321::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_executable_test.sql::1796153126299::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation.sql::1796153126342::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation_base.sql::1796153126362::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation_compound.sql::1796153126383::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation_json.sql::1796153126404::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation_result.sql::1796153126427::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_expectation_results.sql::1796153126451::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_file_mapping.sql::1796153126473::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_file_mappings.sql::1796153126494::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_have_count.sql::1796153126515::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_integer_list.sql::1796153126535::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_json_leaf.sql::1796153126556::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_json_leaf_tab.sql::1796153126578::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_json_tree_details.sql::1796153126600::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_junit_reporter.sql::1796153126622::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_key_anyvalues.sql::1796153126686::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_key_anyval_pair.sql::1796153126644::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_key_anyval_pairs.sql::1796153126665::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_key_value_pair.sql::1796153126708::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_key_value_pairs.sql::1796153126734::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_logical_suite.sql::1796153126755::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_match.sql::1796153126776::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_matcher.sql::1796153126797::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_matcher_base.sql::1796153126822::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_matcher_options.sql::1796153126844::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_matcher_options_items.sql::1796153126869::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_object_name.sql::1796153126890::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_object_names.sql::1796153126911::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_buffer_base.sql::1796153126933::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_bulk_buffer.sql::1796153126955::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_clob_table_buffer.sql::1796153126978::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_data_row.sql::1796153127000::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_data_rows.sql::1796153127021::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_reporter_base.sql::1796153127043::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_output_table_buffer.sql::1796153127065::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_path_item.sql::1796153127086::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_path_items.sql::1796153127107::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_realtime_reporter.sql::1796153127128::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_reporters.sql::1796153127191::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_reporters_info.sql::1796153127211::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_reporter_base.sql::1796153127148::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_reporter_info.sql::1796153127169::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_results_counter.sql::1796153127231::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_run.sql::1796153127252::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_run_info.sql::1796153127272::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_session_info.sql::1796153127292::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_sonar_test_reporter.sql::1796153127312::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_stack.sql::1796153127333::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite.sql::1796153127353::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_cache_row.sql::1796153127374::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_cache_rows.sql::1796153127394::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_context.sql::1796153127415::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_item.sql::1796153127435::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_items.sql::1796153127476::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_items_info.sql::1796153127496::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_suite_item_info.sql::1796153127455::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_teamcity_reporter.sql::1796153127518::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_test.sql::1796153127539::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_tfs_junit_reporter.sql::1796153127559::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_varchar2_list.sql::1796153127579::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_varchar2_rows.sql::1796153127599::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/ut3/object_grants/object_grants_as_grantor.ut3.type_spec.ut_xunit_reporter.sql::1796153127619::UT3
+Grant succeeded.
+
+
+Grant succeeded.
+Running Changeset: release/e21_e5/package_specs/hello_entry_api.sql::1796153124057::E21_E5
+Package E21_E5.HELLO_ENTRY_API compiled
+Running Changeset: release/e21_e5/tables/hello_entries.sql::1796153124092::E21_E5
+Table E21_E5.HELLO_ENTRIES created.
+
+
+Table E21_E5.HELLO_ENTRIES altered.
+
+
+Table E21_E5.HELLO_ENTRIES altered.
+
+
+Table E21_E5.HELLO_ENTRIES altered.
+Running Changeset: release/e21_e6/package_specs/greeting_contract.sql::1796153124262::E21_E6
+Package E21_E6.GREETING_CONTRACT compiled
+Running Changeset: release/e21_e6/package_specs/secure_greetings.sql::1796153124273::E21_E6
+Package E21_E6.SECURE_GREETINGS compiled
+Running Changeset: release/e21_e6/tables/country_permissions.sql::1796153124332::E21_E6
+Table E21_E6.COUNTRY_PERMISSIONS created.
+
+
+Table E21_E6.COUNTRY_PERMISSIONS altered.
+
+
+Table E21_E6.COUNTRY_PERMISSIONS altered.
+
+
+Table E21_E6.COUNTRY_PERMISSIONS altered.
+Running Changeset: release/e21_e6/tables/greeting_audit.sql::1796153124389::E21_E6
+Table E21_E6.GREETING_AUDIT created.
+
+
+Table E21_E6.GREETING_AUDIT altered.
+Running Changeset: release/e21_e6/tables/greeting_requests.sql::1796153124425::E21_E6
+Table E21_E6.GREETING_REQUESTS created.
+
+
+Table E21_E6.GREETING_REQUESTS altered.
+Running Changeset: release/e21_e5/package_bodies/hello_entry_api.sql::1796153124037::E21_E5
+Package Body E21_E5.HELLO_ENTRY_API compiled
+Running Changeset: release/e21_e6/package_bodies/greeting_contract.sql::1796153124196::E21_E6
+Package Body E21_E6.GREETING_CONTRACT compiled
+Running Changeset: release/e21_e6/package_bodies/secure_greetings.sql::1796153124247::E21_E6
+Package Body E21_E6.SECURE_GREETINGS compiled
+Running Changeset: release/e21_e5/tables/preserved.sql::1796153124149::E21_E5
+Table E21_E5.PRESERVED created.
+
+
+Table E21_E5.PRESERVED altered.
+Running Changeset: release/e21_e6/tables/preserved.sql::1796153124443::E21_E6
+Table E21_E6.PRESERVED created.
+
+
+Table E21_E6.PRESERVED altered.
+Running Changeset: release/e21_e6/ref_constraints/greeting_audit.e21_e6.greeting_requests.sql::1796153124300::E21_E6
+Table E21_E6.GREETING_AUDIT altered.
+
+UPDATE SUMMARY
+Run:                        157
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:          157
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796153149939.log
+
+Operation completed successfully.
+
+

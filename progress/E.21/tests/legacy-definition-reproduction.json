@@ -1,0 +1,15 @@
+{
+  "legacyRevision": "a9703ee58103cffcaeb73a59d2a2c6be52918703",
+  "realOracle": true,
+  "action": "disable HELLO_TEXT_VALID; package bodies and column names/types unchanged",
+  "before": {
+    "legacy": "286d059457fc957a5c2635e75879f2c91f391504fb6bb5829e075c16dcaa3d8e",
+    "corrected": "0cf5dc168a24475c5680030d814d72b079a3ddea3eb7fb0822cf8a62a35223fe"
+  },
+  "after": {
+    "legacy": "286d059457fc957a5c2635e75879f2c91f391504fb6bb5829e075c16dcaa3d8e",
+    "corrected": "47522fcb7eed3d7480aeacf8655c2398753e9f93a163d9cfb76536b71badc7d7"
+  },
+  "legacyMissedDrift": true,
+  "correctedDetectedDrift": true
+}

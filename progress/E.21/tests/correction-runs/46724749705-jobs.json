@@ -1,0 +1,433 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 142919514958,
+      "run_id": 46724749705,
+      "workflow_name": "Native apxTest release qualification",
+      "head_branch": "fix/committed-source-baseline",
+      "run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/runs/46724749705",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWC-9KM8AAAAhRqq7Tg",
+      "head_sha": "7f886367cfcf45e3c229b32b7fa7450fa066dd32",
+      "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/actions/jobs/142919514958",
+      "html_url": "https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/46724749705/job/142919514958",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-01T19:18:13Z",
+      "started_at": "2026-12-01T19:18:16Z",
+      "completed_at": "2026-12-01T19:18:25Z",
+      "name": "qualify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-01T19:18:17Z",
+          "completed_at": "2026-12-01T19:18:19Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 2,
+          "started_at": "2026-12-01T19:18:19Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Checkout release candidate as data",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Bind candidate and approved controller identities",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Prepare disposable host capacity",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Start isolated Oracle database",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Install pinned native utPLSQL",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Download checksum pinned APEX",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Install native APEX",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Prepare isolated context application",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Install qualified checksum pinned SQLcl",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Create isolated native schemas and author definitions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Save ephemeral native connection",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Initialize native SQLcl project",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Export initial API source natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Freeze independent committed-source baseline before deployment",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Developer apxTest before native staging",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Stage initial native changes",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Verify initial native project",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Release initial native migrations",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Package initial release natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Verify test code excluded from native release",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Reset only disposable author schemas for empty-target qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Install native archive into empty schemas",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Prepare source-bound fresh-install observations",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 28,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Challenge definitions against frozen independent source baseline",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 29,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Execute full apxTest against native fresh installation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 30,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Seed twenty retained rows per native schema",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Prepare additive author change in disposable qualification target",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 32,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Export and commit compatible upgrade source",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 33,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Freeze independent committed upgrade definitions before deployment",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 34,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Stage upgrade natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Verify upgrade natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 36,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Release upgrade migrations natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 37,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Package upgrade natively",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 38,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Restore target's supported 1.0.0 column shape with retained rows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 39,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Deploy packaged native upgrade",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 40,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Check retained data and bind upgraded native definitions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Execute full apxTest against native upgraded target",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 42,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Repeat identical native package safely",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 43,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Check retained data after repeat and bind definitions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 44,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Execute full apxTest after native repeat",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Preserve native source history and reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:20Z"
+        },
+        {
+          "name": "Remove private inputs and disposable database",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 47,
+          "started_at": "2026-12-01T19:18:20Z",
+          "completed_at": "2026-12-01T19:18:23Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-01T19:18:23Z",
+          "completed_at": "2026-12-01T19:18:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 96,
+          "started_at": "2026-12-01T19:18:23Z",
+          "completed_at": "2026-12-01T19:18:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-01T19:18:23Z",
+          "completed_at": "2026-12-01T19:18:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.21/check-runs/142919514958",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000014450,
+      "runner_name": "GitHub Actions 1000014450",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

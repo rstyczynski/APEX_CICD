@@ -429,3 +429,5 @@ The [E.20 test specification](../progress/E.20/sprint_E.20_design.md#test-specif
 ## E.21 verification entry points
 
 The [E.21 test specification](../progress/E.21/sprint_E.21_design.md#test-specification) selects new smoke/unit/integration through progress/E.21/new_tests.manifest, then all three full unfiltered regression levels. [Verification](../progress/E.21/sprint_E.21_tests.md) owns actual outcomes and limits; [checklist](../progress/E.21/sprint_E.21_checklist.md) owns acceptance coverage.
+
+The [E.21 correction specification](../progress/E.21/sprint_E.21_corrections.md#testing-strategy) adds hidden Git-index-edit contracts and real independent-source Oracle DDL challenges to the existing apxTest entry points. The existing integration entry invokes both the direct-install definition challenges and the actual selective/bulk/refusal matrix. Native packaged fresh/upgrade/repeat qualification runs in visible GitHub Actions steps and is recorded separately from local direct-install evidence. All six ordered gates remain mandatory.

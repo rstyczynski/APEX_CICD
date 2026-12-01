@@ -1,0 +1,1 @@
+PASS actual Oracle reproduction: legacy digest misses constraint drift; corrected native definition identity detects it

@@ -1,0 +1,55 @@
+Command: bash tests/run.sh --unit --new-only progress/E.21/new_tests.manifest
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1158.404666ms)
+✔ reject scoped modified (748.964416ms)
+✔ reject scoped staged (762.951833ms)
+✔ reject scoped new (739.726ms)
+✔ reject scoped deleted (660.943416ms)
+✔ reject scoped renamed (668.040375ms)
+✔ reject scoped mode (644.461625ms)
+✔ refuse report (659.74175ms)
+✔ refuse partial (676.283375ms)
+✔ refuse missing (746.107709ms)
+✔ refuse disabled (650.759084ms)
+✔ refuse failed (681.091333ms)
+✔ refuse cleanup (715.221417ms)
+✔ refuse dbmatch (749.558167ms)
+✔ refuse freshness (693.255292ms)
+✔ refuse reduced (763.713125ms)
+✔ refuse cancelled (772.83925ms)
+✔ native XML outcomes and zero inventory (0.435791ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1078.004333ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (746.971791ms)
+✔ Git-ignore conflict with dependency refuses (829.921792ms)
+✔ same CLI and action decision with mocked provider: valid (2188.361791ms)
+✔ same CLI and action decision with mocked provider: stale (1543.602709ms)
+✔ same CLI and action decision with mocked provider: tampered (1492.547583ms)
+✔ same CLI and action decision with mocked provider: incomplete (1541.667666ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1495.874875ms)
+✔ renames report deletion and addition under immutable baseline (797.875542ms)
+✔ direct committed comparison catches --assume-unchanged content (1577.181833ms)
+✔ direct committed comparison catches --assume-unchanged mode (1630.31125ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1634.305125ms)
+✔ direct committed comparison catches --skip-worktree content (1615.073959ms)
+✔ direct committed comparison catches --skip-worktree mode (1665.623083ms)
+✔ direct committed comparison catches --skip-worktree deletion (1680.719667ms)
+✔ index-only change is rejected even after worktree restored (995.377125ms)
+✔ recorded evidence must match its original committed inputs (765.010583ms)
+✔ native complete DDL and dependent grants affect definition identity (0.865292ms)
+✔ unsupported production object refuses instead of disappearing (0.275916ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35845.658459
+PASS test_apxtest_contract
+Tests: 1; failed: 0
+
+Gate process exit: 0

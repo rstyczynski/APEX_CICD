@@ -133,5 +133,23 @@
     "outcome": "Closing text and inherited slide number 40 are readable. The deck is closed without saving native-app changes.",
     "requirements": "Product Owner screenshot and handover instructions; local P9",
     "evidence": "../tests/deck-validation/native-powerpoint.json"
+  },
+  {
+    "file": "16-correction-pr-start.png",
+    "title": "Correction PR starting state",
+    "scenario": "Resumed E.21 correction review, public Chromium",
+    "caption": "Actual public PR5 viewed by isolated hosted Chromium in run46725191413. The screenshot records the page at observation time, not an earlier merge action.",
+    "outcome": "The two-gap correction PR is open with the proposed changes and current visible state. Functional decisions are established separately by native reports and action receipts.",
+    "requirements": "PBI-089 AC-2/10/16/19; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-corrections-start/observations.json"
+  },
+  {
+    "file": "17-independent-baseline-native-start.png",
+    "title": "Independent-baseline native workflow in progress",
+    "scenario": "Resumed E.21 correction review, public Chromium",
+    "caption": "Actual public native run46724836400 page captured while qualification is in progress. This capture is a starting observation, not proof of later success.",
+    "outcome": "The native workflow identity and in-progress state are visible. Later native source/target reports own the final outcome.",
+    "requirements": "PBI-089 AC-10/17; Product Owner screenshot instructions",
+    "evidence": "../tests/ui-corrections-start/observations.json"
   }
 ]

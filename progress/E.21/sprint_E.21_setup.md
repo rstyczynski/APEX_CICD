@@ -25,3 +25,7 @@ Developer validation refines UC-10/11. Trigger: a committed application/test cha
 Integration/release review refines UC-7/4. Trigger: contributions require an actual proposed merge. A-02 with A-05 identifies immutable base/head/candidate, inspects all required/discovered/executed inventory, source match/cleanup and authenticated evidence, and performs ordinary protected merge only with current successful checks. Release additionally qualifies packaged fresh installation, supported upgrade, retained data and safe repeat. Base changes require fresh combined validation. Postcondition: the exact candidate has attributable full-suite acceptance or remains unmerged with a precise failure reason. Human review of assertion adequacy, mappings/exclusions and inventory changes remains part of the role.
 
 Operator recovery refines UC-5/8. A-03 checks actual qualified version/build and fixture identities, diagnoses environment or cleanup failure, recovers only recorded disposable resources and reruns the affected validation. Retained shared targets and historical evidence are preserved; the exact recovery and remaining uncertainty are recorded rather than retroactively relabeling failed runs.
+
+## Resumed correction scope
+
+The [resumed correction record](sprint_E.21_corrections.md) supersedes previous completion claims for committed-input and independent database-definition checks. Earlier receipts remain version-scoped; renewed verification and closure are pending.

@@ -1,0 +1,750 @@
+{
+  "origin": null,
+  "runner": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "94e66fe3e3c31f7c4a8a7656e961a64cbfe433123d65d4019f2fbc12ed51f994"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "sha256": "98f96e38e719945d91892817eb7b9e92f51a565efc6ddf243d4d79fbf6fef63c"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    }
+  ],
+  "runnerAfter": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "94e66fe3e3c31f7c4a8a7656e961a64cbfe433123d65d4019f2fbc12ed51f994"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "sha256": "98f96e38e719945d91892817eb7b9e92f51a565efc6ddf243d4d79fbf6fef63c"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    }
+  ],
+  "format": 1,
+  "runId": "a64222b1-8b5f-49db-8065-8baf79d8a31e",
+  "started": "2026-12-01T19:25:34.001Z",
+  "finished": "2026-12-01T19:25:37.692Z",
+  "policy": {
+    "revision": "88da7961949128e702020245431d0a5aca237bb8",
+    "sha256": "e9aeaa8fa19e88072b96c6c7ad605c5c23c77baafdedcc73d86aa0c375ae3d5f"
+  },
+  "selection": {
+    "candidate": "72d48c8e9f2c35bd8be95a641ed8dde47fdc2362",
+    "base": "88da7961949128e702020245431d0a5aca237bb8",
+    "mergeBase": "88da7961949128e702020245431d0a5aca237bb8",
+    "changed": [
+      {
+        "status": "M",
+        "path": "fixtures/e5/api.sql",
+        "suites": [
+          "e5"
+        ],
+        "matches": [
+          {
+            "suite": "e5",
+            "rules": [
+              {
+                "prefix": "fixtures/e5/",
+                "location": "policy/apxtest.json#/suites/e5/scope/0"
+              }
+            ]
+          }
+        ],
+        "rule": "policy/apxtest.json suites.*.scope/shared",
+        "exclusion": null
+      }
+    ],
+    "suites": [
+      "e5"
+    ],
+    "explicit": null,
+    "partial": false,
+    "all": false,
+    "inputs": [
+      {
+        "path": ".github/workflows/attest-probe.yml",
+        "mode": "100644",
+        "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+      },
+      {
+        "path": ".github/workflows/contracts.yml",
+        "mode": "100644",
+        "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+      },
+      {
+        "path": ".github/workflows/native.yml",
+        "mode": "100644",
+        "sha256": "172d644ab6a1d3d82faf3e26a8d8dcab234ffedf807f725d24a8984403835311"
+      },
+      {
+        "path": ".github/workflows/testing.yml",
+        "mode": "100644",
+        "sha256": "95f211328dcf75f964a09f613111fb670d78048faf70dd07a0e77cb743b42c91"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+      },
+      {
+        "path": ".testignore",
+        "mode": "100644",
+        "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+      },
+      {
+        "path": "action/action.yml",
+        "mode": "100644",
+        "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+      },
+      {
+        "path": "action/index.cjs",
+        "mode": "100644",
+        "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+      },
+      {
+        "path": "bin/apxTest",
+        "mode": "100755",
+        "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+      },
+      {
+        "path": "bin/apxTest.cjs",
+        "mode": "100755",
+        "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+      },
+      {
+        "path": "fixtures/e5/api.sql",
+        "mode": "100644",
+        "sha256": "ce61dae82a3486ada93c6cbb442ad5738d8946bc118d9cc673097050c80d5934"
+      },
+      {
+        "path": "fixtures/e5/preservation-tests.sql",
+        "mode": "100644",
+        "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+      },
+      {
+        "path": "fixtures/e5/schema.sql",
+        "mode": "100644",
+        "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+      },
+      {
+        "path": "fixtures/e5/tests.sql",
+        "mode": "100644",
+        "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+      },
+      {
+        "path": "lib/auth.cjs",
+        "mode": "100644",
+        "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+      },
+      {
+        "path": "lib/core.cjs",
+        "mode": "100644",
+        "sha256": "94e66fe3e3c31f7c4a8a7656e961a64cbfe433123d65d4019f2fbc12ed51f994"
+      },
+      {
+        "path": "lib/definitions.cjs",
+        "mode": "100644",
+        "sha256": "98f96e38e719945d91892817eb7b9e92f51a565efc6ddf243d4d79fbf6fef63c"
+      },
+      {
+        "path": "lib/oracle.cjs",
+        "mode": "100644",
+        "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+      },
+      {
+        "path": "lib/prepared.cjs",
+        "mode": "100644",
+        "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+      },
+      {
+        "path": "platform/application.sql",
+        "mode": "100644",
+        "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+      },
+      {
+        "path": "platform/bind.cjs",
+        "mode": "100644",
+        "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+      },
+      {
+        "path": "platform/native.cjs",
+        "mode": "100644",
+        "sha256": "64f78c3b5f9d0301387152ba2eb20d6d25490f099c62ac94318da2f1c8b6008b"
+      },
+      {
+        "path": "platform/prepare.cjs",
+        "mode": "100644",
+        "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+      },
+      {
+        "path": "platform/sql.sh",
+        "mode": "100644",
+        "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+      },
+      {
+        "path": "policy/apxtest.json",
+        "mode": "100644",
+        "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+      },
+      {
+        "path": "test/core.test.cjs",
+        "mode": "100644",
+        "sha256": "710f3229e8c7a8b5d9d4f811e7d9f4ed6baaccf052fefb9e2a7cc11bcc5496d1"
+      },
+      {
+        "path": "test/definitions-real.cjs",
+        "mode": "100644",
+        "sha256": "fb2bd313ec093417843bd90cfb8fa901707d9c9ea1465fdbfe8b220c0ad3b446"
+      },
+      {
+        "path": "test/definitions.test.cjs",
+        "mode": "100644",
+        "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+      },
+      {
+        "path": "test/real.cjs",
+        "mode": "100644",
+        "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+      },
+      {
+        "path": "toolchain.json",
+        "mode": "100644",
+        "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+      }
+    ],
+    "dirty": [],
+    "note": "Configured mappings do not prove assertion adequacy. Explain does not query installed tests."
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "172d644ab6a1d3d82faf3e26a8d8dcab234ffedf807f725d24a8984403835311"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "95f211328dcf75f964a09f613111fb670d78048faf70dd07a0e77cb743b42c91"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e5/api.sql",
+      "mode": "100644",
+      "sha256": "ce61dae82a3486ada93c6cbb442ad5738d8946bc118d9cc673097050c80d5934"
+    },
+    {
+      "path": "fixtures/e5/preservation-tests.sql",
+      "mode": "100644",
+      "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+    },
+    {
+      "path": "fixtures/e5/schema.sql",
+      "mode": "100644",
+      "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+    },
+    {
+      "path": "fixtures/e5/tests.sql",
+      "mode": "100644",
+      "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "94e66fe3e3c31f7c4a8a7656e961a64cbfe433123d65d4019f2fbc12ed51f994"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "98f96e38e719945d91892817eb7b9e92f51a565efc6ddf243d4d79fbf6fef63c"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "64f78c3b5f9d0301387152ba2eb20d6d25490f099c62ac94318da2f1c8b6008b"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "710f3229e8c7a8b5d9d4f811e7d9f4ed6baaccf052fefb9e2a7cc11bcc5496d1"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "fb2bd313ec093417843bd90cfb8fa901707d9c9ea1465fdbfe8b220c0ad3b446"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "afterInputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "172d644ab6a1d3d82faf3e26a8d8dcab234ffedf807f725d24a8984403835311"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "95f211328dcf75f964a09f613111fb670d78048faf70dd07a0e77cb743b42c91"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e5/api.sql",
+      "mode": "100644",
+      "sha256": "ce61dae82a3486ada93c6cbb442ad5738d8946bc118d9cc673097050c80d5934"
+    },
+    {
+      "path": "fixtures/e5/preservation-tests.sql",
+      "mode": "100644",
+      "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+    },
+    {
+      "path": "fixtures/e5/schema.sql",
+      "mode": "100644",
+      "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+    },
+    {
+      "path": "fixtures/e5/tests.sql",
+      "mode": "100644",
+      "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "94e66fe3e3c31f7c4a8a7656e961a64cbfe433123d65d4019f2fbc12ed51f994"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "98f96e38e719945d91892817eb7b9e92f51a565efc6ddf243d4d79fbf6fef63c"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "64f78c3b5f9d0301387152ba2eb20d6d25490f099c62ac94318da2f1c8b6008b"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "710f3229e8c7a8b5d9d4f811e7d9f4ed6baaccf052fefb9e2a7cc11bcc5496d1"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "fb2bd313ec093417843bd90cfb8fa901707d9c9ea1465fdbfe8b220c0ad3b446"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "freshness": true,
+  "results": {
+    "e5": {
+      "report": "e5-junit.xml",
+      "sha256": "284eff856654aa861bff2bc94c57018d03df2c5adf1f250c52cafd648db8c796",
+      "discovered": [
+        {
+          "id": "e21_b4e55708e2e5.test_entry_preservation.preserves_sentinel",
+          "logical": "e5_test.test_entry_preservation.preserves_sentinel",
+          "path": "e5.entries.test_entry_preservation.preserves_sentinel",
+          "reportId": "e5.entries.test_entry_preservation.Sentinel remains after blank rejection",
+          "disabled": false
+        },
+        {
+          "id": "e21_b4e55708e2e5.test_hello_entry_api.accepts_limit",
+          "logical": "e5_test.test_hello_entry_api.accepts_limit",
+          "path": "e5.entries.test_hello_entry_api.accepts_limit",
+          "reportId": "e5.entries.test_hello_entry_api.Accepts exactly one hundred characters",
+          "disabled": false
+        },
+        {
+          "id": "e21_b4e55708e2e5.test_hello_entry_api.rejects_active",
+          "logical": "e5_test.test_hello_entry_api.rejects_active",
+          "path": "e5.entries.test_hello_entry_api.rejects_active",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects invalid active flag without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_b4e55708e2e5.test_hello_entry_api.rejects_blank",
+          "logical": "e5_test.test_hello_entry_api.rejects_blank",
+          "path": "e5.entries.test_hello_entry_api.rejects_blank",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects blank input without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_b4e55708e2e5.test_hello_entry_api.rejects_long",
+          "logical": "e5_test.test_hello_entry_api.rejects_long",
+          "path": "e5.entries.test_hello_entry_api.rejects_long",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects one hundred and one characters without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_b4e55708e2e5.test_hello_entry_api.trims_text",
+          "logical": "e5_test.test_hello_entry_api.trims_text",
+          "path": "e5.entries.test_hello_entry_api.trims_text",
+          "reportId": "e5.entries.test_hello_entry_api.Trims valid text",
+          "disabled": false
+        }
+      ],
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "executed": [
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Trims valid text",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects blank input without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Accepts exactly one hundred characters",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects one hundred and one characters without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects invalid active flag without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_entry_preservation",
+          "name": "Sentinel remains after blank rejection",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        }
+      ],
+      "selector": "E21_B4E55708E2E5:e5.entries",
+      "sourceMethod": "Fresh isolated install from committed candidate fixture files; before/after Oracle DBMS_METADATA logical DDL and dependent grants digest",
+      "definitionBefore": "13546bc9e8e6107ebbb3dd34d92066ffb8ce00c036dcad5ce6b3d10fe9a34223",
+      "definitionAfter": "13546bc9e8e6107ebbb3dd34d92066ffb8ce00c036dcad5ce6b3d10fe9a34223"
+    }
+  },
+  "cleanup": true,
+  "databaseMatch": true,
+  "exitStatus": 0,
+  "environment": {
+    "connect": "127.0.0.1:1521/FREEPDB1",
+    "pdb": "FREEPDB1",
+    "application": 812103,
+    "schemas": [
+      "E21_B4E55708E2E5"
+    ]
+  },
+  "tools": {
+    "node": "v26.4.0",
+    "oracledb": "6.10.0",
+    "utPLSQL": "v.3.2.3.4508",
+    "oracle": "23.26.3.0.0",
+    "apex": "24.2.0"
+  },
+  "artifacts": {
+    "execution.log": "6050156e7399fbee4c07e4f858ed59538151991fbf582744dd4c89ceae7b4491"
+  }
+}

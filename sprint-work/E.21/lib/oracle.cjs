@@ -37,7 +37,7 @@ async function runNative(ctx,selection,out){
    stage='definitions';const before=await definitions(conn);
    stage='ut.run';const r=await conn.execute(`select column_value from table(ut.run(a_path=>:selector,a_reporter=>ut_junit_reporter()))`,{selector},{maxRows:100000});
    const xml=r.rows.map(x=>x[0]).join('\n'),name=suite+'-junit.xml';fs.writeFileSync(path.join(out,name),xml+'\n');
-   const tested=report(xml);results[suite]={report:name,sha256:hash(xml+'\n'),discovered,counts:{tests:tested.length,failures:tested.filter(t=>t.failed).length,errors:tested.filter(t=>t.error).length,disabled:tested.filter(t=>t.disabled).length},executed:tested,selector,sourceMethod:'Fresh isolated install from committed candidate fixture files; before/after USER_SOURCE and USER_TAB_COLUMNS/constraints/triggers digest',definitionBefore:before,definitionAfter:await definitions(conn)};
+   const tested=report(xml);results[suite]={report:name,sha256:hash(xml+'\n'),discovered,counts:{tests:tested.length,failures:tested.filter(t=>t.failed).length,errors:tested.filter(t=>t.error).length,disabled:tested.filter(t=>t.disabled).length},executed:tested,selector,sourceMethod:'Fresh isolated install from committed candidate fixture files; before/after Oracle DBMS_METADATA logical DDL and dependent grants digest',definitionBefore:before,definitionAfter:await definitions(conn)};
    if(results[suite].definitionAfter!==before){databaseMatch=false;status=1;}
    if(tested.some(t=>t.failed||t.error||t.disabled))status=1;
    log.push(`${suite}: ${tested.length} native tests; ${tested.filter(t=>t.failed).length} failures; ${tested.filter(t=>t.error).length} errors; ${tested.filter(t=>t.disabled).length} disabled`);
@@ -55,5 +55,5 @@ async function runNative(ctx,selection,out){
  }
  return {results,cleanup,databaseMatch,exitStatus:status,environment,tools};
 }
-async function definitions(c){const all=[];for(const sql of ["select name,type,line,text from user_source order by name,type,line","select table_name,column_name,data_type,data_length,nullable from user_tab_columns order by table_name,column_id","select constraint_name,constraint_type,table_name,status from user_constraints order by constraint_name"]){all.push((await c.execute(sql)).rows);}return hash(JSON.stringify(all));}
+async function definitions(c){const native=require('./definitions.cjs');return native.definitionHash(await native.definitions(c,{includeHarness:true}));}
 module.exports={admin,statements,executeSources,runNative};

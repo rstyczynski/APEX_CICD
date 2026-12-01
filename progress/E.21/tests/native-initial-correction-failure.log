@@ -1,0 +1,21 @@
+qualify	Challenge definitions against frozen independent source baseline	﻿2026-12-01T19:20:18.2406288Z ##[group]Run node test/definitions-real.cjs
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2406584Z ^[[36;1mnode test/definitions-real.cjs^[[0m
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2430610Z shell: /usr/bin/bash -e {0}
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2430824Z env:
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2430987Z   ORACLE_CONTAINER: e21-db
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2431306Z   APXTEST_ADMIN_COMMAND: ["docker","exec","-i","e21-db","sqlplus","-s","/ as sysdba"]
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2431681Z   APXTEST_ROOT: /home/runner/work/APEX_CICD_E.21/APEX_CICD_E.21/candidate
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2432002Z   APXTEST_POLICY_COMMIT: a54d6419b6fc9175262216d6d112e2d29e928173
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2432320Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2432666Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2432984Z   SQL_EXE: /home/runner/work/_temp/tools/sqlcl/bin/sql
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2433441Z   NATIVE_PASSWORD: ***
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2433761Z   NATIVE_ADMIN_PASSWORD: ***
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:18.2433989Z ##[endgroup]
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3642143Z clean/restored target mismatch e5 check
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3642675Z + actual - expected
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3642840Z 
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3643136Z + 'ea3ce597f92fca3f92069799b2bc2c9333fd827d039d8b52c3b699a38a8a728c'
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3643754Z - '7aa3225af182e16b380248bbc3f6d63cf5d73726bfe606f3727f31f3f269ef49'
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3644261Z 
+qualify	Challenge definitions against frozen independent source baseline	2026-12-01T19:20:23.3706961Z ##[error]Process completed with exit code 1.

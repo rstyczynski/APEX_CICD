@@ -1,0 +1,671 @@
+Command: bash tests/run.sh --unit
+E16_RUN_ID=45810907563
+E17_RUN_ID=45828709006
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+E19_NATIVE_RUN=45874462191
+E19_MATRIX_RUN=45874631585
+E19_TIMING_RUN=45874775525
+HOSTED_ORACLE_REPO=rstyczynski/APEX_CICD_E.21_regression
+RUN unit:test_greeting.sh:test_UT1_composition
+
+PASS UT-1: defaults, trim, Unicode, prefixes, explicit selections, invalid/default deactivation rejection and 261-character boundary. Fixtures rolled back.
+
+
+PASS test_UT1_composition
+RUN unit:test_greeting.sh:test_UT2_history
+
+PASS UT-2: changed settings affect new greetings; all original snapshot fields preserved; update/delete denied. Fixtures rolled back.
+
+
+PASS test_UT2_history
+RUN unit:test_backend.sh:test_UT1_backend_runtime
+PASS real utPLSQL suite
+PASS test_UT1_backend_runtime
+RUN unit:test_contracts.sh:test_UT1_component_contracts
+PASS 3 real utPLSQL consumers
+PASS test_UT1_component_contracts
+RUN unit:test_candidate.sh:test_candidate_policy
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+PASS test_candidate_policy
+RUN unit:test_review.sh:test_review_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+PASS test_review_policy
+RUN unit:test_execution.sh:test_execution_policy
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+PASS test_execution_policy
+RUN unit:test_reproducibility.sh:test_reproducibility_policy
+PASS wrong version, corrupt cache, valid cache and nearest-rank statistics
+PASS default and explicit connection selection
+PASS test_reproducibility_policy
+RUN unit:test_foundation.sh:test_foundation_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_foundation_unit
+RUN unit:test_runner.sh:test_runner_final_record
+PASS actual runner final record with/without newline and manifest protected from stdin-draining child
+PASS test_runner_final_record
+RUN unit:test_regression_boundary.sh:test_regression_private_boundary
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.044s
+
+OK
+PASS test_regression_private_boundary
+RUN unit:test_runner.sh:test_private_sql_binding
+PASS invalid descriptors rejected before credential access; private profile keeps pinned tool path
+PASS test_private_sql_binding
+RUN unit:test_foundation.sh:test_bridge_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_bridge_unit
+RUN unit:test_foundation.sh:test_windows_unit
+PASS synthetic route validation only
+PASS test_windows_unit
+RUN unit:test_hosted.sh:test_hosted_input
+PASS bounded SQL input contract; no Oracle execution claimed
+PASS test_hosted_input
+RUN unit:test_hosted.sh:test_hosted_receipt
+PASS receipt binding contract only; actual GitHub/Oracle evidence is separate
+PASS test_hosted_receipt
+RUN unit:test_native_provenance.sh:test_native_guard
+PASS provenance, measured tool/metadata and native-output checks; no Oracle mutation claimed
+PASS test_native_guard
+RUN unit:test_clean_host.sh:test_clean_host_receipt
+PASS synthetic reader contracts: missing, stale, failed access, lost data and substituted archive rejected; no platform behavior claimed
+PASS test_clean_host_receipt
+RUN unit:test_pipeline_capacity.sh:test_pipeline_capacity_arithmetic
+PASS synthetic arithmetic and failed-run refusal; no performance claim
+PASS test_pipeline_capacity_arithmetic
+RUN unit:test_javascript_actions.sh:test_javascript_actions_contracts
+✔ tool requires log and matching native metadata (4.576208ms)
+✔ output rejects error signatures and empty/missing files (4.823417ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.390416ms)
+✔ candidate binds open PR and valid source identities (2.356459ms)
+✔ trusted review binds exact sole candidate file and decision (3.580542ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.000083
+PASS test_javascript_actions_contracts
+RUN unit:test_pipeline.sh:test_E20_UT_evidence_contract
+PASS valid synthetic evidence plus seven explicit refusal contracts; no Oracle claim
+PASS test_E20_UT_evidence_contract
+RUN unit:test_apxtest.sh:test_apxtest_contract
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✖ valid synthetic feedback; README-only commit preserves scoped identity (185.103459ms)
+✖ reject scoped modified (185.103958ms)
+✖ reject scoped staged (181.234417ms)
+✖ reject scoped new (185.138334ms)
+✖ reject scoped deleted (182.457667ms)
+✖ reject scoped renamed (185.033333ms)
+✖ reject scoped mode (180.903208ms)
+✖ refuse report (187.267542ms)
+✖ refuse partial (180.164709ms)
+✖ refuse missing (189.706709ms)
+✖ refuse disabled (189.802292ms)
+✖ refuse failed (189.505208ms)
+✖ refuse cleanup (177.651042ms)
+✖ refuse dbmatch (202.571167ms)
+✖ refuse freshness (182.552833ms)
+✖ refuse reduced (178.174125ms)
+✖ refuse cancelled (197.525625ms)
+✔ native XML outcomes and zero inventory (7.531ms)
+✖ deterministic mergebase selection deduplicates and reports exclusions (175.433792ms)
+✖ unmapped refuses and candidate policy cannot authorize itself (182.675125ms)
+✖ Git-ignore conflict with dependency refuses (180.6535ms)
+✖ same CLI and action decision with mocked provider: valid (181.594667ms)
+✖ same CLI and action decision with mocked provider: stale (181.422417ms)
+✖ same CLI and action decision with mocked provider: tampered (186.948ms)
+✖ same CLI and action decision with mocked provider: incomplete (205.962583ms)
+✖ same CLI and action decision with mocked provider: unauthorized (182.783334ms)
+✖ renames report deletion and addition under immutable baseline (179.452417ms)
+✖ direct committed comparison catches --assume-unchanged content (195.854083ms)
+✖ direct committed comparison catches --assume-unchanged mode (184.430083ms)
+✖ direct committed comparison catches --assume-unchanged deletion (178.395209ms)
+✖ direct committed comparison catches --skip-worktree content (186.749959ms)
+✖ direct committed comparison catches --skip-worktree mode (174.740875ms)
+✖ direct committed comparison catches --skip-worktree deletion (187.679125ms)
+✖ index-only change is rejected even after worktree restored (183.70525ms)
+✖ recorded evidence must match its original committed inputs (185.871416ms)
+✔ native complete DDL and dependent grants affect definition identity (1.3545ms)
+✔ unsupported production object refuses instead of disappearing (0.249291ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 3
+ℹ fail 34
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6389.36225
+
+✖ failing tests:
+
+test at test/core.test.cjs:17:1
+✖ valid synthetic feedback; README-only commit preserves scoped identity (185.103459ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:17:92)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped modified (185.103958ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped staged (181.234417ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped new (185.138334ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped deleted (182.457667ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped renamed (185.033333ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:18:74
+✖ reject scoped mode (180.903208ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:18:114)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse report (187.267542ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse partial (180.164709ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse missing (189.706709ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse disabled (189.802292ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse failed (189.505208ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse cleanup (177.651042ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse dbmatch (202.571167ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse freshness (182.552833ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse reduced (178.174125ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:19:124
+✖ refuse cancelled (197.525625ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:19:157)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:21:1
+✖ deterministic mergebase selection deduplicates and reports exclusions (175.433792ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:21:91)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:22:1
+✖ unmapped refuses and candidate policy cannot authorize itself (182.675125ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:22:83)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:23:1
+✖ Git-ignore conflict with dependency refuses (180.6535ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:23:65)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:25:76
+✖ same CLI and action decision with mocked provider: valid (181.594667ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:25:76
+✖ same CLI and action decision with mocked provider: stale (181.422417ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:25:76
+✖ same CLI and action decision with mocked provider: tampered (186.948ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:25:76
+✖ same CLI and action decision with mocked provider: incomplete (205.962583ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:25:76
+✖ same CLI and action decision with mocked provider: unauthorized (182.783334ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:40:1
+✖ renames report deletion and addition under immutable baseline (179.452417ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:40:83)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged content (195.854083ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged mode (184.430083ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --assume-unchanged deletion (178.395209ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree content (186.749959ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree mode (174.740875ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:42:108
+✖ direct committed comparison catches --skip-worktree deletion (187.679125ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:52:1
+✖ index-only change is rejected even after worktree restored (183.70525ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:52:80)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+
+test at test/core.test.cjs:53:1
+✖ recorded evidence must match its original committed inputs (185.871416ms)
+  Error: git failed (128): fatal: path 'policy/apxtest.json' exists on disk, but not in 'a54d6419b6fc9175262216d6d112e2d29e928173'
+  
+      at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+      at git (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:6:26)
+      at Object.context (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:15:26)
+      at fixture (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:11:14)
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/test/core.test.cjs:53:80)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+FAIL test_apxtest_contract
+Tests: 22; failed: 1
+
+Gate process exit: 1

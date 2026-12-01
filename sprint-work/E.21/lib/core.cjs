@@ -26,7 +26,31 @@ function snapshot(ctx,suites){const scope=prefixes(ctx,suites),result=[];for(con
  if(!belongs(f,scope))continue;const p=path.join(ctx.root,f);if(!fs.existsSync(p))continue;const st=fs.lstatSync(p);if(!st.isFile()&&!st.isSymbolicLink())throw Error('Nonregular input '+f);
  result.push({path:f,mode:st.isSymbolicLink()?'120000':st.mode&0o111?'100755':'100644',sha256:hash(st.isSymbolicLink()?fs.readlinkSync(p):fs.readFileSync(p))});
  }return result;}
-function dirty(ctx,suites){const scope=prefixes(ctx,suites);return [...new Set([...git(ctx.root,'diff','--name-only','-z','HEAD','--').split('\0'),...git(ctx.root,'ls-files','--others','-z','--exclude-standard').split('\0'),...git(ctx.root,'ls-files','--others','--ignored','-z','--exclude-standard').split('\0')])].filter(f=>f&&belongs(f,scope));}
+const blobHashes=new Map();
+function objectInput(ctx,mode,oid,file){
+ if(!['100644','100755','120000'].includes(mode))throw Error('Unsupported scoped Git mode '+mode+': '+file);
+ if(!blobHashes.has(oid))blobHashes.set(oid,hash(exec('git',['-C',ctx.root,'cat-file','blob',oid],{encoding:null})));
+ return {path:file,mode,sha256:blobHashes.get(oid)};
+}
+function committedSnapshot(ctx,suites,revision){
+ const scope=prefixes(ctx,suites),result=[];
+ // ls-tree/cat-file do not consult assume-unchanged or skip-worktree flags.
+ for(const entry of git(ctx.root,'ls-tree','-r','-z',revision).split('\0').filter(Boolean)){
+  const tab=entry.indexOf('\t'),[mode,type,oid]=entry.slice(0,tab).split(' '),file=entry.slice(tab+1);
+  if(belongs(file,scope))result.push(objectInput(ctx,mode,oid,file));
+ }return result.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+}
+function dirty(ctx,suites,revision=git(ctx.root,'rev-parse','HEAD').trim()){
+ const expected=committedSnapshot(ctx,suites,revision),work=snapshot(ctx,suites),index=[],scope=prefixes(ctx,suites);
+ for(const entry of git(ctx.root,'ls-files','--stage','-z').split('\0').filter(Boolean)){
+  const tab=entry.indexOf('\t'),[mode,oid,stage]=entry.slice(0,tab).split(' '),file=entry.slice(tab+1);
+  if(belongs(file,scope))index.push(stage==='0'?objectInput(ctx,mode,oid,file):{path:file,unmerged:stage});
+ }
+ const result=new Set();for(const actual of [work,index]){
+  const a=new Map(actual.map(x=>[x.path,x])),b=new Map(expected.map(x=>[x.path,x]));
+  for(const name of new Set([...a.keys(),...b.keys()]))if(!equal(a.get(name),b.get(name)))result.add(name);
+ }return [...result].sort();
+}
 function changes(root,from){
  const parts=git(root,'diff','--name-status','--no-renames','-z',from,'HEAD','--').split('\0'),result=[];
  for(let i=0;i<parts.length-1;i+=2)result.push({status:parts[i],path:parts[i+1]});
@@ -37,6 +61,8 @@ function changes(root,from){
 function selection(ctx,opts={}){
  const candidate=git(ctx.root,'rev-parse','HEAD').trim(),base=opts.base?git(ctx.root,'rev-parse',`${opts.base}^{commit}`).trim():candidate,mergeBase=git(ctx.root,'merge-base',base,candidate).trim();
  const rules=ctx.exclusions.split(/\r?\n/),ig=ignore().add(rules),changed=changes(ctx.root,mergeBase),selected=new Set(),reasons=[];
+ for(const file of dirty(ctx,Object.keys(ctx.policy.suites),candidate))if(!changed.some(x=>x.path===file))changed.push({status:'local',path:file});
+ changed.sort((a,b)=>a.path.localeCompare(b.path));
  for(const change of changed){const f=change.path,suites=Object.keys(ctx.policy.suites).filter(s=>belongs(f,[...ctx.policy.shared,...ctx.policy.suites[s].scope]));
   const excluded=!opts.all&&ig.ignores(f);let exclusion=null;
   if(excluded){for(let i=rules.length-1;i>=0;i--)if(rules[i]&& !rules[i].startsWith('#')&&ignore().add(rules[i]).ignores(f)){exclusion={rule:rules[i],location:`.testignore:${i+1}`};break;}}
@@ -63,6 +89,7 @@ function verify(evidence,opts={}){
  if(e.policy?.revision!==ctx.revision||e.policy?.sha256!==ctx.policyHash)reject('Approved policy identity mismatch');
  if(!e.selection?.suites?.length)reject('No required suites executed');
  if(!equal(e.inputs,snapshot(ctx,e.selection?.suites||[])))reject('Relevant input paths/modes/contents changed; rerun apxTest run --all');
+ try{if(!/^[a-f0-9]{40}$/.test(e.selection?.candidate||'')||!equal(e.inputs,committedSnapshot(ctx,e.selection.suites,e.selection.candidate)))reject('Recorded inputs do not match the recorded committed source');}catch{reject('Recorded committed source unavailable or invalid');}
  if(dirty(ctx,e.selection?.suites||[]).length)reject('Relevant staged, unstaged or untracked inputs prevent committed-source acceptance');
  if(!e.freshness||!equal(e.inputs,e.afterInputs))reject('Relevant inputs changed during execution');
  if(!e.artifacts?.['execution.log'])reject('Execution log digest missing');else try{if(hash(fs.readFileSync(path.join(path.dirname(evidence),'execution.log')))!==e.artifacts['execution.log'])reject('Execution log digest mismatch');}catch{reject('Execution log missing');}
@@ -89,4 +116,4 @@ function verify(evidence,opts={}){
 
  return {accepted:reasons.length===0,assurance,reasons,rerun:'apxTest run --all --out <external-output-directory>'};
 }
-module.exports={runnerSnapshot,hash,exec,git,read,equal,context,belongs,files,snapshot,dirty,selection,report,verify};
+module.exports={runnerSnapshot,hash,exec,git,read,equal,context,belongs,files,snapshot,committedSnapshot,dirty,selection,report,verify};

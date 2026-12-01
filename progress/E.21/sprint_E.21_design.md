@@ -47,3 +47,7 @@ UT-1: tests/unit/test_apxtest.sh:test_apxtest_contract invokes Node native tests
 IT-1: tests/integration/test_apxtest.sh:test_apxtest_real checks actual E.5-only/E.6-only/bulk CLI runs, JUnit inventory and assertions, both mutation failures/recovery, relevant/irrelevant source changes, cleanup and current hosted PR/manual/release receipts. Required infrastructure: prepared Oracle/APEX/utPLSQL and fresh GitHub-hosted jobs. No synthetic receipt accepted.
 
 All tests trace to PBI-089 and its checklist; six timestamped gates are mandatory. Initial red skeleton execution precedes implementation. Runtime timing is measured, not an acceptance threshold.
+
+## Resumed correction scope
+
+The [resumed correction record](sprint_E.21_corrections.md) supersedes previous completion claims for committed-input and independent database-definition checks. Earlier receipts remain version-scoped; renewed verification and closure are pending.

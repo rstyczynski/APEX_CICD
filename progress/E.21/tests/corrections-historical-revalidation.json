@@ -1,0 +1,69 @@
+{
+  "verified": "2026-12-01T19:23:36.502Z",
+  "receipts": [
+    {
+      "name": "e5_failure",
+      "run": 46684919254,
+      "proof": "Actual native assertion failure, nonzero propagation and failed required Testing"
+    },
+    {
+      "name": "e6_failure",
+      "run": 46684943096,
+      "proof": "Actual native assertion failure, nonzero propagation and failed required Testing"
+    },
+    {
+      "name": "integration",
+      "run": 46693666349,
+      "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "manual_bulk",
+      "run": 46693674913,
+      "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "e5_recovery",
+      "run": 46696225812,
+      "candidate": "1180d8f8a5127f12622583b4f4b57cad42e32225",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "e6_recovery",
+      "run": 46699193765,
+      "candidate": "725c3d08776c2392e86620740d0696d3499e47d9",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "manual_e5",
+      "run": 46696217244,
+      "candidate": "a38bf79117b3b617bdbf3c2e18e28746a5c7c6eb",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "manual_e6",
+      "run": 46696237638,
+      "candidate": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "release",
+      "run": 46700946640,
+      "candidate": "87b57229409b4234a54c61c39ce3c8eac4b5b709",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    },
+    {
+      "name": "equivalence",
+      "run": 46696444785,
+      "proof": "Actual CLI/action valid and four refusal decisions, including native unauthorized-workflow attestation"
+    },
+    {
+      "name": "e6_recovery_before_base_advance",
+      "run": 46696248039,
+      "candidate": "e5db79b5c1b1e0652250a6c456dc833fc87ed86e",
+      "proof": "Actual native execution, approved OIDC workflow certificate, complete native reports and shared verifier action"
+    }
+  ],
+  "scope": "Revalidation of actual immutable run/artifact records; not new Oracle execution and not authorization of another candidate"
+}

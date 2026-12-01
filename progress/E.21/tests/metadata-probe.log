@@ -1,0 +1,22 @@
+Error: ORA-31600: invalid input value SEGMENT_ATTRIBUTES for parameter NAME in function SET_TRANSFORM_PARAM
+ORA-06512: at line 8
+ORA-06512: at "SYS.DBMS_METADATA", line 8578
+ORA-06512: at "SYS.DBMS_SYS_ERROR", line 150
+ORA-06512: at "SYS.DBMS_METADATA_INT", line 8942
+ORA-06512: at "SYS.DBMS_METADATA_INT", line 10334
+ORA-06512: at "SYS.DBMS_METADATA", line 8573
+ORA-06512: at line 6
+Help: https://docs.oracle.com/error-help/db/ora-31600/
+    at Protocol._processMessage (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/node_modules/oracledb/lib/thin/protocol/protocol.js:204:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ThinConnectionImpl._execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/node_modules/oracledb/lib/thin/connection.js:218:7)
+    at async ThinConnectionImpl.execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/node_modules/oracledb/lib/thin/connection.js:1109:14)
+    at async Connection.execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/node_modules/oracledb/lib/connection.js:1002:16)
+    at async Connection.execute (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/node_modules/oracledb/lib/util.js:298:16)
+    at async definitions (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/definitions.cjs:19:11)
+    at async /private/tmp/e21-metadata-probe.cjs:2:526 {
+  offset: 0,
+  errorNum: 31600,
+  isRecoverable: false,
+  code: 'ORA-31600'
+}

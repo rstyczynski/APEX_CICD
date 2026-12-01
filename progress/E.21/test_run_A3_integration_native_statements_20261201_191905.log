@@ -1,0 +1,43 @@
+Command: bash tests/run.sh --integration --new-only progress/E.21/new_tests.manifest
+RUN integration:test_apxtest.sh:test_apxtest_real
+PASS e5 check: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 check-expression: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 column-grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 index: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 trigger: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 P-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 R-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_REQUESTS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS actual E5/E6 selective, bulk, mutations/recovery, dependency staleness and input race; /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/corrections-native-matrix
+/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5
+function exec(cmd,args,opts={}){const p=spawnSync(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:64*1024*1024,...opts});if(p.error||p.status!==0)throw Error(`${cmd} failed (${p.status}): ${(p.stderr||p.error?.message||p.stdout||'').slice(-1500)}`);return p.stdout;}
+                                                                                                                                                     ^
+
+Error: gh failed (1): error creating Sigstore verifier: no valid Sigstore verifiers could be initialized
+
+    at exec (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/core.cjs:5:156)
+    at authenticate (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.21/lib/auth.cjs:13:15)
+    at Object.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/tests/apxtest_hosted.cjs:25:2)
+    at Module._compile (node:internal/modules/cjs/loader:1944:14)
+    at Object..js (node:internal/modules/cjs/loader:2084:10)
+    at Module.load (node:internal/modules/cjs/loader:1666:32)
+    at Module._load (node:internal/modules/cjs/loader:1447:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:260:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.4.0
+FAIL test_apxtest_real
+Tests: 1; failed: 1
+
+Gate process exit: 1

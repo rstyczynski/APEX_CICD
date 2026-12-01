@@ -1,0 +1,9 @@
+Command: bash tests/run.sh --smoke --new-only progress/E.21/new_tests.manifest
+RUN smoke:test_apxtest.sh:test_apxtest_source
+apxTest run [--base REF --explain | --all | --suite PATH | --test PATH] [--out DIR]
+apxTest verify --evidence FILE [--enforce]
+Configure APXTEST_POLICY_COMMIT, APXTEST_ROOT, APXTEST_ADMIN_COMMAND, APXTEST_CONNECT; enforced verification also APXTEST_TRUST and APXTEST_EXPECTED_ORIGIN.
+PASS test_apxtest_source
+Tests: 1; failed: 0
+
+Gate process exit: 0

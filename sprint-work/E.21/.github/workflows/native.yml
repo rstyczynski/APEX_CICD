@@ -97,6 +97,7 @@ jobs:
         run: |
           bash "$GITHUB_WORKSPACE/platform/sql.sh" native init <<'SQL'
           project init -name apxtest -schemas E21_E5,E21_E6
+          project config set -name export.format.enable -value false
           SQL
           jq -e '.sqlcl.version == "25.4.1.0"' .dbtools/project.config.json
           jq '.sqlcl.connectionName = "native"' .dbtools/project.config.json > config.json
@@ -120,6 +121,8 @@ jobs:
           cp "$GITHUB_WORKSPACE/candidate/.testignore" "$GITHUB_WORKSPACE/candidate/toolchain.json" .
           git add .
           git commit -m 'feat: committed E5 and E6 APIs and native tests'
+      - name: Freeze independent committed-source baseline before deployment
+        run: node platform/native.cjs baseline fresh
       - name: Developer apxTest before native staging
         run: |
           APXTEST_ROOT="$RUNNER_TEMP/native" APXTEST_POLICY_REPO="$GITHUB_WORKSPACE" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/developer-apxTest"
@@ -170,6 +173,8 @@ jobs:
           SQL
       - name: Prepare source-bound fresh-install observations
         run: node platform/native.cjs manifest fresh result/apxtest-1.0.0.zip
+      - name: Challenge definitions against frozen independent source baseline
+        run: node test/definitions-real.cjs
       - name: Execute full apxTest against native fresh installation
         run: |
           APXTEST_PREPARED_JSON="$RUNNER_TEMP/prepared-fresh.json" node bin/apxTest.cjs run --all --out "$RUNNER_TEMP/fresh-apxTest"
@@ -187,6 +192,8 @@ jobs:
           SQL
           git add .
           git commit -m 'feat: additive retained-data upgrade'
+      - name: Freeze independent committed upgrade definitions before deployment
+        run: node platform/native.cjs baseline upgrade
       - name: Stage upgrade natively
         working-directory: ${{ runner.temp }}/native
         run: |
