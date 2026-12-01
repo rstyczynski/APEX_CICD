@@ -744,3 +744,27 @@ This item reuses the bounded backend and transaction experiments from PBI-061 th
 Native suite annotations and JUnit-compatible reporting follow the [utPLSQL annotation](https://www.utplsql.org/utPLSQL/latest/userguide/annotations.html), [execution](https://www.utplsql.org/utPLSQL/latest/userguide/running-unit-tests.html) and [reporter](https://www.utplsql.org/utPLSQL/latest/userguide/reporters.html) documentation. File comparison and exclusion syntax follow the [Git diff](https://git-scm.com/docs/git-diff) and [Git ignore](https://git-scm.com/docs/gitignore) documentation. Proposed-merge checks and merge enforcement use documented [GitHub PR events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) and [protected branch checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). These are vendor interfaces and established continuous-integration practices; there is no universal apxTest scope/evidence format or .testignore standard. The utility name, command contract, scope format, branch examples, mandatory full PR runs and evidence reuse rules are intentional project choices.
 
 The required verifier wrapper and optional developer-triggered hosted validation follow GitHub's documented [JavaScript action model](https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action) and [workflow dispatch event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch). These references identify supported vendor mechanisms, not a requirement for a new general-purpose orchestration layer.
+
+### PBI-090. Record the apxTest version in test evidence
+
+Save the version of apxTest used for each test run in its retained test evidence. This makes results traceable to the tool behavior that produced them, since apxTest's algorithms may change between versions. Keep the recorded version attributable to the actual executing tool so historical evidence remains interpretable after an upgrade.
+
+Test: Demonstrate that evidence from runs using two different apxTest versions retains the correct executing version for each run and remains distinguishable after an upgrade.
+
+Status: Proposed
+
+### PBI-091. Stop sprint finalization retries when the saved chat is unavailable
+
+Make sprint-finalize.sh stop retrying the same saved chat when the broker reports that the chat cannot be found or resumed. Report the failure clearly with an actionable recovery instruction and preserve existing logs and resume information so the operator can recover without losing evidence. Keep bounded retries for transient failures and do not silently start a replacement chat.
+
+Test: Demonstrate that an unavailable saved chat stops after the first definitive refusal with a nonzero exit, recovery guidance and preserved logs/resume information, while a transient failure can still retry and a valid chat resumes normally.
+
+Status: Proposed
+
+### PBI-092. Shorten sprint validation while preserving required coverage
+
+Catch source-identity and trust-boundary defects early, and provide focused checks during development so expensive qualification starts with a better-validated candidate. Avoid unnecessary full-regression reruns and environment rebuilds while preserving required acceptance coverage, isolation, cleanup and evidence freshness for the candidate being accepted. Make the reasons for selecting, repeating or reusing validation explicit, and measure feedback time and repeated setup against a comparable baseline without bypassing mandatory gates or native technology responsibilities.
+
+Test: Demonstrate earlier detection of representative source and trust-boundary defects and shorter validation on comparable workloads, with fewer unnecessary full runs or rebuilds, a requirement-to-evidence accounting of unchanged required coverage, and fresh affected validation after relevant changes.
+
+Status: Proposed
