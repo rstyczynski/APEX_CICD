@@ -1,0 +1,9 @@
+{
+  "phase": "restored",
+  "work": "/Users/rstyczynski/projects/APEX_CICD/progress/E.12/tests/legacy-regression/run-20261201T215713-88251/drift-demo.osn2bl1y",
+  "epoch": "2",
+  "state": "\nTARGET=E1_UAT APP=810005 EPOCH=2 PHASE=ready\nARTIFACT=266e9b9433a35a1c98aad92b98f24bee483ba6916edf4277a87d45dca3920b7a\nSOURCE=0cc6c6802e0ed9bd5286529a6e0216f35f811505\nCONFIG=37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0\nFINGERPRINT=SH256:2q+FrVac+xylUkMaJ5GOLnBPG7WoZyWEYsvHisx/Q6M=\n\n",
+  "before": "SH256:2q+FrVac+xylUkMaJ5GOLnBPG7WoZyWEYsvHisx/Q6M=",
+  "offset": "52000161087434271",
+  "changed": "SH256:Ud5nRAKBKzM9e629fWO4LzFHEqgSzG8a4Jue3ZQLu3Q="
+}

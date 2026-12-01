@@ -1,0 +1,51 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1696.215042ms)
+✔ reject scoped modified (1068.036667ms)
+✔ reject scoped staged (1153.998958ms)
+✔ reject scoped new (1070.133584ms)
+✔ reject scoped deleted (1087.854833ms)
+✔ reject scoped renamed (1072.53125ms)
+✔ reject scoped mode (1040.945583ms)
+✔ refuse report (1110.783667ms)
+✔ refuse partial (1190.771708ms)
+✔ refuse missing (1136.375375ms)
+✔ refuse disabled (1141.108167ms)
+✔ refuse failed (1164.985208ms)
+✔ refuse cleanup (1142.305208ms)
+✔ refuse dbmatch (1146.113083ms)
+✔ refuse freshness (1148.368833ms)
+✔ refuse reduced (1124.567541ms)
+✔ refuse cancelled (1105.62025ms)
+✔ native XML outcomes and zero inventory (0.447417ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1732.722708ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (1165.225333ms)
+✔ Git-ignore conflict with dependency refuses (1267.226625ms)
+✔ same CLI and action decision with mocked provider: valid (2006.5595ms)
+✔ same CLI and action decision with mocked provider: stale (2057.098333ms)
+✔ same CLI and action decision with mocked provider: tampered (2161.32375ms)
+✔ same CLI and action decision with mocked provider: incomplete (2116.28825ms)
+✔ same CLI and action decision with mocked provider: unauthorized (2136.078833ms)
+✔ renames report deletion and addition under immutable baseline (1375.945042ms)
+✔ direct committed comparison catches --assume-unchanged content (2536.055542ms)
+✔ direct committed comparison catches --assume-unchanged mode (2494.152ms)
+✔ direct committed comparison catches --assume-unchanged deletion (2433.064ms)
+✔ direct committed comparison catches --skip-worktree content (2486.27325ms)
+✔ direct committed comparison catches --skip-worktree mode (2506.160708ms)
+✔ direct committed comparison catches --skip-worktree deletion (2551.306583ms)
+✔ index-only change is rejected even after worktree restored (1532.769083ms)
+✔ recorded evidence must match its original committed inputs (1082.509083ms)
+✔ new scoped broken symlink participates in run, verify and action membership (2505.741292ms)
+✔ committed broken symlink hashes link bytes and detects hidden retargeting (2067.899917ms)
+✔ native complete DDL and dependent grants affect definition identity (1.332292ms)
+✔ unsupported production object refuses instead of disappearing (0.257417ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57901.737875

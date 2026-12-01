@@ -1,0 +1,5 @@
+bootstrap: Configure APXTEST_ADMIN_COMMAND as SQL client argv JSON
+Cleanup failed: ORA-01017: invalid credential or not authorized; logon denied
+Help: https://docs.oracle.com/error-help/db/ora-01017/
+
+Evidence: /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json

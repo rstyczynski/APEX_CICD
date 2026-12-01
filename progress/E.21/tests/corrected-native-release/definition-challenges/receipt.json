@@ -1,0 +1,147 @@
+{
+  "source": "c461eb7c5ce15958906476f00e7788fa291de7a1",
+  "kind": "real packaged-target Oracle DDL challenges",
+  "receipts": [
+    {
+      "suite": "e5",
+      "name": "check",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "check-expression",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "default",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "grant",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "column-grant",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "index",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "trigger",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "default",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "grant",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "C-HELLO_ENTRIES",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "C-HELLO_ENTRIES",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "P-HELLO_ENTRIES",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e5",
+      "name": "P-PRESERVED",
+      "expected": "04dd6e2d2ba7da420628819e651e9d096172bb204bfa56c4596697f40e8cea6f",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "C-COUNTRY_PERMISSIONS",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "C-COUNTRY_PERMISSIONS",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "P-COUNTRY_PERMISSIONS",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "P-GREETING_AUDIT",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "R-GREETING_AUDIT",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "P-GREETING_REQUESTS",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    },
+    {
+      "suite": "e6",
+      "name": "P-PRESERVED",
+      "expected": "53daf781c31a8f9324e602939e41b391f9f728450d3f109ba725f622e569a314",
+      "rejected": true,
+      "unchangedPackagesAndColumnTypes": true
+    }
+  ],
+  "finished": "2026-12-01T20:15:07.697Z"
+}

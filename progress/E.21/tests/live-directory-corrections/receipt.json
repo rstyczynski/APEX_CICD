@@ -1,0 +1,135 @@
+{
+  "source": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "demonstrated": "2026-12-01T22:07:49.820Z",
+  "receipts": [
+    {
+      "name": "live-bulk-run",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk"
+      ]
+    },
+    {
+      "name": "clean-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "broken-symlink-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/must-not-exist-broken-link"
+      ]
+    },
+    {
+      "name": "broken-symlink-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "broken-symlink-restored-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "assume-unchanged-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/must-not-exist-assume-unchanged"
+      ]
+    },
+    {
+      "name": "assume-unchanged-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "skip-worktree-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/must-not-exist-skip-worktree"
+      ]
+    },
+    {
+      "name": "skip-worktree-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "readme-commit-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "committed-directory-link-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/must-not-exist-directory-link"
+      ]
+    },
+    {
+      "name": "committed-directory-link-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-directory-corrections/bulk/evidence.json"
+      ]
+    }
+  ],
+  "noAutomaticGitWrites": true,
+  "sourceRefusalsBeforeDatabaseExecution": true,
+  "nativeTests": 15,
+  "kind": "actual live CLI execution and verification against final-source Oracle fixtures"
+}

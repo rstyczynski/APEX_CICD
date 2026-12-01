@@ -1,0 +1,49 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (112.478094ms)
+✔ reject scoped modified (68.097835ms)
+✔ reject scoped staged (72.60742ms)
+✔ reject scoped new (68.942157ms)
+✔ reject scoped deleted (67.7323ms)
+✔ reject scoped renamed (67.768909ms)
+✔ reject scoped mode (69.442138ms)
+✔ refuse report (69.049672ms)
+✔ refuse partial (69.084526ms)
+✔ refuse missing (69.222297ms)
+✔ refuse disabled (68.33177ms)
+✔ refuse failed (68.769998ms)
+✔ refuse cleanup (67.934492ms)
+✔ refuse dbmatch (70.228833ms)
+✔ refuse freshness (68.944112ms)
+✔ refuse reduced (67.717361ms)
+✔ refuse cancelled (69.215447ms)
+✔ native XML outcomes and zero inventory (0.756044ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (115.507366ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (71.795837ms)
+✔ Git-ignore conflict with dependency refuses (81.034684ms)
+✔ same CLI and action decision with mocked provider: valid (186.592616ms)
+✔ same CLI and action decision with mocked provider: stale (194.390863ms)
+✔ same CLI and action decision with mocked provider: tampered (190.113185ms)
+✔ same CLI and action decision with mocked provider: incomplete (192.478605ms)
+✔ same CLI and action decision with mocked provider: unauthorized (191.081083ms)
+✔ renames report deletion and addition under immutable baseline (84.068697ms)
+✔ direct committed comparison catches --assume-unchanged content (198.571345ms)
+✔ direct committed comparison catches --assume-unchanged mode (201.599885ms)
+✔ direct committed comparison catches --assume-unchanged deletion (200.429789ms)
+✔ direct committed comparison catches --skip-worktree content (198.267753ms)
+✔ direct committed comparison catches --skip-worktree mode (192.624101ms)
+✔ direct committed comparison catches --skip-worktree deletion (191.758672ms)
+✔ index-only change is rejected even after worktree restored (99.071344ms)
+✔ recorded evidence must match its original committed inputs (70.428986ms)
+✔ native complete DDL and dependent grants affect definition identity (1.966101ms)
+✔ unsupported production object refuses instead of disappearing (0.633966ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3973.481619

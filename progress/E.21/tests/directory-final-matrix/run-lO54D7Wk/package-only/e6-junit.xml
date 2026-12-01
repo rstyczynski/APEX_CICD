@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<testsuites tests="7" disabled="0" errors="0" failures="0" name="" time=".070784" >
+<testsuite tests="7" id="1" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".070431" >
+<testsuite tests="7" id="2" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".070156" >
+<testsuite tests="7" id="3" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".069948" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".03822" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".007547" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".004225" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".004184" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".004696" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".004519" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".006044" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

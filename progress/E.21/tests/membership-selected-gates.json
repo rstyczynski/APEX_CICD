@@ -1,0 +1,42 @@
+{
+  "productSource": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "gates": {
+    "A1_smoke": {
+      "log": "test_run_A1_smoke_membership_final_20261201_204926.log",
+      "exit": 0,
+      "entries": 1,
+      "failed": 0
+    },
+    "A2_unit": {
+      "log": "test_run_A2_unit_membership_final_20261201_204927.log",
+      "exit": 0,
+      "entries": 1,
+      "failed": 0
+    },
+    "A3_integration": {
+      "log": "test_run_A3_integration_membership_final_20261201_205306.log",
+      "exit": 0,
+      "entries": 1,
+      "failed": 0
+    },
+    "B1_smoke": {
+      "log": "test_run_B1_smoke_membership_final_20261201_205616.log",
+      "exit": 0,
+      "entries": 20,
+      "failed": 0
+    },
+    "B2_unit": {
+      "log": "test_run_B2_unit_membership_final_20261201_205621.log",
+      "exit": 0,
+      "entries": 22,
+      "failed": 0
+    },
+    "B3_integration": {
+      "log": "test_run_B3_integration_membership_final_20261201_205712.log",
+      "exit": 0,
+      "entries": 30,
+      "failed": 0
+    }
+  },
+  "sourceFreeze": "Executable source unchanged throughout the final successful full B3; initial sandboxed A3 native Sigstore initialization failure retained and retried unchanged with managed cache access."
+}

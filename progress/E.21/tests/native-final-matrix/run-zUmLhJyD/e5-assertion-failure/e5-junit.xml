@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<testsuites tests="6" disabled="0" errors="0" failures="1" name="" time=".059149" >
+<testsuite tests="6" id="1" package="e5"  disabled="0" errors="0" failures="1" name="e5" time=".058867" >
+<testsuite tests="6" id="2" package="e5.entries"  disabled="0" errors="0" failures="1" name="entries" time=".058653" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="1" name="Hello entry API" time=".055533" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".047409"  status="Failure">
+<failure>
+<![CDATA[
+Actual: '  E5 fixture 2026-11-25  ' (varchar2) was expected to equal: 'E5 fixture 2026-11-25' (varchar2)
+at "E21_13110AB5C6E5.TEST_HELLO_ENTRY_API.TRIMS_TEXT", line 9 ut.expect(l_text).to_equal('E5 fixture 2026-11-25');
+]]>
+</failure>
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".003237" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".001847" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".001375" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".001096" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".002911" >
+<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".002733" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

@@ -1,0 +1,20 @@
+browser	Capture actual public UI and test offline gallery navigation	﻿2026-12-01T20:59:45.3681340Z ##[group]Run node capture-ui.mjs
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T20:59:45.3681550Z ^[[36;1mnode capture-ui.mjs^[[0m
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T20:59:45.3716106Z shell: /usr/bin/bash -e {0}
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T20:59:45.3716250Z env:
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T20:59:45.3716358Z   E21_RUN_ID: 46740939394
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T20:59:45.3716484Z ##[endgroup]
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0340976Z node:internal/modules/run_main:107
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0341772Z     triggerUncaughtException(
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0342112Z     ^
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0342237Z 
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0342436Z page.goto: Timeout 60000ms exceeded.
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0342707Z Call log:
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0343002Z   - navigating to "https://github.com/rstyczynski/APEX_CICD_E.21/pull/6", waiting until "networkidle"
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0343412Z 
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0343700Z     at /home/runner/work/APEX_CICD_E.21_regression/APEX_CICD_E.21_regression/capture-ui.mjs:11:14 {
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0344106Z   name: 'TimeoutError'
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0344271Z }
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0344331Z 
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0344383Z Node.js v24.22.3
+browser	Capture actual public UI and test offline gallery navigation	2026-12-01T21:00:51.0446497Z ##[error]Process completed with exit code 1.

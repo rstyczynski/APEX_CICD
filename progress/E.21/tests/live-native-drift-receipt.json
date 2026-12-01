@@ -1,0 +1,12 @@
+{
+  "source": "f5e55c2171ed8fda5d03305aa325bb3d2410596d",
+  "nativeProjectCommit": "cff908376f9c00d33ca243e48d58335fdfa90efe",
+  "archiveSha256": "bb726c5ab3016e09573173413e0cb88847a988451db9d2cdca7438d91574ab67",
+  "sqlcl": "25.4.1.022.0618",
+  "independentCleanInstallMatched": true,
+  "disabledCheckRefusedByCLI": true,
+  "cliExit": 1,
+  "restored": true,
+  "scope": "Actual E5-only native packaged demonstration; full two-suite release qualification is separate",
+  "demonstrated": "2026-12-01T19:44:24.055Z"
+}

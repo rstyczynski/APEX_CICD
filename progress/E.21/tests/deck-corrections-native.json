@@ -1,0 +1,22 @@
+{
+  "observed": "2026-12-01T20:37:29.982895+00:00",
+  "target": "Microsoft PowerPoint on macOS, supported CUA native app",
+  "draftSha256": "f056fffe2f67d36e83549d4bfd1ff054e0fb81080d601bab089eeb220a159d3d",
+  "validationSha256": "f056fffe2f67d36e83549d4bfd1ff054e0fb81080d601bab089eeb220a159d3d",
+  "slides": 43,
+  "repairPrompt": false,
+  "nativeSlidesReviewed": [
+    36,
+    37
+  ],
+  "closedWithoutSave": true,
+  "draftPendingLabels": [
+    "full regression",
+    "sprint closure"
+  ],
+  "captures": [
+    "21-powerpoint-corrected-native-evidence.png",
+    "22-powerpoint-independent-reference.png"
+  ],
+  "claimBoundary": "Representative native views; all-slide export and visual review separately attributed. Final artifact still pending all results."
+}

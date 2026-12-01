@@ -1,0 +1,9 @@
+{
+  "snapshot": "20261201T211201651768Z_01a232ff-eff1-7343-beb4-69bb1c36517d",
+  "repair": "Removed1 accidental generated image preview (2 invalid href/src references) for a literal renderer-code example; actual escaped tool text and all conversation messages/timestamps are unchanged. Structured sources and their history are unchanged.",
+  "removedGeneratedTags": 1,
+  "beforeHtmlSha256": "ae004ded509940652d1d79c076ced63d9a91a36f6c9c25e0e298d781bf7be44a",
+  "afterHtmlSha256": "4f1025d0edb74df704aaf013516494312accddc99c31ab84f78e1f1d69e4b8f2",
+  "sourceJsonlSha256": "f134ebf2052a2da21a2d1bc918952c21a0175e20d483a5bfaabd4b9e19cc92d1",
+  "actualImageAssets": 29
+}

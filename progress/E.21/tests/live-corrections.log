@@ -1,0 +1,10 @@
+clean-accept: ACCEPT: local developer feedback
+assume-unchanged-run-refused: REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e6/schema.sql
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>
+assume-unchanged-verify-refused: REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all; Relevant staged, unstaged or untracked inputs prevent committed-source acceptance
+Rerun: apxTest run --all --out <external-output-directory>
+skip-worktree-run-refused: REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e6/schema.sql
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>
+skip-worktree-verify-refused: REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all; Relevant staged, unstaged or untracked inputs prevent committed-source acceptance
+Rerun: apxTest run --all --out <external-output-directory>
+readme-commit-accept: ACCEPT: local developer feedback

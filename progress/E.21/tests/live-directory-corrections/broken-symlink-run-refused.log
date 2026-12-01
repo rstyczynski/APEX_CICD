@@ -1,0 +1,2 @@
+REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e6/new-broken.sql
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>

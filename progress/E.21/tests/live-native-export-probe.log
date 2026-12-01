@@ -1,0 +1,81 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+------------------------
+PROJECT DETAILS
+------------------------
+Project name:    probe 
+Schema(s):       E21_FMT_1B4596 
+Directory:       /private/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-format-7LGube 
+Connection name:  
+Project root:     e21-format-7LGube
+[0;32mYour project has been successfully created[0m
+[0;32mProcess completed successfully[0m
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+*** TABLES ***
+[0;32m-------------------------------
+PACKAGE_BODY                  1
+PACKAGE_SPEC                  1
+TABLE                         1
+-------------------------------[0m
+Exported 3 objects
+Elapsed 3 sec
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+
+Stage is Comparing:
+[0;33mOld Branch	refs/heads/baseline[0m
+[0;32mNew Branch	refs/heads/release[0m
+
+[0;37m[0m
+[0;37m[0m
+[0;32mStage processing completed, please review and commit your changes to repository[0m
+[0;37m[0m
+[0;33m Untracked files:[0m
+[0;31m	dist[0m
+[0;31m	private/connections[0m
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+-------- Results Summary ----------
+[0;31mErrors:     1[0m
+[0;33mWarnings:   0[0m
+[0;32mInfo:       14[0m
+---------------------------------
+
+[0;32mProcess completed successfully[0m
+[0;32mYour artifact has been generated probe-1.0.0.zip[0m
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-01T20:44:17.667179 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: release/e21_fmt_1b4596/package_specs/hello_entry_api.sql::1796154250446::E21_FMT_1B4596
+Package E21_FMT_1B4596.HELLO_ENTRY_API compiled
+Running Changeset: release/e21_fmt_1b4596/tables/hello_entries.sql::1796154250474::E21_FMT_1B4596
+Table "E21_FMT_1B4596"."HELLO_ENTRIES" created.
+
+
+Table "E21_FMT_1B4596"."HELLO_ENTRIES" altered.
+
+
+Table "E21_FMT_1B4596"."HELLO_ENTRIES" altered.
+
+
+Table "E21_FMT_1B4596"."HELLO_ENTRIES" altered.
+Running Changeset: release/e21_fmt_1b4596/package_bodies/hello_entry_api.sql::1796154250419::E21_FMT_1B4596
+Package Body E21_FMT_1B4596.HELLO_ENTRY_API compiled
+
+UPDATE SUMMARY
+Run:                          3
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:            3
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796154257590.log
+
+Operation completed successfully.
+
+

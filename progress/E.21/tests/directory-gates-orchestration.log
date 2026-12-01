@@ -1,0 +1,6 @@
+A1_smoke_directory_final: exit 0; log progress/E.21/test_run_A1_smoke_directory_final_20261201_214945.log; 0 historical generated outputs retained/restored
+A2_unit_directory_final: exit 0; log progress/E.21/test_run_A2_unit_directory_final_20261201_214945.log; 0 historical generated outputs retained/restored
+A3_integration_directory_final: exit 0; log progress/E.21/test_run_A3_integration_directory_final_20261201_215023.log; 0 historical generated outputs retained/restored
+B1_smoke_directory_final: exit 0; log progress/E.21/test_run_B1_smoke_directory_final_20261201_215340.log; 0 historical generated outputs retained/restored
+B2_unit_directory_final: exit 0; log progress/E.21/test_run_B2_unit_directory_final_20261201_215346.log; 2 historical generated outputs retained/restored
+B3_integration_directory_final: exit 0; log progress/E.21/test_run_B3_integration_directory_final_20261201_215442.log; 219 historical generated outputs retained/restored

@@ -1,0 +1,4 @@
+A3_integration_membership_final: exit 0; log progress/E.21/test_run_A3_integration_membership_final_20261201_205306.log; 0 historical generated outputs retained/restored
+B1_smoke_membership_final: exit 0; log progress/E.21/test_run_B1_smoke_membership_final_20261201_205616.log; 0 historical generated outputs retained/restored
+B2_unit_membership_final: exit 0; log progress/E.21/test_run_B2_unit_membership_final_20261201_205621.log; 2 historical generated outputs retained/restored
+B3_integration_membership_final: exit 0; log progress/E.21/test_run_B3_integration_membership_final_20261201_205712.log; 220 historical generated outputs retained/restored

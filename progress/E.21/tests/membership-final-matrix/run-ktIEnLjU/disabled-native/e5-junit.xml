@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<testsuites tests="6" disabled="1" errors="0" failures="0" name="" time=".02271" >
+<testsuite tests="6" id="1" package="e5"  disabled="1" errors="0" failures="0" name="e5" time=".022393" >
+<testsuite tests="6" id="2" package="e5.entries"  disabled="1" errors="0" failures="0" name="entries" time=".022085" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="1" errors="0" failures="0" name="Hello entry API" time=".018676" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="0" name="Trims valid text" time="0"  status="Disabled">
+<skipped/>
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".008492" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".004354" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".00285" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".002053" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".003159" >
+<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".002975" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

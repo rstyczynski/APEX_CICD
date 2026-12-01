@@ -1,0 +1,70 @@
+{
+  "source": "f5e55c2171ed8fda5d03305aa325bb3d2410596d",
+  "demonstrated": "2026-12-01T19:42:10.412Z",
+  "receipts": [
+    {
+      "name": "clean-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/native-final-matrix/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "assume-unchanged-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-corrections/must-not-exist-assume-unchanged"
+      ]
+    },
+    {
+      "name": "assume-unchanged-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/native-final-matrix/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "skip-worktree-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-corrections/must-not-exist-skip-worktree"
+      ]
+    },
+    {
+      "name": "skip-worktree-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/native-final-matrix/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "readme-commit-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/native-final-matrix/bulk/evidence.json"
+      ]
+    }
+  ],
+  "noAutomaticGitOrDatabaseWrites": true,
+  "kind": "actual live CLI operation against genuine current Oracle bulk evidence"
+}

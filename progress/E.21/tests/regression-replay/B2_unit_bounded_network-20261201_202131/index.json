@@ -1,0 +1,14 @@
+[
+  {
+    "original": "progress/E.5/tests/utplsql-full.log",
+    "retained": "tests/regression-replay/B2_unit_bounded_network-20261201_202131/progress/E.5/tests/utplsql-full.log",
+    "sha256": "4d3af3ace8c4cb8ff343ec9173288f3e1ab13f189631137977c8bc98bbb83f36",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.6/tests/unit.log",
+    "retained": "tests/regression-replay/B2_unit_bounded_network-20261201_202131/progress/E.6/tests/unit.log",
+    "sha256": "104cc3536004c40f0faca046b1b26fbba04203e2676d65dd68959cf124b9a05f",
+    "restored_previous": true
+  }
+]

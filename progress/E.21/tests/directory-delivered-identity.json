@@ -1,0 +1,16 @@
+{
+  "verified": "2026-12-01T22:26:46.908266+00:00",
+  "source": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "testedCandidate": "5bc61d27fbcd86c56b000db6ed609a5441b6d026",
+  "main": "a58e1224283401fb14bc106c6a58daa93994ea76",
+  "develop": "f15c4b44c2a4f92e4b43697e7e82db681c3a0fcb",
+  "allFourTreesEqual": true,
+  "trees": {
+    "e79a355e42352f3b9a98b3a161ba5ebd96b4388b": "bcb6c5f8ee444799f4de0ccc4c0e450b6999e5c5",
+    "5bc61d27fbcd86c56b000db6ed609a5441b6d026": "bcb6c5f8ee444799f4de0ccc4c0e450b6999e5c5",
+    "a58e1224283401fb14bc106c6a58daa93994ea76": "bcb6c5f8ee444799f4de0ccc4c0e450b6999e5c5",
+    "origin/develop": "bcb6c5f8ee444799f4de0ccc4c0e450b6999e5c5"
+  },
+  "ordinaryMerge": true,
+  "mirrorAudit": "directory-mirror-audit.json"
+}

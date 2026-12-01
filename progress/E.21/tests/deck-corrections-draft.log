@@ -1,0 +1,293 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: .local-apex/e21-deck-corrections/candidate.pptx.inspect.ndjson
+file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:582
+  const error = new Error(`${message}${details ? `\n${details.slice(0, 8000)}` : ""}`, {
+                ^
+
+Error: presentation-layout validator did not pass
+{
+  "finding_count": 1,
+  "findings": [
+    {
+      "actual": 43,
+      "expected": 40,
+      "kind": "original_slide_count_changed"
+    }
+  ],
+  "font_policy": {
+    "chart_workbook_text_uses": {},
+    "checked_text_script_count": 341,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Arial",
+      "Courier"
+    ],
+    "observed_font_use_counts": {
+      "Arial": 284,
+      "Courier": 57
+    },
+    "passed": true,
+    "performed": true,
+    "primary_font_families": [
+      "Arial",
+      "Courier"
+    ],
+    "size_grid": {
+      "increment_pt": 0.5,
+      "nonconforming_uses": 0,
+      "passed": true,
+      "preserved_source_uses": 0
+    }
+  },
+  "semantic_headings_checked_by_slide": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "29": 1,
+    "30": 1,
+    "31": 1,
+    "32": 1,
+    "33": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "37": 1,
+    "38": 1,
+    "39": 1,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": 1
+  },
+  "slide_count": 43,
+  "slide_size_in": [
+    13.3333,
+    7.5
+  ],
+  "speaker_notes_slides_checked": 43,
+  "subtitle_rules": {
+    "checked_slides": 43,
+    "matched_rules": [],
+    "passed": true,
+    "performed": true,
+    "template_sha256": null
+  },
+  "warning_count": 0,
+  "warnings": []
+}
+    at processFailure (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:582:17)
+    at executeValidator (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:609:11)
+    at finalizePresentation (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:1111:24)
+    at async file:///Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-deck-corrections/update.mjs:27:1 {
+  code: 'PRESENTATION_VALIDATION_FAILED',
+  validator: 'presentation-layout',
+  exitCode: 1,
+  signal: null,
+  stdout: '{\n' +
+    '  "finding_count": 1,\n' +
+    '  "findings": [\n' +
+    '    {\n' +
+    '      "actual": 43,\n' +
+    '      "expected": 40,\n' +
+    '      "kind": "original_slide_count_changed"\n' +
+    '    }\n' +
+    '  ],\n' +
+    '  "font_policy": {\n' +
+    '    "chart_workbook_text_uses": {},\n' +
+    '    "checked_text_script_count": 341,\n' +
+    '    "native_font_rendering_verified": false,\n' +
+    '    "observed_font_families": [\n' +
+    '      "Arial",\n' +
+    '      "Courier"\n' +
+    '    ],\n' +
+    '    "observed_font_use_counts": {\n' +
+    '      "Arial": 284,\n' +
+    '      "Courier": 57\n' +
+    '    },\n' +
+    '    "passed": true,\n' +
+    '    "performed": true,\n' +
+    '    "primary_font_families": [\n' +
+    '      "Arial",\n' +
+    '      "Courier"\n' +
+    '    ],\n' +
+    '    "size_grid": {\n' +
+    '      "increment_pt": 0.5,\n' +
+    '      "nonconforming_uses": 0,\n' +
+    '      "passed": true,\n' +
+    '      "preserved_source_uses": 0\n' +
+    '    }\n' +
+    '  },\n' +
+    '  "semantic_headings_checked_by_slide": {\n' +
+    '    "1": 1,\n' +
+    '    "2": 1,\n' +
+    '    "3": 1,\n' +
+    '    "4": 1,\n' +
+    '    "5": 1,\n' +
+    '    "6": 1,\n' +
+    '    "7": 1,\n' +
+    '    "8": 1,\n' +
+    '    "9": 1,\n' +
+    '    "10": 1,\n' +
+    '    "11": 1,\n' +
+    '    "12": 1,\n' +
+    '    "13": 1,\n' +
+    '    "14": 1,\n' +
+    '    "15": 1,\n' +
+    '    "16": 1,\n' +
+    '    "17": 1,\n' +
+    '    "18": 1,\n' +
+    '    "19": 1,\n' +
+    '    "20": 1,\n' +
+    '    "21": 1,\n' +
+    '    "22": 1,\n' +
+    '    "23": 1,\n' +
+    '    "24": 1,\n' +
+    '    "25": 1,\n' +
+    '    "26": 1,\n' +
+    '    "27": 1,\n' +
+    '    "28": 1,\n' +
+    '    "29": 1,\n' +
+    '    "30": 1,\n' +
+    '    "31": 1,\n' +
+    '    "32": 1,\n' +
+    '    "33": 1,\n' +
+    '    "34": 1,\n' +
+    '    "35": 1,\n' +
+    '    "36": 1,\n' +
+    '    "37": 1,\n' +
+    '    "38": 1,\n' +
+    '    "39": 1,\n' +
+    '    "40": 1,\n' +
+    '    "41": 1,\n' +
+    '    "42": 1,\n' +
+    '    "43": 1\n' +
+    '  },\n' +
+    '  "slide_count": 43,\n' +
+    '  "slide_size_in": [\n' +
+    '    13.3333,\n' +
+    '    7.5\n' +
+    '  ],\n' +
+    '  "speaker_notes_slides_checked": 43,\n' +
+    '  "subtitle_rules": {\n' +
+    '    "checked_slides": 43,\n' +
+    '    "matched_rules": [],\n' +
+    '    "passed": true,\n' +
+    '    "performed": true,\n' +
+    '    "template_sha256": null\n' +
+    '  },\n' +
+    '  "warning_count": 0,\n' +
+    '  "warnings": []\n' +
+    '}\n',
+  stderr: '',
+  report: {
+    finding_count: 1,
+    findings: [
+      {
+        actual: 43,
+        expected: 40,
+        kind: 'original_slide_count_changed'
+      }
+    ],
+    font_policy: {
+      chart_workbook_text_uses: {},
+      checked_text_script_count: 341,
+      native_font_rendering_verified: false,
+      observed_font_families: [ 'Arial', 'Courier' ],
+      observed_font_use_counts: { Arial: 284, Courier: 57 },
+      passed: true,
+      performed: true,
+      primary_font_families: [ 'Arial', 'Courier' ],
+      size_grid: {
+        increment_pt: 0.5,
+        nonconforming_uses: 0,
+        passed: true,
+        preserved_source_uses: 0
+      }
+    },
+    semantic_headings_checked_by_slide: {
+      '1': 1,
+      '2': 1,
+      '3': 1,
+      '4': 1,
+      '5': 1,
+      '6': 1,
+      '7': 1,
+      '8': 1,
+      '9': 1,
+      '10': 1,
+      '11': 1,
+      '12': 1,
+      '13': 1,
+      '14': 1,
+      '15': 1,
+      '16': 1,
+      '17': 1,
+      '18': 1,
+      '19': 1,
+      '20': 1,
+      '21': 1,
+      '22': 1,
+      '23': 1,
+      '24': 1,
+      '25': 1,
+      '26': 1,
+      '27': 1,
+      '28': 1,
+      '29': 1,
+      '30': 1,
+      '31': 1,
+      '32': 1,
+      '33': 1,
+      '34': 1,
+      '35': 1,
+      '36': 1,
+      '37': 1,
+      '38': 1,
+      '39': 1,
+      '40': 1,
+      '41': 1,
+      '42': 1,
+      '43': 1
+    },
+    slide_count: 43,
+    slide_size_in: [ 13.3333, 7.5 ],
+    speaker_notes_slides_checked: 43,
+    subtitle_rules: {
+      checked_slides: 43,
+      matched_rules: [],
+      passed: true,
+      performed: true,
+      template_sha256: null
+    },
+    warning_count: 0,
+    warnings: []
+  },
+  [cause]: undefined
+}
+
+Node.js v24.22.3

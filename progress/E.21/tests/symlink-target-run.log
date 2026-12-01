@@ -1,0 +1,4 @@
+fixture install: SQL fixture symlink refused
+E21_8C29895215E5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/symlink-target-probe/evidence.json

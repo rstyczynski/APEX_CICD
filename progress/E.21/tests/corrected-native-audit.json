@@ -1,0 +1,69 @@
+{
+  "run": 46732821126,
+  "controller": "8675859a5533618a9f1d1515babf9c467043e379",
+  "candidate": "c461eb7c5ce15958906476f00e7788fa291de7a1",
+  "phases": {
+    "fresh": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "independentBaselineSha256": "d5a3b262001aaea838533d4ca57fd46327549e5655888dcc1ef2b797fcc9f763",
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      }
+    },
+    "upgrade": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "independentBaselineSha256": "dc0f712c5522039ea6e3b8d6d6272333ca27eb7f3693cf102540b0a4bd677b4e",
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      }
+    },
+    "repeat": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "independentBaselineSha256": "dc0f712c5522039ea6e3b8d6d6272333ca27eb7f3693cf102540b0a4bd677b4e",
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      }
+    }
+  },
+  "independentBaselines": {
+    "fresh": {
+      "fileSha256": "d5a3b262001aaea838533d4ca57fd46327549e5655888dcc1ef2b797fcc9f763",
+      "references": {
+        "e5": "E21_B195CC439BDE5",
+        "e6": "E21_BB873B47608E6"
+      },
+      "authorMatchesIndependentReference": true
+    },
+    "upgrade": {
+      "fileSha256": "dc0f712c5522039ea6e3b8d6d6272333ca27eb7f3693cf102540b0a4bd677b4e",
+      "references": {
+        "e5": "E21_B947F062B3EE5",
+        "e6": "E21_B58132641D3E6"
+      },
+      "authorMatchesIndependentReference": true
+    }
+  },
+  "verified": "2026-12-01T20:39:01.253803+00:00",
+  "claimBoundary": "Audit of actual downloaded native receipts, not an additional Oracle execution. Retained-row and cleanup commands remain in native logs."
+}

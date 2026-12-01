@@ -1,0 +1,15 @@
+{
+  "kind": "Actual disposable-Git probe; no new Oracle run",
+  "revision": "8675859a5533618a9f1d1515babf9c467043e379",
+  "untracked": "fixtures/e6/new-broken.sql",
+  "lstatIsSymlink": true,
+  "snapshotContainsNewPath": false,
+  "dirty": [],
+  "result": {
+    "accepted": true,
+    "assurance": "local developer feedback",
+    "reasons": [],
+    "rerun": "apxTest run --all --out <external-output-directory>"
+  }
+}
+REPRODUCED: new scoped broken symlink incorrectly accepts earlier evidence

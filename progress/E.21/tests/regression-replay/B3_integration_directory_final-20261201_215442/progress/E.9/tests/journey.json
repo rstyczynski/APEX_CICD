@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "base": "bf0b609e9bc4336fd5850122422a95d338dd4afd",
+    "head": "bde8a4fdf26892ce6494760e007056f0f773af28",
+    "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+  },
+  "receipt": {
+    "candidate": {
+      "base": "bf0b609e9bc4336fd5850122422a95d338dd4afd",
+      "head": "bde8a4fdf26892ce6494760e007056f0f773af28",
+      "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+    },
+    "report": "eab49e2f006faae70461d190c3386a7b604cb5b758b0cdf39693b59b4bd0fced",
+    "submitter": "developer"
+  },
+  "decision": {
+    "allowed": true,
+    "bypass": null,
+    "candidate": {
+      "base": "bf0b609e9bc4336fd5850122422a95d338dd4afd",
+      "head": "bde8a4fdf26892ce6494760e007056f0f773af28",
+      "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+    }
+  },
+  "merge": "3e9e196a7f098ab04bba83341dff532986f48672",
+  "diff": "diff --git a/greeting.py b/greeting.py\nindex 34c5777..13cbcee 100644\n--- a/greeting.py\n+++ b/greeting.py\n@@ -1,2 +1,2 @@\n def greet(name):\n-    return \"Hello \" + name\n+    return \"Hello \" + name.strip()\ndiff --git a/test_greeting.py b/test_greeting.py\nnew file mode 100644\nindex 0000000..a71ec1e\n--- /dev/null\n+++ b/test_greeting.py\n@@ -0,0 +1,2 @@\n+from greeting import greet\n+assert greet(\" World \")==\"Hello World\"",
+  "scope": "local trusted controller; no GitHub enforcement",
+  "assertion": "PASS"
+}

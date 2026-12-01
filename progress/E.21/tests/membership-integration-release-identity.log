@@ -1,0 +1,3 @@
+original-integration-accept: ACCEPT: authenticated GitHub-hosted workflow evidence
+current-release-refuses-integration: REJECT: Authenticity: Expected origin mismatch: run
+Rerun: apxTest run --all --out <external-output-directory>

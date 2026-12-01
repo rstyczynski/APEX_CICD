@@ -1,0 +1,10 @@
+{
+  "complete": false,
+  "nativeRun": 46745491877,
+  "integrationRun": 46740939394,
+  "releaseRun": 46745491877,
+  "productSource": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "candidate": "d6db4fad3de56e0a9b0eee2891dbb738e5a77983",
+  "predecessorNativeRun": 46732821126,
+  "reasonPending": "Final-source complete B3, fresh PR7 release/migration qualification, ordinary protected release merge and develop sync, final material audit and closure remain pending."
+}

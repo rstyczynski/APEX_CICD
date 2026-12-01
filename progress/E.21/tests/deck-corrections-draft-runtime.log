@@ -1,0 +1,43 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: .local-apex/e21-deck-corrections/candidate.pptx.inspect.ndjson
+file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:582
+  const error = new Error(`${message}${details ? `\n${details.slice(0, 8000)}` : ""}`, {
+                ^
+
+Error: Exact staged presentation failed first-party Artifact Tool import
+file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:19
+    throw new Error(`${envName} is not a directory: ${nodeModules}`);
+          ^
+
+Error: RUNTIME_NODE_MODULES is not a directory: /Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node_modules
+    at runtimeNodeModules (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:19:11)
+    at async runtimeRequire (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:25:23)
+    at async importRuntimeModule (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:44:47)
+    at async file:///Users/rstyczynski/projects/APEX_CICD/[eval1]:7:44
+
+Node.js v24.22.3
+    at processFailure (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:582:17)
+    at verifyFirstPartyImport (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:839:11)
+    at finalizePresentation (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/artifact_tool_utils.mjs:1134:7)
+    at async file:///Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-deck-corrections/update.mjs:28:1 {
+  code: 'PRESENTATION_VALIDATION_FAILED',
+  validator: 'first-party-import',
+  exitCode: 1,
+  signal: null,
+  stdout: '',
+  stderr: 'file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:19\n' +
+    '    throw new Error(`${envName} is not a directory: ${nodeModules}`);\n' +
+    '          ^\n' +
+    '\n' +
+    'Error: RUNTIME_NODE_MODULES is not a directory: /Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node_modules\n' +
+    '    at runtimeNodeModules (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:19:11)\n' +
+    '    at async runtimeRequire (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:25:23)\n' +
+    '    at async importRuntimeModule (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/container_tools/runtime_helpers.mjs:44:47)\n' +
+    '    at async file:///Users/rstyczynski/projects/APEX_CICD/[eval1]:7:44\n' +
+    '\n' +
+    'Node.js v24.22.3\n',
+  report: undefined,
+  [cause]: undefined
+}
+
+Node.js v24.22.3

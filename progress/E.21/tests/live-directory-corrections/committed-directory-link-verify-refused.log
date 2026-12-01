@@ -1,0 +1,2 @@
+REJECT: Unsupported scoped Git mode 120000: fixtures/e5; use committed regular files
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>

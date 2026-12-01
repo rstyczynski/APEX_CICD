@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/reproducible_delivery.py", line 107, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--connection',default='apex-cicd');args=p.parse_args();run(args.output,args.connection)
+                                                                                                                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/reproducible_delivery.py", line 42, in run
+    command(['curl','--fail','--silent','--show-error','--location','--max-time','45',URL,'-o',str(cache)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/reproducible_delivery.py", line 14, in command
+    return subprocess.run(args,check=True,capture_output=True,timeout=90,**kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '45', 'https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-3.23.0-aarch64.tar.gz', '-o', '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e11-delivery-he2ubetx/cache-0.tar.gz']' returned non-zero exit status 28.

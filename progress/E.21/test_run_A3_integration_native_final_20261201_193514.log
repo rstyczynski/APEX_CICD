@@ -22,3 +22,12 @@ PASS e5 P-HELLO_ENTRIES: independent baseline refusal and restoration; package b
 PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
 PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
 PASS e6 P-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 R-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_REQUESTS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS actual E5/E6 selective, bulk, mutations/recovery, dependency staleness and input race; /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/native-final-matrix
+PASS actual hosted E5/E6 assertion/recovery, selective/bulk/manual/integration/release, native migration qualification and CLI/action attestation matrix
+PASS test_apxtest_real
+Tests: 1; failed: 0
+
+Gate process exit: 0

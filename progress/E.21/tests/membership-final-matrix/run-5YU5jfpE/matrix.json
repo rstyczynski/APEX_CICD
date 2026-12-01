@@ -1,0 +1,473 @@
+{
+  "kind": "real Oracle CLI execution",
+  "source": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "receipts": [
+    {
+      "name": "e5-explain",
+      "command": [
+        "apxTest",
+        "run",
+        "--base",
+        "02f944c84562abd83023b600605015e2bcfaa91a",
+        "--explain"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e5-selective",
+      "command": [
+        "apxTest",
+        "run",
+        "--base",
+        "02f944c84562abd83023b600605015e2bcfaa91a",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-selective"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e5-verify",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-selective/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e6-explain",
+      "command": [
+        "apxTest",
+        "run",
+        "--base",
+        "02f944c84562abd83023b600605015e2bcfaa91a",
+        "--explain"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e6-selective",
+      "command": [
+        "apxTest",
+        "run",
+        "--base",
+        "02f944c84562abd83023b600605015e2bcfaa91a",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-selective"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e6-verify",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-selective/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "bulk",
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "bulk-verify",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "readme-reuse",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "stale-fixtures-e6-api.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-fixtures-e6-contract.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-fixtures-e6-schema.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-fixtures-e6-tests.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-fixtures-e6-fault.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-lib-oracle.cjs",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-platform-application.sql",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "stale-toolchain.json",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "new-scoped-file",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "deleted-scoped-file",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "tampered-native-report",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/bulk/evidence.json"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "package-only",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E6_TEST.TEST_SECURE_GREETINGS",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/package-only"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "package-incomplete",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/package-only/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "single-test",
+      "command": [
+        "apxTest",
+        "run",
+        "--test",
+        "E6_TEST.TEST_SECURE_GREETINGS.creates_pair",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/single-test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "single-incomplete",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/single-test/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "e5-assertion-failure",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E5_TEST:e5.entries",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-assertion-failure"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "e5-failure-rejected",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-assertion-failure/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "e5-recovery",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E5_TEST:e5.entries",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-recovery"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e5-recovery-verified",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e5-recovery/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e6-assertion-failure",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E6_TEST:e6.requests",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-assertion-failure"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "e6-failure-rejected",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-assertion-failure/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "e6-recovery",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E6_TEST:e6.requests",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-recovery"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "e6-recovery-verified",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/e6-recovery/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "disabled-native",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E5_TEST:e5.entries",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/disabled-native"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "disabled-refused",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/disabled-native/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "missing-native-package",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E5_TEST:e5.entries",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/missing-native-package"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "missing-package-refused",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/missing-native-package/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "cleanup-failure",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E5_TEST:e5.entries",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/cleanup-failure"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "cleanup-refused",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/cleanup-failure/evidence.json",
+        "--required",
+        "e5"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "database-definition-change",
+      "command": [
+        "apxTest",
+        "run",
+        "--suite",
+        "E6_TEST:e6.requests",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/database-definition-change"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "database-change-refused",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/database-definition-change/evidence.json",
+        "--required",
+        "e6"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "race-verify",
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-5YU5jfpE/input-race/evidence.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "root": "/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-candidate-mrGR9v",
+  "tests": {
+    "e5": 6,
+    "e6": 9
+  },
+  "finished": "2026-12-01T20:55:19.293Z"
+}

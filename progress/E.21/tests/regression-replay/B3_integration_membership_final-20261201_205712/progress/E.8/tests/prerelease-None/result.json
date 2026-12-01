@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "first_failure": null,
+  "failures": [],
+  "identity": {
+    "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+    "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+    "cadence": "prerelease",
+    "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8"
+  },
+  "reports": {
+    "source": {
+      "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "prerelease",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    },
+    "migration": {
+      "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "prerelease",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    },
+    "compilation": {
+      "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "prerelease",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    },
+    "state": {
+      "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "prerelease",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    },
+    "backend": {
+      "merge": "7fe37faa7e5ee3d576152e37fb314cb45e3a4f60",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "prerelease",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    }
+  },
+  "base": "8e9cd900730104e9377d40689f6032c6f64dea7a",
+  "head": "dc565a0944ca34d18176329a0bca255cac40a853",
+  "ancestor": "28f0c0403294271a0aeb9af14790c1c9f6e13275",
+  "stages": [
+    "source",
+    "migration",
+    "compilation",
+    "state",
+    "backend"
+  ],
+  "fault": null,
+  "elapsed_seconds": 2.277,
+  "schema": "E8_CB0766E725"
+}

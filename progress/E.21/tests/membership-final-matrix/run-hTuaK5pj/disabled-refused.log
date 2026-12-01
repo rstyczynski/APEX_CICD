@@ -1,0 +1,2 @@
+REJECT: Native execution failed; e5: Failed, errored or disabled native tests
+Rerun: apxTest run --all --out <external-output-directory>

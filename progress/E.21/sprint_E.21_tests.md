@@ -1,8 +1,36 @@
 # E.21 test execution
 
-## Current final-gate status
+<a id="resumed-correction-verification"></a>
 
-All six final gates pass current sources: new-code A1/A2/A3 and full-regression B1/B2/B3. Final selected logs are listed below. No earlier pilot or partial regression authorizes closure. The utility code is controller 060787f; the assembled API source mirror and final local matrix use594eaab. Actual release candidate 87b5722 contains the same relevant assembled file bytes, with fresh independently authenticated native run 46700946640. Whole-repository commit identity alone is not used as a staleness test.
+## Final correction source verification
+
+Current immutable source/controller is e79a355e42352f3b9a98b3a161ba5ebd96b4388b. All six ordered gates pass: new-code A1/A2/A3 each1 manifest entry; full B1 smoke20/20, B2 unit22/22 and B3 integration30/30, with zero failed entries. The [selected current logs](tests/directory-selected-gates.json) bind exact invocations. Full B3 preserves6,895 historical files byte-for-byte, retaining219 generated/changed outputs under E.21. Counts describe manifest entry points, not user-scenario coverage.
+
+[Hosted JavaScript run46753177263](tests/directory-node-run.json) passes40/40 contracts on actual Node24.22.3 and26.13.1. The contracts cover hidden-index content/modes/deletions, index-only changes, recorded-commit mismatch, dangling-link membership and committed scoped file/directory-link refusal, plus definition completeness and existing selection/verifier contracts. The [real full Oracle matrix](tests/directory-final-matrix/run-lO54D7Wk/matrix.json) executes E5-only, E6-only and combined bulk, genuine assertion failures/recovery, dependency/membership/report/inventory/cleanup negatives and input races. Its [18 actual API-only DDL challenges](tests/directory-final-matrix/run-lO54D7Wk/definition-challenges/receipt.json) refuse drift and accept restoration while package bodies and column names/types remain unchanged. This inventory differs from the packaged native context's20 cases, which additionally include its two qualification-table primary keys; neither count is a universal acceptance threshold.
+
+[Actual live CLI operations](tests/live-directory-corrections/receipt.json), [bulk/hidden-input guide rehearsal](tests/directory-guide-rehearsal.log) and [selective/package/procedure rehearsal](tests/directory-selective-guide-rehearsal.log) pass. Initial missing-transport setup failed before creating its planned schema; [exact read-only recovery](tests/live-directory-initial-recovery.log) confirms no residual user. This diagnostic is preserved, not reclassified as a pass. [39 mirrored source files and modes](tests/directory-mirror-audit.json) exactly match the product commit, excluding ignored dependency caches.
+
+[Actual PR9 integration](tests/directory-integration-run.json) passes and merges normally as f15c4b4. [Current developer bulk dispatch46753183637](tests/directory-manual-run.json) passes native candidate and Testing; PR-only migration qualification is correctly skipped. Actual release PR10 passes all three jobs in46755497213. Its exact candidate5bc61d27, main-workflow3ddf56dc and controller e79a355 were independently recorded before artifact consumption. The [native audit](tests/directory-native-audit.json) verifies four independent compiled references, all three15-test phases,20 real packaged DDL drift refusals, all40 retained rows, archive scope and cleanup. [All five CLI/action cases](tests/directory-action-contracts.json) pass in46759478454, including genuine wrong-workflow native-signed publication. The [ordinary protected PR10 merge](tests/directory-pr10-merged.json) is a58e1224283401fb14bc106c6a58daa93994ea76; [native Git identity](tests/directory-delivered-identity.json) proves identical source/candidate/main/develop trees. The [combined current walkthrough](tests/directory-final-walkthrough.log) passes actual bulk/refusal/recovery, authenticated release consumption and selective/package/procedure execution in one Bash process. Final handover material inspection and closure remain pending.
+
+## Historical predecessor correction records
+
+The following02f944c and original records are preserved source-qualified history. Any wording such as current, pending or final within these subsections refers to that recorded attempt. They cannot establish final-source completion.
+
+## Predecessor02f944c correction verification
+
+Current product/controller source is 02f944c84562abd83023b600605015e2bcfaa91a. All six required gates pass: new-code A1/A2/A3 each1 manifest entry, full B1 smoke20/20, B2 unit22/22 and B3 integration30/30. [Selected gates](tests/membership-selected-gates.json) resolves the exact successful logs; all failed/diagnostic attempts remain linked below. The successful full B3 runs frozen executable sources and [restores all6,895 historical files byte-for-byte](tests/regression-replay/B3_integration_membership_final-20261201_205712/restoration-receipt.txt), retaining220 changed/generated outputs under E.21. Counts describe manifest entry points, not user-scenario coverage.
+
+The39 JavaScript contracts include hidden-index content/mode/deletion, index-only changes, recorded-commit mismatch, dangling-link membership and hidden retargeting. Both supported hosted Node24 and Node26 jobs pass in run46740965517, at actual v24.22.3/v26.13.1 ([logs](tests/node-contracts-membership/), [run receipt](tests/node-membership-run.json)). Current [A3 real Oracle matrix](tests/membership-final-matrix/run-5YU5jfpE/matrix.json) and [full B3 matrix](tests/membership-final-matrix/run-ktIEnLjU/matrix.json) execute E5-only, E6-only and combined native tests, actual assertion failures and recovery, scoped dependency/membership/report/inventory/cleanup negatives and input races. The corresponding definition-challenge receipts prove eighteen real DDL refusals/restorations while package bodies and column names/types remain unchanged. The additional [SQL-link diagnostic](tests/symlink-target-audit.json) confirms the existing installer refuses linked production SQL and cleans the owned fixture; its initial exploratory expectation was wrong, not a newly reproduced defect or a required-gate failure.
+
+Current PR-associated integration46740939394 attempt2 passes native Oracle, native OIDC/Sigstore publication and the actual shared verifier action on proposed merge d1740455. [Authenticated artifacts](tests/membership-integration-authenticated/) retain controller02f944c and approved signer-workflow e914c5a. The [actual identity replay](tests/membership-integration-release-identity.log) accepts that genuine evidence for its original origin and rejects it as fresh evidence for promoted release candidate d6db4fad. Current release46745491877 is still qualifying that exact PR7/main proposed merge with approved workflow/controller02f944c and native qualifier8f3b5f6; its complete native outcomes, protected merge and final action matrix remain pending. Predecessor release46732821126/8675859 is functional historical evidence, not the current release result.
+
+The [actual final-source guide rehearsal](tests/membership-guide-rehearsal.log) and [live CLI operations](tests/live-membership-corrections.log) show genuine15-test evidence acceptance, both hidden-index flags and a new dangling link causing run/verify refusal, restoration, and unrelated README-commit reuse. Earlier [native E5 source/drift/refusal/restoration](tests/live-native-workflow.log) remains predecessor evidence for the unchanged native-definition implementation; full current two-suite packaged qualification remains separate and mandatory.
+
+The initial final-source A3 completed Oracle but failed to initialize the native Sigstore verifier in the sandbox. A direct managed-cache native verification and the complete unchanged-source A3 retry both pass; no authentication assertion is skipped. The legacy transport recovery preserves the official URL/version/SHA, actual3-cold/3-warm samples, complete workloads and corruption/version refusal assertions. [Recovery measurements](tests/bounded-download-recovery.json) show actual44.5–49.6second acquisition, explaining the earlier implementation45second timeout. The finite120second bound is not a changed acceptance threshold. Final B2/B3 re-execute the complete required regression successfully.
+
+## Original delivery gates — historical
+
+For the original delivery, all six final gates passed then-current sources: new-code A1/A2/A3 and full-regression B1/B2/B3. Final selected logs are listed below. No earlier pilot or partial regression authorizes closure. The utility code is controller 060787f; the assembled API source mirror and final local matrix use594eaab. Actual release candidate 87b5722 contains the same relevant assembled file bytes, with fresh independently authenticated native run 46700946640. Whole-repository commit identity alone is not used as a staleness test.
 
 ### A1_smoke
 
@@ -99,3 +127,57 @@ All timestamped logs, including earlier diagnostics and superseded version check
 ## Final regression preservation and actual release merge
 
 Full B3 passed 30/30 on 2026-12-01, including the actual E.21 Oracle matrix and hosted evidence verification. The [restoration receipt](tests/regression-replay/B3_integration_release-20261201_173608/restoration-receipt.txt) records 6,895 pre-existing historical files, 219 generated/changed outputs retained under this sprint, and exact pre-run bytes restored. No historical failure record is silently replaced. Release PR4 subsequently merged normally at 18:02:17 UTC as e914c5a2be19b1de260d6de3a7414f2f6b459634. [Merge receipt](tests/pr4-merged.json) and [source mirror audit](tests/source-mirror.json) establish tree equality with tested assembled source 594eaab and exact bytes/modes of all 36 mirrored files. Documentation and slide changes after these gates do not change tested product behavior.
+
+[test_run_A1_smoke_corrected_final_20261201_192227.log](test_run_A1_smoke_corrected_final_20261201_192227.log).
+
+[test_run_A1_smoke_corrections_20261201_191626.log](test_run_A1_smoke_corrections_20261201_191626.log).
+
+[test_run_A1_smoke_native_statements_20261201_191830.log](test_run_A1_smoke_native_statements_20261201_191830.log).
+
+[test_run_A2_unit_corrected_final_20261201_192228.log](test_run_A2_unit_corrected_final_20261201_192228.log).
+
+[test_run_A2_unit_corrections_20261201_191627.log](test_run_A2_unit_corrections_20261201_191627.log).
+
+[test_run_A2_unit_native_statements_20261201_191830.log](test_run_A2_unit_native_statements_20261201_191830.log).
+
+[test_run_A3_integration_corrected_final_20261201_192503.log](test_run_A3_integration_corrected_final_20261201_192503.log).
+
+[test_run_A3_integration_corrections_20261201_191627.log](test_run_A3_integration_corrections_20261201_191627.log).
+
+[test_run_A3_integration_native_statements_20261201_191905.log](test_run_A3_integration_native_statements_20261201_191905.log).
+
+[test_run_B1_smoke_corrected_final_20261201_192821.log](test_run_B1_smoke_corrected_final_20261201_192821.log).
+
+[test_run_B2_unit_corrected_final_20261201_192828.log](test_run_B2_unit_corrected_final_20261201_192828.log).
+
+[test_run_B2_unit_native_final_20261201_193846.log](test_run_B2_unit_native_final_20261201_193846.log).
+
+[test_run_B3_integration_immutable_final_20261201_200651.log](test_run_B3_integration_immutable_final_20261201_200651.log).
+
+[test_run_B3_integration_native_final_20261201_193934.log](test_run_B3_integration_native_final_20261201_193934.log).
+
+[test_run_A1_smoke_membership_final_20261201_204926.log](test_run_A1_smoke_membership_final_20261201_204926.log).
+
+[test_run_A1_smoke_native_final_20261201_193415.log](test_run_A1_smoke_native_final_20261201_193415.log).
+
+[test_run_A2_unit_membership_final_20261201_204927.log](test_run_A2_unit_membership_final_20261201_204927.log).
+
+[test_run_A2_unit_native_final_20261201_193415.log](test_run_A2_unit_native_final_20261201_193415.log).
+
+[test_run_A3_integration_membership_final_20261201_205008.log](test_run_A3_integration_membership_final_20261201_205008.log).
+
+[test_run_A3_integration_membership_final_20261201_205306.log](test_run_A3_integration_membership_final_20261201_205306.log).
+
+[test_run_A3_integration_native_final_20261201_193514.log](test_run_A3_integration_native_final_20261201_193514.log).
+
+[test_run_B1_smoke_membership_final_20261201_205616.log](test_run_B1_smoke_membership_final_20261201_205616.log).
+
+[test_run_B1_smoke_native_final_20261201_193839.log](test_run_B1_smoke_native_final_20261201_193839.log).
+
+[test_run_B2_unit_bounded_network_20261201_202131.log](test_run_B2_unit_bounded_network_20261201_202131.log).
+
+[test_run_B2_unit_membership_final_20261201_205621.log](test_run_B2_unit_membership_final_20261201_205621.log).
+
+[test_run_B3_integration_bounded_network_20261201_202221.log](test_run_B3_integration_bounded_network_20261201_202221.log).
+
+[test_run_B3_integration_membership_final_20261201_205712.log](test_run_B3_integration_membership_final_20261201_205712.log).

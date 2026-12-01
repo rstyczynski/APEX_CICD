@@ -1,0 +1,99 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1634.739375ms)
+✔ reject scoped modified (1066.846375ms)
+✔ reject scoped staged (1119.256292ms)
+✔ reject scoped new (1083.367375ms)
+✔ reject scoped deleted (1071.173791ms)
+✔ reject scoped renamed (1097.20525ms)
+✔ reject scoped mode (1107.632917ms)
+✔ refuse report (1069.209916ms)
+✔ refuse partial (1073.467875ms)
+✔ refuse missing (1100.673417ms)
+✔ refuse disabled (1079.014334ms)
+✔ refuse failed (1097.031ms)
+✔ refuse cleanup (1097.034584ms)
+✔ refuse dbmatch (1124.226791ms)
+✔ refuse freshness (1139.014208ms)
+✔ refuse reduced (1105.57225ms)
+✔ refuse cancelled (1082.740958ms)
+✔ native XML outcomes and zero inventory (0.447083ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1707.171709ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (1119.998042ms)
+✔ Git-ignore conflict with dependency refuses (1241.684417ms)
+✔ same CLI and action decision with mocked provider: valid (2440.36675ms)
+✔ same CLI and action decision with mocked provider: stale (1997.137333ms)
+✔ same CLI and action decision with mocked provider: tampered (2041.814333ms)
+✔ same CLI and action decision with mocked provider: incomplete (2140.438291ms)
+✔ same CLI and action decision with mocked provider: unauthorized (2073.429125ms)
+✔ renames report deletion and addition under immutable baseline (1299.914708ms)
+✔ direct committed comparison catches --assume-unchanged content (2620.528208ms)
+✔ direct committed comparison catches --assume-unchanged mode (2599.777834ms)
+✔ direct committed comparison catches --assume-unchanged deletion (2546.244041ms)
+✔ direct committed comparison catches --skip-worktree content (2553.937166ms)
+✔ direct committed comparison catches --skip-worktree mode (2554.579125ms)
+✔ direct committed comparison catches --skip-worktree deletion (2624.316541ms)
+✔ index-only change is rejected even after worktree restored (1569.357375ms)
+✔ recorded evidence must match its original committed inputs (1109.161166ms)
+✖ new scoped broken symlink participates in run, verify and action membership (1217.747375ms)
+✖ committed broken symlink hashes link bytes and detects hidden retargeting (1286.51825ms)
+✔ native complete DDL and dependent grants affect definition identity (5.851166ms)
+✔ unsupported production object refuses instead of disappearing (0.308375ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 37
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55980.995292
+
+✖ failing tests:
+
+test at test/core.test.cjs:55:1
+✖ new scoped broken symlink participates in run, verify and action membership (1217.747375ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(sel.dirty.includes(file))
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-membership-final/test/core.test.cjs:58:85)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/core.test.cjs:62:1
+✖ committed broken symlink hashes link bytes and detects hidden retargeting (1286.51825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'app/committed-link.sql'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/.local-apex/e21-membership-final/test/core.test.cjs:64:49)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'app/committed-link.sql' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

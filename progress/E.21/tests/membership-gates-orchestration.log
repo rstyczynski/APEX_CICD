@@ -1,0 +1,11 @@
+A1_smoke_membership_final: exit 0; log progress/E.21/test_run_A1_smoke_membership_final_20261201_204926.log; 0 historical generated outputs retained/restored
+A2_unit_membership_final: exit 0; log progress/E.21/test_run_A2_unit_membership_final_20261201_204927.log; 0 historical generated outputs retained/restored
+A3_integration_membership_final: exit 1; log progress/E.21/test_run_A3_integration_membership_final_20261201_205008.log; 0 historical generated outputs retained/restored
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/run_membership_gates.py", line 8, in <module>
+    subprocess.run(args,cwd=root,env=env,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', 'progress/E.21/run_gate.py', 'A3_integration_membership_final', '--integration', '--new-only', 'progress/E.21/new_tests.manifest']' returned non-zero exit status 1.

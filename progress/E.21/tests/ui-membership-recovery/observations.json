@@ -1,0 +1,32 @@
+{
+  "run": "46743845773",
+  "source": "9931f64b5128f0aa7202b678b779f3c612700ada",
+  "method": "Isolated GitHub-hosted Playwright browser test; public GitHub pages and unchanged offline local gallery",
+  "browser": "141.0.7390.37",
+  "records": [
+    {
+      "file": "public-pr5-starting.png",
+      "caption": "Actual public PR 5 starting view",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.21/pull/5",
+      "title": "fix: bind apxTest to committed inputs and independent Oracle definitions by rstyczynski · Pull Request #5 · rstyczynski/APEX_CICD_E.21",
+      "timestamp": "2026-12-01T20:59:49.216Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nrstyczynski\nAPEX_CICD_E.21\nRepository navigation\nCode\nIssues\nPull requests\n2\n (2)\nActions\nProjects\nSecurity and quality\nInsights\nfix: bind apxTest to committed inputs and independent Oracle definitions\n- #5\n#5\nMerged\nrstyczynski\nmerged 16 commits into\ndevelop\nfrom\nfix/committed-source-baseline\n+247\n-17\nLines changed: 247 additions & 17 deletions\nConversation0\n (0)\nCommits16\n (16)\nChecks3\n (3)\nFiles changed11\n (11)\nConversation\nrstyczynski\ncommented\nOwner\n\nScoped test inputs now match worktree, index and exact recorded commit bytes and modes, including edits hidden by assume-unchanged or skip-worktree. Verification checks the evidence's original commit while permitting later unrelated commits.\n\nOracle DBMS_METADATA supplies logical definitions and grants. Native qualification freezes independent committed-source authoring baselines before target deployment, compares fresh/upgrade/repeat targets to those files, and retains separate execution/cleanup stability checks. Release PRs pin the corrected native workflow.\n\nValidation: 37 JavaScript contracts passed before the final native statement canonicalization; repeated contracts and real Oracle qualification are in progress. Local Oracle challenges reject constraints/defaults/keys/foreign keys/grants/trigger/index drift without package body or column type changes. Final attributable receipts and regression results will be published in APEX_CICD/progress/E.21.\n\nrstyczynski added 16 commits \nMerge pull request #4 from rstyczynski/develop …\nVerified\ne914c5a\nfix: bind scoped inputs to commits and freeze independent Oracle base… …\na54d641\nfix: synchronize reviewed fixture comments for source-bound validation\nd3855b1\nchore: reconcile correction branch with current protected release\n2712bec\nfix: separate native object validity from logical definition identity\na8a6f74\ntest: challenge check expressions and every declared API key and check\n99408ce\nfix: compare canonical native DDL statements independent of constrain… …\n7f88636\nfix: require independent definition qualification in release PRs\n4cf9867\ntest: assert shared action rejects hidden edits for source mismatch\n88da796\nfix: preserve source formatting through native export and isolate con… …\n9dd868f\nfix: exclude exact native bookkeeping objects from application identity\n9b49e43\nfix: represent internal LOB indexes through their owning native tables\n01e0126\nfix: pin qualified source-preserving native release checks\nf5e55c2\nfix: construct native expectations in separate committed-source refer… …\n8f3b5f6\nfix: pin independently constructed native reference qualification\nac19355\nfix: redact ephemeral reference credentials on preparation errors\n8675859\nView details\nrstyczynski merged commit e21eb88 into develop \n4 checks passed\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nReviewers\nNo reviews\nAssignees\nNo one assigned\nLabels\nNone yet\nProjects\nNone yet\nMilestone\nNo milestone\nDevelopment\n\nSuccessfully merging this pull request may close these issues.\n\nNone yet\n\n1 participant\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information"
+    },
+    {
+      "file": "public-pr7-starting.png",
+      "caption": "Actual public PR 7 starting view",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.21/pull/7",
+      "title": "fix: preserve scoped dangling symlink identity by rstyczynski · Pull Request #7 · rstyczynski/APEX_CICD_E.21",
+      "timestamp": "2026-12-01T20:59:50.993Z",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "visibleText": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSearch\n/\nSign in\nSign up\nrstyczynski\nAPEX_CICD_E.21\nRepository navigation\nCode\nIssues\nPull requests\n2\n (2)\nActions\nProjects\nSecurity and quality\nInsights\nfix: preserve scoped dangling symlink identity\n- #7\n#7\nOpen\nrstyczynski\nwants to merge 1 commit into\ndevelop\nfrom\nfix/scoped-symlink-membership\n+17\n-1\nLines changed: 17 additions & 1 deletion\nConversation0\n (0)\nCommits1\n (1)\nChecks1\n (1)\nFiles changed3\n (3)\nConversation\nrstyczynski\ncommented\nOwner\n\nA new scoped dangling symlink could be omitted because existsSync follows the missing target. Snapshot now uses lstat and hashes the link bytes, including dangling links; only missing paths are omitted and other filesystem errors propagate.\n\nTwo JavaScript regressions reproduce the omission and the false dirty result for an unchanged committed dangling link. They verify run/CLI/action refusal of a new link, matching committed link identity and hidden retargeting. All39 contracts pass locally. Native Oracle and required integration/release checks remain mandatory before final acceptance; this PR preserves the existing SQLcl workflow, schema baseline and policy.\n\nfix: include dangling symlinks in scoped source identity\n02f944c\nSign up for free to join this conversation on GitHub. Already have an account? Sign in to comment\nReviewers\nNo reviews\nAssignees\nNo one assigned\nLabels\nNone yet\nProjects\nNone yet\nMilestone\nNo milestone\nDevelopment\n\nSuccessfully merging this pull request may close these issues.\n\nNone yet\n\n1 participant\nFooter\n© 2026 GitHub, Inc.\nFooter navigation\nTerms\nPrivacy\nSecurity\nStatus\nCommunity\nDocs\nContact\nManage cookies\nDo not share my personal information"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+node:internal/assert/utils:146
+  throw error;
+  ^
+
+AssertionError [ERR_ASSERTION]: fixture install: SQL fixture symlink refused
+E21_8C29895215E5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/symlink-target-probe/evidence.json
+
+
+1 !== 0
+
+    at Object.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/symlink-target-probe.cjs:6:201)
+    at Module._compile (node:internal/modules/cjs/loader:1944:14)
+    at Object..js (node:internal/modules/cjs/loader:2084:10)
+    at Module.load (node:internal/modules/cjs/loader:1666:32)
+    at Module._load (node:internal/modules/cjs/loader:1447:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:260:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.4.0

@@ -1,0 +1,10 @@
+{
+  "kind": "Additional real Oracle diagnostic; not a mandatory gate or a newly reproduced defect",
+  "controller": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "observed": "Existing executeSources refuses a committed production SQL symlink before application execution. No acceptable evidence can be produced; owned fixture schema is removed.",
+  "nativeExitStatus": 1,
+  "cleanup": true,
+  "results": [],
+  "initialProbeError": "The exploratory script incorrectly expected the symlink installation to succeed and then asserted1!=0. The actual installer refusal disproves that hypothesis. Original command/output are retained; no mandatory failure is waived.",
+  "verified": "2026-12-01T21:25:18.083955+00:00"
+}

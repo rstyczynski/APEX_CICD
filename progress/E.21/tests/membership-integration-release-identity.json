@@ -1,0 +1,30 @@
+{
+  "method": "Actual CLI and native Sigstore; independently recorded PR Git parents and run/workflow identities supplied as literal expectations, not taken from the manifest",
+  "receipts": [
+    {
+      "name": "original-integration-accept",
+      "origin": {
+        "repository": "rstyczynski/APEX_CICD_E.21",
+        "workflow": ".github/workflows/testing.yml",
+        "controller": "02f944c84562abd83023b600605015e2bcfaa91a",
+        "run": "46740939394",
+        "candidate": "d1740455ec06d4d504b65ae259879b44cf5d660e",
+        "workflowSha": "e914c5a2be19b1de260d6de3a7414f2f6b459634"
+      },
+      "exit": 0
+    },
+    {
+      "name": "current-release-refuses-integration",
+      "origin": {
+        "repository": "rstyczynski/APEX_CICD_E.21",
+        "workflow": ".github/workflows/testing.yml",
+        "controller": "02f944c84562abd83023b600605015e2bcfaa91a",
+        "run": "46745491877",
+        "candidate": "d6db4fad3de56e0a9b0eee2891dbb738e5a77983",
+        "workflowSha": "02f944c84562abd83023b600605015e2bcfaa91a"
+      },
+      "exit": 1
+    }
+  ],
+  "scope": "Original integration acceptance and refusal as fresh release evidence; not a new Oracle execution"
+}

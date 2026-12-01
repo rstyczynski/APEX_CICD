@@ -1,0 +1,87 @@
+{
+  "run": 46745491877,
+  "source": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "candidate": "d6db4fad3de56e0a9b0eee2891dbb738e5a77983",
+  "phases": {
+    "fresh": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      },
+      "baselineSha256": "32de3980c08a6534ea4345cb3290360165aee8f4c839e2ef0ab08e6002e62d5c"
+    },
+    "upgrade": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      },
+      "baselineSha256": "234fe7a04fc144bc2cbc3addac23da596ca7b50debcccbbd37953f1cc8d18af9"
+    },
+    "repeat": {
+      "tests": 15,
+      "databaseMatch": true,
+      "cleanup": true,
+      "tools": {
+        "node": "v24.22.3",
+        "oracledb": "6.10.0",
+        "utPLSQL": "v3.1.14.4197-develop",
+        "oracle": "23.26.3.0.0",
+        "apex": "24.2.0",
+        "sqlcl": "25.4.1.022.0618"
+      },
+      "baselineSha256": "234fe7a04fc144bc2cbc3addac23da596ca7b50debcccbbd37953f1cc8d18af9"
+    }
+  },
+  "independentBaselines": {
+    "fresh": {
+      "fileSha256": "32de3980c08a6534ea4345cb3290360165aee8f4c839e2ef0ab08e6002e62d5c",
+      "references": {
+        "e5": "E21_B2652E78F19E5",
+        "e6": "E21_B87156D92FFE6"
+      },
+      "authorMatchesIndependentReference": true
+    },
+    "upgrade": {
+      "fileSha256": "234fe7a04fc144bc2cbc3addac23da596ca7b50debcccbbd37953f1cc8d18af9",
+      "references": {
+        "e5": "E21_BD46DF07C1AE5",
+        "e6": "E21_B5BF6D12E17E6"
+      },
+      "authorMatchesIndependentReference": true
+    }
+  },
+  "archives": {
+    "apxtest-1.1.0.zip": {
+      "sha256": "6bb26e12f444117d0acf657582c8b934eef593649e0687443282b672ede3106e",
+      "entries": 168,
+      "applicationTestAndFaultDefinitions": 0,
+      "externalFrameworkGrantFiles": 144
+    },
+    "apxtest-1.0.0.zip": {
+      "sha256": "c24024d1f403ddbf4374c4b35a89b42cf20da0b3b42035445e400c9fb4b3266f",
+      "entries": 164,
+      "applicationTestAndFaultDefinitions": 0,
+      "externalFrameworkGrantFiles": 144
+    }
+  },
+  "verified": "2026-12-01T21:34:04.674268+00:00",
+  "realDefinitionChallenges": 20,
+  "challengeCountScope": "18 API-only local challenges; packaged native context adds the2 qualification-table primary keys, yielding20 actual challenges. Counts are observed fixture inventories, not universal acceptance thresholds.",
+  "retainedData": "All40 complete synthetic rows and upgrade column verified after upgrade, repeat and final tests",
+  "archiveScope": "Native qualification archives include144 files of EXECUTE grants to the declared preinstalled UT3 framework. They contain no application test/fault definitions, private connections or framework implementations. They are bounded qualification artifacts, not standalone production-readiness proof.",
+  "platformCleanup": true
+}

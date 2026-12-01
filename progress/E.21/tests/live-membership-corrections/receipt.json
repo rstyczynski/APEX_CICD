@@ -1,0 +1,101 @@
+{
+  "source": "02f944c84562abd83023b600605015e2bcfaa91a",
+  "demonstrated": "2026-12-01T20:52:07.834Z",
+  "receipts": [
+    {
+      "name": "clean-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "broken-symlink-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-membership-corrections/must-not-exist-broken-link"
+      ]
+    },
+    {
+      "name": "broken-symlink-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "broken-symlink-restored-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "assume-unchanged-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-membership-corrections/must-not-exist-assume-unchanged"
+      ]
+    },
+    {
+      "name": "assume-unchanged-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "skip-worktree-run-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "run",
+        "--all",
+        "--out",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/live-membership-corrections/must-not-exist-skip-worktree"
+      ]
+    },
+    {
+      "name": "skip-worktree-verify-refused",
+      "exit": 1,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    },
+    {
+      "name": "readme-commit-accept",
+      "exit": 0,
+      "command": [
+        "apxTest",
+        "verify",
+        "--evidence",
+        "/Users/rstyczynski/projects/APEX_CICD/progress/E.21/tests/membership-final-matrix/run-hTuaK5pj/bulk/evidence.json"
+      ]
+    }
+  ],
+  "noAutomaticGitOrDatabaseWrites": true,
+  "kind": "actual live CLI operation against genuine current Oracle bulk evidence"
+}

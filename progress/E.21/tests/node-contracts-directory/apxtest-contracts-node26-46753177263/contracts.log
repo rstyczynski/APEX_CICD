@@ -1,0 +1,52 @@
+
+> apxtest@0.1.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (109.367623ms)
+✔ reject scoped modified (65.619383ms)
+✔ reject scoped staged (72.588474ms)
+✔ reject scoped new (66.671642ms)
+✔ reject scoped deleted (67.130186ms)
+✔ reject scoped renamed (67.302575ms)
+✔ reject scoped mode (66.331589ms)
+✔ refuse report (68.588886ms)
+✔ refuse partial (68.498375ms)
+✔ refuse missing (67.027658ms)
+✔ refuse disabled (66.732217ms)
+✔ refuse failed (67.282632ms)
+✔ refuse cleanup (64.169316ms)
+✔ refuse dbmatch (68.097492ms)
+✔ refuse freshness (68.150609ms)
+✔ refuse reduced (67.220465ms)
+✔ refuse cancelled (67.101995ms)
+✔ native XML outcomes and zero inventory (0.847103ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (113.330453ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (70.574705ms)
+✔ Git-ignore conflict with dependency refuses (80.62232ms)
+✔ same CLI and action decision with mocked provider: valid (187.058204ms)
+✔ same CLI and action decision with mocked provider: stale (188.338333ms)
+✔ same CLI and action decision with mocked provider: tampered (185.047747ms)
+✔ same CLI and action decision with mocked provider: incomplete (184.63979ms)
+✔ same CLI and action decision with mocked provider: unauthorized (187.415195ms)
+✔ renames report deletion and addition under immutable baseline (81.049827ms)
+✔ direct committed comparison catches --assume-unchanged content (190.986814ms)
+✔ direct committed comparison catches --assume-unchanged mode (192.474918ms)
+✔ direct committed comparison catches --assume-unchanged deletion (189.122754ms)
+✔ direct committed comparison catches --skip-worktree content (187.664619ms)
+✔ direct committed comparison catches --skip-worktree mode (193.907664ms)
+✔ direct committed comparison catches --skip-worktree deletion (192.290082ms)
+✔ index-only change is rejected even after worktree restored (97.355749ms)
+✔ recorded evidence must match its original committed inputs (68.476756ms)
+✔ new scoped broken symlink participates in run, verify and action membership (192.095057ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (181.433877ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (181.164218ms)
+✔ native complete DDL and dependent grants affect definition identity (2.004207ms)
+✔ unsupported production object refuses instead of disappearing (0.399741ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4429.083867

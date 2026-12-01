@@ -1,0 +1,33 @@
+HEAD is now at 02f944c fix: include dangling symlinks in scoped source identity
+
+added 10 packages, and audited 11 packages in 841ms
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Native discovery e5: [["TEST_ENTRY_PRESERVATION","PRESERVES_SENTINEL","e5.entries.test_entry_preservation.preserves_sentinel",0,"Sentinel remains after blank rejection"],["TEST_HELLO_ENTRY_API","ACCEPTS_LIMIT","e5.entries.test_hello_entry_api.accepts_limit",0,"Accepts exactly one hundred characters"],["TEST_HELLO_ENTRY_API","REJECTS_ACTIVE","e5.entries.test_hello_entry_api.rejects_active",0,"Rejects invalid active flag without writes"],["TEST_HELLO_ENTRY_API","REJECTS_BLANK","e5.entries.test_hello_entry_api.rejects_blank",0,"Rejects blank input without writes"],["TEST_HELLO_ENTRY_API","REJECTS_LONG","e5.entries.test_hello_entry_api.rejects_long",0,"Rejects one hundred and one characters without writes"],["TEST_HELLO_ENTRY_API","TRIMS_TEXT","e5.entries.test_hello_entry_api.trims_text",0,"Trims valid text"]]
+e5: 6 native tests; 0 failures; 0 errors; 0 disabled
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 9 native tests; 0 failures; 0 errors; 0 disabled
+E21_A1035CD1A0E6: schema, fixtures, fault trigger and APEX sessions removed
+E21_A1035CD1A0E5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-corrected-guide.ogwSeA5W/bulk/evidence.json
+ACCEPT: local developer feedback
+REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e6/schema.sql
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>
+Observed required hidden-input refusal: assume-unchanged
+ACCEPT: local developer feedback
+REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e6/schema.sql
+Rerun after correcting inputs: apxTest run --all --out <external-output-directory>
+Observed required hidden-input refusal: skip-worktree
+ACCEPT: local developer feedback
+[detached HEAD 30ed69a] docs: unrelated correction demonstration
+ 1 file changed, 2 insertions(+)
+ACCEPT: local developer feedback
+Verified demonstration source/output: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T//e21-corrected-guide.ogwSeA5W
+From https://github.com/rstyczynski/APEX_CICD_E.21
+ * tag               e21-evidence-release-d6db4fad -> FETCH_HEAD
+HEAD is now at d6db4fa Merge 02f944c84562abd83023b600605015e2bcfaa91a into e914c5a2be19b1de260d6de3a7414f2f6b459634
+ACCEPT: authenticated GitHub-hosted workflow evidence

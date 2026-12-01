@@ -1,0 +1,21 @@
+{
+  "backend": "github-attestation",
+  "repository": "rstyczynski/APEX_CICD_E.21",
+  "workflow": ".github/workflows/testing.yml",
+  "controllers": [
+    "060787f9435086d56f0fddafba10aca58d486a81",
+    "4cf9867c3b7157bd53df276117437c5d6dc6e07c",
+    "9dd868f8ccc6116905c7ac4ea9316e193ab8f3df",
+    "f5e55c2171ed8fda5d03305aa325bb3d2410596d",
+    "ac19355fb620ab7878cd6e4a3082d80271da50cf",
+    "8675859a5533618a9f1d1515babf9c467043e379",
+    "02f944c84562abd83023b600605015e2bcfaa91a",
+    "e79a355e42352f3b9a98b3a161ba5ebd96b4388b"
+  ],
+  "workflowBlobs": [
+    "16274c24179f46095dbfd04395854e6a206c62da",
+    "3227815194630a4f447eb0dd3911758e08ce39ab",
+    "580c28ec92f803a337c97e71dff441ba7567a12f",
+    "49f60ac6e72e614d1b77dd66fd5b924d2bc21141"
+  ]
+}

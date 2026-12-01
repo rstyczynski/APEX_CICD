@@ -1,0 +1,13 @@
+{
+  "gate": "B3_integration_immutable_final",
+  "loopPID": 38358,
+  "workerPID": 36992,
+  "casePID": 39677,
+  "reason": "Allow current native database case to finish before cancelling for evidenced legacy download-budget repair",
+  "started": "2026-12-01T20:17:49.443607+00:00",
+  "actions": [
+    "Stopped outer Bash loop only; database-case subprocess continues",
+    "Current native case exited; terminated and resumed only the outer loop so native worker teardown and run_gate history restoration execute normally"
+  ],
+  "completed": "2026-12-01T20:18:05.010744+00:00"
+}

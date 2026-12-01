@@ -1,0 +1,448 @@
+Switched to a new branch 'demo-e6'
+
+added 10 packages, and audited 11 packages in 797ms
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[demo-e6 a8ea0ad] demo: E6-only committed input
+ 1 file changed, 2 insertions(+)
+{
+  "candidate": "a8ea0ad481c06d79b5eb9f583979b631edb545aa",
+  "base": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "mergeBase": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "changed": [
+    {
+      "status": "M",
+      "path": "fixtures/e6/api.sql",
+      "suites": [
+        "e6"
+      ],
+      "matches": [
+        {
+          "suite": "e6",
+          "rules": [
+            {
+              "prefix": "fixtures/e6/",
+              "location": "policy/apxtest.json#/suites/e6/scope/0"
+            }
+          ]
+        }
+      ],
+      "rule": "policy/apxtest.json suites.*.scope/shared",
+      "exclusion": null
+    }
+  ],
+  "suites": [
+    "e6"
+  ],
+  "explicit": null,
+  "partial": false,
+  "all": false,
+  "inputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "fb6931f7c19fc4a8c933d07bb63c00f5153f191a21a9f8cb6a8353da6bc872d1"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "bda777e8c2c67cfe8e3d014edca0cda1b7eb20db38df5206527ce6f9eacac28d"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e6/api.sql",
+      "mode": "100644",
+      "sha256": "8a6f707cbfcb3649d793a83f29cdca0141be97641134cf910dcbd9a32aaaabc7"
+    },
+    {
+      "path": "fixtures/e6/contract.sql",
+      "mode": "100644",
+      "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+    },
+    {
+      "path": "fixtures/e6/fault.sql",
+      "mode": "100644",
+      "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+    },
+    {
+      "path": "fixtures/e6/schema.sql",
+      "mode": "100644",
+      "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+    },
+    {
+      "path": "fixtures/e6/test-support.sql",
+      "mode": "100644",
+      "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+    },
+    {
+      "path": "fixtures/e6/tests.sql",
+      "mode": "100644",
+      "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "553005b8a5604bbefb13f68f6b48419ef9b4ee852d9d458f8c56946e1c664f0f"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "73f6e5617ed85520921c5952efe433ea5bf3f9faa3cfeb3dd6472af979679870"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "036f4a7f7aa8f84fbb47a555c912a271ed026fa87ba52695d8a427f13800067a"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "dab3420ae9b6beb266f8c38eb70434707c0ba1d5ed21caf8560b8f0adbb871ae"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "dirty": [],
+  "note": "Configured mappings do not prove assertion adequacy. Explain does not query installed tests."
+}
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 9 native tests; 0 failures; 0 errors; 0 disabled
+E21_D71CC1EDF4E6: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-selective-guide.LYXWPaUT/e6-selected/evidence.json
+ACCEPT: local developer feedback
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 9 native tests; 0 failures; 0 errors; 0 disabled
+E21_CAEDAA3312E6: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-selective-guide.LYXWPaUT/e6-suite/evidence.json
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 7 native tests; 0 failures; 0 errors; 0 disabled
+E21_F3C7CE0B89E6: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-selective-guide.LYXWPaUT/e6-package/evidence.json
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 1 native tests; 0 failures; 0 errors; 0 disabled
+E21_5EC4472B0DE6: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-selective-guide.LYXWPaUT/e6-single/evidence.json
+REJECT: Partial native selector cannot satisfy required suite e6; e6: Discovered/executed inventory mismatch
+Rerun: apxTest run --all --out <external-output-directory>
+Observed required partial-scope refusal
+Switched to a new branch 'demo-e5'
+[demo-e5 a8648f8] demo: E5-only committed input
+ 1 file changed, 2 insertions(+)
+{
+  "candidate": "a8648f8e781955d96be1e2d83db70f5dca1dd658",
+  "base": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "mergeBase": "e79a355e42352f3b9a98b3a161ba5ebd96b4388b",
+  "changed": [
+    {
+      "status": "M",
+      "path": "fixtures/e5/api.sql",
+      "suites": [
+        "e5"
+      ],
+      "matches": [
+        {
+          "suite": "e5",
+          "rules": [
+            {
+              "prefix": "fixtures/e5/",
+              "location": "policy/apxtest.json#/suites/e5/scope/0"
+            }
+          ]
+        }
+      ],
+      "rule": "policy/apxtest.json suites.*.scope/shared",
+      "exclusion": null
+    }
+  ],
+  "suites": [
+    "e5"
+  ],
+  "explicit": null,
+  "partial": false,
+  "all": false,
+  "inputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "fb6931f7c19fc4a8c933d07bb63c00f5153f191a21a9f8cb6a8353da6bc872d1"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "bda777e8c2c67cfe8e3d014edca0cda1b7eb20db38df5206527ce6f9eacac28d"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "83c2f2ace7790451e52851444ad9bd2e9bd7a7feeeb776885371b8255eaf76b2"
+    },
+    {
+      "path": "fixtures/e5/api.sql",
+      "mode": "100644",
+      "sha256": "810a79af8aad11942b5635ff491ca2157372c3cd764728d25f95fa007c563103"
+    },
+    {
+      "path": "fixtures/e5/preservation-tests.sql",
+      "mode": "100644",
+      "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+    },
+    {
+      "path": "fixtures/e5/schema.sql",
+      "mode": "100644",
+      "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+    },
+    {
+      "path": "fixtures/e5/tests.sql",
+      "mode": "100644",
+      "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "553005b8a5604bbefb13f68f6b48419ef9b4ee852d9d458f8c56946e1c664f0f"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "e98e5445205998ff2c9e47a22c2af8eb17114ce1dfb98b60476be438bb9f78bd"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "2485e2d5614c5923b0b89c46f734c4a7f3e7bf5d38a0ab4fdba9a1be57ecf3e9"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "73f6e5617ed85520921c5952efe433ea5bf3f9faa3cfeb3dd6472af979679870"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "036f4a7f7aa8f84fbb47a555c912a271ed026fa87ba52695d8a427f13800067a"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "dab3420ae9b6beb266f8c38eb70434707c0ba1d5ed21caf8560b8f0adbb871ae"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "dirty": [],
+  "note": "Configured mappings do not prove assertion adequacy. Explain does not query installed tests."
+}
+Native discovery e5: [["TEST_ENTRY_PRESERVATION","PRESERVES_SENTINEL","e5.entries.test_entry_preservation.preserves_sentinel",0,"Sentinel remains after blank rejection"],["TEST_HELLO_ENTRY_API","ACCEPTS_LIMIT","e5.entries.test_hello_entry_api.accepts_limit",0,"Accepts exactly one hundred characters"],["TEST_HELLO_ENTRY_API","REJECTS_ACTIVE","e5.entries.test_hello_entry_api.rejects_active",0,"Rejects invalid active flag without writes"],["TEST_HELLO_ENTRY_API","REJECTS_BLANK","e5.entries.test_hello_entry_api.rejects_blank",0,"Rejects blank input without writes"],["TEST_HELLO_ENTRY_API","REJECTS_LONG","e5.entries.test_hello_entry_api.rejects_long",0,"Rejects one hundred and one characters without writes"],["TEST_HELLO_ENTRY_API","TRIMS_TEXT","e5.entries.test_hello_entry_api.trims_text",0,"Trims valid text"]]
+e5: 6 native tests; 0 failures; 0 errors; 0 disabled
+E21_8F52386B7FE5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e21-selective-guide.LYXWPaUT/e5-selected/evidence.json
+ACCEPT: local developer feedback
+Selective demonstration outputs: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T//e21-selective-guide.LYXWPaUT

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<testsuites tests="9" disabled="0" errors="0" failures="2" name="" time=".090639" >
+<testsuite tests="9" id="1" package="e6"  disabled="0" errors="0" failures="2" name="e6" time=".090228" >
+<testsuite tests="9" id="2" package="e6.requests"  disabled="0" errors="0" failures="2" name="requests" time=".089879" >
+<testsuite tests="2" id="3" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".037463" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".029882" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".007326" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="4" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="2" name="Secure greeting requests" time=".052107" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".019812"  status="Failure">
+<failure>
+<![CDATA[
+Actual: 'Broken World' (varchar2) was expected to equal: 'Hello World' (varchar2)
+at "E21_4C4E03DBB6E6.TEST_SECURE_GREETINGS.CREATES_PAIR", line 28 ut.expect(txt).to_equal('Hello World'); ut.expect(who).to_equal(user);ut.expect(country).to_equal('PL');
+]]>
+</failure>
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".006054" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".005159" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".004998" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".00421" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".004694" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".00659"  status="Failure">
+<failure>
+<![CDATA[
+Actual: 'Broken Original' (varchar2) was expected to equal: 'Hello Original' (varchar2)
+at "E21_4C4E03DBB6E6.TEST_SECURE_GREETINGS.DUPLICATE_REQUEST", line 39 select greeting_text into txt from greeting_requests where request_key='DUP';ut.expect(txt).to_equal('Hello Original');
+]]>
+</failure>
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>
