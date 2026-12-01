@@ -127,7 +127,7 @@ Additional instructions for Sprint ${sprint}:
 ${extra_prompt}"
 fi
 
-for command_name in codex-cli tee awk; do
+for command_name in codex-cli tee awk mkfifo; do
     if ! command -v "$command_name" >/dev/null 2>&1; then
         printf 'Required command not found: %s\n' "$command_name" >&2
         exit 1
@@ -176,13 +176,23 @@ fi
 
 for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     output_file="$log_dir/attempt-$attempt.txt"
+    diagnostic_file="$log_dir/attempt-$attempt-stderr.txt"
+    diagnostic_pipe="$log_dir/attempt-$attempt-stderr.pipe"
     answer_file="$log_dir/attempt-$attempt-last-answer.txt"
 
     printf '\nAttempt %s/%s\n\n' "$attempt" "$max_attempts" >&2
 
     # Use codex-cli directly: hiai forces agentic output mode.
     # stdin remains attached to the terminal.
-    # stderr remains live; stdout is displayed live and saved.
+    # Keep CLI diagnostics separate from assistant output, but retain both live.
+    # Wait for the stderr logger before inspecting its file or starting a retry.
+    # A background FIFO reader is waitable even with macOS Bash 3.2.
+    if ! mkfifo "$diagnostic_pipe"; then
+        printf '\nCould not capture CLI diagnostics. Logs: %s\n' "$run_dir" >&2
+        exit 1
+    fi
+    tee "$diagnostic_file" < "$diagnostic_pipe" >&2 &
+    diagnostic_pid=$!
     if codex-cli --broker \
         "${new_chat[@]}" \
         --state "$state_file" \
@@ -197,7 +207,7 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
         --interim true \
         --progress true \
         --timeout 86400 \
-        --prompt "$next_prompt" |
+        --prompt "$next_prompt" 2> "$diagnostic_pipe" |
         tee "$output_file"
     then
         statuses=("${PIPESTATUS[@]}")
@@ -207,10 +217,30 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
 
     rc=${statuses[0]}
     log_rc=${statuses[1]}
+    diagnostic_rc=0
+    wait "$diagnostic_pid" || diagnostic_rc=$?
+    rm -f "$diagnostic_pipe"
 
-    if [ "$log_rc" -ne 0 ]; then
+    if [ "$log_rc" -ne 0 ] || [ "$diagnostic_rc" -ne 0 ]; then
         printf '\nCould not save output. Logs: %s\n' "$run_dir" >&2
-        exit "$log_rc"
+        if [ "$log_rc" -ne 0 ]; then exit "$log_rc"; fi
+        exit "$diagnostic_rc"
+    fi
+
+    # This is the broker's definitive missing-thread diagnostic, not a generic
+    # exit-2 failure or text quoted by the assistant. Never replace the chat here.
+    if [ "$rc" -ne 0 ] && awk '
+        { sub(/\r$/, "") }
+        /^codex-cli: thread not found in this broker instance: .+; use --new$/ { missing = 1 }
+        END { exit !missing }
+    ' "$diagnostic_file"; then
+        printf '\nSaved chat is unavailable; stopping without retrying (exit %s).\n' "$rc" >&2
+        printf 'Logs and saved state are retained in: %s\n' "$run_dir" >&2
+        printf 'After restoring access to the saved chat, resume this exact run:\n  bash %q --sprint %q --continue %q\n' \
+            "$project_root/bin/sprint-finalize.sh" "$sprint" "$run_dir" >&2
+        printf 'To deliberately start a replacement without --continue, review and reapply the instructions in %s first:\n  bash %q --sprint %q\n' \
+            "$run_dir/prompt.txt" "$project_root/bin/sprint-finalize.sh" "$sprint" >&2
+        exit "$rc"
     fi
 
     # Extract the final answer, excluding earlier progress messages.

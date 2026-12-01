@@ -759,7 +759,7 @@ Make sprint-finalize.sh stop retrying the same saved chat when the broker report
 
 Test: Demonstrate that an unavailable saved chat stops after the first definitive refusal with a nonzero exit, recovery guidance and preserved logs/resume information, while a transient failure can still retry and a valid chat resumes normally.
 
-Status: Proposed
+Status: Done
 
 ### PBI-092. Shorten sprint validation while preserving required coverage
 

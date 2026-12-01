@@ -137,6 +137,21 @@ The directory must contain `thread.json`, `sprint.txt` and `prompt.txt` for the
 selected sprint; retain it until the work is complete. Runs created before this
 directory-based resume feature lack the required metadata and cannot use this option.
 
+If the broker definitively reports that the saved thread is not found, the
+launcher stops on that first refusal with a nonzero exit instead of retrying the
+unavailable chat ([PBI-091](BACKLOG.md#pbi-091-stop-sprint-finalization-retries-when-the-saved-chat-is-unavailable)).
+It preserves the run directory and resume pointer, and saves live CLI diagnostics
+separately as `attempt-N-stderr.txt`; assistant output stays in `attempt-N.txt`.
+The error prints an explicit resume command for use after access is restored and
+a command to deliberately start a replacement without `--continue`, after reviewing
+and reapplying the saved `prompt.txt` instructions. A replacement is never started
+automatically. Other failures retain the existing bounded retry behavior.
+
+Run `python3 tests/test_sprint_finalize.py` for the focused
+[launcher regression checks](tests/test_sprint_finalize.py). They use an isolated
+mock CLI to verify failure classification, bounded retries, normal continuation
+and preservation of logs/state; they do not launch a real sprint or broker.
+
 Running it submits the included Product Owner authorization to activate/resume
 the selected sprint in YOLO mode, accept CLI approvals, create sprint companion
 repositories, commit work and push the progress repository on finalization.

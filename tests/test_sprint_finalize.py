@@ -23,12 +23,20 @@ capture = Path(os.environ["CAPTURE"])
 previous = capture.read_text().splitlines() if capture.exists() else []
 with capture.open("a") as output:
     output.write(json.dumps({"args": args, "cwd": os.getcwd()}) + "\n")
-Path(args[args.index("--state") + 1]).write_text("saved state")
 mode = os.environ["MOCK_MODE"]
+missing = "codex-cli: thread not found in this broker instance: saved-thread; use --new"
+if mode == "missing" or (mode == "missing_after_retry" and previous):
+    print(missing, file=sys.stderr)
+    sys.exit(2)
+if mode in ("transient", "missing_stdout") and not previous:
+    print(missing if mode == "missing_stdout" else "codex-cli: connection reset by peer",
+          file=sys.stdout if mode == "missing_stdout" else sys.stderr)
+    sys.exit(2)
+Path(args[args.index("--state") + 1]).write_text("saved state")
 if mode == "signal":
     import signal
     os.kill(os.getppid(), signal.SIGINT)
-complete = mode == "retry" and bool(previous)
+complete = mode in ("retry", "transient", "missing_stdout") and bool(previous)
 print("Sprint status: COMPLETE")  # An interim status must never suffice.
 if mode != "unmarked":
     print("Sprint result:")
@@ -59,7 +67,58 @@ class SprintFinalizeTest(unittest.TestCase):
             result = subprocess.run(["bash", str(self.script), *args], cwd=directory,
                                     env=env, capture_output=True, text=True, timeout=30)
             calls = [json.loads(line) for line in capture.read_text().splitlines()] if capture.exists() else []
+            pointer = self.project_root / ".codex-cli/sprint-finalize/E.18.last-run"
+            self.saved_pointer = pointer.read_text() if pointer.exists() else None
+            run = Path(self.saved_pointer.strip()) if self.saved_pointer else None
+            self.saved_files = {str(p.relative_to(run)): p.read_bytes()
+                                for p in run.rglob("*") if p.is_file()} if run and run.exists() else {}
             return result, calls
+
+    def test_unavailable_saved_chat_stops_and_preserves_recovery_state(self):
+        run = self.project_root / "previous-run"
+        run.mkdir()
+        original = {"thread.json": b'{"threadId":"saved-thread"}\n',
+                    "sprint.txt": b"E.18\n", "prompt.txt": b"Original instructions.\n",
+                    "attempt-1.txt": b"Earlier assistant output.\n"}
+        for name, data in original.items():
+            (run / name).write_bytes(data)
+        result, calls = self.run_launcher("missing", "--sprint", "E.18", "--continue", str(run))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len(calls), 1)
+        self.assertNotIn("--new", calls[0]["args"])
+        self.assertNotIn("Retrying in the same chat", result.stderr)
+        self.assertIn("Saved chat is unavailable", result.stderr)
+        self.assertIn("without --continue", result.stderr)
+        self.assertIn(str(run / "prompt.txt"), result.stderr)
+        self.assertEqual(self.saved_pointer.strip(), str(run))
+        for name, data in original.items():
+            self.assertEqual(self.saved_files[name], data)
+        diagnostics = [data for name, data in self.saved_files.items()
+                       if name.endswith("attempt-1-stderr.txt")]
+        self.assertEqual(len(diagnostics), 1)
+        self.assertIn(b"thread not found in this broker instance", diagnostics[0])
+        self.assertIn("thread not found in this broker instance", result.stderr)
+
+    def test_unavailable_chat_during_automatic_retry_stops(self):
+        result, calls = self.run_launcher("missing_after_retry", "--sprint", "E.18")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("--new", calls[0]["args"])
+        self.assertNotIn("--new", calls[1]["args"])
+        self.assertIn("Saved chat is unavailable", result.stderr)
+
+    def test_transient_failure_and_assistant_diagnostic_text_still_retry(self):
+        run = self.project_root / "previous-run"
+        run.mkdir()
+        for name, value in {"thread.json": "saved state", "sprint.txt": "E.18\n",
+                            "prompt.txt": "Original instructions.\n"}.items():
+            (run / name).write_text(value)
+        for mode in ("transient", "missing_stdout"):
+            with self.subTest(mode=mode):
+                result, calls = self.run_launcher(mode, "--sprint", "E.18", "--continue", str(run))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(calls), 2)
+                self.assertTrue(all("--new" not in call["args"] for call in calls))
 
     def test_retry_resumes_checkout_and_preserves_literal_instructions(self):
         literal = 'Keep $(do-not-execute) and `literal text`.'
