@@ -1,0 +1,44 @@
+{
+  "success": false,
+  "first_failure": "migration",
+  "failures": [
+    "migration",
+    "compilation",
+    "state",
+    "backend"
+  ],
+  "identity": {
+    "merge": "06930908a5bfa125bf59436f2db1fbbb5e4b59eb",
+    "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+    "cadence": "pr",
+    "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8"
+  },
+  "reports": {
+    "source": {
+      "merge": "06930908a5bfa125bf59436f2db1fbbb5e4b59eb",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "pr",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "success",
+      "count": 1
+    },
+    "migration": {
+      "merge": "06930908a5bfa125bf59436f2db1fbbb5e4b59eb",
+      "tree": "1ce0061dd41ee56b998ac0c8e4114247a99fdb53",
+      "cadence": "pr",
+      "policy": "7cc3a6e096d0208b9083ef856179e28582aeede951a8f1f763039ee3d9a026d8",
+      "status": "failure",
+      "count": 1
+    }
+  },
+  "base": "189d2837ebc12e3961aa343122bacde026d3b956",
+  "head": "8efaa543e1c2e97a3310a073de97df4ea7ac28ad",
+  "ancestor": "f070696cc914d2313e09a34986795aeeafe4973b",
+  "stages": [
+    "source",
+    "migration"
+  ],
+  "fault": "migration",
+  "elapsed_seconds": 0.55,
+  "schema": "E8_1BFE95A0E1"
+}

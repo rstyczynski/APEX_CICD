@@ -1,0 +1,153 @@
+{
+  "checkout_seconds": 4.753726041992195,
+  "source_revision": "007b77c62310e661368dd89bde55dc554deb8fe5",
+  "source_file": "scripts/isolated_execution.py",
+  "source_sha256": "defda5eebaefa2ce95a351901072e72cb4c83c7e74ae757add2f4eea0935ed33",
+  "tools": {
+    "alpine": "3.23.0",
+    "sha256": "5552106ac866be0c46fdff7a2991a1ed85c0464301a1ac87454c41739d5b6431",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-3.23.0-aarch64.tar.gz",
+    "busybox": "1.37.0",
+    "podman": "Client:        Podman Engine\nVersion:       6.0.0\nAPI Version:   6.0.0\nGo Version:    go1.26.4\nBuilt:         Wed Jun 24 16:28:09 2026\nBuild Origin:  brew\nOS/Arch:       darwin/arm64\n\nServer:       Podman Engine\nVersion:      6.0.2\nAPI Version:  6.0.2\nGo Version:   go1.26.5-X:nodwarf5\nGit Commit:   b28edb9ad70ce4317dc762ee9ce0a6d081d154e9\nBuilt:        Tue Jul 21 02:00:00 2026\nOS/Arch:      linux/arm64\n",
+    "python": "Python 3.14.7\n",
+    "git": "git version 2.54.0\n"
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "mode": "cold",
+      "download_bytes": 4038406,
+      "seconds": {
+        "acquire": 1.7898108750232495,
+        "validate": 0.003620374947786331,
+        "import": 0.5549914170405827,
+        "execute": 0.37208616599673405,
+        "cleanup": 0.3623935839859769
+      }
+    },
+    {
+      "sample": 1,
+      "mode": "warm",
+      "download_bytes": 0,
+      "seconds": {
+        "acquire": 0.0001532090245746076,
+        "validate": 0.0033250420237891376,
+        "import": 0.48823145899223164,
+        "execute": 0.3435223330161534,
+        "cleanup": 0.38744033296825364
+      }
+    },
+    {
+      "sample": 2,
+      "mode": "cold",
+      "download_bytes": 4038406,
+      "seconds": {
+        "acquire": 2.479002791980747,
+        "validate": 0.003564791986718774,
+        "import": 0.5149408750003204,
+        "execute": 0.3299212909769267,
+        "cleanup": 0.3410830409848131
+      }
+    },
+    {
+      "sample": 2,
+      "mode": "warm",
+      "download_bytes": 0,
+      "seconds": {
+        "acquire": 0.00011137500405311584,
+        "validate": 0.001918708032462746,
+        "import": 0.4673985000117682,
+        "execute": 0.34168820799095556,
+        "cleanup": 0.38555512501625344
+      }
+    },
+    {
+      "sample": 3,
+      "mode": "cold",
+      "download_bytes": 4038406,
+      "seconds": {
+        "acquire": 1.335668749990873,
+        "validate": 0.003930374979972839,
+        "import": 0.501703959016595,
+        "execute": 0.2938410420319997,
+        "cleanup": 0.3209934170008637
+      }
+    },
+    {
+      "sample": 3,
+      "mode": "warm",
+      "download_bytes": 0,
+      "seconds": {
+        "acquire": 0.00015420804265886545,
+        "validate": 0.002976124989800155,
+        "import": 0.4746635830379091,
+        "execute": 0.3269168330007233,
+        "cleanup": 0.38249291700776666
+      }
+    }
+  ],
+  "statistics": {
+    "cold": {
+      "acquire": {
+        "n": 3,
+        "median": 1.7898108750232495,
+        "p95": 2.479002791980747
+      },
+      "validate": {
+        "n": 3,
+        "median": 0.003620374947786331,
+        "p95": 0.003930374979972839
+      },
+      "import": {
+        "n": 3,
+        "median": 0.5149408750003204,
+        "p95": 0.5549914170405827
+      },
+      "execute": {
+        "n": 3,
+        "median": 0.3299212909769267,
+        "p95": 0.37208616599673405
+      },
+      "cleanup": {
+        "n": 3,
+        "median": 0.3410830409848131,
+        "p95": 0.3623935839859769
+      }
+    },
+    "warm": {
+      "acquire": {
+        "n": 3,
+        "median": 0.0001532090245746076,
+        "p95": 0.00015420804265886545
+      },
+      "validate": {
+        "n": 3,
+        "median": 0.002976124989800155,
+        "p95": 0.0033250420237891376
+      },
+      "import": {
+        "n": 3,
+        "median": 0.4746635830379091,
+        "p95": 0.48823145899223164
+      },
+      "execute": {
+        "n": 3,
+        "median": 0.34168820799095556,
+        "p95": 0.3435223330161534
+      },
+      "cleanup": {
+        "n": 3,
+        "median": 0.38555512501625344,
+        "p95": 0.38744033296825364
+      }
+    }
+  },
+  "limitations": [
+    "Same operator and prepared Podman VM; no independent operator or fresh host claim",
+    "Clean source controller executes candidate; workload is the bounded container boundary, not SQLcl/APEX delivery",
+    "Cold refers to empty download cache; host/VM storage caches are uncontrolled",
+    "Three samples per mode; nearest-rank p95 is the maximum, not a reliable tail estimate"
+  ],
+  "integrity_challenges": "wrong release and corrupt bytes rejected before import",
+  "credentials": "fresh per run; no private files or cache persistence"
+}

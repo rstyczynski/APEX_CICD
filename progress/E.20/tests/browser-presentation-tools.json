@@ -1,0 +1,6 @@
+{
+  "Chrome": "158.0.8127.37",
+  "Playwright": "1.56.1",
+  "browser_test_Node": "v26.4.0",
+  "presentation_Node": "v24.22.3"
+}

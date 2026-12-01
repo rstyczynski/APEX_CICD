@@ -1,0 +1,34 @@
+PASS selected A/C columns and values, deferred B baseline and retained rows
+
+
+PL/SQL procedure successfully completed.
+
+"TABLE_NAME","COLUMN_NAME","DATA_TYPE","DATA_LENGTH","NULLABLE"
+"FEATURE_A","ID","NUMBER",22,"N"
+"FEATURE_A","MESSAGE","VARCHAR2",80,"Y"
+"FEATURE_A","FEATURE_NOTE","VARCHAR2",80,"N"
+"FEATURE_B","ID","NUMBER",22,"N"
+"FEATURE_B","MESSAGE","VARCHAR2",80,"Y"
+"FEATURE_C","ID","NUMBER",22,"N"
+"FEATURE_C","MESSAGE","VARCHAR2",80,"Y"
+"FEATURE_C","FEATURE_NOTE","VARCHAR2",80,"N"
+
+8 rows selected. 
+
+"FEATURE","ID","MESSAGE"
+"A",1,"retained A"
+"B",1,"retained B"
+"C",1,"retained C"
+
+"ID","AUTHOR","FILENAME","EXECTYPE","ORDEREXECUTED"
+"1796111021938","E20_OWNER","baseline-build/e20_owner/tables/feature_a.sql","EXECUTED",1
+"1796111021989","E20_OWNER","baseline-build/e20_owner/tables/feature_b.sql","EXECUTED",2
+"1796111022026","E20_OWNER","baseline-build/e20_owner/tables/feature_c.sql","EXECUTED",3
+"INSTALL_820202","SQLCL-Generated","releases/apex/f820202/f820202.xml","EXECUTED",6
+"INSTALL_820201","SQLCL-Generated","releases/apex/f820201/f820201.xml","RERAN",7
+"INSTALL_820203","SQLCL-Generated","releases/apex/f820203/f820203.xml","RERAN",8
+"1796111268597","E20_OWNER","feature-a/e20_owner/tables/feature_a.sql","EXECUTED",9
+"1796111312628","E20_OWNER","feature-c/e20_owner/tables/feature_c.sql","EXECUTED",10
+
+8 rows selected. 
+

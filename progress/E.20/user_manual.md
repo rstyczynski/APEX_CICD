@@ -20,4 +20,6 @@ If a pipeline fails, inspect the named failing step and retained logs, fix the a
 
 ## Evidence navigation
 
-Use the [offline gallery](screenshots/index.html) for capture order, readable framed results and original viewport images. Each capture links its requirement and execution record. The [chat archive index](chat/index.html) links timestamped readable conversation/tool views and structured source, with explicit accessible coverage and writer-lag limits. Screenshots and archives contain no entered passwords. Their evidence supports the [handover](sprint_E.20_handover.md) and never substitutes for the native functional checks.
+Use the [offline gallery](screenshots/index.html) for capture order, readable framed results and original viewport images. Each capture links its requirement and execution record. The [chat archive index](chat/index.html) and [export-method record](chat/export-method.md) links timestamped readable conversation/tool views and structured source, with explicit accessible coverage and writer-lag limits. Screenshots and archives contain no entered passwords. Their evidence supports the [handover](sprint_E.20_handover.md) and never substitutes for the native functional checks.
+
+B is preserved for later integration, not promised as a directly deployable stale artifact. A later release must integrate the current accepted baseline and repeat native qualification before delivery. No later release is executed in this experiment.

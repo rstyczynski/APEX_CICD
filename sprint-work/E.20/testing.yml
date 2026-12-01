@@ -49,6 +49,10 @@ jobs:
           fi
           cat publication.log
           grep -q 'HTTP 403' publication.log
+      - name: Set up declared Python runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - name: Install Oracle driver
         run: python3 -m pip install oracledb==3.4.1
       - name: Execute bounded application-user SQL

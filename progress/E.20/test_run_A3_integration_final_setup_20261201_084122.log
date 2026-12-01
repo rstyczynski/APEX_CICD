@@ -1,0 +1,7 @@
+Command: bash tests/run.sh --integration --new-only progress/E.20/new_tests.manifest
+RUN integration:test_pipeline.sh:test_E20_IT_native_selection
+PASS three actual independent GitHub/Oracle pipelines, native original stages, numbered A/C archive, B exclusion/preservation, real authenticated APEX UI and unchanged data/repeat
+PASS test_E20_IT_native_selection
+Tests: 1; failed: 0
+
+Gate process exit: 0

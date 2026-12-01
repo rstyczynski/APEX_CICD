@@ -1,6 +1,7 @@
 """Read accessible native session history; preserve actual turns without reconstruction."""
 import collections,datetime,html,json,os,re
 from pathlib import Path
+from urllib.parse import urlsplit,unquote
 PRIVATE_LABELS=tuple(json.loads(os.environ['APEX_ARCHIVE_PRIVATE_LABELS']))
 if not PRIVATE_LABELS or not all(isinstance(x,str) and x for x in PRIVATE_LABELS):
  raise ValueError('APEX_ARCHIVE_PRIVATE_LABELS must be a nonempty JSON array of nonempty strings')
@@ -23,23 +24,72 @@ def text(v):
 def pretty(v):
  if isinstance(v,str):
   try:return pretty(json.loads(v))
-  except (ValueError,RecursionError):return v
+  except (ValueError,RecursionError):
+   lines=v.splitlines()
+   if len(lines)>1:return '\n'.join(pretty(line) if line.lstrip().startswith(('{','[')) else line for line in lines)
+   return v
  if isinstance(v,list):return '\n\n'.join(map(pretty,v))
  if isinstance(v,dict):
   if v.get('type') in ('image','image_url','input_image'):return '[Returned image; reference retained in structured source.]'
-  return '\n\n'.join(k.replace('_',' ').capitalize()+': '+pretty(x) for k,x in v.items())
+  return '\n\n'.join(k.replace('_',' ').capitalize()+': '+(x if k in ('code','cmd','command','input') and isinstance(x,str) else pretty(x)) for k,x in v.items())
  return str(v)
 
 def redact(s):
  for private_label in PRIVATE_LABELS:
   s=re.sub(re.escape(private_label),"[REDACTED unrelated private metadata]",s,flags=re.I)
+ s=re.sub(r'([?&]sig=)[A-Za-z0-9%_+/.=-]+',r'\1[REDACTED signed artifact signature]',s)
  return re.sub(r'(?i)gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}', '[REDACTED credential]',s)
+
+def message_markdown(value):
+ """Resolve existing workspace-relative links without changing message wording."""
+ workspace=Path(__file__).resolve().parents[2]
+ def replace(m):
+  label,url=m.group(1),m.group(2);u=urlsplit(url)
+  if u.scheme or u.netloc or not u.path or Path(u.path).is_absolute():return m.group(0)
+  if (ROOT/unquote(u.path)).exists():return m.group(0)
+  target=workspace/unquote(u.path)
+  if not target.exists():return m.group(0)
+  relative=os.path.relpath(target,ROOT)+(('#'+u.fragment) if u.fragment else '')
+  return '['+label+']('+relative+')'
+ pieces=re.split(r'(```.*?```)',value,flags=re.S)
+ return ''.join(piece if piece.startswith('```') else re.sub(r'\[([^\]]*)\]\(([^)]+)\)',replace,piece) for piece in pieces)
 
 def page(title,body):
  return '<!doctype html><meta charset="utf-8"><title>'+html.escape(title)+'</title><style>body{max-width:1100px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui;color:#17233a;background:#fafbfe}article{border-top:2px solid #d5deef;margin-top:2em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f8;padding:1em}nav{position:sticky;top:0;background:#fff;padding:.7em}h2{color:#164d8f}</style>'+body
 
+def native_api_snapshot():
+ from read_history_api import read_history
+ result=read_history();thread=result['thread'];counts=collections.Counter();api_texts=set()
+ def clean(v):
+  if isinstance(v,dict):
+   if v.get('type') in ('reasoning','Reasoning'):return None
+   if v.get('type') in ('image','image_url','input_image'):return {'type':'text','text':'[REDACTED native window image; isolated product viewport evidence is retained separately]'}
+   return {k:clean(x) for k,x in v.items() if k not in ('memoryCitation',)}
+  if isinstance(v,list):return [clean(x) for x in v if not (isinstance(x,dict) and x.get('type') in ('reasoning','Reasoning'))]
+  if isinstance(v,str):
+   if any(x in v for x in PRIVATE_LABELS+('PID COMMAND','KeePassXC','ID: DocStage','outline sidebar')):return '[REDACTED unrelated private browser/process context]'
+   return redact(PRIVATE_LINE_PATTERN.sub( '[REDACTED unrelated personal browser tab]',v))
+  return v
+ kept=[]
+ for turn in thread.get('turns',[]):
+  items=[]
+  for item in turn.get('items',[]):
+   kind=item.get('type')
+   if kind=='reasoning':continue
+   counts[kind]+=1
+   if kind=='agentMessage':api_texts.add(('assistant',item.get('text','').strip()))
+   if kind=='userMessage':api_texts.add(('user',text(item.get('content',[])).strip()))
+   items.append(clean(item))
+  kept.append({k:clean(v) for k,v in turn.items() if k!='items'}|{'items':items})
+ selected={k:thread.get(k) for k in ('id','createdAt','updatedAt','historyMode','cwd','status')}
+ selected['turns']=kept
+ return {'method':'Codex app-server thread/read, includeTurns=true, local stdio','redactions':'Internal reasoning excluded; unrelated personal browser/process context and native window images explicitly redacted; credential-shaped tokens redacted.','thread':selected},counts,api_texts
+
 def main():
  ROOT.mkdir(exist_ok=True)
+ api=None;api_counts={};api_texts=set();api_error=None
+ try:api,api_counts,api_texts=native_api_snapshot()
+ except Exception as e:api_error=str(e)
  files=sorted((Path.home()/'.codex/sessions').rglob('*'+THREAD+'*.jsonl'))
  records=[];bad=0
  for f in files:
@@ -89,14 +139,22 @@ def main():
     return v
    item=private_scrub(item)
    item=json.loads(redact(json.dumps(item,ensure_ascii=False)));retained.append(item)
-   tools.append((n,stamp,name,label,pretty(item['content'])))
+   body=item['content'] if label=='call' and kind=='custom_tool_call' and isinstance(item['content'],str) else pretty(item['content'])
+   tools.append((n,stamp,name,label,body))
+ if api is not None:(ROOT/(BASE+'-api.json')).write_text(json.dumps(api,ensure_ascii=False,indent=2)+'\n')
+ if api is not None:
+  native_texts={(role.lower(),value.strip()) for _,_,role,_,value in turns}
+  if not api_texts.issubset(native_texts):raise RuntimeError('API returned messages absent from persisted timestamp stream; retained API source is saved, readable export must be retried')
  source=ROOT/(BASE+'.jsonl');source.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in retained))
- coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. Native local session-history JSONL fallback, {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete.'
- nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a></nav>'
+ method=('Supported native thread/read snapshot, with '+', '.join(str(v)+' '+k for k,v in api_counts.items())+' accessible non-reasoning items, plus supplemental native persisted records for original tool arguments/results and initial project-instructions context.' if api is not None else 'Native thread/read unavailable: '+str(api_error)+'. Supplemental persisted-record fallback only.')
+ message_range=(f'Conversation messages 1–{len(turns)}, user messages 1–{sum(t[2]=="User" for t in turns)}, assistant messages 1–{sum(t[2]=="Assistant" for t in turns)}; message timestamps {turns[0][1] if turns else "unavailable"} through {turns[-1][1] if turns else "unavailable"}. Upstream tool-output truncation notices are retained as received; omitted tool text is not reconstructed.')
+ coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use persisted timestamps and actual message text, cross-checked against the API where available. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete. {message_range}'
+ api_nav=(f' · <a href="{BASE}-api.json">Native history API source</a>' if api is not None else '')
+ nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a>{api_nav}</nav>'
  md=['# E.20 conversation','',coverage,'',f'[Index](index.md) · [HTML]({BASE}.html) · [Tool activity]({BASE}-tools.md)',''];body=nav+'<h1>E.20 conversation</h1><p>'+html.escape(coverage)+'</p>'
  for n,stamp,role,phase,value in turns:
   label=f'{role} · {stamp}'+(' · '+phase if phase else '')
-  md.extend(['## '+label,'',value,'',f'[Associated tool timeline, source record {n}]({BASE}-tools.md)',''])
+  md.extend(['## '+label,'',message_markdown(value),'',f'[Associated tool timeline, source record {n}]({BASE}-tools.md)',''])
   body+=f'<article id="r{n}"><h2>{html.escape(label)}</h2><div style="white-space:pre-wrap">{html.escape(value)}</div><a href="{BASE}-tools.html#r{n}">Tool timeline near source record {n}</a></article>'
  # Tool anchors for every conversation record keep association links valid.
  toolmd=['# E.20 tool activity','',coverage,'',f'[Conversation]({BASE}.md) · [HTML]({BASE}-tools.html)',''];toolhtml=f'<nav><a href="{BASE}.html">Conversation</a> · <a href="index.html">Index</a></nav><h1>Tool activity</h1>'
@@ -110,11 +168,11 @@ def main():
  (ROOT/(BASE+'.md')).write_text('\n'.join(md));(ROOT/(BASE+'.html')).write_text(page('E.20 conversation',body))
  (ROOT/(BASE+'-tools.md')).write_text('\n'.join(toolmd));(ROOT/(BASE+'-tools.html')).write_text(page('E.20 tool activity',toolhtml))
  manifest=ROOT/'snapshots.json';snapshots=json.loads(manifest.read_text()) if manifest.exists() else []
- snapshots.append({'base':BASE,'thread':THREAD,'exported':STAMP,'context':CONTEXT,'coverage':coverage});manifest.write_text(json.dumps(snapshots,indent=2)+'\n')
- idx=['# E.20 chat archive','', 'Accessible native history snapshots; coverage and limitations are stated for every snapshot. No reconstruction or completeness claim.',''];ih='<h1>E.20 chat archive</h1>'
+ snapshots.append({'api':api is not None,'base':BASE,'thread':THREAD,'exported':STAMP,'context':CONTEXT,'coverage':coverage});manifest.write_text(json.dumps(snapshots,indent=2)+'\n')
+ idx=['# E.20 chat archive','', '[Export method and coverage](export-method.md)','', 'Accessible native history snapshots; coverage and limitations are stated for every snapshot. No reconstruction or completeness claim.',''];ih='<h1>E.20 chat archive</h1><p><a href="export-method.md">Export method and coverage</a></p>'
  for s in snapshots:
-  b=s['base'];idx.extend([f'## {b}','',s['coverage'],'',f'[Conversation Markdown]({b}.md) · [HTML]({b}.html) · [Tools Markdown]({b}-tools.md) · [Tools HTML]({b}-tools.html) · [Structured source]({b}.jsonl)',''])
-  ih+='<article><h2>'+html.escape(b)+'</h2><p>'+html.escape(s['coverage'])+'</p>'+ ' · '.join(f'<a href="{b}{suffix}">{label}</a>' for suffix,label in [('.md','Markdown'),('.html','HTML'),('-tools.md','Tools Markdown'),('-tools.html','Tools HTML'),('.jsonl','Structured source')])+'</article>'
+  b=s['base'];idx.extend([f'## {b}','',s['coverage'],'',f'[Conversation Markdown]({b}.md) · [HTML]({b}.html) · [Tools Markdown]({b}-tools.md) · [Tools HTML]({b}-tools.html) · [Structured source]({b}.jsonl)'+(f' · [Native history API source]({b}-api.json)' if s.get('api') else ''),''])
+  ih+='<article><h2>'+html.escape(b)+'</h2><p>'+html.escape(s['coverage'])+'</p>'+ ' · '.join(f'<a href="{b}{suffix}">{label}</a>' for suffix,label in [('.md','Markdown'),('.html','HTML'),('-tools.md','Tools Markdown'),('-tools.html','Tools HTML'),('.jsonl','Structured source')]+([('-api.json','Native history API source')] if s.get('api') else []))+'</article>'
  (ROOT/'index.md').write_text('\n'.join(idx));(ROOT/'index.html').write_text(page('E.20 chat archive',ih))
  print(coverage)
 if __name__=='__main__':main()

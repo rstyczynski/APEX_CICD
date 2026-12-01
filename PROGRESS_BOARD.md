@@ -74,7 +74,7 @@
 | Sprint E.19 | Done | PBI-087.1 | Done |
 | Sprint E.19 | Done | PBI-087.2 | Done |
 | Sprint E.19 | Done | PBI-087.3 | Done |
-| Sprint E.20 | under_construction | PBI-088 | under_construction |
-| Sprint E.20 | under_construction | PBI-088.1 | tested |
-| Sprint E.20 | under_construction | PBI-088.2 | tested |
-| Sprint E.20 | under_construction | PBI-088.3 | under_construction |
+| Sprint E.20 | Done | PBI-088 | Done |
+| Sprint E.20 | Done | PBI-088.1 | Done |
+| Sprint E.20 | Done | PBI-088.2 | Done |
+| Sprint E.20 | Done | PBI-088.3 | Done |

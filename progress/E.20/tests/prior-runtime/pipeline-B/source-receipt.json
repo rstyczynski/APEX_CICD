@@ -1,0 +1,11 @@
+{
+  "feature": "B",
+  "source": "cf193c19c18b3e50439c941a5496ebeb19cfbfc2",
+  "run": "46602189312",
+  "migration": "dist/releases/next/changes/feature-b/e20_owner/tables/feature_b.sql",
+  "sha256": "2dfc18746550683e513ccc30b48ad8ff8cf51c7a751d98d00112a5eb2938ca19",
+  "ui_source": true,
+  "tables": [
+    "E20_OWNER.FEATURE_B"
+  ]
+}

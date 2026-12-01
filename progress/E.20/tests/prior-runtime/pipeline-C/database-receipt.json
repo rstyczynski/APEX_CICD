@@ -1,0 +1,11 @@
+{
+  "feature": "C",
+  "source": "99bf546b731603b5f5a197ed22f8cda3065957e3",
+  "run": "46602241449",
+  "retained_rows": 3,
+  "changed_tables": [
+    "E20_OWNER.FEATURE_C"
+  ],
+  "observed_note": "C shipped",
+  "apex_browser": false
+}

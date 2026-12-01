@@ -1,0 +1,8 @@
+Command: bash tests/run.sh --integration --new-only progress/E.20/regression_e18.manifest
+E18_RUN_IDS=45846143379 45846150456 45848134832 45848140354
+RUN integration:test_pipeline_capacity.sh:test_pipeline_capacity_real
+PASS four real comparison cells with complete validation; percentiles use nearest rank, n=2 per cell
+PASS test_pipeline_capacity_real
+Tests: 1; failed: 0
+
+Gate process exit: 0

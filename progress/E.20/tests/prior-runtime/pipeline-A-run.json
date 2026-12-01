@@ -1,0 +1,106 @@
+{
+  "conclusion": "success",
+  "headSha": "2ce34b7d708dc1f9ed8d336bceb5e45b7a78851c",
+  "jobs": [
+    {
+      "completedAt": "2026-12-01T07:54:30Z",
+      "conclusion": "success",
+      "databaseId": 142485420462,
+      "name": "feature",
+      "startedAt": "2026-12-01T07:52:58Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-01T07:53:00Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-01T07:52:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:53:02Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "startedAt": "2026-12-01T07:53:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:53:02Z",
+          "conclusion": "success",
+          "name": "Check declared feature source and native staging contract",
+          "number": 3,
+          "startedAt": "2026-12-01T07:53:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:21Z",
+          "conclusion": "success",
+          "name": "Start isolated Oracle database",
+          "number": 4,
+          "startedAt": "2026-12-01T07:53:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:23Z",
+          "conclusion": "success",
+          "name": "Apply exact native baseline table migrations and seed retained rows",
+          "number": 5,
+          "startedAt": "2026-12-01T07:54:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:23Z",
+          "conclusion": "success",
+          "name": "Apply this branch exact native feature migration",
+          "number": 6,
+          "startedAt": "2026-12-01T07:54:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:24Z",
+          "conclusion": "success",
+          "name": "Verify executable feature query and untouched tables",
+          "number": 7,
+          "startedAt": "2026-12-01T07:54:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:26Z",
+          "conclusion": "success",
+          "name": "Preserve attributable pipeline evidence",
+          "number": 8,
+          "startedAt": "2026-12-01T07:54:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:27Z",
+          "conclusion": "success",
+          "name": "Clean isolated Oracle execution",
+          "number": 9,
+          "startedAt": "2026-12-01T07:54:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:28Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 18,
+          "startedAt": "2026-12-01T07:54:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T07:54:28Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-01T07:54:28Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.20/actions/runs/46602029286/job/142485420462"
+    }
+  ],
+  "status": "completed"
+}

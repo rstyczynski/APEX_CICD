@@ -1,7 +1,7 @@
 {
   "feature": "A",
-  "source": "2ce34b7d708dc1f9ed8d336bceb5e45b7a78851c",
-  "run": "46602029286",
+  "source": "a4c25ea0222731992160d0afede57a024b5810ed",
+  "run": "46608027075",
   "retained_rows": 3,
   "changed_tables": [
     "E20_OWNER.FEATURE_A"

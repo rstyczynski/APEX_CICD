@@ -10,7 +10,7 @@ for p in images:
  receipt=S/'tests'/f'browser-{phase}-{author}-{feature}.json'
  r=json.loads(receipt.read_text()) if receipt.exists() else {}
  title=f'{phase}: {"target" if author=="i" else "author "+author.upper()} / feature {feature.upper()}'
- caption='Blank authentication screen before entering temporary private credentials.' if state=='login' else r.get('observed','Capture retained for error investigation. See execution record.')
+ caption='Blank authentication screen before entering temporary private credentials.' if state=='login' else 'After Sign In: '+r.get('observed','Capture retained for error investigation. See execution record.')
  framed=p
  if state=='result':
   framed=p.with_stem(p.stem+'-framed');im=Image.open(p);im.crop((0,0,min(720,im.width),min(180,im.height))).save(framed)
@@ -22,6 +22,7 @@ for i,(p,f,t,c,r) in enumerate(entries):
  links=f'<a href="{p.name}">Full-resolution viewport</a>'
  if f!=p:links+=f' · <a href="{f.name}">Framed result</a>'
  if r.exists():links+=f' · <a href="../tests/{r.name}">Functional observation</a>'
- body.append(f'<section id="capture-{i}"><h2>{i+1}. {html.escape(t)}</h2><p>{html.escape(c)}</p><p><a href="../sprint_E.20_checklist.md">R1/R5/R6</a> · {links}</p><a href="{p.name}"><img src="{f.name}" alt="{html.escape(c)}"></a><p><a href="#capture-{max(0,i-1)}">Previous</a> · <a href="#overview">Overview</a> · <a href="#capture-{min(len(entries)-1,i+1)}">Next</a></p></section>')
+ if i==0 or entries[i-1][2]!=t:body.append('<h2>Scenario: '+html.escape(t)+'</h2>')
+ body.append(f'<section id="capture-{i}"><h3>{i+1}. {html.escape(t)}</h3><p>{html.escape(c)}</p><p><a href="../sprint_E.20_checklist.md">R1/R5/R6</a> · {links}</p><a href="{p.name}"><img src="{f.name}" alt="{html.escape(c)}"></a><p><a href="#capture-{max(0,i-1)}">Previous</a> · <a href="#overview">Overview</a> · <a href="#capture-{min(len(entries)-1,i+1)}">Next</a></p></section>')
  md.extend([f'## {i+1}. {t}','',c,'',f'[Original]({p.name})'+(f' · [Framed]({f.name})' if f!=p else '')+(f' · [Execution observation](../tests/{r.name})' if r.exists() else '')+' · Requirements R1/R5/R6.',''])
 (D/'index.html').write_text('\n'.join(body));(D/'evidence-index.md').write_text('\n'.join(md));print(f'Indexed {len(entries)} actual viewports with local navigation and evidence links')

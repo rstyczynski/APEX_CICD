@@ -1,0 +1,14 @@
+[
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T092810-90949/operations.log",
+    "retained": "tests/regression-replay/B1_smoke_final_setup-20261201_083854/progress/E.12/tests/legacy-regression/run-20261201T092810-90949/operations.log",
+    "sha256": "b722d721af39678913fe58c8fc6328bb1871fdd780ad8d56633765225a7dc265",
+    "restored_previous": true
+  },
+  {
+    "original": "progress/E.12/tests/legacy-regression/run-20261201T092810-90949/runtime.log",
+    "retained": "tests/regression-replay/B1_smoke_final_setup-20261201_083854/progress/E.12/tests/legacy-regression/run-20261201T092810-90949/runtime.log",
+    "sha256": "6b397c5622b06e8fe5da6c824763fc9bf23abc35a62e76efd77dc434938a2240",
+    "restored_previous": true
+  }
+]

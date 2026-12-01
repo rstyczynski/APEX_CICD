@@ -29,6 +29,21 @@ Git records the common source and independent feature branches. SQLcl PROJECT ex
 
 `lab.py prepare` opens the declared prepared PDBs and creates only new E20 schemas/workspaces/users. It stores newly generated passwords and private SQLcl homes under an OS temporary directory. It refuses collisions through native Oracle errors, masks secret values in returned output and does not recreate retained credentials in scratch. `lab.py sql <author> <label>` checks actual qualified build and project version, establishes one private schema connection, runs exactly the SQL supplied on stdin and records output. It does not choose, sequence or automate the release lifecycle. `lab.py sys` is a fixture administrator operation and is not required for ordinary application work. Source: [lab.py](../../sprint-work/E.20/lab.py).
 
+Before the historical prepare invocation below, inspect its complete administrative SQL template. The two password expressions resolve only in the private in-memory input; this is a source disclosure, not a literal command to paste with placeholder credentials. The helper also issues `alter pluggable database E4<letter> open` once per declared PDB; an already-open PDB is accepted only for ORA-65019.
+
+```python
+f'''create user E20_OWNER identified by "{state['password']}" default tablespace E4_DATA quota unlimited on E4_DATA;
+grant create session,create table,create view,create procedure,create sequence,create trigger to E20_OWNER;
+begin
+ apex_instance_admin.add_workspace(p_workspace_id=>8202000000000000,p_workspace=>'E20',p_primary_schema=>'E20_OWNER');
+ apex_util.set_workspace(p_workspace=>'E20');
+ apex_util.create_user(p_user_name=>'E20_USER',p_web_password=>'{state['runtime_password']}',p_email_address=>'e20@example.invalid',p_change_password_on_first_use=>'N');
+ commit;
+end;
+/'''
+```
+
+
 The one-time author seeding operation imports the unchanged accepted seed application through native APEX_APPLICATION_INSTALL overrides, then applies the authored Home-page component recipe and inserts the declared synthetic rows. `seed-author.py` performs only that one baseline operation for its named author. Complete SQL inputs follow before their historical invocation.
 
 ### Baseline table source
@@ -1322,6 +1337,117 @@ The [workflow](../../sprint-work/E.20/feature.yml) validates exact table declara
 
 The pipeline's complete inline SQL is defined in feature.yml and pipeline.cjs; the exact native feature scripts are [A](tests/original-stage-A.sql), [B](tests/original-stage-B.sql) and [C](tests/original-stage-C.sql). Those are generated migrations, not custom replacements. The source/run receipts identify the precise bytes tested.
 
+### Exact SQL executed by the hosted feature checks
+
+The workflow creates a schema without an authentication credential, applies the native baseline scripts and inserts the declared retained rows. Complete native stage inputs and database assertion blocks follow before dispatch. SERVEROUTPUT is enabled after the PDB switch. Native SQL errors or a missing explicit marker fail the job.
+
+```sql
+whenever sqlerror exit failure rollback
+alter session set container=FREEPDB1;
+create user E20_OWNER no authentication quota unlimited on users;
+grant create session,create table to E20_OWNER;
+@/tmp/baseline/feature_a.sql
+@/tmp/baseline/feature_b.sql
+@/tmp/baseline/feature_c.sql
+insert into E20_OWNER.feature_a values(1,'retained A');
+insert into E20_OWNER.feature_b values(1,'retained B');
+insert into E20_OWNER.feature_c values(1,'retained C');
+commit;
+```
+
+
+#### Feature A native stage
+
+```sql
+-- liquibase formatted sql
+-- changeset E20_OWNER:1796111268597 stripComments:false  logicalFilePath:feature-a/e20_owner/tables/feature_a.sql
+-- sqlcl_snapshot src/database/e20_owner/tables/feature_a.sql:9a9c0f9703ae17600ce0c7e41375e144dd88ea70:924af600fc8922b06a388ab4c7e5509acbfcdb96:alter
+
+alter table e20_owner.feature_a add (
+    feature_note varchar2(80) default 'A shipped' not null enable
+)
+/
+```
+
+
+#### Feature A actual database assertion source
+
+```sql
+whenever sqlerror exit failure rollback
+alter session set container=FREEPDB1;
+set serveroutput on
+declare n number; s varchar2(80);begin
+select count(*) into n from dba_tab_columns where owner='E20_OWNER' and column_name='FEATURE_NOTE';if n<>1 then raise_application_error(-20020,'other feature changed');end if;
+select feature_note into s from E20_OWNER.feature_A where id=1 and message='retained A';if s<>'A shipped' then raise_application_error(-20020,'wrong feature value');end if;
+select count(*) into n from E20_OWNER.feature_A where id=1 and message='retained A';if n<>1 then raise_application_error(-20020,'lost A');end if;
+select count(*) into n from E20_OWNER.feature_B where id=1 and message='retained B';if n<>1 then raise_application_error(-20020,'lost B');end if;
+select count(*) into n from E20_OWNER.feature_C where id=1 and message='retained C';if n<>1 then raise_application_error(-20020,'lost C');end if;
+dbms_output.put_line('PASS feature A query, owned migration and all retained rows');end;
+/
+```
+
+
+#### Feature B native stage
+
+```sql
+-- liquibase formatted sql
+-- changeset E20_OWNER:1796111311536 stripComments:false  logicalFilePath:feature-b/e20_owner/tables/feature_b.sql
+-- sqlcl_snapshot src/database/e20_owner/tables/feature_b.sql:ccd9f0110401c9001b9f71262714724c7048acde:62685862ca20797f118a00f757a777464ee45db3:alter
+
+alter table e20_owner.feature_b add (
+    feature_note varchar2(80) default 'B shipped' not null enable
+)
+/
+```
+
+
+#### Feature B actual database assertion source
+
+```sql
+whenever sqlerror exit failure rollback
+alter session set container=FREEPDB1;
+set serveroutput on
+declare n number; s varchar2(80);begin
+select count(*) into n from dba_tab_columns where owner='E20_OWNER' and column_name='FEATURE_NOTE';if n<>1 then raise_application_error(-20020,'other feature changed');end if;
+select feature_note into s from E20_OWNER.feature_B where id=1 and message='retained B';if s<>'B shipped' then raise_application_error(-20020,'wrong feature value');end if;
+select count(*) into n from E20_OWNER.feature_A where id=1 and message='retained A';if n<>1 then raise_application_error(-20020,'lost A');end if;
+select count(*) into n from E20_OWNER.feature_B where id=1 and message='retained B';if n<>1 then raise_application_error(-20020,'lost B');end if;
+select count(*) into n from E20_OWNER.feature_C where id=1 and message='retained C';if n<>1 then raise_application_error(-20020,'lost C');end if;
+dbms_output.put_line('PASS feature B query, owned migration and all retained rows');end;
+/
+```
+
+
+#### Feature C native stage
+
+```sql
+-- liquibase formatted sql
+-- changeset E20_OWNER:1796111312628 stripComments:false  logicalFilePath:feature-c/e20_owner/tables/feature_c.sql
+-- sqlcl_snapshot src/database/e20_owner/tables/feature_c.sql:fad760d7db859cf6ed8aebf8276148324d555bc2:e6b3e2c3ff49539856fb1bfa403f58c86a6e9f6e:alter
+
+alter table e20_owner.feature_c add (
+    feature_note varchar2(80) default 'C shipped' not null enable
+)
+/
+```
+
+
+#### Feature C actual database assertion source
+
+```sql
+whenever sqlerror exit failure rollback
+alter session set container=FREEPDB1;
+set serveroutput on
+declare n number; s varchar2(80);begin
+select count(*) into n from dba_tab_columns where owner='E20_OWNER' and column_name='FEATURE_NOTE';if n<>1 then raise_application_error(-20020,'other feature changed');end if;
+select feature_note into s from E20_OWNER.feature_C where id=1 and message='retained C';if s<>'C shipped' then raise_application_error(-20020,'wrong feature value');end if;
+select count(*) into n from E20_OWNER.feature_A where id=1 and message='retained A';if n<>1 then raise_application_error(-20020,'lost A');end if;
+select count(*) into n from E20_OWNER.feature_B where id=1 and message='retained B';if n<>1 then raise_application_error(-20020,'lost B');end if;
+select count(*) into n from E20_OWNER.feature_C where id=1 and message='retained C';if n<>1 then raise_application_error(-20020,'lost C');end if;
+dbms_output.put_line('PASS feature C query, owned migration and all retained rows');end;
+/
+```
+
 The executed dispatch commands are repeatable:
 
 ```bash
@@ -1330,7 +1456,7 @@ gh workflow run feature.yml -R rstyczynski/APEX_CICD_E.20 --ref feature-b -f fea
 gh workflow run feature.yml -R rstyczynski/APEX_CICD_E.20 --ref feature-c -f feature=C
 ```
 
-Accepted real runs are A 46602029286, B 46602189312 and C 46602241449. Each passed all named tests and cleanup. First runs 46601362788, 46601426612 and 46601554922 failed because ALTER SESSION reset DBMS_OUTPUT and the required explicit marker was missing. Enabling SERVEROUTPUT after the switch repaired the test setup without changing migrations or assertions. Failed trials remain evidence, never passes.
+Accepted real runs are A 46608027075, B 46608042807 and C 46608058773. Each passed all named tests and cleanup. First runs 46601362788, 46601426612 and 46601554922 failed because ALTER SESSION reset DBMS_OUTPUT and the required explicit marker was missing. Enabling SERVEROUTPUT after the switch repaired the test setup without changing migrations or assertions. Failed trials remain evidence, never passes.
 
 ## 5. Select A/C and retain B
 
@@ -1446,13 +1572,13 @@ python3 "$ROOT/sprint-work/E.20/lab.py" sql I demo-assert <<SQL
 SQL
 ```
 
-The SQL inputs are fully disclosed above. Review [the native repeat](tests/selected-repeat.log), [unchanged data](tests/retained-repeat.log) and actual repeated target browser receipts. Current developer demonstration and final counts are owned by [handover](sprint_E.20_handover.md) and [tests](sprint_E.20_tests.md); pending work must not be inferred complete from this expected-outcome description.
+The SQL inputs are fully disclosed above. Review [the native repeat](tests/selected-repeat.log), [unchanged data](tests/retained-repeat.log) and actual repeated target browser receipts. Current developer demonstration and final counts are owned by [handover](sprint_E.20_handover.md) and [tests](sprint_E.20_tests.md); the performed actions and final outcomes are explicitly recorded there.
 
 ## 8. Verify the evidence and handover artifacts
 
 ### What the evidence reader and archive operation do
 
-`tests/multiple_staging.py` has separate smoke, synthetic unit and real integration modes. Integration rechecks actual successful GitHub runs, their head revisions, exact migration bytes, original branch identities, native stage logs, archive contents, actual browser receipts, target assertions and unchanged retained data. It does not fabricate execution or accept a saved summary alone. `archive_chat.py` reads accessible native local session records and creates timestamped readable conversation/tool views plus filtered structured source. It excludes internal reasoning/instructions and duplicated accounting/state records and explicitly reports inaccessible/writer-buffer/later-message limits.
+`tests/multiple_staging.py` has separate smoke, synthetic unit and real integration modes. Integration rechecks actual successful GitHub runs, their head revisions, exact migration bytes, original branch identities, native stage logs, archive contents, actual browser receipts, target assertions and unchanged retained data. It does not fabricate execution or accept a saved summary alone. `archive_chat.py` reads the supported native thread/read history API and supplemental persisted records and creates timestamped readable conversation/tool views plus sanitized native API JSON and supplemental JSONL source. It excludes internal reasoning/instructions and duplicated accounting/state records and explicitly reports inaccessible/writer-buffer/later-message limits.
 
 ```bash
 cd "$ROOT"
@@ -1468,4 +1594,32 @@ Open the local HTML gallery in Chrome to use the thumbnail overview, previous/ne
 
 ## Presentation map
 
-The paired PPTX is being built after final target/gate results. Final slide titles and numbers will be inserted here following visual verification. Screenshots remain execution evidence, not illustrations. The presentation distinguishes delivered prototype criteria from production requirements and explains the failed worktree, missing-output marker and rejected restage trials.
+The paired [editable PowerPoint](sprint_E.20_increment_demo.pptx) follows the complete journey. The dark technical-handover layout takes its palette and prose typography from the prior E.19 deck, while listings use the locally required Courier. Native text and notes remain editable; screenshots are original application evidence with clearly identified framing.
+
+
+1. Multiple native feature stages.
+2. Agenda.
+3. Goal and native responsibilities.
+4. Scope and declared table ownership.
+5. Native responsibilities and processing.
+6. Independent author journey.
+7. Baseline before feature work.
+8. Developer A changes one table and UI.
+9. Developer B remains independently ready.
+10. Developer C changes one table and UI.
+11. Export, commit, stage and verify each branch.
+12. Run each independent feature pipeline.
+13. Selected release and retained data.
+14. One numbered native release keeps both stages.
+15. Number and package the selected work.
+16. Deploy A and C through SQLcl PROJECT.
+17. Deferred B stays on the baseline UI.
+18. Repeat executes zero changesets.
+19. Failed trials and corrections.
+20. Linked worktrees omitted table migrations.
+21. Combined comparison required a narrower scope.
+22. The pipeline required an explicit result marker.
+23. Historical download failure and complete retry.
+24. Verification and handover.
+25. Delivered outcomes and remaining boundaries.
+26. Q&A.

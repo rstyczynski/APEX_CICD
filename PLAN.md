@@ -535,7 +535,7 @@ Backlog Items:
 
 ## Sprint E.20 - Verify multiple feature staging with UI and database changes
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: smoke, unit, integration
 Regression: smoke, unit, integration

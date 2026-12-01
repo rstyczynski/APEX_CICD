@@ -1,0 +1,106 @@
+[
+  {
+    "slide": 1,
+    "title": "Multiple native feature stages"
+  },
+  {
+    "slide": 2,
+    "title": "Agenda"
+  },
+  {
+    "slide": 3,
+    "title": "Goal and native responsibilities"
+  },
+  {
+    "slide": 4,
+    "title": "Scope and declared table ownership"
+  },
+  {
+    "slide": 5,
+    "title": "Native responsibilities and processing"
+  },
+  {
+    "slide": 6,
+    "title": "Independent author journey"
+  },
+  {
+    "slide": 7,
+    "title": "Baseline before feature work"
+  },
+  {
+    "slide": 8,
+    "title": "Developer A changes one table and UI"
+  },
+  {
+    "slide": 9,
+    "title": "Developer B remains independently ready"
+  },
+  {
+    "slide": 10,
+    "title": "Developer C changes one table and UI"
+  },
+  {
+    "slide": 11,
+    "title": "Export, commit, stage and verify each branch"
+  },
+  {
+    "slide": 12,
+    "title": "Run each independent feature pipeline"
+  },
+  {
+    "slide": 13,
+    "title": "Selected release and retained data"
+  },
+  {
+    "slide": 14,
+    "title": "One numbered native release keeps both stages"
+  },
+  {
+    "slide": 15,
+    "title": "Number and package the selected work"
+  },
+  {
+    "slide": 16,
+    "title": "Deploy A and C through SQLcl PROJECT"
+  },
+  {
+    "slide": 17,
+    "title": "Deferred B stays on the baseline UI"
+  },
+  {
+    "slide": 18,
+    "title": "Repeat executes zero changesets"
+  },
+  {
+    "slide": 19,
+    "title": "Failed trials and corrections"
+  },
+  {
+    "slide": 20,
+    "title": "Linked worktrees omitted table migrations"
+  },
+  {
+    "slide": 21,
+    "title": "Combined comparison required a narrower scope"
+  },
+  {
+    "slide": 22,
+    "title": "The pipeline required an explicit result marker"
+  },
+  {
+    "slide": 23,
+    "title": "Historical download failure and complete retry"
+  },
+  {
+    "slide": 24,
+    "title": "Verification and handover"
+  },
+  {
+    "slide": 25,
+    "title": "Delivered outcomes and remaining boundaries"
+  },
+  {
+    "slide": 26,
+    "title": "Q&A"
+  }
+]

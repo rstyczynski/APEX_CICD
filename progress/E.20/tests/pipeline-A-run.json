@@ -1,105 +1,121 @@
 {
   "conclusion": "success",
-  "headSha": "2ce34b7d708dc1f9ed8d336bceb5e45b7a78851c",
+  "headSha": "a4c25ea0222731992160d0afede57a024b5810ed",
   "jobs": [
     {
-      "completedAt": "2026-12-01T07:54:30Z",
+      "completedAt": "2026-12-01T08:35:49Z",
       "conclusion": "success",
-      "databaseId": 142485420462,
+      "databaseId": 142505711851,
       "name": "feature",
-      "startedAt": "2026-12-01T07:52:58Z",
+      "startedAt": "2026-12-01T08:33:31Z",
       "status": "completed",
       "steps": [
         {
-          "completedAt": "2026-12-01T07:53:00Z",
+          "completedAt": "2026-12-01T08:33:34Z",
           "conclusion": "success",
           "name": "Set up job",
           "number": 1,
-          "startedAt": "2026-12-01T07:52:59Z",
+          "startedAt": "2026-12-01T08:33:32Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:53:02Z",
+          "completedAt": "2026-12-01T08:33:35Z",
           "conclusion": "success",
           "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
           "number": 2,
-          "startedAt": "2026-12-01T07:53:00Z",
+          "startedAt": "2026-12-01T08:33:34Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:53:02Z",
+          "completedAt": "2026-12-01T08:33:36Z",
+          "conclusion": "success",
+          "name": "Set up declared Node runtime",
+          "number": 3,
+          "startedAt": "2026-12-01T08:33:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T08:33:36Z",
           "conclusion": "success",
           "name": "Check declared feature source and native staging contract",
-          "number": 3,
-          "startedAt": "2026-12-01T07:53:02Z",
+          "number": 4,
+          "startedAt": "2026-12-01T08:33:36Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:21Z",
+          "completedAt": "2026-12-01T08:35:41Z",
           "conclusion": "success",
           "name": "Start isolated Oracle database",
-          "number": 4,
-          "startedAt": "2026-12-01T07:53:02Z",
+          "number": 5,
+          "startedAt": "2026-12-01T08:33:36Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:23Z",
+          "completedAt": "2026-12-01T08:35:43Z",
           "conclusion": "success",
           "name": "Apply exact native baseline table migrations and seed retained rows",
-          "number": 5,
-          "startedAt": "2026-12-01T07:54:21Z",
+          "number": 6,
+          "startedAt": "2026-12-01T08:35:41Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:23Z",
+          "completedAt": "2026-12-01T08:35:43Z",
           "conclusion": "success",
           "name": "Apply this branch exact native feature migration",
-          "number": 6,
-          "startedAt": "2026-12-01T07:54:23Z",
+          "number": 7,
+          "startedAt": "2026-12-01T08:35:43Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:24Z",
+          "completedAt": "2026-12-01T08:35:43Z",
           "conclusion": "success",
           "name": "Verify executable feature query and untouched tables",
-          "number": 7,
-          "startedAt": "2026-12-01T07:54:23Z",
+          "number": 8,
+          "startedAt": "2026-12-01T08:35:43Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:26Z",
+          "completedAt": "2026-12-01T08:35:45Z",
           "conclusion": "success",
           "name": "Preserve attributable pipeline evidence",
-          "number": 8,
-          "startedAt": "2026-12-01T07:54:24Z",
+          "number": 9,
+          "startedAt": "2026-12-01T08:35:43Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:27Z",
+          "completedAt": "2026-12-01T08:35:46Z",
           "conclusion": "success",
           "name": "Clean isolated Oracle execution",
-          "number": 9,
-          "startedAt": "2026-12-01T07:54:26Z",
+          "number": 10,
+          "startedAt": "2026-12-01T08:35:45Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:28Z",
+          "completedAt": "2026-12-01T08:35:46Z",
+          "conclusion": "success",
+          "name": "Post Set up declared Node runtime",
+          "number": 19,
+          "startedAt": "2026-12-01T08:35:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-01T08:35:46Z",
           "conclusion": "success",
           "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
-          "number": 18,
-          "startedAt": "2026-12-01T07:54:27Z",
+          "number": 20,
+          "startedAt": "2026-12-01T08:35:46Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-12-01T07:54:28Z",
+          "completedAt": "2026-12-01T08:35:47Z",
           "conclusion": "success",
           "name": "Complete job",
-          "number": 19,
-          "startedAt": "2026-12-01T07:54:28Z",
+          "number": 21,
+          "startedAt": "2026-12-01T08:35:46Z",
           "status": "completed"
         }
       ],
-      "url": "https://github.com/rstyczynski/APEX_CICD_E.20/actions/runs/46602029286/job/142485420462"
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.20/actions/runs/46608027075/job/142505711851"
     }
   ],
   "status": "completed"

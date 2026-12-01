@@ -32,9 +32,20 @@ def check(owner,url):
  p=(owner.parent/unquote(u.path)).resolve() if u.path else owner.resolve()
  if not p.exists():raise RuntimeError('missing link '+str(owner.relative_to(R))+': '+url)
  if u.fragment and not anchor(p,u.fragment):raise RuntimeError('missing anchor '+str(owner.relative_to(R))+': '+url)
+def outside_code(value):
+ out=[];mark=None;size=0
+ for line in value.splitlines():
+  m=re.match(r'^\s*(`{3,}|~{3,})',line)
+  if m:
+   token=m.group(1)
+   if mark is None:mark=token[0];size=len(token)
+   elif token[0]==mark and len(token)>=size:mark=None;size=0
+   continue
+  if mark is None:out.append(line)
+ return '\n'.join(out)
 count=0
-for p in [*S.glob('*.md'),S/'screenshots/evidence-index.md',S/'chat/index.md']:
- t=re.sub(r'```.*?```','',p.read_text(),flags=re.S)
+for p in [*S.glob('*.md'),S/'screenshots/evidence-index.md',*list((S/'chat').glob('*.md'))]:
+ t=outside_code(p.read_text())
  for url in re.findall(r'\[[^\]]*\]\(([^)]+)\)',t):check(p,url);count+=1
 for p in [S/'screenshots/index.html',*sorted((S/'chat').glob('*.html'))]:
  parsed=links(p)

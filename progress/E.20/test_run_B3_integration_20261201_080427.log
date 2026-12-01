@@ -237,3 +237,418 @@ PASS incomplete assembly metadata, native contract rejection and native HTTP una
 PASS test_IT4_assembly
 RUN integration:test_release.sh:test_IT1_release
 BUILT accepted-PR source archive /Users/rstyczynski/projects/APEX_CICD/progress/E.12/tests/legacy-regression/run-20261201T090429-73088/lab-1.0.1-0cc6c6802e0e.tar SHA256 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+PASS actual authenticated HTTP greeting integration_test
+PASS actual authenticated HTTP greeting user_acceptance_test
+PASS actual authenticated HTTP greeting integration_test
+PASS actual authenticated HTTP greeting integration_test
+PASS actual authenticated HTTP greeting integration_test
+PASS actual authenticated HTTP greeting user_acceptance_test
+PASS native export stability, archive identity, fresh reconstruction, both patch starts, HTTP greetings and preserved UAT upgrade
+PASS test_IT1_release
+RUN integration:test_release.sh:test_IT2_patch
+PASS identical patch receipts, repeat no-op and complete preserved fields
+PASS test_IT2_patch
+RUN integration:test_controls.sh:test_SM2_compatibility
+VERIFIED SHA256 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE 0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIGURATION 37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+REJECTED INCOMPATIBLE: Hello requires Foundation 1.0.0; proposed Foundation 2.0.0
+DETECTED INCOMPATIBILITY: deployment rejected before maintenance, migration or import.
+PASS compatibility protection: target definitions, versions, entries, configuration, history and release records unchanged. Evidence: .local-apex/releases/protection-compatibility.nbAABF
+Open http://127.0.0.1:37907/ords/f?p=810005:1 as LAB_USER to see this selected application.
+PASS test_SM2_compatibility
+RUN integration:test_controls.sh:test_IT7_drift
+PASS IT-7 SQL boundary: stored diagnostics readable, real Oracle exceptions fail.
+VERIFIED SHA256 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE 0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIGURATION 37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+PASS explicit component dependencies and supported version triple
+TARGET: user_acceptance_test / application 810005; OPERATION: result; START: 1.0.0; EPOCH: 2
+PATCH SHA256: 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5; BASE SHA256: d99fe83ec3d149739a12ec0cf2f01081ae027d1ec015e16d5a971ff3c602ab45
+TRANSCRIPT: .local-apex/releases/runs/user_acceptance_test-patch-result.CQImku/operation.log
+whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+set serveroutput on define on verify off
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.CQImku/payload/deploy/operator/identity.sql" E1_UAT E1_UAT
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.CQImku/payload/deploy/checks/release_environment.sql"
+begin E1_CTRL.e1_release.show_status; end;
+/
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.CQImku/payload/deploy/operator/fingerprint.sql" 810005
+begin dbms_output.put_line('PATCH_OPERATION_COMPLETE'); end;
+/
+exit success
+
+
+SQLcl: Release 25.3 Production on Tue Dec 01 09:16:33 2026
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+"CONNECTED_SCHEMA","PDB"
+"E1_UAT","FREEPDB1"
+
+"WORKSPACE_NAME","SCHEMA"
+"E1_UAT","E1_UAT"
+
+Target identity verified.
+
+
+PL/SQL procedure successfully completed.
+
+PASS pinned Database 23.26.3.0.0 / APEX 24.2.0 environment.
+
+
+PL/SQL procedure successfully completed.
+
+TARGET=E1_UAT APP=810005 EPOCH=2 PHASE=ready
+ARTIFACT=798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE=0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIG=37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+FINGERPRINT=SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+PL/SQL procedure successfully completed.
+
+SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+PL/SQL procedure successfully completed.
+
+PATCH_OPERATION_COMPLETE
+
+
+PL/SQL procedure successfully completed.
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+PASS patch release integrity: Foundation/World 1.0.0, Hello 1.0.1, migrations and pages.
+
+
+ALREADY DELIVERED: patch versions and live APEX fingerprint match; no writes.
+SQLcl: capture the current TEST application, without business data, for exact restoration.
+SQLcl: map existing TEST application/offset, execute native fixture install.sql unchanged.
+DIRECT PAGE CHANGE INSTALLED: version and release receipt unchanged; live fingerprint differs.
+Open http://127.0.0.1:37907/ords/f?p=810005:1 to see DIRECT CHANGE - deployment must stop.
+Next: bash scripts/cicd-protection-check.sh drift; restoration is a separate explicit operation.
+VERIFIED SHA256 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE 0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIGURATION 37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+PASS explicit component dependencies and supported version triple
+TARGET: user_acceptance_test / application 810005; OPERATION: preflight; START: 1.0.0; EPOCH: 2
+PATCH SHA256: 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5; BASE SHA256: d99fe83ec3d149739a12ec0cf2f01081ae027d1ec015e16d5a971ff3c602ab45
+TRANSCRIPT: .local-apex/releases/runs/user_acceptance_test-patch-preflight.LSdB61/operation.log
+whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+set serveroutput on define on verify off
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-preflight.LSdB61/payload/deploy/operator/identity.sql" E1_UAT E1_UAT
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-preflight.LSdB61/payload/deploy/checks/release_environment.sql"
+begin E1_CTRL.e1_release.show_status; end;
+/
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-preflight.LSdB61/payload/deploy/operator/fingerprint.sql" 810005
+begin dbms_output.put_line('PATCH_OPERATION_COMPLETE'); end;
+/
+exit success
+
+
+SQLcl: Release 25.3 Production on Tue Dec 01 09:17:06 2026
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+"CONNECTED_SCHEMA","PDB"
+"E1_UAT","FREEPDB1"
+
+"WORKSPACE_NAME","SCHEMA"
+"E1_UAT","E1_UAT"
+
+Target identity verified.
+
+
+PL/SQL procedure successfully completed.
+
+PASS pinned Database 23.26.3.0.0 / APEX 24.2.0 environment.
+
+
+PL/SQL procedure successfully completed.
+
+TARGET=E1_UAT APP=810005 EPOCH=2 PHASE=ready
+ARTIFACT=798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE=0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIG=37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+FINGERPRINT=SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+PL/SQL procedure successfully completed.
+
+SH256:Ud5nRAKBKzM9e629fWO4LzFHEqgSzG8a4Jue3ZQLu3Q=
+
+
+PL/SQL procedure successfully completed.
+
+PATCH_OPERATION_COMPLETE
+
+
+PL/SQL procedure successfully completed.
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+REJECTED DRIFT: live APEX fingerprint differs from the successful receipt. No maintenance, migration or import.
+DETECTED DRIFT: deployment rejected before maintenance, migration or import.
+PASS drift protection: target definitions, versions, entries, configuration, history and release records unchanged. Evidence: .local-apex/releases/protection-drift.RZO4iV
+Open http://127.0.0.1:37907/ords/f?p=810005:1 as LAB_USER to see this selected application.
+SQLcl: map existing TEST application/offset, execute native fixture install.sql unchanged.
+RESTORED exact pre-demonstration APEX definition; original receipt/fingerprint, settings and history preserved.
+
+TARGET=E1_UAT APP=810005 EPOCH=2 PHASE=ready
+ARTIFACT=798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE=0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIG=37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+FINGERPRINT=SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+VERIFIED SHA256 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE 0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIGURATION 37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+PASS explicit component dependencies and supported version triple
+TARGET: user_acceptance_test / application 810005; OPERATION: result; START: 1.0.0; EPOCH: 2
+PATCH SHA256: 798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5; BASE SHA256: d99fe83ec3d149739a12ec0cf2f01081ae027d1ec015e16d5a971ff3c602ab45
+TRANSCRIPT: .local-apex/releases/runs/user_acceptance_test-patch-result.5s5fHu/operation.log
+whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+set serveroutput on define on verify off
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.5s5fHu/payload/deploy/operator/identity.sql" E1_UAT E1_UAT
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.5s5fHu/payload/deploy/checks/release_environment.sql"
+begin E1_CTRL.e1_release.show_status; end;
+/
+@"/Users/rstyczynski/projects/APEX_CICD/.local-apex/releases/runs/user_acceptance_test-patch-result.5s5fHu/payload/deploy/operator/fingerprint.sql" 810005
+begin dbms_output.put_line('PATCH_OPERATION_COMPLETE'); end;
+/
+exit success
+
+
+SQLcl: Release 25.3 Production on Tue Dec 01 09:17:37 2026
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+"CONNECTED_SCHEMA","PDB"
+"E1_UAT","FREEPDB1"
+
+"WORKSPACE_NAME","SCHEMA"
+"E1_UAT","E1_UAT"
+
+Target identity verified.
+
+
+PL/SQL procedure successfully completed.
+
+PASS pinned Database 23.26.3.0.0 / APEX 24.2.0 environment.
+
+
+PL/SQL procedure successfully completed.
+
+TARGET=E1_UAT APP=810005 EPOCH=2 PHASE=ready
+ARTIFACT=798cf818a91beec7e0a19a5a119c567a9f2cead4a06b3ca17f6f133a7e80b1f5
+SOURCE=0cc6c6802e0ed9bd5286529a6e0216f35f811505
+CONFIG=37c23fd791f7ab4dc5746bb715f6438ce85099fa3e5a11e98f6a0231126d41d0
+FINGERPRINT=SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+PL/SQL procedure successfully completed.
+
+SH256:0yhubs2Dp0hGidZJD9ZS35cLJgqfvfsnsw+13JxxoL4=
+
+
+PL/SQL procedure successfully completed.
+
+PATCH_OPERATION_COMPLETE
+
+
+PL/SQL procedure successfully completed.
+
+Disconnected from Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+PASS patch release integrity: Foundation/World 1.0.0, Hello 1.0.1, migrations and pages.
+
+
+ALREADY DELIVERED: patch versions and live APEX fingerprint match; no writes.
+PASS test_IT7_drift
+RUN integration:test_pipeline.sh:test_IT1_manual_release
+PASS reference seed evidence: recorded tag/archive, changelogs, preservation and cleanup; not a new LAB deployment
+PASS test_IT1_manual_release
+RUN integration:test_pipeline.sh:test_IT2_verification_blocks_deploy
+PASS native missing-changeset diagnostic: dist/releases/next/changes/e3-initial/e1_dev_c/package_bodies/lab_runtime.sql
+PASS legacy reference qualification evidence; no new defect injection, LAB qualification or deployment
+PASS test_IT2_verification_blocks_deploy
+RUN integration:test_pipeline.sh:test_IT58_native_release_evidence
+PASS native missing-changeset diagnostic: dist/releases/1.0.5/changes/e3-initial/e1_dev_c/package_bodies/lab_runtime.sql
+PASS native release qualification evidence and archive/bundle bindings (local evidence reader)
+PASS test_IT58_native_release_evidence
+RUN integration:test_backend.sh:test_IT1_backend_runtime
+PASS real utPLSQL suite
+PASS runtime isolation, structural cleanup, mutation detection and coverage improvement
+PASS test_IT1_backend_runtime
+RUN integration:test_backend.sh:test_IT4_backend_page_and_release
+PASS live page mapping, invalid API rejection and native artifact exclusion; browser observations separately recorded
+PASS test_IT4_backend_page_and_release
+RUN integration:test_contracts.sh:test_IT1_compatibility
+PASS 3 real utPLSQL consumers
+PASS 3 real utPLSQL consumers
+PASS 3 real utPLSQL consumers
+PASS incompatible result detected
+PASS 3 real utPLSQL consumers
+PASS baseline/patch/minor consumers, additions, detected break and restoration
+PASS test_IT1_compatibility
+RUN integration:test_contracts.sh:test_IT2_sessions_transactions
+PASS native contexts, propagated init failure, caller rollback, partial failure and both controlled unique-key races
+PASS test_IT2_sessions_transactions
+RUN integration:test_contracts.sh:test_IT4_page_release
+PASS separate browser evidence, live business invariants and native whole-application artifact
+PASS test_IT4_page_release
+RUN integration:test_candidate.sh:test_candidate_lab
+PASS three real integrated candidate cadences and five fail-closed fault paths; scoped cleanup complete
+PASS test_candidate_lab
+RUN integration:test_review.sh:test_review_lab
+{
+  "candidate": {
+    "base": "3d731807f36b385a87c0eabd72765b1ea3859350",
+    "head": "d12c29dafd094c5a81854ad984eb83840699a84f",
+    "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+  },
+  "receipt": {
+    "candidate": {
+      "base": "3d731807f36b385a87c0eabd72765b1ea3859350",
+      "head": "d12c29dafd094c5a81854ad984eb83840699a84f",
+      "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+    },
+    "report": "dabe3820a62d565c851573b9eae9db0291d1c668ed60f1a989e6ac46f7ca42c2",
+    "submitter": "developer"
+  },
+  "decision": {
+    "allowed": true,
+    "bypass": null,
+    "candidate": {
+      "base": "3d731807f36b385a87c0eabd72765b1ea3859350",
+      "head": "d12c29dafd094c5a81854ad984eb83840699a84f",
+      "policy": "d373669aafba5391765e9e5acee27410fecbbc20174c08013830bf4d631336ce"
+    }
+  },
+  "merge": "d05816c92f60b3e853828553e45b639613d8b1a1",
+  "diff": "diff --git a/greeting.py b/greeting.py\nindex 34c5777..13cbcee 100644\n--- a/greeting.py\n+++ b/greeting.py\n@@ -1,2 +1,2 @@\n def greet(name):\n-    return \"Hello \" + name\n+    return \"Hello \" + name.strip()\ndiff --git a/test_greeting.py b/test_greeting.py\nnew file mode 100644\nindex 0000000..a71ec1e\n--- /dev/null\n+++ b/test_greeting.py\n@@ -0,0 +1,2 @@\n+from greeting import greet\n+assert greet(\" World \")==\"Hello World\"",
+  "scope": "local trusted controller; no GitHub enforcement",
+  "assertion": "PASS"
+}
+PASS test_review_lab
+RUN integration:test_review.sh:test_review_service
+{
+  "status": "PASS",
+  "observations": 174,
+  "ordinary_merge": {
+    "event": "merge",
+    "actor": "integrator",
+    "candidate": {
+      "base": "1004d9e93184894a3ce6d43c6f4b95131f12fdc2",
+      "head": "29d3f6ea8302aa94732b965114247e48de180e74",
+      "policy": "1ea8570f3e3dc8b4b98023e9765cfa3ad6d7b13cb4b5a5181402e37b97a70981"
+    },
+    "commit": "dda57875add91555d47bca00fb5a6d3dd5330493",
+    "reason": null
+  },
+  "bypass": {
+    "event": "bypass",
+    "actor": "administrator",
+    "candidate": {
+      "base": "dda57875add91555d47bca00fb5a6d3dd5330493",
+      "head": "29d3f6ea8302aa94732b965114247e48de180e74",
+      "policy": "1ea8570f3e3dc8b4b98023e9765cfa3ad6d7b13cb4b5a5181402e37b97a70981"
+    },
+    "commit": "57b567890cfddb0456dc2234a2db0baea8a06cbd",
+    "reason": "E9 authorized exception experiment"
+  },
+  "scope": "real loopback capabilities, serialized service, native local Git receive hook; trusted host"
+}
+PASS test_review_service
+RUN integration:test_execution.sh:test_execution_lab
+PASS concurrent private data/credentials, own-PR cancellation, independent release, deduplication, stale refusal and deliberate retry
+PASS success/assertion failure/timeout cleanup; assertion failure remains nonzero
+PASS unavailable service fails after exactly three bounded transport attempts
+PASS privileged access denied, policy preserved, review inert, no markers in retained output/reports/cache (no cache mounted)
+PASS SIGKILL orphan observed/reaped, foreign resources preserved, cleanup failure visible and recovered
+IMAGE docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+PASS test_execution_lab
+RUN integration:test_reproducibility.sh:test_reproducibility_lab
+PASS sample 1 cold: 4038406 downloaded bytes
+PASS sample 1 warm: 0 downloaded bytes
+PASS sample 2 cold: 4038406 downloaded bytes
+PASS sample 2 warm: 0 downloaded bytes
+PASS sample 3 cold: 4038406 downloaded bytes
+PASS sample 3 warm: 0 downloaded bytes
+PASS clean checkout, six candidate runs, integrity rejection, scoped cleanup and marker scan
+PASS test_reproducibility_lab
+RUN integration:test_reproducibility.sh:test_second_operator_lab
+PASS distinct uid=1000, new mTLS access, unauthenticated rejection, empty independent engine and clean selected-source checkout
+PASS sample 1 cold: 4038406 downloaded bytes
+PASS sample 1 warm: 0 downloaded bytes
+PASS sample 2 cold: 4038406 downloaded bytes
+PASS sample 2 warm: 0 downloaded bytes
+PASS sample 3 cold: 4038406 downloaded bytes
+PASS sample 3 warm: 0 downloaded bytes
+PASS clean checkout, six candidate runs, integrity rejection, scoped cleanup and marker scan
+
+PASS scoped operator environment and fresh access removed
+PASS test_second_operator_lab
+RUN integration:test_foundation.sh:test_foundation_live
+PASS real Oracle expansion, 240 unchanged consumer transactions, interrupted migration and exact locked cutover
+PASS test_foundation_live
+RUN integration:test_foundation.sh:test_bridge_live
+PASS real Oracle bridge failure recovery, mixed traffic, legacy return and retirement /Users/rstyczynski/projects/APEX_CICD/progress/E.13/tests/run_90073
+PASS test_bridge_live
+RUN integration:test_foundation.sh:test_windows_integration
+PASS real Oracle separate windows and interrupted component recovery /Users/rstyczynski/projects/APEX_CICD/progress/E.14/tests/run_90084
+PASS test_windows_integration
+RUN integration:test_hosted.sh:test_hosted_oracle
+DISPATCH e15-468aff38dbce9693458a9db9
+https://github.com/rstyczynski/APEX_CICD_E.20/actions/runs/46606131038 fab020bc2a8a6115102122fe79be8efa291656d5 success
+PASS new hosted Oracle run; real sentinel denial and publication HTTP 403
+PASS test_hosted_oracle
+RUN integration:test_native_provenance.sh:test_native_hosted
+PASS named Actions lifecycle, real native run, provenance bytes, rejection evidence and preserved observations 45810907563 03f18caa0ff3f1bd5c1d75e280d5bf038f9996e9
+PASS test_native_hosted
+RUN integration:test_clean_host.sh:test_clean_host_real
+PASS fresh E17 Review and Oracle, stale rejection before execution, protected ordinary merge and candidate execution boundary
+PASS actual independent hosted platform, application access, native delivery and cleanup 45828709006
+PASS test_clean_host_real
+RUN integration:test_pipeline_capacity.sh:test_pipeline_capacity_real
+error downloading native-45846143379-2: HTTP 503: 503 Egress is over the account limit. (https://productionresultssa18.blob.core.windows.net/actions-results/ef40421b-39a0-4f0d-985f-13a5464af04e/workflow-job-run-8a3b61d8-9ab7-52ee-93a0-f3e8d051378f/artifacts/00e76fd15a2a433a909ffc1105571ca3e3022c946ad06857dd22a2d4fd67e0cc.zip?rscd=attachment%3B+filename%3D%22native-45846143379-2.zip%22&rsct=application%2Fzip&se=2026-12-01T08%3A34%3A34Z&sig=[REDACTED signed artifact signature]&ske=2026-12-01T11%3A45%3A23Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2026-12-01T07%3A45%3A23Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=r&spr=https&sr=b&st=2026-12-01T08%3A24%3A29Z&sv=2025-11-05)
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/pipeline_capacity.py", line 69, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/pipeline_capacity.py", line 54, in main
+    subprocess.run(['gh','run','download',runid,'-R','rstyczynski/APEX_CICD_E.18','-D',temporary],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['gh', 'run', 'download', '45846143379', '-R', 'rstyczynski/APEX_CICD_E.18', '-D', '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/tmp6nfhez09']' returned non-zero exit status 1.
+FAIL test_pipeline_capacity_real
+RUN integration:test_javascript_actions.sh:test_javascript_actions_real
+PASS real action matrix, actual SQLcl lifecycle/provenance/refusal preservation and equivalent timing receipts
+PASS test_javascript_actions_real
+RUN integration:test_pipeline.sh:test_E20_IT_native_selection
+PASS three actual independent GitHub/Oracle pipelines, native original stages, numbered A/C archive, B exclusion/preservation, real authenticated APEX UI and unchanged data/repeat
+PASS test_E20_IT_native_selection
+Tests: 29; failed: 1
+
+Gate process exit: 1
