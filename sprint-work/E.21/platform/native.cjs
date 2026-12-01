@@ -18,7 +18,24 @@ async function main(){
   const phase=process.argv[3];if(!['fresh','upgrade'].includes(phase))throw Error('Invalid baseline phase');
   const ctx=core.context(root),sel=core.selection(ctx,{all:true});if(sel.dirty.length)throw Error('Baseline source is not committed');
   const target=path.resolve('result/source-baseline-'+phase+'.json');if(fs.existsSync(target))throw Error('Independent baseline already frozen');
-  const suites={};for(const [suite,schema]of Object.entries(schemas)){const c=await connect(schema);try{const definition=await definitions(c);suites[suite]={sha256:definitionHash(definition),definition};}finally{await c.close();}}
+  const suites={};for(const [suite,schema]of Object.entries(schemas)){
+   // Materialize the committed source in a separate disposable reference schema.
+   // Neither an authoring target nor a deployed target can define the expectation.
+   const reference='E21_B'+crypto.randomBytes(5).toString('hex').toUpperCase()+suite.toUpperCase(),password='Aa1_'+crypto.randomBytes(20).toString('hex');let ref,c,made=false;
+   if(process.env.GITHUB_ACTIONS==='true')console.log('::add-mask::'+password);
+   try{
+    admin(`create user ${reference} identified by "${password}" quota 100m on users;\ngrant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to ${reference};`);made=true;
+    ref=await db.getConnection({user:reference,password,connectString:'127.0.0.1:1521/FREEPDB1'});ref.callTimeout=60000;
+    const cfg=ctx.policy.suites[suite];await executeSources(ref,ctx.root,cfg.install.filter(f=>!cfg.testFiles.includes(f)));
+    await ref.execute('create table preserved(id number primary key,message varchar2(80))');
+    if(phase==='upgrade')await ref.execute('alter table preserved add (extra varchar2(80))');
+    const errors=(await ref.execute('select name,line,text from user_errors order by name,sequence')).rows;if(errors.length)throw Error('Independent reference compilation failed');
+    const definition=await definitions(ref),sha256=definitionHash(definition);c=await connect(schema);
+    const authoredDefinition=await productionDigest(c);if(authoredDefinition!==sha256)throw Error('Native authored definitions differ from independent committed-source reference: '+suite);
+    suites[suite]={sha256,definition,referenceConstruction:'Fresh separate Oracle schema from recorded candidate production fixture files and declared qualification table change',referenceSchema:reference,authoredDefinition};
+   }catch(error){throw Error(error.message.replaceAll(password,'[REDACTED]'));}
+   finally{if(c)await c.close();if(ref)await ref.close();if(made)admin(`drop user ${reference} cascade;`);}
+  }
   fs.writeFileSync(target,JSON.stringify({method:'independent committed-source authoring before native deployment',source:sel.candidate,inputs:sel.inputs,sourceExportCommit:git(path.join(tmp,'native'),'rev-parse','HEAD').trim(),phase,suites},null,2)+'\n',{flag:'wx'});
  }
  else if(mode==='manifest'){

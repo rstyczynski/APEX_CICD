@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'progress/E.11/tests/second-operator'
 IMAGE='quay.io/podman/stable@sha256:4a53c9400861c466b5c0f8e36eadd93cb644c8234ec4507bc9d40924e34a45ff'
+EXPERIMENT_SECONDS=600
 P=['podman','--connection','apex-cicd'];NAME='e11-second-operator-'+secrets.token_hex(5)
 def cmd(args,**kw):
  return subprocess.run(args,check=True,capture_output=True,timeout=120,**kw)
@@ -28,8 +29,8 @@ def main():
   # Private CA key never leaves the provisioning temporary directory.
   cmd(P+['exec','-d',NAME,'podman','--storage-driver=vfs','--events-backend=file','--cgroup-manager=cgroupfs','system','service','--time=0','--tls-cert=/private/server.crt','--tls-key=/private/server.key','--tls-client-ca=/private/ca.crt','tcp://127.0.0.1:8443'])
   env=['env','-i','HOME=/home/podman','PATH=/usr/bin:/bin','LANG=C.UTF-8']
-  def operator(*args,check=True):
-   return subprocess.run(P+['exec','--user','1000:1000',NAME]+env+list(args),check=check,capture_output=True,timeout=120,text=True)
+  def operator(*args,check=True,timeout=120):
+   return subprocess.run(P+['exec','--user','1000:1000',NAME]+env+list(args),check=check,capture_output=True,timeout=timeout,text=True)
   for attempt in range(20):
    no=operator('curl','--silent','--show-error','--max-time','2','--cacert','/home/podman/access/ca.crt','https://localhost:8443/_ping',check=False)
    if no.returncode and 'certificate' in no.stderr.lower():break
@@ -54,7 +55,7 @@ def main():
   operator('git','clone','/home/podman/slice.bundle','/home/podman/source')
   assert not operator('git','-C','/home/podman/source','status','--porcelain').stdout.strip()
   print('PASS distinct uid=1000, new mTLS access, unauthenticated rejection, empty independent engine and clean selected-source checkout',flush=True)
-  result=operator('python3','/home/podman/source/scripts/reproducible_delivery.py','--connection','second-operator','--output','/home/podman/result.json')
+  result=operator('python3','/home/podman/source/scripts/reproducible_delivery.py','--connection','second-operator','--output','/home/podman/result.json',timeout=EXPERIMENT_SECONDS)
   (OUT/'execution.log').write_text(result.stdout+result.stderr);print(result.stdout,flush=True)
   report=json.loads(operator('cat','/home/podman/result.json').stdout)
   report['limitations'][0]='Technical operator uid 1000, new ephemeral mTLS access and independent nested engine; same physical host/kernel and same orchestrating assistant, no second human claim'
@@ -65,7 +66,7 @@ def main():
    source_base_revision=cmd(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).stdout.strip(),
    selected_source_snapshot=report['source_revision'],image=IMAGE,authentication='fresh ephemeral CA/server/client keys; absent-client TLS handshake rejected',
    isolation='no host mounts or runtime socket; distinct HOME, uid, source repo, engine and image store',
-   command='python3 /home/podman/source/scripts/reproducible_delivery.py --connection second-operator --output /home/podman/result.json',
+   command='python3 /home/podman/source/scripts/reproducible_delivery.py --connection second-operator --output /home/podman/result.json',experiment_timeout_seconds=EXPERIMENT_SECONDS,
    empty_before=True,empty_after=True,private_access_removed_on_cleanup='outer container and tmpfs must be removed by provisioning controller',
    resource_limit_boundary='Nested runtime cgroups disabled: requested CPU/memory/PID limits are not qualified; candidate shell, credential and filesystem checks unchanged',scope='technical second operator only; no claim of another human, host or full APEX/SQLcl delivery')
   (OUT/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')

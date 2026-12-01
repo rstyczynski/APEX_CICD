@@ -146,7 +146,7 @@ jobs:
     name: Native release qualification
     needs: oracle
     if: needs.oracle.outputs.release == 'true'
-    uses: rstyczynski/APEX_CICD_E.21/.github/workflows/native.yml@01e012605e715daf835a2306370346ccebdfdd1c
+    uses: rstyczynski/APEX_CICD_E.21/.github/workflows/native.yml@8f3b5f68cd88c0a435fe7a1de7258714491507a3
     with:
       candidate: ${{ needs.oracle.outputs.candidate }}
   testing:

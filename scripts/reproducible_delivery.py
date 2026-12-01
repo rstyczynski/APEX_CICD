@@ -4,14 +4,15 @@ from pathlib import Path
 VERSION='3.23.0'
 SHA='5552106ac866be0c46fdff7a2991a1ed85c0464301a1ac87454c41739d5b6431'
 URL=f'https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-{VERSION}-aarch64.tar.gz'
+DOWNLOAD_SECONDS=120
 PREFIX=['podman','--connection','apex-cicd']
 def validate(path,version,digest=SHA):
  if version!=VERSION:raise ValueError('unqualified tool version')
  if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:raise ValueError('corrupt tool cache')
 def summary(values):
  return dict(n=len(values),median=statistics.median(values),p95=sorted(values)[math.ceil(.95*len(values))-1])
-def command(args,**kw):
- return subprocess.run(args,check=True,capture_output=True,timeout=90,**kw)
+def command(args,timeout=90,**kw):
+ return subprocess.run(args,check=True,capture_output=True,timeout=timeout,**kw)
 def connection_prefix(connection='apex-cicd'):
  if not connection:raise ValueError('empty connection')
  return ['podman','--connection',connection]
@@ -39,7 +40,7 @@ def run(output,connection='apex-cicd'):
    for mode in ('cold','warm'):
     timings={};started=time.monotonic();fetched=0
     if not cache.exists():
-     command(['curl','--fail','--silent','--show-error','--location','--max-time','45',URL,'-o',str(cache)])
+     command(['curl','--fail','--silent','--show-error','--location','--max-time',str(DOWNLOAD_SECONDS),URL,'-o',str(cache)],timeout=DOWNLOAD_SECONDS+15)
      fetched=cache.stat().st_size
     timings['acquire']=time.monotonic()-started
     started=time.monotonic();validate(cache,VERSION);timings['validate']=time.monotonic()-started
@@ -88,7 +89,7 @@ def run(output,connection='apex-cicd'):
   # A truly empty cache succeeded three times; a corrupt cache was rejected,
   # never silently repaired into an apparent cache hit.
   report=dict(checkout_seconds=checkout_seconds,source_revision=revision,source_file='scripts/isolated_execution.py',source_sha256=source_hash,
-   tools={'alpine':VERSION,'sha256':SHA,'url':URL,'busybox':'1.37.0',
+   tools={'alpine':VERSION,'sha256':SHA,'url':URL,'busybox':'1.37.0','download_timeout_seconds':DOWNLOAD_SECONDS,
           'podman':command(PREFIX+['version'],text=True).stdout,
           'python':command(['python3','--version'],text=True).stdout,
           'git':command(['git','--version'],text=True).stdout},samples=rows,
