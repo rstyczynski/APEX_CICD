@@ -548,7 +548,7 @@ Backlog Items:
 
 ## Sprint E.21 - Deliver apxTest CLI and PR evidence validation
 
-Status: Planned
+Status: Progress
 Mode: YOLO
 Test: smoke, unit, integration
 Regression: smoke, unit, integration
@@ -562,3 +562,5 @@ Require the complete acceptance criteria and both exact bulk commands recorded i
 Backlog Items:
 
 * PBI-089. Provide apxTest for single-change and bulk test verification
+
+Activated on 2026-12-01 by explicit Product Owner end-to-end execution authorization, including agent-applied Planned → Progress and YOLO fields. This supersedes the earlier planning-only restriction; all acceptance criteria and lifecycle boundaries remain. [E.21 evidence checklist](progress/E.21/sprint_E.21_checklist.md) owns execution coverage.

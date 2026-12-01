@@ -455,3 +455,7 @@ The [five JavaScript guards](../sprint-work/E.19/CATALOGUE.md) validate SQLcl to
 ## E.20 multiple native staging experiment
 
 The [E.20 accepted design](../progress/E.20/sprint_E.20_design.md) tests three independent APEX applications with disjoint owned table changes. SQLcl PROJECT retains export, stage, verification, release, packaging and actual deployment ownership; Git retains source/selection and GitHub Actions retains independent feature testing. The [implementation record](../progress/E.20/sprint_E.20_implementation.md) records normal-clone and combined-verification limits. This experiment does not qualify concurrent edits within one full application export or a conflict-resolution policy. SRS/backlog retain acceptance authority; the [checklist](../progress/E.20/sprint_E.20_checklist.md) records actual acceptance evidence.
+
+## E.21 apxTest elaboration
+
+The [E.21 design](../progress/E.21/sprint_E.21_design.md) adds narrow JavaScript selection/evidence glue around native Git, utPLSQL, SQLcl PROJECT and visible Actions steps. The [implementation record](../progress/E.21/sprint_E.21_implementation.md) distinguishes verified Oracle behavior from pending hosted/native qualification.

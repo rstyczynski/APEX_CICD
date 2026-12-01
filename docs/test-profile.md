@@ -425,3 +425,7 @@ The [E.19 design](../progress/E.19/sprint_E.19_design.md) selects A1/A2/A3 throu
 ## E.20 multiple feature staging
 
 The [E.20 test specification](../progress/E.20/sprint_E.20_design.md#test-specification) selects smoke/unit/integration through `progress/E.20/new_tests.manifest`, then all three full unfiltered regression levels. `tests/multiple_staging.py` separates synthetic declaration/evidence contracts from live GitHub/Oracle source/run verification, native archive/stage byte checks and actual APEX browser receipts. The hosted per-feature tests execute exact native table migrations and matching UI-source checks; local actual browser observations independently establish APEX behavior. [Verification](../progress/E.20/sprint_E.20_tests.md) owns results and exact scope. The historical regression uses its separately qualified SQLcl 25.3 state; E.20 native project work uses metadata 25.4.1.0 and qualified build 25.4.1.022.0618.
+
+## E.21 verification entry points
+
+The [E.21 test specification](../progress/E.21/sprint_E.21_design.md#test-specification) selects new smoke/unit/integration through progress/E.21/new_tests.manifest, then all three full unfiltered regression levels. [Verification](../progress/E.21/sprint_E.21_tests.md) owns actual outcomes and limits; [checklist](../progress/E.21/sprint_E.21_checklist.md) owns acceptance coverage.

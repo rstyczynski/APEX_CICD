@@ -26,6 +26,10 @@ An executable delivery example for Oracle APEX and Oracle Database. A small Foun
 
 The prototype runs on one Podman host using supported Oracle automation interfaces and small Bash/Python scripts. The source is public at [rstyczynski/APEX_CICD](https://github.com/rstyczynski/APEX_CICD). E.15 adds a bounded hosted GitHub/Oracle experiment; its assigned hosted experiment is verified; production qualification remains future work.
 
+## Sprint E.21 in progress
+
+apxTest selection/shared verification and real local Oracle matrix are implemented; hosted PR/native release qualification, full regression and handover remain pending. See the [checklist](progress/E.21/sprint_E.21_checklist.md), [design](progress/E.21/sprint_E.21_design.md) and [verification](progress/E.21/sprint_E.21_tests.md).
+
 ## Laboratory design validation — Elaboration
 
 The [validation programme](docs/validation-programme.md) plans ten capability-focused

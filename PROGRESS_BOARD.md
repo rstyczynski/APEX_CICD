@@ -78,4 +78,4 @@
 | Sprint E.20 | Done | PBI-088.1 | Done |
 | Sprint E.20 | Done | PBI-088.2 | Done |
 | Sprint E.20 | Done | PBI-088.3 | Done |
-| Sprint E.21 | Planned | PBI-089 | Planned |
+| Sprint E.21 | under_construction | PBI-089 | under_construction |

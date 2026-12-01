@@ -496,3 +496,7 @@ E.17-specific [Product Owner amendment of 2026-11-26](../progress/E.17/sprint_E.
 ## E.18 measurement navigation
 
 [PBI-086 coverage](../progress/E.18/sprint_E.18_checklist.md) tracks the complete workload feedback and resource experiment assigned by PLAN. The SRS product requirements remain unchanged; measurements and runner recommendations require actual hosted evidence and do not establish broader production readiness.
+
+## E.21 test-evidence elaboration
+
+PBI-089 criteria remain owned by the backlog. The [E.21 checklist](../progress/E.21/sprint_E.21_checklist.md) records execution coverage; [design](../progress/E.21/sprint_E.21_design.md) records implementation choices. Pending hosted/native qualification is not production acceptance.

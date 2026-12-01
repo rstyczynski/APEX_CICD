@@ -1,0 +1,3 @@
+smoke:test_apxtest.sh:test_apxtest_source
+unit:test_apxtest.sh:test_apxtest_contract
+integration:test_apxtest.sh:test_apxtest_real

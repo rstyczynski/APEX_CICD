@@ -1,0 +1,3 @@
+RUN unit:test_apxtest.sh:test_apxtest_contract
+FAIL test_apxtest_contract
+Tests: 1; failed: 1

@@ -68,3 +68,6 @@ integration:test_javascript_actions.sh:test_javascript_actions_real
 smoke:test_pipeline.sh:test_E20_SM_native_feature_contract
 unit:test_pipeline.sh:test_E20_UT_evidence_contract
 integration:test_pipeline.sh:test_E20_IT_native_selection
+smoke:test_apxtest.sh:test_apxtest_source
+unit:test_apxtest.sh:test_apxtest_contract
+integration:test_apxtest.sh:test_apxtest_real
