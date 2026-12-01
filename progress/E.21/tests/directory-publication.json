@@ -1,0 +1,11 @@
+{
+  "verified": "2026-12-01T22:45:11.769640+00:00",
+  "rootRepository": "rstyczynski/APEX_CICD",
+  "rootCompletionCommit": "d6ccb4f7ce9c9e78c943d9861c5d1b116314f78b",
+  "rootPushVerified": true,
+  "productRepository": "rstyczynski/APEX_CICD_E.21",
+  "productMain": "a58e1224283401fb14bc106c6a58daa93994ea76",
+  "productNormalProtectedMergeVerified": true,
+  "followup": "This publication receipt and refreshed readable archive are committed/pushed separately; native Git records their own followup identity.",
+  "unrelatedWorkPreserved": "BACKLOG.md PBI-090/PBI-091 changes remain unstaged; PBI-089 stays Proposed."
+}

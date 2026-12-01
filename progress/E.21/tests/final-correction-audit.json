@@ -16,12 +16,12 @@
   "slides": 43,
   "galleryCaptures": 30,
   "archive": {
-    "snapshot": "20261201T224208503724Z_01a232ff-eff1-7343-beb4-69bb1c36517d",
-    "readableConversationTurns": 77,
+    "snapshot": "20261201T224513490875Z_01a232ff-eff1-7343-beb4-69bb1c36517d",
+    "readableConversationTurns": 78,
     "chronological": true,
     "roles": {
       "User": 2,
-      "Assistant": 75
+      "Assistant": 76
     },
     "htmlNoActiveRecordedScriptsOrHandlers": true,
     "sameTimestampThreadReadableAndStructuredFiles": true,
@@ -30,5 +30,5 @@
   "lifecycle": "PLAN Done; six assigned execution rows Done; root backlog Proposed retained",
   "mandatoryOutcomesUnverified": [],
   "externalBlockers": [],
-  "publication": "Product normal merge/tag pushes complete; root completion commit/push is final step."
+  "publication": "Product normal merge/tag pushes complete; root completion commit d6ccb4f7ce9c9e78c943d9861c5d1b116314f78b pushed and native API verified. Publication/archive followup is committed and pushed separately."
 }
