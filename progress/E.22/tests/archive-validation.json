@@ -86,5 +86,21 @@
     "readableRoleCountsAndActualHtmlTextMatch": true,
     "method": true,
     "coverageStated": true
+  },
+  {
+    "snapshot": "20261202T004542901636Z_01a233db-518b-7792-a77e-86e62bdfaac5",
+    "messages": 42,
+    "toolRecords": 387,
+    "readableRoleCountsAndActualHtmlTextMatch": true,
+    "method": true,
+    "coverageStated": true
+  },
+  {
+    "snapshot": "20261202T004740732980Z_01a233db-518b-7792-a77e-86e62bdfaac5",
+    "messages": 45,
+    "toolRecords": 403,
+    "readableRoleCountsAndActualHtmlTextMatch": true,
+    "method": true,
+    "coverageStated": true
   }
 ]
