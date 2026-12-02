@@ -1,0 +1,3 @@
+REJECT: Native execution failed; e6: Failed, errored or disabled native tests; Authenticity: gh failed (1): error creating Sigstore verifier: no valid Sigstore verifiers could be initialized
+
+Rerun: apxTest run --all --out <external-output-directory>

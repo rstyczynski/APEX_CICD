@@ -1,0 +1,58 @@
+{
+  "order": [
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "test": "unit, integration",
+  "regression": "smoke, unit, integration",
+  "scope": "apexlang",
+  "gates": [
+    {
+      "gate": "A2_unit",
+      "log": "test_run_A2_unit_20261202T195926Z.log",
+      "sha256": "8886a052ba8ed4a8410b7a0240d593ed4c54e06cf760e0e90f0663119375a4f1",
+      "result": "PASS",
+      "shellFunctions": 3,
+      "proves": "6 output + 8 native-input + 9 prepared-context/refusal contracts"
+    },
+    {
+      "gate": "A3_integration",
+      "log": "test_run_A3_integration_20261202T200015Z.log",
+      "sha256": "c7e8bb1f1404e0b48f2c6e89c9ea9c0b0293fbcde009c9aa94a038a15c6e6bce",
+      "result": "PASS",
+      "shellFunctions": 2,
+      "proves": "Actual authenticated failed/corrected CLI/PR decisions and 7 relevant mutations + 1 permitted local reuse"
+    },
+    {
+      "gate": "B1_smoke",
+      "log": "test_run_B1_smoke_20261202T200114Z.log",
+      "sha256": "8784a1341479cdae3e54c143306ab289e1e5e97b141f06904cb4636dc8ba8e4f",
+      "result": "PASS",
+      "shellFunctions": 2,
+      "proves": "Frozen source/workflow/dependencies and actual SQLcl release/build"
+    },
+    {
+      "gate": "B2_unit",
+      "log": "test_run_B2_unit_20261202T200139Z.log",
+      "sha256": "173cced2f76f3dc2fb07892f7962a685467ea8546aea47d8d5fbceec86d5a99e",
+      "result": "PASS",
+      "shellFunctions": 1,
+      "proves": "43 existing active shared core/definition/version contracts"
+    },
+    {
+      "gate": "B3_integration",
+      "log": "test_run_B3_integration_20261202T201102Z.log",
+      "sha256": "6d2371328cb0d6ee570ca18d4ee1c81372906d332f92e585478f9d4e15d9c314",
+      "result": "PASS",
+      "shellFunctions": 1,
+      "proves": "44 native archive member hashes, 23 application files, independent definitions, exact 20 retained pairs, repeat and cleanup"
+    }
+  ],
+  "qualifiedSubject": "tests/qualification/manifest.json",
+  "sourcePins": "validation-source/active-provenance.json",
+  "partition": "Disjoint new_tests.manifest and existing_tests.manifest union equals tests/manifests/component_apexlang.manifest; 66 selected contract cases include five inherited guard cases kept in A2",
+  "repeatRefinement": "Final B3 additionally verifies every exact retained key and request/audit field, following audit of the earlier count/derived-value assertion; original B3 log retained"
+}

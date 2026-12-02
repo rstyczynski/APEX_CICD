@@ -1,0 +1,131 @@
+RUN integration:test_apexlang.sh:test_apexlang_real_behavior
+{
+  "mode": "behavior",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "role": "red",
+      "run": "46954064248",
+      "candidate": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+      "cliStatus": 1,
+      "decision": "REJECT: Native execution failed; e6: Failed, errored or disabled native tests\nRerun: apxTest run --all --out <external-output-directory>",
+      "nativeCounts": {
+        "e5": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "e6": {
+          "tests": 10,
+          "failures": 1,
+          "errors": 0,
+          "disabled": 0
+        }
+      }
+    },
+    {
+      "role": "green",
+      "run": "46956295774",
+      "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+      "cliStatus": 0,
+      "decision": "ACCEPT: authenticated GitHub-hosted workflow evidence",
+      "nativeCounts": {
+        "e5": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "e6": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        }
+      }
+    }
+  ]
+}
+PASS test_apexlang_real_behavior
+RUN integration:test_apexlang.sh:test_apexlang_real_freshness
+{
+  "mode": "stale",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "case": "embedded page code",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "captured page addition",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "page deletion",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "page rename",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "shared application",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "binary asset",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "MMD metadata",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "README-only permitted local reuse",
+      "selected": [],
+      "status": 0,
+      "originalRunId": "5241a663-c8b2-4b23-8573-7ba5e3dd4504",
+      "originalStarted": "2026-12-02T19:56:43.595Z",
+      "evidenceUnchanged": true,
+      "decision": "ACCEPT: local developer feedback"
+    }
+  ]
+}
+PASS test_apexlang_real_freshness
+Tests: 2; failed: 0

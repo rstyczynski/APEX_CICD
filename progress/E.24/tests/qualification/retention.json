@@ -1,0 +1,38 @@
+{
+  "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "archiveSha256": "db7bb789c0508a7d3b00d81865032157643a56ace1c189ebc3af8b135e4aa35c",
+  "requestPairs": 20,
+  "fieldsPreserved": true,
+  "nativeRepeat": true,
+  "nativeCaptureFiles": 23,
+  "captureMatches": true,
+  "captureRecord": "progress/E.24/tests/qualification/local-capture/apex-match.json",
+  "definitionRecord": "progress/E.24/tests/qualification/local-definition.json",
+  "receipts": {
+    "seed": {
+      "path": "progress/E.24/tests/cli-retention-seed.log",
+      "sha256": "211df53f2eec2a439f4475ce9a000d44cb9f3d8d8eeaaed0ee00bfa386ffad9a"
+    },
+    "deploy": {
+      "path": "progress/E.24/tests/cli-green-deploy.log",
+      "sha256": "52b029e44531d664345c81080ac9650d58f50db202d0f78e54a627b1bca07bcf"
+    },
+    "repeat": {
+      "path": "progress/E.24/tests/cli-green-repeat.log",
+      "sha256": "7b66f989b096c0b403238ca91b53003982577b30f9ffa3987500e73b9f44269a"
+    },
+    "identity": {
+      "path": "progress/E.24/tests/cli-green-retention-check.log",
+      "sha256": "a23525624f679f8b1d90a28d73e3f0e822c6cede9188103cdbe22c34cfb8b6ac"
+    },
+    "capture": {
+      "path": "progress/E.24/tests/cli-green-capture.log",
+      "sha256": "915bb61bfa46e00ce04e350466dd058d5f33faf365127d11a5e56511e56e78bd"
+    },
+    "match": {
+      "path": "progress/E.24/tests/cli-green-capture-match.log",
+      "sha256": "be011154d4e4b6b04da9a347b0df5616f5382948706393dd71fbee792154922d"
+    }
+  },
+  "scope": "Owned E24_TARGET/E24CLIPDB only; source-reference and original retained E24PDB UI target preserved; exact hosted artifact applied from 0.1.0 to 0.2.0 then repeated with zero changes"
+}

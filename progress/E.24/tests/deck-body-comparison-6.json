@@ -1,0 +1,144 @@
+{
+  "bodyArea": "1280 x 660; footer numbers excluded from reusable prior visual review",
+  "unchangedBodies": [
+    {
+      "current": 4,
+      "prior": 4,
+      "bodyPixelHash": "15f8ced5fca7ed7126adca2139f38cd47346b9d399672a8abe16dc5e9b043722"
+    },
+    {
+      "current": 5,
+      "prior": 5,
+      "bodyPixelHash": "46053e23180abe960348b38f26772fea93012363d0dddcdf7957e5cdef5e366e"
+    },
+    {
+      "current": 6,
+      "prior": 6,
+      "bodyPixelHash": "c1841952e3115208665cb92eaa6ce0d047b5354c1705e958f7cc86e918bd294a"
+    },
+    {
+      "current": 7,
+      "prior": 7,
+      "bodyPixelHash": "5a6f8e028afed8f1a9b5748f18f736b78b673d2a788bd3024753262ca4145f7e"
+    },
+    {
+      "current": 8,
+      "prior": 8,
+      "bodyPixelHash": "3c20593b1fa01a306d75d559cb127dd6e39cd036c93e25c35472d1a1a6914086"
+    },
+    {
+      "current": 9,
+      "prior": 9,
+      "bodyPixelHash": "1909d6a3704e56215ba2beaef6d38e4087246306fda4974d5339c0c434fddc61"
+    },
+    {
+      "current": 11,
+      "prior": 11,
+      "bodyPixelHash": "37a7280b80592bfd16e2806bf100a23d50a382f10d59da858a329939cbdd50df"
+    },
+    {
+      "current": 12,
+      "prior": 12,
+      "bodyPixelHash": "da97d9935b871ec78ad334688983d56e8ab3b8f2d1485ec7ac9c1a1c91c4b0c3"
+    },
+    {
+      "current": 13,
+      "prior": 13,
+      "bodyPixelHash": "51e90032aed28db570fb83a07604c4d0c949bcf12ab0eb5b1c1f9f1a8ca7fa17"
+    },
+    {
+      "current": 14,
+      "prior": 14,
+      "bodyPixelHash": "ff2895b6a8d239d7c95002941824a57c5f3ed51cb9aa2f219e865948eaf64d60"
+    },
+    {
+      "current": 15,
+      "prior": 15,
+      "bodyPixelHash": "68d97046dab13ffbc0927594233d4eae2fba19bd6d55e4edf5ce14f79a663e5d"
+    },
+    {
+      "current": 16,
+      "prior": 16,
+      "bodyPixelHash": "aee40a6f85390e79cf60efb5301c0ffc588bbddcdc440082f6c158dc1044d7f2"
+    },
+    {
+      "current": 17,
+      "prior": 17,
+      "bodyPixelHash": "a9cc1bcf8d34594c079e36aebc29aea80c7b7fed85d30518b1ded4047dbcfff3"
+    },
+    {
+      "current": 24,
+      "prior": 19,
+      "bodyPixelHash": "9d60db02db6f4633ff22781375fb1bb5d4ad0604ce1d3ca6f11a647299733f61"
+    },
+    {
+      "current": 25,
+      "prior": 20,
+      "bodyPixelHash": "dd2c750864dfba465888d115bc1508f888dc8d8631496d29837ee3cde50ac1f6"
+    },
+    {
+      "current": 26,
+      "prior": 21,
+      "bodyPixelHash": "9fad79f96c368336e2565f820e00e07dab5669cb26e6b2edf5cdd428a339ff2b"
+    },
+    {
+      "current": 27,
+      "prior": 22,
+      "bodyPixelHash": "80948117519609b341fbd93ef2f10ac32bcf717e952e62b6614a9e038e44d651"
+    },
+    {
+      "current": 28,
+      "prior": 23,
+      "bodyPixelHash": "b197f3421a6f43303d983618bfcce98a8d66d5e75d50219630f9cf555591f7d8"
+    },
+    {
+      "current": 29,
+      "prior": 24,
+      "bodyPixelHash": "def3e79bd6fa7f10442c9e61210823767b4b0b34cfcf52941a8b8bd58ff64ce1"
+    },
+    {
+      "current": 30,
+      "prior": 25,
+      "bodyPixelHash": "f40837a02801aeef3cb527934ca5536e2672a34ea89f156bc81bd60e59468c46"
+    },
+    {
+      "current": 32,
+      "prior": 26,
+      "bodyPixelHash": "117109e146f0d6cc5140dc8d416afd7bb3bc038ca5592f7ae9400f32b776a47e"
+    },
+    {
+      "current": 33,
+      "prior": 27,
+      "bodyPixelHash": "549e9de5747c8038272a26d630e91a7463df3de897422000a08e3bf692186b8d"
+    },
+    {
+      "current": 34,
+      "prior": 28,
+      "bodyPixelHash": "749c531d9600418e7df1e4cc4f0fc7dfdb07d2e7ca3c6b5b11887a4e8fed7d1d"
+    },
+    {
+      "current": 36,
+      "prior": 29,
+      "bodyPixelHash": "0939fabb16eccee6249c935c1f8add15aa0f4c96c592d546c20f4e3db995ba0a"
+    }
+  ],
+  "needFreshFullSizeReview": [
+    1,
+    2,
+    3,
+    10,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    31,
+    35,
+    37,
+    38,
+    39,
+    40,
+    41
+  ]
+}

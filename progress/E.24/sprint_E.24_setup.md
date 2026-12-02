@@ -17,3 +17,7 @@ E.22 source exists in sprint-work/E.22 and .local-apex/e22-repo. lib/core.cjs ma
 The supported native Codex app-server thread/read interface succeeded after sandbox initialization failed and the required escalated retry succeeded. Timestamped paired archive snapshots preserve both outcomes, actual conversation and separate tools. Coverage is explicit in the [chat index](chat/index.md); buffers, unavailable content and later messages are not reconstructed. No --continue restart has been observed. Phase-level token accounting is unavailable.
 
 See the [checklist](requirements-evidence.md), [design](sprint_E.24_design.md) and [test record](sprint_E.24_tests.md).
+
+## Continuation refinement
+
+The [materialized analysis](sprint_E.24_analysis.md) and [inception summary](sprint_E.24_inception.md) preserve the actual setup analysis and later source findings in the canonical locations. The initial broad prerequisite assumption above is superseded by verified existing prepared-target ABI availability. Same-chat retry/interruption snapshots are retained in the chat index as observed; unavailable launcher details are not reconstructed. Current construction continues under the accepted narrow design, with no established external approval blocker.

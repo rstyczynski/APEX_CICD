@@ -81,3 +81,10 @@ integration:test_apxtest.sh:test_apxtest_current_real
 smoke:test_apexlang.sh:test_apexlang_source
 unit:test_apexlang.sh:test_apexlang_output_contracts
 unit:test_apexlang.sh:test_apexlang_selection_contracts
+
+smoke:test_apexlang.sh:test_apexlang_active_source
+unit:test_apexlang.sh:test_apexlang_prepared_contracts
+unit:test_apexlang.sh:test_apexlang_existing_contracts
+integration:test_apexlang.sh:test_apexlang_real_behavior
+integration:test_apexlang.sh:test_apexlang_real_freshness
+integration:test_apexlang.sh:test_apexlang_native_provenance

@@ -1,0 +1,4 @@
+e5: 6 tests against native packaged migrations; failures=0, errors=0
+e5: test packages/fault/session/fixtures removed; native production definitions preserved
+e6: 10 tests against native packaged migrations; failures=0, errors=0
+e6: test packages/fault/session/fixtures removed; native production definitions preserved

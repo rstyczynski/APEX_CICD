@@ -1,0 +1,62 @@
+
+Table E24_OWNER.COUNTRY_PERMISSIONS created.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.GREETING_AUDIT created.
+
+
+Table E24_OWNER.GREETING_AUDIT altered.
+
+
+Table E24_OWNER.GREETING_REQUESTS created.
+
+
+Table E24_OWNER.GREETING_REQUESTS altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES created.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Package E24_OWNER.GREETING_CONTRACT compiled
+
+
+Package E24_OWNER.HELLO_ENTRY_API compiled
+
+
+Package E24_OWNER.SECURE_GREETINGS compiled
+
+
+Package Body E24_OWNER.GREETING_CONTRACT compiled
+
+
+Package Body E24_OWNER.HELLO_ENTRY_API compiled
+
+
+Package Body E24_OWNER.SECURE_GREETINGS compiled
+
+
+Table E24_OWNER.GREETING_AUDIT altered.
+
+
+no rows selected
+
+PL/SQL procedure successfully completed.
+

@@ -807,7 +807,7 @@ Establish APEXlang source processing in the existing repository and native SQLcl
 
 Test: Demonstrate native APEXlang capture, staging, verification, release, packaging and deployment with attributable source and artifact contents, explain differences from cited classic evidence, and reject incompatible or ambiguous inputs.
 
-Status: Proposed
+Status: Done
 
 ### PBI-098. Verify APEXlang application capture and reconstruction fidelity
 
@@ -815,7 +815,7 @@ Establish APEXlang capture and reconstruction fidelity for accepted application 
 
 Test: Demonstrate equivalent supported definitions and behavior after the APEXlang round trip against the accepted baseline, preserved asset bytes and intended identities, correct deletion and repeat-export results, and detected missing dependencies or conflicting mappings with gaps in historical comparison stated.
 
-Status: Proposed
+Status: Done
 
 ### PBI-099. Assemble classic and APEXlang staging in one native release
 
@@ -839,7 +839,7 @@ Ensure APEXlang application definitions, embedded code and shared dependencies s
 
 Test: Demonstrate relevant APEXlang edits, additions, deletions and shared-dependency changes select the expected suites and reject stale evidence, unrelated changes retain permitted reuse, and real failing and corrected Oracle outcomes propagate through the CLI and existing PR verifier.
 
-Status: Proposed
+Status: Done
 
 ### PBI-102. Replay representative completed user stories using APEXlang
 

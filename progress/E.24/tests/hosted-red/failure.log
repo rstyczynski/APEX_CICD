@@ -1,0 +1,14 @@
+Testing	Verify authenticated evidence with reusable action	﻿2026-12-02T19:48:23.4140635Z ##[group]Run ./controller/action
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4140922Z with:
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4141227Z   evidence: /home/runner/work/_temp/apxTest/evidence.json
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4141655Z   root: /home/runner/work/APEX_CICD_E.24-verifier/APEX_CICD_E.24-verifier/candidate
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4142042Z   policy: a0299d6e825ae7ffb81b408cad1e501eb7663064
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4142371Z   trust: /home/runner/work/_temp/trust.json
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4143463Z   origin: {"repository":"rstyczynski/APEX_CICD_E.24-verifier","workflow":".github/workflows/testing.yml","controller":"a0299d6e825ae7ffb81b408cad1e501eb7663064","run":"46954064248","candidate":"cbaa75ef1ee148198a9dbd4211ddcc270aaf3858","workflowSha":"a0299d6e825ae7ffb81b408cad1e501eb7663064"}
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4144308Z   required: e5,e6
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4144584Z env:
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4146358Z   GH_TOKEN: ***
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4147184Z   APXTEST_EXPECTED_ORIGIN: {"repository":"rstyczynski/APEX_CICD_E.24-verifier","workflow":".github/workflows/testing.yml","controller":"a0299d6e825ae7ffb81b408cad1e501eb7663064","run":"46954064248","candidate":"cbaa75ef1ee148198a9dbd4211ddcc270aaf3858","workflowSha":"a0299d6e825ae7ffb81b408cad1e501eb7663064"}
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:23.4148117Z ##[endgroup]
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:29.4381889Z REJECT: Native execution failed; e6: Failed, errored or disabled native tests
+Testing	Verify authenticated evidence with reusable action	2026-12-02T19:48:29.4382811Z Rerun: apxTest run --all --out <external-output-directory>

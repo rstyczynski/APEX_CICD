@@ -1,0 +1,10 @@
+# Complete concrete apexlang domain. Final A/B partitions are in progress/E.24.
+smoke:test_apexlang.sh:test_apexlang_source
+smoke:test_apexlang.sh:test_apexlang_active_source
+unit:test_apexlang.sh:test_apexlang_output_contracts
+unit:test_apexlang.sh:test_apexlang_selection_contracts
+unit:test_apexlang.sh:test_apexlang_prepared_contracts
+unit:test_apexlang.sh:test_apexlang_existing_contracts
+integration:test_apexlang.sh:test_apexlang_real_behavior
+integration:test_apexlang.sh:test_apexlang_real_freshness
+integration:test_apexlang.sh:test_apexlang_native_provenance

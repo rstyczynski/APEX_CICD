@@ -1,0 +1,54 @@
+RUN unit:test_apexlang.sh:test_apexlang_existing_contracts
+✔ valid synthetic feedback; README-only commit preserves scoped identity (808.556875ms)
+✔ reject scoped modified (661.794083ms)
+✔ reject scoped staged (556.170334ms)
+✔ reject scoped new (546.024166ms)
+✔ reject scoped deleted (569.660125ms)
+✔ reject scoped renamed (594.965ms)
+✔ reject scoped mode (595.406875ms)
+✔ refuse report (582.018041ms)
+✔ refuse partial (552.133375ms)
+✔ refuse missing (610.506833ms)
+✔ refuse disabled (598.366125ms)
+✔ refuse failed (583.538916ms)
+✔ refuse cleanup (599.931083ms)
+✔ refuse dbmatch (610.406167ms)
+✔ refuse freshness (596.591334ms)
+✔ refuse reduced (569.352542ms)
+✔ refuse cancelled (569.759708ms)
+✔ native XML outcomes and zero inventory (0.399625ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (918.817584ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (618.943792ms)
+✔ Git-ignore conflict with dependency refuses (683.153958ms)
+✔ same CLI and action decision with mocked provider: valid (1584.415958ms)
+✔ same CLI and action decision with mocked provider: stale (1264.188583ms)
+✔ same CLI and action decision with mocked provider: tampered (1262.940458ms)
+✔ same CLI and action decision with mocked provider: incomplete (1328.18775ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1339.352541ms)
+✔ renames report deletion and addition under immutable baseline (705.454791ms)
+✔ direct committed comparison catches --assume-unchanged content (1458.160958ms)
+✔ direct committed comparison catches --assume-unchanged mode (1478.177083ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1411.458208ms)
+✔ direct committed comparison catches --skip-worktree content (1377.92825ms)
+✔ direct committed comparison catches --skip-worktree mode (1413.909833ms)
+✔ direct committed comparison catches --skip-worktree deletion (1409.449792ms)
+✔ index-only change is rejected even after worktree restored (885.597042ms)
+✔ recorded evidence must match its original committed inputs (591.808833ms)
+✔ new scoped broken symlink participates in run, verify and action membership (1329.656042ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1051.326375ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1037.045416ms)
+✔ native complete DDL and dependent grants affect definition identity (1.142042ms)
+✔ unsupported production object refuses instead of disappearing (0.28575ms)
+✔ executing module identity ignores environment, cwd and candidate package (2.419333ms)
+✔ version, manifest and recorded runner must agree; absent and forged metadata refused (3.454375ms)
+✔ invalid module identity and package-lock mismatch fail closed in an isolated tool copy (8.077166ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33433.191458
+PASS test_apexlang_existing_contracts
+Tests: 1; failed: 0

@@ -336,6 +336,114 @@
       "pixelIdentity": "(1280, 720)f277b04bc7f98c7913291eab3aa5a3f98fd86f02321a528479588dbdacace6f4",
       "review": "Retry final deck image visually inspected; no private data",
       "source": "slide-34.png"
+    },
+    {
+      "sha256": "4ae7bd3abe9658d93776d86f2f3b24cec77730d7f6f1d7b80d6d370f381d5c39",
+      "pixelIdentity": "(1280, 720)21c62ed8046133af09b71f63448d78386f94ebb912f4547264be1acf9ec514c5",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 1 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "50dcf1c3c053e57c5105076ef01229dcb09c93ee25fcc7be1c7cfd2812e6626b",
+      "pixelIdentity": "(1280, 720)07001bb074338215a66fd15600148886bc9ba9d6efdcd647a02130dc68fa43f8",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 2 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "808e161203bd80f79a1c7000ade6dec1258eb7ae8402ac9838a27eafbd0f8f28",
+      "pixelIdentity": "(1280, 720)0217808ede6fbf86f0c47956efafe5725285152aae577786aa793deae06da152",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 3 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "bd876e8b73580eca6be07fe735ac17066afe4bf0500c5c751774174a839458f2",
+      "pixelIdentity": "(1280, 720)91aed2eb66696993805b4293c8186f6e3d3feaab5e4146ff4dc414e5f8f704c3",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 10 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "29b8517b907013b52e8fd4802d3cdda67ab88a7a6d94ea1e832055653a251f9e",
+      "pixelIdentity": "(1280, 720)8e516831746589a399a005e9b0238c299de59a1c37191dab2e5d0003a2f245a7",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 18 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "089c21ea691fceba9ab8c635cf121caee44a3f0545321fe00f4489bf979bc1ef",
+      "pixelIdentity": "(1280, 720)2c4d9b4383073b6fd014d841baecb575403ee9802cc25352e41f1b8864363a39",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 19 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "4b70463e998e322cd2e7a7dcd709ffab93cff9ff11cddaaba68eba4aa6fbc900",
+      "pixelIdentity": "(1280, 720)f8279e7da20c1c39b147f9d1c36c5520f1f3015abc700c3c79a1e320f0a96503",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 20 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "bf9d65910730bee7de6732e154552263f6ee02e3a957a74d2723a11b8ab47853",
+      "pixelIdentity": "(1280, 720)296f2921aba52f654aff0a33196420aa9aa7fff45f66c138a6a3dcd9dd64e84d",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 21 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "65f34f5979837ac09dd47a0431d58cbe60047b8dfa65eb7d4afd8272d5c583dd",
+      "pixelIdentity": "(1280, 720)1263824c9036bff4486605d6dcdfd5356cc1ff314596df14ac8c80783683c02c",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 22 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "2ef0f92cb3203d01e3ca23a9a28c44de1b9075b51d03f1aeaf61582a8634470a",
+      "pixelIdentity": "(1280, 720)e3715773318b161529fd0360831c4bc325f667adee806f63652ae3f29c93788b",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 23 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "89faeb844e71a3fe77f80bd2ce37f8a0ae7e79f94cac4ccc9d3a82f7f9310375",
+      "pixelIdentity": "(1280, 720)7ee3ffa0eb1ea7ec3a0d3844ff1e915c31304694c6a78c27a86478bb75bcfeab",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 31 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "b9de468b069af05300f7bb4f53cd9586b3a548f2f5672f4274cfd487afb6847d",
+      "pixelIdentity": "(1280, 720)aeb145f10c340f14b0a89b1faad4c90d49e3d702469b861d259fcf5f3b84439c",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 35 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "0c4884e83acb567af220b9bf95863e7971353ee637043446b345c14ce98c101a",
+      "pixelIdentity": "(1280, 720)915cea932b211355ba6ee0f3a89a8c10e86580572cf9090f811866d9892c2f6b",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 37 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "606286ba0be3408d782632a34af6e8ab2b75abd598965f164a3cc173116a1cdd",
+      "pixelIdentity": "(1280, 720)21c0df53542e07cc47c9a56b794834df326874dff18575b4e39c4f1f8ceb3682",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 38 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "c3c17d047db2373dd00ebb6cfde1adbaa4695c274ef70d806514eee761606487",
+      "pixelIdentity": "(1280, 720)9999c91ab2117b9d79f24dbbb960f425ed346e539d41a744b9fa50e85d76f794",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 39 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "ff155bd9d32098c6217e504ab31ebc0e4a55ee5c04c0946cfb391f1312112689",
+      "pixelIdentity": "(1280, 720)d8df9d9bb9b3d5e1ddab874752dcbe8111455dc0776b992c5ae6b0f69b9966f5",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 40 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "126c6fc2ba9724e0e374d405d534f8dfe1517a13eb6d57fee8bf8bd6eccbe5e3",
+      "pixelIdentity": "(1280, 720)0ef7826e62afd5a5b7b3144333c063d37390e30bb0f0e1e9a5aada34a17af2f8",
+      "review": "Actual 1280x720 rendered deck inspected in this continuation; no credentials or browser session values",
+      "source": "Reviewed finalization draft 6 slide 41 returned tool image; slide 18 run reference corrected in final revision 7"
+    },
+    {
+      "sha256": "923cb9b1286b3623587982c66d66f8fa91fb106666d477d14ab95ed5959effe2",
+      "pixelIdentity": "(1280, 720)cad600d52a4516710e14256350480a0c896e55c89e952f5878684b111168062d",
+      "review": "Final revision 7 slide 18 inspected at 1280x720; corrected native-controller run reference, readable command, no credentials",
+      "source": "Actual returned final deck tool image"
     }
   ]
 }

@@ -49,9 +49,22 @@ def pretty(v):
  if isinstance(v,str):
   try:return pretty(json.loads(v))
   except (ValueError,RecursionError):
-   lines=v.splitlines()
-   if len(lines)>1:return '\n'.join(pretty(line) if line.lstrip().startswith(('{','[')) else line for line in lines)
-   return v
+   # Native stdout can mix ordinary progress lines and complete JSON objects.
+   # Render those machine-result blocks as labels too; command/code strings
+   # remain verbatim in their explicitly handled parent fields below.
+   lines=v.splitlines();out=[];i=0
+   while i<len(lines):
+    if lines[i].lstrip().startswith(('{','[')):
+     remaining='\n'.join(lines[i:]);trimmed=remaining.lstrip();leading=len(remaining)-len(trimmed)
+     try:
+      decoded,end=json.JSONDecoder().raw_decode(trimmed)
+      if isinstance(decoded,(dict,list)):
+       out.append(pretty(decoded));consumed=leading+end;tail=remaining[consumed:]
+       if tail.strip():out.append(pretty(tail.lstrip('\n')))
+       return '\n'.join(out)
+     except (ValueError,RecursionError):pass
+    out.append(lines[i]);i+=1
+   return '\n'.join(out) if lines else v
  if isinstance(v,list):return '\n\n'.join(map(pretty,v))
  if isinstance(v,dict):
   if v.get('type') in ('image','image_url','input_image'):return pretty(preserve_image(v))

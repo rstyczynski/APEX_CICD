@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<testsuites tests="10" disabled="0" errors="0" failures="1" name="" time=".998518" >
+<testsuite tests="10" id="1" package="e6"  disabled="0" errors="0" failures="1" name="e6" time=".997764" >
+<testsuite tests="10" id="2" package="e6.requests"  disabled="0" errors="0" failures="1" name="requests" time=".997043" >
+<testsuite tests="2" id="3" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".645494" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".568159" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".076889" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="4" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".082474" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".023812" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".009937" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".006899" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".006304" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".006263" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".006374" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".021871" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="1" id="5" package="e6.requests.test_apx_process"  disabled="0" errors="0" failures="1" name="Deployed APEXlang process" time=".268352" >
+<testcase classname="e6.requests.test_apx_process" assertions="1" name="Executes the actual deployed page process" time=".268111"  status="Failure">
+<failure>
+<![CDATA[
+Actual: 0 (number) was expected to equal: 1 (number)
+at "E24_TARGET.TEST_APX_PROCESS.EXECUTES_DEPLOYED_PROCESS", line 13 ut.expect(n).to_equal(1);
+]]>
+</failure>
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>

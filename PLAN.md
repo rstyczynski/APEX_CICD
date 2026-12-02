@@ -615,7 +615,7 @@ Closed on 2026-12-02 after PBI-096 source/claim and full use-case/lifecycle revi
 
 ## Sprint E.24 - Qualify native APEXlang processing and test evidence
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: unit, integration
 Regression: smoke, unit, integration
@@ -636,6 +636,8 @@ Backlog Items:
 * PBI-101. Validate APEXlang-aware test selection and evidence freshness
 
 Design reconciliation: verified existing prepared-target ABI and existing scoped verification permit the assigned PBI-101 qualification without broader PBI-093–095 features. The [accepted narrow-path specification](progress/E.24/sprint_E.24_design.md#accepted-narrow-prepared-source-qualification-and-complete-validation-scope) defines real apexlang domain checks, exact new/existing partitions and current native CLI/Oracle/authenticated PR evidence. The earlier scope blocker is withdrawn only for this existing-ABI compatibility path; the broader prerequisite disposition rule above is preserved.
+
+Closure: all assigned acceptance outcomes, required ordered quality gates and YOLO handover/documentation audit pass. The [closure record](progress/E.24/sprint_E.24_closure.md) and [handover](progress/E.24/sprint_E.24_handover.md) identify exact source/evidence, preserved limits and publication. E.25 remains Planned.
 
 ## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
 

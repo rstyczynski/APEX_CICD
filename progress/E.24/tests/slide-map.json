@@ -73,66 +73,94 @@
   },
   {
     "slide": 19,
-    "title": "Failures and recovery remain visible"
+    "title": "Prepare the frozen shared verifier"
   },
   {
     "slide": 20,
-    "title": "Storage exhaustion interrupted native installation"
+    "title": "Bind independent source and actual native target"
   },
   {
     "slide": 21,
-    "title": "Native config printing failed unattended"
+    "title": "Reject a compiler-valid broken process"
   },
   {
     "slide": 22,
-    "title": "Slash-branch native verification failed"
+    "title": "Accept the fresh correction through the same gate"
   },
   {
     "slide": 23,
-    "title": "Mapping conflict exposed misleading native success"
+    "title": "Challenge the real report freshness"
   },
   {
     "slide": 24,
-    "title": "Dirty source caused partial native capture"
+    "title": "Failures and recovery remain visible"
   },
   {
     "slide": 25,
-    "title": "Pinned utPLSQL API rejected an assumed overload"
+    "title": "Storage exhaustion interrupted native installation"
   },
   {
     "slide": 26,
-    "title": "Legacy fixture cleanup erased retention sentinels"
+    "title": "Native config printing failed unattended"
   },
   {
     "slide": 27,
-    "title": "Hosted released-state verification needed correction"
+    "title": "Slash-branch native verification failed"
   },
   {
     "slide": 28,
-    "title": "Evidence access recovered without fabricated UI"
+    "title": "Mapping conflict exposed misleading native success"
   },
   {
     "slide": 29,
-    "title": "Classic comparison has defined limits"
+    "title": "Dirty source caused partial native capture"
   },
   {
     "slide": 30,
-    "title": "Assess remaining work and decide the prerequisite"
+    "title": "Pinned utPLSQL API rejected an assumed overload"
   },
   {
     "slide": 31,
-    "title": "Assigned items and scoped supporting increments"
+    "title": "Discovery exposed an omitted native test"
   },
   {
     "slide": 32,
-    "title": "The missing prerequisite needs the PLAN decision"
+    "title": "Legacy fixture cleanup erased retention sentinels"
   },
   {
     "slide": 33,
-    "title": "Next decision and completion conditions"
+    "title": "Hosted released-state verification needed correction"
   },
   {
     "slide": 34,
-    "title": "Questions and next decision"
+    "title": "Evidence access recovered without fabricated UI"
+  },
+  {
+    "slide": 35,
+    "title": "Private attestations required a supported repository"
+  },
+  {
+    "slide": 36,
+    "title": "Classic comparison has defined limits"
+  },
+  {
+    "slide": 37,
+    "title": "Review delivery and the next sprint"
+  },
+  {
+    "slide": 38,
+    "title": "Assigned outcomes and supporting increments"
+  },
+  {
+    "slide": 39,
+    "title": "The existing ABI resolves the narrow execution path"
+  },
+  {
+    "slide": 40,
+    "title": "E.25 follows the qualified foundation"
+  },
+  {
+    "slide": 41,
+    "title": "Questions and next steps"
   }
 ]

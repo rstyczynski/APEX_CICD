@@ -1,17 +1,17 @@
 [
   {
     "title": "Native APEXlang qualification",
-    "body": "Sprint E.24 checkpoint handover\nPBI-097 \u00b7 PBI-098 \u00b7 PBI-101\n2 December 2026",
+    "body": "Sprint E.24 handover\nPBI-097, PBI-098, PBI-101\n2 December 2026",
     "kind": "cover"
   },
   {
     "title": "Agenda",
-    "body": "1. Goal and native responsibilities\n2. Follow the actual source-to-runtime journey\n3. Review failures, recovery and comparison limits\n4. Assess unfinished work and the next decision",
+    "body": "1. Goal and native responsibilities\n2. Follow native source and authenticated behavior\n3. Review failures and comparison limits\n4. Review delivery and the planned E.25 follow-up",
     "kind": "agenda"
   },
   {
     "title": "Qualify representation and trustworthy behavior",
-    "body": "PBI-097: native PROJECT capture through deployment, with attributable artifacts.\nPBI-098: application fidelity, mappings, assets and source mutations.\nPBI-101: source-aware suite selection, freshness and actual CLI/PR propagation.\nOne isolated toolchain/application shares observations across criteria.\nThis checkpoint leaves PBI-101 real execution and overall gates unfinished."
+    "body": "PBI-097: native PROJECT capture through deployment, with attributable artifacts.\nPBI-098: equivalent supported definitions, assets, mappings and runtime behavior.\nPBI-101: relevant selection, stale refusal and real failing/corrected CLI/PR outcomes.\nAll required quality gates pass on identified immutable inputs.\nProduction toolchain adoption and E.25 mixed staging remain separate."
   },
   {
     "title": "Native components retain delivery ownership",
@@ -43,7 +43,7 @@
   },
   {
     "title": "Check native output and selection contracts",
-    "body": "Six output-guard contracts and eight native-input contracts pass.\nActual captured APX bytes exercise the unchanged E.22 shared verifier.\nRelevant mutations select e5/e6 and reject stale local contract feedback.\nREADME-only preserves permitted local reuse; enforced synthetic evidence fails.\nThese are unit contracts; real CLI/Oracle/authenticated PR work remains open.",
+    "body": "A2 passes six output, eight native-input and nine prepared-context cases.\nFive inherited guard cases stay with their new refusal boundary.\nB2 separately passes 43 existing active core/definition/version contracts.\nNative-input contract feedback is synthetic and cannot establish provider trust.\nThe later live qualification uses actual Oracle reports and native signatures.",
     "code": "bash tests/run.sh --unit --new-only \\\n  progress/E.24/new_tests.manifest"
   },
   {
@@ -82,8 +82,49 @@
   },
   {
     "title": "Inspect the isolated hosted native execution",
-    "body": "Run 46937693953 passes at controller 48e1bab.\nPinned SQLcl/APEX install, native verify/package/deploy and 15 Oracle tests.\nFixture cleanup precedes seeding twenty retained pairs and identical repeat.\nCurrent guard/controller a81d0d8 passes fresh run 46941173445.\nNative tests do not attest the PBI-101 CLI/authenticated PR verifier.",
-    "code": "gh run view 46937693953 --repo rstyczynski/APEX_CICD_E.24"
+    "body": "Original native controller a81d0d8 passes hosted verify/package/deploy/repeat.\nIts frozen product release has 43 archive files equal Git dist bytes.\nFifteen inherited Oracle cases execute before retention seeding.\nTwenty retained pairs survive native identical-archive repeat.\nThe next stages qualify the existing CLI with a fresh sixteen-case inventory.",
+    "code": "gh run view 46941173445 --repo rstyczynski/APEX_CICD_E.24"
+  },
+  {
+    "title": "Prepare the frozen shared verifier",
+    "body": "The retained bundle reconstructs the exact approved controller.\nUse the existing checkout only after the source identity check passes.\nDependencies come from its committed lockfile. Native credentials stay transient.",
+    "code": "if test ! -d .local-apex/e24-approved-controller/.git; then\n  git clone progress/E.24/artifacts/verifier-controller.bundle \\\n    .local-apex/e24-approved-controller\nfi\nnpm ci --ignore-scripts --prefix .local-apex/e24-approved-controller\nnode tests/apexlang_source.cjs",
+    "sources": [
+      "progress/E.24/validation-source/active-provenance.json"
+    ]
+  },
+  {
+    "title": "Bind independent source and actual native target",
+    "body": "Visible SQLcl calls materialize committed DDL in a separate reference schema.\nOracle DBMS_METADATA freezes the independent definition expectation.\nNative PROJECT stages, verifies, releases, packages and deploys another checkout.\nTarget PROJECT re-export must match all 23 committed application files/assets.\nThe corrected 0.2.0 archive has 44 files equal its native Git distribution.\nActual post-repeat definitions and twenty retained pairs remain unchanged.",
+    "sources": [
+      "progress/E.24/tests/qualification/manifest.json",
+      "progress/E.24/tests/qualification/retention.json"
+    ]
+  },
+  {
+    "title": "Reject a compiler-valid broken process",
+    "body": "The controlled PR replaces the deployed business call with begin null; end;.\nNative stage, verification, packaging and APEX import succeed.\nAll sixteen Oracle cases run. The actual deployed page-process case fails.\nNative GitHub OIDC signs that failed outcome for attribution.\nThe same PR verifier rejects it and publishes failed Testing status.\nRun 46954064248 preserves the original report, signature and native archive.",
+    "sources": [
+      "progress/E.24/tests/hosted-red/failure.log",
+      "progress/E.24/tests/hosted-red/status.json"
+    ]
+  },
+  {
+    "title": "Accept the fresh correction through the same gate",
+    "body": "The correction restores the real greeting call and keeps a relevant APX diff.\nFresh run 46956295774 passes all sixteen cases with complete cleanup.\nThe existing reusable action accepts authenticated complete candidate evidence.\nThis command rechecks both signed outcomes and actual GitHub PR statuses.",
+    "code": "node tests/apexlang_real.cjs behavior",
+    "sources": [
+      "progress/E.24/tests/hosted-green/execution.log",
+      "progress/E.24/tests/hosted-green/status.json"
+    ]
+  },
+  {
+    "title": "Challenge the real report freshness",
+    "body": "Seven relevant APX/code/shared/asset/MMD changes select e5 and e6.\nDirty and committed mutations reject the unchanged actual Oracle report.\nREADME-only permits local reuse with the original run ID, time and bytes.\nThe current PR still requires its complete fresh authenticated candidate gate.",
+    "code": "node tests/apexlang_real.cjs stale",
+    "sources": [
+      "progress/E.24/test_run_A3_integration_20261202T200015Z.log"
+    ]
   },
   {
     "title": "Failures and recovery remain visible",
@@ -115,6 +156,13 @@
     "body": "Intended: fail the native test step on any failed assertion.\nObserved: a_fail_on_errors was unsupported; PLS-00306 stopped execution.\nRead the pinned native ut.pks API and use its real JUnit reporter function.\nAssert expected discovered inventory/count and zero failure/error/skipped.\nCorrected native run executes all 15 tests successfully.\nCompiler validation remains a separate operation."
   },
   {
+    "title": "Discovery exposed an omitted native test",
+    "body": "The first added fixture layout leaves its test absent from native discovery.\nFifteen existing cases pass, but approved inventory requires sixteen.\nThe unchanged verifier correctly refuses the reduced inventory.\nA blank separator repairs the utPLSQL suite/hook annotation layout.\nThe fresh corrected fixture executes sixteen cases and passes verification.\nPassing a subset never satisfied the acceptance criterion.",
+    "sources": [
+      "progress/E.24/tests/prepared-cli-development/verify.log"
+    ]
+  },
+  {
     "title": "Legacy fixture cleanup erased retention sentinels",
     "body": "Intended: run reused behavior tests beside twenty retained pairs.\nObserved: inherited setup/cleanup deletes all greeting/audit rows and commits.\nPost-test retention assertion caught the loss in disposable target.\nMove destructive fixture tests before retention seed; remove test-only objects.\nReseed explicit baseline, repeat archive and check every retained field.\nFifteen tests do not prove their fixtures preserve existing business data."
   },
@@ -127,29 +175,38 @@
     "body": "Browser connector host failed; native Chrome initially supplied real captures.\nLater native windows returned cgWindowNotFound across supported alternatives.\nContinue independent native/HTTP checks; record the temporary capture gap.\nNative Chrome later recovers; reconstructed journey and gallery are verified.\nTerminal UI remains denied; retain exact CLI logs without terminal mockups.\nSupported history read succeeds after sandbox retry; coverage stays explicit."
   },
   {
+    "title": "Private attestations required a supported repository",
+    "body": "Native GitHub attestation refuses this user-owned private repository plan.\nThe supported public probe succeeds with the same pinned native provider.\nAn authorized public companion carries audited synthetic/already-public inputs.\nThe primary native source repository stays private.\nReal failed and corrected outcomes use the unchanged shared authenticator.\nLocal Sigstore cache access also required normal authorized host permissions.",
+    "sources": [
+      "progress/E.24/tests/private-attestation-probe-failed.log",
+      "progress/E.24/tests/public-attestation-probe/native-attestation-probe/verification.json",
+      "progress/E.24/tests/hosted-red/local-authenticated-recheck-escalated.log"
+    ]
+  },
+  {
     "title": "Classic comparison has defined limits",
     "body": "Historical E.19 lifecycle / E.22 application and test assets are references.\nNew: SQLcl 26.3.2 / APEX 26.2; historical: 25.4.1 / APEX 24.2.\nLocal and hosted OS/architecture/Java/setup differ.\nCorrectness observations share attributable fixture inputs where possible.\nNo controlled paired timing, review-effort or speedup measurement exists.\nBroader replay and mixed staging remain separately planned E.25 work."
   },
   {
-    "title": "Assess remaining work and decide the prerequisite",
-    "body": "Native lifecycle and fidelity evidence is reusable where applicable\nComplete source-aware authenticated test evidence before closure",
+    "title": "Review delivery and the next sprint",
+    "body": "All E.24 acceptance checks and required quality gates pass\nE.25 remains Planned for replay and mixed staging",
     "kind": "divider"
   },
   {
-    "title": "Assigned items and scoped supporting increments",
-    "body": "PBI-097 / PBI-098: under construction; native evidence, final parent gates pending.\nPBI-097.1: tested; six output contracts, shared use and syntax verified.\nPBI-097.2: under construction; native qualification, parent review pending.\nPBI-101: under construction; independent contract coverage added on retry.\nPBI-101.1: tested; eight native-input selection/freshness unit contracts.\nPBI-101.2: under design; real CLI/PR Oracle propagation needs scope decision.\nNo assigned parent or sprint is declared Done by this checkpoint."
+    "title": "Assigned outcomes and supporting increments",
+    "body": "PBI-097: Done. Native lifecycle, pins, source/archive authority and refusals.\nPBI-098: Done. Supported fidelity, mutations, assets, mappings and runtime journey.\nPBI-101: Done. Real selection/reuse and authenticated failure/correction.\nPBI-097.1 and .2: Done. Output guard and native lifecycle qualification.\nPBI-101.1 and .2: Done. Native-input contracts and real CLI/PR integration.\nThe requirement checklist links each outcome to its exact evidence."
   },
   {
-    "title": "The missing prerequisite needs the PLAN decision",
-    "body": "Existing E.22 src mapping still executes production fixture SQL by default.\nPrepared-native adapter truthfully refuses the new build as unqualified.\nFixture fallback, false old-build metadata and mocked attestations cannot pass.\nMinimum exported-source/reuse extension is a scope decision explicitly in PLAN.\nPending question does not assign entire Proposed PBI-093\u2013095.\nEight native-input contracts pass; real CLI/PR Oracle propagation remains open."
+    "title": "The existing ABI resolves the narrow execution path",
+    "body": "Verified E.22 prepared-target dispatch already supports native installed sources.\nVersion 0.3.0 qualifies the pinned E.24 context and added native process test.\nCore selection, verification, authentication, CLI and action remain shared.\nThe earlier broad prerequisite request is withdrawn for this existing-ABI path.\nNo general installer, recorder, reuse mode or custom signer is introduced.\nPLAN still governs any genuinely broader missing PBI-093\u2013095 behavior."
   },
   {
-    "title": "Next decision and completion conditions",
-    "body": "Decide the narrow prerequisite scope, then finish PBI-101 on the shared verifier.\nReconcile P15 exact gates; run fresh affected unit/integration/regression checks.\nComplete final audit, acceptance and truthful lifecycle closure only after evidence.\nKeep E.25 Planned and production toolchain adoption separate.\nInspect the walkthrough, actual gallery, source receipts and chat archive.\nQuestions: what minimum prerequisite is authorized?"
+    "title": "E.25 follows the qualified foundation",
+    "body": "E.24 delivers verified native qualification and recorded closure.\nE.25 remains Planned for story replay and native mixed staging.\nRetained failed-import recovery remains unqualified.\nHistorical classic comparison retains version, host and measurement gaps.\nExisting production metadata remains unchanged.\nThe handover links reproducible commands, original failures, gallery and history."
   },
   {
-    "title": "Questions and next decision",
+    "title": "Questions and next steps",
     "kind": "divider",
-    "body": "Review the completed native and local contract evidence\nDecide the minimum execution-adapter prerequisite\nComplete real CLI/PR outcomes and full gates before closure"
+    "body": "Review the actual native and authenticated evidence\nConfirm priorities when E.25 is activated\nProduction adoption remains a separate decision"
   }
 ]

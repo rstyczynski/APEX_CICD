@@ -1,0 +1,8 @@
+Name: e24-author
+Connect String: //127.0.0.1:1521/FREEPDB1
+User: E24_OWNER
+Password: ******
+Name: e24-target
+Connect String: //127.0.0.1:1521/FREEPDB1
+User: E24_TARGET
+Password: ******

@@ -5,10 +5,23 @@
   "tag": "e24-native-0.1.0",
   "cloneLocation": "sprint-work/E.24 (independent Git repository; not a root gitlink)",
   "historicalComparator": "progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay",
-  "status": "Native qualification observations; PBI-101 and overall gates pending",
+  "status": "All assigned E.24 qualification outcomes, required gates and handover accepted; sprint closure recorded in PLAN and sprint_E.24_closure.md; final publication recorded in handover",
   "rootValidationSnapshot": "progress/E.24/validation-source/provenance.json",
   "rootValidationSnapshotScope": "Exact native guard/test/workflow plus representation-contract source/fixtures; native workflow/src/dist unchanged from a81d0d8",
-  "companionHead": "0d8de26b3c9c64aa37953b98185394bbb3312f24",
+  "companionHead": "bb1079cb72dec6fdaccbec1f44f901ef7a84d860",
   "nativeControllerCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
-  "selectionContractCommit": "cfa8db0009054a986032379379b7b8ac8648a3b7"
+  "selectionContractCommit": "cfa8db0009054a986032379379b7b8ac8648a3b7",
+  "verifierRepository": "https://github.com/rstyczynski/APEX_CICD_E.24-verifier",
+  "verifierController": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+  "executingApxTestVersion": "0.3.0",
+  "qualifiedRedMerge": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+  "qualifiedGreenMerge": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "greenNativeProjectCommit": "f33e85b840a48c327efc34224c1918699ac43ce8",
+  "greenArchiveSha256": "db7bb789c0508a7d3b00d81865032157643a56ace1c189ebc3af8b135e4aa35c",
+  "actualHostedRuns": {
+    "red": "46954064248",
+    "green": "46956295774"
+  },
+  "currentEvidence": "tests/qualification/manifest.json",
+  "authorityRoles": "Frozen original product release stays 071fe7c; primary native controller a81d0d8 remains applicable to unchanged native product. Public a0299d6 owns the shared 0.3.0 qualifier. Red/green proposed merges are controlled qualification candidates, not claimed ordinary merges or production releases."
 }

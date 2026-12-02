@@ -1,10 +1,16 @@
-Actual documented Bash blocks; prepared-host prerequisites satisfied. 2026-12-02T18:43:11.040095+00:00
+Actual documented Bash blocks; prepared-host prerequisites satisfied. 2026-12-02T20:09:17.515512+00:00
 
 Stage 1
 cd "$(git rev-parse --show-toplevel)"
 git -C sprint-work/E.24 status --short
 cat progress/E.24/source-state.json
 cat sprint-work/E.24/.dbtools/project.config.json
+if test ! -d .local-apex/e24-approved-controller/.git; then
+  git clone progress/E.24/artifacts/verifier-controller.bundle \
+    .local-apex/e24-approved-controller
+fi
+npm ci --ignore-scripts --prefix .local-apex/e24-approved-controller
+node tests/apexlang_source.cjs
 
 {
   "repository": "https://github.com/rstyczynski/APEX_CICD_E.24",
@@ -13,7 +19,25 @@ cat sprint-work/E.24/.dbtools/project.config.json
   "tag": "e24-native-0.1.0",
   "cloneLocation": "sprint-work/E.24 (independent Git repository; not a root gitlink)",
   "historicalComparator": "progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay",
-  "status": "Native qualification observations; PBI-101 and overall gates pending"
+  "status": "Actual native lifecycle/fidelity and real signed CLI/PR failure/correction qualified; final regression and handover audit in progress",
+  "rootValidationSnapshot": "progress/E.24/validation-source/provenance.json",
+  "rootValidationSnapshotScope": "Exact native guard/test/workflow plus representation-contract source/fixtures; native workflow/src/dist unchanged from a81d0d8",
+  "companionHead": "bb1079cb72dec6fdaccbec1f44f901ef7a84d860",
+  "nativeControllerCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "selectionContractCommit": "cfa8db0009054a986032379379b7b8ac8648a3b7",
+  "verifierRepository": "https://github.com/rstyczynski/APEX_CICD_E.24-verifier",
+  "verifierController": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+  "executingApxTestVersion": "0.3.0",
+  "qualifiedRedMerge": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+  "qualifiedGreenMerge": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "greenNativeProjectCommit": "f33e85b840a48c327efc34224c1918699ac43ce8",
+  "greenArchiveSha256": "db7bb789c0508a7d3b00d81865032157643a56ace1c189ebc3af8b135e4aa35c",
+  "actualHostedRuns": {
+    "red": "46954064248",
+    "green": "46956295774"
+  },
+  "currentEvidence": "tests/qualification/manifest.json",
+  "authorityRoles": "Frozen original product release stays 071fe7c; primary native controller a81d0d8 remains applicable to unchanged native product. Public a0299d6 owns the shared 0.3.0 qualifier. Red/green proposed merges are controlled qualification candidates, not claimed ordinary merges or production releases."
 }
 {
   "project" : "e24",
@@ -71,6 +95,14 @@ cat sprint-work/E.24/.dbtools/project.config.json
     "substituteSchemas" : true
   }
 }
+added 10 packages, and audited 11 packages in 835ms
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+/Users/rstyczynski/projects/APEX_CICD/.local-apex/e24-approved-controller
+
 Exit 0
 
 Stage 2
@@ -472,14 +504,15 @@ Process completed successfully
 Exit 0
 
 Stage 3
-node --test sprint-work/E.24/support/checks.test.cjs
+bash tests/run.sh --unit --new-only progress/E.24/new_tests.manifest
 
-✔ tool requires log and matching native metadata (3.379083ms)
-✔ output rejects error signatures and empty/missing files (3.776042ms)
-✔ provenance explicit checks reject substitutions and malformed evidence (2.855042ms)
-✔ candidate binds open PR and valid source identities (1.580541ms)
-✔ trusted review binds exact sole candidate file and decision (3.797708ms)
-✔ APEXlang native refusals cannot look like successful partial export (1.507917ms)
+RUN unit:test_apexlang.sh:test_apexlang_output_contracts
+✔ tool requires log and matching native metadata (3.071667ms)
+✔ output rejects error signatures and empty/missing files (4.507125ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (3.405875ms)
+✔ candidate binds open PR and valid source identities (2.084334ms)
+✔ trusted review binds exact sole candidate file and decision (4.54225ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.380417ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -487,7 +520,46 @@ node --test sprint-work/E.24/support/checks.test.cjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 98.751292
+ℹ duration_ms 85.467959
+PASS test_apexlang_output_contracts
+RUN unit:test_apexlang.sh:test_apexlang_selection_contracts
+✔ native embedded page code edit selects both suites and rejects prior feedback (1589.797709ms)
+✔ native actual captured page addition selects both suites and rejects prior feedback (1529.65125ms)
+✔ native page deletion selects both suites and rejects prior feedback (1433.539625ms)
+✔ native page rename selects both suites and rejects prior feedback (1490.195292ms)
+✔ native shared application definition edit selects both suites and rejects prior feedback (1502.196334ms)
+✔ native binary asset byte edit selects both suites and rejects prior feedback (1485.99025ms)
+✔ native MMD metadata edit selects both suites and rejects prior feedback (1523.98625ms)
+✔ unrelated README commit preserves permitted local reuse, never authenticated acceptance (1505.090209ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12135.187041
+PASS test_apexlang_selection_contracts
+RUN unit:test_apexlang.sh:test_apexlang_prepared_contracts
+✔ qualified historical context remains unchanged (0.91075ms)
+✔ qualified E24 context FREEPDB1 (0.062375ms)
+✔ qualified E24 context E24CLIPDB (0.040542ms)
+✔ refuse unqualified E24 method (0.155333ms)
+✔ refuse unqualified E24 build (0.043959ms)
+✔ refuse unqualified E24 workspace (0.033459ms)
+✔ refuse unqualified E24 application (0.046042ms)
+✔ refuse unqualified E24 pdb (0.034291ms)
+✔ native prepared policy refuses missing preparation before any database setup (0.559167ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.329708
+PASS test_apexlang_prepared_contracts
+Tests: 3; failed: 0
 
 Exit 0
 
@@ -802,16 +874,16 @@ _____________________________
 Exit 0
 
 Stage 6
-gh run view 46937693953 --repo rstyczynski/APEX_CICD_E.24
-cat progress/E.24/tests/hosted-native-46937693953/e24-native-46937693953/native-tests.log
-cat progress/E.24/tests/hosted-native-46937693953/e24-native-46937693953/repeat.log
+gh run view 46941173445 --repo rstyczynski/APEX_CICD_E.24
+cat progress/E.24/tests/hosted-native-46941173445/e24-native-46941173445/native-tests.log
+cat progress/E.24/tests/hosted-native-46941173445/e24-native-46941173445/repeat.log
 
 
-✓ main E24 native APEXlang qualification · 46937693953
-Triggered via workflow_dispatch about 27 minutes ago
+✓ main E24 native APEXlang qualification · 46941173445
+Triggered via workflow_dispatch about 1 hour ago
 
 JOBS
-✓ native in 11m57s (ID 143663558491)
+✓ native in 11m42s (ID 143675809561)
 
 ANNOTATIONS
 ! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
@@ -822,10 +894,10 @@ native: .github#14
 
 
 ARTIFACTS
-e24-native-46937693953
+e24-native-46941173445
 
-For more information about the job, try: gh run view --job=143663558491
-View this run on GitHub: https://github.com/rstyczynski/APEX_CICD_E.24/actions/runs/46937693953
+For more information about the job, try: gh run view --job=143675809561
+View this run on GitHub: https://github.com/rstyczynski/APEX_CICD_E.24/actions/runs/46941173445
 
 Package TEST_HELLO_ENTRY_API compiled
 
@@ -860,83 +932,83 @@ Package Body TEST_SECURE_TRANSACTIONS compiled
 PL/SQL procedure successfully completed.
 
 <?xml version="1.0"?>
-<testsuites tests="15" disabled="0" errors="0" failures="0" name="" time=".84809" >
-<testsuite tests="6" id="1" package="e5"  disabled="0" errors="0" failures="0" name="e5" time=".072153" >
-<testsuite tests="6" id="2" package="e5.entries"  disabled="0" errors="0" failures="0" name="entries" time=".071705" >
-<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="0" name="Hello entry API" time=".063589" >
-<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".043708" >
+<testsuites tests="15" disabled="0" errors="0" failures="0" name="" time=".733312" >
+<testsuite tests="6" id="1" package="e5"  disabled="0" errors="0" failures="0" name="e5" time=".063889" >
+<testsuite tests="6" id="2" package="e5.entries"  disabled="0" errors="0" failures="0" name="entries" time=".063393" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="0" name="Hello entry API" time=".057052" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".039047" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".007726" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".006872" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".004055" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".003166" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".002645" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".002463" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".002657" >
-<system-out/>
-<system-err/>
-</testcase>
-<system-out/>
-<system-err/>
-</testsuite>
-<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".007369" >
-<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".006926" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".002482" >
 <system-out/>
 <system-err/>
 </testcase>
 <system-out/>
 <system-err/>
 </testsuite>
-</testsuite>
-</testsuite>
-<testsuite tests="9" id="5" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".774643" >
-<testsuite tests="9" id="6" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".773971" >
-<testsuite tests="2" id="7" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".674791" >
-<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".639212" >
-<system-out/>
-<system-err/>
-</testcase>
-<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".035198" >
+<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".005536" >
+<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".005112" >
 <system-out/>
 <system-err/>
 </testcase>
 <system-out/>
 <system-err/>
 </testsuite>
-<testsuite tests="7" id="8" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".098525" >
-<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".022636" >
+</testsuite>
+</testsuite>
+<testsuite tests="9" id="5" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".668183" >
+<testsuite tests="9" id="6" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".667542" >
+<testsuite tests="2" id="7" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".582513" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".550676" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".012394" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".031442" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".008906" >
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="8" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".084435" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".019263" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".008478" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".011053" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".008805" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".007628" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".008682" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".007125" >
 <system-out/>
 <system-err/>
 </testcase>
-<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".027508" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".007616" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".007382" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".023333" >
 <system-out/>
 <system-err/>
 </testcase>
@@ -955,7 +1027,7 @@ PL/SQL procedure successfully completed.
 Defaults-file properties successfully applied
 [0;32mStarting the migration...[0m
 Installing/updating schemas
---Starting Liquibase at 2026-12-02T18:28:00.677270411 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+--Starting Liquibase at 2026-12-02T18:42:51.379179197 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
 
 UPDATE SUMMARY
 Run:                          0
@@ -966,7 +1038,7 @@ Total change sets:           21
 
 Liquibase: Update has been successful. Rows affected: 0
 
-Produced logfile: sqlcl-lb-1796236080656.log
+Produced logfile: sqlcl-lb-1796236971364.log
 
 Operation completed successfully.
 
@@ -976,5 +1048,155 @@ PASS exact target identity, valid definitions and all fields of twenty retained 
 
 PL/SQL procedure successfully completed.
 
+
+Exit 0
+
+Stage 7
+node tests/apexlang_real.cjs behavior
+node tests/apexlang_real.cjs stale
+node tests/apexlang_real.cjs native
+
+{
+  "mode": "behavior",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "role": "red",
+      "run": "46954064248",
+      "candidate": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+      "cliStatus": 1,
+      "decision": "REJECT: Native execution failed; e6: Failed, errored or disabled native tests\nRerun: apxTest run --all --out <external-output-directory>",
+      "nativeCounts": {
+        "e5": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "e6": {
+          "tests": 10,
+          "failures": 1,
+          "errors": 0,
+          "disabled": 0
+        }
+      }
+    },
+    {
+      "role": "green",
+      "run": "46956295774",
+      "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+      "cliStatus": 0,
+      "decision": "ACCEPT: authenticated GitHub-hosted workflow evidence",
+      "nativeCounts": {
+        "e5": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "e6": {
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        }
+      }
+    }
+  ]
+}
+{
+  "mode": "stale",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "case": "embedded page code",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "captured page addition",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "page deletion",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "page rename",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "shared application",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "binary asset",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "MMD metadata",
+      "selected": [
+        "e5",
+        "e6"
+      ],
+      "status": 1,
+      "decision": "REJECT: Relevant input paths/modes/contents changed; rerun apxTest run --all\nRerun: apxTest run --all --out <external-output-directory>"
+    },
+    {
+      "case": "README-only permitted local reuse",
+      "selected": [],
+      "status": 0,
+      "originalRunId": "5241a663-c8b2-4b23-8573-7ba5e3dd4504",
+      "originalStarted": "2026-12-02T19:56:43.595Z",
+      "evidenceUnchanged": true,
+      "decision": "ACCEPT: local developer feedback"
+    }
+  ]
+}
+{
+  "mode": "native",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+      "nativeCommit": "f33e85b840a48c327efc34224c1918699ac43ce8",
+      "archiveMembers": 44,
+      "allMemberHashesMatch": true,
+      "nativeFiles": 23,
+      "independentDefinitionsMatch": true,
+      "retainedPairs": 20,
+      "cleanup": true
+    }
+  ]
+}
 
 Exit 0

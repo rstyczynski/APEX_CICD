@@ -1,0 +1,6 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project release -version 0.2.0
+
+Output:
+Process completed successfully

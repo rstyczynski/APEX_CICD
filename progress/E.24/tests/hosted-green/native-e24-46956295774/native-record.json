@@ -1,0 +1,7 @@
+{
+  "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "nativeCommit": "f33e85b840a48c327efc34224c1918699ac43ce8",
+  "sqlcl": "SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443",
+  "archive": "progress/E.24/tests/hosted-green/native-e24-46956295774/e24-cli-0.2.0.zip",
+  "archiveSha256": "db7bb789c0508a7d3b00d81865032157643a56ace1c189ebc3af8b135e4aa35c"
+}

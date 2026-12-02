@@ -1,0 +1,5 @@
+# B1/B2/B3 existing obligations; disjoint from A2/A3 under accepted P15 design.
+smoke:test_apexlang.sh:test_apexlang_source
+smoke:test_apexlang.sh:test_apexlang_active_source
+unit:test_apexlang.sh:test_apexlang_existing_contracts
+integration:test_apexlang.sh:test_apexlang_native_provenance

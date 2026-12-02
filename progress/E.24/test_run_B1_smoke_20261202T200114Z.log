@@ -1,0 +1,6 @@
+RUN smoke:test_apexlang.sh:test_apexlang_source
+PASS test_apexlang_source
+RUN smoke:test_apexlang.sh:test_apexlang_active_source
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+PASS test_apexlang_active_source
+Tests: 2; failed: 0

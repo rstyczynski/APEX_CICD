@@ -1,0 +1,54 @@
+RUN unit:test_apexlang.sh:test_apexlang_output_contracts
+✔ tool requires log and matching native metadata (2.639042ms)
+✔ output rejects error signatures and empty/missing files (4.292292ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.549667ms)
+✔ candidate binds open PR and valid source identities (1.940042ms)
+✔ trusted review binds exact sole candidate file and decision (3.612166ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.966125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.612208
+PASS test_apexlang_output_contracts
+RUN unit:test_apexlang.sh:test_apexlang_selection_contracts
+✔ native embedded page code edit selects both suites and rejects prior feedback (2043.121042ms)
+✔ native actual captured page addition selects both suites and rejects prior feedback (1653.832209ms)
+✔ native page deletion selects both suites and rejects prior feedback (1469.053333ms)
+✔ native page rename selects both suites and rejects prior feedback (1611.743792ms)
+✔ native shared application definition edit selects both suites and rejects prior feedback (1473.6305ms)
+✔ native binary asset byte edit selects both suites and rejects prior feedback (1507.48575ms)
+✔ native MMD metadata edit selects both suites and rejects prior feedback (1596.991542ms)
+✔ unrelated README commit preserves permitted local reuse, never authenticated acceptance (1500.89325ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12930.41
+PASS test_apexlang_selection_contracts
+RUN unit:test_apexlang.sh:test_apexlang_prepared_contracts
+✔ qualified historical context remains unchanged (0.78925ms)
+✔ qualified E24 context FREEPDB1 (0.057125ms)
+✔ qualified E24 context E24CLIPDB (0.043834ms)
+✔ refuse unqualified E24 method (0.139875ms)
+✔ refuse unqualified E24 build (0.04ms)
+✔ refuse unqualified E24 workspace (0.038291ms)
+✔ refuse unqualified E24 application (0.036625ms)
+✔ refuse unqualified E24 pdb (0.036958ms)
+✔ native prepared policy refuses missing preparation before any database setup (0.608125ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.665167
+PASS test_apexlang_prepared_contracts
+Tests: 3; failed: 0

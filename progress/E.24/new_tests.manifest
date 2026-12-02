@@ -1,3 +1,6 @@
-# Native-output and independent native-format unit increments only; full PBI-101 integration remains pending.
+# A2 new contracts and A3 actual native CLI/PR qualification.
 unit:test_apexlang.sh:test_apexlang_output_contracts
 unit:test_apexlang.sh:test_apexlang_selection_contracts
+unit:test_apexlang.sh:test_apexlang_prepared_contracts
+integration:test_apexlang.sh:test_apexlang_real_behavior
+integration:test_apexlang.sh:test_apexlang_real_freshness

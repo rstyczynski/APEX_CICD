@@ -1,0 +1,40 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.24-verifier",
+  "pr": 1,
+  "trust": "progress/E.24/tests/verifier-trust.json",
+  "retention": "progress/E.24/tests/qualification/retention.json",
+  "red": {
+    "controller": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+    "candidate": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+    "head": "e0c75082bfb4e1a7925e2e2af0d5babe87feb6f2",
+    "base": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+    "evidence": "progress/E.24/tests/hosted-red/authenticated-evidence-46954064248/evidence.json",
+    "bundle": "progress/E.24/tests/hosted-red/native-e24-46954064248/native-project.bundle",
+    "nativeRecord": "progress/E.24/tests/hosted-red/native-e24-46954064248/native-record.json",
+    "origin": {
+      "repository": "rstyczynski/APEX_CICD_E.24-verifier",
+      "workflow": ".github/workflows/testing.yml",
+      "controller": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+      "run": "46954064248",
+      "candidate": "cbaa75ef1ee148198a9dbd4211ddcc270aaf3858",
+      "workflowSha": "a0299d6e825ae7ffb81b408cad1e501eb7663064"
+    }
+  },
+  "green": {
+    "controller": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+    "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+    "head": "b16a97b178312800df8b087e59d9906ec7d6c1b7",
+    "base": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+    "evidence": "progress/E.24/tests/hosted-green/authenticated-evidence-46956295774/evidence.json",
+    "bundle": "progress/E.24/tests/hosted-green/native-e24-46956295774/native-project.bundle",
+    "nativeRecord": "progress/E.24/tests/hosted-green/native-e24-46956295774/native-record.json",
+    "origin": {
+      "repository": "rstyczynski/APEX_CICD_E.24-verifier",
+      "workflow": ".github/workflows/testing.yml",
+      "controller": "a0299d6e825ae7ffb81b408cad1e501eb7663064",
+      "run": "46956295774",
+      "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+      "workflowSha": "a0299d6e825ae7ffb81b408cad1e501eb7663064"
+    }
+  }
+}

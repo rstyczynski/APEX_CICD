@@ -1,0 +1,19 @@
+RUN integration:test_apexlang.sh:test_apexlang_native_provenance
+{
+  "mode": "native",
+  "source": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+  "checks": [
+    {
+      "candidate": "0b4221224d3a8dba3d35e7a2ad919339d5ae96bb",
+      "nativeCommit": "f33e85b840a48c327efc34224c1918699ac43ce8",
+      "archiveMembers": 44,
+      "allMemberHashesMatch": true,
+      "nativeFiles": 23,
+      "independentDefinitionsMatch": true,
+      "retainedPairs": 20,
+      "cleanup": true
+    }
+  ]
+}
+PASS test_apexlang_native_provenance
+Tests: 1; failed: 0

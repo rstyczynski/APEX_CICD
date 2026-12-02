@@ -28,7 +28,7 @@ for(let i=0;i<specs.length;i++){
  else if(a.code){tx(s,a.body,{left:60,top:140,width:1160,height:175},'21pt');tx(s,a.code,{left:60,top:355,width:1160,height:250},'20pt',false,'Command','Courier');}
  else tx(s,a.body,{left:60,top:150,width:1160,height:500},a.kind==='agenda'?'25pt':'21pt',a.kind!=='agenda');
  }
- s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:['Follow the E.24 walkthrough. Distinguish actual native/runtime observations from pending PBI-101 gates and final acceptance.'],sources:['docs/apexlang-investigation.md','progress/E.24/sprint_E.24_tests.md','progress/E.24/sprint_E.24_bugs.md','progress/E.24/requirements-evidence.md','progress/E.24/sprint_E.24_increment_demo.md',...(a.image?['progress/E.24/screenshots/slides/'+a.image,'progress/E.24/screenshots/index.md']:[]),'BACKLOG.md PBI-097/098/101','PLAN.md Sprint E.24']});
+ s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:['Follow the E.24 walkthrough and identify the exact tested source. Distinguish native compiler checks, actual behavior, authenticated evidence and remaining production/E.25 limits.'],sources:['docs/apexlang-investigation.md','progress/E.24/sprint_E.24_tests.md','progress/E.24/sprint_E.24_bugs.md','progress/E.24/requirements-evidence.md','progress/E.24/sprint_E.24_increment_demo.md',...(a.image?['progress/E.24/screenshots/slides/'+a.image,'progress/E.24/screenshots/index.md']:[]),'BACKLOG.md PBI-097/098/101','PLAN.md Sprint E.24',...(a.sources||[])]});
  const png=await p.export({slide:s,format:'png',scale:1});await fs.writeFile(`${dir}/slide-${i+1}.png`,new Uint8Array(await png.arrayBuffer()));
 }
 await fs.writeFile('progress/E.24/tests/slide-map.json',JSON.stringify(specs.map((v,i)=>({slide:i+1,title:v.title})),null,2));
