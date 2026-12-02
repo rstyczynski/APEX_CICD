@@ -596,7 +596,7 @@ Closed on 2026-12-02 after all selected gates, verified PBI-090/PBI-092 outcomes
 
 ## Sprint E.23 - Investigate APEXlang CI/CD against SQLcl PROJECT use cases
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: none
 Regression: none
@@ -610,3 +610,5 @@ Backlog Items:
 * PBI-096. Investigate APEXlang CI/CD against current SQLcl PROJECT use cases
 
 Activated on 2026-12-02 under the Product Owner’s explicit end-to-end execution authorization. Research-only scope and Test/Regression: none remain in force.
+
+Closed on 2026-12-02 after PBI-096 source/claim and full use-case/lifecycle review, actual document demonstration, gallery/archive navigation and presentation verification under delegated YOLO authority. [Closure](progress/E.23/sprint_E.23_closure.md) records outcomes and preserved adoption boundaries.

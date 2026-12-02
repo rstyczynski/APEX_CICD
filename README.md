@@ -46,7 +46,7 @@ The [manual native utPLSQL walkthrough](progress/E.21/user_manual.md#manual-utpl
 
 ## APEXlang CI/CD investigation
 
-[Sprint E.23](PLAN.md#sprint-e23---investigate-apexlang-cicd-against-sqlcl-project-use-cases) investigates [PBI-096](BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases) in YOLO mode. The [reviewed investigation](docs/apexlang-investigation.md) maps every SRS use case and native PROJECT lifecycle operation, distinguishing documented capabilities from project-specific qualification gaps. Start with the [research walkthrough](progress/E.23/sprint_E.23_increment_demo.md), [manual](progress/E.23/user_manual.md) and [handover](progress/E.23/sprint_E.23_handover.md). [Initial desk research](docs/cicd-research.md#apexlang-cicd-investigation--2026-12-02) remains linked as the starting analysis. No implementation or adoption is implied.
+[Sprint E.23](PLAN.md#sprint-e23---investigate-apexlang-cicd-against-sqlcl-project-use-cases) completed [PBI-096](BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases) in YOLO mode on 2026-12-02. The [reviewed investigation](docs/apexlang-investigation.md) maps every SRS use case and native PROJECT lifecycle operation, distinguishing documented capabilities from project-specific qualification gaps. Start with the [research walkthrough](progress/E.23/sprint_E.23_increment_demo.md), [manual](progress/E.23/user_manual.md) and [handover](progress/E.23/sprint_E.23_handover.md). [Initial desk research](docs/cicd-research.md#apexlang-cicd-investigation--2026-12-02) remains linked as the starting analysis. No implementation or adoption is implied.
 
 ## Laboratory design validation — Elaboration
 

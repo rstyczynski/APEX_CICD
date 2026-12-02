@@ -26,7 +26,7 @@ Default Python lacked Markdown; the installed bundled marked parser provides ren
 
 ## Artifacts
 
-[Local link report](tests/local-links.json) records the current checked targets/anchors and errors. [Deck validation](tests/deck-validation-2.json) records package, layout and first-party import checks. [Slide map](tests/slide-map.json) identifies the 22 slides. Actual tool commands and returned errors/results are preserved chronologically in [chat tool activity](chat/index.md). [Screenshot evidence](screenshots/index.md) connects actual observations to R1–R5. Final review and timestamped check logs follow during qualification.
+[Local link report](tests/local-links.json) records the current checked targets/anchors and errors. [Deck validation](tests/deck-validation-3.json) records package, layout and first-party import checks. [Slide map](tests/slide-map.json) identifies the 22 slides. Actual tool commands and returned errors/results are preserved chronologically in [chat tool activity](chat/index.md). [Screenshot evidence](screenshots/index.md) connects actual observations to R1–R5. Final review and timestamped check logs follow during qualification.
 
 ## Final document and visual qualification
 
@@ -35,3 +35,9 @@ PASS: finalizer receipt reports 22 slides, zero package findings, zero layout fi
 PASS: all four documented Stage 1 commands executed successfully, opening actual files through code. The actual browser artifact journey and source inspection passed. Final eight-capture gallery reload and wraparound navigation passed: capture 8 Next reaches capture 1, whose Previous returns to capture 8. Earlier Next/Previous/full-resolution navigation also passed. Captioned full images are readable in the gallery, while thumbnails remain overview aids.
 
 PASS: the current local-link report has zero errors and evidence-integrity checks verify all twelve use-case sections, the native lifecycle sections, deck bytes, slide editability, script-free readable HTML and paired archive files. The semantic review above supplies claim/requirement assessment beyond those structural checks. Final timestamped receipts and archive refresh preserve the checked state.
+
+The closure deck changes only slide 20’s final lifecycle wording from delivered to Done. Revision 3 repeats package/layout/import validation. The changed slide and ending are inspected again. The earlier full-deck review remains applicable to unchanged content. Chat index/conversation/tool navigation was also exercised in native Chrome, displaying the actual requests/responses and separate collapsed tool activity.
+
+## Timestamped check artifacts
+
+[Document-review command log](tests/test_run_document_review_20261202T155353Z.log) records exact commands, outputs and exit codes.

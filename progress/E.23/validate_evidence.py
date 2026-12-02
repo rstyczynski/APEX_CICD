@@ -14,7 +14,7 @@ text=(R.parents[1]/'docs/apexlang-investigation.md').read_text()
 check('Twelve dedicated use-case assessments',set(map(int,re.findall(r'^### UC-(\d+) ',text,re.M)))==set(range(1,13)),'Dedicated UC-1 through UC-12 headings; semantic SRS mapping reviewed separately.')
 ops=['Init and config','Export','Stage','Verify','Release','Gen-artifact','Deploy']
 check('All native lifecycle sections',all('### '+x+'\n' in text for x in ops),'Seven operation sections, including both init and config.')
-receipt=json.loads((R/'tests/deck-validation-2.json').read_text());data=(R/'sprint_E.23_increment_demo.pptx').read_bytes()
+receipt=json.loads((R/'tests/deck-validation-3.json').read_text());data=(R/'sprint_E.23_increment_demo.pptx').read_bytes()
 check('Final deck matches validated bytes',hashlib.sha256(data).hexdigest()==receipt['finalSha256'],'SHA-256 equals finalizer receipt.')
 with zipfile.ZipFile(R/'sprint_E.23_increment_demo.pptx') as z:
  slides=[n for n in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+.xml',n)]

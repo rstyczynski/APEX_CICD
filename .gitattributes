@@ -62,3 +62,7 @@ sprint-work/E.21/platform/application.sql whitespace=-blank-at-eol
 # E.22 generated chat exports preserve original message/tool whitespace.
 # Executable source and maintained sprint documents retain strict checks.
 progress/E.22/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# E.23 generated chat exports preserve original message/tool whitespace.
+# Executable source and maintained sprint documents retain strict checks.
+progress/E.23/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
