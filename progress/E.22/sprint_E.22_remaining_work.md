@@ -6,7 +6,7 @@ PBI-090 and PBI-092 functional criteria pass. Five selected gates, the real two-
 
 ## Exact remaining criterion
 
-The user's Screenshot gallery instruction requires verifying that progress/E.22/screenshots/index.html renders and previous/next/full-resolution navigation works before handover. The gallery exists, its eight real captures, thumbnails, relative links and anchors resolve, and its layout is deliberately simple static HTML/CSS. A structural check cannot be reported as an observed browser render or click. This visual/interaction check is pending. User instructions allow recording unavailable captures, but do not waive this separate verification criterion. No stricter requirement is invented.
+The user's [Screenshot gallery instruction](chat/20261202T001549186592Z_01a233db-518b-7792-a77e-86e62bdfaac5.md#screenshot-gallery) requires verifying that progress/E.22/screenshots/index.html renders and previous/next/full-resolution navigation works before handover. The gallery exists, its eight real captures, thumbnails, relative links and anchors resolve, and its layout is deliberately simple static HTML/CSS. A structural check cannot be reported as an observed browser render or click. This visual/interaction check is pending. User instructions allow recording unavailable captures, but do not waive this separate verification criterion. No stricter requirement is invented.
 
 ## Attempt and observed failure
 
@@ -23,3 +23,13 @@ Restore an accessible native browser window/display or the supported browser hos
 ## Lifecycle
 
 PLAN remains Progress. PROGRESS_BOARD records implemented/tested functional work. No sprint closure or Product Owner reaction is invented. A local functional increment commit and authorized publication preserve resumable work; neither substitutes for completing the remaining handover criterion.
+
+## Same-chat continuation — 2026-12-02
+
+Immediately preserved the preceding attempt, its incomplete final response and the Product Owner's continuation request in snapshot `20261202T001549186592Z_01a233db-518b-7792-a77e-86e62bdfaac5`. The native history interface plus persisted native supplement yielded28 actual User/Assistant messages,311 tool records and35 reviewed images, with unavailable/truncated coverage explicitly stated. No preceding response is treated as proof of completion.
+
+Reinitialized the supported computer-use documentation after inactivity. `cua.getState({emit:false})` lists Chrome, Safari and PowerPoint as running, but no browser surfaces and the error `Browsers: Error: The browser access host is unavailable`. Fresh `cua.getApp('com.google.Chrome')` and `cua.getApp('com.apple.Safari')` both return `Computer Use server error -10005: cgWindowNotFound`. A new `cua.createBrowserTab('iab', galleryFileUrl, {visible:true})` attempt returns `The browser access host is unavailable`. These are current observed failures, not an assumption that the earlier outage continued. The retry's actual calls/results are retained in the refreshed [chat archive](chat/index.html).
+
+Revalidated retained native evidence, saved presentation package/renders, all seven then-available readable history snapshots and1,554 local links without error. This verifies saved evidence integrity and structural navigation; it does not rerun Oracle qualification or establish browser rendering. Verified root remote main at5c2c77c and dedicated remote main at3f8ac88 with both immutable version tags; the dedicated checkout is clean. No executable, requirement or test selection changed, so the accepted design's repeat triggers do not require another database deployment or benchmark.
+
+Every remaining step is dependent: gallery visual/click verification requires restored native window/display or browser host; H1/H2 handover acceptance and final documentation audit depend on that check; Done transitions, final lifecycle slide and recorded closure depend on accepted handover. Supported alternatives and their limits remain as audited above. The smallest required external change is to make the existing desktop browser window accessible (unlock/wake/restore its display/session as applicable), or restore the browser access host. No Product Owner approval to weaken the criterion is requested or inferred. After restoration, execute the exact gallery checks in Needed external change, then complete the canonical closure and publication sequence. There is no independent implementation or functional verification left pending.

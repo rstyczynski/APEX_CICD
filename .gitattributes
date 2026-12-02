@@ -58,3 +58,7 @@ progress/E.21/test_run_*.log whitespace=-blank-at-eol,-blank-at-eof
 progress/E.21/user_manual.md whitespace=-blank-at-eol
 progress/E.21/sprint_E.21_increment_demo.md whitespace=-blank-at-eol
 sprint-work/E.21/platform/application.sql whitespace=-blank-at-eol
+
+# E.22 generated chat exports preserve original message/tool whitespace.
+# Executable source and maintained sprint documents retain strict checks.
+progress/E.22/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
