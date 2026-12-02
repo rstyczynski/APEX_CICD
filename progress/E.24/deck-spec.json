@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Native APEXlang qualification",
+    "body": "Sprint E.24 checkpoint handover\nPBI-097 \u00b7 PBI-098 \u00b7 PBI-101\n2 December 2026",
+    "kind": "cover"
+  },
+  {
+    "title": "Agenda",
+    "body": "1. Goal and native responsibilities\n2. Follow the actual source-to-runtime journey\n3. Review failures, recovery and comparison limits\n4. Assess unfinished work and the next decision",
+    "kind": "agenda"
+  },
+  {
+    "title": "Qualify representation and trustworthy behavior",
+    "body": "PBI-097: native PROJECT capture through deployment, with attributable artifacts.\nPBI-098: application fidelity, mappings, assets and source mutations.\nPBI-101: source-aware suite selection, freshness and actual CLI/PR propagation.\nOne isolated toolchain/application shares observations across criteria.\nThis checkpoint leaves PBI-101 and overall sprint gates unfinished."
+  },
+  {
+    "title": "Native components retain delivery ownership",
+    "body": "",
+    "kind": "architecture"
+  },
+  {
+    "title": "Follow the actual native journey",
+    "body": "Inspect source, package and mapped reconstruction\nThen verify runtime behavior independently",
+    "kind": "divider"
+  },
+  {
+    "title": "Start from the pinned companion checkout",
+    "body": "Inside APEX_CICD, use the independent companion clone.\nExpected: clean state; exact controller/tag in source-state.json.\nRoot holds progress; companion holds executable native source.",
+    "code": "cd \"$(git rev-parse --show-toplevel)\"\ngit -C sprint-work/E.24 status --short\ncat progress/E.24/source-state.json"
+  },
+  {
+    "title": "Resolve configuration and compiler placement",
+    "body": "Native config set enables apex.apexlang=true; substituteSchemas=true.\nProject release 26.3.2.0 matches SQLcl build 26.3.2.330.1443.\nAPEX 26.2.0 supplies the compatible native target compiler.\nInspect generated .dbtools/project.config.json and .apex/apexlang.json.\nPrivate profiles/mappings remain outside checkout and scratch authority.\nThe production 25.4.1/APEX 24.2 state is unchanged."
+  },
+  {
+    "title": "Inspect capture through native release",
+    "body": "Actual export, stage and verify precede release 0.1.0.\nSimple-branch verification reports zero errors and warnings.\nFrozen product tag: e24-native-0.1.0.\nThe walkthrough lists each executed native input in lifecycle order.\nDo not restage an already released tree merely to inspect evidence.",
+    "code": "cat progress/E.24/tests/native-first-export.log\ncat progress/E.24/tests/native-verify-simple-branch.log\ncat progress/E.24/tests/native-release-0.1.0.log"
+  },
+  {
+    "title": "Attribute every file in the native archive",
+    "body": "43 archive files equal the frozen Git dist tree, byte for byte.\nThe ZIP contains .apx definitions, MMD, binary assets and changesets.\nIts native runApexScript invokes apex import during deployment.\nTarget-time compiler input is explicit; no precompiled-classic substitute.\nPrivate target mapping selects E24_TARGET_APP / E24_TARGET / 812103.\nThe provenance receipt records every member and hash."
+  },
+  {
+    "title": "Check the narrow native refusal guard",
+    "body": "Six contracts pass, including the observed APX partial-export boundary.\nOne new refusal contract was red before the supporting fix.\nLocal helper and Actions call the same reused output guard.\nThese contracts validate diagnostic handling, not Oracle behavior.",
+    "code": "node --test sprint-work/E.24/support/checks.test.cjs"
+  },
+  {
+    "title": "Follow add, edit, rename and deletion",
+    "body": "Added page 10 and a 1,045-byte binary asset; edited page title and APP_NAME.\nActual import/capture preserves asset bytes and intended definitions.\nNative rename capture removes old path and adds the new page path.\nDeletion import/capture removes page 10, asset and declaration.\nRepeat export is clean; complete Git mutation history is retained.\nSeven THEME$ components included; no translations observed."
+  },
+  {
+    "title": "Restore and compare the accepted baseline",
+    "body": "Frozen native deployment context restores the original application.\nActual mapped target export matches all 23 baseline app files exactly.\nNo normalization hides differences; clean Git status confirms repeatability.\nPage 10 and the probe asset are absent; twenty retained pairs remain.\nGenerated internal numeric IDs and ZIP context changes are disclosed.",
+    "code": "git bundle verify progress/E.24/tests/fidelity-capture-history.bundle\ncat progress/E.24/tests/native-restored-baseline.json"
+  },
+  {
+    "title": "Inspect the pre-round-trip application baseline",
+    "body": "Actual baseline capture 04: PL / E24-BASELINE-UI / APEXlang baseline.\nVisible success is paired with an independent exact request/audit check.\nGallery caption links R98-1 and native-baseline-runtime-check.log.",
+    "image": "04-baseline-success-slide.png"
+  },
+  {
+    "title": "Submit in the reconstructed native application",
+    "body": "Actual target capture 09: PL / E24-ROUNDTRIP-UI-01.\nSubmit greeting reports success; Oracle stores Hello APEXlang reconstructed UI.\nExactly one request/audit pair; gallery and native-browser-database-check.log.",
+    "image": "09-target-success-slide.png"
+  },
+  {
+    "title": "Repeat the request and verify refusal",
+    "body": "Actual target capture 10: submit the same key again \u2192 ORA-20403.\nSaved data remains exactly one matching pair. Use a new key for another success.\nThis runtime error is independent of compiler-validation success.",
+    "image": "10-target-duplicate-slide.png"
+  },
+  {
+    "title": "Check country authorization after reconstruction",
+    "body": "Actual target capture 12: DE with distinct denied key \u2192 ORA-20402.\nIndependent SQL proves zero denied request/audit rows; twenty pairs retained.\nHTTP form execution separately confirms the same three runtime outcomes.",
+    "image": "12-target-denied-slide.png"
+  },
+  {
+    "title": "Run the recorded read-only Oracle assertions",
+    "body": "The walkthrough lists the complete SQL before this invocation.\nPrepared-host native profile e24-target is outside checkout.\nExpected: exact UI pair, no denied rows, twenty retained pairs, valid packages.\nThe destructive legacy test fixture is not run on this retained target.",
+    "code": "python3 progress/E.24/native_sqlcl.py --connection e24-target \\\n  progress/E.24/tests/browser-database-check.sql \\\n  /private/tmp/e24-demo-browser-check.log"
+  },
+  {
+    "title": "Inspect the isolated hosted native execution",
+    "body": "Run 46937693953 passes at controller 48e1bab.\nPinned SQLcl/APEX install, native verify/package/deploy and 15 Oracle tests.\nFixture cleanup precedes seeding twenty retained pairs and identical repeat.\nCurrent guard/controller a81d0d8 passes fresh run 46941173445.\nNative tests do not attest the PBI-101 CLI/authenticated PR verifier.",
+    "code": "gh run view 46937693953 --repo rstyczynski/APEX_CICD_E.24"
+  },
+  {
+    "title": "Failures and recovery remain visible",
+    "body": "Preserve original evidence and its effect on saved state\nDistinguish successful fresh reconstruction from failed-target recovery",
+    "kind": "divider"
+  },
+  {
+    "title": "Storage exhaustion interrupted native installation",
+    "body": "Intended: install APEX in isolated E24PDB, leaving existing APEX unchanged.\nObserved: 30 GiB VM filled; ORA-01653/01658 and APEX LOADING.\nNative Podman/partition/XFS growth expanded storage to 50 GiB.\nCached official VM helper plus one-shot managed launch restored startup.\nNative apxremov and fresh apexins produced VALID / zero invalid objects.\nOriginal containers/PDB state restored; retained data was not deleted."
+  },
+  {
+    "title": "Native config printing failed unattended",
+    "body": "Intended: list supported PROJECT configuration directly.\nObserved: ProjectUtils.printTable failed with negative repeat count.\nChanging terminal dimensions did not fix the display failure.\nNative config set succeeds; generated metadata verifies the setting.\nProcessing continues through native APIs, with no custom config engine.\nDisplay failure remains disclosed, not reported as a native list pass."
+  },
+  {
+    "title": "Slash-branch native verification failed",
+    "body": "Intended: stage and verify feature/qualification.\nObserved: verifier sought changes/feature/stage.changelog.xml.\nNative stage actually wrote the nested feature/qualification path.\nPreserved failed distribution; renamed to e24-qualification and restaged.\nNative verification then reports zero errors/warnings.\nNo manual changelog rewrite or branch-general support claim."
+  },
+  {
+    "title": "Mapping conflict exposed misleading native success",
+    "body": "Intended: deploy app 812103 into another private workspace.\nObserved: ORA-20987 / APX Import Errors, yet success text and EXECUTED ledger.\nOutput guard refuses; database changes had already been applied.\nReset only disposable target; remove owned author app after freezing source.\nFresh mapped deployment succeeds. No custom ledger repair.\nRecovery of a retained failed target remains unqualified."
+  },
+  {
+    "title": "Dirty source caused partial native capture",
+    "body": "Intended: capture authored APX changes and database state.\nObserved: native APX dirty-source refusal, process zero, other objects exported.\nOld output guard missed that specific diagnostic.\nNew red/green contract extends the same shared guard; six contracts pass.\nCommit intended authored input, retry export and inspect canonical changes.\nNo successful complete capture is inferred from a zero native exit."
+  },
+  {
+    "title": "Pinned utPLSQL API rejected an assumed overload",
+    "body": "Intended: fail the native test step on any failed assertion.\nObserved: a_fail_on_errors was unsupported; PLS-00306 stopped execution.\nRead the pinned native ut.pks API and use its real JUnit reporter function.\nAssert expected discovered inventory/count and zero failure/error/skipped.\nCorrected native run executes all 15 tests successfully.\nCompiler validation remains a separate operation."
+  },
+  {
+    "title": "Legacy fixture cleanup erased retention sentinels",
+    "body": "Intended: run reused behavior tests beside twenty retained pairs.\nObserved: inherited setup/cleanup deletes all greeting/audit rows and commits.\nPost-test retention assertion caught the loss in disposable target.\nMove destructive fixture tests before retention seed; remove test-only objects.\nReseed explicit baseline, repeat archive and check every retained field.\nFifteen tests do not prove their fixtures preserve existing business data."
+  },
+  {
+    "title": "Hosted released-state verification needed correction",
+    "body": "Attempt 1 compared released source to project init and omitted empty next dir.\nNative verify reported missing staged-source checks; guard rejected the run.\nCleanup also assumed a test table existed before tests had run.\nUse frozen release baseline and native expected empty directory.\nCheck known test-object presence before cleanup; no arbitrary error swallowing.\nAttempt 2 passes. Original failed run and exact logs remain preserved."
+  },
+  {
+    "title": "Evidence access recovered without fabricated UI",
+    "body": "Browser connector host failed; native Chrome initially supplied real captures.\nLater native windows returned cgWindowNotFound across supported alternatives.\nContinue independent native/HTTP checks; record the temporary capture gap.\nNative Chrome later recovers; reconstructed journey and gallery are verified.\nTerminal UI remains denied; retain exact CLI logs without terminal mockups.\nSupported history read succeeds after sandbox retry; coverage stays explicit."
+  },
+  {
+    "title": "Classic comparison has defined limits",
+    "body": "Historical E.19 lifecycle / E.22 application and test assets are references.\nNew: SQLcl 26.3.2 / APEX 26.2; historical: 25.4.1 / APEX 24.2.\nLocal and hosted OS/architecture/Java/setup differ.\nCorrectness observations share attributable fixture inputs where possible.\nNo controlled paired timing, review-effort or speedup measurement exists.\nBroader replay and mixed staging remain separately planned E.25 work."
+  },
+  {
+    "title": "Assess remaining work and decide the prerequisite",
+    "body": "Native lifecycle and fidelity evidence is reusable where applicable\nComplete source-aware authenticated test evidence before closure",
+    "kind": "divider"
+  },
+  {
+    "title": "Assigned items and scoped supporting increments",
+    "body": "PBI-097: under construction; native lifecycle evidence and current-run review.\nPBI-097.1: tested; six output contracts, shared use and syntax verified.\nPBI-097.2: local/hosted native toolchain qualification, final review pending.\nPBI-098: under construction; actual fidelity/runtime evidence, final gates pending.\nPBI-101: under design; exported-source/reuse prerequisite disposition pending.\nNo assigned parent or sprint is declared Done by this checkpoint."
+  },
+  {
+    "title": "The missing prerequisite needs the PLAN decision",
+    "body": "Existing E.22 src mapping still executes production fixture SQL by default.\nPrepared-native adapter truthfully refuses the new build as unqualified.\nFixture fallback, false old-build metadata and mocked attestations cannot pass.\nMinimum exported-source/reuse extension is a scope decision explicitly in PLAN.\nPending question does not assign entire Proposed PBI-093\u2013095.\nSelection mutations and real failing/corrected CLI/PR propagation remain open."
+  },
+  {
+    "title": "Next decision and completion conditions",
+    "body": "Decide the narrow prerequisite scope, then finish PBI-101 on the shared verifier.\nReconcile P15 exact gates; run fresh affected unit/integration/regression checks.\nComplete final audit, acceptance and truthful lifecycle closure only after evidence.\nKeep E.25 Planned and production toolchain adoption separate.\nInspect the walkthrough, actual gallery, source receipts and chat archive.\nQuestions: what minimum prerequisite is authorized?"
+  }
+]

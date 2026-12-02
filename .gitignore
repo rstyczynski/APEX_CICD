@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 ~$*.pptx
 .codex-cli/
+
+# E.24 independent executable repository; exact validation snapshot is tracked in progress.
+/sprint-work/E.24/

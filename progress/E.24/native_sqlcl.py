@@ -21,7 +21,7 @@ def run(body,cwd,log,connection=None,build='26.3.2.330.1443'):
  # Reuse the E.19 output guard with E.24 observed native APEXlang diagnostic additions.
  with tempfile.NamedTemporaryFile(mode='w',suffix='.log') as f:
   f.write(output);f.flush();guard_env=env|{'INPUT_LOG':f.name}
-  checked=subprocess.run(['node',str(ROOT/'sprint-work/E.24/support/checks.cjs'),'output'],env=guard_env,text=True,capture_output=True,timeout=20)
+  checked=subprocess.run(['node',str(ROOT/'progress/E.24/validation-source/support/checks.cjs'),'output'],env=guard_env,text=True,capture_output=True,timeout=20)
  return r.returncode or checked.returncode
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('input');p.add_argument('log');p.add_argument('--cwd',default=str(ROOT/'sprint-work/E.24'));p.add_argument('--connection');p.add_argument('--build',default='26.3.2.330.1443');a=p.parse_args()

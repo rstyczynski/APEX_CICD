@@ -1,0 +1,29 @@
+# E.24 operating reference
+
+This qualification supports inspecting and repeating native APEXlang processing on the isolated E.24 toolchain. It does not replace the existing apxTest CLI or authenticated PR verifier. Follow the [complete walkthrough](sprint_E.24_increment_demo.md) and [requirement checklist](requirements-evidence.md). E.24 remains active until its unresolved criteria and gates are satisfied.
+
+## Inputs and ownership
+
+The authoritative executable source is the private [APEX_CICD_E.24 repository](https://github.com/rstyczynski/APEX_CICD_E.24), pinned in [source-state.json](source-state.json). The progress repository is APEX_CICD. The companion checkout at sprint-work/E.24 is independent Git, never a root gitlink. A new operator clones the companion from that URL and selects the recorded controller commit; clone credentials come from normal GitHub authentication. No credentials are included here.
+
+SQLcl release 26.3.2.0/build 26.3.2.330.1443 must match its .dbtools/project.config.json. APEX is 26.2.0, MMD 26.2.0+3479. [Toolchain pins](toolchain-candidate.json) identify download bytes; Java 21 is required. The hosted workflow declares its own Java, exact SQLcl/APEX/utPLSQL downloads, database image and action pins. This is a separate qualification stack; existing production metadata/build remains unchanged.
+
+Prepared-host operations require the running apex-cicd Podman VM, apex-db with E24PDB, e24-ords on port 8184, and native saved connection e24-target in /private/tmp/e24-sqlcl-home. The operator owns that transient profile and supplies its credentials privately if it must be recreated. The helper selects cached binaries but caches are disposable, never settings authority. Full reproducible fresh native setup is visible in the companion .github/workflows/native.yml; each operation is a separate Actions step. Do not copy prepared-host secrets into a job. New-host reproduction does not use the historical .local-apex credential exception.
+
+## Supported tasks
+
+Inspect frozen source and native distribution, validate output contracts, review captured fidelity mutations, inspect real application outcomes, run read-only Oracle assertions on the prepared host, and inspect/re-run the isolated hosted native workflow. PROJECT owns export/stage/verify/release/package/deploy. APEXlang compiles at native deployment time. Git owns accepted source history; mutable database state is not source authority. The small helper only checks actual release/build and forwards one command stream, then uses the shared native-output guard.
+
+For GUI inspection, open http://127.0.0.1:8184/ords/r/e24_target_app/e24-qualify/ and sign in with the privately supplied E24_USER credential. PL succeeds for a new request key; repeating that key reports ORA-20403; DE reports ORA-20402. The key E24-ROUNDTRIP-UI-01 is retained evidence and should report duplicate if repeated. Use a new distinct key for another successful demonstration; this changes synthetic target data. Do not store browser passwords. The [gallery](screenshots/index.html) preserves the actual recorded journey without credentials or session tokens.
+
+## Recovery and limits
+
+Stop on SQLcl/project mismatch before changing source or target. Commit intended .apx edits before native export; a dirty-source diagnostic can accompany a zero exit and partial database export, so inspect the output guard result. Missing theme/active duplicate definitions are compiler refusals. An extra unrecognized root .apx can merely be ignored; it is not proof of ambiguity detection.
+
+A cross-workspace application-ID conflict produced APX Import Errors while native PROJECT/Liquibase printed success and recorded EXECUTED. Reject that outcome. Never repair its ledger manually or assume a retry reinstalls the app. The experiment reset only an explicitly disposable target through native APEX APIs, removed the owned author app after freezing it, then deployed fresh. Retained-target recovery remains unqualified. Repeating an already successful archive preserves twenty checked data pairs; this does not prove rollback after failure.
+
+The inherited fifteen-test fixture clears greeting rows in setup/cleanup. It runs only before retention seeding on a fresh disposable target. Do not run that fixture against the retained demonstration target. Native read-only assertions can safely be repeated. Translation/custom plug-in cases absent from the selected application are not claimed tested; seven THEME$ components from Universal Theme are included. Internal generated component numeric IDs change under remapping; intended app/page IDs, names and workspace/schema/alias mappings are recorded. ZIP import changed deployment context; restoring the frozen deployment context recovered exact source equality.
+
+PBI-101 needs the PLAN-required disposition of missing broader exported-source/reuse prerequisites. No real failing/corrected Oracle propagation through the CLI/authenticated existing PR verifier is claimed. Native tests and compiler passes cannot replace that criterion. The [remaining-work audit](remaining-work.md) distinguishes external authorization from work still executable in scope. Use the [chat index](chat/index.html) for accessible conversation snapshots and coverage limits.
+
+Root smoke/unit checks and the narrow local output adapter consume the exact selected validation-source snapshot at progress/E.24/validation-source, bound by per-file SHA256 to companion a81d0d8. This makes root validation available from a fresh progress checkout; full native lifecycle commands still require the independent companion clone. The snapshot is a byte-identical copy with provenance, not a second implementation or evidence authority. The companion checkout is explicitly ignored by root Git, preventing accidental gitlink publication.

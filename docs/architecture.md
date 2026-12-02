@@ -476,3 +476,7 @@ SQLcl PROJECT owns delivery, and utPLSQL owns native assertion execution.
 ## APEXlang research traceability
 
 The [E.23 investigation](apexlang-investigation.md) assesses native PROJECT integration and feature prerequisites. It proposes a later bounded qualification decision, with existing native responsibilities and SQLcl compatibility policy retained. This research makes no toolchain-adoption decision.
+
+## E.24 native APEXlang qualification observations
+
+Native 26.3.2 PROJECT stages .apx/MMD/assets and its runApexScript compiles during deployment against APEX 26.2. The isolated native release has actual local/hosted evidence, with original config-display, slash-branch and misleading application-import success failures preserved. No custom lifecycle or ledger repair replaces native ownership. Existing production metadata remains unchanged; PBI-101 and overall gates are pending. See the [walkthrough](../progress/E.24/sprint_E.24_increment_demo.md), [requirement/evidence checklist](../progress/E.24/requirements-evidence.md) and [handover](../progress/E.24/sprint_E.24_handover.md).

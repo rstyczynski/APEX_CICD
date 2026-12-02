@@ -1,0 +1,980 @@
+Actual documented Bash blocks; prepared-host prerequisites satisfied. 2026-12-02T18:43:11.040095+00:00
+
+Stage 1
+cd "$(git rev-parse --show-toplevel)"
+git -C sprint-work/E.24 status --short
+cat progress/E.24/source-state.json
+cat sprint-work/E.24/.dbtools/project.config.json
+
+{
+  "repository": "https://github.com/rstyczynski/APEX_CICD_E.24",
+  "controllerCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "productReleaseCommit": "071fe7c859a8f96d97536da76c8024222637ebe0",
+  "tag": "e24-native-0.1.0",
+  "cloneLocation": "sprint-work/E.24 (independent Git repository; not a root gitlink)",
+  "historicalComparator": "progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay",
+  "status": "Native qualification observations; PBI-101 and overall gates pending"
+}
+{
+  "project" : "e24",
+  "sqlcl" : {
+    "connectionName" : "",
+    "autoConnect" : false,
+    "version" : "26.3.2.0"
+  },
+  "schemas" : [ "E24_OWNER" ],
+  "lastReleaseVersion" : "0.1.0",
+  "apex" : {
+    "apexlang" : true
+  },
+  "dml" : false,
+  "export" : {
+    "format" : {
+      "enable" : true
+    },
+    "setTransform" : {
+      "collationClause" : "NEVER",
+      "constraints" : true,
+      "constraintsAsAlter" : true,
+      "emitSchema" : true,
+      "force" : true,
+      "partitioning" : false,
+      "segmentAttributes" : false,
+      "sizeByteKeyword" : true,
+      "sqlterminator" : true,
+      "storage" : false,
+      "tablespace" : false
+    },
+    "apex" : {
+      "exptype" : [ "READABLE_YAML", "APPLICATION_SOURCE" ],
+      "expAclAssignments" : false,
+      "expComments" : false,
+      "skipExportDate" : true,
+      "expirNotif" : false,
+      "expOriginalIds" : false,
+      "expSavedReports" : false,
+      "expPubReports" : true,
+      "expSubscriptions" : false,
+      "expSupportingObjects" : "N",
+      "expTranslations" : false,
+      "auditType" : "NULL"
+    }
+  },
+  "git" : {
+    "protectedBranches" : [ "main", "master" ],
+    "defaultBranch" : "main"
+  },
+  "stage" : {
+    "excludeObjects" : [ "ALL.user" ],
+    "generatedFormat" : "liquibase",
+    "softObjectIsolation" : "change",
+    "substituteSchemas" : true
+  }
+}
+Exit 0
+
+Stage 2
+cat progress/E.24/tests/native-first-export.log
+cat progress/E.24/tests/native-verify-simple-branch.log
+cat progress/E.24/tests/native-release-0.1.0.log
+cat progress/E.24/tests/native-artifact-provenance.json
+
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project export -schemas E24_OWNER
+
+Output:
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+*** TABLES ***
+*** REF_CONSTRAINTS ***
+*** APEX_APPLICATIONS ***
+Exporting Workspace E24_APP - application 812103:E6 Secure Greeting Laboratory
+-------------------------------
+APEX_APPLICATION              1
+PACKAGE_BODY                  3
+PACKAGE_SPEC                  3
+REF_CONSTRAINT                1
+TABLE                         4
+-------------------------------
+Exported 12 objects
+Elapsed 5 sec
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project verify -compared-branch-name main -verbose
+
+Output:
+WARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET
+-------- Results Summary ----------
+Errors:     0
+Warnings:   0
+Info:       17
+---------------------------------
+
+ ------- ----------- -------------------------------------- ---------------------------------- 
+  Level   Group       Test Name                              Message                           
+          Name                                                                                 
+ ------- ----------- -------------------------------------- ---------------------------------- 
+  INFO    Init        VerifyProjectName                      The final project name will be    
+                                                             "e24"                             
+                                                                                               
+  INFO    Init        InitConfigFilesChanges                 Comparison with current SQLcl     
+                                                             version:                          
+                                                             There are no differences found.   
+                                                                                               
+  INFO    StageApex   ApexChangelogComplete                  All Apex apps have been           
+                                                             verified, all staged apps have    
+                                                             an entry in apex changelog.       
+                                                                                               
+  INFO    StageApex   ApexChangelogFilesValid                All Apex apps have been           
+                                                             verified, everything is as        
+                                                             expected.                         
+                                                                                               
+  INFO    StageApex   ApexInSrcMatchesDist                   Legacy APEX SQL source/dist       
+                                                             comparison skipped for APEXlang   
+                                                             project mode.                     
+                                                                                               
+  INFO    StageApex   ApexLangProjectVerify                  APEXlang source and staged        
+                                                             payloads match.                   
+                                                                                               
+  INFO    Stage       StageChangelogFilesValid               .dbtools/project.config.json      
+                                                             generated format: liquibase       
+                                                             All included scripts are          
+                                                             present, not cross-referencing    
+                                                             and readable (15 checked)         
+                                                                                               
+  INFO    Stage       StageSoftObjectIsolationSprintChange   Soft objects are present in       
+                                                             changes folder and                
+                                                             SoftObjectIsolation value is set  
+                                                             to change.                        
+                                                                                               
+  INFO    Stage       StageSoftObjectIsolation               SoftObjectIsolation: Change       
+                                                             OK: Code folder is absent.        
+                                                                                               
+  INFO    Stage       StageDuplicateEntries                  .dbtools/project.config.json      
+                                                             generated format: liquibase       
+                                                             dist/releases/main.changelog.xml  
+                                                             - There are no duplicate          
+                                                             entries.                          
+                                                             Release Changelogs - There are    
+                                                             no duplicate entries.             
+                                                             Stage Changelogs - There are no   
+                                                             duplicate entries.                
+                                                                                               
+  INFO    Stage       StageChangelogComplete                 Stage Changelog validation found  
+                                                             no issues.                        
+                                                                                               
+  INFO    Stage       StageSourceDiff                        All modified files are            
+                                                             represented in dist folder        
+                                                             All changes in dist folder are    
+                                                             represented in src folder         
+                                                                                               
+  INFO    Project     SQLclVersion                           SQLcl Version check passed        
+                                                                                               
+  INFO    Project     SubstituteSchemas                      SubstituteSchemas and EmitSchema  
+                                                             values are compatible             
+                                                                                               
+  INFO    Export      ExportValidateFilters                  Filters validation is             
+                                                             successful.                       
+                                                                                               
+  INFO    Export      ExportFormatterRules                   The XML parsing of                
+                                                             project.sqlformat.xml file        
+                                                             passed successfully.              
+                                                             Keys and values for               
+                                                             project.sqlformat.xml are all     
+                                                             valid.                            
+                                                                                               
+  INFO    Snapshot    VerifySnapshot                         Snapshot validation found no      
+                                                             issues.                           
+                                                                                               
+
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project release -version 0.1.0 -verbose
+
+Output:
+Creating a release version 0.1.0 for the current body of work
+
+Moved folder "dist/releases/next" to "dist/releases/0.1.0"
+Updated change:dist/releases/main.changelog.xml
+Updated file:  E.24/.dbtools/project.config.json
+Process completed successfully
+{
+  "sourceCommit": "071fe7c859a8f96d97536da76c8024222637ebe0",
+  "tag": "e24-native-0.1.0",
+  "archive": "e24-0.1.0.zip",
+  "sha256": "28c648c2a6442143ccdc55b740f937c7599b82e319cc2a4aed339b6b516fd550",
+  "build": "26.3.2.330.1443",
+  "allMembersExactlyMatchFrozenGitState": true,
+  "entries": [
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/.apex/apexlang.json",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/.apex/apexlang.json",
+      "sha256": "1e4d481e2b249e9579fb0e21ec7534b535573b7534e53ec8d8f7b204d841a101",
+      "bytes": 34
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/application.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/application.apx",
+      "sha256": "1ebecd1afbbd394832afc93aacbc2f083a1fb9fe97ddf324585e0544498b41bc",
+      "bytes": 1498
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/authorizations.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/authorizations.apx",
+      "sha256": "ebb959b32997340cbadedc08d1a97b5f5d3d6833cda33c24d47137024c76a57b",
+      "bytes": 256
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/authentications.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/authentications.apx",
+      "sha256": "4b525f3023225c4f91b53c58fabec81ef146d5dfabd1c677cb7c71866d179382",
+      "bytes": 101
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/build-options.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/build-options.apx",
+      "sha256": "7ef00e7965aa790792017617c083a91af4bd6f0f29e6a717c8792438c9a12b58",
+      "bytes": 55
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-menu.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-menu.apx",
+      "sha256": "a2056005a75086bc5c6072f54fd9310c33e0a00ba4c4f7d72336308de93a11fe",
+      "bytes": 300
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-bar.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-bar.apx",
+      "sha256": "cd2ac6ba1bb712502bd3927ee8b32a9fec57ebb7b1a29f50297ce6afdcbc6c7a",
+      "bytes": 1142
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/component-settings.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/component-settings.apx",
+      "sha256": "be206cc14e55641f16488cbe0d9234d041c06ddfeaa310991a75aa8525f64d6e",
+      "bytes": 1309
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+      "sha256": "f9ea347e46ce1f1d710835b4b0f7e81a13729bfa1596818383f0ddc4970b5cd6",
+      "bytes": 232
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/hello-entries-entry-text.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/lovs/hello-entries-entry-text.apx",
+      "sha256": "4d3c572f4663764363d32f6e2066d3ee7ae9bc12c935bfe1fdc779b3b14cc0f8",
+      "bytes": 232
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-256-rounded.png",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-256-rounded.png",
+      "sha256": "9d456e72f509bfa9f8146288108857724d28fbe985b82b5f64bbbc4bd6233da3",
+      "bytes": 6307
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-512.png",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-512.png",
+      "sha256": "0199f802784a509ee2ff8a2200b671248b56504bc0578e9f574b153e1ef72f86",
+      "bytes": 14410
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-192.png",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-192.png",
+      "sha256": "05c81685ebc612305ab2622a83fadfa2f63bc5876895c300bf40d1c784fe4a02",
+      "bytes": 3874
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-32.png",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-32.png",
+      "sha256": "a8b77e4f8523e2569bbc3db9a526d0179cd2fa91a7ad7d6112e18df182499fc8",
+      "bytes": 516
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-144-rounded.png",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-144-rounded.png",
+      "sha256": "02fd325460fdc4eccaf62bf2796f053ca5cdd577fce375a05fd710968945fbe6",
+      "bytes": 2948
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/themes/universal-theme/theme.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/themes/universal-theme/theme.apx",
+      "sha256": "f3b9b755873dfa60e9390074a3885a2728da892c63c9e6532b02f3207a496c1c",
+      "bytes": 1619
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/breadcrumbs/breadcrumb.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/breadcrumbs/breadcrumb.apx",
+      "sha256": "21afc51c2fdfb10208b349cd9fe9e297460fc5f08ba03fa22059b9cdb7713787",
+      "bytes": 1656
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/static-files.apx",
+      "sha256": "7daf77a6a4b8a68142c1e0975aa0ab4dffed3bf51416360ab9f5e3c95897ba01",
+      "bytes": 405
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/pages/p00000-global-page.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/pages/p00000-global-page.apx",
+      "sha256": "00df156b213512f9c44abe57d9358324a2b043c891b94905065e8157d006f7ee",
+      "bytes": 34
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/pages/p00001-home.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/pages/p00001-home.apx",
+      "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74",
+      "bytes": 3042
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/pages/p09999-login.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/pages/p09999-login.apx",
+      "sha256": "e7bd8a1872821253df9a50676ef3fe28e5de41f484624bdbc46521a07af77ec0",
+      "bytes": 5798
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/deployments/default.json",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/deployments/default.json",
+      "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5",
+      "bytes": 167
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify/page-groups.apx",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify/page-groups.apx",
+      "sha256": "46d760ce3168fd934b0ba382a31c4eb59187579edc85939cd0bfcef8832eee65",
+      "bytes": 55
+    },
+    {
+      "archivePath": "releases/apex/e24-qualify/e24-qualify.xml",
+      "gitPath": "dist/releases/apex/e24-qualify/e24-qualify.xml",
+      "sha256": "f62a0dd9c869eae7d6709a9d4e6572415e4fb5d79ac17a4906680808ed3a0fa5",
+      "bytes": 2804
+    },
+    {
+      "archivePath": "releases/apex/apex.changelog.xml",
+      "gitPath": "dist/releases/apex/apex.changelog.xml",
+      "sha256": "928c4c0dc4eb40d8c62a94bd75394ce5797faa2c2b48c3c6aac2e1aa397fbd88",
+      "bytes": 453
+    },
+    {
+      "archivePath": "releases/main.changelog.xml",
+      "gitPath": "dist/releases/main.changelog.xml",
+      "sha256": "fde2ff6fa69cbc7c4ff80ee0c67d3b555dbad1c851b10b77dbf43806809207bf",
+      "bytes": 521
+    },
+    {
+      "archivePath": "releases/0.1.0/release.changelog.xml",
+      "gitPath": "dist/releases/0.1.0/release.changelog.xml",
+      "sha256": "71ca7b806a17551f1a19d03b6a9d9798507d5514cb0bc82f25920705493ce359",
+      "bytes": 575
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/greeting_contract.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/greeting_contract.sql",
+      "sha256": "93715ac2047bf8e9ff665867f6ebcc4df8de31ac2e0f044dbf8d00855eda304a",
+      "bytes": 1124
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/hello_entry_api.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/hello_entry_api.sql",
+      "sha256": "848dd2475f6c442186ee65dbcfec7ed452c4f0afebf823ebd3bdf9bb541d5c25",
+      "bytes": 1446
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/secure_greetings.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/secure_greetings.sql",
+      "sha256": "960c765521458d37ae70c797591c3fcba2492057c34c27dc70a9c96b9c4bb812",
+      "bytes": 2549
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/country_permissions.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/tables/country_permissions.sql",
+      "sha256": "970ea0de088ba2d077aea3c4977a716c90a2a74b8a5bb560ee4f132c453b745a",
+      "bytes": 1636
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_audit.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_audit.sql",
+      "sha256": "fab92534adfa4baa3c30a1e567e9a0f98899164d5a2994eb522de88848660ccd",
+      "bytes": 868
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/hello_entries.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/tables/hello_entries.sql",
+      "sha256": "41a7733aa9f5de84d022250a586fc9c4abdd01dd54a19540a913290464226ee4",
+      "bytes": 1679
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_requests.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_requests.sql",
+      "sha256": "5b79780bc1f116c86c11fc534481ef63fd69a8e8c6792114ec0d9e2794c93034",
+      "bytes": 943
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql",
+      "sha256": "96b9450af18d76f10004a689c100dfaad5c409aa0195c5143aeb1c8f4f4dce27",
+      "bytes": 627
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/greeting_contract.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/greeting_contract.sql",
+      "sha256": "bee43fa5a8f60214b837f5b7a4c3b3e6bc09b37211e945e673e3bbf1fba78be5",
+      "bytes": 709
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/hello_entry_api.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/hello_entry_api.sql",
+      "sha256": "9b5b4f8eb262828157b13ede69bdb9065cc6e3d9453d788931139ffaa5f18ba4",
+      "bytes": 600
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/secure_greetings.sql",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/secure_greetings.sql",
+      "sha256": "198876dc15521d168c53a0da236ffa08391d4e4cf35fbe7d5218915633bb9cb1",
+      "bytes": 498
+    },
+    {
+      "archivePath": "releases/0.1.0/changes/e24-qualification/stage.changelog.xml",
+      "gitPath": "dist/releases/0.1.0/changes/e24-qualification/stage.changelog.xml",
+      "sha256": "b2986a34aa641b71c7ccee8d93c7c5366a32c120067c720d08b88063a8c41c2d",
+      "bytes": 1410
+    },
+    {
+      "archivePath": "utils/recompile.sql",
+      "gitPath": "dist/utils/recompile.sql",
+      "sha256": "5d23c0d9cc3b16f3fd3e6a10e37488f64dca9498496803495b421c0a0228dc3f",
+      "bytes": 5779
+    },
+    {
+      "archivePath": "utils/prechecks.sql",
+      "gitPath": "dist/utils/prechecks.sql",
+      "sha256": "103c07ecaf1e0e54ed439dfd0075b4e2ea40fd38e6e05dc3534c3e5532fcfa17",
+      "bytes": 2606
+    },
+    {
+      "archivePath": "env/default.properties",
+      "gitPath": "dist/env/default.properties",
+      "sha256": "94110f538dd02c2405d1765ee09b83f934f49858f6dfd542b9ba21f13c038cb3",
+      "bytes": 30
+    },
+    {
+      "archivePath": "install.sql",
+      "gitPath": "dist/install.sql",
+      "sha256": "3618bdc8f907cf5abc12322486d3aebf38bb7ffe92daee93036e59260f814cbf",
+      "bytes": 713
+    }
+  ]
+}
+
+Exit 0
+
+Stage 3
+node --test sprint-work/E.24/support/checks.test.cjs
+
+✔ tool requires log and matching native metadata (3.379083ms)
+✔ output rejects error signatures and empty/missing files (3.776042ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.855042ms)
+✔ candidate binds open PR and valid source identities (1.580541ms)
+✔ trusted review binds exact sole candidate file and decision (3.797708ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.507917ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.751292
+
+Exit 0
+
+Stage 4
+git bundle verify progress/E.24/tests/fidelity-capture-history.bundle
+cat progress/E.24/tests/native-fidelity-rename-capture-complete.diff
+cat progress/E.24/tests/native-fidelity-delete-capture.diff
+cat progress/E.24/tests/native-restored-baseline.json
+
+progress/E.24/tests/fidelity-capture-history.bundle is okay
+The bundle contains these 4 refs:
+65ac292c245c83ab0674ed5678adbc9c77613774 refs/heads/capture-rename
+14c6295e80ec746012831f225ded5c91de0520ba refs/heads/capture-restored
+9e2460e9011abc6192c24759725b48d2863b69b6 refs/heads/main
+14c6295e80ec746012831f225ded5c91de0520ba HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+similarity index 54%
+rename from src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+rename to src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+index cecf721..d9476f2 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+@@ -1,7 +1,7 @@
+ page 10 (
+-    name: Fidelity addition
+-    alias: FIDELITY-ADDITION
+-    title: Fidelity addition
++    name: Fidelity renamed
++    alias: FIDELITY-RENAMED
++    title: Fidelity renamed
+     appearance {
+         pageTemplate: @/standard
+         templateOptions: #DEFAULT#
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json b/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
+index fdc5997..3fe140c 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
++++ b/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
+@@ -1,8 +1,5 @@
+ {
+   "app" : {
+-    "id" : 812103,
+-    "sessionStateProtection" : {
+-      "checksumSalt" : "59EEC5DFFC07FF8C22AD0EFA1BC54193CFDE680960C2F68F83A676D72090DAB9"
+-    }
++    "id" : 812103
+   }
+ }
+\ No newline at end of file
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+deleted file mode 100644
+index d9476f2..0000000
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
++++ /dev/null
+@@ -1,10 +0,0 @@
+-page 10 (
+-    name: Fidelity renamed
+-    alias: FIDELITY-RENAMED
+-    title: Fidelity renamed
+-    appearance {
+-        pageTemplate: @/standard
+-        templateOptions: #DEFAULT#
+-    }
+-)
+-
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+index 7296d09..e2f2840 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+@@ -1,7 +1,3 @@
+-file fidelity-probe.bin (
+-    mimeType: application/octet-stream
+-)
+-
+ file "icons/app-icon-144-rounded.png" (
+     mimeType: image/png
+     charSet: utf-8
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin
+deleted file mode 100644
+index bc468c6eaa4a11cd2d166822ce63f50d7fa1f6e2..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 1045
+zcmZQzWMXDvWn<^y<l^Sx<>MC+6cQE@6%&_`l#-T_m6KOcR8m$^Ra4i{)Y8_`)zddH
+zG%_|ZH8Z!cw6eCbwX=6{baHlab#wRd^z!!c_45x13<?ej4GWKmjEatljf+o6OiE5k
+zO-s+n%*xKm&C4$+EGjN3Ei136tg5c5t*dWnY-(<4ZENr7?CS36?dzW~anj@|Q>RUz
+zF>}`JIdkXDU$Ah|;w4L$Enl&6)#^2C*R9{Mant54TeofBv2)k%J$v`<KXCBS;Uh<n
+z9Y1mM)af&4&z-+;@zUihSFc^aar4&gJ9qEhfAH|p<0ns_J%91?)$2EJ-@X6v@zduo
+vU%!3-@$=X3KY#!IXBhSWX#9`h^zUk9qL7rCmsnJ(kd~Q}nv+>l$?zWl2^R(E
+
+{
+  "method": "Actual native PROJECT export from restored mapped Oracle target; byte comparison without normalization",
+  "files": [
+    {
+      "file": "application.apx",
+      "equal": true,
+      "sha256": "1ebecd1afbbd394832afc93aacbc2f083a1fb9fe97ddf324585e0544498b41bc"
+    },
+    {
+      "file": "page-groups.apx",
+      "equal": true,
+      "sha256": "46d760ce3168fd934b0ba382a31c4eb59187579edc85939cd0bfcef8832eee65"
+    },
+    {
+      "file": ".apex/apexlang.json",
+      "equal": true,
+      "sha256": "1e4d481e2b249e9579fb0e21ec7534b535573b7534e53ec8d8f7b204d841a101"
+    },
+    {
+      "file": "shared-components/authorizations.apx",
+      "equal": true,
+      "sha256": "ebb959b32997340cbadedc08d1a97b5f5d3d6833cda33c24d47137024c76a57b"
+    },
+    {
+      "file": "shared-components/authentications.apx",
+      "equal": true,
+      "sha256": "4b525f3023225c4f91b53c58fabec81ef146d5dfabd1c677cb7c71866d179382"
+    },
+    {
+      "file": "shared-components/build-options.apx",
+      "equal": true,
+      "sha256": "7ef00e7965aa790792017617c083a91af4bd6f0f29e6a717c8792438c9a12b58"
+    },
+    {
+      "file": "shared-components/component-settings.apx",
+      "equal": true,
+      "sha256": "be206cc14e55641f16488cbe0d9234d041c06ddfeaa310991a75aa8525f64d6e"
+    },
+    {
+      "file": "shared-components/static-files.apx",
+      "equal": true,
+      "sha256": "7daf77a6a4b8a68142c1e0975aa0ab4dffed3bf51416360ab9f5e3c95897ba01"
+    },
+    {
+      "file": "pages/p00000-global-page.apx",
+      "equal": true,
+      "sha256": "00df156b213512f9c44abe57d9358324a2b043c891b94905065e8157d006f7ee"
+    },
+    {
+      "file": "pages/p00001-home.apx",
+      "equal": true,
+      "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74"
+    },
+    {
+      "file": "pages/p09999-login.apx",
+      "equal": true,
+      "sha256": "e7bd8a1872821253df9a50676ef3fe28e5de41f484624bdbc46521a07af77ec0"
+    },
+    {
+      "file": "deployments/default.json",
+      "equal": true,
+      "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5"
+    },
+    {
+      "file": "shared-components/lists/navigation-menu.apx",
+      "equal": true,
+      "sha256": "a2056005a75086bc5c6072f54fd9310c33e0a00ba4c4f7d72336308de93a11fe"
+    },
+    {
+      "file": "shared-components/lists/navigation-bar.apx",
+      "equal": true,
+      "sha256": "cd2ac6ba1bb712502bd3927ee8b32a9fec57ebb7b1a29f50297ce6afdcbc6c7a"
+    },
+    {
+      "file": "shared-components/lovs/world-entries-entry-text.apx",
+      "equal": true,
+      "sha256": "f9ea347e46ce1f1d710835b4b0f7e81a13729bfa1596818383f0ddc4970b5cd6"
+    },
+    {
+      "file": "shared-components/lovs/hello-entries-entry-text.apx",
+      "equal": true,
+      "sha256": "4d3c572f4663764363d32f6e2066d3ee7ae9bc12c935bfe1fdc779b3b14cc0f8"
+    },
+    {
+      "file": "shared-components/breadcrumbs/breadcrumb.apx",
+      "equal": true,
+      "sha256": "21afc51c2fdfb10208b349cd9fe9e297460fc5f08ba03fa22059b9cdb7713787"
+    },
+    {
+      "file": "shared-components/themes/universal-theme/theme.apx",
+      "equal": true,
+      "sha256": "f3b9b755873dfa60e9390074a3885a2728da892c63c9e6532b02f3207a496c1c"
+    },
+    {
+      "file": "shared-components/static-files/icons/app-icon-256-rounded.png",
+      "equal": true,
+      "sha256": "9d456e72f509bfa9f8146288108857724d28fbe985b82b5f64bbbc4bd6233da3"
+    },
+    {
+      "file": "shared-components/static-files/icons/app-icon-512.png",
+      "equal": true,
+      "sha256": "0199f802784a509ee2ff8a2200b671248b56504bc0578e9f574b153e1ef72f86"
+    },
+    {
+      "file": "shared-components/static-files/icons/app-icon-192.png",
+      "equal": true,
+      "sha256": "05c81685ebc612305ab2622a83fadfa2f63bc5876895c300bf40d1c784fe4a02"
+    },
+    {
+      "file": "shared-components/static-files/icons/app-icon-32.png",
+      "equal": true,
+      "sha256": "a8b77e4f8523e2569bbc3db9a526d0179cd2fa91a7ad7d6112e18df182499fc8"
+    },
+    {
+      "file": "shared-components/static-files/icons/app-icon-144-rounded.png",
+      "equal": true,
+      "sha256": "02fd325460fdc4eccaf62bf2796f053ca5cdd577fce375a05fd710968945fbe6"
+    }
+  ],
+  "cleanGitStatus": "",
+  "captureHistory": "fidelity-capture-history.bundle"
+}
+
+Exit 0
+
+Stage 5
+python3 progress/E.24/native_sqlcl.py --connection e24-target progress/E.24/tests/browser-database-check.sql /private/tmp/e24-demo-browser-check.log
+cat /private/tmp/e24-demo-browser-check.log
+
+PASS exact browser success pair, duplicate remains one pair, country denial has zero rows
+
+
+PL/SQL procedure successfully completed.
+
+
+   DELETED_PAGE_COUNT 
+_____________________ 
+                    0 
+
+
+   DELETED_ASSET_COUNT 
+______________________ 
+                     0 
+
+PASS all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+
+
+   APPLICATION_ID WORKSPACE         OWNER         ALIAS          
+_________________ _________________ _____________ ______________ 
+           812103 E24_TARGET_APP    E24_TARGET    E24-QUALIFY    
+
+
+   INVALID_PRODUCTION_OBJECTS 
+_____________________________ 
+                            0 
+
+
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set serveroutput on
+DECLARE n number; a number; denied number; BEGIN
+select count(*) into n from greeting_requests where request_key='E24-ROUNDTRIP-UI-01' and country_code='PL' and greeting_text='Hello APEXlang reconstructed UI' and actor='E24_USER';
+select count(*) into a from greeting_audit where request_key='E24-ROUNDTRIP-UI-01' and country_code='PL' and actor='E24_USER';
+select (select count(*) from greeting_requests where request_key='E24-ROUNDTRIP-UI-DENIED')+(select count(*) from greeting_audit where request_key='E24-ROUNDTRIP-UI-DENIED') into denied from dual;
+if n<>1 or a<>1 or denied<>0 then raise_application_error(-20001,'browser exact pair / denied-row assertion failed');end if;
+dbms_output.put_line('PASS exact browser success pair, duplicate remains one pair, country denial has zero rows');
+END;
+/
+select count(*) deleted_page_count from apex_application_pages where application_id=812103 and page_id=10;
+select count(*) deleted_asset_count from apex_application_static_files where application_id=812103 and file_name='fidelity-probe.bin';
+
+set serveroutput on
+set pagesize 100 linesize 200
+declare n number; a number; bad number; begin
+ select count(*),sum(case when country_code='PL' and greeting_text='Retained greeting '||to_number(substr(request_key,-2)) and actor='E24_USER' then 0 else 1 end) into n,bad from greeting_requests where request_key like 'E24-RETAIN-%';
+ select count(*) into a from greeting_audit where request_key like 'E24-RETAIN-%' and country_code='PL' and actor='E24_USER';
+ if n<>20 or a<>20 or nvl(bad,0)<>0 then raise_application_error(-20001,'Retained request/audit fields changed');end if;
+ dbms_output.put_line('PASS all fields of twenty retained request/audit pairs');
+end;
+/
+select application_id,workspace,owner,alias from apex_applications where application_id=812103;
+select count(*) invalid_production_objects from user_objects where status='INVALID' and object_name in ('GREETING_CONTRACT','HELLO_ENTRY_API','SECURE_GREETINGS');
+
+Output:
+PASS exact browser success pair, duplicate remains one pair, country denial has zero rows
+
+
+PL/SQL procedure successfully completed.
+
+
+   DELETED_PAGE_COUNT 
+_____________________ 
+                    0 
+
+
+   DELETED_ASSET_COUNT 
+______________________ 
+                     0 
+
+PASS all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+
+
+   APPLICATION_ID WORKSPACE         OWNER         ALIAS          
+_________________ _________________ _____________ ______________ 
+           812103 E24_TARGET_APP    E24_TARGET    E24-QUALIFY    
+
+
+   INVALID_PRODUCTION_OBJECTS 
+_____________________________ 
+                            0 
+
+
+Exit 0
+
+Stage 6
+gh run view 46937693953 --repo rstyczynski/APEX_CICD_E.24
+cat progress/E.24/tests/hosted-native-46937693953/e24-native-46937693953/native-tests.log
+cat progress/E.24/tests/hosted-native-46937693953/e24-native-46937693953/repeat.log
+
+
+✓ main E24 native APEXlang qualification · 46937693953
+Triggered via workflow_dispatch about 27 minutes ago
+
+JOBS
+✓ native in 11m57s (ID 143663558491)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native: .github#2
+
+! setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+native: .github#14
+
+
+ARTIFACTS
+e24-native-46937693953
+
+For more information about the job, try: gh run view --job=143663558491
+View this run on GitHub: https://github.com/rstyczynski/APEX_CICD_E.24/actions/runs/46937693953
+
+Package TEST_HELLO_ENTRY_API compiled
+
+
+Package Body TEST_HELLO_ENTRY_API compiled
+
+
+Package TEST_ENTRY_PRESERVATION compiled
+
+
+Package Body TEST_ENTRY_PRESERVATION compiled
+
+
+Table CALLER_MARKERS created.
+
+
+Trigger TEST_AUDIT_FAILURE compiled
+
+
+Package TEST_SECURE_GREETINGS compiled
+
+
+Package Body TEST_SECURE_GREETINGS compiled
+
+
+Package TEST_SECURE_TRANSACTIONS compiled
+
+
+Package Body TEST_SECURE_TRANSACTIONS compiled
+
+
+PL/SQL procedure successfully completed.
+
+<?xml version="1.0"?>
+<testsuites tests="15" disabled="0" errors="0" failures="0" name="" time=".84809" >
+<testsuite tests="6" id="1" package="e5"  disabled="0" errors="0" failures="0" name="e5" time=".072153" >
+<testsuite tests="6" id="2" package="e5.entries"  disabled="0" errors="0" failures="0" name="entries" time=".071705" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="0" name="Hello entry API" time=".063589" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".043708" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".007726" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".004055" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".002645" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".002657" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".007369" >
+<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".006926" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+<testsuite tests="9" id="5" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".774643" >
+<testsuite tests="9" id="6" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".773971" >
+<testsuite tests="2" id="7" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".674791" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".639212" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".035198" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="8" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".098525" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".022636" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".012394" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".008906" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".008478" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".008805" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".008682" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".027508" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>
+
+Native executed tests: 15; failed/errored/skipped: 0
+
+
+PL/SQL procedure successfully completed.
+
+Defaults-file properties successfully applied
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-02T18:28:00.677270411 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              21
+Filtered out:                 0
+-------------------------------
+Total change sets:           21
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796236080656.log
+
+Operation completed successfully.
+
+
+PASS exact target identity, valid definitions and all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+
+
+Exit 0

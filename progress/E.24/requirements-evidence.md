@@ -4,27 +4,27 @@ Requirements come from [PBI-097](../../BACKLOG.md#pbi-097-qualify-apexlang-sourc
 
 ## Mandatory acceptance
 
-R97-1 — Native capture, stage, verify, release, package and deployment with attributable source/artifact contents. Pending native compatible toolchain and application.
+R97-1 — Native capture, stage, verify, release, package and deployment with attributable source/artifact contents. Observed locally through frozen release/package/deploy and hosted run 46937693953; current guard/controller run 46941173445 passes. See [native provenance](tests/native-artifact-provenance.json), [source state](source-state.json) and [test record](sprint_E.24_tests.md).
 
-R97-2 — Supported configuration/compiler prerequisites/source authority explained; classic evidence cited, incompatible/ambiguous inputs rejected. Initial version inventory retained in tests/prepared-database-inventory.log and tests/native-help-26.3.log; not qualified.
+R97-2 — Supported configuration/compiler prerequisites/source authority explained; classic evidence cited, incompatible/ambiguous inputs rejected. Native apex.apexlang=true and stage.substituteSchemas=true established; deployment-time compiler and packaged .apx/MMD/assets observed. Old build mismatch, missing theme and duplicate active page definitions refused. Extra unrecognized duplicate root file is ignored, not a rejection pass. [Negative inputs](tests/negative-inputs.json) and [design](sprint_E.24_design.md) retain limits. [Walkthrough stage 7](sprint_E.24_increment_demo.md#7-review-failurerecovery-and-historical-comparison--slides-1929) states historical version/host/workload and measurement gaps.
 
-R98-1 — Equivalent supported application definitions/behavior after round trip; asset bytes and intended identities preserved. Pending real baseline, binary asset and target observations.
+R98-1 — Equivalent supported application definitions/behavior after round trip; asset bytes and intended identities preserved. Actual mapped round trip and restored baseline match all 23 application files byte for byte; five baseline binary icons retain their bytes. Actual HTTP and native Chrome submissions plus independent Oracle checks preserve expected behavior and intended target identity. Internal numeric ID changes are exposed. See [restored comparison](tests/native-restored-baseline.json) and [browser assertions](tests/native-browser-database-check.log).
 
-R98-2 — Add/edit/delete/rename/shared definitions, applicable translations/plugins/subscriptions, correct deletion/repeat export, detected dependency/mapping conflicts and stated historical gaps. Pending application applicability inventory and executions.
+R98-2 — Add/edit/delete/rename/shared definitions, applicable translations/plugins/subscriptions, correct deletion/repeat export, detected dependency/mapping conflicts and stated historical gaps. Actual add/edit/shared substitution, rename and deletion imports/captures completed; repeat export is clean. Probe binary bytes preserved. Missing theme and conflicting workspace mapping refused. Seven baseline THEME$ components included, no application translations observed. Retained-target recovery from a misleading native EXECUTED ledger remains unqualified; disposable reset is explicitly not recovery. See [mutation history](tests/fidelity-capture-history.bundle), [test record](sprint_E.24_tests.md) and [bugs](sprint_E.24_bugs.md).
 
 R101-1 — Relevant APEXlang additions/edits/deletions/shared-dependency changes select expected behavioral suites and invalidate evidence; unrelated changes retain permitted reuse. Pending native representation and prerequisite disposition.
 
 R101-2 — Real failing and corrected Oracle outcomes propagate through CLI and existing authenticated PR verifier; compilation remains distinct from behavioral acceptance. Pending exported-source execution prerequisite and current-candidate qualification.
 
-G1 — Required new unit/integration and scoped smoke/unit/integration regression with timestamped logs, source identity, isolation, cleanup and current-candidate evidence. Pending P15 design/preflight.
+G1 — Required new unit/integration and scoped smoke/unit/integration regression with timestamped logs, source identity, isolation, cleanup and current-candidate evidence. Native supporting increment: six guard contracts and smoke pass; unchanged E.22 focused regression 40/40; actual native local/hosted integration evidence passes. Full sprint P15 reconciliation and A/B gates remain pending PBI-101 prerequisite disposition; no subset is a full pass.
 
-H1 — Actual major application interactions captured, legible at gallery/deck size, indexed against criteria/results/records, without sensitive content. Pending interactions; never substitute mock UI.
+H1 — Actual major application interactions captured, legible at gallery/deck size, indexed against criteria/results/records, without sensitive content. Twelve actual application viewport captures index the pre-round-trip and reconstructed journeys. Oracle assertions accompany outcomes. All twelve captures inspected at gallery size; representative actual form/notification crops inspected on final slides; no mock UI. [Gallery](screenshots/index.html).
 
-H2 — Offline relative-link gallery, thumbnails/full-resolution and previous/next navigation, rendered and link-checked. Pending captures.
+H2 — Offline relative-link gallery, thumbnails/full-resolution and previous/next navigation, rendered and link-checked. Native Chrome file: render, Next/Previous, thumbnail and full-resolution navigation verified. All local gallery and associated evidence links pass structural audit. [Gallery](screenshots/index.html).
 
 H3 — Timestamped full accessible native history with paired readable conversation and separate tools, indexes and explicit coverage. Initial fallback and successful API snapshots retained in [chat](chat/index.md). Refresh before final response; final response requires a later continuation snapshot.
 
-H4 — Demonstration, manual, matching Markdown/PPTX presentation, render/inspection, P8 audit, local commits, origin push and truthful closure. Pending. No acceptance or closure inferred from a subset of tests.
+H4 — Demonstration, manual, matching Markdown/PPTX presentation and 33-slide render/inspection delivered as checkpoint materials; six documented Bash blocks rehearsed, actual GUI checked, package/layout/import validation passes. P8 checkpoint audit and local commits exist. Final sprint acceptance/closure remain dependent on PBI-101 and all gates. Origin publication is recorded in handover after its result. No acceptance or closure follows from a subset of tests.
 
 ## Implementation choices and dependencies
 

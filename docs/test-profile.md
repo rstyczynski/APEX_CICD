@@ -459,3 +459,7 @@ cost estimates from measured equal-workload savings. tests/run.sh validates
 the entire manifest before fixtures or test shell code. Use --list with the
 normal suite/manifest/component flags to inspect selection without execution.
 No test result cache or pipeline orchestrator is introduced.
+
+## E.24 native and source-evidence qualification
+
+Six native-output guard contracts, forty unchanged E.22 verifier/definition contracts, actual native lifecycle/fidelity checks and fifteen direct utPLSQL tests are separately attributed. Real native Chrome/HTTP requests have independent SQL assertions. These checks do not prove APEXlang-aware apxTest CLI or authenticated PR propagation; PBI-101 and exact full-sprint gate reconciliation remain pending. The legacy fixture deletes greeting rows, so it runs only on a fresh disposable target before retention seed. See the [walkthrough](../progress/E.24/sprint_E.24_increment_demo.md), [requirement/evidence checklist](../progress/E.24/requirements-evidence.md) and [handover](../progress/E.24/sprint_E.24_handover.md).

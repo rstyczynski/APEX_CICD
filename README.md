@@ -44,6 +44,10 @@ The [manual native utPLSQL walkthrough](progress/E.21/user_manual.md#manual-utpl
 
 [PBI-095](BACKLOG.md#pbi-095-reuse-verified-apxtest-evidence-before-rerunning-tests) proposes optional verified-evidence reuse before developer test execution, with explicit reuse/rerun reasons and mandatory fresh integration/release PR gates preserved. It is Proposed and unscheduled; current run behavior is unchanged.
 
+## E.24 native APEXlang qualification in progress
+
+The [E.24 walkthrough and presentation](progress/E.24/sprint_E.24_increment_demo.md), [operating reference](progress/E.24/user_manual.md) and [handover](progress/E.24/sprint_E.24_handover.md) explain the actual isolated native lifecycle, mapped reconstruction, source mutations and real application behavior. The [gallery](progress/E.24/screenshots/index.html) links twelve real captures to Oracle checks; the [history index](progress/E.24/chat/index.html) states accessible coverage. The [requirement checklist](progress/E.24/requirements-evidence.md) and [remaining-work audit](progress/E.24/remaining-work.md) retain PBI-101's unresolved prerequisite disposition and full-gate limits. This is active qualification; no production adoption or sprint closure is claimed. Executable work is in the separate APEX_CICD_E.24 companion repository pinned by its source-state record.
+
 ## APEXlang CI/CD investigation
 
 [Sprint E.23](PLAN.md#sprint-e23---investigate-apexlang-cicd-against-sqlcl-project-use-cases) completed [PBI-096](BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases) in YOLO mode on 2026-12-02. The [reviewed investigation](docs/apexlang-investigation.md) maps every SRS use case and native PROJECT lifecycle operation, distinguishing documented capabilities from project-specific qualification gaps. Start with the [research walkthrough](progress/E.23/sprint_E.23_increment_demo.md), [manual](progress/E.23/user_manual.md) and [handover](progress/E.23/sprint_E.23_handover.md). [Initial desk research](docs/cicd-research.md#apexlang-cicd-investigation--2026-12-02) remains linked as the starting analysis. No implementation or adoption is implied.

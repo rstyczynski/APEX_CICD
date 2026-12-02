@@ -30,7 +30,7 @@ UT-1: native source policy selection for edit/add/delete/shared and unrelated ch
 
 IT-1: complete native lifecycle and round trip with real app, assets, mappings, mutations/repeat and refusal cases, tracing R97-1/2 and R98-1/2. IT-2: failing/corrected actual Oracle, CLI and existing PR verifier with fresh complete candidate evidence and cleanup, tracing R101-1/2. Native compiler pass alone never satisfies IT-2.
 
-No product test skeletons, new_tests.manifest or component are claimed created during feasibility investigation. Unavailable native functionality will be reported under P1.4 before implementing any substitute; independent work and evidence preparation continue.
+At initial feasibility design, no product test skeletons, new_tests.manifest or component existed. The later UT-3 fold-in below supersedes that initial supporting-check scope; PBI-101 tests remain pending. Unavailable native functionality will be reported under P1.4 before implementing any substitute; independent work and evidence preparation continue.
 
 ## Feasibility refinements — native observations
 

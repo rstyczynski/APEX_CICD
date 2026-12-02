@@ -1,0 +1,201 @@
+name: E24 native APEXlang qualification
+run-name: E24 native ${{ inputs.correlation }}
+on:
+  workflow_dispatch:
+    inputs:
+      correlation:
+        description: Qualification correlation
+        required: true
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install exact checksum-pinned SQLcl
+        run: |
+          mkdir -p result "$RUNNER_TEMP/private-sqlcl"
+          curl -fL --retry 3 https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-26.3.2.330.1443.zip -o "$RUNNER_TEMP/sqlcl.zip"
+          echo "3b808a192e86b1bba07c9d80c7378c555c6150f72cfe65a7ec3403a873e5bf69  $RUNNER_TEMP/sqlcl.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sqlcl.zip" -d "$RUNNER_TEMP/tools"
+          chmod +x "$RUNNER_TEMP/tools/sqlcl/bin/sql"
+          echo "$RUNNER_TEMP/tools/sqlcl/bin" >> "$GITHUB_PATH"
+      - name: Verify actual SQLcl and project version before processing
+        run: |
+          sql -version | tee result/sqlcl-version.txt
+          grep -Fx 'SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443' result/sqlcl-version.txt
+          jq -e '.sqlcl.version=="26.3.2.0" and .apex.apexlang==true' .dbtools/project.config.json
+          git rev-parse HEAD > result/source.txt
+      - name: Check native-output contracts before costly Oracle setup
+        run: node --test support/checks.test.cjs
+      - name: Start isolated Oracle database
+        run: |
+          docker run -d --name e24-db -e ORACLE_RANDOM_PASSWORD=yes -p 127.0.0.1:1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 40 gvenzl/oracle-free@sha256:3251b285857ba46166279bcf9d4d00c0628335021bd2d0362dedf8b397e76eb5
+          # shellcheck disable=SC2016
+          timeout 480 bash -c 'until test "$(docker inspect --format="{{.State.Health.Status}}" e24-db)" = healthy; do sleep 5; done'
+      - name: Download exact APEX input
+        run: |
+          curl -fL --retry 3 https://download.oracle.com/otn_software/apex/apex_26.2.zip -o "$RUNNER_TEMP/apex.zip"
+          echo "50e27e5451435aa79205acbcd22ee44353d36d96768634695eb01b93fa02d782  $RUNNER_TEMP/apex.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/apex.zip" -d "$RUNNER_TEMP/apex-input"
+          docker cp "$RUNNER_TEMP/apex-input/apex" e24-db:/tmp/apex
+          docker exec --user root e24-db chown -R oracle:oinstall /tmp/apex
+      - name: Install native APEX and verify registry
+        run: |
+          docker exec -i --workdir /tmp/apex e24-db sqlplus -s / as sysdba <<'SQL' | tee result/apex-install.log
+          whenever sqlerror exit failure
+          alter session set container=FREEPDB1;
+          @apexins.sql SYSAUX SYSAUX TEMP /i/
+          select comp_id,version,status from dba_registry where comp_id='APEX';
+          exit
+          SQL
+          INPUT_LOG=result/apex-install.log node support/checks.cjs output
+      - name: Install pinned native utPLSQL
+        run: |
+          curl -fL --retry 3 https://codeload.github.com/utPLSQL/utPLSQL/tar.gz/072dfbc1d0ed37f8da9c0ff87823906483ea3887 -o "$RUNNER_TEMP/ut.tar.gz"
+          mkdir "$RUNNER_TEMP/ut"
+          tar -xzf "$RUNNER_TEMP/ut.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/ut"
+          docker cp "$RUNNER_TEMP/ut/source" e24-db:/tmp/ut
+          docker exec --user root e24-db chown -R oracle:oinstall /tmp/ut
+          pw=$(openssl rand -hex 24)
+          echo "::add-mask::$pw"
+          docker exec -i --workdir /tmp/ut e24-db sqlplus -s / as sysdba <<SQL | tee result/ut-install.log
+          whenever sqlerror exit failure
+          alter session set container=FREEPDB1;
+          @install_headless.sql UT3 $pw USERS
+          SQL
+          INPUT_LOG=result/ut-install.log node support/checks.cjs output
+      - name: Prepare explicit isolated target and transient native profile
+        run: |
+          pw=Aa1_$(openssl rand -hex 24)
+          echo "::add-mask::$pw"
+          docker exec -i e24-db sqlplus -s / as sysdba <<SQL | tee result/target-prepare.log
+          whenever sqlerror exit failure
+          alter session set container=FREEPDB1;
+          alter user UT3 account lock;
+          create user E24_TARGET identified by "$pw" quota unlimited on users;
+          grant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to E24_TARGET;
+          begin apex_instance_admin.add_workspace(p_workspace_id=>8242400000000001,p_workspace=>'E24_TARGET_APP',p_primary_schema=>'E24_TARGET');end;
+          /
+          exit
+          SQL
+          INPUT_LOG=result/target-prepare.log node support/checks.cjs output
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<SQL > result/native-profile.log
+          whenever sqlerror exit failure
+          connect -save e24-target -savepwd E24_TARGET/"$pw"@//127.0.0.1:1521/FREEPDB1
+          select user,sys_context('USERENV','CON_NAME') from dual;
+          exit
+          SQL
+          printf '%s\n' 'parameter.e24_owner=e24_target' 'parameter.apex.e24-qualify.schema=E24_TARGET' 'parameter.apex.e24-qualify.workspace=E24_TARGET_APP' 'parameter.apex.e24-qualify.appId=812103' 'parameter.apex.e24-qualify.alias=E24-QUALIFY' > "$RUNNER_TEMP/target.properties"
+      - name: Verify frozen native PROJECT source and distribution
+        run: |
+          git branch baseline e24-native-0.1.0
+          # Git does not retain the empty next directory created by native release.
+          mkdir -p dist/releases/next
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/project-verify.log
+          connect -name e24-target
+          project verify -compared-branch-name baseline -verbose
+          exit
+          SQL
+          INPUT_LOG=result/project-verify.log node support/checks.cjs output
+      - name: Package current candidate through native PROJECT
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/package.log
+          connect -name e24-target
+          project gen-artifact -name e24-hosted -version 0.1.0 -format zip
+          exit
+          SQL
+          INPUT_LOG=result/package.log node support/checks.cjs output
+          cp artifact/e24-hosted-0.1.0.zip result/
+          sha256sum result/e24-hosted-0.1.0.zip > result/archive.sha256
+          unzip -l result/e24-hosted-0.1.0.zip > result/archive-contents.txt
+      - name: Deploy exact native archive into empty mapped target
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<SQL | tee result/fresh-deploy.log
+          connect -name e24-target
+          project deploy -file $GITHUB_WORKSPACE/result/e24-hosted-0.1.0.zip -defaults-file $RUNNER_TEMP/target.properties
+          exit
+          SQL
+          INPUT_LOG=result/fresh-deploy.log node support/checks.cjs output
+      - name: Seed disposable native test context
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/test-context.log
+          whenever sqlerror exit failure
+          connect -name e24-target
+          insert into hello_entries(entry_text,active) values ('unrelated sentinel','Y');
+          insert into country_permissions values ('E24_TARGET','PL','Y');
+          commit;
+          exit
+          SQL
+          INPUT_LOG=result/test-context.log node support/checks.cjs output
+      - name: Execute fifteen actual native behavioral tests
+        id: native-tests
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/native-tests.log
+          whenever sqlerror exit failure
+          connect -name e24-target
+          @qualification/test-native.sql
+          exit
+          SQL
+          INPUT_LOG=result/native-tests.log node support/checks.cjs output
+      - name: Remove test-only objects from disposable test target
+        if: always() && steps.native-tests.outcome != 'skipped'
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/test-cleanup.log
+          whenever sqlerror exit failure
+          connect -name e24-target
+          @qualification/cleanup-tests.sql
+          exit
+          SQL
+          INPUT_LOG=result/test-cleanup.log node support/checks.cjs output
+      - name: Seed twenty retained pairs after destructive fixture tests finish
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/seed.log
+          whenever sqlerror exit failure
+          connect -name e24-target
+          begin
+           for i in 1..20 loop
+            insert into greeting_requests values('PL','E24-RETAIN-'||to_char(i,'FM00'),'Retained greeting '||i,'E24_USER');
+            insert into greeting_audit values('PL','E24-RETAIN-'||to_char(i,'FM00'),'E24_USER');
+           end loop;
+           commit;
+          end;
+          /
+          @qualification/target-check.sql
+          exit
+          SQL
+          INPUT_LOG=result/seed.log node support/checks.cjs output
+      - name: Repeat identical archive through native PROJECT
+        run: |
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<SQL | tee result/repeat.log
+          connect -name e24-target
+          project deploy -file $GITHUB_WORKSPACE/result/e24-hosted-0.1.0.zip -defaults-file $RUNNER_TEMP/target.properties
+          @qualification/target-check.sql
+          exit
+          SQL
+          INPUT_LOG=result/repeat.log node support/checks.cjs output
+      - name: Remove private files and disposable database
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private-sqlcl"
+          rm -f "$RUNNER_TEMP/target.properties"
+          docker rm -f e24-db
+          echo 'Disposable database and native private profile removed' > result/platform-cleanup.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e24-native-${{ github.run_id }}
+          path: result/
+          retention-days: 90

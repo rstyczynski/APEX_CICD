@@ -5,18 +5,18 @@
     "sha256": "3b808a192e86b1bba07c9d80c7378c555c6150f72cfe65a7ec3403a873e5bf69",
     "publisherMD5": "50274088a513933843310435a452bea2",
     "publisherSHA1": "15cfe66b48c58339f0d68d72112b2df84094973c",
-    "status": "downloaded; awaiting native qualification"
+    "status": "Actual native lifecycle and hosted candidate observations recorded; overall sprint/product adoption pending"
   },
   "apex": {
     "version": "26.2",
     "url": "https://download.oracle.com/otn_software/apex/apex_26.2.zip",
     "sha256": "50e27e5451435aa79205acbcd22ee44353d36d96768634695eb01b93fa02d782",
-    "status": "publisher SHA256 verified; install pending"
+    "status": "Native isolated registry VALID 26.2.0; local and hosted runtime exercised"
   },
   "utPLSQL": {
     "commit": "072dfbc1d0ed37f8da9c0ff87823906483ea3887",
     "archiveSHA256": "82821e4b740ffb9b4af73104607d643b7ee9d8ca09034cb8eb3a5604cc78b3b6",
     "url": "https://codeload.github.com/utPLSQL/utPLSQL/tar.gz/072dfbc1d0ed37f8da9c0ff87823906483ea3887",
-    "status": "fresh pinned dependency input; Oracle install pending"
+    "status": "Pinned native install and fifteen actual Oracle behavioral tests pass"
   }
 }

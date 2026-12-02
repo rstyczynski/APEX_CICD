@@ -1,0 +1,372 @@
+[
+  {
+    "run": "46937693953",
+    "source": "48e1bab4d17cfbf75320a83ed61e1f4010ae4ecc",
+    "archiveSha256": "8450b44ec4b6040e6cd3bb696a3ee0227cc4ec6bdfad97fa360b52a05097c27e",
+    "archiveMemberCount": 43,
+    "allMembersEqualGitDistAtRunHead": true,
+    "actualOracleCases": 15,
+    "failures": 0,
+    "errors": 0,
+    "cleanup": "Disposable database and native private profile removed",
+    "members": [
+      {
+        "path": "install.sql",
+        "sha256": "3618bdc8f907cf5abc12322486d3aebf38bb7ffe92daee93036e59260f814cbf"
+      },
+      {
+        "path": "utils/recompile.sql",
+        "sha256": "5d23c0d9cc3b16f3fd3e6a10e37488f64dca9498496803495b421c0a0228dc3f"
+      },
+      {
+        "path": "utils/prechecks.sql",
+        "sha256": "103c07ecaf1e0e54ed439dfd0075b4e2ea40fd38e6e05dc3534c3e5532fcfa17"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql",
+        "sha256": "96b9450af18d76f10004a689c100dfaad5c409aa0195c5143aeb1c8f4f4dce27"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/greeting_contract.sql",
+        "sha256": "93715ac2047bf8e9ff665867f6ebcc4df8de31ac2e0f044dbf8d00855eda304a"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/hello_entry_api.sql",
+        "sha256": "848dd2475f6c442186ee65dbcfec7ed452c4f0afebf823ebd3bdf9bb541d5c25"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/secure_greetings.sql",
+        "sha256": "960c765521458d37ae70c797591c3fcba2492057c34c27dc70a9c96b9c4bb812"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/country_permissions.sql",
+        "sha256": "970ea0de088ba2d077aea3c4977a716c90a2a74b8a5bb560ee4f132c453b745a"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_requests.sql",
+        "sha256": "5b79780bc1f116c86c11fc534481ef63fd69a8e8c6792114ec0d9e2794c93034"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_audit.sql",
+        "sha256": "fab92534adfa4baa3c30a1e567e9a0f98899164d5a2994eb522de88848660ccd"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/hello_entries.sql",
+        "sha256": "41a7733aa9f5de84d022250a586fc9c4abdd01dd54a19540a913290464226ee4"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/greeting_contract.sql",
+        "sha256": "bee43fa5a8f60214b837f5b7a4c3b3e6bc09b37211e945e673e3bbf1fba78be5"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/hello_entry_api.sql",
+        "sha256": "9b5b4f8eb262828157b13ede69bdb9065cc6e3d9453d788931139ffaa5f18ba4"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/secure_greetings.sql",
+        "sha256": "198876dc15521d168c53a0da236ffa08391d4e4cf35fbe7d5218915633bb9cb1"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/stage.changelog.xml",
+        "sha256": "b2986a34aa641b71c7ccee8d93c7c5366a32c120067c720d08b88063a8c41c2d"
+      },
+      {
+        "path": "releases/0.1.0/release.changelog.xml",
+        "sha256": "71ca7b806a17551f1a19d03b6a9d9798507d5514cb0bc82f25920705493ce359"
+      },
+      {
+        "path": "releases/main.changelog.xml",
+        "sha256": "fde2ff6fa69cbc7c4ff80ee0c67d3b555dbad1c851b10b77dbf43806809207bf"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/.apex/apexlang.json",
+        "sha256": "1e4d481e2b249e9579fb0e21ec7534b535573b7534e53ec8d8f7b204d841a101"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/application.apx",
+        "sha256": "1ebecd1afbbd394832afc93aacbc2f083a1fb9fe97ddf324585e0544498b41bc"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/deployments/default.json",
+        "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-bar.apx",
+        "sha256": "cd2ac6ba1bb712502bd3927ee8b32a9fec57ebb7b1a29f50297ce6afdcbc6c7a"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-menu.apx",
+        "sha256": "a2056005a75086bc5c6072f54fd9310c33e0a00ba4c4f7d72336308de93a11fe"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/authorizations.apx",
+        "sha256": "ebb959b32997340cbadedc08d1a97b5f5d3d6833cda33c24d47137024c76a57b"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+        "sha256": "f9ea347e46ce1f1d710835b4b0f7e81a13729bfa1596818383f0ddc4970b5cd6"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/hello-entries-entry-text.apx",
+        "sha256": "4d3c572f4663764363d32f6e2066d3ee7ae9bc12c935bfe1fdc779b3b14cc0f8"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/component-settings.apx",
+        "sha256": "be206cc14e55641f16488cbe0d9234d041c06ddfeaa310991a75aa8525f64d6e"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files.apx",
+        "sha256": "7daf77a6a4b8a68142c1e0975aa0ab4dffed3bf51416360ab9f5e3c95897ba01"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/themes/universal-theme/theme.apx",
+        "sha256": "f3b9b755873dfa60e9390074a3885a2728da892c63c9e6532b02f3207a496c1c"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/breadcrumbs/breadcrumb.apx",
+        "sha256": "21afc51c2fdfb10208b349cd9fe9e297460fc5f08ba03fa22059b9cdb7713787"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/authentications.apx",
+        "sha256": "4b525f3023225c4f91b53c58fabec81ef146d5dfabd1c677cb7c71866d179382"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/build-options.apx",
+        "sha256": "7ef00e7965aa790792017617c083a91af4bd6f0f29e6a717c8792438c9a12b58"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-144-rounded.png",
+        "sha256": "02fd325460fdc4eccaf62bf2796f053ca5cdd577fce375a05fd710968945fbe6"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-512.png",
+        "sha256": "0199f802784a509ee2ff8a2200b671248b56504bc0578e9f574b153e1ef72f86"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-192.png",
+        "sha256": "05c81685ebc612305ab2622a83fadfa2f63bc5876895c300bf40d1c784fe4a02"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-32.png",
+        "sha256": "a8b77e4f8523e2569bbc3db9a526d0179cd2fa91a7ad7d6112e18df182499fc8"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-256-rounded.png",
+        "sha256": "9d456e72f509bfa9f8146288108857724d28fbe985b82b5f64bbbc4bd6233da3"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/page-groups.apx",
+        "sha256": "46d760ce3168fd934b0ba382a31c4eb59187579edc85939cd0bfcef8832eee65"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p09999-login.apx",
+        "sha256": "e7bd8a1872821253df9a50676ef3fe28e5de41f484624bdbc46521a07af77ec0"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p00000-global-page.apx",
+        "sha256": "00df156b213512f9c44abe57d9358324a2b043c891b94905065e8157d006f7ee"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p00001-home.apx",
+        "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify.xml",
+        "sha256": "f62a0dd9c869eae7d6709a9d4e6572415e4fb5d79ac17a4906680808ed3a0fa5"
+      },
+      {
+        "path": "releases/apex/apex.changelog.xml",
+        "sha256": "928c4c0dc4eb40d8c62a94bd75394ce5797faa2c2b48c3c6aac2e1aa397fbd88"
+      },
+      {
+        "path": "env/default.properties",
+        "sha256": "94110f538dd02c2405d1765ee09b83f934f49858f6dfd542b9ba21f13c038cb3"
+      }
+    ]
+  },
+  {
+    "run": "46941173445",
+    "source": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+    "archiveSha256": "89489587e2a97f2a7e31a1351a2b5270ae40e56afe66edfedcfabb1b5fc2968c",
+    "archiveMemberCount": 43,
+    "allMembersEqualGitDistAtRunHead": true,
+    "actualOracleCases": 15,
+    "failures": 0,
+    "errors": 0,
+    "cleanup": "Disposable database and native private profile removed",
+    "members": [
+      {
+        "path": "install.sql",
+        "sha256": "3618bdc8f907cf5abc12322486d3aebf38bb7ffe92daee93036e59260f814cbf"
+      },
+      {
+        "path": "utils/recompile.sql",
+        "sha256": "5d23c0d9cc3b16f3fd3e6a10e37488f64dca9498496803495b421c0a0228dc3f"
+      },
+      {
+        "path": "utils/prechecks.sql",
+        "sha256": "103c07ecaf1e0e54ed439dfd0075b4e2ea40fd38e6e05dc3534c3e5532fcfa17"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql",
+        "sha256": "96b9450af18d76f10004a689c100dfaad5c409aa0195c5143aeb1c8f4f4dce27"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/greeting_contract.sql",
+        "sha256": "93715ac2047bf8e9ff665867f6ebcc4df8de31ac2e0f044dbf8d00855eda304a"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/hello_entry_api.sql",
+        "sha256": "848dd2475f6c442186ee65dbcfec7ed452c4f0afebf823ebd3bdf9bb541d5c25"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_bodies/secure_greetings.sql",
+        "sha256": "960c765521458d37ae70c797591c3fcba2492057c34c27dc70a9c96b9c4bb812"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/country_permissions.sql",
+        "sha256": "970ea0de088ba2d077aea3c4977a716c90a2a74b8a5bb560ee4f132c453b745a"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_requests.sql",
+        "sha256": "5b79780bc1f116c86c11fc534481ef63fd69a8e8c6792114ec0d9e2794c93034"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/greeting_audit.sql",
+        "sha256": "fab92534adfa4baa3c30a1e567e9a0f98899164d5a2994eb522de88848660ccd"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/tables/hello_entries.sql",
+        "sha256": "41a7733aa9f5de84d022250a586fc9c4abdd01dd54a19540a913290464226ee4"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/greeting_contract.sql",
+        "sha256": "bee43fa5a8f60214b837f5b7a4c3b3e6bc09b37211e945e673e3bbf1fba78be5"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/hello_entry_api.sql",
+        "sha256": "9b5b4f8eb262828157b13ede69bdb9065cc6e3d9453d788931139ffaa5f18ba4"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/e24_owner/package_specs/secure_greetings.sql",
+        "sha256": "198876dc15521d168c53a0da236ffa08391d4e4cf35fbe7d5218915633bb9cb1"
+      },
+      {
+        "path": "releases/0.1.0/changes/e24-qualification/stage.changelog.xml",
+        "sha256": "b2986a34aa641b71c7ccee8d93c7c5366a32c120067c720d08b88063a8c41c2d"
+      },
+      {
+        "path": "releases/0.1.0/release.changelog.xml",
+        "sha256": "71ca7b806a17551f1a19d03b6a9d9798507d5514cb0bc82f25920705493ce359"
+      },
+      {
+        "path": "releases/main.changelog.xml",
+        "sha256": "fde2ff6fa69cbc7c4ff80ee0c67d3b555dbad1c851b10b77dbf43806809207bf"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/.apex/apexlang.json",
+        "sha256": "1e4d481e2b249e9579fb0e21ec7534b535573b7534e53ec8d8f7b204d841a101"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/application.apx",
+        "sha256": "1ebecd1afbbd394832afc93aacbc2f083a1fb9fe97ddf324585e0544498b41bc"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/deployments/default.json",
+        "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-bar.apx",
+        "sha256": "cd2ac6ba1bb712502bd3927ee8b32a9fec57ebb7b1a29f50297ce6afdcbc6c7a"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lists/navigation-menu.apx",
+        "sha256": "a2056005a75086bc5c6072f54fd9310c33e0a00ba4c4f7d72336308de93a11fe"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/authorizations.apx",
+        "sha256": "ebb959b32997340cbadedc08d1a97b5f5d3d6833cda33c24d47137024c76a57b"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+        "sha256": "f9ea347e46ce1f1d710835b4b0f7e81a13729bfa1596818383f0ddc4970b5cd6"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/lovs/hello-entries-entry-text.apx",
+        "sha256": "4d3c572f4663764363d32f6e2066d3ee7ae9bc12c935bfe1fdc779b3b14cc0f8"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/component-settings.apx",
+        "sha256": "be206cc14e55641f16488cbe0d9234d041c06ddfeaa310991a75aa8525f64d6e"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files.apx",
+        "sha256": "7daf77a6a4b8a68142c1e0975aa0ab4dffed3bf51416360ab9f5e3c95897ba01"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/themes/universal-theme/theme.apx",
+        "sha256": "f3b9b755873dfa60e9390074a3885a2728da892c63c9e6532b02f3207a496c1c"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/breadcrumbs/breadcrumb.apx",
+        "sha256": "21afc51c2fdfb10208b349cd9fe9e297460fc5f08ba03fa22059b9cdb7713787"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/authentications.apx",
+        "sha256": "4b525f3023225c4f91b53c58fabec81ef146d5dfabd1c677cb7c71866d179382"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/build-options.apx",
+        "sha256": "7ef00e7965aa790792017617c083a91af4bd6f0f29e6a717c8792438c9a12b58"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-144-rounded.png",
+        "sha256": "02fd325460fdc4eccaf62bf2796f053ca5cdd577fce375a05fd710968945fbe6"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-512.png",
+        "sha256": "0199f802784a509ee2ff8a2200b671248b56504bc0578e9f574b153e1ef72f86"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-192.png",
+        "sha256": "05c81685ebc612305ab2622a83fadfa2f63bc5876895c300bf40d1c784fe4a02"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-32.png",
+        "sha256": "a8b77e4f8523e2569bbc3db9a526d0179cd2fa91a7ad7d6112e18df182499fc8"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/shared-components/static-files/icons/app-icon-256-rounded.png",
+        "sha256": "9d456e72f509bfa9f8146288108857724d28fbe985b82b5f64bbbc4bd6233da3"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/page-groups.apx",
+        "sha256": "46d760ce3168fd934b0ba382a31c4eb59187579edc85939cd0bfcef8832eee65"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p09999-login.apx",
+        "sha256": "e7bd8a1872821253df9a50676ef3fe28e5de41f484624bdbc46521a07af77ec0"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p00000-global-page.apx",
+        "sha256": "00df156b213512f9c44abe57d9358324a2b043c891b94905065e8157d006f7ee"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify/pages/p00001-home.apx",
+        "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74"
+      },
+      {
+        "path": "releases/apex/e24-qualify/e24-qualify.xml",
+        "sha256": "f62a0dd9c869eae7d6709a9d4e6572415e4fb5d79ac17a4906680808ed3a0fa5"
+      },
+      {
+        "path": "releases/apex/apex.changelog.xml",
+        "sha256": "928c4c0dc4eb40d8c62a94bd75394ce5797faa2c2b48c3c6aac2e1aa397fbd88"
+      },
+      {
+        "path": "env/default.properties",
+        "sha256": "94110f538dd02c2405d1765ee09b83f934f49858f6dfd542b9ba21f13c038cb3"
+      }
+    ]
+  }
+]

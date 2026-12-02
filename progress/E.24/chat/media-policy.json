@@ -1,0 +1,311 @@
+{
+  "scope": "Reviewed 1280x720 E.24 deck and 1462x829 viewport gallery tool images; raw native windows remain privacy-excluded",
+  "images": [
+    {
+      "sha256": "29d362b69514704f8ab9ed332743f580bae3e4e273d03e76def4693a633dc959",
+      "pixelIdentity": "(1280, 720)f75364b571e9766caa7fc50ee18ecd14c2e57cbde7a90f45bec7ca3aab681b93",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "b6d75b32b29c7f2f82e348675123250fcb96fcdbf41e7ffe0698bbb222efbf3d",
+      "pixelIdentity": "(1462, 829)f636b96f004e364ab821add417796ab8589e3efcba75d9382a9bd3cd1e002cfc",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "0d1f69a4beb8af3e8aff7d6548ef8325fe756b82baf5814e6e18d509e0f8017a",
+      "pixelIdentity": "(1280, 720)67a1f05c79a9df2250b3035f92e03fff5bcb5e50deb9f7322a3c15ff495b7585",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "520368749ff568f48c9fb1359a44af79770d047b9842b138010551a84717dd97",
+      "pixelIdentity": "(1462, 829)b7b5464944dd7605e94bbc5e2deae917149293e36b4708254728435a21f0ffb4",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "211ede32b50a1957a0760a1c2a4abe17c9c33143cd7ab1c3d3afa3fa1db54f19",
+      "pixelIdentity": "(1462, 829)527b6c5a7143c54ce10c5a0a52611abf5478a0ad2ee0f7f793ee95ab7382cad0",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "fa9476a59bec54675e680e8eb71ceee28593a31ef09ef608263228d13fafe821",
+      "pixelIdentity": "(1462, 829)d6abf824addb21953ef8ff140a518c7ce9346403a6480609bfdcd946aada6232",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "422310c5cc6ab618c01df5e8159bacb99235f466f0215eb97a11e0dff768d08b",
+      "pixelIdentity": "(1280, 720)56c4fa8eab87a1e89104b31df0b4c6d5489453bc0c3d39a1f8f2d0556963c2e1",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "a1c2af38e7ef27356da431bcc829cfbfa0db7f155299ddc0cf2dd8f74ba7c214",
+      "pixelIdentity": "(1280, 720)3b8d344cf53286009a4125884420ba52573b65a1d282a517aa02eb53b1c85ec1",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "f8599ba8bf0d61f45a38243417d6c4317f62669c0db6add1f37de9b5509fbdf3",
+      "pixelIdentity": "(1280, 720)d947a28b3d9b106be5dc6abad3940a55d25e4a562a5a84a9408d66f7f6a670b0",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "30ab2bc2eb5394df93b269e43ee7d7295d5b599e91a5aaf535a83d7ed0c1dccc",
+      "pixelIdentity": "(1462, 829)f6b720a632ba7cf696d53f5db827764f894ae82971936ac928c106a4634249f9",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "1f3a162cbb36e8fcdf7f88e3554523b98595fc22eccd3e756e9a8ff465fcdefd",
+      "pixelIdentity": "(1280, 720)cbe634afc43f712850a7ba8241c964f4755624e36af5cc72cab60c42be4f5e25",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "48f0cb6b2321a72afdb308d72a04349a5c65300a919146870f070e61961e343c",
+      "pixelIdentity": "(1462, 829)6aa976fbd6df28f34aa8b86d78aaf23b0999381f5e2f765db0b0e260fdcc7f4f",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "9310de0dba80dadc695602f698de88f120b563a28aeaefbb28750ec52337baf1",
+      "pixelIdentity": "(1280, 720)9c78745c37cec2d1b16a67d4b77a8abeb8c788eeec15f757d48ec5c96a836289",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "ee9d9ed9583687470a3450ab00935a6c4f4cc743009af65eb0a518fe5f7402e3",
+      "pixelIdentity": "(1280, 720)bbf98c15c1e8171ccbf0ebd9752b015e6bc71e38492e10c03555c85474449364",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "33703ab1412712dd53dc3a5d5720c53b3bb503212b84be67c245cd154b4316bc",
+      "pixelIdentity": "(1280, 720)05875b0610d12c3d22540a111d34b57e3c36f4231a043a39a3256d1cc84b3cab",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "7ef97d941aecd9c19af7ce9d1af5594baf259799f6e9dc3ee47c4bbcfb4475a1",
+      "pixelIdentity": "(1280, 720)d473706c4c7f0a0e8a2b4a171a8d2f1da3feadce2a8c35ac7068508282f2095d",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "0af8a22de74fee12d32da5a8e48d5e548f1b56655e036205e74cb0aba0b30787",
+      "pixelIdentity": "(1280, 720)85795e46e0af314a1fc65783cd0139fa6aebdc70cd5b01e9b28c60c6cf1381cc",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "2d0feda9563d5e6ed903b900eb8490bf71efbd24ecf33b8b5fbd923830acc819",
+      "pixelIdentity": "(1280, 720)5e499fb2d47823c7489c87361d0d129f7a707fa58d18b324e6bbdb122c3337d6",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "5ebdde9d5b39429a2e3dc2d7fc3b673a51fbafde97338f3691f21f150ade16b7",
+      "pixelIdentity": "(1462, 829)95e2c5363f958f189261ef862f9a08699ea41aa02e4582cfa0fbb8825b5b8a5f",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "5f39a9a5a2155aa3ea1d7069c2e2c4a9b5d56eaf83a092f7ad5b6b54dd14abce",
+      "pixelIdentity": "(1280, 720)79834dcd676bfd69f8a7a1040dc2e42d4bfe9adb77ae70782ebbaad5043c6d9f",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "76b8b12b796710485aaf9711a334e27b395b6ebc01c6faa7af2b3ad2e7ac938d",
+      "pixelIdentity": "(1280, 720)4f844ed34f00bf96d109aa786909d25df06d701e54c96008b46710e74be2ed41",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "02ff603a2e3695c5e31bd12d136936114c86b851f48fbb94bba6b77128d9084e",
+      "pixelIdentity": "(1280, 720)6eedaa12dec4f0b662f6f7146b88f4809aa64abe51f56cd6fdc5b6a761ce7278",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "0a267b5567716def88b781351feba0c6e935ceda50a9a963b04a8ce4c7b160f8",
+      "pixelIdentity": "(1280, 720)4a1e0c8abad7319599cd9e895df40c45af676c5e6625276cb236cffa31e05899",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "aa6b10979814b74e4ace4fa005fd69afa9a252ff46c6cea365cfccee1b24bb2b",
+      "pixelIdentity": "(1462, 829)6a4ac93fb5b1f72e9057dfd2ad7b93fe9e2042a70fdb67637aa51801b10a68cd",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "7667acd021516e9af82f4067a207690c74f6fb86fbd957c186e667f0b3f45c57",
+      "pixelIdentity": "(1280, 720)6ec4dce34bd1d42c828989d4a7fb48d2a9d8cf5523d8b64973f080fb286f64ec",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "c9ab386ece47fe4be20af0b8339608e2b184f3b0eb66e802b6b66b52e3d2a9d5",
+      "pixelIdentity": "(1280, 720)d0af5491bbd142f8f030b522fd5a436b2a5096ec07ca53b97d98f0ce7f997ec2",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "6d70de34fe3503115513035cabd2a4fe3786d68d8b68162e015a13714f7284a2",
+      "pixelIdentity": "(1280, 720)9d8da556d5de71000521fcb8d734e843d831ed20ea65ed66db183cdf3dbce7eb",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "f8ac456a7d950259ebba9d75a1665b70432085cc0a646bff1abd90cd23416158",
+      "pixelIdentity": "(1462, 829)3506ac4448e79a4cd6fd3c9a4dbec2398da719a6bc0b9ff3cfed3d0aa8ae9397",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "52538caefe9e01a7982ef26a89f172c19246fc9512f5b86522b834b8eda0b8f5",
+      "pixelIdentity": "(1280, 720)197bdda36ffdaec5cfbeda8b0b7d31e886fd8b51c6b4fa8af766faf76ae3dae8",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "eb3c290865bbbe54c24f2b4a3c51118d0c7bfe5c2b305d54db2835b1c71e92a0",
+      "pixelIdentity": "(1280, 720)00eb264e57763d9047ce2a58fc7275b079026726a2fe523b6bec8ca85b43e799",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "48cc7541fffc26abb01078a480c33f90a9202b18ee2b2f20a9ebcc5451b6c23f",
+      "pixelIdentity": "(1280, 720)04eed6e3be046092098169a94fee0c6a73304d7061c256bb8e0dc064365b32b9",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "021eedbe8f80e301a4f3934d32980ea5f95b52814df01c6a220954e679b3a7d1",
+      "pixelIdentity": "(1280, 720)2e7463251d069425e57e9a4ea6b61dc92aea2a668242b8c0130c4d931fbaeb07",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "f89746aa393a9df5b6e6fab0deb0973cdc6d0669fbd7095bf1dbc2c34cc28ef4",
+      "pixelIdentity": "(1280, 720)2667ef0c4a35b08ad32dd4ff6665905735b1096d779b93441740764c2702763d",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "cf1cae1135c65f3023cc3b40b159750f9f16eb08a5c97d64992831fe91c7e85b",
+      "pixelIdentity": "(1462, 829)dba9ba0044e3aa3e3f68497b6be7f0a84f832d27965274512b313cd3fdce7b1a",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "777e1fece677856c6463130ab66da8c156ad2d40dd830ba40cae1b28e82c4d73",
+      "pixelIdentity": "(1280, 720)87decb4b16d766a4fa5374bf0856d8f8f6595ccbcd2d67b22126d2da3dc97b73",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "1155bfcb1888d7f2d23f59e38b38629ffc5b111ff1abf5952bc210281b824638",
+      "pixelIdentity": "(1280, 720)eb5c5a9e6fff928a2d68b7d6c8087e6809c4ff09d5dcee52a5df8c84e41ff6f3",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "71a2be8eda0d92f2c01c4f904bf22b9852010f29595bd469a0a0767f6733227a",
+      "pixelIdentity": "(1280, 720)e0fe3358278c0812ef5e4d2f57c0cc8c5f5b16d244efccf792acdaf3ad7d461f",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "8fe692fea2a032fdf3a934af39ed9d6592627d5bd9965302bfbd50a0ecd309e9",
+      "pixelIdentity": "(1462, 829)a09d85ad199b5b32d65320da6c5cdf8abe619fa3a89f3e35b846c7487efe58d8",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "8a9701c29a0b5c97551af2a9feb679cffe42208e681f9efff5d43315691f62b0",
+      "pixelIdentity": "(1280, 720)5b93e58402fe970d52147b38d465f6ce15de84c3db6799a3ada4b0805170be40",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "18ec11e6197c3ecba9a51f1acd76575ab53c38b08e6d193733a8387e1b42d77c",
+      "pixelIdentity": "(1280, 720)ee03239d96e20084007ed83fbac4f1959beca723da9452212389e7c2209c228d",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "acd1fe631cccd846e7acb05811a2044055affbd39f076be6b490637267679f8a",
+      "pixelIdentity": "(1280, 720)e12a9997b73fd8c53f4f2cc4f59dff51f8102e22e7a6e7ee69b63494d3662063",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "bb667759320a24a2336c6a56abfc5ea8fbabb33f86ee4102d6699d47ce9d4fa3",
+      "pixelIdentity": "(1462, 829)38fe3e6e0376f572c3d720ee0b46eff1094469535a6881c3ae9e01ee6efdc2c0",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "910c7d78f81997d3f53716574d515222ddd2bd1a0875449540de3d27a295bf6d",
+      "pixelIdentity": "(1280, 720)2aa6190f2864b1b933abced45c307495c386def5ae465862f898f3e80478c4e8",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "00763a82966a89f1c7f9d622129ffe5050ef8f4070ccaa53bec379d757ed5c2f",
+      "pixelIdentity": "(1280, 720)46a5fd7fce688fd72a26ae3c4f4561d5a00e7850b6c0757c9c20758489ecba0e",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "c4e6a946869a1054e79dd5281db4b4d7132464630b1536585b438ee24210775b",
+      "pixelIdentity": "(1280, 720)1f1bbf0794aeb10e23f7e5d2d66f8f9eb6f29d3243ff75c7cf186a40ef8d66d1",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "85606b1b648d581c201435950686d7defcaae9ef7bad945b9ccfbe96c8787677",
+      "pixelIdentity": "(1280, 720)c5702e1f532cb2ce504e65019033d7b58447fb6514ce31a82b3ff7559b809c80",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "9ddd361ff413f4226093b8ff318dbd680ceb9dc32039b2925a322d5c12ca941d",
+      "pixelIdentity": "(1280, 720)309364886526f3243088bfea77c1f3c9a446a9a825a516e4ac101fca8e2ab5f8",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "7bbd3b927ee90bd7301915cbcd7bf9cbf18885435cb88a6083b4061be989a5d0",
+      "pixelIdentity": "(1280, 720)3740f1357d46b090b67e9639bd248f46e489bc6b4c307d6a710d328f69f6ab91",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "fbd0a6d0fb25df7e98b8e0f0506514c219999ff5d7aa72fdaf1453ae7aa170c1",
+      "pixelIdentity": "(1280, 720)3874e405c750b51cdad3ccaa2630f1871a44ed5764690f465c4ba8bff37c0d1a",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "3529cfab4c6a7a570a95d7d1ca6a8a6c8091709945ab18173104f243e8f0f2af",
+      "pixelIdentity": "(1280, 720)60a9b828207a6bba689794b15b3127bfdfb84ec52ebacffccc2148da3c2c174b",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "b89081ef5cef12ad7dc41fcbf7165a2465d2ccbfce11286d140279f3275da9e7",
+      "pixelIdentity": "(1280, 720)f8574d8758190b246d05ed93bfc653ead97e8cf68fb68f28cf210dd95fa8b8d3",
+      "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
+      "source": "accessible reviewed tool-image result"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.24",
+  "sourceCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "scope": "Selected exact validation-source snapshot, not another implementation/evidence authority",
+  "files": [
+    {
+      "path": "support/checks.cjs",
+      "sha256": "840e0b4d786cff541d4f516a5e45e1e21b0713ca95a52eb9313aa89e5de3ec44"
+    },
+    {
+      "path": "support/checks.test.cjs",
+      "sha256": "560952e546ed84229e592439626418fe973da765483c6b1ef80715c094df4700"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "sha256": "7230646619243657f1d9a499733ca0db17503599dae43e44f9f9459f2e08e8da"
+    }
+  ]
+}

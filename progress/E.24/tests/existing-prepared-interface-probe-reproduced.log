@@ -1,0 +1,2 @@
+Command: existing E.22 runPrepared({}, {candidate: actual E.24 HEAD, suites: []}, temporary-output) with truthful 26.3.2 build and native method. No credentials. No DB invocation.
+Observed: Unqualified native preparation
