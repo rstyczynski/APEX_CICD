@@ -5,14 +5,17 @@ sprint=""
 extra_prompt=""
 continue_dir=""
 continue_run=false
+interrupt_pending=false
 
 usage() {
     cat <<'USAGE'
-Usage: sprint-finalize.sh --sprint ID [--continue [RUN_DIR]] [--extra-prompt TEXT]
+Usage: sprint-finalize.sh --sprint ID [--continue [RUN_DIR]] [--interrupt-pending] [--extra-prompt TEXT]
 
   --sprint ID          Sprint to complete (required).
   --continue          Resume this sprint's last saved chat in this checkout.
                       An optional RUN_DIR selects a specific previous run.
+  --interrupt-pending With --continue, interrupt the saved chat's active turn
+                      before the first attempt (explicit recovery after Ctrl-C).
   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
   -h, --help          Show this help.
 USAGE
@@ -20,6 +23,10 @@ USAGE
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
+        --interrupt-pending)
+            interrupt_pending=true
+            shift
+            ;;
         --continue)
             continue_run=true
             shift
@@ -55,6 +62,11 @@ while [ "$#" -gt 0 ]; do
             ;;
     esac
 done
+
+if [ "$interrupt_pending" = true ] && [ "$continue_run" != true ]; then
+    printf 'Option --interrupt-pending requires --continue.\n' >&2
+    exit 2
+fi
 
 if [ -z "$sprint" ]; then
     printf 'Option --sprint is required.\n' >&2
@@ -152,6 +164,10 @@ max_attempts=10
 
 next_prompt="$prompt"
 new_chat=(--new)
+interrupt_args=()
+if [ "$interrupt_pending" = true ]; then
+    interrupt_args=(--interrupt-pending)
+fi
 if [ -n "$continue_dir" ]; then
     new_chat=()
     next_prompt=${retry_template//'${sprint}'/"$sprint"}
@@ -195,6 +211,7 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     diagnostic_pid=$!
     if codex-cli --broker \
         "${new_chat[@]}" \
+        "${interrupt_args[@]}" \
         --state "$state_file" \
         --interactive false \
         --approval accept \
@@ -220,11 +237,27 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     diagnostic_rc=0
     wait "$diagnostic_pid" || diagnostic_rc=$?
     rm -f "$diagnostic_pipe"
+    # Recovery is explicit and applies only to the initial continuation attempt.
+    interrupt_args=()
 
     if [ "$log_rc" -ne 0 ] || [ "$diagnostic_rc" -ne 0 ]; then
         printf '\nCould not save output. Logs: %s\n' "$run_dir" >&2
         if [ "$log_rc" -ne 0 ]; then exit "$log_rc"; fi
         exit "$diagnostic_rc"
+    fi
+
+    # Retrying unchanged cannot resolve an active turn. Preserve the same chat
+    # and show the CLI's explicit recovery option rather than consuming retries.
+    if [ "$rc" -ne 0 ] && awk '
+        { sub(/\r$/, "") }
+        /^codex-cli: thread has active turn [^[:space:]]+; use --interrupt-pending$/ { active = 1 }
+        END { exit !active }
+    ' "$diagnostic_file"; then
+        printf '\nSaved chat still has an active turn; stopping without retrying.\n' >&2
+        printf 'To interrupt that turn and resume the same chat:\n  bash %q --sprint %q --continue %q --interrupt-pending\n' \
+            "$project_root/bin/sprint-finalize.sh" "$sprint" "$run_dir" >&2
+        printf 'Logs and saved state are retained in: %s\n' "$run_dir" >&2
+        exit "$rc"
     fi
 
     # This is the broker's definitive missing-thread diagnostic, not a generic
