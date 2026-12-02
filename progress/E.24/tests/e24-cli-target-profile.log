@@ -1,0 +1,9 @@
+Name: e24-cli-target
+Connect String: //127.0.0.1:1521/E24CLIPDB
+User: E24_TARGET
+Password: ******
+
+[1mUSER[m          
+_____________ 
+E24_TARGET    
+

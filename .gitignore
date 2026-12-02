@@ -8,3 +8,5 @@ __pycache__/
 
 # E.24 independent executable repository; exact validation snapshot is tracked in progress.
 /sprint-work/E.24/
+
+/sprint-work/E.24-verifier/

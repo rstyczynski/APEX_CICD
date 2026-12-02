@@ -1,0 +1,16 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project stage -branch-name main -verbose
+
+Output:
+WARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET
+
+Starting execution of stage command using the current branch
+
+Stage is Comparing:
+Old Branch	refs/heads/main
+New Branch	refs/heads/e24case
+
+ERROR: An error has occurred processing your request:
+No branch reference was found. Make sure the branch exists and has at least one commit

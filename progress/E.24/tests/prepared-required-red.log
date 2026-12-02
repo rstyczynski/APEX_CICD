@@ -1,0 +1,45 @@
+✔ qualified historical context remains unchanged (0.840375ms)
+✔ qualified E24 context FREEPDB1 (0.066125ms)
+✔ qualified E24 context E24CLIPDB (0.049792ms)
+✔ refuse unqualified E24 method (0.150167ms)
+✔ refuse unqualified E24 build (0.042333ms)
+✔ refuse unqualified E24 workspace (0.039125ms)
+✔ refuse unqualified E24 application (0.037959ms)
+✔ refuse unqualified E24 pdb (0.032958ms)
+✖ native prepared policy refuses missing preparation before any database setup (1.127708ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.743416
+
+✖ failing tests:
+
+test at sprint-work/E.24-verifier/test/prepared-context.test.cjs:8:1
+✖ native prepared policy refuses missing preparation before any database setup (1.127708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Native PROJECT preparation is required/. Input:
+  
+  "Error: ENOENT: no such file or directory, open '/not-used/execution.log'"
+  
+      at async TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24-verifier/test/prepared-context.test.cjs:10:6)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: ENOENT: no such file or directory, open '/not-used/execution.log'
+        at Object.writeFileSync (node:fs:2914:20)
+        at Object.runNative (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24-verifier/lib/oracle.cjs:54:6)
+        at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24-verifier/test/prepared-context.test.cjs:10:56)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1382:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+        at Test.postRun (node:internal/test_runner/test:1522:19)
+        at Test.run (node:internal/test_runner/test:1447:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /Native PROJECT preparation is required/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

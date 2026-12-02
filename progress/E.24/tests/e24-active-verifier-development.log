@@ -1,0 +1,63 @@
+
+> apxtest@0.3.0 test
+> node --test test/*.test.cjs
+
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1727.45375ms)
+✔ reject scoped modified (1115.750666ms)
+✔ reject scoped staged (999.068542ms)
+✔ reject scoped new (938.31175ms)
+✔ reject scoped deleted (1048.350292ms)
+✔ reject scoped renamed (1048.8485ms)
+✔ reject scoped mode (907.738167ms)
+✔ refuse report (973.29175ms)
+✔ refuse partial (918.026583ms)
+✔ refuse missing (913.345625ms)
+✔ refuse disabled (908.675667ms)
+✔ refuse failed (913.998166ms)
+✔ refuse cleanup (925.389042ms)
+✔ refuse dbmatch (912.146417ms)
+✔ refuse freshness (903.761042ms)
+✔ refuse reduced (923.272833ms)
+✔ refuse cancelled (927.066417ms)
+✔ native XML outcomes and zero inventory (0.412375ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (2489.894709ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (933.60975ms)
+✔ Git-ignore conflict with dependency refuses (1072.407ms)
+✔ same CLI and action decision with mocked provider: valid (1898.986792ms)
+✔ same CLI and action decision with mocked provider: stale (1771.430292ms)
+✔ same CLI and action decision with mocked provider: tampered (1848.441042ms)
+✔ same CLI and action decision with mocked provider: incomplete (1812.090959ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1810.906083ms)
+✔ renames report deletion and addition under immutable baseline (1062.581ms)
+✔ direct committed comparison catches --assume-unchanged content (2119.0845ms)
+✔ direct committed comparison catches --assume-unchanged mode (2237.418333ms)
+✔ direct committed comparison catches --assume-unchanged deletion (2309.36475ms)
+✔ direct committed comparison catches --skip-worktree content (2217.577875ms)
+✔ direct committed comparison catches --skip-worktree mode (2184.36025ms)
+✔ direct committed comparison catches --skip-worktree deletion (2229.9705ms)
+✔ index-only change is rejected even after worktree restored (1398.109667ms)
+✔ recorded evidence must match its original committed inputs (933.235542ms)
+✔ new scoped broken symlink participates in run, verify and action membership (2164.684167ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1690.47675ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1631.67925ms)
+✔ native complete DDL and dependent grants affect definition identity (1.592875ms)
+✔ unsupported production object refuses instead of disappearing (0.259875ms)
+✔ qualified historical context remains unchanged (0.92675ms)
+✔ qualified E24 context FREEPDB1 (0.062209ms)
+✔ qualified E24 context E24CLIPDB (0.053084ms)
+✔ refuse unqualified E24 method (0.201375ms)
+✔ refuse unqualified E24 build (0.041125ms)
+✔ refuse unqualified E24 workspace (0.031042ms)
+✔ refuse unqualified E24 application (0.035459ms)
+✔ refuse unqualified E24 pdb (0.028584ms)
+✔ executing module identity ignores environment, cwd and candidate package (2.5225ms)
+✔ version, manifest and recorded runner must agree; absent and forged metadata refused (7.409459ms)
+✔ invalid module identity and package-lock mismatch fail closed in an isolated tool copy (6.79ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52903.506958

@@ -1,0 +1,17 @@
+✔ qualified historical context remains unchanged (0.93925ms)
+✔ qualified E24 context FREEPDB1 (0.068541ms)
+✔ qualified E24 context E24CLIPDB (0.0515ms)
+✔ refuse unqualified E24 method (0.170959ms)
+✔ refuse unqualified E24 build (0.046292ms)
+✔ refuse unqualified E24 workspace (0.039708ms)
+✔ refuse unqualified E24 application (0.050916ms)
+✔ refuse unqualified E24 pdb (0.036541ms)
+✔ native prepared policy refuses missing preparation before any database setup (0.599ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.917291

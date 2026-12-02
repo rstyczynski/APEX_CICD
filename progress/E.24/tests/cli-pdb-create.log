@@ -1,0 +1,19 @@
+whenever sqlerror exit failure
+create pluggable database E24CLIPDB admin user e24cli_admin identified by "[REDACTED unused generated password]" file_name_convert=('/opt/oracle/oradata/FREE/pdbseed/','/opt/oracle/oradata/FREE/E24CLIPDB/');
+alter pluggable database E24CLIPDB open;
+alter session set container=E24CLIPDB;
+alter user e24cli_admin account lock;
+exit
+
+
+Pluggable database created.
+
+
+Pluggable database altered.
+
+
+Session altered.
+
+
+User altered.
+

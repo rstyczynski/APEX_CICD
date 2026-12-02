@@ -1,0 +1,20 @@
+whenever sqlerror exit failure
+alter session set container=E24CLIPDB;
+create user E24_OWNER identified by "[REDACTED transient schema password]" default tablespace users quota unlimited on users;
+grant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to E24_OWNER;
+create user E24_TARGET identified by "[REDACTED transient schema password]" default tablespace users quota unlimited on users;
+grant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to E24_TARGET;
+begin apex_instance_admin.add_workspace(p_workspace_id=>8242400000000001,p_workspace=>'E24_TARGET_APP',p_primary_schema=>'E24_TARGET');end;
+/
+exit
+
+
+Session altered.
+
+create user E24_OWNER identified by "[REDACTED unused generated password]" default tablespace users quota unlimited on users
+*
+ERROR at line 1:
+ORA-00959: tablespace 'USERS' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00959/
+
+

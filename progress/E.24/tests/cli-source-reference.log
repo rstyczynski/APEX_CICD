@@ -1,0 +1,81 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set serveroutput on
+@src/database/e24_owner/tables/country_permissions.sql
+@src/database/e24_owner/tables/greeting_audit.sql
+@src/database/e24_owner/tables/greeting_requests.sql
+@src/database/e24_owner/tables/hello_entries.sql
+@src/database/e24_owner/package_specs/greeting_contract.sql
+@src/database/e24_owner/package_specs/hello_entry_api.sql
+@src/database/e24_owner/package_specs/secure_greetings.sql
+@src/database/e24_owner/package_bodies/greeting_contract.sql
+@src/database/e24_owner/package_bodies/hello_entry_api.sql
+@src/database/e24_owner/package_bodies/secure_greetings.sql
+@src/database/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql
+select name,line,text from user_errors order by name,sequence;
+declare n number; begin select count(*) into n from user_errors;if n<>0 then raise_application_error(-20001,'Independent committed-source reference did not compile');end if;end;
+/
+
+Output:
+
+Table E24_OWNER.COUNTRY_PERMISSIONS created.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.COUNTRY_PERMISSIONS altered.
+
+
+Table E24_OWNER.GREETING_AUDIT created.
+
+
+Table E24_OWNER.GREETING_AUDIT altered.
+
+
+Table E24_OWNER.GREETING_REQUESTS created.
+
+
+Table E24_OWNER.GREETING_REQUESTS altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES created.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Table E24_OWNER.HELLO_ENTRIES altered.
+
+
+Package E24_OWNER.GREETING_CONTRACT compiled
+
+
+Package E24_OWNER.HELLO_ENTRY_API compiled
+
+
+Package E24_OWNER.SECURE_GREETINGS compiled
+
+
+Package Body E24_OWNER.GREETING_CONTRACT compiled
+
+
+Package Body E24_OWNER.HELLO_ENTRY_API compiled
+
+
+Package Body E24_OWNER.SECURE_GREETINGS compiled
+
+
+Table E24_OWNER.GREETING_AUDIT altered.
+
+
+no rows selected
+
+PL/SQL procedure successfully completed.
+

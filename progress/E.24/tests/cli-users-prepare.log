@@ -1,0 +1,32 @@
+whenever sqlerror exit failure
+alter session set container=E24CLIPDB;
+create tablespace e24_cli_data datafile '/opt/oracle/oradata/FREE/E24CLIPDB/e24_cli_data01.dbf' size 128M autoextend on next 128M maxsize unlimited;
+create user E24_OWNER identified by "[REDACTED transient schema password]" default tablespace e24_cli_data quota unlimited on e24_cli_data;
+grant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to E24_OWNER;
+create user E24_TARGET identified by "[REDACTED transient schema password]" default tablespace e24_cli_data quota unlimited on e24_cli_data;
+grant create session,create table,create procedure,create view,create trigger,create synonym,create sequence to E24_TARGET;
+begin apex_instance_admin.add_workspace(p_workspace_id=>8242400000000001,p_workspace=>'E24_TARGET_APP',p_primary_schema=>'E24_TARGET');end;
+/
+exit
+
+
+Session altered.
+
+
+Tablespace created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+PL/SQL procedure successfully completed.
+

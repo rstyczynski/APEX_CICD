@@ -1,0 +1,16 @@
+✔ qualified historical context remains unchanged (0.945292ms)
+✔ qualified E24 context FREEPDB1 (0.081459ms)
+✔ qualified E24 context E24CLIPDB (0.040875ms)
+✔ refuse unqualified E24 method (0.173875ms)
+✔ refuse unqualified E24 build (0.052084ms)
+✔ refuse unqualified E24 workspace (0.036792ms)
+✔ refuse unqualified E24 application (0.0365ms)
+✔ refuse unqualified E24 pdb (0.028125ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.608916

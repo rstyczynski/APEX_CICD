@@ -1,0 +1,7 @@
+Attempt 1
+REJECT: Approved policy identity mismatch; Relevant input paths/modes/contents changed; rerun apxTest run --all; e6: Approved inventory reduced: E6_TEST.TEST_APX_PROCESS.EXECUTES_DEPLOYED_PROCESS
+Rerun: apxTest run --all --out <external-output-directory>
+Verifier exit 1
+Attempt 2
+ACCEPT: local developer feedback
+Verifier exit 0

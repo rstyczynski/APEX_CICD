@@ -1,0 +1,23 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project export -schemas E24_TARGET
+
+Output:
+The current connection E24_TARGET will be used for all operations
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+*** TABLES ***
+*** REF_CONSTRAINTS ***
+*** OBJECT_GRANTS ***
+*** APEX_APPLICATIONS ***
+Exporting Workspace E24_TARGET_APP - application 812103:E6 Secure Greeting Laboratory
+---------------------------------
+APEX_APPLICATION                1
+GRANT                         144
+PACKAGE_BODY                    3
+PACKAGE_SPEC                    3
+REF_CONSTRAINT                  1
+TABLE                           4
+---------------------------------
+Exported 156 objects
+Elapsed 6 sec

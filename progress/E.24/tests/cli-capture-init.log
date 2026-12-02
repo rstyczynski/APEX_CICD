@@ -1,0 +1,17 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project init -name e24capture -schemas E24_TARGET
+project config set -name apex.apexlang -value true
+
+Output:
+
+------------------------
+PROJECT DETAILS
+------------------------
+Project name:    e24capture 
+Schema(s):       E24_TARGET 
+Directory:       /private/tmp/e24-cli-capture 
+Connection name: e24-cli-target 
+Project root:     e24-cli-capture
+Your project has been successfully created
+Process completed successfully

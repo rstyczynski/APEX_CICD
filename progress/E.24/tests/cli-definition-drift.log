@@ -1,0 +1,8 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+alter table hello_entries add e24_unexpected_column number;
+
+Output:
+
+Table HELLO_ENTRIES altered.
+

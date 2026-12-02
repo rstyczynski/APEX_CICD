@@ -619,6 +619,7 @@ Status: Progress
 Mode: YOLO
 Test: unit, integration
 Regression: smoke, unit, integration
+Regression scope: apexlang
 
 By Product Owner direction on 2026-12-02, group PBI-097, PBI-098 and PBI-101 into one executable APEXlang qualification increment: establish native PROJECT processing, faithful application reconstruction and trustworthy representation-aware test evidence on one pinned compatible toolchain. This is the first of two practical Elaboration sprints; resolving native configuration, compiler/artifact behavior and source fidelity before the broader replay bounds the highest-risk dependency. The [qualification and reuse rationale](docs/apexlang-investigation.md#sprint-grouping-and-evidence-reuse) explains the grouping; [BACKLOG](BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline) retains all acceptance criteria. By subsequent explicit Product Owner direction on 2026-12-02, E.24 and E.25 use YOLO mode and this backlog/planning increment is authorized for commit and push. That planning publication did not activate execution or accept toolchain adoption. On 2026-12-02 the Product Owner explicitly authorized E.24 activation and end-to-end YOLO execution; E.25 remains Planned.
 
@@ -633,6 +634,8 @@ Backlog Items:
 * PBI-097. Qualify APEXlang sources in the existing native PROJECT pipeline
 * PBI-098. Verify APEXlang application capture and reconstruction fidelity
 * PBI-101. Validate APEXlang-aware test selection and evidence freshness
+
+Design reconciliation: verified existing prepared-target ABI and existing scoped verification permit the assigned PBI-101 qualification without broader PBI-093–095 features. The [accepted narrow-path specification](progress/E.24/sprint_E.24_design.md#accepted-narrow-prepared-source-qualification-and-complete-validation-scope) defines real apexlang domain checks, exact new/existing partitions and current native CLI/Oracle/authenticated PR evidence. The earlier scope blocker is withdrawn only for this existing-ABI compatibility path; the broader prerequisite disposition rule above is preserved.
 
 ## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
 

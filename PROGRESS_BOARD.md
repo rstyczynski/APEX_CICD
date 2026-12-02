@@ -97,7 +97,7 @@
 | Sprint E.24 | under_construction | PBI-097.1 | tested |
 | Sprint E.24 | under_construction | PBI-097.2 | under_construction |
 | Sprint E.24 | under_construction | PBI-101.1 | tested |
-| Sprint E.24 | under_construction | PBI-101.2 | under_design |
+| Sprint E.24 | under_construction | PBI-101.2 | under_construction |
 | Sprint E.25 | Planned | PBI-099 | Planned |
 | Sprint E.25 | Planned | PBI-100 | Planned |
 | Sprint E.25 | Planned | PBI-102 | Planned |

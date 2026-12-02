@@ -1,0 +1,10 @@
+probe	Publish native provenance	﻿2026-12-02T19:11:05.2232185Z ##[group]Run actions/attest@badbb428b0055a04f53d6ce00bda98cf1c04e56e
+probe	Publish native provenance	2026-12-02T19:11:05.2233077Z with:
+probe	Publish native provenance	2026-12-02T19:11:05.2233655Z   subject-path: /home/runner/work/_temp/probe.txt
+probe	Publish native provenance	2026-12-02T19:11:05.2234416Z   push-to-registry: false
+probe	Publish native provenance	2026-12-02T19:11:05.2235024Z   create-storage-record: true
+probe	Publish native provenance	2026-12-02T19:11:05.2235633Z   show-summary: true
+probe	Publish native provenance	2026-12-02T19:11:05.2240822Z   github-token: ***
+probe	Publish native provenance	2026-12-02T19:11:05.2241354Z ##[endgroup]
+probe	Publish native provenance	2026-12-02T19:11:05.5351517Z Attestation type: Build Provenance
+probe	Publish native provenance	2026-12-02T19:11:07.1548921Z ##[error]Error: Failed to persist attestation: Feature not available for user-owned private repositories. To enable this feature, please make this repository public. - https://docs.github.com/rest/repos/attestations#create-an-attestation
