@@ -652,6 +652,8 @@ New integration checks cover selected real user stories, native mixed-release co
 
 Reuse E.24's immutable fixture inputs, pinned tools and applicable observations, with ownership, reset and isolation checked before reusing a prepared environment. Cite E.24 executions for overlapping PBI-102 assertions only when they prove the exact story and remain applicable; run fresh full required validation for each new integrated/release candidate. PBI-100 extends the PBI-099 fixture with negative cases, and PBI-103 consumes both the replay and mixed-staging records without another positive replay. Historical classic evidence is a comparison baseline, never a new candidate pass; record missing measurements and changed versions, hosts and workloads. Fresh classic work is limited to the requested mixed-staging contribution or an evidenced affected compatibility gap. Do not replace the same-application mixed-staging proof with two applications or common-format staging, and do not build a custom PROJECT replacement. By explicit Product Owner direction, the sprint remains Planned in YOLO mode with no production-readiness or Lifecycle Architecture acceptance implied.
 
+By Product Owner direction, E.25 will fix [BUG-1](BUGS.md#bug-1--platform-cleanup-failure-can-leave-pr-testing-green) before relying on the reused PR verifier. Hosted integration validation must show that a cleanup failure preserves the passing test report and publishes `Testing: failure`, and that a fresh run with successful cleanup publishes `Testing: success`.
+
 Backlog Items:
 
 * PBI-099. Assemble classic and APEXlang staging in one native release

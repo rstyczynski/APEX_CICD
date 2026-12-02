@@ -554,3 +554,28 @@ Do not add a competing pipeline scheduler, cached acceptance authority or
 custom substitute for GitHub Actions/SQLcl PROJECT. The local
 [validation adapter](../.agents/skills/rup-strikes-back/references/validation-design.md)
 applies this refinement without changing the canonical submodule.
+
+## P16. Register defects discovered after sprint closure
+
+When the Product Owner asks to register a defect against a named sprint with
+`Status: Done` in `PLAN.md`, use the root [bug register](../BUGS.md).
+This supplements the canonical [bug report procedure](../RUPStrikesBack/.claude/commands/bug.md),
+which selects an active sprint for defects found during execution.
+
+Assign the next unused `BUG-<N>` in the root register and link to the affected
+sprint in `PLAN.md`. Keep one entry per defect and link to its supporting evidence.
+Use the canonical
+[bug entry template](../RUPStrikesBack/rules/generic/bug_policy.md#bug-entry-template).
+Record the discovery date, affected PBI or workflow, severity, symptom, cause
+and evidence. Distinguish an observed failure from a finding based on source
+inspection. Use `open` for an unresolved defect and record the pending fix and
+the check that would establish resolution.
+
+Post-closure registration leaves the sprint and its recorded acceptance decision
+intact. The Product Owner may assign an open bug directly to a named planned
+sprint. Use the sprint procedure to link the bug and its verification outcome in
+that sprint's `PLAN.md` context, and record the linked fix sprint in `BUGS.md`
+alongside the originating sprint. Track the defect and its resolution evidence
+in `BUGS.md`. This assignment creates no PBI or progress-board row and does not
+activate the sprint. Use the backlog procedure if the Product Owner separately
+requests promotion to a PBI.
