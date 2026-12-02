@@ -28,7 +28,7 @@ The prototype runs on one Podman host using supported Oracle automation interfac
 
 ## Sprint E.22 — traceable, shorter validation
 
-Functional verification passes. Final gallery browser/navigation verification and sprint closure remain pending supported display/browser access; the [remaining-work audit](progress/E.22/sprint_E.22_remaining_work.md) records the exact dependency.
+Sprint E.22 is complete. All selected gates, native qualification, demonstration, presentation and final offline gallery navigation pass. The [closure](progress/E.22/sprint_E.22_closure.md) records acceptance and scope limits; the [gallery verification](progress/E.22/tests/gallery-verification.md) resolves the earlier access blocker.
 
 The [complete walkthrough](progress/E.22/sprint_E.22_increment_demo.md) demonstrates executing apxTest version attribution, whole-manifest refusal before setup, actual two-version Oracle evidence and audited validation selection. The equal 43-case contract workload measured 78.442s versus 41.877s median across three paired runs, a 46.6% reduction from removing repeated cases. This does not claim a hosted/Oracle setup speedup. [Verification](progress/E.22/sprint_E.22_tests.md) owns current gate/native results and limits; [handover](progress/E.22/sprint_E.22_handover.md) owns review/closure state.
 

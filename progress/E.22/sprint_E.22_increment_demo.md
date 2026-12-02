@@ -106,3 +106,7 @@ Slides 20–23 explain verification, issues/recovery, completed/unfinished items
 24. Questions and next priorities.
 
 The deck borrows the dark background and Arial/Courier role assignments from the project's [E.21 handover reference](../E.21/sprint_E.21_increment_demo.pptx). It uses current E.22 facts and captures. The native editable chart embeds the measured medians rounded to three decimal places and a source note. Raw measurements retain their original precision.
+
+## Final gallery review and closure
+
+Open the [offline gallery](screenshots/index.html), choose a thumbnail, use Previous/Next and open Full resolution or the associated evidence record. Reload the local file after regenerating it. [Actual final verification](tests/gallery-verification.md) records the16-capture page and all32 navigation destinations, including a visibly repaired sticky-header overlap. Slide22 now reflects Done for both parents and all four sprint children. [Handover](sprint_E.22_handover.md) and [closure](sprint_E.22_closure.md) own delegated YOLO acceptance and lifecycle limits.

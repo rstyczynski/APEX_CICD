@@ -71,3 +71,7 @@ Local rejection contracts are distinct from real Oracle results. This sprint doe
 [Later repository-HEAD reproduction](test_run_A3_upgrade_later_head_20261201_234314.log) passes30 real assertions after the dedicated repository advances to its README-only successor380dc1c. The tested comparison candidate remains immutably b9aa266.
 
 Counter clarification: raw benchmark processSetups counts top-level node --test invocations only. Node test workers and child CLI processes are excluded from that counter. Actual fixture-directory observation and case/time measurements are unchanged. Earlier conversation wording is preserved and corrected explicitly rather than rewritten.
+
+## Final offline gallery verification
+
+[Native Chrome verification](tests/gallery-verification.md) passes actual render/navigation, full-resolution/evidence opening, repaired anchor readability and28 final transitions across14 real captures. This closes the user-required H1/H2 boundary; source/native functional tests retain their original qualified candidate. No headless alternative was used.

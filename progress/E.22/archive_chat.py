@@ -59,8 +59,10 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ # Unrelated document titles/customer/personal folder labels surfaced in Office
+ # open dialogs are outside this sprint's evidence and explicitly redacted.
  for private_label in PRIVATE_LABELS:
-  s=re.sub(re.escape(private_label),"[REDACTED unrelated private metadata]",s,flags=re.I)
+  s=s.replace(private_label,'[REDACTED unrelated private document/folder metadata]')
  s=re.sub(r'([?&]sig=)[A-Za-z0-9%_+/.=-]+',r'\1[REDACTED signed artifact signature]',s)
  return re.sub(r'(?i)gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}', '[REDACTED credential]',s)
 
@@ -198,7 +200,7 @@ def main():
  source=ROOT/(BASE+'.jsonl');source.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in retained))
  method=('Supported native thread/read snapshot, with '+', '.join(str(v)+' '+k for k,v in api_counts.items())+' accessible non-reasoning items, plus supplemental native persisted records for original tool arguments/results and initial project-instructions context.' if api is not None else 'Native thread/read unavailable: '+str(api_error)+'. Supplemental persisted-record fallback only.')
  message_range=(f'Conversation messages 1–{len(turns)}, user messages 1–{sum(t[2]=="User" for t in turns)}, assistant messages 1–{sum(t[2]=="Assistant" for t in turns)}; message timestamps {turns[0][1] if turns else "unavailable"} through {turns[-1][1] if turns else "unavailable"}. Upstream tool-output truncation notices are retained as received; omitted tool text is not reconstructed.')
- coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use actual message text and available persisted timestamps, cross-checked against the API. Native UI question cards found only in the API are associated with their exact tool call and explicitly have no invented message timestamp. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete. {message_range}'
+ coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use actual message text and available persisted timestamps, cross-checked against the API. Native UI question cards found only in the API are associated with their exact tool call and explicitly have no invented message timestamp. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens and unrelated private Office document/folder metadata are explicitly redacted. This archive is not claimed complete. {message_range}'
  coverage+=' Reviewed accessible sprint tool images are linked as separate local assets ('+str(len(list(MEDIA.glob('*'))) if MEDIA.exists() else 0)+' unique files); unreviewed/private or inaccessible media is explicitly omitted. This does not restore images absent from the source history.'
  api_nav=(f' · <a href="{BASE}-api.json">Native history API source</a>' if api is not None else '')
  nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a>{api_nav}</nav>'

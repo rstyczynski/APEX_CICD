@@ -1,0 +1,17 @@
+# Actual offline gallery verification — 2026-12-02
+
+Requirement: the Product Owner's [gallery instruction](../chat/20261202T001549186592Z_01a233db-518b-7792-a77e-86e62bdfaac5.md#screenshot-gallery), tracked as H1/H2 in the [checklist](../sprint_E.22_checklist.md). Native Chrome access recovered on this continuation. No headless alternative or silence-based permission was used.
+
+The developer opened the actual checkout gallery, inspected its rendered overview, clicked its first thumbnail and observed capture-1 in the browser address. Next reached capture-2; Previous returned to capture-1. Full resolution opened the actual 2924×1450 source PNG. Back returned to the gallery. The eighth thumbnail reached capture-8, and its evidence link opened the actual retained native-run.json; Chrome Pretty print displayed success, the qualified candidate and completed qualify job. Captures09–13 record these observed states. The native receipt is a retained record, not a new workflow execution.
+
+The first anchor jump exposed a real defect: sticky navigation covered the section heading. Capture10 preserves that failure. The gallery generator now gives anchors scroll padding/margin. Corrected final-page visual/navigation recheck follows below before handover. Browser canvas captures include blank surplus pixels outside the app; originals are preserved and gallery copies crop to the observed1462×950 application bounds. Each cropped image is inspected at its intended display size, without rewriting content.
+
+## Final repaired page
+
+PASS: capture14 shows the heading and navigation clearly below the sticky bar. All six new cropped captures09–14 were inspected individually at1462×950; overview thumbnails serve navigation and full-resolution links retain readable details. Final gallery contains14 actual captures. After explicitly reloading the generated local file, the developer clicked every Next destination from capture1 through capture14 to overview, then every Previous destination from capture14 through capture1 to overview. Every resulting browser URL was checked through its fresh accessibility state. All28 final transitions pass. The first attempted extended loop stopped at the old thirteen-item browser document; a real reload exposed capture14 and the complete repeat passed. This is documented refresh behavior after changing a local file, not a waived test.
+
+The full-resolution and linked evidence checks above pass. Static validation checks every final image/evidence path and anchor separately. This establishes actual offline render/navigation and observed readability, while native/functional receipts remain the authority for product behavior. The prior browser-access blocker is resolved. No prepared Playwright script was executed and no alternate-method approval was needed.
+
+## Final sixteen-capture delivery
+
+Added the actual PowerPoint Done slide and embedded Excel source-data captures15/16, inspected their application content and gallery framing, rebuilt the gallery and explicitly reloaded it. Repeated every Next and every Previous transition on the final sixteen-capture page: all32 fresh observed browser destinations pass, including the final overview return. The prior fourteen-capture results above are an earlier verified increment, not the final denominator. [Native presentation inspection](presentation-final.md) records the source cells and no-edit behavior. Static validation checks all final assets/evidence links. Final gallery rendering/navigation is accepted with no remaining blocker.

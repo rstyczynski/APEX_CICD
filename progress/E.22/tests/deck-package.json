@@ -7,7 +7,7 @@
     41.877
   ],
   "sourceNoteVerified": true,
-  "pptxSha256": "cc15a0a99782e9f96322d72d0faf1787c06c47164db30bc4545da43f28c8d6a7",
-  "statusMatchesOpenHandover": true,
-  "nativePowerPointApplicationTest": "unavailable cgWindowNotFound"
+  "pptxSha256": "b087fadd3f5bed8afd39348fa0b06023d8a70af79e8c0b2a6d2d09307cf6e828",
+  "statusMatchesClosedHandover": true,
+  "nativePowerPointApplicationTest": "PASS actual delivered deck opened; Done slide and native chart inspected; embedded Excel cells and source note match; no value edits or Office save"
 }

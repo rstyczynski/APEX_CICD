@@ -573,7 +573,7 @@ Reclosed at 2026-12-01T22:40:53.225098+00:00 after direct final-source verificat
 
 ## Sprint E.22 - Validate efficient, traceable sprint testing
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: unit, integration
 Regression: smoke, unit, integration
@@ -591,3 +591,5 @@ Backlog Items:
 
 * PBI-090. Record the apxTest version in test evidence
 * PBI-092. Shorten sprint validation while preserving required coverage
+
+Closed on 2026-12-02 after all selected gates, verified PBI-090/PBI-092 outcomes, restored actual gallery navigation and delegated YOLO handover/documentation acceptance. [Closure](progress/E.22/sprint_E.22_closure.md) records evidence and preserved lifecycle boundaries.

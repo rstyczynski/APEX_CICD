@@ -6,5 +6,69 @@
     "GitHub shows Success for run46767609854 and exact candidate b9aa266 after14m6s. Native receipts independently verify assertions, retained rows and cleanup. Two upstream action deprecation notices remain visible in the original window.",
     "T5/H2",
     "../tests/native-run.json"
+  ],
+  [
+    "09-gallery-overview.png",
+    "Gallery verification and recovery",
+    "Opened restored offline gallery",
+    "Native Chrome renders the actual local thumbnail overview after browser access recovered.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "10-gallery-thumbnail-target.png",
+    "Gallery verification and recovery",
+    "Followed a gallery thumbnail before repair",
+    "The thumbnail opens capture1, but sticky navigation obscures its heading. This observed layout defect is repaired and rechecked in capture14.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "11-gallery-full-resolution.png",
+    "Gallery verification and recovery",
+    "Followed Full resolution",
+    "Chrome opens the actual full-resolution PNG after Next and Previous return to capture1.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "12-gallery-linked-native-evidence.png",
+    "Gallery verification and recovery",
+    "Opened linked native evidence",
+    "The gallery evidence link opens the actual retained native-run.json. This initial raw view is made readable with Pretty print in capture13.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "13-gallery-readable-linked-evidence.png",
+    "Gallery verification and recovery",
+    "Enabled readable linked evidence",
+    "Chrome Pretty print visibly shows success, the qualified candidate and completed qualify job. This is retained-receipt inspection.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "14-gallery-corrected-anchor.png",
+    "Gallery verification and recovery",
+    "Rechecked repaired anchor heading",
+    "After scroll padding/margin repair, the actual capture1 heading and Previous/Next/Full resolution controls remain visible below sticky navigation.",
+    "H1/H2",
+    "../tests/gallery-verification.md"
+  ],
+  [
+    "15-powerpoint-final-status.png",
+    "Native presentation verification",
+    "Inspected final lifecycle slide in PowerPoint",
+    "The actual final local deck opens without a repair prompt and slide22 visibly shows Done for both parents and all four sprint children.",
+    "H1",
+    "../tests/presentation-final.md"
+  ],
+  [
+    "16-embedded-chart-data.png",
+    "Native presentation verification",
+    "Opened editable embedded chart data",
+    "PowerPoint Edit Data in Excel opens the embedded worksheet. B2=78.442, B3=41.877 and merged A5 contains the original receipt source note. Locale uses comma decimal display. No values were edited.",
+    "H1",
+    "../tests/presentation-final.md"
   ]
 ]

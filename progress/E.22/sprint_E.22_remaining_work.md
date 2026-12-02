@@ -1,4 +1,13 @@
-# E.22 unfinished-requirement audit
+# E.22 requirement and former-blocker audit
+
+## Current disposition
+
+No assigned requirement remains open. Native Chrome access recovered on the 04:09 UTC continuation. The developer verified actual offline gallery rendering, thumbnail/full-resolution/evidence links and all32 final Next/Previous transitions across16 captures. A sticky-header overlap was observed, repaired and rechecked. [Actual verification](tests/gallery-verification.md) and captures09–14 establish the result. The prepared headless alternative was never run and its unanswered authorization is no longer needed. [Closure](sprint_E.22_closure.md) records the final lifecycle decision.
+
+## Historical blocker audit
+
+The following chronological record describes earlier attempts and their then-current lifecycle states. It is superseded by the verified recovery above, preserved without presenting those failures as current blockers.
+
 
 ## Verified independent work
 

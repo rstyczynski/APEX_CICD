@@ -62,5 +62,69 @@
     "observed": "GitHub shows Success for run46767609854 and exact candidate b9aa266 after14m6s. Native receipts independently verify assertions, retained rows and cleanup. Two upstream action deprecation notices remain visible in the original window.",
     "requirement": "T5/H2",
     "evidence": "../tests/native-run.json"
+  },
+  {
+    "image": "09-gallery-overview.png",
+    "group": "Gallery verification and recovery",
+    "action": "Opened restored offline gallery",
+    "observed": "Native Chrome renders the actual local thumbnail overview after browser access recovered.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "10-gallery-thumbnail-target.png",
+    "group": "Gallery verification and recovery",
+    "action": "Followed a gallery thumbnail before repair",
+    "observed": "The thumbnail opens capture1, but sticky navigation obscures its heading. This observed layout defect is repaired and rechecked in capture14.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "11-gallery-full-resolution.png",
+    "group": "Gallery verification and recovery",
+    "action": "Followed Full resolution",
+    "observed": "Chrome opens the actual full-resolution PNG after Next and Previous return to capture1.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "12-gallery-linked-native-evidence.png",
+    "group": "Gallery verification and recovery",
+    "action": "Opened linked native evidence",
+    "observed": "The gallery evidence link opens the actual retained native-run.json. This initial raw view is made readable with Pretty print in capture13.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "13-gallery-readable-linked-evidence.png",
+    "group": "Gallery verification and recovery",
+    "action": "Enabled readable linked evidence",
+    "observed": "Chrome Pretty print visibly shows success, the qualified candidate and completed qualify job. This is retained-receipt inspection.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "14-gallery-corrected-anchor.png",
+    "group": "Gallery verification and recovery",
+    "action": "Rechecked repaired anchor heading",
+    "observed": "After scroll padding/margin repair, the actual capture1 heading and Previous/Next/Full resolution controls remain visible below sticky navigation.",
+    "requirement": "H1/H2",
+    "evidence": "../tests/gallery-verification.md"
+  },
+  {
+    "image": "15-powerpoint-final-status.png",
+    "group": "Native presentation verification",
+    "action": "Inspected final lifecycle slide in PowerPoint",
+    "observed": "The actual final local deck opens without a repair prompt and slide22 visibly shows Done for both parents and all four sprint children.",
+    "requirement": "H1",
+    "evidence": "../tests/presentation-final.md"
+  },
+  {
+    "image": "16-embedded-chart-data.png",
+    "group": "Native presentation verification",
+    "action": "Opened editable embedded chart data",
+    "observed": "PowerPoint Edit Data in Excel opens the embedded worksheet. B2=78.442, B3=41.877 and merged A5 contains the original receipt source note. Locale uses comma decimal display. No values were edited.",
+    "requirement": "H1",
+    "evidence": "../tests/presentation-final.md"
   }
 ]
