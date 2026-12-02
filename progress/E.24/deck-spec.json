@@ -11,7 +11,7 @@
   },
   {
     "title": "Qualify representation and trustworthy behavior",
-    "body": "PBI-097: native PROJECT capture through deployment, with attributable artifacts.\nPBI-098: application fidelity, mappings, assets and source mutations.\nPBI-101: source-aware suite selection, freshness and actual CLI/PR propagation.\nOne isolated toolchain/application shares observations across criteria.\nThis checkpoint leaves PBI-101 and overall sprint gates unfinished."
+    "body": "PBI-097: native PROJECT capture through deployment, with attributable artifacts.\nPBI-098: application fidelity, mappings, assets and source mutations.\nPBI-101: source-aware suite selection, freshness and actual CLI/PR propagation.\nOne isolated toolchain/application shares observations across criteria.\nThis checkpoint leaves PBI-101 real execution and overall gates unfinished."
   },
   {
     "title": "Native components retain delivery ownership",
@@ -42,9 +42,9 @@
     "body": "43 archive files equal the frozen Git dist tree, byte for byte.\nThe ZIP contains .apx definitions, MMD, binary assets and changesets.\nIts native runApexScript invokes apex import during deployment.\nTarget-time compiler input is explicit; no precompiled-classic substitute.\nPrivate target mapping selects E24_TARGET_APP / E24_TARGET / 812103.\nThe provenance receipt records every member and hash."
   },
   {
-    "title": "Check the narrow native refusal guard",
-    "body": "Six contracts pass, including the observed APX partial-export boundary.\nOne new refusal contract was red before the supporting fix.\nLocal helper and Actions call the same reused output guard.\nThese contracts validate diagnostic handling, not Oracle behavior.",
-    "code": "node --test sprint-work/E.24/support/checks.test.cjs"
+    "title": "Check native output and selection contracts",
+    "body": "Six output-guard contracts and eight native-input contracts pass.\nActual captured APX bytes exercise the unchanged E.22 shared verifier.\nRelevant mutations select e5/e6 and reject stale local contract feedback.\nREADME-only preserves permitted local reuse; enforced synthetic evidence fails.\nThese are unit contracts; real CLI/Oracle/authenticated PR work remains open.",
+    "code": "bash tests/run.sh --unit --new-only \\\n  progress/E.24/new_tests.manifest"
   },
   {
     "title": "Follow add, edit, rename and deletion",
@@ -137,14 +137,19 @@
   },
   {
     "title": "Assigned items and scoped supporting increments",
-    "body": "PBI-097: under construction; native lifecycle evidence and current-run review.\nPBI-097.1: tested; six output contracts, shared use and syntax verified.\nPBI-097.2: local/hosted native toolchain qualification, final review pending.\nPBI-098: under construction; actual fidelity/runtime evidence, final gates pending.\nPBI-101: under design; exported-source/reuse prerequisite disposition pending.\nNo assigned parent or sprint is declared Done by this checkpoint."
+    "body": "PBI-097 / PBI-098: under construction; native evidence, final parent gates pending.\nPBI-097.1: tested; six output contracts, shared use and syntax verified.\nPBI-097.2: under construction; native qualification, parent review pending.\nPBI-101: under construction; independent contract coverage added on retry.\nPBI-101.1: tested; eight native-input selection/freshness unit contracts.\nPBI-101.2: under design; real CLI/PR Oracle propagation needs scope decision.\nNo assigned parent or sprint is declared Done by this checkpoint."
   },
   {
     "title": "The missing prerequisite needs the PLAN decision",
-    "body": "Existing E.22 src mapping still executes production fixture SQL by default.\nPrepared-native adapter truthfully refuses the new build as unqualified.\nFixture fallback, false old-build metadata and mocked attestations cannot pass.\nMinimum exported-source/reuse extension is a scope decision explicitly in PLAN.\nPending question does not assign entire Proposed PBI-093\u2013095.\nSelection mutations and real failing/corrected CLI/PR propagation remain open."
+    "body": "Existing E.22 src mapping still executes production fixture SQL by default.\nPrepared-native adapter truthfully refuses the new build as unqualified.\nFixture fallback, false old-build metadata and mocked attestations cannot pass.\nMinimum exported-source/reuse extension is a scope decision explicitly in PLAN.\nPending question does not assign entire Proposed PBI-093\u2013095.\nEight native-input contracts pass; real CLI/PR Oracle propagation remains open."
   },
   {
     "title": "Next decision and completion conditions",
     "body": "Decide the narrow prerequisite scope, then finish PBI-101 on the shared verifier.\nReconcile P15 exact gates; run fresh affected unit/integration/regression checks.\nComplete final audit, acceptance and truthful lifecycle closure only after evidence.\nKeep E.25 Planned and production toolchain adoption separate.\nInspect the walkthrough, actual gallery, source receipts and chat archive.\nQuestions: what minimum prerequisite is authorized?"
+  },
+  {
+    "title": "Questions and next decision",
+    "kind": "divider",
+    "body": "Review the completed native and local contract evidence\nDecide the minimum execution-adapter prerequisite\nComplete real CLI/PR outcomes and full gates before closure"
   }
 ]

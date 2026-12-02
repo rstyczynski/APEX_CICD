@@ -1,0 +1,9 @@
+page 10 (
+    name: Fidelity addition
+    alias: FIDELITY-ADDITION
+    title: Fidelity addition
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+)

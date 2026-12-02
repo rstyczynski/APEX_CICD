@@ -37,7 +37,7 @@
   },
   {
     "slide": 10,
-    "title": "Check the narrow native refusal guard"
+    "title": "Check native output and selection contracts"
   },
   {
     "slide": 11,
@@ -130,5 +130,9 @@
   {
     "slide": 33,
     "title": "Next decision and completion conditions"
+  },
+  {
+    "slide": 34,
+    "title": "Questions and next decision"
   }
 ]

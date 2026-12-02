@@ -1,0 +1,68 @@
+app E24-QUALIFY (
+    name: E6 Secure Greeting Laboratory
+    version: 1.0.0
+    logo {
+        type: text
+        text: E6 Secure Greeting Laboratory
+    }
+    navigation {
+        homeUrl: {
+            page: 1
+        }
+        loginUrl: {
+            page: LOGIN
+        }
+    }
+    navigationMenu {
+        listTemplate: @/side-navigation-menu
+        templateOptions: [
+            #DEFAULT#
+            t-TreeNav--styleA
+            js-navCollapsed--hidden
+        ]
+        list: @navigation-menu
+    }
+    navigationBar {
+        list: @navigation-bar
+        listTemplate: @/navigation-bar
+        templateOptions: #DEFAULT#
+    }
+    userInterface {
+        currentTheme: @universal-theme
+        globalPage: 0
+        addBuiltWithApexToFooter: false
+    }
+    appFormatMasks {
+        date: DS
+        timestamp: DS
+        timestampTimeZone: DS
+    }
+    authentication {
+        scheme: @oracle-apex-accounts
+        publicUser: APEX_PUBLIC_USER
+    }
+    security {
+        allowBotAccess: true
+    }
+    databaseSession {
+        initPlsqlCode: begin if upper(apex_application.g_user) = 'INIT_FAIL' then raise_application_error(-20450,'E6 initialization failed'); end if; end;
+    }
+    runtime {
+        allowFeedback: true
+        compatibilityMode: 24.2
+    }
+    availability {
+        status: available
+    }
+    advanced {
+        modernizeApp: true
+    }
+
+    substitution APP_NAME (
+        value {
+            staticValue: E6 Secure Greeting Laboratory
+        }
+    )
+
+)
+

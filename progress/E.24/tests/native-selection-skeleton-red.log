@@ -1,0 +1,27 @@
+✖ native-format contract specification (0.463625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.205083
+
+✖ failing tests:
+
+test at sprint-work/E.24/qualification/native-selection.test.cjs:1:78
+✖ native-format contract specification (0.463625ms)
+  AssertionError [ERR_ASSERTION]: TODO implement eight specified contract cases
+      at TestContext.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24/qualification/native-selection.test.cjs:1:133)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }

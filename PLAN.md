@@ -626,6 +626,8 @@ New unit checks target changed source-to-suite mapping and evidence-freshness ru
 
 Reuse the actual E.21/E.22 verifier and test assets and historical classic records; verify their executable state first, especially PBI-101's interfaces to PBI-093 through PBI-095, whose Proposed status is not implementation evidence. Missing broader prerequisite behavior is an explicit dependency for a Product Owner disposition, not implicit assignment of those PBIs or permission to weaken PBI-101. Share the selected fixture, qualified tool pins and nonsecret preparation specification with E.25. Map executions to each assigned criterion so one qualifying native lifecycle or Oracle run can support multiple assertions without duplicate execution; changed candidates still require their fresh affected gates. A native technology mismatch is recorded under the existing policy before dependent work or substitution.
 
+The retry design separates independently executable native-format selection/freshness contracts from the missing execution-adapter prerequisite. Test and Regression levels remain unchanged; the design specifies the exact local contract subset and preserves all pending full-sprint integration/authenticated criteria. This adds no broader PBI assignment or completion.
+
 Backlog Items:
 
 * PBI-097. Qualify APEXlang sources in the existing native PROJECT pipeline

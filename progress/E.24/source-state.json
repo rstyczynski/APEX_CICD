@@ -7,5 +7,8 @@
   "historicalComparator": "progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay",
   "status": "Native qualification observations; PBI-101 and overall gates pending",
   "rootValidationSnapshot": "progress/E.24/validation-source/provenance.json",
-  "rootValidationSnapshotScope": "Three exact native guard/test/workflow inputs; full native lifecycle requires the independent companion clone"
+  "rootValidationSnapshotScope": "Exact native guard/test/workflow plus representation-contract source/fixtures; native workflow/src/dist unchanged from a81d0d8",
+  "companionHead": "0d8de26b3c9c64aa37953b98185394bbb3312f24",
+  "nativeControllerCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "selectionContractCommit": "cfa8db0009054a986032379379b7b8ac8648a3b7"
 }

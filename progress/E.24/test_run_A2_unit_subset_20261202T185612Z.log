@@ -1,0 +1,36 @@
+Independent native-output + selection contracts only; not full sprint A2/A3 completion.
+RUN unit:test_apexlang.sh:test_apexlang_output_contracts
+✔ tool requires log and matching native metadata (2.229667ms)
+✔ output rejects error signatures and empty/missing files (4.123042ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (1.990667ms)
+✔ candidate binds open PR and valid source identities (2.833417ms)
+✔ trusted review binds exact sole candidate file and decision (3.709666ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.346125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.141792
+PASS test_apexlang_output_contracts
+RUN unit:test_apexlang.sh:test_apexlang_selection_contracts
+✔ native embedded page code edit selects both suites and rejects prior feedback (1713.205708ms)
+✔ native actual captured page addition selects both suites and rejects prior feedback (1523.983542ms)
+✔ native page deletion selects both suites and rejects prior feedback (1406.81475ms)
+✔ native page rename selects both suites and rejects prior feedback (1349.223375ms)
+✔ native shared application definition edit selects both suites and rejects prior feedback (1415.563083ms)
+✔ native binary asset byte edit selects both suites and rejects prior feedback (1334.613916ms)
+✔ native MMD metadata edit selects both suites and rejects prior feedback (1313.181292ms)
+✔ unrelated README commit preserves permitted local reuse, never authenticated acceptance (1318.993ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11443.136833
+PASS test_apexlang_selection_contracts
+Tests: 2; failed: 0

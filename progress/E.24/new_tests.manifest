@@ -1,2 +1,3 @@
-# Implemented native-output increment; PBI-101 selection/CLI/PR specifications remain pending.
+# Native-output and independent native-format unit increments only; full PBI-101 integration remains pending.
 unit:test_apexlang.sh:test_apexlang_output_contracts
+unit:test_apexlang.sh:test_apexlang_selection_contracts

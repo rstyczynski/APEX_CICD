@@ -1,6 +1,6 @@
 {
   "repository": "rstyczynski/APEX_CICD_E.24",
-  "sourceCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "sourceCommit": "cfa8db0009054a986032379379b7b8ac8648a3b7",
   "scope": "Selected exact validation-source snapshot, not another implementation/evidence authority",
   "files": [
     {
@@ -14,6 +14,38 @@
     {
       "path": ".github/workflows/native.yml",
       "sha256": "7230646619243657f1d9a499733ca0db17503599dae43e44f9f9459f2e08e8da"
+    },
+    {
+      "path": "qualification/native-selection.md",
+      "sha256": "2de32bb6af93f4a2cec4fd929f792cf0389cf40d8404ab8b7eeab3b7e7710521"
+    },
+    {
+      "path": "qualification/native-selection.test.cjs",
+      "sha256": "0f2b1ac2a31a2e646d0931f987cf3ed6557e76f542edb0b9dfbfa671ab3c68e5"
+    },
+    {
+      "path": "qualification/selection-inputs/application.apx",
+      "sha256": "1ebecd1afbbd394832afc93aacbc2f083a1fb9fe97ddf324585e0544498b41bc"
+    },
+    {
+      "path": "qualification/selection-inputs/asset.png",
+      "sha256": "a8b77e4f8523e2569bbc3db9a526d0179cd2fa91a7ad7d6112e18df182499fc8"
+    },
+    {
+      "path": "qualification/selection-inputs/metadata.json",
+      "sha256": "1e4d481e2b249e9579fb0e21ec7534b535573b7534e53ec8d8f7b204d841a101"
+    },
+    {
+      "path": "qualification/selection-inputs/new-page.apx",
+      "sha256": "f956c97edf9d051827df8caa1facda36b234300b65ae4e09373f7f3ebf309ec0"
+    },
+    {
+      "path": "qualification/selection-inputs/page.apx",
+      "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74"
+    },
+    {
+      "path": "qualification/selection-inputs/provenance.json",
+      "sha256": "690a1cba2bba9c5cd7d1d26883d53229d775171b8a37e720aaed056d199c2ec2"
     }
   ]
 }

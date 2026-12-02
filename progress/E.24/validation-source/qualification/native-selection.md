@@ -1,0 +1,5 @@
+# Native-format selection contracts
+
+These eight unit contracts call the existing E.22 core selection/snapshot/verify implementation over actual native captured bytes. Set APXTEST_CORE_ROOT to that unchanged existing verifier snapshot, with its installed dependencies. selection-inputs/provenance.json pins its modules/policy and every input. Invoke `node --test qualification/native-selection.test.cjs` from this companion checkout. The root progress checkout exposes the same exact test through tests/unit/test_apexlang.sh.
+
+Every source mutation selects e5/e6 conservatively through the existing shared src/ rule and rejects prior local contract feedback. README-only preserves permitted local verification. All test-generated JUnit/feedback is synthetic and temporary, explicitly rejected under authenticated enforcement. No Oracle invocation, native compilation, exported-source execution, new reuse interface or protected PR qualification is claimed. Native workflow/source/distribution are unchanged from qualified a81d0d8. The full PBI-101 execution-adapter scope decision remains pending in PLAN.

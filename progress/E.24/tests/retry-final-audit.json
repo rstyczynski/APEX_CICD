@@ -1,0 +1,12 @@
+{
+  "snapshot": "20261202T190103091598Z_01a237b5-7aee-7620-aaef-4d3908832167",
+  "actualMessageCount": 47,
+  "readableHTMLMatchesEveryStructuredMessage": true,
+  "markdownRoleCountMatches": true,
+  "priorFinalAndRetryPresent": true,
+  "internalStateExcluded": true,
+  "sensitiveValueScan": "pass",
+  "validationMirrorHashes": "pass",
+  "currentSprintTraceability": "pass",
+  "nativeProductInputsUnchanged": true
+}

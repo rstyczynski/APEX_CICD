@@ -306,6 +306,36 @@
       "pixelIdentity": "(1280, 720)f8574d8758190b246d05ed93bfc653ead97e8cf68fb68f28cf210dd95fa8b8d3",
       "review": "Actual deck/gallery image visually reviewed this execution; no browser chrome/session values",
       "source": "accessible reviewed tool-image result"
+    },
+    {
+      "sha256": "44490510f35cfdbfb95a2ccf2d8a89024b9d66745ba9e5d374d89d36c5c5a9a8",
+      "pixelIdentity": "(1280, 720)2a14564308c22c0339fa268db2852158988cd5908b99ee5c53363a6ddd6d323a",
+      "review": "Retry final deck image visually inspected; no private data",
+      "source": "slide-3.png"
+    },
+    {
+      "sha256": "23e817f36705cdf76c1c88163ce431b366d14ad026caa7dbf0d81374f4121b3d",
+      "pixelIdentity": "(1280, 720)4feaaa3061dc899bfd31fe48e332f6a320fd2f060e859cb84be350dd153d7b19",
+      "review": "Retry final deck image visually inspected; no private data",
+      "source": "slide-10.png"
+    },
+    {
+      "sha256": "f9283febe2cc40425e52207246a5a00b046d97602cc8b0b2363f46399189d9cd",
+      "pixelIdentity": "(1280, 720)2a2b3735a56a8e949a423828bbe114ea62f55ac3c3d80a8e5d17f28dabbecdd8",
+      "review": "Retry final deck image visually inspected; no private data",
+      "source": "slide-31.png"
+    },
+    {
+      "sha256": "d47c4661aa7b99bd3412e52a9a6a51dc59cbf945bef755d5f2c93dd66688fcae",
+      "pixelIdentity": "(1280, 720)2503f885be3c330b10a84df578cd2d0c62a2c6d68af8d0baa5441d9d90fbecb8",
+      "review": "Retry final deck image visually inspected; no private data",
+      "source": "slide-32.png"
+    },
+    {
+      "sha256": "38f61dd889a3cfab9d3a480325d89e22d053b15d987c69fd43afb9f4b486bdc1",
+      "pixelIdentity": "(1280, 720)f277b04bc7f98c7913291eab3aa5a3f98fd86f02321a528479588dbdacace6f4",
+      "review": "Retry final deck image visually inspected; no private data",
+      "source": "slide-34.png"
     }
   ]
 }

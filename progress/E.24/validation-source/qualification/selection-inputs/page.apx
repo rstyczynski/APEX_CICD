@@ -1,0 +1,134 @@
+page 1 (
+    name: Secure greetings
+    alias: HOME
+    title: Secure greetings
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+
+    region country-scoped-greeting-request (
+        name: Country-scoped greeting request
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/hero
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P1_COUNTRY (
+        type: textField
+        label {
+            label: Country code (PL or DE)
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @country-scoped-greeting-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 2
+        }
+        default {
+            type: static
+            staticValue: PL
+        }
+    )
+
+    pageItem P1_REQUEST_KEY (
+        type: textField
+        label {
+            label: Request key
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @country-scoped-greeting-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 80
+        }
+    )
+
+    pageItem P1_TEXT (
+        type: textField
+        label {
+            label: Greeting text
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @country-scoped-greeting-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-floating
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 100
+        }
+        default {
+            type: static
+            staticValue: World
+        }
+    )
+
+    button submit-request (
+        buttonName: SUBMIT_REQUEST
+        label: Submit greeting
+        layout {
+            sequence: 10
+            region: @country-scoped-greeting-request
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process submit-country-greeting (
+        name: Submit country greeting
+        type: executeCode
+        source {
+            plsqlCode: begin secure_greetings.submit_request(:P1_REQUEST_KEY,:P1_COUNTRY,:P1_TEXT); end;
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Greeting request saved.
+        }
+        advanced {
+            executionMappingIdentifier: 13267472750254010
+        }
+        serverSideCondition {
+            type: request=Value
+            value: SUBMIT_REQUEST
+        }
+    )
+
+)
+

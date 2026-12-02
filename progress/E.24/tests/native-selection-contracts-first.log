@@ -1,0 +1,16 @@
+✔ native embedded page code edit selects both suites and rejects prior feedback (2550.124667ms)
+✔ native actual captured page addition selects both suites and rejects prior feedback (2237.284792ms)
+✔ native page deletion selects both suites and rejects prior feedback (2358.89125ms)
+✔ native page rename selects both suites and rejects prior feedback (2226.838458ms)
+✔ native shared application definition edit selects both suites and rejects prior feedback (2352.347709ms)
+✔ native binary asset byte edit selects both suites and rejects prior feedback (2240.034209ms)
+✔ native MMD metadata edit selects both suites and rejects prior feedback (2250.479791ms)
+✔ unrelated README commit preserves permitted local reuse, never authenticated acceptance (2099.385125ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18398.343625

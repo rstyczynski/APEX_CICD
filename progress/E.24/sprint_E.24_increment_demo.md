@@ -26,13 +26,13 @@ cat progress/E.24/tests/native-artifact-provenance.json
 
 Expected: actual source capture; native verification with zero errors/warnings; release 0.1.0; all 43 archive files equal frozen Git dist files. The archive has .apx, MMD, assets, native changesets and a runApexScript controller invoking apex import during deployment. It is not precompiled classic SQL. Inspect the native operations in execution order in the retained scripts capture-native.sql, stage-native.sql, verify-native.sql, release-native.sql, package-native.sql and deploy-native.sql. These are historical executed inputs, not commands to restage an already released tree. Workspace/schema/app/alias mappings are private deployment inputs, separate from source authority. R97-1/2.
 
-## 3. Check native refusal contracts — slide 10
+## 3. Check native output and selection contracts — slide 10
 
 ```bash
-node --test sprint-work/E.24/support/checks.test.cjs
+bash tests/run.sh --unit --new-only progress/E.24/new_tests.manifest
 ```
 
-Expected: six passing contracts including actual observed APEXlang refusal signatures. These synthetic output contracts check error handling; they do not execute Oracle. The original red/green logs are retained. R97-2 and supporting increment PBI-097.1.
+The root runner calls the exact mirrored companion guard suite and eight native-input contracts. The latter uses actual captured APX/page/MMD/icon bytes in disposable Git repositories and the unchanged E.22 verifier/policy, pinned by hashes. Seven relevant mutations select both e5/e6 and reject prior local synthetic feedback; README-only preserves permitted local acceptance. Every synthetic record is refused by authenticated enforcement. Temporary repositories/reports are cleaned per case. Expected: two passing runner entries, six guard and eight native-input tests; no Oracle or authenticated PR pass. Original red/green logs are retained. R97-2 / R101-1 partial; PBI-097.1 / PBI-101.1.
 
 ## 4. Inspect the fidelity mutations and restoration — slides 11–12
 
@@ -102,9 +102,9 @@ Read the failure slides alongside sprint_E.24_bugs.md. Installation exhausted VM
 
 Historical classic evidence comes from E.19 native lifecycle and E.22 application/source/test records, including the exact E.6 classic input captured there. The new stack uses SQLcl 26.3.2/APEX 26.2 versus historical 25.4.1/APEX 24.2, and hosted/local OS, architecture, Java builds and setup differ. The app snapshot/test fixture is shared where attributable. No controlled paired timing, review-effort or performance-benefit measurement exists; no causal speedup is claimed. E.25 comparison/replay remains separately planned. R97-2/R98-2.
 
-## 8. Assess unfinished work and next decision — slides 30–33
+## 8. Assess unfinished work and next decision — slides 30–34
 
-PBI-097 and PBI-098 have substantial observed native evidence, with final parent gates/status review pending. PBI-097.1 is tested and supplies six output contracts; PBI-097.2 covers native local/hosted qualification. PBI-101 remains under design: selection mutation, stale evidence, permitted unrelated reuse and real failing/corrected CLI/authenticated PR propagation are not implemented or verified. The PLAN explicitly requires Product Owner disposition for missing broader PBI-093–095 prerequisite behavior. The pending question asks for only the minimum prerequisite, not assignment of those entire PBIs. See remaining-work.md for exact interfaces, attempted probe, alternatives and required decision. Direct native tests, fixture fallback, simulated attestations and falsified older-build metadata cannot satisfy that criterion.
+PBI-097 and PBI-098 have substantial observed native evidence, with final parent gates/status review pending. PBI-097.1 is tested and supplies six output contracts; PBI-097.2 covers native local/hosted qualification. PBI-101 is under construction: eight native-input selection/freshness contracts are verified, including permitted unrelated local reuse and rejection of synthetic enforced evidence. Real exported-source Oracle execution/reuse and failing/corrected CLI/authenticated PR propagation remain unimplemented/unverified. The PLAN explicitly requires Product Owner disposition for missing broader PBI-093–095 prerequisite behavior. The pending question asks for only the minimum prerequisite, not assignment of those entire PBIs. See remaining-work.md for exact interfaces, attempted probe, alternatives and required decision. Direct native tests, fixture fallback, simulated attestations and falsified older-build metadata cannot satisfy that criterion.
 
 Full sprint A/B gates, P15 exact scope reconciliation, final audit, acceptance and closure remain pending. The [handover record](sprint_E.24_handover.md) identifies checks actually performed and unresolved work. Discuss the scoped prerequisite disposition, then finish PBI-101 with fresh affected gates. Keep lifecycle Progress until all accepted outcomes are verified; no closure is inferred from this demonstration.
 
@@ -128,7 +128,7 @@ Slide 8: Inspect capture through native release.
 
 Slide 9: Attribute every file in the native archive.
 
-Slide 10: Check the narrow native refusal guard.
+Slide 10: Check native output and selection contracts.
 
 Slide 11: Follow add, edit, rename and deletion.
 
@@ -175,3 +175,5 @@ Slide 31: Assigned items and scoped supporting increments.
 Slide 32: The missing prerequisite needs the PLAN decision.
 
 Slide 33: Next decision and completion conditions.
+
+Slide 34: Questions and next decision.
