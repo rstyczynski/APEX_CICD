@@ -41,3 +41,43 @@ Requirement/story: R99 / S1. [Execution/functional record](../tests/mixed-native
 
 [e25-07-builder-saved.png](e25-07-builder-saved.png) — Native Changes saved notification and edited title. Subsequent classic PROJECT capture and independent stage/verify retain this contribution.
 Requirement/story: R99 / S1. [Execution/functional record](../tests/mixed-classic-stage-verify.log).
+
+## 9. Replay login
+
+[e25-08-replay-login.png](e25-08-replay-login.png) — Actual new APEXlang archive has been deployed into the owned E25PDB and the user opens a fresh login.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 10. Reconstructed replay form
+
+[e25-09-replay-form.png](e25-09-replay-form.png) — Actual target shows Save E25 greeting after native import. New page title is independently checked in Oracle.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 11. Allowed request input
+
+[e25-10-replay-input.png](e25-10-replay-input.png) — E24_USER enters PL, E25-UI-01 and APEXlang replay before submitting.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 12. Allowed request saved
+
+[e25-11-replay-success.png](e25-11-replay-success.png) — Native application shows Greeting request saved. Separate Oracle assertion requires the exact request/audit pair.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 13. Duplicate request refused
+
+[e25-12-replay-duplicate.png](e25-12-replay-duplicate.png) — Repeating E25-UI-01 shows ORA-20403. Oracle requires exactly one pair.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 14. Denied-country input
+
+[e25-13-replay-denied-input.png](e25-13-replay-denied-input.png) — User changes country to DE and request to E25-UI-DENIED. The previous duplicate notification remains until submission.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 15. Country access refused
+
+[e25-14-replay-denied.png](e25-14-replay-denied.png) — Native page shows ORA-20402. Oracle separately requires absent denied request and audit.
+Requirement/story: S1/S2 / R102. [Execution/functional record](../tests/native-browser-assertions.log).
+
+## 16. Later readable denial recapture
+
+[e25-15-denied-readable.png](e25-15-denied-readable.png) — Later 90% browser framing of the same actual denied result makes the full ORA-20402 notification readable. Original capture 15 remains unchanged.
+Requirement/story: S2 / R102 / H1. [Execution/functional record](../tests/native-browser-assertions.log).

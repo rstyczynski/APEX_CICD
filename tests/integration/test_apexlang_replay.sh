@@ -10,3 +10,6 @@ test_replay_stories() {
 test_replay_handover() {
   node tests/apexlang_replay.cjs handover
 }
+test_replay_native_regression() {
+  node tests/apexlang_replay.cjs native
+}

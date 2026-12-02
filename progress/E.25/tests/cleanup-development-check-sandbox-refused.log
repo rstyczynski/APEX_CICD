@@ -1,0 +1,32 @@
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-rgcSN4'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+node:internal/assert/utils:146
+  throw error;
+  ^
+
+AssertionError [ERR_ASSERTION]: REJECT: Authenticity: gh failed (1): error creating Sigstore verifier: no valid Sigstore verifiers could be initialized
+
+Rerun: apxTest run --all --out <external-output-directory>
+
+
+1 !== 0
+
+    at /Users/rstyczynski/projects/APEX_CICD/tests/apexlang_replay.cjs:46:57
+    at withSource (/Users/rstyczynski/projects/APEX_CICD/tests/apexlang_replay.cjs:33:388)
+    at cleanup (/Users/rstyczynski/projects/APEX_CICD/tests/apexlang_replay.cjs:46:3)
+    at Object.<anonymous> (/Users/rstyczynski/projects/APEX_CICD/tests/apexlang_replay.cjs:74:52)
+    at Module._compile (node:internal/modules/cjs/loader:1944:14)
+    at Object..js (node:internal/modules/cjs/loader:2084:10)
+    at Module.load (node:internal/modules/cjs/loader:1666:32)
+    at Module._load (node:internal/modules/cjs/loader:1447:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:260:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.4.0

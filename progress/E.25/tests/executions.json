@@ -1,0 +1,17 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.25-verifier",
+  "pr": 1,
+  "controller": "5ec1dc60f830630f73bf911a3abd1d0506647fd5",
+  "candidate": "d74403d52029ce22dbb6e578d57ef03d624aaa13",
+  "head": "56a1a8911d783c196a12b2e4be0e45a13d5612f7",
+  "trust": "progress/E.25/tests/trust.json",
+  "fault": {
+    "run": "46970171898",
+    "directory": "tests/hosted-cleanup-failure"
+  },
+  "clean": {
+    "run": "46972369559",
+    "directory": "tests/hosted-cleanup-success"
+  },
+  "automaticPrRun": "46970178270"
+}

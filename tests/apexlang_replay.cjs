@@ -26,4 +26,49 @@ function mixed(){
   console.log('PASS independently staged native classic/APEXlang sources; same-app stale states; both combined-mode refusals and stale APX payload refusal; no coexistence/protection claim');
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
-if(mode==='mixed')mixed();else throw Error('Pending actual E.25 '+mode+' evidence implementation');
+const controller=path.join(root,'.local-apex/e25-approved-controller');
+function evidence(role){const m=read(file('tests/executions.json')),x=m[role],d=file(x.directory);return {m,x,d,e:read(path.join(d,'authenticated-evidence-'+x.run,'evidence.json')),native:path.join(d,'native-e24-'+x.run),report:path.join(d,'authenticated-evidence-'+x.run,'evidence.json')};}
+function verify(role,tmp,extra=[]){const q=evidence(role),args=[path.join(controller,'bin/apxTest.cjs'),'verify','--evidence',q.report,'--required','e5,e6','--enforce',...extra];return cp.spawnSync(process.execPath,args,{encoding:'utf8',timeout:120000,env:{...process.env,APXTEST_ROOT:tmp,APXTEST_POLICY_REPO:controller,APXTEST_POLICY_COMMIT:q.m.controller,APXTEST_EXPECTED_ORIGIN:JSON.stringify(q.e.origin),APXTEST_TRUST:path.join(root,q.m.trust)}});}
+function checkCounts(e){assert.equal(e.exitStatus,0);assert.equal(e.cleanup,true);assert.equal(e.databaseMatch,true);assert.equal(e.freshness,true);assert.deepEqual(e.results.e5.counts,{tests:6,failures:0,errors:0,disabled:0});assert.deepEqual(e.results.e6.counts,{tests:10,failures:0,errors:0,disabled:0});}
+function withSource(q,work){const t=fs.mkdtempSync(path.join(os.tmpdir(),'e25-native-'));try{exec('git',['clone','--no-checkout',path.join(q.native,'native-project.bundle'),t]);exec('git',['-C',t,'checkout','--detach',q.e.selection.candidate]);const ps=exec('git',['-C',t,'rev-list','--parents','-n','1','HEAD']).trim().split(' ');assert.deepEqual(ps.slice(1),[q.m.controller,q.m.head]);work(t);}finally{fs.rmSync(t,{recursive:true,force:true});}}
+function cleanup(){
+ for(const role of ['fault','clean']){const q=evidence(role);checkCounts(q.e);assert.equal(q.e.selection.candidate,q.m.candidate);assert.equal(q.e.policy.revision,q.m.controller);
+  const state=JSON.parse(exec('gh',['api',`repos/${q.m.repository}/actions/runs/${q.x.run}`]));assert.equal(state.conclusion,role==='fault'?'failure':'success');
+  const jobs=JSON.parse(exec('gh',['api',`repos/${q.m.repository}/actions/runs/${q.x.run}/jobs`])).jobs;
+  const oracle=jobs.find(j=>j.name==='Native PROJECT and actual CLI'),gate=jobs.find(j=>j.name==='Testing');assert(oracle&&gate);
+  assert.equal(oracle.steps.find(v=>v.name==='Remove private profiles and disposable database').conclusion,role==='fault'?'failure':'success');
+  assert.equal(gate.steps.find(v=>v.name==='Verify authenticated evidence with reusable action').conclusion,'success');
+  assert.equal(gate.steps.find(v=>v.name==='Require successful native execution and platform cleanup').conclusion,role==='fault'?'failure':'success');
+  assert.equal(gate.conclusion,role==='fault'?'failure':'success');
+  const statuses=JSON.parse(exec('gh',['api',`repos/${q.m.repository}/commits/${q.m.head}/statuses`]));assert(statuses.some(v=>v.context==='Testing'&&v.state===(role==='fault'?'failure':'success')&&v.target_url.endsWith('/'+q.x.run)));
+  assert.equal(fs.readFileSync(path.join(q.d,'raw-evidence-'+q.x.run,'evidence.json'),'utf8'),fs.readFileSync(q.report,'utf8'),'Passing raw report retained unchanged before cleanup');
+  assert.equal(fs.existsSync(path.join(q.native,'platform-cleanup-injected-failure.txt')),role==='fault');
+  withSource(q,t=>{const decision=verify(role,t);assert.equal(decision.status,0,decision.stdout+decision.stderr);assert.match(decision.stdout,/authenticated GitHub-hosted workflow evidence/);});
+  console.log('PASS actual '+role+' run '+q.x.run+': sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated');
+ }
+ assert.match(fs.readFileSync(file('tests/cleanup-failure-merge-refused.log'),'utf8'),/policy prohibits the merge/);
+}
+function stories(){
+ const q=evidence('clean');checkCounts(q.e);withSource(q,t=>{assert.equal(verify('clean',t).status,0);const page=path.join(t,'src/database/e24_owner/apex_apps/e24-qualify/pages/p00001-home.apx');fs.appendFileSync(page,'\n// relevant pending edit\n');const stale=verify('clean',t);assert.equal(stale.status,1,stale.stdout+stale.stderr);console.log('PASS current-candidate relevant source edit rejects genuine prior evidence');});
+ assert.match(fs.readFileSync(file('tests/native-browser-assertions.log'),'utf8'),/PASS exact allowed browser pair, no duplicate pair, no denied request\/audit, replay page identity/);
+ const story=fs.readFileSync(file('story-selection.md'),'utf8');for(const n of ['S1','S2','S3','S4','S5'])assert(story.includes('## '+n));for(const p of ['progress/E.5/tests/native-release.json','progress/E.6/tests/native-release.json','progress/E.21/tests/authenticated-release/evidence.json'])assert(read(file('tests/historical-sources.json')).some(v=>v.path===p&&v.sha256===hash(fs.readFileSync(path.join(root,p)))));
+ const ret=read(file('tests/retention-final.json'));assert.equal(ret.candidate,q.m.candidate);assert.equal(ret.exactRetainedRowsMatch,true);assert.equal(ret.browserPairPreserved,true);assert.deepEqual(ret.identity,['E24_TARGET','E25PDB']);assert.equal(ret.retainedRows.length,20);
+ console.log('PASS actual browser/database story, five nonduplicated selections and source-linked historical comparisons, actual new-candidate retained rows');
+}
+function native(){
+ const q=evidence('clean');withSource(q,t=>{const commit=fs.readFileSync(path.join(q.native,'native-project-commit.txt'),'utf8').trim();assert.equal(exec('git',['-C',t,'rev-parse',commit+'^']).trim(),q.m.candidate);assert.equal(exec('git',['-C',t,'diff','--name-only',q.m.candidate,commit,'--','src']).trim(),'');
+  const zip=path.join(q.native,'e24-cli-0.2.0.zip'),members=exec('unzip',['-Z1',zip]).trim().split('\n').filter(v=>!v.endsWith('/')).sort(),expected=exec('git',['-C',t,'ls-tree','-r','--name-only',commit,'--','dist']).trim().split('\n').map(v=>v.slice(5)).sort();assert.deepEqual(members,expected);
+  for(const name of members){const a=cp.execFileSync('unzip',['-p',zip,name]),b=cp.execFileSync('git',['-C',t,'show',commit+':dist/'+name]);assert.equal(hash(a),hash(b),name);}
+  const baseline=read(path.join(q.native,'source-baseline.json')),app=read(path.join(q.native,'apex-match.json'));assert.equal(baseline.source,q.m.candidate);assert.equal(app.source,q.m.candidate);assert.equal(app.allNativeFilesMatch,true);assert.equal(app.files.length,23);for(const r of Object.values(q.e.results)){assert.equal(r.definitionBefore,baseline.sha256);assert.equal(r.definitionAfter,baseline.sha256);assert.equal(r.expectedDefinition,baseline.sha256);assert.equal(r.archiveSha256,hash(fs.readFileSync(zip)));}
+  assert.equal(fs.readFileSync(path.join(q.native,'sqlcl-version.txt'),'utf8').trim(),'SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443');
+  const ret=read(file('tests/retention-final.json'));assert.equal(ret.archiveSha256,hash(fs.readFileSync(zip)));assert.equal(ret.definitionMatches,true);assert.equal(ret.actual,baseline.sha256);assert.equal(ret.exactRetainedRowsMatch,true);assert.equal(ret.browserPairPreserved,true);assert.equal(ret.nativeRepeat,true);
+  assert.match(fs.readFileSync(file('tests/replay-final-repeat.log'),'utf8'),/Run:\s+0/);assert.match(fs.readFileSync(path.join(q.native,'platform-cleanup.txt'),'utf8'),/removed/);
+  console.log('PASS '+members.length+' exact native archive members, candidate source, 23 captured app files, independent Oracle definitions, twenty retained pairs and safe zero-change repeat');
+ });
+}
+function handover(){
+ const comparison=fs.readFileSync(file('comparison.md'),'utf8');for(const word of ['Unknown','26.3.2.330.1443','25.4.1.022.0618','coexistence','sample'])assert(comparison.includes(word),word);
+ exec('python3',[file('check_links.py')]);const qa=read(file('tests/handover-qa.json'));assert.equal(qa.galleryRendered,true);assert.equal(qa.navigationExercised,true);assert.equal(qa.screenshotReadability,true);assert.equal(qa.walkthroughRehearsed,true);assert.equal(qa.allSlidesInspected,true);assert.equal(qa.presentationSha256,hash(fs.readFileSync(file('sprint_E.25_increment_demo.pptx'))));assert.equal(qa.archiveReadableVerified,true);
+ console.log('PASS source-linked comparison, rendered gallery/navigation, actual walkthrough rehearsal, full-slide readable review and paired archive integrity');
+}
+if(mode==='mixed')mixed();else if(mode==='cleanup')cleanup();else if(mode==='stories')stories();else if(mode==='native')native();else if(mode==='handover')handover();else throw Error('Unknown replay evidence mode');

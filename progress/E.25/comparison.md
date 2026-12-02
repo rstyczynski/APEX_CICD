@@ -1,0 +1,35 @@
+# APEXlang replay compared with historical classic evidence
+
+Recommendation: retain native PROJECT and one agreed application representation per accepted release. E.25's separately staged classic/APEXlang same-application fixture fails native combined verification under both global modes, so coexistence remains unqualified. Do not select mixed staging for delivery on this evidence. APEXlang supports a bounded source-driven replay and readable definition review on the qualified build; production toolchain adoption and broader product acceptance remain separate decisions. [Story selection](story-selection.md) owns exact original actor goals/exclusions, [mixed result](mixed-staging-result.md) owns the native limitation, and [requirements](requirements-evidence.md) owns acceptance. Current final clean-run/gate verification remains pending until linked in the test record.
+
+## Correctness and fidelity
+
+Historical [E.5](../E.5/sprint_E.5_tests.md) proves the classic modal form-to-package boundary, five native API cases and a 33-entry native package at source 0c9e98f21e7b176d4eee8d00ff7461febaf4ce23. [E.6](../E.6/sprint_E.6_tests.md) proves actual password/page permissions and transaction behavior at source 5390878d58e36054ba9cd3da88016e2243dfbd44, with a 20-entry native package and explicit context/country/duplicate checks. Neither original sprint claims target deployment of those packages. [E.21](../E.21/sprint_E.21_handover.md#release-review) supplies the later native release/upgrade/repeat and authenticated current-candidate reference with fifteen native cases and twenty retained rows/schema.
+
+E.25 uses the corrected E.24 synthetic fixture, changes the title/button/embedded process comment and runs the same shared verifier at version 0.3.0. Genuine hosted cleanup-fault run 46970171898 passes sixteen native cases (six e5, ten e6), matches all 23 captured application files and independent source definitions, while its workflow status correctly fails. A real owned E25PDB native upgrade imports the replay title/button. Actual browser PL success, duplicate ORA-20403 and denied DE ORA-20402 are backed by exact independent Oracle state checks. Twenty newly seeded request/audit pairs and the browser pair match exact expected keys/fields after the first upgrade. Final fresh clean-run, final archive repeat and ordered gates are linked from [tests](sprint_E.25_tests.md) when complete; earlier observations do not imply those later passes.
+
+Both representations can express the selected page/package and authenticated greeting goals. The workload differs: the E.5 modal CRUD form is not the E.25 request form, and full original Hello/World UI operations or every transaction interleaving are not replayed. APEXlang compilation is a source syntax check, not behavioral acceptance. Failed native import/ledger repair and independent operator provisioning remain outside this bounded replay.
+
+## Source churn and review
+
+The E.25 actor replay changes one APX page file: a visible title, a button label and an equivalent process comment. Native PROJECT then creates a whole application APX/MMD/assets staging payload. Its compiler and source/staged hashes make representation drift visible, but generated payload size alone does not measure reviewer effort. The classic mixed contribution comes from an actual saved Builder title edit and native PROJECT export. Default classic export includes f812103.sql plus readable APX sidecars on this toolchain, so counting every captured line as classic executable source would mislead.
+
+Unknown: comparable historical no-op line churn, review duration, human authoring effort, conflict frequency or reviewer error rate. The native source histories and [hashed historical records](tests/historical-sources.json) support exact file/byte observations only. No controlled paired source-size or productivity improvement is claimed.
+
+## Conflicts and application-state ordering
+
+Independent classic/APX staging each verifies with zero errors. Their native include-index merge needs an explicit reviewer resolution retaining both generated includes. Combined native verification fails in classic mode looking for e24-qualify.sql and in APX mode looking for f812103/. Native restaging retains the same failure. Overlapping APX title input compiles, but native verify rejects stale source/staged hashes. That narrower result cannot establish mixed semantic conflict protection or preservation of both intentions after two installs. No mixed accepted release or deployment is presented.
+
+Historical E.20 combines three applications; its own handover excludes same-application conflict proof. That record cannot answer the new coexistence question. The classic and APX full snapshots in E.25 each omit the other's new definition. This is source inspection, not an observed target overwrite, and the report keeps that distinction. Alternative integration into one common source representation would require a Product Owner choice and fresh combined validation.
+
+## Feedback, release time and setup
+
+Historical SQLcl is 25.4.1.022.0618 with APEX 24.2. E.25 uses 26.3.2.330.1443 with APEX 26.2. Downloads, compiler behavior and whole application reconstruction differ. E.21's recorded native workflow took 16m33s in one run including repeated Oracle/APEX setup. E.25 has one controlled fault run, an automatically triggered PR run and one separately dispatched fresh clean run. Their actual GitHub job timestamps and assertion scopes are retained in the test record. Count all executed setup, including the duplicate automatic PR event; do not claim deliberate-validation savings from omitting it in a denominator.
+
+Local authoring/reconstruction uses the prepared four-CPU/12-GiB apex-cicd VM with an owned E25PDB clone and cached exact SQLcl/APEX inputs. Hosted runs use fresh ubuntu-24.04 GitHub runners and checksum-pinned fresh database/APEX/utPLSQL setup. Shared runner CPU contention, network/cache state, database/application versions and workloads confound timing differences. Each observed workflow has sample count one for its named purpose, not repeated benchmark samples.
+
+Unknown: equal-workload paired feedback latency, classic authoring/setup cost on this host, isolated compiler overhead, end-to-end human review/release effort, memory/CPU peaks and causal speedup. No percentage saving, throughput or production performance claim follows. [Test profile](../../docs/test-profile.md#deliberate-validation-design) still governs future comparisons with equal required coverage.
+
+## Decision boundary
+
+The allowed PBI-099/100 limitation outcome answers native coexistence without claiming protection. PBI-102 requires its real selected replay evidence and PBI-103 consumes those observations plus historical limits without another classic campaign. Existing production metadata stays unchanged. Broader PBI-093–095, NFR-4 independent-operator acceptance and Lifecycle Architecture readiness retain their existing owners and statuses. No new work is registered by this recommendation.

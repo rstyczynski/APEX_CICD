@@ -1,5 +1,7 @@
-# E.25 new replay evidence assertions; existing partitions specified in design.
 integration:test_apexlang_replay.sh:test_replay_cleanup_status
 integration:test_apexlang_replay.sh:test_replay_mixed
 integration:test_apexlang_replay.sh:test_replay_stories
 integration:test_apexlang_replay.sh:test_replay_handover
+smoke:test_apexlang_replay.sh:test_replay_source
+unit:test_apexlang_replay.sh:test_replay_existing_contracts
+integration:test_apexlang_replay.sh:test_replay_native_regression

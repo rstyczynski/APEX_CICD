@@ -1,0 +1,6 @@
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-8nN1j0'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual fault run 46970171898: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-X93rF4'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual clean run 46972369559: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated

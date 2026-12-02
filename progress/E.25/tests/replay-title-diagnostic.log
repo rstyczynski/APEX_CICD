@@ -1,0 +1,10 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+select page_id,page_title,dump(page_title,1016) from apex_application_pages where application_id=812103 and page_id=1;
+
+Output:
+
+   PAGE_ID PAGE_TITLE                       DUMP(PAGE_TITLE,1016)                                                                                                               
+__________ ________________________________ ___________________________________________________________________________________________________________________________________ 
+         1 E25 replay — secure greetings    Typ=1 Len=31 CharacterSet=AL32UTF8: 45,32,35,20,72,65,70,6c,61,79,20,e2,80,94,20,73,65,63,75,72,65,20,67,72,65,65,74,69,6e,67,73    
+

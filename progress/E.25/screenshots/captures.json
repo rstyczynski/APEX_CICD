@@ -54,5 +54,61 @@
     "observed": "Native Changes saved notification and edited title. Subsequent classic PROJECT capture and independent stage/verify retain this contribution.",
     "requirement": "R99 / S1",
     "evidence": "../tests/mixed-classic-stage-verify.log"
+  },
+  {
+    "file": "e25-08-replay-login.png",
+    "title": "Replay login",
+    "observed": "Actual new APEXlang archive has been deployed into the owned E25PDB and the user opens a fresh login.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-09-replay-form.png",
+    "title": "Reconstructed replay form",
+    "observed": "Actual target shows Save E25 greeting after native import. New page title is independently checked in Oracle.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-10-replay-input.png",
+    "title": "Allowed request input",
+    "observed": "E24_USER enters PL, E25-UI-01 and APEXlang replay before submitting.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-11-replay-success.png",
+    "title": "Allowed request saved",
+    "observed": "Native application shows Greeting request saved. Separate Oracle assertion requires the exact request/audit pair.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-12-replay-duplicate.png",
+    "title": "Duplicate request refused",
+    "observed": "Repeating E25-UI-01 shows ORA-20403. Oracle requires exactly one pair.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-13-replay-denied-input.png",
+    "title": "Denied-country input",
+    "observed": "User changes country to DE and request to E25-UI-DENIED. The previous duplicate notification remains until submission.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-14-replay-denied.png",
+    "title": "Country access refused",
+    "observed": "Native page shows ORA-20402. Oracle separately requires absent denied request and audit.",
+    "requirement": "S1/S2 / R102",
+    "evidence": "../tests/native-browser-assertions.log"
+  },
+  {
+    "file": "e25-15-denied-readable.png",
+    "title": "Later readable denial recapture",
+    "observed": "Later 90% browser framing of the same actual denied result makes the full ORA-20402 notification readable. Original capture 15 remains unchanged.",
+    "requirement": "S2 / R102 / H1",
+    "evidence": "../tests/native-browser-assertions.log"
   }
 ]

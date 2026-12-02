@@ -1,0 +1,17 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project init -name e25capture -schemas E24_TARGET
+project config set -name apex.apexlang -value true
+
+Output:
+
+------------------------
+PROJECT DETAILS
+------------------------
+Project name:    e25capture 
+Schema(s):       E24_TARGET 
+Directory:       /Users/rstyczynski/projects/APEX_CICD/.local-apex/e25-replay-capture 
+Connection name: e25-target 
+Project root:     e25-replay-capture
+Your project has been successfully created
+Process completed successfully

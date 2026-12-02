@@ -1,0 +1,13 @@
+# Sprint E.25 handover
+
+Status: review in progress, not accepted or closed. The [end-to-end Markdown walkthrough](sprint_E.25_increment_demo.md) and [26-slide editable PPTX](sprint_E.25_increment_demo.pptx) lead through the actual selected source, developer and laboratory user journey, native mixed limitation and historical comparison. [Manual](user_manual.md), [checklist](requirements-evidence.md), [tests](sprint_E.25_tests.md), [comparison](comparison.md), [gallery](screenshots/index.html) and [chat archive](chat/index.html) provide direct operating/evidence navigation.
+
+## Observed actions and preflight
+
+The developer used an owned E25PDB clone, exact qualified SQLcl/APEX toolchain and transient native profiles. Actual App Builder authoring, classic capture, independent APEXlang staging and both native combined-mode failures are preserved. No mixed release is accepted/deployed. Actual application login, allowed request, duplicate refusal and country denial have genuine native window/viewport captures and independent Oracle business-state assertions. Existing native transaction fixtures execute through the shared CLI. The full selected inventory, native final candidate/retention verification and all ordered gates remain necessary before acceptance.
+
+Native Chrome opened the offline gallery directly, exercised thumbnail, Next, Previous and full-resolution navigation, and inspected the allowed form/result at display size. Every cropped capture received a separate readable-size visual inspection. Page Designer clips the last few title characters in its original field; captions disclose that limit and native source/AX records retain the full exact value. No screenshot replaces functional checks. Original source/recovery/failure captures stay preserved. The chat exporter preserves paired actual readable User/Assistant text with separate tool activity and exact coverage/privacy/truncation limits.
+
+## Review and decision boundary
+
+PBI-099/100 use the allowed evidenced-limitation branch with coexistence/protection explicitly unqualified. PBI-102 requires genuine bounded story replay and PBI-103 its source-linked comparison without unsupported savings. BUG-1 requires real hosted passing report then cleanup failure/fresh success propagation. Broader product requirements, production readiness and Lifecycle Architecture acceptance remain separately owned. No actual Product Owner question, reaction or satisfaction is invented. Explicit YOLO authority permits self-review only after all required gates and usable materials pass. Presentation and walkthrough rehearsal, full final audit and closure are pending.

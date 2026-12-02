@@ -53,3 +53,7 @@ B1/B2/B3 reuse concrete tests/smoke/test_apexlang.sh, tests/unit/test_apexlang.s
 ## Material decisions
 
 YOLO: use same fixture/ABI and public attestation companion; retain source identity and disclose fixture scope. Single-app mixed composition remains experimental. Broader independent-operator/provisioning and all product UC coverage are not inferred from bounded replay. Native mismatch returns alternatives; no substitute implementation. No requirement weakened. Token statistics unavailable.
+
+## Final executable scope refinement
+
+The concrete apexlang_replay component now contains exactly seven shell functions: four new A3 integration consumers for cleanup/status, mixed limitation, real actor stories and handover; existing B1 source/pin smoke, B2 active contract regression and B3 native provenance/retention. New/existing manifests are disjoint and their union equals the component. PLAN declares that scope before final gates. Gate order is A3 then B1/B2/B3, with B exact subset selected through --new-only existing_tests.manifest. Existing active output/prepared/core/definition/version contracts protect shared dependencies; no new unit scope is added for test-only evidence readers. Fourteen earlier E.24 native-input algorithms remain unchanged and retain their exact-source applicability, while the E.25 real report receives a fresh relevant edit/stale refusal. No old receipt attests the new candidate.

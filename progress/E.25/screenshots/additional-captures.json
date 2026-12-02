@@ -1,0 +1,58 @@
+[
+  [
+    "e25-08-replay-login.png",
+    "Replay login",
+    "Actual new APEXlang archive has been deployed into the owned E25PDB and the user opens a fresh login.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-09-replay-form.png",
+    "Reconstructed replay form",
+    "Actual target shows Save E25 greeting after native import. New page title is independently checked in Oracle.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-10-replay-input.png",
+    "Allowed request input",
+    "E24_USER enters PL, E25-UI-01 and APEXlang replay before submitting.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-11-replay-success.png",
+    "Allowed request saved",
+    "Native application shows Greeting request saved. Separate Oracle assertion requires the exact request/audit pair.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-12-replay-duplicate.png",
+    "Duplicate request refused",
+    "Repeating E25-UI-01 shows ORA-20403. Oracle requires exactly one pair.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-13-replay-denied-input.png",
+    "Denied-country input",
+    "User changes country to DE and request to E25-UI-DENIED. The previous duplicate notification remains until submission.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-14-replay-denied.png",
+    "Country access refused",
+    "Native page shows ORA-20402. Oracle separately requires absent denied request and audit.",
+    "S1/S2 / R102",
+    "../tests/native-browser-assertions.log"
+  ],
+  [
+    "e25-15-denied-readable.png",
+    "Later readable denial recapture",
+    "Later 90% browser framing of the same actual denied result makes the full ORA-20402 notification readable. Original capture 15 remains unchanged.",
+    "S2 / R102 / H1",
+    "../tests/native-browser-assertions.log"
+  ]
+]

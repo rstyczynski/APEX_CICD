@@ -1,0 +1,188 @@
+[
+  {
+    "title": "APEXlang story replay",
+    "body": "Sprint E.25 handover\nPBI-099, PBI-100, PBI-102, PBI-103\n2 December 2026",
+    "kind": "cover"
+  },
+  {
+    "title": "Agenda",
+    "body": "1. Goal and native responsibilities\n2. Follow the real developer and user journey\n3. Inspect mixed staging and historical comparisons\n4. Review outcomes and remaining product decisions",
+    "kind": "agenda"
+  },
+  {
+    "title": "Scope and user goals",
+    "body": "Replay one representative per completed actor outcome and affected format boundary.\nPreserve native PROJECT source, staging, release and deployment ownership.\nDetermine one-application classic/APEXlang composition without substituting two apps.\nFix BUG-1 with actual hosted cleanup failure and fresh success.\nCompare actual records while exposing unavailable measurements.",
+    "sources": [
+      "PLAN.md Sprint E.25",
+      "BACKLOG.md PBI-099/100/102/103"
+    ]
+  },
+  {
+    "title": "Native responsibilities",
+    "body": "Git and reviewer\nSQLcl PROJECT 26.3.2\nAPEX 26.2 compiler/runtime\nGitHub Actions, utPLSQL and browser",
+    "kind": "architecture"
+  },
+  {
+    "title": "Developer and user journey",
+    "body": "One synthetic application, attributable source and fresh candidate evidence",
+    "kind": "divider"
+  },
+  {
+    "title": "Select five unique story boundaries",
+    "body": "S1: edit and capture the page/package boundary.\nS2: authenticate and exercise allowed, duplicate and denied requests.\nS3: review a candidate, install or upgrade and repeat with retained data.\nS4: reject failed or stale feedback and obtain a fresh complete result.\nS5: reconstruct the selected baseline in a private area/fresh checkout.",
+    "sources": [
+      "progress/E.25/story-selection.md"
+    ]
+  },
+  {
+    "title": "Prepare the owned target",
+    "body": "E25PDB clones the prepared E24 baseline and preserves the original PDB.\nAPEX 26.2 registry is VALID. Native profiles remain outside checkout scratch.\nThe loopback ORDS pool initially lacks its wallet password secret.\nNative ORDS secret setup repairs HTTP 571 and actual login succeeds.\nThis bounded preparation does not establish independent-operator NFR-4 acceptance.",
+    "sources": [
+      "progress/E.25/tests/owned-pdb-clone.log",
+      "progress/E.25/tests/ords-private-wallet-repair.log"
+    ]
+  },
+  {
+    "title": "Capture a real Builder contribution",
+    "body": "Actual App Builder saves the Hello-facing title.\nNative classic PROJECT capture retains its exact full value.\nThe original title field clips its final characters, which the evidence index discloses.",
+    "image": "builder",
+    "sources": [
+      "progress/E.25/screenshots/e25-07-builder-saved.png",
+      "progress/E.25/tests/mixed-classic-export.log"
+    ]
+  },
+  {
+    "title": "Submit the APEXlang replay candidate",
+    "body": "PR 1 changes the native page title, button label and equivalent embedded process comment.\nThe controller stays independently pinned to 5ec1dc6.\nThe proposed merge d74403d binds the current main base and source head.\nA complete source reference and native target capture precede behavioral execution.",
+    "sources": [
+      "progress/E.25/tests/executions.json",
+      "progress/E.25/tests/trust.json"
+    ]
+  },
+  {
+    "title": "Inspect native processing in Actions",
+    "body": "The workflow exposes every PROJECT operation as its own step.\nSQLcl checks its actual release/build against project metadata first.\nThe candidate is data and cannot replace the approved controller.",
+    "code": "project stage -branch-name baseline\nproject verify -compared-branch-name baseline -verbose\nproject release -version 0.2.0\nproject gen-artifact -name e24-cli -version 0.2.0 -format zip",
+    "sources": [
+      "sprint-work/E.25-verifier/.github/workflows/testing.yml"
+    ]
+  },
+  {
+    "title": "Retain reports when platform cleanup fails",
+    "body": "Run 46970171898 passes sixteen real Oracle cases.\nRaw and native-attested reports remain available and verify successfully.\nThe controlled fault occurs after actual private-file/database removal.\nThe upstream job and downstream result guard fail.\nTesting failure blocks the ordinary protected PR merge.",
+    "sources": [
+      "progress/E.25/tests/hosted-cleanup-failure-state.json",
+      "progress/E.25/tests/cleanup-failure-pr-status.json"
+    ]
+  },
+  {
+    "title": "Require fresh successful cleanup",
+    "body": "Fresh dispatch 46972369559 rebuilds the isolated Oracle/APEX target.\nThe same complete sixteen-case inventory and native source checks are required.\nSuccessful cleanup must precede Testing success.\nThe automatic PR run is recorded separately in cost/evidence accounting.",
+    "sources": [
+      "progress/E.25/tests/executions.json"
+    ]
+  },
+  {
+    "title": "Verify the actual reconstructed application",
+    "body": "The deployed page uses the changed Save E25 greeting control.\nE24_USER submits PL, request E25-UI-01 and APEXlang replay.\nThe native success notification appears. Oracle independently requires one exact pair.",
+    "image": "11-replay-success",
+    "sources": [
+      "progress/E.25/tests/native-browser-assertions.log"
+    ]
+  },
+  {
+    "title": "Reject a duplicate request",
+    "body": "The user submits E25-UI-01 again.\nThe actual application reports ORA-20403.\nOracle independently requires exactly one original request/audit pair.",
+    "image": "12-replay-duplicate",
+    "sources": [
+      "progress/E.25/tests/native-browser-assertions.log"
+    ]
+  },
+  {
+    "title": "Reject a denied country",
+    "body": "The same authenticated user changes country to DE.\nThe application reports ORA-20402.\nOracle independently requires no denied request and no denied audit.",
+    "image": "15-denied-readable",
+    "sources": [
+      "progress/E.25/tests/native-browser-assertions.log"
+    ]
+  },
+  {
+    "title": "Preserve exact data through native repeat",
+    "body": "Twenty synthetic request/audit pairs have explicit expected keys and every field.\nThe browser-created pair must survive too.\nThe final exact native archive is deployed and repeated with zero new changesets.\nIndependent Oracle definitions and native application capture remain bound to the candidate.",
+    "sources": [
+      "progress/E.25/tests/retention-final.json",
+      "progress/E.25/tests/replay-final-repeat.log"
+    ]
+  },
+  {
+    "title": "Mixed staging and historical comparison",
+    "body": "Inspect the experimental limitation and its effect on delivery choices",
+    "kind": "divider"
+  },
+  {
+    "title": "Independent stages each pass",
+    "body": "hello-classic b714a54 uses native classic f812103.sql.\nworld-apexlang cb2575f changes the World LOV from the same baseline.\nBoth native stage/verify runs report zero errors.\nBoth define logical application 812103 in the same repository/session.\nThe native include-index merge retains both generated include lines.",
+    "sources": [
+      "progress/E.25/tests/mixed-native-limitation.json"
+    ]
+  },
+  {
+    "title": "Combined native verification refuses both modes",
+    "body": "Classic mode looks for e24-qualify.sql and fails.\nAPEXlang mode looks for f812103/ and fails.\nNative restaging leaves the error.\nAn overlapping APX edit also triggers a real staged-payload hash mismatch.\nNo mixed release is accepted or deployed.",
+    "sources": [
+      "progress/E.25/mixed-staging-result.md"
+    ]
+  },
+  {
+    "title": "Keep the limitation outcome explicit",
+    "body": "PBI-099 and PBI-100 expressly allow an evidenced native limitation.\nCoexistence and cross-format conflict protection remain unqualified.\nOne snapshot lacks the other developer\u2019s new definition. That is source evidence.\nThere is no observed overwrite or corrected mixed-deployment claim.\nA common-format integration alternative needs a Product Owner decision.",
+    "sources": [
+      "BACKLOG.md PBI-099/100",
+      "progress/E.25/mixed-staging-result.md"
+    ]
+  },
+  {
+    "title": "Compare correctness at the actual story boundary",
+    "body": "E.5 proves five classic API cases and the original modal page/package boundary.\nE.6 proves authenticated country/context and transaction behavior.\nE.21 supplies fifteen-case native release/upgrade/repeat evidence.\nE.25 uses a different synthetic request form and sixteen native cases.\nRecorded similarities support bounded replay, not all original UI or product acceptance.",
+    "sources": [
+      "progress/E.25/story-selection.md",
+      "progress/E.25/comparison.md"
+    ]
+  },
+  {
+    "title": "Separate measurements from unknowns",
+    "body": "Classic SQLcl 25.4.1/APEX 24.2 differs from 26.3.2/APEX 26.2.\nLocal prepared VM and fresh hosted runner setup have different costs.\nEach named workflow purpose has sample count one.\nComparable human effort, review time and no-op churn remain unknown.\nNo controlled speedup or productivity percentage is claimed.",
+    "sources": [
+      "progress/E.25/comparison.md",
+      "progress/E.25/tests/historical-sources.json"
+    ]
+  },
+  {
+    "title": "Review outcomes and next decisions",
+    "body": "Acceptance follows each item\u2019s actual criterion and the complete ordered gates",
+    "kind": "divider"
+  },
+  {
+    "title": "Assigned outcomes and remaining product scope",
+    "body": "PBI-099/100: evidenced limitation branch, with coexistence unqualified.\nPBI-102: five bounded actor stories with real native and browser evidence.\nPBI-103: source-linked historical comparison and explicit unknowns.\nBUG-1: hosted failure/success evidence retains reports and propagates cleanup result.\nProduction adoption, NFR-4 and broader proposed PBIs retain separate owners.",
+    "sources": [
+      "progress/E.25/requirements-evidence.md",
+      "BUGS.md",
+      "BACKLOG.md"
+    ]
+  },
+  {
+    "title": "Use the delivered evidence package",
+    "body": "The Markdown walkthrough follows the same journey and slide numbers.\nThe operating manual states prerequisites, recovery and known limits.\nThe offline gallery provides actual captures and links to functional assertions.\nThe chat index preserves accessible conversation and separate tools with exact limits.\nLocal commits, final audit and closure records govern the sprint decision.",
+    "sources": [
+      "progress/E.25/sprint_E.25_increment_demo.md",
+      "progress/E.25/user_manual.md",
+      "progress/E.25/chat/index.md"
+    ]
+  },
+  {
+    "title": "Questions and next steps",
+    "body": "Retain one agreed representation per accepted release\nSelect any alternative to the mixed limitation through the Product Owner\nKeep production/Lifecycle Architecture acceptance separate",
+    "kind": "divider"
+  }
+]
