@@ -612,3 +612,42 @@ Backlog Items:
 Activated on 2026-12-02 under the Product Owner’s explicit end-to-end execution authorization. Research-only scope and Test/Regression: none remain in force.
 
 Closed on 2026-12-02 after PBI-096 source/claim and full use-case/lifecycle review, actual document demonstration, gallery/archive navigation and presentation verification under delegated YOLO authority. [Closure](progress/E.23/sprint_E.23_closure.md) records outcomes and preserved adoption boundaries.
+
+## Sprint E.24 - Qualify native APEXlang processing and test evidence
+
+Status: Planned
+Mode: YOLO
+Test: unit, integration
+Regression: smoke, unit, integration
+
+By Product Owner direction on 2026-12-02, group PBI-097, PBI-098 and PBI-101 into one executable APEXlang qualification increment: establish native PROJECT processing, faithful application reconstruction and trustworthy representation-aware test evidence on one pinned compatible toolchain. This is the first of two practical Elaboration sprints; resolving native configuration, compiler/artifact behavior and source fidelity before the broader replay bounds the highest-risk dependency. The [qualification and reuse rationale](docs/apexlang-investigation.md#sprint-grouping-and-evidence-reuse) explains the grouping; [BACKLOG](BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline) retains all acceptance criteria. By subsequent explicit Product Owner direction on 2026-12-02, E.24 and E.25 use YOLO mode and this backlog/planning increment is authorized for commit and push. Both sprints remain Planned; this publication does not activate execution or accept toolchain adoption.
+
+New unit checks target changed source-to-suite mapping and evidence-freshness rules before expensive setup; integration checks demonstrate actual native APEXlang capture-to-deploy behavior, round-trip fidelity and real passing/failing Oracle results through the CLI and existing PR verifier. Regression selects current toolchain/source smoke checks, affected shared verifier unit contracts and affected native artifact, identity, retained-data and candidate-trust integration boundaries. This is an initial risk-based level selection, not the historical full aggregate: before construction, audit requirements, changed dependencies, prerequisites, overlap and cost under [P15](RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost), specify exact checks and reconcile these fields with the design. Do not invent a component manifest or treat unavailable native behavior as a passing substitute.
+
+Reuse the actual E.21/E.22 verifier and test assets and historical classic records; verify their executable state first, especially PBI-101's interfaces to PBI-093 through PBI-095, whose Proposed status is not implementation evidence. Missing broader prerequisite behavior is an explicit dependency for a Product Owner disposition, not implicit assignment of those PBIs or permission to weaken PBI-101. Share the selected fixture, qualified tool pins and nonsecret preparation specification with E.25. Map executions to each assigned criterion so one qualifying native lifecycle or Oracle run can support multiple assertions without duplicate execution; changed candidates still require their fresh affected gates. A native technology mismatch is recorded under the existing policy before dependent work or substitution.
+
+Backlog Items:
+
+* PBI-097. Qualify APEXlang sources in the existing native PROJECT pipeline
+* PBI-098. Verify APEXlang application capture and reconstruction fidelity
+* PBI-101. Validate APEXlang-aware test selection and evidence freshness
+
+## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
+
+Status: Planned
+Mode: YOLO
+Test: integration
+Regression: smoke, unit, integration
+
+Use the qualified E.24 native source/tool/evidence path to replay the nonduplicated completed actor stories in APEXlang, exercise one same-application release with independently staged classic and APEXlang contributions and its conflict/stale-state cases, and compare the results with historical classic E.x evidence. PBI-102, PBI-099, PBI-100 and PBI-103 form one integrated journey and decision-ready comparison; comparison consumes the same observations rather than adding a third sprint or benchmark campaign. E.24 must establish the native capabilities required by each dependent case; independently useful historical-evidence analysis remains possible if a native limitation prevents a later case. Unsupported mixed staging may produce the evidenced limitation outcome expressly allowed by PBI-099/PBI-100, while unmet mandatory success criteria elsewhere remain unmet. [BACKLOG](BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) owns acceptance and the [reuse rationale](docs/apexlang-investigation.md#sprint-grouping-and-evidence-reuse) owns the planning explanation; PLAN owns assignments and activation.
+
+New integration checks cover selected real user stories, native mixed-release composition and safe repeat, actual combined application behavior, and refusal of stale or conflicting cross-format definitions. Existing smoke checks establish source/runtime readiness; affected unit regression protects the shared selection/verifier contracts; affected integration regression protects current-candidate evidence, native provenance and application upgrade behavior. No new unit layer is presumed for unchanged tooling: if design introduces or changes support logic, add its appropriate new unit checks and reconcile Test before implementation. Apply the same P15 audit and exact-check reconciliation as E.24 rather than inheriting the entire historical integration aggregate.
+
+Reuse E.24's immutable fixture inputs, pinned tools and applicable observations, with ownership, reset and isolation checked before reusing a prepared environment. Cite E.24 executions for overlapping PBI-102 assertions only when they prove the exact story and remain applicable; run fresh full required validation for each new integrated/release candidate. PBI-100 extends the PBI-099 fixture with negative cases, and PBI-103 consumes both the replay and mixed-staging records without another positive replay. Historical classic evidence is a comparison baseline, never a new candidate pass; record missing measurements and changed versions, hosts and workloads. Fresh classic work is limited to the requested mixed-staging contribution or an evidenced affected compatibility gap. Do not replace the same-application mixed-staging proof with two applications or common-format staging, and do not build a custom PROJECT replacement. By explicit Product Owner direction, the sprint remains Planned in YOLO mode with no production-readiness or Lifecycle Architecture acceptance implied.
+
+Backlog Items:
+
+* PBI-099. Assemble classic and APEXlang staging in one native release
+* PBI-100. Verify conflicts and stale-state handling in mixed staging
+* PBI-102. Replay representative completed user stories using APEXlang
+* PBI-103. Compare APEXlang replay with historical classic evidence

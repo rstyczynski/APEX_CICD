@@ -800,3 +800,59 @@ Investigate APEXlang CI/CD techniques using Oracle documentation and relevant ex
 Test: Review confirms a dated, source-linked investigation maps every existing use case and native PROJECT lifecycle operation, identifies prerequisites and evidence gaps, and offers a justified next-step recommendation without implementation or environment changes.
 
 Status: Done
+
+### PBI-097. Qualify APEXlang sources in the existing native PROJECT pipeline
+
+Establish APEXlang source processing in the existing repository and native SQLcl PROJECT pipeline, using historical classic delivery evidence as the reference rather than repeating its full qualification. Resolve supported configuration, compiler prerequisites, artifact contents and source authority using a pinned compatible toolchain. Keep SQLcl PROJECT, database migrations and GitHub Actions responsible for their existing duties, with fresh classic checks limited to an affected compatibility boundary or the mixed-staging experiment.
+
+Test: Demonstrate native APEXlang capture, staging, verification, release, packaging and deployment with attributable source and artifact contents, explain differences from cited classic evidence, and reject incompatible or ambiguous inputs.
+
+Status: Proposed
+
+### PBI-098. Verify APEXlang application capture and reconstruction fidelity
+
+Establish APEXlang capture and reconstruction fidelity for accepted application definitions and private target mappings, referencing existing classic capture evidence and source snapshots. Cover additions, edits, deletions, renames, shared definitions and binary assets, including translations, plug-ins and subscriptions where used by the selected application. Make missing dependencies, identity changes and repeat-export churn visible without requiring a second full classic round trip.
+
+Test: Demonstrate equivalent supported definitions and behavior after the APEXlang round trip against the accepted baseline, preserved asset bytes and intended identities, correct deletion and repeat-export results, and detected missing dependencies or conflicting mappings with gaps in historical comparison stated.
+
+Status: Proposed
+
+### PBI-099. Assemble classic and APEXlang staging in one native release
+
+Determine whether one classic-export contribution and one APEXlang contribution can retain their separate native staging in the same repository and delivery session and reach one SQLcl PROJECT release for the same logical application. Preserve both developers' intended changes and existing component ownership and combined-candidate validation. Establish actual native support and application-state ordering rather than converting both contributions to a common format and calling that mixed staging. If native PROJECT cannot satisfy this scenario, retain reproducible mismatch evidence and return alternatives for a Product Owner decision without a custom staging or deployment substitute.
+
+Test: Demonstrate one classic and one APEXlang contribution staged independently and assembled into one native artifact whose deployment and safe repeat preserve both changes in one application, with attributable staging and target-state evidence, or reproduce the native limitation and explicitly leave coexistence unqualified.
+
+Status: Proposed
+
+### PBI-100. Verify conflicts and stale-state handling in mixed staging
+
+Challenge the mixed classic and APEXlang release scenario with overlapping application definitions and stale source states so a later application installation cannot silently erase an earlier contribution. Retain the existing component reservation, reviewed conflict-resolution and current-candidate controls while checking the additional cross-format boundary. Use the same mixed-staging fixture as PBI-099 and extend only its negative cases, without creating another full authoring-mode replay.
+
+Test: Demonstrate that stale or conflicting mixed-format contributions cannot receive accepted release status until corrected and revalidated, with both intended changes present in the corrected deployment and original failure evidence retained, or record the evidenced native limitation without claiming protection.
+
+Status: Proposed
+
+### PBI-101. Validate APEXlang-aware test selection and evidence freshness
+
+Ensure APEXlang application definitions, embedded code and shared dependencies select the required existing behavioral tests and invalidate affected prior evidence. Extend the exported-source and evidence work of PBI-093 through PBI-095 only where the new representation changes relevant inputs, preserving native utPLSQL execution and authenticated complete candidate gates. Keep language compilation distinct from behavioral acceptance and avoid duplicate test-selection or evidence authorities.
+
+Test: Demonstrate relevant APEXlang edits, additions, deletions and shared-dependency changes select the expected suites and reject stale evidence, unrelated changes retain permitted reuse, and real failing and corrected Oracle outcomes propagate through the CLI and existing PR verifier.
+
+Status: Proposed
+
+### PBI-102. Replay representative completed user stories using APEXlang
+
+Replay a nonduplicated selection of already demonstrated user stories using APEXlang, preserving their original actor goals and observable acceptance outcomes and comparing results with historical E.x evidence. Trace selected stories and omitted duplicate iterations to actual execution records, and retain known baselines, synthetic fixtures and assertions where applicable. Cover the developer-to-release journey and affected application integration boundaries without repeating the classic implementations or unchanged migration and platform research. Keep new or previously unproven behavior distinct from replayed evidence, and run fresh affected checks for every new candidate.
+
+Test: Demonstrate real APEXlang executions of the selected stories linked to their historical classic evidence, with acceptance outcomes, justified exclusions and reuse, identified baseline differences and missing evidence, and no claim that historical runs validate the new candidate.
+
+Status: Proposed
+
+### PBI-103. Compare APEXlang replay with historical classic evidence
+
+Compare new APEXlang story results with existing classic E.x execution evidence and report the separate mixed-staging experiment to judge benefits, costs and coexistence. Use recorded correctness, source churn, conflicts, authoring and review effort, feedback and release times, and setup and fidelity observations only where the historical evidence supports them. State missing measurements and differences in toolchain, host, workload, authoring style and setup explicitly, without presenting historical comparisons as controlled paired benchmarks or attributing every difference to APEXlang. Require no new classic benchmark campaign; any focused compatibility rerun must address an evidenced gap or affected boundary.
+
+Test: Review source-linked historical and new results, comparable observations, unknowns and confounding differences, the mixed-staging outcome and a justified recommendation without duplicate classic replay or unsupported savings claims.
+
+Status: Proposed

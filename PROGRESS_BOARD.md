@@ -91,3 +91,10 @@
 | Sprint E.22 | Done | PBI-092.1 | Done |
 | Sprint E.22 | Done | PBI-092.2 | Done |
 | Sprint E.23 | Done | PBI-096 | Done |
+| Sprint E.24 | Planned | PBI-097 | Planned |
+| Sprint E.24 | Planned | PBI-098 | Planned |
+| Sprint E.24 | Planned | PBI-101 | Planned |
+| Sprint E.25 | Planned | PBI-099 | Planned |
+| Sprint E.25 | Planned | PBI-100 | Planned |
+| Sprint E.25 | Planned | PBI-102 | Planned |
+| Sprint E.25 | Planned | PBI-103 | Planned |
