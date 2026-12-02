@@ -98,7 +98,7 @@
 | Sprint E.24 | Done | PBI-097.2 | Done |
 | Sprint E.24 | Done | PBI-101.1 | Done |
 | Sprint E.24 | Done | PBI-101.2 | Done |
-| Sprint E.25 | Planned | PBI-099 | Planned |
-| Sprint E.25 | Planned | PBI-100 | Planned |
-| Sprint E.25 | Planned | PBI-102 | Planned |
-| Sprint E.25 | Planned | PBI-103 | Planned |
+| Sprint E.25 | under_analysis | PBI-099 | analysed |
+| Sprint E.25 | under_analysis | PBI-100 | analysed |
+| Sprint E.25 | under_analysis | PBI-102 | analysed |
+| Sprint E.25 | under_analysis | PBI-103 | analysed |

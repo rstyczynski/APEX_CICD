@@ -641,7 +641,7 @@ Closure: all assigned acceptance outcomes, required ordered quality gates and YO
 
 ## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
 
-Status: Planned
+Status: Progress
 Mode: YOLO
 Test: integration
 Regression: smoke, unit, integration

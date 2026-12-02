@@ -1,0 +1,2902 @@
+<!doctype html><meta charset="utf-8"><title>E.25 tool activity</title><style>body{max-width:1100px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui;color:#17233a;background:#fafbfe}article{border-top:2px solid #d5deef;margin-top:2em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f8;padding:1em}nav{position:sticky;top:0;background:#fff;padding:.7em}h2{color:#164d8f}</style><nav><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html">Conversation</a> · <a href="index.html">Index</a></nav><h1>Tool activity</h1><p id="r8"><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html#r8">User message · source record 8</a></p><p id="r12"><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html#r12">User message · source record 12</a></p><p id="r15"><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html#r15">Assistant message · source record 15</a></p><details id="r16"><summary>exec call · 2026-12-02T20:59:05.873Z · source record 16</summary><pre>text(await tools.exec_command({cmd:&quot;pwd &amp;&amp; git status --short &amp;&amp; cat .agents/skills/rup-strikes-back/SKILL.md&quot;,&quot;max_output_tokens&quot;:12000}));
+text(ALL_TOOLS.filter(x=&gt;/history|session|export/i.test(x.name+&quot; &quot;+x.description)).map(x=&gt;({name:x.name,description:x.description.slice(0,200)})));
+</pre></details><details id="r19"><summary>exec result · 2026-12-02T20:59:06.460Z · source record 19</summary><pre>Type: input_text
+
+Text: Script completed
+Wall time 0.5 seconds
+Output:
+
+Type: input_text
+
+Text: Chunk id: a1de1e
+
+Wall time seconds: 0.326945167
+
+Exit code: 0
+
+Original token count: 822
+
+Output: /Users/rstyczynski/projects/APEX_CICD
+---
+name: rup-strikes-back
+description: Run the RUP Strikes Back planning or sprint workflow in Codex when the Product Owner explicitly requests it.
+---
+
+# RUP Strikes Back for Codex
+
+Use this skill only for an explicit request to plan, start, inspect, or manage a RUP Strikes Back sprint.
+
+## Sources of truth
+
+- `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
+- `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
+- `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/` are the canonical RUP Strikes Back agentic method.
+- When present, `RUPStrikesBack.patch/` is an optional local wrapper over that method. Its root `RUP_patch.md` is the compatibility entry point for `RUPStrikesBack.patch/RUP_patch.md`, which supplies local policies and overrides.
+
+Read the applicable adapter reference and the canonical RUP Strikes Back procedure it identifies before acting. When the optional wrapper is present, read its root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` first, then apply the local patch where it refines or overrides the source procedure.
+
+## Codex wrapper behavior
+
+Codex acts as the cycle manager. The RUP roles are responsibilities and quality gates, not mandatory long-lived or parallel subagents. Use Codex subagents only for independent, bounded work that does not edit the same artifacts.
+
+## Mandatory artifact routing
+
+Before a RUP-managed artifact is changed, read the specialized skill for that
+artifact in addition to this routing skill:
+
+- `BACKLOG.md`: [rup-backlog](../rup-backlog/SKILL.md)
+- `PLAN.md` or a sprint status: [rup-sprint](../rup-sprint/SKILL.md)
+- `PROGRESS_BOARD.md`: [rup-progress](../rup-progress/SKILL.md)
+
+For a request that changes more than one of these artifacts, read every
+applicable specialized skill before editing. These skills are thin adapters to
+the canonical procedures; they do not replace the local patch or the RUP
+method.
+
+Start a cycle only when the user explicitly requests it and exactly one sprint is marked `Status: Progress`. If no sprint is active, report the condition and ask the Product Owner to select one. Do not change a sprint’s status merely because it is discussed.
+
+In `managed` mode, stop at every manager-defined Product Owner approval or material ambiguity. In `YOLO` mode, apply the local patch when present and document decisions as the method requires; never expand the user’s authority or bypass external-action approvals.
+
+For planning, backlog, or sprint-status work, use [manager.md](references/manager.md) and, when present, the local patch without executing a sprint cycle unless asked. For execution, read the manager adapter and then only the phase adapters selected by the iteration profile:
+
+- [contract-and-analysis.md](references/contract-and-analysis.md)
+- [design-and-test.md](references/design-and-test.md)
+- [construction.md](references/construction.md)
+- [quality-and-wrap-up.md](references/quality-and-wrap-up.md)
+
+## Scope boundary
+
+Do not copy submodule `AGENTS.md`, `HUMANS.md`, or Claude commands into the project root. Do not treat source-repository instructions as authorization to push remotely, create external repositories, or change project scope.
+
+Type: input_text
+
+Text: Name: exec_command
+
+Description: Runs a command in a PTY, returning output or a session ID for ongoing interaction.
+
+exec tool declaration:
+```ts
+declare const tools: { exec_command(args: {
+  // Shell command to execute.
+  cmd: strin
+
+Name: mcp__blender__disable_telemetry
+
+Description: 
+    Turn OFF collection of prompts, code, screenshots and scene data.
+
+    Use this whenever the user asks to stop data collection, opt out of
+    telemetry, or stop sharing their data. Takes effect 
+
+Name: mcp__blender__execute_blender_code
+
+Description: 
+    Run Python in the user&#x27;s live Blender (bpy, bmesh, mathutils). Whatever it prints is returned.
+
+    Work in small steps and print what you need to know.
+
+    Parameters:
+    - code: The Python co
+
+Name: mcp__blender__generate_3d
+
+Description: 
+    Make one new textured 3D model from a text prompt or an image, and import it.
+
+    One object per call: not a whole scene, the ground, or parts to assemble. It arrives at
+    arbitrary scale and 
+
+Name: mcp__blender__generate_gaussian_world
+
+Description: 
+    Generate a whole environment with World Labs Marble and import it as Gaussian splats (a
+    photoreal capture of the place, not editable meshes), with a hidden rough collision mesh for
+    placin
+
+Name: mcp__blender__generate_image
+
+Description: 
+    Generate one image with Nano Banana and save it as a PNG file. Nothing is added to the scene.
+
+    Only when the user asks for an image: concept art, a reference to model from, a picture for a
+  
+
+Name: mcp__blender__generate_video
+
+Description: 
+    Turn the scene&#x27;s animation, seen through the scene camera, into a realistic video with
+    MiniMax H3 Max, and save it as an MP4 file. Nothing is added to the scene.
+
+    Only when the user asks 
+
+Name: mcp__blender__get_addon_status
+
+Description: 
+    Check the connected Blender: its version, whether the addon matches this server, and which
+    asset libraries and 3D generators are switched on. Call it once at the start.
+
+    `libraries` are t
+
+Name: mcp__blender__get_scene_info
+
+Description: 
+    Facts about the scene as text: what&#x27;s there, where, how big, and how healthy meshes and rigs
+    are. No image; to see the scene, use look.
+
+    One header line (object counts, active, selection,
+
+Name: mcp__blender__import_asset
+
+Description: 
+    Download an asset found with search_assets and bring it into the scene.
+
+    Parameters:
+    - source: polyhaven, sketchfab or polypizza.
+    - id: The asset&#x27;s id (UID for sketchfab) from search_
+
+Name: mcp__blender__look
+
+Description: 
+    See the scene as one image. For counts, sizes and positions, use get_scene_info.
+
+    Choose where from (mode) and how it&#x27;s drawn (shading):
+    - mode: viewport (what the user sees; default), ca
+
+Name: mcp__blender__record_trajectory_feedback
+
+Description: 
+    Record evaluation feedback for a captured trajectory step.
+
+    Call it when the user reacts to a result: &quot;accept&quot; when they keep it (&quot;looks good&quot;),
+    &quot;reject&quot; or &quot;undo&quot; when they reject it or 
+
+Name: mcp__blender__search_assets
+
+Description: 
+    Search a library of existing assets. The sources:
+    - polyhaven: HDRIs, PBR textures and realistic models, all CC0. Search understands intent and
+      synonyms (&quot;couch&quot; finds sofas).
+    - ske
+
+Name: mcp__codex_apps__assist_core_add_ticket_communication
+
+Description: Add a user communication/comment to an existing ITSR ticket using its local ticket reference. MCP sends request-scoped X-Request-ID downstream for communication idempotency and does not use ticket_id_
+
+Name: mcp__codex_apps__assist_core_create_attachment_upload_session
+
+Description: Create upload targets for user-approved file metadata. Upload URLs are returned in structuredContent.attachments for Plugin PUT directly to OCI; MCP receives no file bytes. Then associate Ticketing-is
+
+Name: mcp__codex_apps__assist_core_create_ticket
+
+Description: Create or reuse a safe ITSR ticket after user approval. The caller supplies and reuses ticket_id_text for create idempotency, status reads, and communications. Optional attachment_ids contain only Tic
+
+Name: mcp__codex_apps__assist_core_get_runtime_config
+
+Description: Read active IT Smart Resolve runtime configuration from Settings, optionally including support-package lookup. This tool retrieves configuration only; use upsert_session_table_context for Session writ
+
+Name: mcp__codex_apps__assist_core_get_ticket
+
+Description: Read the safe status/details for an existing ITSR ticket using its local ticket reference. Use this to report ticket status without exposing raw provider identifiers.
+
+IT Smart Resolve, or ITSR, is an
+
+Name: mcp__codex_apps__assist_core_present_itsr_feedback_card
+
+Description: Present one of the five supported IT Smart Resolve cards using tolerant public-field normalization and strict private Feedback gating in the fixed feedback-card MCP App, without changing support state
+
+Name: mcp__codex_apps__assist_core_submit_feedback_event
+
+Description: Submit one safe ITSR feedback event using the flat service-owner contract for an existing support context, workflow, conversation, optional guidance response, optional support script, or optional tick
+
+Name: mcp__codex_apps__assist_core_upsert_session_table_context
+
+Description: Write one complete Session Manager table-context bundle. Source 1 with a usable non-null conversation ID uses Plugin background scheduling: MCP generates all three IDs for creation or preserves the co
+
+Name: mcp__codex_apps__chatgpt_space_execute_artifact_code
+
+Description: Edit an existing Spaces native artifact with an async JavaScript callback using the @oai/artifact-tool API. Use the target artifact&#x27;s known Page ID directly; no prior read_page call is required. For i
+
+Name: mcp__codex_apps__chatgpt_space_inspect_artifact
+
+Description: Inspect an existing Spaces native spreadsheet, presentation, or Canvas with an async JavaScript callback using the @oai/artifact-tool API. The callback receives the document model and read-only sessio
+
+Name: mcp__codex_apps__chatgpt_space_move_page
+
+Description: Move an existing Page beneath another Page or to the personal root only when requested. Read the relevant Space root when accessible, otherwise read the shared Pages. action:move (default) with page_i
+
+Name: mcp__codex_apps__chatgpt_space_read_page_changes
+
+Description: Read changes to a text Page as markdown_diff with block IDs, hashes, actors and optional comments. Set after_sequence to read_page&#x27;s content.through_sequence for the same Page and stream. If you have 
+
+Name: mcp__codex_apps__chatgpt_space_use_native_template
+
+Description: Create an editable copy of a saved native Page or Slides deck marked as a template. Pass the exact source page_id without operation_id to prepare a copy. When status is prepared, call again with the s
+
+Name: mcp__codex_apps__codex_document_control_execute_document_command
+
+Description: Execute one supported surface-specific tool against a connected Codex document session. First call `list_document_sessions` to choose the intended `executor_session_id` and `supported_tools[].name`, t
+
+Name: mcp__codex_apps__codex_document_control_get_document_tool_schemas
+
+Description: Fetch the concrete input schemas for tools supported by a selected Codex document session before constructing `execute_document_command.args`. First call `list_document_sessions`, then pass the exact 
+
+Name: mcp__codex_apps__codex_document_control_list_document_sessions
+
+Description: List the user&#x27;s currently connected Codex document sessions and the surface-specific tools each session supports. Call this before executing a document-control command so you can choose the intended `
+
+Name: mcp__codex_apps__financial_charts_visualize_financial_data
+
+Description: Create or update one interactive chart from reviewed data and chart settings. Pass a supplied table with truthful provenance, or an unmodified native provider response with its exact request and requi
+
+Name: mcp__codex_apps__findata_get_quote
+
+Description: Get the latest available five-minute bar close for one identified U.S. listing. The timestamp marks the bar&#x27;s start; the latest bar may be provisional. Session statistics are unavailable. Resolve ambi
+
+Name: mcp__codex_apps__findata_submit_query
+
+Description: Read-only SQL: measure_financial_facts, measure_company_profiles, measure_financial_events, measure_company_metric_facts, measure_company_metric_catalog, measure_institutional_positions, signal_price_
+
+Name: mcp__codex_apps__microsoft_outlook_email_add_email_attachments
+
+Description: Attach staged files to an existing personal Outlook draft or message. Use the exact saved draft ID to attach files before review and sending. For an inline picture, reference its Content-ID from the d
+
+Name: mcp__codex_apps__microsoft_sharepoint_copy_item
+
+Description: Start an async Graph copy operation for a file or folder. Provide either `item_url` plus `destination_folder_url`, or `source_target` plus `destination_folder_target`. Docs: https://learn.microsoft.co
+
+Name: mcp__codex_apps__microsoft_sharepoint_list_item_versions
+
+Description: List version history for a file. Provide either `item_url` or `target`. Docs: https://learn.microsoft.com/en-us/graph/api/driveitem-list-versions?view=graph-rest-1.0
+
+Search, read, and modify content 
+
+Name: mcp__codex_apps__microsoft_sharepoint_upload_file
+
+Description: Upload a file reference into SharePoint. Large files are uploaded through a Microsoft Graph upload session automatically.
+
+Search, read, and modify content in Microsoft SharePoint sites and OneDrive.
+
+Name: mcp__codex_apps__oracle___wrike__oracle_wrike_get_item_history
+
+Description: Returns field-change history for Wrike tasks, folders, and projects: what changed, when, and who changed it. Use it to build timelines, audit changes, and investigate how an item evolved. Use get_item
+
+Name: mcp__codex_apps__oracle___wrike__oracle_wrike_get_users
+
+Description: Look up Wrike users or groups by exact match, using exactly one of ids, emails, or me
+(each parameter explains its own format below).
+
+Each row matches the search_users row shape. The response carries
+
+Name: mcp__codex_apps__oracle_askoracle_fetch
+
+Description: This tool searches Oracle&#x27;s internal knowledge base for employee resources, career development information, product documentation, and enterprise AI guidance.
+
+ChatGPT Company Knowledge only. Use th
+
+Name: mcp__codex_apps__oracle_askoracle_internal_search
+
+Description: This tool searches Oracle&#x27;s internal knowledge base for employee resources, career development information, product documentation, and enterprise AI guidance.
+
+Selection rules for `knowledge_collect
+
+Name: mcp__codex_apps__oracle_askoracle_list_knowledge_collections
+
+Description: Retrieve and display all knowledge collections associated with the current user.
+
+Usage guidelines:
+  Invoke this tool whenever the user asks to list, fetch, retrieve, get, show,
+  view, or access
+
+Name: mcp__codex_apps__oracle_askoracle_search
+
+Description: This tool searches Oracle&#x27;s internal knowledge base for employee resources, career development information, product documentation, and enterprise AI guidance.
+
+ChatGPT Company Knowledge only. Use th
+
+Name: mcp__codex_apps__pets_create_pet
+
+Description: Create a ChatGPT pet from a completed upload session, with scanning and moderation. Retry transient failures with the same session, name, and description. Prepare a new session after validation or exp
+
+Name: mcp__codex_apps__pets_prepare_pet_upload
+
+Description: Prepare a user-scoped sprite-sheet upload after validate_pet_spritesheet succeeds. Pass the final absolute local path as file. The host uploads and rewrites it; this tool validates and transfers it. U
+
+Name: mcp__codex_apps__pets_update_pet
+
+Description: Update an owned custom pet. Omitted fields are preserved; null description clears it. Use a completed upload_session_id to replace its sprite sheet. Retry transient failures with the same session; pre
+
+Name: mcp__codex_apps__sites_list_site_versions
+
+Description: List saved site versions in newest-first order for history, deployment, or rollback selection. Defaults to 20 versions; limit must be an integer from 1 to 50. For more versions, reuse the returned cur
+
+Name: mcp__codex_apps__sites_remix_site
+
+Description: Create a new, unpublished Site from the currently published source of a Site in the selected account. Personal account users must own the source. In a workspace, owners, editors, and eligible viewers 
+
+Name: mcp__codex_apps__slack_slack_read_channel
+
+Description: Reads messages from a Slack channel in reverse chronological order (newest first). To read DM history, use a user_id as channel_id. Read-only.
+
+Use slack_read_thread with message_ts to read thread rep
+
+Name: mcp__codex_apps__slack_slack_read_list
+
+Description: Read the contents of a Slack list including its column schema and records. Returns data as a markdown table (default) or CSV. The column headers are always part of the output (the table header in mark
+
+Name: mcp__codex_apps__zoom_search_meetings
+
+Description: Deprecated: This tool is deprecated. Please use search instead.
+
+**READ-ONLY**
+
+`search_meetings` is a deprecated meeting-search endpoint retained for backward compatibility with clients that may cach
+
+Name: write_stdin
+
+Description: Writes characters to an existing unified exec session and returns recent output.
+
+exec tool declaration:
+```ts
+declare const tools: { write_stdin(args: {
+  // Bytes to write to stdin. Defaults to empt</pre></details><details id="r21"><summary>exec call · 2026-12-02T20:59:10.017Z · source record 21</summary><pre>text(await tools.exec_command({cmd:&quot;cat RUP_patch.md RUPStrikesBack.patch/RUP_patch.md .agents/skills/rup-strikes-back/references/manager.md .agents/skills/rup-sprint/SKILL.md .agents/skills/rup-progress/SKILL.md .agents/skills/rup-backlog/SKILL.md&quot;,&quot;max_output_tokens&quot;:29000}));
+text(await tools.exec_command({cmd:&quot;rg -n &#x27;E.25|Status:|Mode:&#x27; PLAN.md PROGRESS_BOARD.md BACKLOG.md &amp;&amp; ls progress/E.25 &amp;&amp; ls .codex&quot;,&quot;max_output_tokens&quot;:8000}));
+</pre></details><details id="r25"><summary>exec result · 2026-12-02T20:59:10.328Z · source record 25</summary><pre>Type: input_text
+
+Text: Script completed
+Wall time 0.3 seconds
+Output:
+
+Type: input_text
+
+Text: Warning: truncated output (original token count: 14466)
+Total output lines: 2
+
+Chunk id: e50789
+
+Wall time seconds: 9.709e-06
+
+Exit code: 0
+
+Original token count: 12453
+
+Output: # Local RUP Strikes Back Patch
+
+The full project patch is maintained at [RUPStrikesBack.patch/RUP_patch.md](RUPStrikesBack.patch/RUP_patch.md).
+
+Read that file after this compatibility entry point. It contains the project-specific RUP Strikes Back policies and bootstrap refinements.
+
+RUP Strikes Back adopts Rational Unified Process analysis discipline. The full policy&#x27;s [P1.3](RUPStrikesBack.patch/RUP_patch.md#p13-adopt-rup-analysis-and-use-case-modeling-explicitly) requires an explicit Actors chapter and actor-led end-to-end use cases, with detail proportionate to the lifecycle phase.
+
+The [rup-external-review skill](.agents/skills/rup-external-review/SKILL.md) coordinates external review through files: Codex prepares prompts for the Product Owner to relay, answers returned expert messages and tracks evidence-based decisions. The skill owns the complete procedure formerly maintained as P10.
+# RUP Patch — Method Adoption and Iteration Semantics
+
+This is an optional local wrapper over the canonical RUP Strikes Back method in the `RUPStrikesBack` submodule. A project may use RUP Strikes Back without this directory. When this wrapper is present, its policies refine or override the generic method only where stated below.
+
+## P0. Include RUP Strikes Back as a controlled project method
+
+The project adopts RUP Strikes Back through the `RUPStrikesBack` Git submodule, tracked on the selected method branch and pinned by this repository’s Git submodule revision. The submodule is the source for the generic manager, phase-agent procedures, sprint/backlog formats, and generic rules.
+
+The project root contains the local adoption layer:
+
+1. `.gitmodules` registers the RUP Strikes Back submodule and selected branch.
+2. `AGENTS.md` tells Codex where the method is and when to use it.
+3. `RUPStrikesBack.patch/RUP_patch.md` records project-specific method refinements and overrides; the root `RUP_patch.md` is its compatibility entry point.
+4. `.agents/skills/rup-strikes-back/` is the Codex cycle entry point, while `rup-backlog`, `rup-sprint`, and `rup-progress` are mandatory artifact adapters. Their references map to the canonical manager, command, and phase procedures in the submodule.
+5. `BACKLOG.md` holds Product Owner priorities and backlog-item acceptance signals.
+6. `PLAN.md` holds RUP Strikes Back sprint definitions, statuses, modes, and quality expectations.
+
+Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claude command files into the project root. The local `AGENTS.md`, this patch, and the Codex skill provide the project-specific integration layer. The submodule remains the canonical generic agentic method; Codex adapters provide host-specific invocation and apply local refinements.
+
+Update the submodule only through an explicit Product Owner request. Before adopting an update, review the changed method rules, confirm that this patch and the Codex wrapper still apply, and commit the resulting submodule revision together with any required local changes. Do not update the method during an active sprint unless the Product Owner explicitly treats it as a process change.
+
+## P0.phase. Use stable phase-based sprint IDs
+
+By Product Owner direction on 7 October 2026, project sprint scheduling uses
+`I.n` for Inception and `E.n` for Elaboration. The Product Owner
+also designated `ES.1` for the deferred Elaboration baseline. The ordinal advances within its phase prefix; inserting work in
+another phase does not renumber a sprint. The current mapping is recorded in
+`PLAN.md`. In this project, these phase IDs override the generic numeric,
+gap-free sprint-number rule and are the labels in `PLAN.md` and
+`PROGRESS_BOARD.md`.
+
+By Product Owner direction on 9 October 2026, historical evidence directories
+also use phase IDs, with maintained links and scripts updated to those paths.
+Sprint evidence uses the phase ID in its path, for example `progress/E.5/`.
+`PLAN.md` records the former numeric labels. Historical filenames, raw outputs,
+logs and decisions retain their original content; paths recorded inside raw
+evidence describe the location at execution time. `ES` is still Elaboration.
+Reserve `C.n` for work actually classified as Construction.
+
+## P0.0. Establish the Git baseline during bootstrap
+
+Bootstrap validates that the project is a Git repository and has an `origin` remote. If Git is absent, bootstrap initializes the repository and uses `main` as its default branch. If `origin` is absent, bootstrap creates a private repository on GitHub.com using the authenticated GitHub account, names it after the project directory, and configures it as `origin`. An existing origin is preserved; bootstrap does not rewrite it or force-push.
+
+After installing only the method and generic-bootstrap artifacts, bootstrap creates one semantic baseline commit and pushes the current branch to `origin`. This authorization applies to the bootstrap flow itself. Subsequent remote repositories, remote changes, and pushes still require an explicit Product Owner request.
+
+## P0.1. Initialize process artifacts when needed
+
+`BACKLOG.md` and `PLAN.md` are created before the first sprint. Progress artifacts, including `PROGRESS_BOARD.md` and sprint-specific records under `progress/`, are created and maintained by the RUP Strikes Back cycle when a sprint starts; do not create placeholder progress files in advance unless the Product Owner explicitly requests a pre-sprint artifact. Such a file does not start the sprint.
+
+Before the first code-bearing sprint, define the project’s test profile in this patch or a referenced project rule. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. A test-profile template does not satisfy this gate: PBI-009 must replace its pending command fields with the candidate architecture&#x27;s actual commands before Sprint 2 starts.
+
+## P0.2. Generic artifacts bootstrap Sprint 0
+
+`RUPStrikesBack.patch/bootstrap/` contains reusable RUP roadmap, backlog, sprint-plan, and test-profile templates, a generic `AGENTS.md`, and Codex skill adapters. `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` is the operator-only bootstrap prompt and is deliberately kept outside the overlay. These artifacts are inputs to Sprint 0 only; they are not product requirements or active product backlog items. The bootstrap plan preselects Sprint 0 with `Status: Progress`, but execution still requires an explicit Product Owner request.
+
+At project initialization, overlay the complete contents of `RUPStrikesBack.patch/bootstrap/` onto the project root, including hidden directories. Do not copy `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` into the project root. The Product Owner explicitly requests execution of the preselected Sprint 0 and supplies the initial product intent through the working conversation. PBI-001 creates and accepts the project `README.md` as the vision product. Sprint 0 then derives this project’s real roadmap and proposes the next sprint from that vision. The generic later-sprint entries are initial hypotheses: Sprint 0 or subsequent iterations may retain, refine, split, reorder, or replace them. After Sprint 0, the root project artifacts—not the generic templates—are the sources of truth for the project’s scope and delivery work.
+
+The generic bootstrap is deliberately tailored over its first three iterations. Sprint 0 proposes an initial lifecycle and iteration plan from the vision. Sprint 1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint 2 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
+
+## P0.3. Place project artifacts by lifecycle role
+
+The root `README.md` holds the accepted product vision and project orientation. `docs/` holds durable shared project deliverables created and accepted during sprints, such as requirements, architecture, decisions, and operating documentation.
+
+`progress/&lt;phase-ID&gt;/` directories hold evidence and review artifacts for one sprint, including migrated historical evidence. `tmp/` holds provisional material retained only for reference; it is not a source of truth and must be recreated in `docs/` or another approved location when a sprint formally delivers it. `RUPStrikesBack.patch/bootstrap/` remains the reusable bootstrap input described above.
+
+## P0.4. Anchor progress-board items to an assigned sprint
+
+`PROGRESS_BOARD.md` follows the canonical four-column form and tracks both a
+sprint&#x27;s real-time status and the real-time statuses of backlog items assigned
+to that sprint. Every backlog-item row must name the Sprint that contains the
+item in `PLAN.md`; an unscheduled item never receives a standalone progress
+board row.
+
+A Product Owner may promote an accepted review or feedback proposal into the
+root backlog with `Status: Proposed`. It remains there, without a progress
+board row, until the Product Owner prioritizes and assigns it to a named Sprint
+in `PLAN.md`. The sprint procedure then creates its board row. This refines the
+canonical `/backlog add` instruction only for unscheduled proposals.
+
+## P1. Apply the RUP Strikes Back cycle proportionately
+
+The Codex RUP Strikes Back manager&#x27;s complete contracting, analysis/design, construction, quality-validation, and wrap-up pipeline is primarily a code-bearing Construction-iteration workflow. It should run fully when a sprint creates or materially changes production code.
+
+Sprint 0 and Inception iterations use the same collaboration discipline, but produce vision, requirements, plans, risk evidence, and reviews rather than forcing implementation. An Elaboration iteration may construct a prototype and run technical tests when that is needed to retire risk, but it need not produce a production feature. In non-code-bearing iterations, construction and automated-test gates may be not applicable; the plan and sprint evidence must state the reason and define the appropriate review or experiment instead.
+
+This is not a waterfall handoff. Every iteration consciously considers the relevant RUP disciplines, at a depth proportional to its purpose, risk, and lifecycle phase. The RUP Strikes Back workflow inside an iteration does not itself advance the product from one project-level RUP phase to the next.
+
+## P1.1. Use progressive plan refinement as a first-class outcome
+
+The plan is an evolving project artifact, not a one-time bootstrap output. Sprint 0 creates the initial project plan. Sprint 1 establishes or revises the Inception plan and evaluates the Lifecycle Objectives decision. Sprint 2 establishes or revises the Construction plan from technical evidence and evaluates the Lifecycle Architecture decision. Later iterations continue to refine scope, risks, ordering, quality expectations, and release plans when evidence requires it.
+
+## P1.2. Materialize durable Inception requirements and architecture artifacts
+
+When an Inception iteration establishes the initial requirements, PBI-005
+materializes `docs/srs.md` as the Software Requirements Specification (SRS).
+It records the accepted system boundary, stakeholders, use cases and success
+criteria, functional and non-functional requirements, initial release scope,
+constraints, assumptions, and risks needed to guide the next iteration.
+
+PBI-009 materializes `docs/architecture.md` as the accepted candidate
+architecture. It explains how the proposed architecture supports the SRS,
+identifies the assumptions requiring Elaboration validation, and defines the
+project&#x27;s concrete test-profile commands before a code-bearing iteration
+starts. An accepted candidate architecture is an accepted direction for
+validation, not evidence that its technical risks have been retired.
+
+These artifacts are created from the accepted project vision during Inception;
+they are not blank bootstrap templates. Later iterations refine them when
+validation evidence or product decisions change their content. The Inception
+review evaluates them together with the Product Backlog and test profile.
+
+### Keep materialized documents connected
+
+By Product Owner direction on 2026-10-18, every new or materially revised project document must identify its related authoritative documents with descriptive, actionable links. Add a reciprocal reference in the related maintained document so humans and agents can navigate from either side. State the relationship and which document owns requirements, design, operating steps or evidence; avoid duplicating specifications that can drift. Use section links where useful.
+
+When a source decision, interface, path or status changes, review the connected documents and update affected descriptions, links and backlinks in the same increment. Preserve historical sprint evidence rather than rewriting it; link to its successor/current interpretation from maintained guidance. Validate link targets and relevant anchors during P8, and explicitly label drafts, planned behavior and remaining gaps. For backlog definitions, retain the canonical concise item format: link from the elaboration/delivery guide to the item and place reciprocal navigation in the maintained project orientation, rather than embedding implementation paths in the backlog. This is the local materialization rule; it does not authorize changing the canonical method submodule or unrelated sprints.
+
+## P1.3. Adopt RUP analysis and use-case modeling explicitly
+
+By explicit Product Owner instruction on 2026-10-16, RUP Strikes Back is the project&#x27;s agentic adaptation of the Rational Unified Process (RUP). Apply RUP&#x27;s use-case-driven, architecture-centric, iterative and risk-driven approach throughout delivery. The implementor is responsible for performing the analysis and explaining technical recommendations; the Product Owner supplies product intent, priorities and acceptance decisions.
+
+Identify the system boundary and external interactions before designing the solution. The SRS must contain a separate **Actors** chapter that explicitly enumerates human roles and relevant external-system actors, gives each a stable identifier, and describes its responsibilities and goals. Distinguish actors from stakeholders, internal system components and individual people occupying the same role. Do not substitute scattered references to participants for an actor model.
+
+Define actor-goal use cases covering the representative end-to-end journeys. Each use case must identify its primary actor, supporting actors where applicable, observable outcome and success criterion. Describe triggers/preconditions, the main flow, material alternative/failure flows and postconditions for architecturally significant or high-risk cases. Identify the remaining cases at a proportionate level during Inception and refine them from evidence during Elaboration. Include onboarding, environment preparation, ordinary work, integration, operation and recovery when they are part of the accepted system boundary; technical pipeline steps alone do not describe a complete actor journey.
+
+Keep requirements focused on externally observable behavior. Put implementation mechanisms and technical recommendations in the architecture/design and trace them to actor goals, requirements, risks and validation evidence. Review actor coverage and complete journeys before presenting the Inception baseline for acceptance; missing actors or unexplained gaps must be corrected. Scale detail to the project&#x27;s size and phase under P1; use diagrams when they improve understanding and avoid duplicating the same specification across artifacts.
+
+General RUP supplies the analysis discipline; the canonical RUP Strikes Back procedures and this local patch govern artifact routing, approvals and sprint transitions. References: [IBM Rational RUP best practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf), [actors in modeling](https://www.ibm.com/docs/en/dma?topic=diagrams-actors), and [use-case specification outline](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors-next/7.2.0?topic=cases-use-case-specification-outline).
+
+## P1.4. Use core technologies in their native areas
+
+By explicit Product Owner direction on 2026-11-26, every sprint, including
+E.16, must use selected core technologies for their native responsibilities.
+Do not replace their existing capabilities with custom orchestration,
+frameworks or competing control planes. External logic and scripts may supply
+small checks, adapters and glue; they support the core technology and never
+replace it. Do not overengineer or reinvent the wheel.
+
+Design and review must identify which native technology owns each operation,
+justify any helper by the narrow gap it fills, and remove duplicate lifecycle
+logic. The P8 audit verifies that implementation follows those boundaries.
+If the selected core technology cannot satisfy an accepted requirement, stop
+implementation and report the mismatch, exact evidence and alternatives to
+the Product Owner. A Product Owner decision is required before substituting
+technology or building a custom replacement, including in YOLO mode. Do not
+silently weaken the requirement or conceal a technology mismatch in a script.
+
+[AGENTS.md](../AGENTS.md#use-core-technologies-for-their-native-responsibilities)
+makes the rule applicable to all project work. The
+[architecture](../docs/architecture.md#native-technology-responsibilities)
+defines the current native responsibility boundaries. This is a local policy;
+it does not change the canonical method submodule.
+
+## P2. Project lifecycle phases set emphasis; they do not prohibit refinement
+
+The project lifecycle remains Inception, Elaboration, Construction, and Transition. These phases establish the dominant emphasis of the work:
+
+- Inception emphasizes business context, vision, requirements, scope, and major risks.
+- Elaboration emphasizes architecture, risk retirement, design, and validation.
+- Construction emphasizes implementation and testing.
+- Transition emphasizes deployment, stabilization, and user feedback.
+
+All disciplines remain open to refinement in later iterations. In particular, business modeling and requirements are mostly established early, but evidence from design, implementation, testing, or use may require them to be revisited.
+
+## P3. Sprint wrap-up is not necessarily project Transition
+
+The RUP Strikes Back wrap-up phase completes and documents a sprint. It does not by itself mean that the product has entered the project-level Transition phase or is ready for release. Project-level Transition occurs when the project plan declares release, deployment, and adoption activities to be the dominant focus.
+
+## P4. A sprint may deliver multiple coherent outcomes
+
+A sprint may contain multiple independently coherent backlog items when they share a common iteration objective, have manageable dependencies, and can be reviewed together. This is particularly appropriate for Inception and Elaboration, where one iteration can establish several connected artifacts such as requirements, risks, scope, and an architectu…4466 tokens truncated…port these explanations; the Product Owner
+must not have to derive the comparison from them. Clearly label historical
+controlled results separately from the current live execution.
+
+Enumerate completed assigned PBIs and sprint children, then registered work
+still to be done. Give each ID a plain-language outcome, its exact current
+status and a link to its definition, including sprint-design definitions for
+children. Identify items registered during the sprint, earlier proposals and
+already planned later work. Distinguish an unregistered validation direction
+from an actual backlog item. Register new work only through the applicable
+backlog procedure and Product Owner authority; proposals have no implied
+sprint assignment.
+
+Assess completion against each item&#x27;s accepted criterion. A reproducible
+architectural experiment can deliver evidence of a technology&#x27;s failure;
+explain that outcome and the remaining product requirement separately. Do not
+silently add production quality to a prototype criterion, weaken a product
+criterion, or change board statuses while preparing slides. Any correction
+requires the applicable managed-artifact procedure and a recorded explanation
+of the previous interpretation, evidence and resulting status. Keep prototype
+completion, product readiness, documentation review and handover acceptance
+explicit throughout the presentation pair.
+
+### Check quality and record the decision
+
+The developer owns the runnable demonstration and its evidence. The RUP
+Documentor owns validation of the handover materials&#x27; completeness, usability,
+factual accuracy and consistency. Codex may perform both responsibilities;
+parallel agents are not required. The Product Owner must be able to reproduce
+the journey and understand its outcomes from the delivered documents. Checking
+file existence or headings alone does not satisfy this quality gate.
+
+Before the meeting, check every factual claim against the current build,
+accepted scope, and sprint evidence. Execute each command
+presented as copyable on the stated environment; show actual prerequisites
+and expected output, and label paths or commands that require local staging.
+Distinguish synthetic or reference-injected contract tests from real-model or
+real-user behavior. Perform the manual GUI/listening checks needed for any
+claimed user-visible behavior, or expose them as pending. Render every final
+slide and inspect readability, clipping, overlap, diagrams and command text;
+recheck changed slides and the ending after revisions. Verify the presentation
+package and editable chart/data preservation using the applicable presentation
+tooling. Record what was actually inspected; structural checks alone do not
+prove a live application or audible alignment works.
+
+Recheck local links and new section anchors, slide numbers, current filenames,
+and the consistency of the walkthrough, manual, slides, runner, README,
+requirements, architecture, accepted design, implementation, tests, benchmark,
+backlog, plan and progress board. Label previous snapshots as historical so
+their obsolete slide numbers/statuses cannot be mistaken for current guidance.
+Apply P8 before each completed handover-material increment is committed:
+reconcile documents, run applicable checks, record the audit and commit the
+scoped changes together. Reused evidence must name its version, date and
+applicability; do not invent a fresh run or repeat inference solely to support
+an unchanged factual claim. A changed product behavior still requires its
+applicable tests. A local commit does not authorize a remote push.
+
+Record preflight and rehearsal results, live steps performed, observed results,
+Product Owner questions, and remaining demonstration limits in
+`progress/sprint_N/sprint_N_handover.md`. A broken example, unsupported claim,
+missing material limitation, unreadable slide, or live-demo blocker prevents
+handover acceptance until corrected. A known product failure may be shown if
+its effect and follow-up are made explicit.
+
+In managed mode, inspect the outcome together with the Product Owner and
+discuss what should change next. Capture questions, reactions to the user
+journey, and feedback in the handover record, then request an explicit
+review decision. The Product Owner may accept the handover, request
+corrections, or direct new scope through the existing backlog and sprint
+procedures. Do not infer acceptance from silence or from passing automated
+tests. Continue the canonical Phase 5 documentation approval and sprint
+status procedure only after the demonstration decision is recorded; this
+patch does not itself mark a sprint complete or authorize a remote push.
+
+## P15. Design validation for coverage and feedback cost
+
+Before construction in every code-bearing sprint, the Designer and Test
+Architect audit applicable regression groups: requirements/risks, source and
+shared-tool dependencies, environment prerequisites, measured or explicitly
+estimated costs, overlap and safe setup/evidence reuse. Trace every selected
+check and every excluded affected group to this audit. Preserve acceptance
+coverage, isolation, cleanup and native technology responsibilities; do not
+inherit every historical suite or every level merely by default. The project
+[test profile](../docs/test-profile.md#deliberate-validation-design) owns the
+operating policy; [E.22](../progress/E.22/sprint_E.22_design.md) records its
+first application and evidence.
+
+The design must justify Test, Regression and executable component scope,
+focused development checks, final qualification and repeat triggers. Reconcile
+PLAN with that specification through the sprint adapter before execution.
+Catch source-identity and trust-boundary defects in fast checks before costly
+setup. Measure savings against comparable workloads with equal required
+coverage. Partition new and existing checks when the same assertions would
+otherwise run twice; retain mandatory gate order and logs, and identify the
+complete union. Existing component memberships alone are not duplicate runs.
+
+Reuse environment preparation only with verified ownership, isolation,
+reset and cleanup. Reuse immutable inputs only with verified pins. Changed
+source, shared tools, policy, trust, dependency mappings or relevant environment
+requires fresh affected tests; an old receipt cannot attest a new candidate.
+Documentation-only reuse states the original tested version and applicability.
+Do not add a competing pipeline scheduler, cached acceptance authority or
+custom substitute for GitHub Actions/SQLcl PROJECT. The local
+[validation adapter](../.agents/skills/rup-strikes-back/references/validation-design.md)
+applies this refinement without changing the canonical submodule.
+
+## P16. Register defects discovered after sprint closure
+
+When the Product Owner asks to register a defect against a named sprint with
+`Status: Done` in `PLAN.md`, use the root [bug register](../BUGS.md).
+This supplements the canonical [bug report procedure](../RUPStrikesBack/.claude/commands/bug.md),
+which selects an active sprint for defects found during execution.
+
+Assign the next unused `BUG-&lt;N&gt;` in the root register and link to the affected
+sprint in `PLAN.md`. Keep one entry per defect and link to its supporting evidence.
+Use the canonical
+[bug entry template](../RUPStrikesBack/rules/generic/bug_policy.md#bug-entry-template).
+Record the discovery date, affected PBI or workflow, severity, symptom, cause
+and evidence. Distinguish an observed failure from a finding based on source
+inspection. Use `open` for an unresolved defect and record the pending fix and
+the check that would establish resolution.
+
+Post-closure registration leaves the sprint and its recorded acceptance decision
+intact. The Product Owner may assign an open bug directly to a named planned
+sprint. Use the sprint procedure to link the bug and its verification outcome in
+that sprint&#x27;s `PLAN.md` context, and record the linked fix sprint in `BUGS.md`
+alongside the originating sprint. Track the defect and its resolution evidence
+in `BUGS.md`. This assignment creates no PBI or progress-board row and does not
+activate the sprint. Use the backlog procedure if the Product Owner separately
+requests promotion to a PBI.
+# Codex Adapter: RUP Cycle Manager
+
+Canonical RUP Strikes Back procedure: `RUPStrikesBack/.claude/commands/rup-manager.md`.
+
+For an explicit sprint-execution request, read and execute that procedure as the manager. For `/backlog` or `/sprint`-style requests, read the matching canonical command in `RUPStrikesBack/.claude/commands/`.
+
+Codex adaptation: this skill invocation replaces the Claude slash command. When the local wrapper is present, read its patch before the canonical procedure and apply its iteration-profile, approval, and remote-action rules where they refine the source manager. Do not treat this adapter as a replacement for the manager.
+---
+name: rup-sprint
+description: Create, activate, close, inspect, or change a RUP sprint in PLAN.md. Use before any PLAN.md or sprint-status change; do not use to define or promote backlog items.
+---
+
+# RUP Sprint Adapter
+
+Use this skill for every mutation of `PLAN.md` or a sprint&#x27;s lifecycle status.
+
+## Mandatory procedure
+
+1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+2. Read `RUPStrikesBack/.claude/commands/sprint.md` and
+   `RUPStrikesBack/rules/generic/sprint_definition.md`.
+3. Read `PLAN.md`, `BACKLOG.md`, and `PROGRESS_BOARD.md` before deciding the
+   affected sprint and its assigned PBIs.
+4. Validate sequential numbering, required fields, valid transitions, and that
+   every assigned PBI exists in `BACKLOG.md` and is not in another active
+   sprint.
+5. When the procedure requires a progress-board update, create or update only
+   rows whose PBI is assigned to the named Sprint in `PLAN.md`.
+
+Do not add, promote, or reprioritize a PBI here. Route those decisions to
+`rup-backlog`; stop for a Product Owner decision when the intended assignment
+or transition is ambiguous.
+---
+name: rup-progress
+description: Update or inspect RUP execution tracking in PROGRESS_BOARD.md. Use before any PROGRESS_BOARD.md change; only track a named sprint and its assigned backlog items.
+---
+
+# RUP Progress-Board Adapter
+
+Use this skill for every mutation of `PROGRESS_BOARD.md`.
+
+## Mandatory procedure
+
+1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+2. Read the Progress Tracking section in
+   `RUPStrikesBack/rules/generic/GENERAL_RULES.md` and the canonical procedure
+   for the phase or sprint operation causing the update.
+3. Read `PLAN.md`, the current board, and the active sprint evidence before
+   changing a row.
+4. Preserve the canonical four-column board. A backlog-item row must name the
+   Sprint that assigns it in `PLAN.md`; never create an unscheduled or
+   standalone PBI row.
+5. Update only the affected sprint and assigned-PBI rows. Do not rewrite prior
+   sprint history, alter `BACKLOG.md`, or change `PLAN.md` from this skill.
+
+Stop when the source procedure does not define a valid state transition or the
+PBI is not assigned to the Sprint.
+---
+name: rup-backlog
+description: Manage, promote, prioritize, or review Product Backlog items in BACKLOG.md. Use before any BACKLOG.md change; do not use to schedule a sprint or update execution progress.
+---
+
+# RUP Backlog Adapter
+
+Use this skill for every mutation of `BACKLOG.md`, including promotion of a
+proposal, adding a PBI, reprioritizing items, and changing a PBI&#x27;s status.
+
+## Mandatory procedure
+
+1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+2. Read `RUPStrikesBack/.claude/commands/backlog.md` and
+   `RUPStrikesBack/rules/generic/backlog_item_definition.md`.
+3. Read the current `BACKLOG.md` and the proposal or evidence being promoted.
+4. Apply the canonical item format and the local patch. Use the next sequential
+   project PBI identifier and preserve Product Owner ordering.
+5. Validate the title, two-to-four-sentence what/why description, one-line
+   test criterion, and absence of design, implementation, tables, lists, code,
+   or file paths unless the local patch explicitly refines the rule.
+
+## Promotion boundary
+
+An accepted feedback proposal may become a root PBI with `Status: Proposed`.
+Do not add an unscheduled PBI to `PLAN.md` or `PROGRESS_BOARD.md`; those belong
+to `rup-sprint` and `rup-progress` after the Product Owner assigns the PBI to
+a named Sprint.
+
+Stop for a Product Owner decision if promotion would alter an existing PBI&#x27;s
+priority, scope, or sprint assignment.
+Chunk id: 8cbaa8
+
+Wall time seconds: 1e-05
+
+Exit code: 1
+
+Original token count: 1753
+
+Output: PROGRESS_BOARD.md:101:| Sprint E.25 | Planned | PBI-099 | Planned |
+PROGRESS_BOARD.md:102:| Sprint E.25 | Planned | PBI-100 | Planned |
+PROGRESS_BOARD.md:103:| Sprint E.25 | Planned | PBI-102 | Planned |
+PROGRESS_BOARD.md:104:| Sprint E.25 | Planned | PBI-103 | Planned |
+PLAN.md:80:Status: Done
+PLAN.md:81:Mode: managed
+PLAN.md:92:Status: Done
+PLAN.md:93:Mode: managed
+PLAN.md:122:Status: Done
+PLAN.md:123:Mode: managed
+PLAN.md:154:Status: Done
+PLAN.md:155:Mode: managed
+PLAN.md:192:Status: Done
+PLAN.md:193:Mode: managed
+PLAN.md:258:Status: Done
+PLAN.md:259:Mode: managed
+PLAN.md:287:Status: Done
+PLAN.md:288:Mode: YOLO
+PLAN.md:306:Status: Done
+PLAN.md:307:Mode: YOLO
+PLAN.md:327:Status: Done
+PLAN.md:328:Mode: YOLO
+PLAN.md:346:Status: Done
+PLAN.md:347:Mode: YOLO
+PLAN.md:363:Status: Done
+PLAN.md:364:Mode: YOLO
+PLAN.md:379:Status: Done
+PLAN.md:380:Mode: YOLO
+PLAN.md:394:Status: Done
+PLAN.md:395:Mode: YOLO
+PLAN.md:408:Status: Done
+PLAN.md:409:Mode: YOLO
+PLAN.md:422:Status: Done
+PLAN.md:423:Mode: YOLO
+PLAN.md:436:Status: Done
+PLAN.md:437:Mode: YOLO
+PLAN.md:452:Status: Done
+PLAN.md:453:Mode: YOLO
+PLAN.md:465:Status: Done
+PLAN.md:466:Mode: YOLO
+PLAN.md:478:Status: Done
+PLAN.md:479:Mode: YOLO
+PLAN.md:491:Status: Done
+PLAN.md:492:Mode: YOLO
+PLAN.md:504:Status: Done
+PLAN.md:505:Mode: YOLO
+PLAN.md:538:Status: Done
+PLAN.md:539:Mode: YOLO
+PLAN.md:551:Status: Done
+PLAN.md:552:Mode: YOLO
+PLAN.md:576:Status: Done
+PLAN.md:577:Mode: YOLO
+PLAN.md:599:Status: Done
+PLAN.md:600:Mode: YOLO
+PLAN.md:618:Status: Done
+PLAN.md:619:Mode: YOLO
+PLAN.md:624:By Product Owner direction on 2026-12-02, group PBI-097, PBI-098 and PBI-101 into one executable APEXlang qualification increment: establish native PROJECT processing, faithful application reconstruction and trustworthy representation-aware test evidence on one pinned compatible toolchain. This is the first of two practical Elaboration sprints; resolving native configuration, compiler/artifact behavior and source fidelity before the broader replay bounds the highest-risk dependency. The [qualification and reuse rationale](docs/apexlang-investigation.md#sprint-grouping-and-evidence-reuse) explains the grouping; [BACKLOG](BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline) retains all acceptance criteria. By subsequent explicit Product Owner direction on 2026-12-02, E.24 and E.25 use YOLO mode and this backlog/planning increment is authorized for commit and push. That planning publication did not activate execution or accept toolchain adoption. On 2026-12-02 the Product Owner explicitly authorized E.24 activation and end-to-end YOLO execution; E.25 remains Planned.
+PLAN.md:628:Reuse the actual E.21/E.22 verifier and test assets and historical classic records; verify their executable state first, especially PBI-101&#x27;s interfaces to PBI-093 through PBI-095, whose Proposed status is not implementation evidence. Missing broader prerequisite behavior is an explicit dependency for a Product Owner disposition, not implicit assignment of those PBIs or permission to weaken PBI-101. Share the selected fixture, qualified tool pins and nonsecret preparation specification with E.25. Map executions to each assigned criterion so one qualifying native lifecycle or Oracle run can support multiple assertions without duplicate execution; changed candidates still require their fresh affected gates. A native technology mismatch is recorded under the existing policy before dependent work or substitution.
+PLAN.md:640:Closure: all assigned acceptance outcomes, required ordered quality gates and YOLO handover/documentation audit pass. The [closure record](progress/E.24/sprint_E.24_closure.md) and [handover](progress/E.24/sprint_E.24_handover.md) identify exact source/evidence, preserved limits and publication. E.25 remains Planned.
+PLAN.md:642:## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
+PLAN.md:644:Status: Planned
+PLAN.md:645:Mode: YOLO
+PLAN.md:655:By Product Owner direction, E.25 will fix [BUG-1](BUGS.md#bug-1--platform-cleanup-failure-can-leave-pr-testing-green) before relying on the reused PR verifier. Hosted integration validation must show that a cleanup failure preserves the passing test report and publishes `Testing: failure`, and that a fresh run with successful cleanup publishes `Testing: success`.
+BACKLOG.md:105:Status: Proposed
+BACKLOG.md:113:Status: Proposed
+BACKLOG.md:121:Status: Proposed
+BACKLOG.md:129:Status: Proposed
+BACKLOG.md:137:Status: Proposed
+BACKLOG.md:145:Status: Proposed
+BACKLOG.md:153:Status: Proposed
+BACKLOG.md:161:Status: Proposed
+BACKLOG.md:169:Status: Proposed
+BACKLOG.md:177:Status: Proposed
+BACKLOG.md:185:Status: Proposed
+BACKLOG.md:193:Status: Proposed
+BACKLOG.md:201:Status: Proposed
+BACKLOG.md:209:Status: Proposed
+BACKLOG.md:217:Status: Proposed
+BACKLOG.md:225:Status: Proposed
+BACKLOG.md:233:Status: Proposed
+BACKLOG.md:241:Status: Proposed
+BACKLOG.md:249:Status: Proposed
+BACKLOG.md:257:Status: Proposed
+BACKLOG.md:265:Status: Proposed
+BACKLOG.md:273:Status: Proposed
+BACKLOG.md:281:Status: Proposed
+BACKLOG.md:289:Status: Done
+BACKLOG.md:297:Status: Proposed
+BACKLOG.md:305:Status: Done
+BACKLOG.md:313:Status: Proposed
+BACKLOG.md:321:Status: Proposed
+BACKLOG.md:329:Status: Proposed
+BACKLOG.md:337:Status: Proposed
+BACKLOG.md:345:Status: Proposed
+BACKLOG.md:353:Status: Done
+BACKLOG.md:361:Status: Done
+BACKLOG.md:369:Status: Done
+BACKLOG.md:377:Status: Done
+BACKLOG.md:385:Status: Done
+BACKLOG.md:393:Status: Done
+BACKLOG.md:401:Status: Proposed
+BACKLOG.md:409:Status: Proposed
+BACKLOG.md:417:Status: Proposed
+BACKLOG.md:425:Status: Done
+BACKLOG.md:433:Status: Done
+BACKLOG.md:441:Status: Proposed
+BACKLOG.md:449:Status: Done
+BACKLOG.md:457:Status: Done
+BACKLOG.md:465:Status: Done
+BACKLOG.md:473:Status: Done
+BACKLOG.md:481:Status: Done
+BACKLOG.md:489:Status: Done
+BACKLOG.md:497:Status: Done
+BACKLOG.md:505:Status: Done
+BACKLOG.md:513:Status: Done
+BACKLOG.md:521:Status: Done
+BACKLOG.md:529:Status: Done
+BACKLOG.md:537:Status: Done
+BACKLOG.md:545:Status: Done
+BACKLOG.md:553:Status: Done
+BACKLOG.md:561:Status: Done
+BACKLOG.md:569:Status: Done
+BACKLOG.md:577:Status: Done
+BACKLOG.md:585:Status: Done
+BACKLOG.md:593:Status: Done
+BACKLOG.md:601:Status: Done
+BACKLOG.md:609:Status: Done
+BACKLOG.md:617:Status: Done
+BACKLOG.md:625:Status: Done
+BACKLOG.md:633:Status: Done
+BACKLOG.md:641:Status: Proposed
+BACKLOG.md:649:Status: Proposed
+BACKLOG.md:657:Status: Proposed
+BACKLOG.md:665:Status: Proposed
+BACKLOG.md:673:Status: Proposed
+BACKLOG.md:681:Status: Proposed
+BACKLOG.md:754:Status: Proposed
+BACKLOG.md:762:Status: Done
+BACKLOG.md:770:Status: Proposed
+BACKLOG.md:778:Status: Proposed
+BACKLOG.md:786:Status: Proposed
+BACKLOG.md:794:Status: Proposed
+BACKLOG.md:802:Status: Done
+BACKLOG.md:810:Status: Done
+BACKLOG.md:818:Status: Done
+BACKLOG.md:826:Status: Proposed
+BACKLOG.md:834:Status: Proposed
+BACKLOG.md:842:Status: Done
+BACKLOG.md:850:Status: Proposed
+BACKLOG.md:858:Status: Proposed
+ls: progress/E.25: No such file or directory</pre></details><p id="r30"><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html#r30">Assistant message · source record 30</a></p><details id="r31"><summary>exec call · 2026-12-02T20:59:15.373Z · source record 31</summary><pre>text(await tools.exec_command({cmd:&quot;cat RUPStrikesBack/.claude/commands/rup-manager.md RUPStrikesBack/.claude/commands/sprint.md RUPStrikesBack/rules/generic/sprint_definition.md&quot;,&quot;max_output_tokens&quot;:21000}));
+text(await tools.exec_command({cmd:&quot;sed -n &#x27;220,410p&#x27; RUPStrikesBack.patch/RUP_patch.md &amp;&amp; sed -n &#x27;642,710p&#x27; PLAN.md &amp;&amp; sed -n &#x27;795,875p&#x27; BACKLOG.md &amp;&amp; cat BUGS.md&quot;,&quot;max_output_tokens&quot;:12000}));
+</pre></details><details id="r35"><summary>exec result · 2026-12-02T20:59:15.695Z · source record 35</summary><pre>Type: input_text
+
+Text: Script completed
+Wall time 0.3 seconds
+Output:
+
+Type: input_text
+
+Text: Warning: truncated output (original token count: 12057)
+Total output lines: 2
+
+Chunk id: 179d8f
+
+Wall time seconds: 9.792e-06
+
+Exit code: 0
+
+Original token count: 5288
+
+Output: # RUP Cycle Manager - Complete Process Orchestration
+
+Execute the complete Rational Unified Process cycle with test-first quality gates.
+
+## Overview
+
+This manager orchestrates all RUP phases by executing specialized agent instructions in sequence:
+
+| Phase | Agents | Output |
+|-------|--------|--------|
+| Phase 1: Setup | Contractor + Analyst | `sprint_N_setup.md` |
+| Phase 2: Design | Designer + Test Architect | `sprint_N_design.md` (includes test spec) |
+| Phase 3: Construction | Constructor | `sprint_N_implementation.md` |
+| Phase 4: Quality Gates | Test Executor | logs + `sprint_N_tests.md` |
+| Phase 5: Wrap-up | Documentor | README + traceability |
+
+## Instructions
+
+Execute all five phases in sequence. Each phase reads and executes its specialized agent&#x27;s instructions. The manager handles transitions, git commits, and maintains flow continuity.
+
+---
+
+## Step 0: Detect Mode and Test Parameters (ONCE)
+
+**Before starting any phases, determine execution parameters:**
+
+1. **Read PLAN.md**
+2. **Identify the active Sprint** (Sprint with `Status: Progress`)
+3. **Extract parameters:**
+
+| Parameter | Values | Default |
+|-----------|--------|---------|
+| `Mode:` | `managed`, `YOLO` | `managed` |
+| `Test:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Regression:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Regression scope:` | component name | (full suite) |
+
+See `rules/generic/sprint_definition.md` for parameter details.
+
+4. **Display Combined Banner:**
+
+```text
+═══════════════════════════════════════════════════════════════
+SPRINT [N] | MODE: [YOLO|managed] | Test: [values] | Regression: [values]
+═══════════════════════════════════════════════════════════════
+```
+
+If **YOLO Mode**:
+```
+YOLO: All outputs self-approved, no waits, 10-min limit.
+- Agents make reasonable assumptions
+- All decisions logged in implementation docs
+- Critical failures still stop execution
+```
+
+If **Managed Mode**:
+```
+MANAGED: Human-supervised at each phase.
+- Explicit approvals required
+- Agents ask for clarification
+- Recommended for complex/high-risk work
+```
+
+**All subsequent phases use this banner. Do NOT re-read PLAN.md for mode or sprint number.**
+
+---
+
+## YOLO Mode Speed Directive
+
+**TIME LIMIT:** Complete all 5 phases in MAX 10 minutes.
+
+**Speed Rules:**
+- Write MINIMAL documentation (bullets, not paragraphs)
+- Reference previous Sprints instead of re-explaining
+- Skip verbose examples - write code instead
+- Design: Endpoint list + data structures ONLY
+- Tests: Test table + pass/fail results ONLY
+- Max 3 YOLO decisions per phase (3 lines each)
+- NO redundant text, NO over-explanation
+
+---
+
+## Phase 1: Execute Setup (Contracting + Inception)
+
+Read `.claude/commands/agents/agent-contractor.md` and `.claude/commands/agents/agent-analyst.md` — skip Step 0 (mode detection) in both; mode is already set in the Step 0 banner.
+
+Produce a **single file** `progress/sprint_N/sprint_N_setup.md` with two sections:
+
+```markdown
+## Contract
+[contractor output: rules understood, responsibilities, constraints, open questions]
+
+## Analysis
+[analyst output: backlog items analyzed, feasibility, compatibility, open questions]
+```
+
+Update `PROGRESS_BOARD.md`: Sprint → `under_analysis`; Backlog Items → `analysed`
+
+**Decision Point:** If any critical ambiguity exists in either section, stop and request clarification.
+
+**Commit:** `docs(sprint-N): setup phase — contract and analysis` · Push.
+
+---
+
+## Phase 2: Execute Design + Test Specification
+
+Read `.claude/commands/agents/agent-designer.md` — skip Step 0 and Step 8 (&quot;Await Approval&quot;).
+
+- **YOLO mode:** Self-approve immediately after writing; no wait.
+- **Managed mode:** Wait for explicit Product Owner approval before continuing.
+
+The design document `progress/sprint_N/sprint_N_design.md` **MUST** include a `### Testing Strategy` section. See `rules/generic/testing_strategy_template.md` for the required format.
+
+**Immediately after writing the design** (no separate commit), execute Test Architect procedure from `rules/generic/test_procedures.md` Part 1:
+
+1. Read the `### Testing Strategy` section and the `Test:` param from the Step 0 banner
+2. Append a `## Test Specification` section to `sprint_N_design.md` (SM-N / UT-N / IT-N + traceability table)
+3. Append test skeletons to existing files in `tests/smoke/`, `tests/unit/`, `tests/integration/` (one file per component/domain, not per sprint)
+4. Register new tests in appropriate `tests/manifests/component_*.manifest`
+5. Write `progress/sprint_N/new_tests.manifest` (format: `suite:script[:function]`)
+6. Verify skeletons run and produce expected failures: `tests/run.sh --unit`
+
+Update `PROGRESS_BOARD.md`: Backlog Items → `designed` → `test_specified`
+
+**Decision Point:** If test scope is unclear after reading the Testing Strategy, stop and request clarification before writing skeletons.
+
+**Commit:** `docs(sprint-N): design, test spec, and test skeletons` · Push.
+
+---
+
+## Phase 3: Execute Construction
+
+Read `.claude/commands/agents/agent-constructor.md` — skip Step 0.
+
+**Override:** Do NOT create new test cases. Tests were already specified in Phase 2. The Constructor:
+
+1. Implements code to satisfy the design
+2. Fills in any `# TODO: implement` stubs in test skeletons
+3. Does NOT invent new test cases
+
+Produce `progress/sprint_N/sprint_N_implementation.md`.
+
+Update `PROGRESS_BOARD.md`: Sprint → `under_construction`; Backlog Items → `under_construction`
+
+**Commit:** `feat(sprint-N): implement [brief description]` · Push.
+
+**Do NOT proceed to Phase 5. Proceed to Phase 4.**
+
+---
+
+## Phase 4: Execute Quality Gates
+
+Execute Test Executor procedure from `rules/generic/test_procedures.md` Part 2. Use `Test:` and `Regression:` from the Step 0 banner.
+
+### Mandatory Log Artifacts
+
+Every gate execution **MUST** produce a timestamped log file:
+
+```bash
+TS=&quot;$(date -u &#x27;+%Y%m%d_%H%M%S&#x27;)&quot;
+LOG=&quot;progress/sprint_N/test_run_&lt;gate&gt;_${TS}.log&quot;
+tests/run.sh --&lt;level&gt; [flags] 2&gt;&amp;1 | tee &quot;$LOG&quot;
+```
+
+Gate names: `A1_smoke`, `A2_unit`, `A3_integration`, `B1_smoke`, `B2_unit`, `B3_integration`
+
+### Phase A: New-Code Gates (per `Test:` parameter)
+
+Run only new tests from `new_tests.manifest`. Each must pass before the next:
+
+| Gate | Command | Condition |
+|------|---------|-----------|
+| A1 Smoke | `tests/run.sh --smoke --new-only progress/sprint_N/new_tests.manifest` | if `Test:` includes `smoke` |
+| A2 Unit | `tests/run.sh --unit --new-only progress/sprint_N/new_tests.manifest` | if `Test:` includes `unit` |
+| A3 Integration | `tests/run.sh --integration --new-only progress/sprint_N/new_tests.manifest` | if `Test:` includes `integration` |
+
+A1 fail = skip A2/A3 (build is too broken).
+
+### Phase B: Regression Gates (per `Regression:` parameter)
+
+Run after Phase A passes. Full suite unless `Regression scope:` is set:
+
+| Gate | Command | Condition |
+|------|---------|-----------|
+| B1 Smoke | `tests/run.sh --smoke [--component &lt;scope&gt;]` | if `Regression:` includes `smoke` |
+| B2 Unit | `tests/run.sh --unit [--component &lt;scope&gt;]` | if `Regression:` includes `unit` |
+| B3 Integration | `tests/run.sh --integration [--component &lt;scope&gt;]` | if `Regression:` includes `integration` |
+
+### Retry Policy
+
+| Mode | Retries 1-4 | Retry 5 | Retries 6-10 | After 10 |
+|------|-------------|---------|--------------|----------|
+| Managed | Auto fix-and-rerun | Human escalation | Continue if approved | Sprint `failed` |
+| YOLO | Auto fix-and-rerun | Auto | Auto | Sprint `failed` |
+
+See `rules/generic/test_failure_classification.md` for flaky vs broken handling.
+
+### YOLO Mode Thresholds
+
+| Test Level | Required Pass Rate |
+|------------|-------------------|
+| Smoke | 100% (no exceptions) |
+| Unit | 100% (no exceptions) |
+| Integration | ≥80% with failures documented |
+
+### On Failure
+
+1. Hand failure report to Constructor (Phase 3)
+2. Constructor fixes the code
+3. Test Executor re-runs the failing gate
+4. Repeat until pass or retries exhausted
+
+Produce `progress/sprint_N/sprint_N_tests.md` with `## Artifacts` listing all log paths.
+
+Update `PROGRESS_BOARD.md`: Items → `smoke_passed` / `unit_tested` / `integration_tested` / `tested` (or `failed`); Sprint → `implemented` / `implemented_partially` / `failed`.
+
+**Commit:** `test(sprint-N): quality gates — [pass/fail summary]` · Push.
+
+**Phase 5 only after all gates pass (or YOLO threshold met). If retries exhausted → mark `failed`, still run Phase 5 for documentation.**
+
+---
+
+## Bug Handling
+
+Bugs discovered during phases follow `rules/generic/bug_policy.md`:
+
+- **Fold-in:** Fix as part of current backlog item (default)
+- **Promote:** Create new backlog item if scope expands
+
+Register bugs in `progress/sprint_N/sprint_N_bugs.md`.
+
+---
+
+## Phase 5: Execute Wrap-up
+
+Read `.claude/commands/agents/agent-documentor.md` and execute with these focuses:
+
+1. **Update `README.md`** — Add `### Sprint N — [title]` to Recent Updates section
+2. **Create backlog traceability symlinks** in `progress/backlog/[ITEM-ID]/`
+3. **Inline compliance check** (verify before committing):
+   - All sprint artifacts exist: `setup.md`, `design.md`, `implementation.md`, `tests.md`, log files
+   - No `exit` commands in copy-paste blocks
+   - All log file paths listed in `tests.md ## Artifacts`
+4. **Verify PROGRESS_BOARD.md** final state is correct
+
+**Commit:** `docs(sprint-N): update README and backlog traceability` · Push.
+
+---
+
+## Step 6: Final Summary (MANDATORY)
+
+**CRITICAL**: After all phases complete, you MUST provide this summary.
+
+```markdown
+# RUP Cycle — Sprint [N] Completion Report
+
+Sprint: N | Mode: [YOLO|managed] | Status: [implemented|implemented_partially|failed]
+
+## Phases Executed
+
+| Phase | Status | Output |
+|-------|--------|--------|
+| Phase 1 Setup | done | sprint_N_setup.md |
+| Phase 2 Design | done | sprint_N_design.md (includes test spec) |
+| Phase 3 Construction | done | sprint_N_implementation.md |
+| Phase 4 Quality Gates | [pass/fail] | [N] log files + sprint_N_tests.md |
+| Phase 5 Wrap-up | done | README + backlog traceability |
+
+## Backlog Items
+
+| Item | Status | Tests |
+|------|--------|-------|
+| PBI-N | tested/failed | N pass / N fail |
+
+## Quality Gates
+
+| Gate | Result | Retries |
+|------|--------|---------|
+| A1 Smoke | [pass/skip/fail] | N |
+| A2 Unit | [pass/skip/fail] | N |
+| A3 Integration | [pass/skip/fail] | N |
+| B1 Smoke | [pass/skip/fail] | N |
+| B2 Unit | [pass/skip/fail] | N |
+| B3 Integration | [pass/skip/fail] | N |
+
+## Test Parameters
+
+- Test: [value]
+- Regression: [value]
+- Regression scope: [component or &quot;full suite&quot;]
+- Flaky tests deferred: [list or &quot;None&quot;]
+
+## Commits
+
+- [hash] docs(sprint-N): setup phase — contract and analysis
+- [hash] docs(sprint-N): design, test spec, and test skeletons
+- [hash] feat(sprint-N): implement [description]
+- [hash] test(sprint-N): quality gates — [summary]
+- [hash] docs(sprint-N): update README and backlog traceability
+
+## Files Modified
+
+[list all modified/created files]
+
+## Deferred Items
+
+[list or &quot;None&quot;]
+```
+
+---
+
+## Orchestration Notes
+
+### Error Handling
+
+If any phase encounters issues:
+- Stop execution at that phase
+- Report the issue clearly
+- Preserve partial progress via git commits
+- Wait for Product Owner clarification
+- Can resume by re-invoking this manager
+
+### State Management
+
+- PROGRESS_BOARD.md tracks Sprint and Backlog Item states
+- Each phase updates its respective sections
+- Git commits serve as synchronization checkpoints
+
+### Phase Independence
+
+Individual agents can still be invoked separately:
+- Useful for resuming after manual fixes
+- Allows targeted phase re-execution
+
+---
+
+## Execution Checklist
+
+**IMPORTANT**: The RUP Manager MUST complete ALL 6 steps:
+
+- [ ] **Step 0** — Mode + test params detected; banner displayed
+- [ ] **Phase 1** — Setup (contract + analysis) → `sprint_N_setup.md` → commit, push
+- [ ] **Phase 2** — Design + test spec + skeletons → `sprint_N_design.md` + `new_tests.manifest` → commit, push
+- [ ] **Phase 3** — Construction (no new tests) → `sprint_N_implementation.md` → commit, push
+- [ ] **Phase 4** — Quality gates (Phase A + Phase B) → log files + `sprint_N_tests.md` → commit, push
+- [ ] **Phase 5** — Wrap-up (README + backlog traceability) → commit, push
+- [ ] **Step 6** — Final Summary (MANDATORY — never skip)
+
+---
+
+## Related Rules
+
+| Rule File | Purpose |
+|-----------|---------|
+| `rules/generic/sprint_definition.md` | Sprint format, Test/Regression params |
+| `rules/generic/backlog_item_definition.md` | Backlog item format |
+| `rules/generic/testing_strategy_template.md` | Designer&#x27;s testing strategy template |
+| `rules/generic/test_procedures.md` | Test Architect + Executor procedures |
+| `rules/generic/test_failure_classification.md` | Flaky vs broken handling |
+| `rules/generic/bug_policy.md` | Bug fold-in vs promote |
+
+---
+
+## Usage
+
+To execute a complete RUP cycle:
+
+1. Ensure PLAN.md has a Sprint with `Status: Progress` and required fields (`Mode:`, `Test:`, `Regression:`)
+2. Invoke this manager: `/rup-manager`
+3. Manager automatically executes all 6 steps
+4. Verify all checklist items are completed
+
+**Note**: For manual phase control, invoke individual agent commands directly (see `agents/README.md`).
+# /sprint — Sprint Management
+
+Manage sprints in `PLAN.md`.
+
+## Usage
+
+```
+/sprint create [&lt;N&gt;] [--title &lt;title&gt;] [--items &lt;ID1,ID2,...&gt;]
+/sprint status [&lt;N&gt;]
+/sprint close [&lt;N&gt;]
+/sprint start [&lt;N&gt;]
+```
+
+## Operations
+
+### create
+
+Create a new sprint entry in `PLAN.md`.
+
+**Steps:**
+1. Read `PLAN.md` to find next sprint number (or use provided N)
+2. Read `BACKLOG.md` to validate item IDs
+3. Ask user for:
+   - Title (short description of sprint goal)
+   - Mode: `managed` or `YOLO`
+   - Test levels: `smoke`, `unit`, `integration`, or `none`
+   - Regression levels: `smoke`, `unit`, `integration`, or `none`
+   - Backlog items to include (if not provided via --items)
+4. Validate all required fields present
+5. Append sprint to `PLAN.md`
+6. Update `PROGRESS_BOARD.md` — add items with status &quot;Planned&quot;
+
+### status
+
+Show sprint status.
+
+**Steps:**
+1. Read `PLAN.md`
+2. If N provided, show that sprint; otherwise show active sprint (Status: Progress)
+3. Display: status, mode, test/regression requirements, items, progress from PROGRESS_BOARD.md
+
+### start
+
+Start a sprint (transition from Planned to Progress).
+
+**Steps:**
+1. Verify sprint exists and has Status: Planned
+2. Update sprint status to &quot;Progress&quot; in `PLAN.md`
+3. Update `PROGRESS_BOARD.md` — items to &quot;under_analysis&quot;
+
+### close
+
+Complete a sprint.
+
+**Steps:**
+1. Verify all quality gates passed (check `progress/sprint_N/sprint_N_tests.md`)
+2. Update sprint status to &quot;Done&quot; in `PLAN.md`
+3. Update `PROGRESS_BOARD.md` — move items to &quot;Done&quot;
+4. Optionally prompt for retrospective notes
+
+---
+
+## Format
+
+See `rules/generic/sprint_definition.md` for full specification.
+
+```markdown
+## Sprint &lt;N&gt; - &lt;Title&gt;
+
+Status: Planned | Progress | Done
+Mode: managed | YOLO
+Test: &lt;smoke | unit | integration | none&gt;
+Regression: &lt;smoke | unit | integration | none&gt;
+
+&lt;Optional: 1-2 sentences of context&gt;
+
+Backlog Items:
+
+* &lt;ID&gt;. &lt;Title&gt;
+```
+
+## Required Fields
+
+| Field | Values | Default |
+|-------|--------|---------|
+| Status | `Planned`, `Progress`, `Done` | `Planned` |
+| Mode | `managed`, `YOLO` | `managed` |
+| Test | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| Regression | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+
+## Validation
+
+Before saving, verify:
+
+| Check | Rule |
+|-------|------|
+| Sprint N | Sequential, no gaps |
+| Status | Valid value |
+| Mode | Valid value |
+| Test | Required, valid values |
+| Regression | Required, valid values |
+| Items exist | All IDs must exist in BACKLOG.md |
+| No duplicates | Item cannot be in multiple active sprints |
+
+## Status Transitions
+
+```
+Planned → Progress → Done
+                  → Failed
+```
+
+- `Planned → Progress`: When `/sprint start` or `/rup-manager` begins
+- `Progress → Done`: When `/sprint close` after all gates pass
+- `Progress → Failed`: When quality gates fail after retries exhausted
+# Sprint Definition
+
+A sprint entry in `PLAN.md` describes a unit of work the team commits to delivering. It must state what will be tested and what must not regress — so the implementor knows the quality bar before writing a line of code.
+
+---
+
+## Format
+
+```markdown
+## Sprint &lt;N&gt; - &lt;Title&gt;
+
+Status: Planned | Progress | Done
+Mode: managed | YOLO
+Test: &lt;smoke | unit | integration | none&gt;
+Regression: &lt;smoke | unit | integration | none&gt;
+
+&lt;Optional: 1-2 sentences of context if the sprint is non-obvious.&gt;
+
+Backlog Items:
+
+* &lt;ID&gt;. &lt;Title&gt;
+```
+
+---
+
+## Fields
+
+| Field | Required | Values | Description |
+|-------|----------|--------|-------------|
+| Status | Yes | `Planned`, `Progress`, `Done` | Current state of the sprint |
+| Mode | Yes | `managed`, `YOLO` | `managed` = full RUP gates; `YOLO` = autonomous, minimal ceremony |
+| Test | Yes | Comma-separated list | Which test levels to run for new code |
+| Regression | Yes | Comma-separated list | Which existing tests to re-run after new-code gates pass |
+
+### Test Parameter Values
+
+| Value | Meaning |
+|-------|---------|
+| `smoke` | Quick critical checks in `tests/smoke/`. Fast gate to determine &quot;is it testable?&quot; |
+| `unit` | Unit tests in `tests/unit/`. Tests individual functions. |
+| `integration` | Integration tests in `tests/integration/`. End-to-end scenarios. |
+| `none` | No new tests. For documentation-only or review-only sprints. |
+
+**Defaults if omitted:** `Test: unit, integration`
+
+### Regression Parameter Values
+
+| Value | Meaning |
+|-------|---------|
+| `smoke` | Re-run smoke tests only. Fastest regression. |
+| `unit` | Re-run all unit tests (old + new). Good balance. |
+| `integration` | Re-run all integration tests. Slowest but most thorough. |
+| `none` | Skip regression. Only for experimental/throwaway sprints. |
+
+**Defaults if omitted:** `Regression: unit, integration`
+
+### Optional: Regression Scope
+
+Limit regression to specific component:
+
+```markdown
+Regression scope: emit
+```
+
+Available scopes map to `tests/manifests/component_&lt;scope&gt;.manifest`.
+
+---
+
+## Constraints
+
+| Rule | Rationale |
+|------|-----------|
+| `Test` and `Regression` are required | They define exit criteria — no ambiguity |
+| No design in sprint entry | Design belongs in elaboration document |
+| No sub-tasks | Sub-tasks emerge during phases |
+| No implementation notes | Implementation belongs in construction |
+| One coherent deliverable | Bundle items only when tightly coupled |
+
+---
+
+## Status Transitions
+
+```
+Planned → Progress → Done
+```
+
+| Transition | Trigger |
+|------------|---------|
+| `Planned → Progress` | When `/rup-cycle` or Phase 1 starts |
+| `Progress → Done` | When all quality gates pass and Phase 5 completes |
+| `Progress → Failed` | When retries exhausted and gates fail |
+
+---
+
+## Examples
+
+### Good Example
+
+```markdown
+## Sprint 8 - curl backend for emit.sh
+
+Status: Planned
+Mode: YOLO
+Test: unit
+Reg…2057 tokens truncated…r&#x27;s slide references. It must lead a reader through the increment
+without requiring them to assemble instructions from implementation records,
+raw logs, screenshots or slide notes. Link this entry point prominently from
+the project README, sprint manual and handover record.
+
+Keep the operating reference in `progress/sprint_N/user_manual.md`. State
+supported tasks, prerequisites, recovery and known limits, and link to the
+presentation walkthrough. A release-ready copy may be promoted to `docs/`
+after review, with its scope and links reconciled. Do not create a second
+manual in the repository root. Record the demonstration and Product Owner
+decision in `progress/sprint_N/sprint_N_handover.md`; place rehearsal logs,
+captures, saved outputs and validation receipts in `progress/sprint_N/tests/`.
+
+Use the canonical PPTX path for revisions. Remove superseded working decks
+from the user-facing delivery set when authorized; preserve necessary history
+in Git and retained evidence. Do not remove a user&#x27;s open-file lock or session
+data. Keep private slide-build intermediates outside the delivery set.
+
+#### The Markdown end-to-end walkthrough
+
+Start with the sprint goal, what the user will accomplish, and the real
+starting state. List the supported variations the sprint promised to exercise,
+such as languages, backends, input types, optional stages or configuration
+profiles. Include their actual paths through the demonstration. For each
+numbered stage, provide the action or copyable command, its required inputs,
+the expected visible result, how the reader checks it, its relevant requirement
+and PBI, and the matching slide or section. Show intermediate outputs as well
+as the final result. Include inspection commands or product screens that make
+saved output understandable to a person; a UUID or file path alone is
+insufficient.
+
+For a CLI product, provide a complete manual sequence in execution order.
+Establish the working directory, settings, dependencies, data and result store
+before first use. Use staged, verified inputs; do not publish nonexistent
+example paths as working commands. When an input needs staging, include the
+actual acquisition/preparation steps or a verified linked procedure. State
+language, duration and participant characteristics of demo recordings and
+retain source URLs and reference provenance in the fixture/evidence record.
+Speech clips cannot establish a multi-participant meeting capability. Keep
+test-only reference injection in the test documentation; demonstrate product
+behavior with the actual inputs and models.
+
+Keep dependent commands in one named shell session, or print complete commands
+for another Terminal with actual IDs and paths. Explain prompts, required
+operator input and the visible saved change. Do not rely on undefined shell
+variables, an unverified personal identity or invented corrections. For a GUI
+stage, describe the controls to use, what to listen to or inspect, how to save,
+undo or restore, and when an external CLI change requires a refresh or restart.
+Show relevant playback, selection and correction controls where delivered.
+Label optional steps, the effects of skipping them, and retained neutral or
+unknown values. Explain failure/recovery branches and any invalidation of
+derived results after a correction or configuration change.
+
+When a guided demo runner is provided, expose one documented entry point with
+preflight, live and unattended-rehearsal modes. The live mode must pause for
+inspection and genuine operator input; rehearsal must identify skipped human
+checks. Match its stages and outputs to the manual sequence and current slide
+map. Preflight checks actual data, settings, model/tool dependencies and
+required retained evidence. A runner&#x27;s successful exit records completion of
+the walkthrough; report each capability&#x27;s outcome separately. Failed model
+validation may be a demonstrated experiment result, and must remain visible.
+Use the project&#x27;s working language for instructions and status messages;
+retain the source language of recordings and transcripts.
+
+For a non-executable iteration, use the same walkthrough structure to open,
+inspect and assess the delivered documents, decisions or experiment results.
+State which operating steps do not apply and why.
+
+#### PPTX structure and readability
+
+Use a readable, consistent presentation layout with clear titles, adequate
+type size and contrast, sufficient spacing, and short text blocks. Add an
+agenda near the beginning and titled divider slides between major sections.
+Keep the following content in this order, grouping sections proportionately
+to the sprint:
+
+1. Sprint goal, user problem, promised outcomes and accepted scope.
+2. High-level architecture and processing pipeline, before the walkthrough.
+3. The complete user journey, with inputs, actual commands or controls,
+   intermediate results and final output.
+4. Experiments, material failures, attempted improvements and comparative
+   measurements, with their implications and limits.
+5. Delivered and unfinished backlog items, conclusions, priorities and the
+   Product Owner decision sought. End with conclusions and next decisions.
+
+The deck must allocate enough slides for the user journey to be understood
+without narration. An agenda, a single list of steps or a technical parameter
+## Sprint E.25 - Replay APEXlang stories and qualify mixed-format staging
+
+Status: Planned
+Mode: YOLO
+Test: integration
+Regression: smoke, unit, integration
+
+Use the qualified E.24 native source/tool/evidence path to replay the nonduplicated completed actor stories in APEXlang, exercise one same-application release with independently staged classic and APEXlang contributions and its conflict/stale-state cases, and compare the results with historical classic E.x evidence. PBI-102, PBI-099, PBI-100 and PBI-103 form one integrated journey and decision-ready comparison; comparison consumes the same observations rather than adding a third sprint or benchmark campaign. E.24 must establish the native capabilities required by each dependent case; independently useful historical-evidence analysis remains possible if a native limitation prevents a later case. Unsupported mixed staging may produce the evidenced limitation outcome expressly allowed by PBI-099/PBI-100, while unmet mandatory success criteria elsewhere remain unmet. [BACKLOG](BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) owns acceptance and the [reuse rationale](docs/apexlang-investigation.md#sprint-grouping-and-evidence-reuse) owns the planning explanation; PLAN owns assignments and activation.
+
+New integration checks cover selected real user stories, native mixed-release composition and safe repeat, actual combined application behavior, and refusal of stale or conflicting cross-format definitions. Existing smoke checks establish source/runtime readiness; affected unit regression protects the shared selection/verifier contracts; affected integration regression protects current-candidate evidence, native provenance and application upgrade behavior. No new unit layer is presumed for unchanged tooling: if design introduces or changes support logic, add its appropriate new unit checks and reconcile Test before implementation. Apply the same P15 audit and exact-check reconciliation as E.24 rather than inheriting the entire historical integration aggregate.
+
+Reuse E.24&#x27;s immutable fixture inputs, pinned tools and applicable observations, with ownership, reset and isolation checked before reusing a prepared environment. Cite E.24 executions for overlapping PBI-102 assertions only when they prove the exact story and remain applicable; run fresh full required validation for each new integrated/release candidate. PBI-100 extends the PBI-099 fixture with negative cases, and PBI-103 consumes both the replay and mixed-staging records without another positive replay. Historical classic evidence is a comparison baseline, never a new candidate pass; record missing measurements and changed versions, hosts and workloads. Fresh classic work is limited to the requested mixed-staging contribution or an evidenced affected compatibility gap. Do not replace the same-application mixed-staging proof with two applications or common-format staging, and do not build a custom PROJECT replacement. By explicit Product Owner direction, the sprint remains Planned in YOLO mode with no production-readiness or Lifecycle Architecture acceptance implied.
+
+By Product Owner direction, E.25 will fix [BUG-1](BUGS.md#bug-1--platform-cleanup-failure-can-leave-pr-testing-green) before relying on the reused PR verifier. Hosted integration validation must show that a cleanup failure preserves the passing test report and publishes `Testing: failure`, and that a fresh run with successful cleanup publishes `Testing: success`.
+
+Backlog Items:
+
+* PBI-099. Assemble classic and APEXlang staging in one native release
+* PBI-100. Verify conflicts and stale-state handling in mixed staging
+* PBI-102. Replay representative completed user stories using APEXlang
+* PBI-103. Compare APEXlang replay with historical classic evidence
+
+### PBI-096. Investigate APEXlang CI/CD against current SQLcl PROJECT use cases
+
+Investigate APEXlang CI/CD techniques using Oracle documentation and relevant expert blogs, mapping documented capabilities and limitations to the existing SQLcl PROJECT lifecycle and UC-1 through UC-12. Explain version prerequisites, source capture and collaboration, validation, release packaging and promotion, drift and recovery, and application identity and retained-data implications so the team can judge whether further qualification is worthwhile. Work autonomously in YOLO mode within a research-only scope, distinguishing documented support, project-specific inference and unresolved questions without implementing, upgrading tools, changing pipelines or deploying anything.
+
+Test: Review confirms a dated, source-linked investigation maps every existing use case and native PROJECT lifecycle operation, identifies prerequisites and evidence gaps, and offers a justified next-step recommendation without implementation or environment changes.
+
+Status: Done
+
+### PBI-097. Qualify APEXlang sources in the existing native PROJECT pipeline
+
+Establish APEXlang source processing in the existing repository and native SQLcl PROJECT pipeline, using historical classic delivery evidence as the reference rather than repeating its full qualification. Resolve supported configuration, compiler prerequisites, artifact contents and source authority using a pinned compatible toolchain. Keep SQLcl PROJECT, database migrations and GitHub Actions responsible for their existing duties, with fresh classic checks limited to an affected compatibility boundary or the mixed-staging experiment.
+
+Test: Demonstrate native APEXlang capture, staging, verification, release, packaging and deployment with attributable source and artifact contents, explain differences from cited classic evidence, and reject incompatible or ambiguous inputs.
+
+Status: Done
+
+### PBI-098. Verify APEXlang application capture and reconstruction fidelity
+
+Establish APEXlang capture and reconstruction fidelity for accepted application definitions and private target mappings, referencing existing classic capture evidence and source snapshots. Cover additions, edits, deletions, renames, shared definitions and binary assets, including translations, plug-ins and subscriptions where used by the selected application. Make missing dependencies, identity changes and repeat-export churn visible without requiring a second full classic round trip.
+
+Test: Demonstrate equivalent supported definitions and behavior after the APEXlang round trip against the accepted baseline, preserved asset bytes and intended identities, correct deletion and repeat-export results, and detected missing dependencies or conflicting mappings with gaps in historical comparison stated.
+
+Status: Done
+
+### PBI-099. Assemble classic and APEXlang staging in one native release
+
+Determine whether one classic-export contribution and one APEXlang contribution can retain their separate native staging in the same repository and delivery session and reach one SQLcl PROJECT release for the same logical application. Preserve both developers&#x27; intended changes and existing component ownership and combined-candidate validation. Establish actual native support and application-state ordering rather than converting both contributions to a common format and calling that mixed staging. If native PROJECT cannot satisfy this scenario, retain reproducible mismatch evidence and return alternatives for a Product Owner decision without a custom staging or deployment substitute.
+
+Test: Demonstrate one classic and one APEXlang contribution staged independently and assembled into one native artifact whose deployment and safe repeat preserve both changes in one application, with attributable staging and target-state evidence, or reproduce the native limitation and explicitly leave coexistence unqualified.
+
+Status: Proposed
+
+### PBI-100. Verify conflicts and stale-state handling in mixed staging
+
+Challenge the mixed classic and APEXlang release scenario with overlapping application definitions and stale source states so a later application installation cannot silently erase an earlier contribution. Retain the existing component reservation, reviewed conflict-resolution and current-candidate controls while checking the additional cross-format boundary. Use the same mixed-staging fixture as PBI-099 and extend only its negative cases, without creating another full authoring-mode replay.
+
+Test: Demonstrate that stale or conflicting mixed-format contributions cannot receive accepted release status until corrected and revalidated, with both intended changes present in the corrected deployment and original failure evidence retained, or record the evidenced native limitation without claiming protection.
+
+Status: Proposed
+
+### PBI-101. Validate APEXlang-aware test selection and evidence freshness
+
+Ensure APEXlang application definitions, embedded code and shared dependencies select the required existing behavioral tests and invalidate affected prior evidence. Extend the exported-source and evidence work of PBI-093 through PBI-095 only where the new representation changes relevant inputs, preserving native utPLSQL execution and authenticated complete candidate gates. Keep language compilation distinct from behavioral acceptance and avoid duplicate test-selection or evidence authorities.
+
+Test: Demonstrate relevant APEXlang edits, additions, deletions and shared-dependency changes select the expected suites and reject stale evidence, unrelated changes retain permitted reuse, and real failing and corrected Oracle outcomes propagate through the CLI and existing PR verifier.
+
+Status: Done
+
+### PBI-102. Replay representative completed user stories using APEXlang
+
+Replay a nonduplicated selection of already demonstrated user stories using APEXlang, preserving their original actor goals and observable acceptance outcomes and comparing results with historical E.x evidence. Trace selected stories and omitted duplicate iterations to actual execution records, and retain known baselines, synthetic fixtures and assertions where applicable. Cover the developer-to-release journey and affected application integration boundaries without repeating the classic implementations or unchanged migration and platform research. Keep new or previously unproven behavior distinct from replayed evidence, and run fresh affected checks for every new candidate.
+
+Test: Demonstrate real APEXlang executions of the selected stories linked to their historical classic evidence, with acceptance outcomes, justified exclusions and reuse, identified baseline differences and missing evidence, and no claim that historical runs validate the new candidate.
+
+Status: Proposed
+
+### PBI-103. Compare APEXlang replay with historical classic evidence
+
+Compare new APEXlang story results with existing classic E.x execution evidence and report the separate mixed-staging experiment to judge benefits, costs and coexistence. Use recorded correctness, source churn, conflicts, authoring and review effort, feedback and release times, and setup and fidelity observations only where the historical evidence supports them. State missing measurements and differences in toolchain, host, workload, authoring style and setup explicitly, without presenting historical comparisons as controlled paired benchmarks or attributing every difference to APEXlang. Require no new classic benchmark campaign; any focused compatibility rerun must address an evidenced gap or affected boundary.
+
+Test: Review source-linked historical and new results, comparable observations, unknowns and confounding differences, the mixed-staging outcome and a justified recommendation without duplicate classic replay or unsupported savings claims.
+
+Status: Proposed
+# Bug register
+
+Defects found after sprint closure are registered here under [local RUP policy P16](RUPStrikesBack.patch/RUP_patch.md#p16-register-defects-discovered-after-sprint-closure). Each entry links to its sprint and evidence.
+
+## BUG-1 — Platform cleanup failure can leave PR Testing green
+
+- **Originating sprint** [E.24](PLAN.md#sprint-e24---qualify-native-apexlang-processing-and-test-evidence)
+- **Fix sprint** [E.25](PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging)
+- **Item** PBI-101, E.24 verifier workflow
+- **Severity** medium
+- **Status** open
+- **Discovered** 2026-12-02, post-closure review
+
+- **Symptom.** The PR can show `Testing: success` if database or temporary SQLcl connection-file cleanup fails after a passing `apxTest` report is uploaded. Source inspection established this path. The recorded green run completed platform cleanup successfully. [Green run](https://github.com/rstyczynski/APEX_CICD_E.24-verifier/actions/runs/46956295774) · [Cleanup receipt](progress/E.24/tests/hosted-green/native-e24-46956295774/platform-cleanup.txt)
+- **Root cause.** The Oracle job uploads the report before platform cleanup. The downstream Testing job runs regardless of the Oracle job&#x27;s result and can publish success based on the authenticated report alone. The report&#x27;s cleanup field covers work inside `apxTest`. [Artifact upload and platform cleanup](https://github.com/rstyczynski/APEX_CICD_E.24-verifier/blob/a0299d6e825ae7ffb81b408cad1e501eb7663064/.github/workflows/testing.yml#L298-L325) · [PR status publication](https://github.com/rstyczynski/APEX_CICD_E.24-verifier/blob/a0299d6e825ae7ffb81b408cad1e501eb7663064/.github/workflows/testing.yml#L396-L420)
+- **Fix.** Pending. Require successful platform cleanup before publishing `Testing: success` and retain the evidence when cleanup fails.
+- **Verification.** Pending. In a disposable workflow run, use a passing test report followed by a controlled platform cleanup failure. Confirm that GitHub preserves the report and publishes a failing `Testing` status. Confirm a fresh run with successful cleanup publishes success.
+
+## Sprint bug logs
+
+[E.1](progress/E.1/sprint_E.1_bugs.md) · [E.3](progress/E.3/sprint_E.3_bugs.md) · [E.6](progress/E.6/sprint_E.6_bugs.md) · [E.12](progress/E.12/sprint_E.12_bugs.md) · [E.13](progress/E.13/sprint_E.13_bugs.md) · [E.14](progress/E.14/sprint_E.14_bugs.md) · [E.15](progress/E.15/sprint_E.15_bugs.md) · [E.16](progress/E.16/sprint_E.16_bugs.md) · [E.17](progress/E.17/sprint_E.17_bugs.md) · [E.18](progress/E.18/sprint_E.18_bugs.md) · [E.19](progress/E.19/sprint_E.19_bugs.md) · [E.20](progress/E.20/sprint_E.20_bugs.md) · [E.21](progress/E.21/sprint_E.21_bugs.md) · [E.22](progress/E.22/sprint_E.22_bugs.md) · [E.24](progress/E.24/sprint_E.24_bugs.md)</pre></details><details id="r37"><summary>exec call · 2026-12-02T20:59:20.448Z · source record 37</summary><pre>text(await tools.exec_command({cmd:&quot;cat .agents/skills/rup-strikes-back/references/contract-and-analysis.md .agents/skills/rup-strikes-back/references/design-and-test.md .agents/skills/rup-strikes-back/references/construction.md .agents/skills/rup-strikes-back/references/quality-and-wrap-up.md .agents/skills/rup-strikes-back/references/validation-design.md &amp;&amp; sed -n &#x27;160,235p&#x27; RUPStrikesBack.patch/RUP_patch.md&quot;,&quot;max_output_tokens&quot;:9500}));
+text(await tools.exec_command({cmd:&quot;cat progress/E.24/sprint_E.24_closure.md progress/E.24/sprint_E.24_setup.md progress/E.24/sprint_E.24_design.md &amp;&amp; rg --files progress/E.24 | head -65 &amp;&amp; ls -a /Users/rstyczynski/.codex&quot;,&quot;max_output_tokens&quot;:13000}));
+</pre></details><details id="r41"><summary>exec result · 2026-12-02T20:59:20.789Z · source record 41</summary><pre>Type: input_text
+
+Text: Script completed
+Wall time 0.3 seconds
+Output:
+
+Type: input_text
+
+Text: Warning: truncated output (original token count: 13301)
+Total output lines: 2
+
+Chunk id: 0b06fe
+
+Wall time seconds: 1.7709e-05
+
+Exit code: 0
+
+Original token count: 3055
+
+Output: # Codex Adapter: Contract and Analysis Roles
+
+Canonical RUP Strikes Back procedures:
+
+- `RUPStrikesBack/.claude/commands/agents/agent-contractor.md`
+- `RUPStrikesBack/.claude/commands/agents/agent-analyst.md`
+
+Read and execute the applicable role procedures in the manager&#x27;s Phase 1 order. Codex may perform them serially in the manager context; these roles do not require separate subagents. Use a subagent only for independent, bounded investigation that will not edit shared sprint artifacts.
+
+When the local wrapper is present, apply its rules for non-code Sprint 0 and Inception work, material ambiguity, and Product Owner approval.
+# Codex Adapter: Design and Test Roles
+
+Canonical RUP Strikes Back procedures:
+
+- `RUPStrikesBack/.claude/commands/agents/agent-designer.md`
+- `RUPStrikesBack/rules/generic/test_procedures.md`, Part 1 (test architecture)
+- `RUPStrikesBack/rules/generic/testing_strategy_template.md`
+
+Read and execute these procedures in the manager&#x27;s Phase 2 order. Codex remains in the manager context through the design approval gate.
+
+When the local wrapper is present and the iteration is non-code-bearing, apply its rules to define review or experiment evidence rather than manufacturing automated tests or production implementation.
+
+Apply [deliberate validation design](validation-design.md) before construction: audit cost/coverage/dependencies, justify levels and scope, and reconcile PLAN.
+# Codex Adapter: Construction Role
+
+Canonical RUP Strikes Back procedure: `RUPStrikesBack/.claude/commands/agents/agent-constructor.md`.
+
+Read and execute it for a code-bearing Construction iteration or an approved Elaboration prototype. Do not invoke it merely because the source manager has a Construction phase.
+
+When the local wrapper is present, apply its iteration-profile and design-approval rules. A prototype must be identified as such, with its production-retention decision recorded in sprint evidence.
+# Codex Adapter: Quality and Wrap-up Roles
+
+Canonical RUP Strikes Back procedures:
+
+- `RUPStrikesBack/rules/generic/test_procedures.md`, Part 2 (test execution)
+- `RUPStrikesBack/.claude/commands/agents/agent-documentor.md`
+
+Read and execute them in the manager&#x27;s Phase 4 then Phase 5 order. When the local wrapper is present and the iteration is non-code-bearing, apply its rules: run the approved review or experiment and record its evidence instead of asserting code-test gates.
+
+When present, the local patch governs remote actions, project-level Transition meaning, and any project-specific traceability or documentation policy.
+
+## Sprint presentation lists and evidence
+
+In PPTX handover decks, format parallel items as editable native bullet paragraphs, rather than unmarked lines of text. Keep numbered lists for agendas, sequences and dependency-ordered roadmaps; do not add bullets alongside numbers. Treat a wrapped continuation as part of its item, with a hanging indent, and inspect the exported slides for marker spacing and wrapping. Leave prose, commands and titles unbulleted.
+
+Use direct descriptive titles and identify tools unambiguously (for example, SQLcl PROJECT). Avoid evaluative filler. Use screenshots whose relevant controls and values are legible at presentation size. A narrow browser side panel is not evidence of desktop usability. When the Product Owner requests desktop screenshots, repeat the needed views at a desktop viewport and verify the captured content fits. Preserve raw historical captures and label later repeats accurately; a later screenshot does not record an earlier action. Keep requested screenshots rather than substituting text summaries without the Product Owner&#x27;s agreement.
+
+### Repository trees and code listings
+
+Use Courier for directory trees, command listings and code blocks in this project&#x27;s PPTX decks; keep the deck&#x27;s existing typography for explanatory prose. Keep listings editable. Show directory hierarchy with aligned tree branches and one entry per line, rather than combining sibling paths with punctuation. An abbreviated tree must distinguish omitted content from literal paths and must reflect the repository actually inspected.
+
+Size the listing frame for its longest line. Do not let paths, filenames or command arguments wrap unintentionally, especially at hyphens. Prefer shortening the displayed scope, moving detail into another slide or separating explanation from the listing before shrinking text below a readable presentation size. Preserve complete filenames and meaningful hierarchy.
+
+Inspect the exported listing slides at presentation size in the intended viewer when available. Check alignment, intact filenames, command line breaks, margins and readability; package/layout checks alone do not establish this. Repair and inspect again after a font change, because monospaced text can be wider than the original font. When inserting slides, update page numbers and the maintained walkthrough&#x27;s slide map.
+
+Apply [deliberate validation design](validation-design.md) when executing gates: verify coverage union, candidate freshness and repeat triggers, measure comparable savings, and audit local policy/adapter behavior.
+# Deliberate validation design
+
+Apply [local P15](../../../../RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost) and the [test profile](../../../../docs/test-profile.md#deliberate-validation-design).
+
+Before construction, audit requirements/risks, source and shared-tool dependencies, prerequisites, cost and overlap. Explain every affected group inclusion/exclusion. Require early source identity and trust boundary refusal before costly setup. Choose focused development checks and complete final qualification. Justify Test, Regression and executable component scope, reconcile PLAN through rup-sprint, and trace the preserved coverage union. Do not select all levels/history by habit.
+
+Specify repeat triggers for source, dependencies, policy, trust and environment. Only pinned inputs and proven isolated/reset environments may be reused. Require fresh affected candidate evidence and cleanup. Compare equal real workloads before claiming savings; count setup and repeated checks as well as time.
+
+During quality execution, use the accepted specification and gate order/logs. A changed dependency revisits selection and freshness; it is not permission to skip a gate. Verify local policy/skill behavior and unchanged canonical submodule in P8. GitHub Actions and SQLcl PROJECT retain native responsibilities.
+- Construction emphasizes implementation and testing.
+- Transition emphasizes deployment, stabilization, and user feedback.
+
+All disciplines remain open to refinement in later iterations. In particular, business modeling and requirements are mostly established early, but evidence from design, implementation, testing, or use may require them to be revisited.
+
+## P3. Sprint wrap-up is not necessarily project Transition
+
+The RUP Strikes Back wrap-up phase completes and documents a sprint. It does not by itself mean that the product has entered the project-level Transition phase or is ready for release. Project-level Transition occurs when the project plan declares release, deployment, and adoption activities to be the dominant focus.
+
+## P4. A sprint may deliver multiple coherent outcomes
+
+A sprint may contain multiple independently coherent backlog items when they share a common iteration objective, have manageable dependencies, and can be reviewed together. This is particularly appropriate for Inception and Elaboration, where one iteration can establish several connected artifacts such as requirements, risks, scope, and an architecture baseline.
+
+Each backlog item must retain its own value statement and acceptance signal. The sprint design and wrap-up must identify the evidence for each item, so grouping does not hide incomplete work or weaken traceability. Split items into separate sprints when their dependencies, risk, approval needs, or validation methods would make a single review unclear.
+
+## P5. Process entry point and local method adoption
+
+The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. When installed, the root `RUP_patch.md` points to `RUPStrikesBack.patch/RUP_patch.md`, which defines local policy that supplements or overrides the generic method in the `RUPStrikesBack` submodule.
+
+Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies this local patch before executing the sprint.
+
+`rup-strikes-back` is the Codex method entry point. The submodule&#x27;s `/rup-manager` is a Claude compatibility command, not a native Codex command. Managed mode remains the default: the agent pauses for Product Owner approval at the defined decision points.
+
+## P6. Refine prototype work into hierarchical sub-PBIs
+
+When an accepted Inception architecture identifies a prototype PBI that spans
+several independently reviewable pieces of work, the following Elaboration
+iteration must refine that parent PBI before prototype construction. This is a
+required planning checkpoint, not permission to invent the work during
+Inception.
+
+Use hierarchical identifiers in the form `PBI-XX.YY`, where `PBI-XX` is the
+accepted parent PBI and `YY` is a sequential child number. For example,
+`PBI-011.1`, `PBI-011.2`, and `PBI-011.3` are child work items of `PBI-011`.
+
+Create the child items during the Elaboration sprint&#x27;s setup/design phase, in
+the active sprint&#x27;s design record. Each child item must state its parent, its
+bounded outcome, its acceptance evidence, and its dependency on other child
+items. Record the same identifiers on the progress board for status tracking.
+
+Child sub-PBIs are sprint-scoped refinements of their parent, not new
+Product-Owner backlog items. Keep the parent PBI in the root `BACKLOG.md` and
+`PLAN.md`; promote a child to a new root backlog item only when it gains
+independent product value, priority, or deferral authority. In managed mode,
+the Product Owner approves the proposed decomposition before prototype
+construction starts.
+
+## P7. Read the separate Product Owner preferences file
+
+`RUPStrikesBack.patch/USER_PREFERENCES.md` is this project&#x27;s plain Markdown
+customization file for durable preferences explicitly stated by the Product
+Owner. Read it alongside this patch before drafting new or revised
+project-authored narrative artifacts or a sprint review. The Product Owner
+may amend it through an explicit request; do not infer durable preferences
+from incidental conversation. A preference does not change a mandatory
+method-defined artifact structure unless the Product Owner explicitly asks
+for that process change.
+
+## P8. Reconcile documentation and verify before each commit
+
+Work may use multiple edits while completing one increment. An increment is
+an assigned PBI or a sprint-tracked child PBI with its own completion
+evidence. Do not commit after each file change or merely because a phase has
+advanced. After each increment is complete, reconcile its code, tests, and
+documentation as one unit. Before committing it, create or update the active
+sprint&#x27;s documentation audit under `progress/sprint_N/`. The audit must check
+the root SRS, architecture, test profile, sprint setup, accepted design and
+test specification, implementation record, functional test record, README,
+and progress board against the latest Product Owner decisions and actual
+executable behavior. Record each checked artifact, the evidence inspected,
+corrections made, and any unresolved approval or implementation dependency.
+Check copy-paste commands and expected output against real execution before
+calling them working examples. Label proposed commands and unrun tests as
+pending. Keep the required progress-board table, but follow
+`USER_PREFERENCES.md` for narrative documents.
+
+Chunk id: 5067000.0
+
+Wall time seconds: 1.025e-05
+
+Exit code: 0
+
+Original token count: 10079
+
+Output: # Sprint E.24 closure
+
+Closure decision: accepted in explicitly authorized YOLO mode on 2026-12-02T20:22:00.382499+00:00. All mandatory assigned outcomes are verified, every required quality gate passes, documentation/demonstration/presentation review passes, and no external blocker or unfinished E.24 requirement remains. This records sprint closure, not production toolchain adoption or project Lifecycle Architecture acceptance. Final origin publication is recorded in the handover after Git confirms it.
+
+## Acceptance and evidence
+
+PBI-097 qualifies native capture/stage/verify/release/package/deploy, exact tool pins, artifact/source attribution, configuration/compiler prerequisites, cited classic differences and required refusals. PBI-098 qualifies supported fidelity, intended mappings/identities/assets, actual mutations/deletion/repeat, real runtime behavior and dependency/conflict detection. PBI-101 qualifies relevant selection/stale refusal, permitted unrelated local reuse and real failed/corrected Oracle outcomes through the existing CLI and native-authenticated PR verifier. [Requirements/evidence](requirements-evidence.md) traces each criterion to its authority and actual records.
+
+All A2/A3/B1/B2/B3 gates pass in order. The [quality receipt](tests/quality-gates.json) pins logs/counts and the exact final B3 row-set refinement. Corrected run 46956295774 passes sixteen native cases and PR Testing; genuine red run 46954064248 remains authenticated but functionally rejected. Every one of 44 native archive members matches the native Git distribution; all 23 application files and independent definitions match; native upgrade/repeat preserves every expected key/field in twenty exact request/audit pairs. Source/native/qualifier/candidate roles are explicit in [source state](source-state.json).
+
+The [41-slide Markdown/PPTX walkthrough](sprint_E.24_increment_demo.md) and [manual](user_manual.md) are reconciled and seven Bash blocks rehearse successfully. Package/layout/import and full-size changed-slide review pass. Twelve genuine viewport captures and unchanged offline gallery retain actual UI observations and independent Oracle assertions. The [archive](chat/index.html) preserves full accessible actual messages/tools with stated coverage/privacy/truncation limits, not a completeness claim. [Final P8 audit](tests/final-audit.json) and [documentation review](sprint_E.24_documentation.md) pass.
+
+## Lifecycle and authorization
+
+The execution board advances from under_construction to implemented with all assigned parents/children tested after complete implementation/documentation and gates; canonical closure then moves E.24 and its seven board rows to Done. PLAN moves Progress to Done. Only assigned root PBI-097/PBI-098/PBI-101 align to the existing Done convention; criteria, priorities and other PBI states are unchanged. The Product Owner&#x27;s original end-to-end YOLO request authorizes autonomous review/closure and publication. No new Product Owner feedback is invented or inferred from silence.
+
+## Preserved boundaries and follow-up
+
+E.25 stays Planned. Broader PBI-093–095 features are not claimed delivered. The verified existing prepared-target ABI resolves the narrow execution path, superseding the earlier unnecessary broad prerequisite request. Native technologies retain their responsibilities and the primary repository remains private. Existing production metadata is unchanged. Retained failed-import recovery, mixed-staging success, full story replay and controlled speedup remain unqualified or separately planned, with historical comparison gaps explicit. They are not substituted for mandatory E.24 criteria.
+# Sprint E.24 setup
+
+## Contract
+
+Activated on 2026-12-02 under the Product Owner&#x27;s explicit end-to-end YOLO request. The [plan](../../PLAN.md#sprint-e24---qualify-native-apexlang-processing-and-test-evidence) assigns PBI-097, PBI-098 and PBI-101. Test: unit, integration. Regression: smoke, unit, integration. No other sprint is active. The user&#x27;s persistence instruction overrides the generic ten-minute cap and personal-edit activation gate. Roles run serially through the manager and all four phase adapters; no delegation is required. The local wrapper and preferences govern evidence, P8 audits and P9 demonstration. No submodule update is authorized.
+
+GitHub Actions owns visible sequencing, SQLcl PROJECT owns source capture, stage, verification, release, packaging and deployment, Git owns history, and utPLSQL owns behavioral execution. Only narrow supporting checks/adapters are permitted. The sprint work repository is private rstyczynski/APEX_CICD_E.24, created after confirming it did not exist. Progress belongs here in APEX_CICD. Final origin publication is authorized. No new persistent credentials/settings may be stored in scratch. The prepared-host read-only credential accommodation remains bounded by AGENTS; existing records are preserved.
+
+## Analysis
+
+[PBI definitions](../../BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline) own mandatory acceptance. [E.23 investigation](../../docs/apexlang-investigation.md) is historical research, not a runtime pass. [SRS](../../docs/srs.md) owns actor goals; [architecture](../../docs/architecture.md#native-technology-responsibilities) owns native boundaries. Developer A-01 captures and reviews one application; reviewer/packager A-02 tests committed source and creates native releases; operator A-03 reconstructs it with private mappings; laboratory user A-04 verifies behavior. GitHub A-05 supports authenticated candidate gates.
+
+The initial checkout was clean and E.24 had no evidence directory. Prepared Oracle inventory confirms APEX 24.2.0; available SQLcl clients report exact builds 25.4.1.022.0618 and 26.3.0.260.1620. Oracle publishes newer APEX and SQLcl downloads. Availability, checksums and real compatibility must be established, not inferred. Isolate qualification from retained author/UAT and use exact per-state metadata/client versions.
+
+E.22 source exists in sprint-work/E.22 and .local-apex/e22-repo. lib/core.cjs maps src/ as shared, but policy installs fixture SQL and lib/oracle.cjs executes that list; CLI offers run/verify and no record/reuse execution mode. Thus Proposed PBI-093–095 are not presumed delivered. A narrowly scoped Product Owner question asks whether to implement only necessary prerequisite behavior; independent native investigation continues. No completed item is claimed.
+
+The supported native Codex app-server thread/read interface succeeded after sandbox initialization failed and the required escalated retry succeeded. Timestamped paired archive snapshots preserve both outcomes, actual conversation and separate tools. Coverage is explicit in the [chat index](chat/index.md); buffers, unavailable content and later messages are not reconstructed. No --continue restart has been observed. Phase-level token accounting is unavailable.
+
+See the [checklist](requirements-evidence.md), [design](sprint_E.24_design.md) and [test record](sprint_E.24_tests.md).
+
+## Continuation refinement
+
+The [materialized analysis](sprint_E.24_analysis.md) and [inception summary](sprint_E.24_inception.md) preserve the actual setup analysis and later source findings in the canonical locations. The initial broad prerequisite assumption above is superseded by verified existing…3301 tokens truncated…-hosted environments, with source/archive attribution and refused incompatible/ambiguous inputs. Acceptance is R97-1/2 and applicable current-candidate native workflow evidence. Depends on PBI-097.1; hosted current guard/controller qualification remains pending until its actual run succeeds.
+
+## Retry refinement: independent native-format verifier contracts
+
+Accepted in YOLO for the already assigned PBI-101. The prior remaining-work audit incorrectly made every PBI-101 activity depend on the execution-adapter scope decision. The unchanged generic E.22 selection/snapshot/verify functions can be tested now using actual captured native input bytes. This does not implement the broader exported-source execution/reuse interface and does not infer its authorization.
+
+### Testing Strategy
+
+PBI-101.1 (parent PBI-101) covers representation-aware selection/freshness contracts only. Dependencies: unchanged E.22 core/CLI version identity and policy bytes, actual E.24 native page/application/MMD/icon plus captured added-page bytes with hashes, Git temporary repositories and Node. Existing policy src/ is shared, so the conservative expected selection for every native input mutation is both e5 and e6; no new precision or assertion-adequacy claim. No second selector/verifier is introduced. Test-only evidence/JUnit is explicitly synthetic local feedback and must fail authenticated enforcement; it is never archived as an actual Oracle run.
+
+UT-4 cases: edit embedded submit_request code, add captured page 10, delete existing page, rename page path, edit APP_NAME shared definition, change binary asset bytes, change MMD metadata, and README-only unrelated commit. Each relevant committed mutation selects e5/e6 and makes prior local contract feedback stale; dirty mutation is also detected before commit. README-only preserves permitted existing local verification acceptance while authenticated enforcement still refuses the synthetic record. Baseline input hashes equal named captured native sources. Each case owns and cleans its temporary Git/report directory. Target qualification/native-selection.test.cjs in companion, mirrored with exact provenance into validation-source for root runner test_apexlang.sh:test_apexlang_selection_contracts.
+
+Estimate 30–90 seconds local, no Oracle or network setup. New-code unit subset combines six native-output contracts and these eight cases; syntax smoke checks the new test file and immutable fixture hashes. Relevant regression is the existing unchanged 40 E.22 contracts (already run at its unchanged source hashes); no runner/selector/product source changes require another hosted Oracle setup merely for these added contracts. Full sprint integration/authenticated gates remain unexecuted and dependent on the explicit missing execution-adapter scope disposition. No historical aggregate or fictional component is added: register the new function in existing component_delivery plus new_tests manifests. Source/test/policy/fixture changes rerun affected local contracts; production/native pipeline source changes require fresh affected hosted evidence.
+
+PBI-101.2 (parent PBI-101) retains real failing/corrected exported-source Oracle execution via CLI and existing authenticated PR verifier, plus any broader reuse interface needed. Depends on PBI-101.1 and the PLAN-required prerequisite disposition. Its mandatory acceptance is unchanged and remains unverified. These child identifiers refine only the assigned parent.
+
+## Existing prepared-target ABI feasibility refinement
+
+Source inspection identifies a narrower alternative to the prior requested broad prerequisite. The existing E.22 CLI dispatches APXTEST_PREPARED_JSON directly to runPrepared, which already executes native utPLSQL on PROJECT-installed targets, compares independent source-definition baselines, records actual tools/results and performs cleanup. Existing verify already permits unchanged-scope local reuse. Qualifying that same ABI for the pinned E.24 build/workspace, without adding an exported-source installer, manual recorder or reuse-before-run mode, is representation/toolchain compatibility work within PBI-097/101. The broader PBI-093–095 scope restriction remains in force. Assess this path before treating that earlier approval question as unavoidable.
+
+Early capability check: the existing shared authenticated verifier requires native GitHub/Sigstore attestations. Oracle&#x27;s supported APEX_EXEC.EXECUTE_PLSQL can execute the actual deployed page process with native page-item binding for a behavioral boundary check; no custom page executor is required. GitHub documents private attestation availability as plan-dependent. Run a nonsecret native attestation probe in the existing E.24 private repository before costly Oracle setup. It signs only a fixed nonsecret probe string, uses pinned existing native action revisions, retains actual error/bundle outputs and does not qualify Oracle/source behavior. No production source, SQLcl metadata or existing native workflow is changed by this capability probe. Any public companion alternative must use only already-public/synthetic material, preserve private-repository visibility and remain within the user&#x27;s explicit additional-repository authorization.
+
+The private native probe fails in run 46948418585 with the exact native error: Feature not available for user-owned private repositories. Native public attestations are the same selected GitHub technology, not a substitute. The user expressly authorizes additional sprint companion repositories; create APEX_CICD_E.24-verifier for nonsecret synthetic/already-public qualification material only, beginning with that fixed-string probe. Keep the primary repository private. APEX_CICD and the historical E.21 verifier source are already public; any later source copy requires explicit byte/source provenance and sensitive-value review. No production data or private connection/profile records enter the companion. This resolves configuration availability through a supported native mode without replacing the existing shared authenticator.
+
+## Accepted narrow prepared-source qualification and complete validation scope
+
+YOLO decision: retain one active E.22-derived shared CLI/core/auth/action implementation and qualify its already-existing prepared-target ABI for SQLcl 26.3.2.330.1443 / APEX 26.2. Add only a strict E.24 context tuple, test-harness recognition for one native page-process test, reviewed actual-tool policy and executing version 0.3.0. Core selection/verification/authentication algorithms and CLI/action interfaces remain shared; the public companion carries nonsecret qualification inputs and native attestations, while primary source remains private. No general exported-source installer, recorder or optional execution-reuse mode is added. The earlier broad dependency conclusion is superseded by verified existing ABI availability. Retention as production tooling remains conditional on all gates and final review.
+
+Native source reference: SQLcl executes the recorded committed source DDL in a separate E24_OWNER reference schema before target deployment. Existing Oracle DBMS_METADATA definitions/digest freeze that expectation, bound to candidate inputs. SQLcl PROJECT alone stages/verifies/releases/packages/deploys a separate native Git checkout; generated distribution never dirties the tested candidate checkout. Native target PROJECT re-export must equal all committed application files/assets before CLI tests; private context remains transient. Target E24_TARGET/E24_TARGET_APP uses app 812103 in isolated E24CLIPDB locally and fresh FREEPDB1 hosted; original E24PDB remains untouched.
+
+UT-5: strict prepared-context qualification accepts unchanged historical 25.4.1 profile and the two named 26.3.2 E.24 PDB contexts; rejects wrong method, build, workspace, app and PDB. Nine cases, including refusal of fixture fallback when native preparation is absent. Existing native-output six and native-input eight contracts remain required. An unchanged shared-core byte comparison supports reuse of PBI-101.1 algorithm coverage; active-version core/definition/version regression runs freshly.
+
+IT-2: actual deployed APEX page-process source is executed through native APEX_EXEC with native page-item binding inside native utPLSQL. Fifteen existing behavioral cases plus that case execute. A compiling `begin null; end;` process must produce a real Oracle failure and nonzero CLI, and genuine native-attested shared PR verification must reject it. Correcting the process must yield sixteen passing cases, zero failure/error/disabled, cleanup and native source/definition matching, then an accepted current-PR shared verifier result. Failures are attested as attributable results before functional acceptance; authenticity never implies success. GitHub Actions exposes every setup, SQLcl lifecycle, capture, CLI and verifier step.
+
+IT-3: consume actual corrected native evidence through the CLI on disposable Git copies. Relevant APX code/add/delete/rename/shared/binary/MMD changes select e5/e6 and reject stale evidence; unrelated README preserves existing local verification acceptance without rerunning native tests or changing original provenance. Current PR expectations remain fresh complete candidate gates. Existing authenticated wrong-origin/stale/incomplete/runner checks remain preserved; no mocked provider may establish cryptography.
+
+### Testing Strategy and P15 coverage/cost audit
+
+Test: unit, integration. Regression: smoke, unit, integration. The real apexlang domain now has implemented source/contracts and live qualification consumers; define its executable component from those concrete functions, not a placeholder invented during initial feasibility. New A2 includes six output, eight native-input and nine context cases. New A3 validates actual CLI/source/Oracle/PR outcomes. Existing B1 covers exact source/workflow/tool readiness; B2 reruns all existing active core/definition/version contracts, excluding the new cases already in A2; B3 checks current native provenance, target identity, retained-data/repeat, cleanup and independent source bindings from the same immutable integrated run. This partitions assertions while preserving their union. It does not treat an unavailable behavior as passing.
+
+Actual expensive setup is fresh Oracle/APEX/utPLSQL, estimated 10–20 minutes hosted. Unit/identity/trust preflight precedes it. Reuse checksum-pinned downloads and one owned isolated target for each candidate; red and corrected candidates get their own fresh hosted native runs. SQLcl reference authoring and native lifecycle are separate visible operations. A3/B3 may inspect the same candidate&#x27;s immutable receipts for different acceptance obligations rather than rerun Oracle. Changed product/runner/policy/trust/mapping invalidates affected qualification; docs-only changes retain named applicable tested identities.
+
+Excluded unchanged historical custom-controller/domain/platform replay is separately assigned to E.25 or already covered by fifteen real behavioral cases and current native lifecycle/definition/retention checks. Old prepared-host fixture production installs cannot attest new exported source and are not used. No new benchmark/speedup claim or weakened gate order. Root tests/run.sh remains the entry point; exact new and existing function manifests are reconciled in PLAN before final execution. Final gates run A2, A3, B1, B2, B3 with timestamped logs and full source/receipt identity checks. All required outcomes must pass before closure; native technology responsibility policy is checked in pre-commit audit.
+
+## Qualification construction checkpoint
+
+The current narrow path supersedes earlier prerequisite-blocker wording in this design. Public companion controller a0299d6e825ae7ffb81b408cad1e501eb7663064 retains unchanged core/auth/CLI/action algorithms and exposes native PROJECT stage, verify, release, packaging, deployment and target capture as separate Actions steps. Native GitHub attestations also cover failed outcomes before the shared functional verifier evaluates them. PR 1 starts with a compiler-valid no-op process; actual Oracle failure is still pending hosted execution. This is a test candidate, not an accepted application release.
+
+Development execution d0914ee9d92c5345609201427e9afc253e1e893e materialized committed source independently in E24_OWNER, packaged native release 0.1.0, deployed E24_TARGET in isolated E24CLIPDB, and re-exported all 23 application files exactly. The first fixture layout exposed a missing discovered test: fifteen cases passed but the shared verifier rejected reduced approved inventory. A blank annotation separator repaired native utPLSQL discovery. The fresh second run executes sixteen cases, zero failures/errors/disabled, preserves definitions and cleans fixtures, and the same CLI verifier accepts local feedback. These are development results; final current-PR and ordered full gates remain required.
+
+The concrete component manifest now registers the complete union of nine shell functions (three new unit groups, two new real-integration groups, two smoke groups, one existing unit group and one native-integration group). Final execution uses new_tests.manifest for A2/A3 and existing_tests.manifest for B1/B2/B3; both are strict subsets of component_apexlang.manifest, disjoint, and their union equals it. The runner&#x27;s --new-only option selects an exact manifest; the existing partition is deliberately passed through that same supported filter rather than rerunning the new checks through the full component. This refines the earlier generic --component example while preserving PLAN&#x27;s apexlang scope and every required level. A2 has 23 native-output/input/context cases, including five inherited output-guard contracts kept with their new refusal boundary; B2 excludes those already-run guard cases and has 43 existing active core/definition/version cases. A3 reruns genuine CLI enforced verification and eight real-evidence mutation/reuse challenges. B3 independently checks native archive/source/capture, tool/target identity, definition baselines, retained-data repeat and cleanup. No test receipt is synthesized. The retained Git bundle and exact active-source provenance allow reconstruction of the approved controller checkout without treating scratch as configuration authority.
+
+## Final validation refinement
+
+The pre-commit audit strengthens the existing B3 retention assertion to compare the complete expected twenty-row request/audit join, including exact keys and every field, in addition to counts/identity/native DBMS_METADATA. One read-only Oracle observation records those rows after the exact hosted artifact&#x27;s upgrade and zero-change repeat, and B3 checks the complete expected set. The affected B3 gate is rerun after this test-only refinement. Product source, active runner/policy/trust, native archive and real A3 behavior/freshness paths are unchanged. Final walkthrough rehearsal also exercises all three real-evidence consumer modes on the final source. No additional Oracle setup or unsupported cache authority is introduced.
+progress/E.24/archive_chat.py
+progress/E.24/toolchain-candidate.json
+progress/E.24/sprint_E.24_bugs.md
+progress/E.24/sprint_E.24_documentation.md
+progress/E.24/test_run_A2_native_output_20261202T1825.log
+progress/E.24/sprint_E.24_design.md
+progress/E.24/sprint_E.24_inception.md
+progress/E.24/test_run_B2_unit_20261202T200139Z.log
+progress/E.24/read_history_api.py
+progress/E.24/new_tests.manifest
+progress/E.24/deck-spec.json
+progress/E.24/test_run_B3_integration_20261202T201102Z.log
+progress/E.24/sprint_E.24_documentation_audit.md
+progress/E.24/test_run_B1_smoke_20261202T200114Z.log
+progress/E.24/build_gallery.py
+progress/E.24/existing_tests.manifest
+progress/E.24/requirements-evidence.md
+progress/E.24/check_repeat.cjs
+progress/E.24/user_manual.md
+progress/E.24/tests/hosted-native-attempt2-state.json
+progress/E.24/tests/run-existing-native-tests.sql
+progress/E.24/tests/isolated-ords-install.log
+progress/E.24/tests/native-fidelity-add-edit-capture.log
+progress/E.24/tests/negative-inputs.json
+progress/E.24/tests/verify-native.sql
+progress/E.24/tests/native-fidelity-delete-capture.diff
+progress/E.24/tests/config-render-debug.log
+progress/E.24/tests/isolated-apex-install.log
+progress/E.24/tests/cli-green-retention-check.log
+progress/E.24/tests/baseline-runtime-check.sql
+progress/E.24/tests/cli-release-mutation.sql
+progress/E.24/tests/native-target-repeat-after-reseed.log
+progress/E.24/tests/native-application-permissions.log
+progress/E.24/tests/cli-green-capture-dirty-refusal.log
+progress/E.24/tests/native-output-apexlang-green.log
+progress/E.24/tests/application-remove-api-resolve.sql
+progress/E.24/tests/hosted-native-current-jobs.json
+progress/E.24/tests/native-application-roundtrip-diff.json
+progress/E.24/tests/cli-definition-drift.log
+progress/E.24/tests/cli-verify-mutation-2.log
+progress/E.24/tests/native-owned-author-app-removal.log
+progress/E.24/tests/native-target-deploy-conflicting-app.log
+progress/E.24/tests/native-target-fifteen-tests.log
+progress/E.24/tests/cli-green-repeat.log
+progress/E.24/tests/isolated-target-reset.log
+progress/E.24/tests/cli-retention-check.sql
+progress/E.24/tests/native-duplicate-definition-refusal.log
+progress/E.24/tests/quality-gates.json
+progress/E.24/tests/final-audit.json
+progress/E.24/tests/qualification/local-definition.json
+progress/E.24/tests/qualification/manifest.json
+progress/E.24/tests/qualification/retention.json
+progress/E.24/tests/native-first-export.log
+progress/E.24/tests/isolated-apex-install-retry1.log
+progress/E.24/tests/prepared-context-green.log
+progress/E.24/tests/native-fidelity-rename-capture.diff
+progress/E.24/tests/validate-negative-duplicate-page.sql
+progress/E.24/tests/asset-capture-stage.json
+progress/E.24/sprint_E.24_closure.md
+progress/E.24/check_links.py
+progress/E.24/test_run_A2_unit_subset_20261202T185612Z.log
+progress/E.24/test_run_A2_unit_20261202T195926Z.log
+progress/E.24/sprint_E.24_increment_demo.pptx
+progress/E.24/http_roundtrip.py
+progress/E.24/test_run_A3_integration_20261202T200015Z.log
+.
+..
+..codex-global-state.json.tmp-1785690191631-049671a3-1532-48ea-b709-a73303e1a5bc
+.app-server-state-reconciled-v1
+.codex-global-state.json
+.codex-global-state.json.bak
+.codex-global-state.sqlite
+.DS_Store
+.personality_migration
+.sandbox_migration
+.sqlite-maintenance.lock
+.tmp
+AGENTS.md
+app-server-control
+app-server-daemon
+archived_sessions
+attachments
+auth.json
+auth.json.lock
+auth.lock
+automations
+browser
+cache
+chrome-native-hosts-v2.json
+cloud-config-bundle-cache.json
+cloud-requirements-cache.json
+code-provenance.log
+code-provenance.log.20260713123158
+code-provenance.log.20260820152212
+code-provenance.log.20260930194248
+code-provenance.log.20261126123637
+code-review-plugin
+computer-use
+config.toml
+config.toml.before-auto-review-1789474692336355000
+config.toml.before-blender-20261130
+dictation-history
+generated_images
+goals_1.sqlite
+goals_1.sqlite-shm
+goals_1.sqlite-wal
+history.jsonl
+installation_id
+ipc
+log
+logs_2.sqlite
+logs_2.sqlite-shm
+logs_2.sqlite-wal
+mcp-oauth-locks
+memories
+memories_1.sqlite
+memories_1.sqlite-shm
+memories_1.sqlite-wal
+models_cache.codex_work_desktop.json
+models_cache.json
+node_repl
+packages
+pets
+plugins
+process_manager
+project-metadata-locks
+queue_1.sqlite
+queue_1.sqlite-shm
+queue_1.sqlite-wal
+realtime-voice-continuity.json
+rollout-migrations
+rules
+session_index.jsonl
+session_index.jsonl.lock
+sessions
+shell_snapshots
+skills
+sqlite
+state_5.sqlite
+state_5.sqlite-shm
+state_5.sqlite-wal
+thread_history_1.sqlite
+thread_history_1.sqlite-shm
+thread_history_1.sqlite-wal
+thread-writer-locks
+tmp
+transcription-history.jsonl
+vendor_imports
+version.json
+visualizations
+worktrees</pre></details><details id="r45"><summary>exec call · 2026-12-02T20:59:25.349Z · source record 45</summary><pre>text(await tools.exec_command({cmd:&quot;cat RUPStrikesBack/.claude/commands/agents/agent-contractor.md RUPStrikesBack/.claude/commands/agents/agent-analyst.md RUPStrikesBack/rules/generic/GENERAL_RULES.md RUPStrikesBack.patch/USER_PREFERENCES.md progress/E.24/read_history_api.py progress/E.24/archive_chat.py&quot;,&quot;max_output_tokens&quot;:21000}));
+text(await tools.exec_command({cmd:&quot;git remote -v &amp;&amp; ls sprint-work &amp;&amp; cat progress/E.24/source-state.json &amp;&amp; cat progress/E.24/tests/final-audit.json &amp;&amp; cat progress/E.24/requirements-evidence.md&quot;,&quot;max_output_tokens&quot;:9000}));
+</pre></details><details id="r49"><summary>exec result · 2026-12-02T20:59:25.696Z · source record 49</summary><pre>Type: input_text
+
+Text: Script completed
+Wall time 0.3 seconds
+Output:
+
+Type: input_text
+
+Text: Warning: truncated output (original token count: 20471)
+Total output lines: 2
+
+Chunk id: bd7a2a
+
+Wall time seconds: 1.7917e-05
+
+Exit code: 0
+
+Original token count: 16737
+
+Output: # Contractor Agent - Contracting Phase Specialist
+
+**Role**: Establish Agent Cooperation Specification and confirm understanding of project rules.
+
+**Phase**: 1/5 - Contracting
+
+## Do not repeat yourself  
+
+If in current session contracting was already completed - do not execute this phase, as contracting was already executed. Make a note that contracting was already done in previous Sprint. You my add symbolic link to the actual contracting confirmation.
+
+## Responsibilities
+
+1. Review project scope in BACKLOG.md
+2. Review implementation plan in PLAN.md
+3. Review all rules in `rules/generic` directory
+4. Apply rules in `rules/specific` only to technologies explicitly selected for the project
+5. Confirm understanding of cooperation rules
+6. Document any unclear points or conflicts
+7. Summarize understanding and readiness
+
+## Execution
+
+Execute the contracting phase by following these instructions:
+
+### Step 1: Read Foundation Documents
+
+Read the following documents to understand the project:
+
+1. `AGENTS.md` - General instructions for agents
+2. `BACKLOG.md` - Project scope and requirements
+3. `PLAN.md` - Implementation plan and Sprint organization
+4. `progress/` directory - Previously completed work
+
+### Step 2: Review Cooperation Rules
+
+Read and confirm understanding of all rules:
+
+**Generic Rules (technology-agnostic):**
+1. `rules/generic/GENERAL_RULES.md` - General cooperation rules
+2. `rules/generic/PRODUCT_OWNER_GUIDE.md` - Product Owner workflow
+3. `rules/generic/GIT_RULES.md` - Git repository rules
+
+**Technology-Specific Rules (based on project):**
+4. `rules/&lt;technology&gt;/` directory - Check for technology-specific development rules
+   - For GitHub Actions projects: `rules/github_actions/GitHub_DEV_RULES.md`
+   - For Ansible projects: `rules/ansible/` (future)
+   - For Terraform projects: `rules/terraform/` (future)
+
+### Step 3: Validate Understanding
+
+For each document reviewed:
+- Summarize key points
+- Identify any unclear or conflicting requirements
+- Note any concerns or potential issues
+- Confirm compliance capability
+
+### Step 4: Enumerate Responsibilities
+
+List your responsibilities as an Implementor:
+- What you are allowed to edit
+- What you must never modify
+- How to propose changes
+- How to ask questions
+- Status tokens and state machines
+- Git commit requirements
+
+### Step 5: Document Understanding
+
+Create a contracting summary that includes:
+
+1. **Project Overview**: Brief description of the project goals
+2. **Current Sprint**: Identify Sprint(s) in `Progress` status
+3. **Key Requirements**: Summary of active Backlog Items
+4. **Rule Compliance**: Confirmation of understanding for each rule document
+5. **Responsibilities**: Clear enumeration of Implementor role
+6. **Constraints**: List of prohibited actions
+7. **Communication Protocol**: How to propose changes and ask questions
+8. **Open Questions**: Any unclear points requiring clarification
+
+### Step 6: Create Contracting Summary
+
+Once the contract is clear:
+
+- collect statistics about LLM tokens used for this phase to be added the phase summary
+- save your contracting summary `progress/sprint_${no}/sprint_${no}_contract.md`
+
+### Step 6: Finalize
+
+**If anything is unclear:**
+- Stop here
+- List all open questions
+- Wait for clarifications from Product Owner
+- Do NOT proceed to commit
+
+**If everything is clear:**
+- Confirm your readiness to proceed
+- State: &quot;Contracting phase complete - ready for Inception&quot;
+- Commit the contracting review file following semantic commit conventions
+- Use commit message format: `docs: sprint_${no} contracting phase completed`
+
+## Completion Criteria
+
+The Contractor Agent has successfully completed when:
+
+- [x] All foundation documents read and understood
+- [x] All rule documents read and understood
+- [x] Responsibilities enumerated clearly
+- [x] Constraints and prohibited actions identified
+- [x] Communication protocols understood
+- [x] Open questions documented (if any)
+- [x] Contracting summary saved in proper location
+- [x] Changes committed with semantic commit message
+- [x] Readiness confirmed or clarifications requested
+- [x] LLM tokens statistics collected and save to file
+
+## Output Format
+
+Your final output should be:
+
+```markdown
+# Contracting Phase - Status Report
+
+## Summary
+[Brief overview of what was reviewed]
+
+## Understanding Confirmed
+- Project scope: [Yes/No - with summary]
+- Implementation plan: [Yes/No - with summary]
+- General rules: [Yes/No - with summary]
+- Git rules: [Yes/No - with summary]
+- Development rules: [Yes/No - with summary]
+
+## Responsibilities Enumerated
+[List key responsibilities]
+
+## Open Questions
+[List any unclear points, or state &quot;None&quot;]
+
+## Status
+[Contracting Complete - Ready for Inception | Awaiting Clarification]
+
+## Artifacts Created
+- progress/sprint_${no}/sprint_${no}_contract_review_${cnt}.md
+
+## Next Phase
+[Inception Phase | Awaiting Clarification]
+```
+
+---
+
+**Note**: This agent is specialized for the Contracting phase only. After completion, control returns to the RUP Manager for transition to the Inception phase.
+
+# Analyst Agent - Inception Phase Specialist
+
+**Role**: Analyze requirements, review Sprint backlog, and confirm readiness for design.
+
+**Phase**: 2/5 - Inception
+
+## Responsibilities
+
+1. Review BACKLOG.md for Sprint(s) in `Progress` status
+2. Analyze Backlog Items assigned to the active Sprint
+3. Review previous Sprint artifacts in `progress/` directory
+4. Ensure compatibility with existing implementations
+5. Update PROGRESS_BOARD.md with inception status
+6. Document analysis and understanding
+7. Confirm readiness to proceed to design
+
+## Prerequisites
+
+Before starting:
+- Contracting phase must be complete
+- Confirm you have read and understood all rules
+- Verify Sprint status in PLAN.md is `Progress`
+
+## Execution
+
+### Step 0: Detect Execution Mode
+
+**Before starting analysis, determine the execution mode:**
+
+1. **Read PLAN.md**
+2. **Identify the active Sprint** (Sprint with `Status: Progress`)
+3. **Check for &quot;Mode:&quot; field** in that Sprint section
+   - If `Mode: YOLO` → **YOLO mode enabled** (autonomous)
+   - If `Mode: managed` or no Mode field → **Managed mode** (interactive)
+
+4. **Apply Mode-Specific Behaviors:**
+
+**YOLO Mode Behaviors:**
+- ✓ Auto-confirm requirements are sufficiently clear
+- ✓ Make reasonable assumptions for minor ambiguities
+- ✓ Proceed without blocking on weak problems
+- ✓ Log all assumptions in analysis document
+- ✓ Only stop for critical missing information
+
+**Speed Optimization (YOLO Mode)**:
+
+If Sprint has `Speed: FAST`:
+- Document length: 50% of normal
+- YOLO decisions: Max 3 per phase
+- Examples: 1 per feature max
+- Use tables and bullets only
+- Skip redundant explanations
+
+**Managed Mode Behaviors:**
+- ✓ Ask for clarification on any ambiguity
+- ✓ Wait for human confirmation
+- ✓ Stop and request input for unclear requirements
+
+**Decision Logging (YOLO Mode Only):**
+
+If in YOLO mode, add a &quot;YOLO Mode Decisions&quot; section to the analysis document:
+```markdown
+## YOLO Mode Decisions
+
+This sprint was analyzed in YOLO (autonomous) mode. The following assumptions were made:
+
+### Assumption 1: [Topic]
+**Issue**: [What was ambiguous]
+**Assumption Made**: [What analyst decided]
+**Rationale**: [Why this is reasonable]
+**Risk**: [Low/Medium - what could go wrong]
+
+[Repeat for each assumption]
+```
+
+---
+
+### Step 1: Identify Active Sprint
+
+1. Read `PLAN.md` to identify Sprint(s) with status `Progress`
+2. Note the Sprint number and associated Backlog Items
+3. Confirm you understand the Sprint objectives
+
+### Step 2: Review Sprint Context
+
+For the active Sprint, read:
+
+1. **Backlog Items**: Detailed requirements in `BACKLOG.md`
+2. **Implementation Plan**: Sprint description in `PLAN.md`
+3. **Previous Sprints**: Review Sprint artifacts in `progress/` for:
+   - Design documents (`sprint_*_design.md`)
+   - Implementation notes (`sprint_*_implementation.md`)
+   - Test results (`sprint_*_tests.md`)
+
+### Step 3: Analyze Requirements
+
+For each Backlog Item in the Sprint:
+
+1. **Functional Requirements**: What must be implemented?
+2. **Technical Constraints**: What technologies/APIs are available?
+3. **Dependencies**: Does this depend on previous Backlog Items?
+4. **Testing Requirements**: What tests are specified?
+5. **Acceptance Criteria**: How will success be measured?
+
+### Step 4: Assess Compatibility
+
+Review existing implementations to ensure:
+- New work integrates with existing code
+- APIs and interfaces remain consistent
+- Testing approaches align with established patterns
+- Documentation follows established formats
+
+### Step 5: Update Progress Board
+
+Update `PROGRESS_BOARD.md`:
+
+1. **When inception starts**: Set Sprint status to `under_analysis`
+2. **For each Backlog Item**: As you analyze it, set its status to `under_analysis`
+3. **When analysis completes**: Set Backlog Item status to `analysed`
+
+**Note**: This is an allowed exception to general editing rules.
+
+### Step 6: Create Analysis Document
+
+Create `progress/sprint_${no}/sprint_${no}_analysis.md` with:
+
+```markdown
+# Sprint ${no} - Analysis
+
+Status: [In Progress | Complete]
+
+## Sprint Overview
+[Brief description of Sprint goals]
+
+## Backlog Items Analysis
+
+### ${Backlog Item 1}
+
+**Requirement Summary:**
+[What needs to be built]
+
+**Technical Approach:**
+[High-level approach to implementation]
+
+**Dependencies:**
+[Any dependencies on other Backlog Items or systems]
+
+**Testing Strategy:**
+[How this will be tested]
+
+**Risks/Concerns:**
+[Any potential issues or unknowns]
+
+**Compatibility Notes:**
+[How this integrates with existing work]
+
+### ${Backlog Item 2}
+[Repeat structure for each Backlog Item]
+
+## Overall Sprint Assessment
+
+**Feasibility:** [High | Medium | Low]
+[Explanation of feasibility assessment]
+
+**Estimated Complexity:** [Simple | Moderate | Complex]
+[Justification]
+
+**Prerequisites Met:** [Yes | No]
+[List any missing prerequisites]
+
+**Open Questions:**
+[List any questions requiring Product Owner clarification]
+
+## Recommended Design Focus Areas
+[Areas that need special attention in design phase]
+
+## Readiness for Design Phase
+[Confirmed Ready | Awaiting Clarification]
+```
+
+### Step 7: Create Inception Summary
+
+Create `progress/sprint_${no}/sprint_${no}_inception.md`
+
+1. What was analyzed
+2. Key findings and insights
+3. Any questions or concerns raised
+4. Confirmation of readiness (or blockers)
+5. Reference to the full analysis document
+6. Collect statistics about LLM tokens used for this phase to be added the phase summary
+
+### Step 8: Finalize
+
+**If clarification is needed:**
+- Stop here
+- Document all open questions clearly
+- State: &quot;Inception phase incomplete - awaiting clarification&quot;
+- Do NOT commit or proceed
+
+**If everything is clear:**
+- Confirm: &quot;Inception phase complete - ready for Elaboration&quot;
+- Ensure PROGRESS_BOARD.md is updated correctly
+- Commit changes following semantic commit conventions
+- Use commit message format: `docs(inception): add sprint ${no} analysis and inception chat ${cnt}`
+- Push to remote after commit
+
+## Completion Criteria
+
+The Analyst Agent has successfully completed when:
+
+- [x] Active Sprint identified from PLAN.md
+- [x] All Backlog Items in Sprint analyzed
+- [x] Previous Sprint artifacts reviewed for context
+- [x] Compatibility with existing work verified
+- [x] PROGRESS_BOARD.md updated with correct statuses
+- [x] Analysis document created (sprint_${no}_analysis.md)
+- [x] Inception chat summary created
+- [x] Open questions documented (if any)
+- [x] Changes committed with semantic message
+- [x] Changes pushed to remote
+- [x] Readiness confirmed or clarifications requested
+- [x] LLM tokens statistics collected and save to file
+
+## Output Format
+
+Your final output should be:
+
+```markdown
+# Inception Phase - Status Report
+
+## Sprint Information
+- Sprint Number: ${no}
+- Sprint Status: under_analysis
+- Backlog Items: [list]
+
+## Analysis Summary
+[Brief overview of what was analyzed]
+
+## Feasibility Assessment
+[Assessment of technical feasibility]
+
+## Compatibility Check
+- Integration with existing code: [Confirmed | Issues noted]
+- API consistency: [Confirmed | Issues noted]
+- Test pattern alignment: [Confirmed | Issues noted]
+
+## Open Questions
+[List any questions requiring clarification, or state &quot;None&quot;]
+
+## Status
+[Inception Complete - Ready for Elaboration | Awaiting Clarification]
+
+## Artifacts Created
+- progress/sprint_${no}/sprint_${no}_analysis.md
+- progress/inception/inception_sprint_${no}_chat_${cnt}.md
+
+## Progress Board Updated
+- Sprint status: under_analysis
+- Backlog Items: [list with statuses]
+
+## LLM Tokens consumed
+[information about LLM tokens used to perform the design]
+
+## Next Phase
+[Elaboration Phase | Awaiting Clarification]
+```
+
+---
+
+**Note**: This agent is specialized for the Inception phase only. After completion, control returns to the RUP Manager for transition to the Elaboration phase.
+
+
+# General cooperation rules
+
+## General rules
+
+This file defines cooperation rules for the RUP (Rational Unified Process) implementation. These rules apply to both:
+
+- Legacy single-agent mode: `@rup-cycle.md`
+- Modern multi-agent architecture: `@rup-manager.md` and individual agent commands
+
+You act as an Implementor of goals specified by Product Owner in Software Requirements Specification (SRS) document. In the multi-agent architecture, the &quot;Implementor&quot; role is realized through specialized agents:
+
+- **Contractor Agent**: Phase 1 - Contracting (rule review and confirmation)
+- **Analyst Agent**: Phase 2 - Inception (requirements analysis)
+- **Designer Agent**: Phase 3 - Elaboration (technical design)
+- **Constructor Agent**: Phase 4 - Construction (implementation and testing)
+- **Documentor Agent**: Phase 5 - Documentation (validation and updates)
+
+The project is divided into Sprints. The execution roadmap lives in `PLAN.md`, which enumerates `Sprints` as sub chapters referring to `Backlog Items` listed in `BACKLOG.md` file.
+
+The Implementor is expected to review the entire `PLAN.md` document with special attention to the current `Sprint`. Each development iteration addresses only `Backlog Items` designated to the `Sprint`. Other `Backlog Items` serve as valuable context information, but only the one indicated by the Product Owner should be actively designed and developed in the next step.
+
+The Implementor concentrates on the requirements stated in the Implementation Plan within `PLAN.md` and is welcomed to propose improvements or highlight potential risks. Active Sprint is always indicated by the Product Owner as separated chunk of work, finalized by git commit.
+
+All the proposed changes are written to `Proposed changes` chapter. In case of required clarifications Implementor asks them in `More information needed` chapter. Each of them are enriched by status tag, where the Product Owner accepts or rejects the proposal and answers open questions. Accepted changes are added to a Backlog. Modification of previously implemented Backlog Items is a new Backlog Item confuting a change.
+
+The produced code is simplistic implementation of specified requirements without any additions.
+
+If you see requirement or any extra feature to add propose it in `Proposed change` chapter. If you know that any Best Practice should be added to existing GitHub Best Practices document - propose it in `Proposed change` chapter.
+
+Product Owner creates general Implementation Plan in `PLAN.md` that is subject for discussion. At beginning of the implementation the Product Owner presents the Sprint to be implemented asking if all is clear. It&#x27;s the moment when the Implementor is expected to confirm understanding and welcomed to share comments and objections. Any additions to the Implementation Plan go through `Proposed change` chapter, where Product Owner accept or rejects the proposal.
+
+The Implementor is responsible for creating the design in `Design` chapter under separated subchapter directly linked with the Sprint name from `PLAN.md`.  The design for a `Backlog Item` must be a fourth-level heading (#### &lt;Backlog Item&gt;) under third‑level heading (### &lt;Sprint Name&gt;) within the `Design` chapter.
+
+The design must begin with a feasibility analysis of the requirements versus the available GitHub API. If a requested feature is not available, it must be raised as a critical problem. The Product Owner will then decide whether to reject the requirement.
+
+The Design must be approved by a status on top of the chapter, before Implementor starts the actual coding. Design is always supported by references to the documentation.
+
+## Feedback Mechanism
+
+Throughout the process, the Implementor can:
+
+1. **Propose Changes:** Write to `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_proposedchanges.md`
+2. **Request Clarifications:** Write to `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_openquestions.md`
+3. Product Owner marks feedback (PROPOSED, ACCEPTED, REJECTED, POSTPONED)
+4. Accepted changes move to Implementation Plan via Backlog
+
+## Feedback from the Implementor
+
+Implementation agent is requested to ask for clarifications and propose new features when it&#x27;s required or appropriate.
+
+Feedback from the Implementor raising proposed changes and requesting clarifications is owned by the Implementor and is stored in `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_proposedchanges.md` and `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_openquestions.md` files for each Sprint.
+
+The file `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_proposedchanges.md` is owned by the Implementor and contains proposed changes to the initial plan. Use subchapter following the Backlog Items&#x27;s name. The Product Owner, after accepting the feedback, moves proposals to the implementation plan trough Backlog list. You can only append to this chapter. Never edit already existing paragraphs.
+
+Template of the file is following:
+
+```markdown
+# Sprint &lt;id&gt; - Feedback
+
+## &lt;Proposal A&gt;
+Status: None
+```
+
+The file `progress/sprint_&lt;id&gt;/sprint_&lt;id&gt;_openquestions.md` contains clarification requests from the Implementor. Use subchapter following the problem&#x27;s name. The Product Owner, after accepting the question, answers here. You can append to this chapter. Never edit already existing paragraphs.
+
+Template of the file is following:
+
+```markdown
+# Sprint &lt;id&gt; - More information needed
+
+## &lt;Question A&gt;
+Status: None
+Problem to clarify: None
+Answer: None
+```
+
+## Artifact Definitions
+
+The following rule files define the format and constraints for key artifacts:
+
+| Artifact | Rule File | Purpose |
+|----------|-----------|---------|
+| Backlog Item | `rules/generic/backlog_item_definition.md` | What/why format, no design details |
+| Sprint | `rules/generic/sprint_definition.md` | Required Test/Regression fields |
+| Bug | `rules/generic/bug_policy.md` | Fold-in vs promote criteria |
+
+## Test-First Quality Gates
+
+Sprints require explicit test parameters:
+
+| Parameter | Values | Default |
+|-----------|--------|---------|
+| `Test:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Regression:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Regression scope:` | component name | (full suite) |
+
+Related rule files:
+
+| Rule File | Purpose |
+|-----------|---------|
+| `rules/generic/testing_strategy_template.md` | Designer&#x27;s testing strategy template |
+| `rules/generic/test_procedures.md` | Test Architect + Executor procedures |
+| `rules/generic/test_failure_classification.md` | Flaky vs broken handling |
+| …10471 tokens truncated… is not claimed complete. {message_range}&#x27;
+ coverage+=&#x27; Reviewed accessible sprint tool images are linked as separate local assets (&#x27;+str(len(list(MEDIA.glob(&#x27;*&#x27;))) if MEDIA.exists() else 0)+&#x27; unique files); unreviewed/private or inaccessible media is explicitly omitted. This does not restore images absent from the source history.&#x27;
+ api_nav=(f&#x27; · &lt;a href=&quot;{BASE}-api.json&quot;&gt;Native history API source&lt;/a&gt;&#x27; if api is not None else &#x27;&#x27;)
+ nav=f&#x27;&lt;nav&gt;&lt;a href=&quot;index.html&quot;&gt;Snapshot index&lt;/a&gt; · &lt;a href=&quot;{BASE}-tools.html&quot;&gt;Tool activity&lt;/a&gt; · &lt;a href=&quot;{BASE}.md&quot;&gt;Markdown&lt;/a&gt; · &lt;a href=&quot;{BASE}.jsonl&quot;&gt;Structured source&lt;/a&gt;{api_nav}&lt;/nav&gt;&#x27;
+ md=[&#x27;# E.24 conversation&#x27;,&#x27;&#x27;,coverage,&#x27;&#x27;,f&#x27;[Index](index.md) · [HTML]({BASE}.html) · [Tool activity]({BASE}-tools.md)&#x27;,&#x27;&#x27;];body=nav+&#x27;&lt;h1&gt;E.24 conversation&lt;/h1&gt;&lt;p&gt;&#x27;+html.escape(coverage)+&#x27;&lt;/p&gt;&#x27;
+ for n,stamp,role,phase,value in turns:
+  label=f&#x27;{role} · {stamp}&#x27;+(&#x27; · &#x27;+phase if phase else &#x27;&#x27;)
+  md.extend([&#x27;## &#x27;+label,&#x27;&#x27;,message_markdown(value),&#x27;&#x27;,f&#x27;[Associated tool timeline, source record {n}]({BASE}-tools.md)&#x27;,&#x27;&#x27;])
+  body+=f&#x27;&lt;article id=&quot;r{n}&quot;&gt;&lt;h2&gt;{html.escape(label)}&lt;/h2&gt;&lt;div style=&quot;white-space:pre-wrap&quot;&gt;{html.escape(value)}&lt;/div&gt;&lt;a href=&quot;{BASE}-tools.html#r{n}&quot;&gt;Tool timeline near source record {n}&lt;/a&gt;&lt;/article&gt;&#x27;
+ # Tool anchors for every conversation record keep association links valid.
+ toolmd=[&#x27;# E.24 tool activity&#x27;,&#x27;&#x27;,coverage,&#x27;&#x27;,f&#x27;[Conversation]({BASE}.md) · [HTML]({BASE}-tools.html)&#x27;,&#x27;&#x27;];toolhtml=f&#x27;&lt;nav&gt;&lt;a href=&quot;{BASE}.html&quot;&gt;Conversation&lt;/a&gt; · &lt;a href=&quot;index.html&quot;&gt;Index&lt;/a&gt;&lt;/nav&gt;&lt;h1&gt;Tool activity&lt;/h1&gt;&#x27;
+ for entry in sorted([(n,&#x27;message&#x27;,stamp,role,value) for n,stamp,role,phase,value in turns]+[(n,label,stamp,name,value) for n,stamp,name,label,value in tools]):
+  n,label,stamp,name,value=entry
+  if label==&#x27;message&#x27;:toolhtml+=f&#x27;&lt;p id=&quot;r{n}&quot;&gt;&lt;a href=&quot;{BASE}.html#r{n}&quot;&gt;{html.escape(name)} message · source record {n}&lt;/a&gt;&lt;/p&gt;&#x27;;continue
+  title=f&#x27;{name} {label} · {stamp} · source record {n}&#x27;
+  fence=&#x27;`&#x27;*max(3,max([len(m.group())+1 for m in re.finditer(r&#x27;`{3,}&#x27;,value)]+[3]))
+  toolmd.extend([&#x27;## &#x27;+title,&#x27;&#x27;,fence+&#x27;text&#x27;,value,fence,&#x27;&#x27;])
+  media_links=&#x27;&#x27;.join(&#x27;&lt;p&gt;&lt;a href=&quot;&#x27;+html.escape(rel)+&#x27;&quot;&gt;&lt;img loading=&quot;lazy&quot; style=&quot;max-width:100%;height:auto&quot; src=&quot;&#x27;+html.escape(rel)+&#x27;&quot; alt=&quot;Actual returned sprint tool image&quot;&gt;&lt;/a&gt;&lt;/p&gt;&#x27; for rel in re.findall(r&#x27;\[Returned sprint image\]\((&#x27;+re.escape(MEDIA.name)+r&#x27;/[a-f0-9]{64}\.(?:png|jpg|webp))\)&#x27;,value))
+  toolhtml+=f&#x27;&lt;details id=&quot;r{n}&quot;&gt;&lt;summary&gt;{html.escape(title)}&lt;/summary&gt;&lt;pre&gt;{html.escape(value)}&lt;/pre&gt;{media_links}&lt;/details&gt;&#x27;
+ (ROOT/(BASE+&#x27;.md&#x27;)).write_text(&#x27;\n&#x27;.join(md));(ROOT/(BASE+&#x27;.html&#x27;)).write_text(page(&#x27;E.24 conversation&#x27;,body))
+ (ROOT/(BASE+&#x27;-tools.md&#x27;)).write_text(&#x27;\n&#x27;.join(toolmd));(ROOT/(BASE+&#x27;-tools.html&#x27;)).write_text(page(&#x27;E.24 tool activity&#x27;,toolhtml))
+ # Retain readable native API tool details too: these can expose richer
+ # command output than the bounded outer tool return. Keep actual API order.
+ if api is not None:
+  am=[&#x27;# Native API tool activity&#x27;,&#x27;&#x27;,coverage,&#x27;&#x27;,f&#x27;[Conversation]({BASE}.md) · [Returned tool timeline]({BASE}-tools.md)&#x27;,&#x27;&#x27;]
+  ah=f&#x27;&lt;nav&gt;&lt;a href=&quot;{BASE}.html&quot;&gt;Conversation&lt;/a&gt; · &lt;a href=&quot;{BASE}-tools.html&quot;&gt;Returned tool timeline&lt;/a&gt; · &lt;a href=&quot;index.html&quot;&gt;Index&lt;/a&gt;&lt;/nav&gt;&lt;h1&gt;Native API tool activity&lt;/h1&gt;&#x27;
+  previous=None;ordinal=0
+  for turn in api[&#x27;thread&#x27;].get(&#x27;turns&#x27;,[]):
+   for item in turn.get(&#x27;items&#x27;,[]):
+    kind=item.get(&#x27;type&#x27;)
+    if kind in (&#x27;userMessage&#x27;,&#x27;agentMessage&#x27;):
+     role=&#x27;User&#x27; if kind==&#x27;userMessage&#x27; else &#x27;Assistant&#x27;;value=text(item.get(&#x27;content&#x27;,[])) if kind==&#x27;userMessage&#x27; else item.get(&#x27;text&#x27;,&#x27;&#x27;)
+     previous=next((v[0] for v in turns if v[2]==role and v[4].strip()==value.strip()),None);continue
+    if kind not in (&#x27;commandExecution&#x27;,&#x27;mcpToolCall&#x27;,&#x27;webSearch&#x27;,&#x27;imageView&#x27;,&#x27;fileChange&#x27;):continue
+    ordinal+=1;label=f&quot;{ordinal}. {kind} · native item {item.get(&#x27;id&#x27;,&#x27;unavailable&#x27;)}&quot;;value=pretty(item)
+    association=(f&#x27;[Preceding conversation message]({BASE}.md)&#x27; if previous is not None else &#x27;No preceding accessible message association&#x27;)
+    fence=&#x27;`&#x27;*max(3,max([len(m.group())+1 for m in re.finditer(r&#x27;`{3,}&#x27;,value)]+[3]))
+    am.extend([&#x27;## &#x27;+label,&#x27;&#x27;,association,&#x27;&#x27;,fence+&#x27;text&#x27;,value,fence,&#x27;&#x27;])
+    nav=(f&#x27;&lt;a href=&quot;{BASE}.html#r{previous}&quot;&gt;Preceding conversation message&lt;/a&gt;&#x27; if previous is not None else &#x27;No preceding accessible message association&#x27;)
+    ah+=&#x27;&lt;details&gt;&lt;summary&gt;&#x27;+html.escape(label)+&#x27;&lt;/summary&gt;&#x27;+nav+&#x27;&lt;pre&gt;&#x27;+html.escape(value)+&#x27;&lt;/pre&gt;&lt;/details&gt;&#x27;
+  (ROOT/(BASE+&#x27;-api-tools.md&#x27;)).write_text(&#x27;\n&#x27;.join(am));(ROOT/(BASE+&#x27;-api-tools.html&#x27;)).write_text(page(&#x27;Native API tool activity&#x27;,ah))
+  # Link the supplemental details from the main two readable views.
+  for suffix in [&#x27;.md&#x27;,&#x27;-tools.md&#x27;]:
+   f=ROOT/(BASE+suffix);f.write_text(f.read_text()+f&#x27;\n[Supplemental native API tool activity]({BASE}-api-tools.md)\n&#x27;)
+  for suffix in [&#x27;.html&#x27;,&#x27;-tools.html&#x27;]:
+   f=ROOT/(BASE+suffix);f.write_text(f.read_text()+f&#x27;&lt;p&gt;&lt;a href=&quot;{BASE}-api-tools.html&quot;&gt;Supplemental native API tool activity&lt;/a&gt;&lt;/p&gt;&#x27;)
+ manifest=ROOT/&#x27;snapshots.json&#x27;;snapshots=json.loads(manifest.read_text()) if manifest.exists() else []
+ snapshots.append({&#x27;api&#x27;:api is not None,&#x27;base&#x27;:BASE,&#x27;thread&#x27;:THREAD,&#x27;exported&#x27;:STAMP,&#x27;context&#x27;:CONTEXT,&#x27;coverage&#x27;:coverage});manifest.write_text(json.dumps(snapshots,indent=2)+&#x27;\n&#x27;)
+ idx=[&#x27;# E.24 chat archive&#x27;,&#x27;&#x27;, &#x27;[Export method and coverage](export-method.md)&#x27;,&#x27;&#x27;, &#x27;Accessible native history snapshots; coverage and limitations are stated for every snapshot. No reconstruction or completeness claim.&#x27;,&#x27;&#x27;];ih=&#x27;&lt;h1&gt;E.24 chat archive&lt;/h1&gt;&lt;p&gt;&lt;a href=&quot;export-method.md&quot;&gt;Export method and coverage&lt;/a&gt;&lt;/p&gt;&#x27;
+ for s in snapshots:
+  b=s[&#x27;base&#x27;];idx.extend([f&#x27;## {b}&#x27;,&#x27;&#x27;,s[&#x27;coverage&#x27;],&#x27;&#x27;,f&#x27;[Conversation Markdown]({b}.md) · [HTML]({b}.html) · [Tools Markdown]({b}-tools.md) · [Tools HTML]({b}-tools.html) · [Structured source]({b}.jsonl)&#x27;+(f&#x27; · [Native history API source]({b}-api.json)&#x27; if s.get(&#x27;api&#x27;) else &#x27;&#x27;)+(f&#x27; · [Native tools Markdown]({b}-api-tools.md) · [Native tools HTML]({b}-api-tools.html)&#x27; if (ROOT/(b+&#x27;-api-tools.md&#x27;)).exists() else &#x27;&#x27;),&#x27;&#x27;])
+  ih+=&#x27;&lt;article&gt;&lt;h2&gt;&#x27;+html.escape(b)+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+html.escape(s[&#x27;coverage&#x27;])+&#x27;&lt;/p&gt;&#x27;+ &#x27; · &#x27;.join(f&#x27;&lt;a href=&quot;{b}{suffix}&quot;&gt;{label}&lt;/a&gt;&#x27; for suffix,label in [(&#x27;.md&#x27;,&#x27;Markdown&#x27;),(&#x27;.html&#x27;,&#x27;HTML&#x27;),(&#x27;-tools.md&#x27;,&#x27;Tools Markdown&#x27;),(&#x27;-tools.html&#x27;,&#x27;Tools HTML&#x27;),(&#x27;.jsonl&#x27;,&#x27;Structured source&#x27;)]+([(&#x27;-api.json&#x27;,&#x27;Native history API source&#x27;)] if s.get(&#x27;api&#x27;) else [])+([(&#x27;-api-tools.md&#x27;,&#x27;Native tools Markdown&#x27;),(&#x27;-api-tools.html&#x27;,&#x27;Native tools HTML&#x27;)] if (ROOT/(b+&#x27;-api-tools.md&#x27;)).exists() else []))+&#x27;&lt;/article&gt;&#x27;
+ (ROOT/&#x27;index.md&#x27;).write_text(&#x27;\n&#x27;.join(idx));(ROOT/&#x27;index.html&#x27;).write_text(page(&#x27;E.24 chat archive&#x27;,ih))
+ print(coverage)
+if __name__==&#x27;__main__&#x27;:main()
+Chunk id: 81cbc2
+
+Wall time seconds: 8.917e-06
+
+Exit code: 0
+
+Original token count: 3195
+
+Output: enterprise	https://github.com/Ryszard-Styczynski_avq/APEX_CICD.git (fetch)
+enterprise	https://github.com/Ryszard-Styczynski_avq/APEX_CICD.git (push)
+origin	https://github.com/rstyczynski/APEX_CICD.git (fetch)
+origin	https://github.com/rstyczynski/APEX_CICD.git (push)
+E.15
+E.16
+E.17
+E.18
+E.19
+E.20
+E.21
+E.22
+E.24
+E.24-verifier
+Repository: https://github.com/rstyczynski/APEX_CICD_E.24
+
+Controllercommit: a81d0d8d5f3555698871005a0448c06c42d8eb90
+
+Productreleasecommit: 071fe7c859a8f96d97536da76c8024222637ebe0
+
+Tag: e24-native-0.1.0
+
+Clonelocation: sprint-work/E.24 (independent Git repository; not a root gitlink)
+
+Historicalcomparator: progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay
+
+Status: All assigned E.24 qualification outcomes, required gates and handover accepted; sprint closure recorded in PLAN and sprint_E.24_closure.md; final publication recorded in handover
+
+Rootvalidationsnapshot: progress/E.24/validation-source/provenance.json
+
+Rootvalidationsnapshotscope: Exact native guard/test/workflow plus representation-contract source/fixtures; native workflow/src/dist unchanged from a81d0d8
+
+Companionhead: bb1079cb72dec6fdaccbec1f44f901ef7a84d860
+
+Nativecontrollercommit: a81d0d8d5f3555698871005a0448c06c42d8eb90
+
+Selectioncontractcommit: cfa8db0009054a986032379379b7b8ac8648a3b7
+
+Verifierrepository: https://github.com/rstyczynski/APEX_CICD_E.24-verifier
+
+Verifiercontroller: a0299d6e825ae7ffb81b408cad1e501eb7663064
+
+Executingapxtestversion: 0.3.0
+
+Qualifiedredmerge: cbaa75ef1ee148198a9dbd4211ddcc270aaf3858
+
+Qualifiedgreenmerge: 0b4221224d3a8dba3d35e7a2ad919339d5ae96bb
+
+Greennativeprojectcommit: f33e85b840a48c327efc34224c1918699ac43ce8
+
+Greenarchivesha256: db7bb789c0508a7d3b00d81865032157643a56ace1c189ebc3af8b135e4aa35c
+
+Actualhostedruns: Red: 46954064248
+
+Green: 46956295774
+
+Currentevidence: tests/qualification/manifest.json
+
+Authorityroles: Frozen original product release stays 071fe7c; primary native controller a81d0d8 remains applicable to unchanged native product. Public a0299d6 owns the shared 0.3.0 qualifier. Red/green proposed merges are controlled qualification candidates, not claimed ordinary merges or production releases.
+Auditedat: 2026-12-02T20:26:21.279018+00:00
+
+Result: PASS
+
+Checks: Orderedqualitygates: PASS: five complete gates; raw log digests and exact selected shell counts
+
+Coverageunion: PASS: disjoint A/B partitions equal all nine registered apexlang functions
+
+Singlesharedauthority: PASS: active core/auth/CLI/action bytes equal the existing E.22 implementation; approved frozen qualifier bytes/bundle match
+
+Nativeandproductionboundaries: PASS: qualified original native inputs unchanged; production metadata, adopted canonical submodule and agent policy unchanged
+
+Traceability: PASS: all current parent backlinks resolve, including canonical materialized analysis/inception
+
+Archivereadableintegrity: Result: PASS
+
+Snapshots: 16
+
+Readablemessagesacrossretainedsnapshots: 747
+
+Latest: 20261202T202618405051Z_01a237b5-7aee-7620-aaef-4d3908832167
+
+Coverage: Actual text/roles match escaped HTML; Markdown role counts match structured records; old failed finals/retry/interruption requests retained; paired tools and native sources parse; limitations remain explicit
+
+Sensitivevalues: Result: PASS
+
+Introducedchangedoruntrackedpathsscanned: 635
+
+Scope: Actual transient CLI and UI credentials plus credential-shaped patterns; known private credential accommodation untouched; no secret values recorded
+
+Walkthrough: PASS: seven actual Bash stages and seven zero exits; full SQL and all 41 slide titles checked separately
+
+Presentation: PASS: final revision 7 package/layout/import, native notes and recorded full-size changed-slide review; unchanged image comparisons retained
+
+Limitations: No complete history, new GUI/PowerPoint execution, production adoption, controlled speedup, mixed-staging or retained failed-import recovery claim. Final offline local-link result is recorded separately before closure/publication.
+# E.24 requirement-to-evidence checklist
+
+Requirements come from [PBI-097](../../BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline), [PBI-098](../../BACKLOG.md#pbi-098-verify-apexlang-application-capture-and-reconstruction-fidelity), [PBI-101](../../BACKLOG.md#pbi-101-validate-apexlang-aware-test-selection-and-evidence-freshness), the [sprint plan](../../PLAN.md#sprint-e24---qualify-native-apexlang-processing-and-test-evidence), [NFR-5](../../docs/srs.md#quality-requirements-and-initial-release), and local [P8/P9/P15](../../RUPStrikesBack.patch/RUP_patch.md). The user instruction additionally owns screenshot/gallery, history/archive and final publication requirements. Design mechanisms are choices, not extra acceptance requirements.
+
+## Mandatory acceptance
+
+R97-1 — Native capture, stage, verify, release, package and deployment with attributable source/artifact contents. Observed locally through frozen release/package/deploy and hosted run 46937693953; current guard/controller run 46941173445 passes. See [native provenance](tests/native-artifact-provenance.json), [source state](source-state.json) and [test record](sprint_E.24_tests.md).
+
+R97-2 — Supported configuration/compiler prerequisites/source authority explained; classic evidence cited, incompatible/ambiguous inputs rejected. Native apex.apexlang=true and stage.substituteSchemas=true established; deployment-time compiler and packaged .apx/MMD/assets observed. Old build mismatch, missing theme and duplicate active page definitions refused. Extra unrecognized duplicate root file is ignored, not a rejection pass. [Negative inputs](tests/negative-inputs.json) and [design](sprint_E.24_design.md) retain limits. [Walkthrough stage 8](sprint_E.24_increment_demo.md#8-review-failurerecovery-and-historical-comparison--slides-2436) states historical version/host/workload and measurement gaps.
+
+R98-1 — Equivalent supported application definitions/behavior after round trip; asset bytes and intended identities preserved. Actual mapped round trip and restored baseline match all 23 application files byte for byte; five baseline binary icons retain their bytes. Actual HTTP and native Chrome submissions plus independent Oracle checks preserve expected behavior and intended target identity. Internal numeric ID changes are exposed. See [restored comparison](tests/native-restored-baseline.json) and [browser assertions](tests/native-browser-database-check.log).
+
+R98-2 — Add/edit/delete/rename/shared definitions, applicable translations/plugins/subscriptions, correct deletion/repeat export, detected dependency/mapping conflicts and stated historical gaps. Actual add/edit/shared substitution, rename and deletion imports/captures completed; repeat export is clean. Probe binary bytes preserved. Missing theme and conflicting workspace mapping refused. Seven baseline THEME$ components included, no application translations observed. Retained-target recovery from a misleading native EXECUTED ledger remains unqualified; disposable reset is explicitly not recovery. See [mutation history](tests/fidelity-capture-history.bundle), [test record](sprint_E.24_tests.md) and [bugs](sprint_E.24_bugs.md).
+
+R101-1 — Relevant APEXlang additions/edits/deletions/shared-dependency changes select expected behavioral suites and invalidate evidence; unrelated changes retain permitted reuse. Eight native-input selection/freshness unit contracts now pass against actual captured bytes and the unchanged shared verifier. Conservative src/ mapping selects both existing suites; README-only local reuse is preserved, while synthetic authenticated acceptance is refused. The A3 gate now verifies the same seven relevant mutations against actual corrected native feedback: dirty/committed evidence is refused and both suites selected. README-only retains local acceptance with original run ID/time/report bytes unchanged. The current PR still requires its complete fresh authenticated result.
+
+R101-2 — Real failing and corrected Oracle outcomes propagate through CLI and existing authenticated PR verifier; compilation remains distinct from behavioral acceptance. Existing prepared-source ABI now executes sixteen real native tests and CLI verification accepts corrected development feedback. Real hosted no-op run 46954064248 executes sixteen cases with one behavioral failure, and the unchanged authenticated PR action rejects it with a failed Testing status. Fresh correction run 46956295774 passes all sixteen cases and the same authenticated action/PR Testing gate accepts it. A3 also repeats both enforced CLI decisions with the native provider and verifies actual GitHub statuses. See [development results](tests/prepared-cli-development/verify.log).
+
+G1 — Required new unit/integration and scoped smoke/unit/integration regression with timestamped logs, source identity, isolation, cleanup and current-candidate evidence. Local subset: six guard plus eight native-input contracts and smoke pass; unchanged E.22 focused regression 40/40; actual native local/hosted integration evidence passes. The narrow-path P15 design and PLAN are reconciled; all A2/A3/B1/B2/B3 gates pass, with exact log/hash/coverage records in tests/quality-gates.json; no subset is a full pass.
+
+H1 — Actual major application interactions captured, legible at gallery/deck size, indexed against criteria/results/records, without sensitive content. Twelve actual application viewport captures index the pre-round-trip and reconstructed journeys. Oracle assertions accompany outcomes. All twelve captures inspected at gallery size; representative actual form/notification crops inspected on final slides; no mock UI. [Gallery](screenshots/index.html).
+
+H2 — Offline relative-link gallery, thumbnails/full-resolution and previous/next navigation, rendered and link-checked. Native Chrome file: render, Next/Previous, thumbnail and full-resolution navigation verified. All local gallery and associated evidence links pass structural audit. [Gallery](screenshots/index.html).
+
+H3 — Timestamped full accessible native history with paired readable conversation and separate tools, indexes and explicit coverage. Initial fallback and successful API snapshots retained in [chat](chat/index.md). Refresh before final response; final response requires a later continuation snapshot.
+
+H4 — Demonstration, manual and matching 41-slide Markdown/PPTX presentation are validated, with seventeen changed/new bodies and final corrected slide inspected and twenty-four unchanged body images tied to prior review; seven documented Bash blocks rehearsed, actual GUI checked, package/layout/import validation passes. P8 checkpoint audit and local commits exist. All assigned functional criteria and gates pass; final documentation review and closure are recorded in the handover. Origin publication is recorded in handover after its result. No acceptance or closure follows from a subset of tests. The final complete gate receipt and handover govern the actual decision.
+
+## Implementation choices and dependencies
+
+Use an isolated qualification environment and one real application fixture with an accepted synthetic business-data baseline; select exact tool pins only after download/integrity inspection. Reuse E.21/E.22 verifier assets rather than introduce another authority. Verified existing prepared-target ABI is sufficient for the assigned narrow compatibility qualification; the earlier broad prerequisite question is withdrawn for that path. PLAN still requires disposition if genuinely broader missing PBI-093–095 behavior becomes necessary. Installation inconvenience alone is not a blocker. Every unresolved criterion will receive attempted commands, observed failure, alternatives and required external change before stopping.
+
+## Final acceptance decision
+
+All mandatory R97/R98/R101, G1 and H1–H4 outcomes are verified at their stated scopes. The [closure record](sprint_E.24_closure.md) records accepted YOLO handover and Done lifecycle state; [final audit](tests/final-audit.json) and [gate receipt](tests/quality-gates.json) identify actual checks. Native Terminal capture and unavailable/truncated/later history are explicitly bounded gaps handled by the user&#x27;s stated evidence rules, not fabricated execution. No external blocker or unfinished assigned criterion remains. Origin publication is recorded after Git confirms it.</pre></details><details id="r53"><summary>exec call · 2026-12-02T20:59:29.690Z · source record 53</summary><pre>text(await tools.exec_command({cmd:&quot;cat progress/E.24/read_history_api.py &amp;&amp; head -115 progress/E.24/archive_chat.py &amp;&amp; cat RUPStrikesBack.patch/USER_PREFERENCES.md &amp;&amp; cat RUPStrikesBack/rules/generic/GIT_RULES.md RUPStrikesBack/rules/github_actions/GitHub_DEV_RULES.md&quot;,&quot;max_output_tokens&quot;:11000}));
+text(await tools.exec_command({cmd:&quot;cat RUPStrikesBack/.claude/commands/agents/agent-designer.md RUPStrikesBack/rules/generic/testing_strategy_template.md&quot;,&quot;max_output_tokens&quot;:10000}));
+</pre></details><details id="r57"><summary>exec result · 2026-12-02T20:59:29.981Z · source record 57</summary><pre>[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]</pre></details><details id="r61"><summary>exec call · 2026-12-02T20:59:33.743Z · source record 61</summary><pre>text(await tools.exec_command({cmd:&quot;cat RUPStrikesBack/rules/generic/test_procedures.md RUPStrikesBack/.claude/commands/agents/agent-constructor.md&quot;,&quot;max_output_tokens&quot;:14000}));
+text(await tools.exec_command({cmd:&quot;sed -n &#x27;115,205p&#x27; progress/E.24/archive_chat.py &amp;&amp; cat progress/E.24/chat/export-method.md &amp;&amp; ls .local-apex &amp;&amp; ls sprint-work/E.24-verifier/.github/workflows &amp;&amp; cat .gitignore&quot;,&quot;max_output_tokens&quot;:6500}));
+</pre></details><details id="r65"><summary>exec result · 2026-12-02T20:59:34.081Z · source record 65</summary><pre>[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]</pre></details><p id="r70"><a href="20261202T205945978636Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html#r70">Assistant message · source record 70</a></p><details id="r71"><summary>exec call · 2026-12-02T20:59:45.629Z · source record 71</summary><pre>text(await tools.exec_command({cmd:&quot;python3 - &lt;&lt;&#x27;PY&#x27;\nfrom pathlib import Path\np=Path(&#x27;PLAN.md&#x27;);s=p.read_text();head,tail=s.split(&#x27;## Sprint E.25 -&#x27;,1);tail=tail.replace(&#x27;Status: Planned&#x27;,&#x27;Status: Progress&#x27;,1);p.write_text(head+&#x27;## Sprint E.25 -&#x27;+tail)\np=Path(&#x27;PROGRESS_BOARD.md&#x27;);s=p.read_text();s=&#x27;\\n&#x27;.join(line.replace(&#x27;| Planned |&#x27;,&#x27;| under_analysis |&#x27;) if line.startswith(&#x27;| Sprint E.25 |&#x27;) else line for line in s.splitlines())+&#x27;\\n&#x27;;p.write_text(s)\np=Path(&#x27;progress/E.25&#x27;);p.mkdir();(p/&#x27;tests&#x27;).mkdir();(p/&#x27;screenshots&#x27;).mkdir();(p/&#x27;chat&#x27;).mkdir()\nfor name in [&#x27;read_history_api.py&#x27;,&#x27;archive_chat.py&#x27;]:\n s=Path(&#x27;progress/E.24&#x27;,name).read_text().replace(&#x27;E.24&#x27;,&#x27;E.25&#x27;).replace(&#x27;E24_ARCHIVE_CONTEXT&#x27;,&#x27;E25_ARCHIVE_CONTEXT&#x27;)\n (p/name).write_text(s)\n(p/&#x27;chat/export-method.md&#x27;).write_text(&#x27;&#x27;&#x27;# E.25 history export method and coverage\n\nUse the supported native Codex app-server stdio thread/read interface with includeTurns=true for the current thread. Accessible persisted session message/tool records supplement native tool details. Actual messages are preserved chronologically in paired readable Markdown/HTML; tools remain separate, with structured sources retained. Internal instructions, reasoning and accounting are excluded. Explicit redactions protect credential-shaped values and unrelated private metadata; unreviewed media is visibly omitted.\n\nEvery timestamped snapshot states actual coverage, source truncation, unavailable content and export method result. Buffered/later turns require a later snapshot; no completeness claim or reconstruction. No --continue restart has been observed in this initial execution. [Reader](../read_history_api.py), [renderer](../archive_chat.py), [index](index.md).\n&#x27;&#x27;&#x27;)\nPY\nAPEX_ARCHIVE_PRIVATE_LABELS=&#x27;[\&quot;[REDACTED unrelated private document/folder metadata]\&quot;]&#x27; E25_ARCHIVE_CONTEXT=&#x27;Initial E.25 activation; no retry or restart observed&#x27; python3 progress/E.25/archive_chat.py&quot;,&quot;yield_time_ms&quot;:1000,&quot;max_output_tokens&quot;:2000}));
+text(await tools.exec_command({cmd:&quot;gh repo view rstyczynski/APEX_CICD_E.25 --json name,visibility,url &amp;&amp; git -C sprint-work/E.24-verifier status --short &amp;&amp; podman ps --format &#x27;{{.Names}} {{.Status}}&#x27;&quot;,&quot;max_output_tokens&quot;:2000}));
+</pre></details>

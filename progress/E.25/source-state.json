@@ -1,0 +1,6 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.25",
+  "importedSourceRepository": "rstyczynski/APEX_CICD_E.24-verifier",
+  "importedSourceCommit": "b16a97b178312800df8b087e59d9906ec7d6c1b7",
+  "scope": "Native synthetic greeting fixture and shared E.22-derived 0.3.0 verifier; no production adoption"
+}
