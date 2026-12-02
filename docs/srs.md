@@ -512,3 +512,7 @@ criteria remain in the backlog. The [E.22 design](../progress/E.22/sprint_E.22_d
 traces their implementation and [checklist](../progress/E.22/sprint_E.22_checklist.md)
 tracks observed acceptance. Wider product requirements and Lifecycle
 Architecture acceptance are not implied by this bounded increment.
+
+## APEXlang research traceability
+
+The [E.23 investigation](apexlang-investigation.md) maps all twelve use cases to published APEXlang capabilities and remaining qualification questions. It is research evidence and changes no accepted behavior or acceptance criterion.

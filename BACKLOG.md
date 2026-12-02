@@ -769,10 +769,34 @@ Test: Demonstrate an audit-backed regression grouping and dependency map, explic
 
 Status: Proposed
 
+### PBI-093. Test SQLcl-exported E.5/E.6 source through apxTest CLI and PR workflows
+
+Use committed SQLcl-exported E.5 and E.6 package, table, constraint, grant and relevant APEX definitions as the authoritative application source for apxTest selection and actual Oracle testing, rather than duplicate fixture production definitions. Support isolated selective and bulk execution from the developer CLI and current proposed integration and release merges through the existing shared JavaScript GitHub Actions verifier. Keep synthetic test data, test-only support and fault injection as fixtures, preserve native SQLcl lifecycle ownership and the export, commit and test-before-stage journey, and document reviewed source-to-suite mappings including shared dependencies. Bind evidence to the exact exported source and independent database-definition baselines, retaining scoped freshness, authentication and cleanup guarantees.
+
+Test: Demonstrate that exported-only changes for each API, with fixture production copies unchanged or absent, select the expected suites and produce real passing and failing Oracle outcomes through both CLI and PR workflows, with corrected fresh evidence, combined bulk success, independent-definition and stale-evidence rejection, unrelated-file reuse and safe cleanup.
+
+Status: Proposed
+
 ### PBI-094. Record manual utPLSQL runs as verifiable apxTest evidence
 
 Provide supported apxTest tooling that prepares test metadata, captures developer-authored native utPLSQL executions and generates evidence without developers constructing evidence manifests themselves. Support single-test, suite and bulk recording from the developer CLI and approved developer-triggered and PR workflows, preserving native utPLSQL discovery, hooks, options and reporting and using the existing shared CLI and GitHub Actions verifier. Bind observed results to the committed application, dependencies, tests, manual SQL and effective options, independently validated database definitions, execution environment and cleanup; retain unrelated-file reuse while rejecting relevant drift, incomplete coverage, failures and tampering. Distinguish local diagnostic evidence from authenticated pipeline acceptance: workstation output alone must not satisfy the existing publisher and candidate trust policy, and partial runs must not authorize complete integration or release gates.
 
 Test: Demonstrate real E.5 and E.6 single-test, suite and bulk native calls recorded without hand-written evidence through CLI and approved workflows, equivalent shared-verifier decisions, unchanged-scope reuse and enforced rejection of stale source or database definitions, altered scripts/options/reports, failed or missing tests, incomplete coverage, failed cleanup and unauthenticated workstation evidence, followed by accepted fresh complete hosted evidence.
+
+Status: Proposed
+
+### PBI-095. Reuse verified apxTest evidence before rerunning tests
+
+Provide an optional developer execution mode that first verifies supplied prior evidence and skips only the required tests fully covered by evidence still valid under the shared verifier, reducing repeated Oracle execution. Permit reuse after unrelated file changes, but require fresh execution for missing, stale, failed, incomplete, tampered or insufficiently trusted evidence and after relevant source, dependency, test, runner, policy, option or environment changes. Explain each reuse or rerun decision, retain attribution to the original execution without presenting reuse as a new test run, and let developers explicitly request fresh execution. Support selective and bulk developer use without weakening native utPLSQL suite lifecycle, required coverage or authenticated acceptance, and preserve mandatory fresh complete validation for current integration and release PR candidates.
+
+Test: Demonstrate with real E.5 and E.6 selective and bulk cases that valid unchanged-scope evidence avoids native test execution, unrelated edits permit reuse, invalid or insufficient evidence triggers the required fresh execution, explicit fresh requests always execute, decisions retain original provenance, and current integration and release PR gates cannot be skipped through reuse.
+
+Status: Proposed
+
+### PBI-096. Investigate APEXlang CI/CD against current SQLcl PROJECT use cases
+
+Investigate APEXlang CI/CD techniques using Oracle documentation and relevant expert blogs, mapping documented capabilities and limitations to the existing SQLcl PROJECT lifecycle and UC-1 through UC-12. Explain version prerequisites, source capture and collaboration, validation, release packaging and promotion, drift and recovery, and application identity and retained-data implications so the team can judge whether further qualification is worthwhile. Work autonomously in YOLO mode within a research-only scope, distinguishing documented support, project-specific inference and unresolved questions without implementing, upgrading tools, changing pipelines or deploying anything.
+
+Test: Review confirms a dated, source-linked investigation maps every existing use case and native PROJECT lifecycle operation, identifies prerequisites and evidence gaps, and offers a justified next-step recommendation without implementation or environment changes.
 
 Status: Proposed

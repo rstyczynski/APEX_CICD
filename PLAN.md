@@ -593,3 +593,20 @@ Backlog Items:
 * PBI-092. Shorten sprint validation while preserving required coverage
 
 Closed on 2026-12-02 after all selected gates, verified PBI-090/PBI-092 outcomes, restored actual gallery navigation and delegated YOLO handover/documentation acceptance. [Closure](progress/E.22/sprint_E.22_closure.md) records evidence and preserved lifecycle boundaries.
+
+## Sprint E.23 - Investigate APEXlang CI/CD against SQLcl PROJECT use cases
+
+Status: Progress
+Mode: YOLO
+Test: none
+Regression: none
+
+By Product Owner direction on 2026-12-02, assign PBI-096 to this research-only Elaboration sprint in YOLO mode, using the [initial desk research](docs/cicd-research.md#apexlang-cicd-investigation--2026-12-02) as input and retaining the [backlog acceptance criterion](BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases). Deliver a dated Oracle-source investigation, with relevant expert blogs, mapping UC-1 through UC-12 and the native PROJECT lifecycle to documented capabilities, version prerequisites, limitations, unresolved questions and a justified next-step recommendation; do not implement, upgrade tools, change pipelines or deploy anything.
+
+Under local policy P1, construction and automated test/regression gates are not applicable because the sprint changes research documentation only; validation is source/claim review, complete use-case and lifecycle mapping, consistency with accepted requirements and native responsibilities, and document/link checks. The original scheduling decision assigned the research without activating execution or accepting toolchain adoption. The explicit execution request subsequently authorized activation and end-to-end YOLO closure; the research does not change the Lifecycle Architecture milestone.
+
+Backlog Items:
+
+* PBI-096. Investigate APEXlang CI/CD against current SQLcl PROJECT use cases
+
+Activated on 2026-12-02 under the Product Owner’s explicit end-to-end execution authorization. Research-only scope and Test/Regression: none remain in force.

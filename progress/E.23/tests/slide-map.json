@@ -1,0 +1,90 @@
+[
+  {
+    "slide": 1,
+    "title": "APEXlang and SQLcl PROJECT"
+  },
+  {
+    "slide": 2,
+    "title": "Agenda"
+  },
+  {
+    "slide": 3,
+    "title": "Research goal and delivery responsibilities"
+  },
+  {
+    "slide": 4,
+    "title": "A bounded investigation answers the sprint question"
+  },
+  {
+    "slide": 5,
+    "title": "Native tools retain delivery ownership"
+  },
+  {
+    "slide": 6,
+    "title": "Inspect the sources and findings"
+  },
+  {
+    "slide": 7,
+    "title": "Open the delivered research from the checkout"
+  },
+  {
+    "slide": 8,
+    "title": "Oracle documents PROJECT support in SQLcl 26.2"
+  },
+  {
+    "slide": 9,
+    "title": "Feature prerequisites vary by capability"
+  },
+  {
+    "slide": 10,
+    "title": "Published export fixes affect qualification"
+  },
+  {
+    "slide": 11,
+    "title": "Follow the native PROJECT lifecycle"
+  },
+  {
+    "slide": 12,
+    "title": "Walk through all twelve use cases"
+  },
+  {
+    "slide": 13,
+    "title": "UC-1 to UC-3 retain application behavior"
+  },
+  {
+    "slide": 14,
+    "title": "UC-4 to UC-6 govern controlled delivery"
+  },
+  {
+    "slide": 15,
+    "title": "UC-7 to UC-9 govern developer collaboration"
+  },
+  {
+    "slide": 16,
+    "title": "UC-10 to UC-12 close the source journey"
+  },
+  {
+    "slide": 17,
+    "title": "Review gaps and decide the next step"
+  },
+  {
+    "slide": 18,
+    "title": "Inspect unresolved configuration and packaging"
+  },
+  {
+    "slide": 19,
+    "title": "Research limits and recovered tooling failures"
+  },
+  {
+    "slide": 20,
+    "title": "Delivered work and proposed follow-up"
+  },
+  {
+    "slide": 21,
+    "title": "Qualify one exact native toolchain before adoption"
+  },
+  {
+    "slide": 22,
+    "title": "Questions and next priorities"
+  }
+]

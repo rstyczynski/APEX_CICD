@@ -90,3 +90,4 @@
 | Sprint E.22 | Done | PBI-090.2 | Done |
 | Sprint E.22 | Done | PBI-092.1 | Done |
 | Sprint E.22 | Done | PBI-092.2 | Done |
+| Sprint E.23 | implemented | PBI-096 | tested |

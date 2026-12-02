@@ -472,3 +472,7 @@ freshness and trust checks. The [test profile](test-profile.md#deliberate-valida
 and local RUP P15 govern deliberate coverage/cost selection. The manifest
 preflight only validates input selection; GitHub Actions owns orchestration,
 SQLcl PROJECT owns delivery, and utPLSQL owns native assertion execution.
+
+## APEXlang research traceability
+
+The [E.23 investigation](apexlang-investigation.md) assesses native PROJECT integration and feature prerequisites. It proposes a later bounded qualification decision, with existing native responsibilities and SQLcl compatibility policy retained. This research makes no toolchain-adoption decision.

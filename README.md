@@ -42,6 +42,12 @@ Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.m
 
 The [manual native utPLSQL walkthrough](progress/E.21/user_manual.md#manual-utplsql-execution-behind-apxtest) explains direct SQL calls, output capture and evidence limits. [PBI-094](BACKLOG.md#pbi-094-record-manual-utplsql-runs-as-verifiable-apxtest-evidence) proposes supported recording tools for this flow; it is unscheduled and does not change current pipeline acceptance.
 
+[PBI-095](BACKLOG.md#pbi-095-reuse-verified-apxtest-evidence-before-rerunning-tests) proposes optional verified-evidence reuse before developer test execution, with explicit reuse/rerun reasons and mandatory fresh integration/release PR gates preserved. It is Proposed and unscheduled; current run behavior is unchanged.
+
+## APEXlang CI/CD investigation
+
+[Sprint E.23](PLAN.md#sprint-e23---investigate-apexlang-cicd-against-sqlcl-project-use-cases) investigates [PBI-096](BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases) in YOLO mode. The [reviewed investigation](docs/apexlang-investigation.md) maps every SRS use case and native PROJECT lifecycle operation, distinguishing documented capabilities from project-specific qualification gaps. Start with the [research walkthrough](progress/E.23/sprint_E.23_increment_demo.md), [manual](progress/E.23/user_manual.md) and [handover](progress/E.23/sprint_E.23_handover.md). [Initial desk research](docs/cicd-research.md#apexlang-cicd-investigation--2026-12-02) remains linked as the starting analysis. No implementation or adoption is implied.
+
 ## Laboratory design validation — Elaboration
 
 The [validation programme](docs/validation-programme.md) plans ten capability-focused
@@ -387,6 +393,11 @@ E.14 is closed and its progress is published to origin/main. The [closure record
 E.14 is Done for PBI-050 and PBI-080 following explicit Product Owner finalization on 2026-11-26. All six gates pass (new 1/1/1; regression 13/14/23, with one recovered infrastructure retry). The [closure record](progress/E.14/sprint_E.14_closure.md) records completed phases and remaining production/milestone boundaries.
 
 ## Recent Updates
+
+### Sprint E.23 — APEXlang research
+
+[PBI-096 investigation](docs/apexlang-investigation.md) maps every SRS use case and native PROJECT lifecycle operation to published support, project implications and remaining qualification questions. Review the [complete walkthrough](progress/E.23/sprint_E.23_increment_demo.md), [tests](progress/E.23/sprint_E.23_tests.md) and [handover](progress/E.23/sprint_E.23_handover.md). Native toolchain adoption remains a separate decision.
+
 
 ### Sprint E.15 — Integrated GitHub and Oracle execution
 

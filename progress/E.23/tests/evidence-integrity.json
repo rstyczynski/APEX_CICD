@@ -1,0 +1,186 @@
+{
+  "checkedAt": "2026-12-02T15:51:50.681081+00:00",
+  "checks": [
+    {
+      "name": "Twelve dedicated use-case assessments",
+      "passed": true,
+      "proof": "Dedicated UC-1 through UC-12 headings; semantic SRS mapping reviewed separately."
+    },
+    {
+      "name": "All native lifecycle sections",
+      "passed": true,
+      "proof": "Seven operation sections, including both init and config."
+    },
+    {
+      "name": "Final deck matches validated bytes",
+      "passed": true,
+      "proof": "SHA-256 equals finalizer receipt."
+    },
+    {
+      "name": "Deck has 22 slides",
+      "passed": true,
+      "proof": "Native PPTX package slide parts."
+    },
+    {
+      "name": "Slide text editable",
+      "passed": true,
+      "proof": "Each slide has native text. Four screenshot excerpts remain raster evidence."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: screenshots/index.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-api-tools.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/index.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-api-tools.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "No executable transcript/gallery scripts: chat/20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Parsed actual HTML tags; transcript code stays escaped content."
+    },
+    {
+      "name": "Paired archive 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.jsonl",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Archive contains message/tool records only: 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Reasoning and state/accounting records excluded."
+    },
+    {
+      "name": "Readable conversation labels: 20261202T153730837252Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Actual conversation separated from linked tool files."
+    },
+    {
+      "name": "Paired archive 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.jsonl",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Archive contains message/tool records only: 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Reasoning and state/accounting records excluded."
+    },
+    {
+      "name": "Readable conversation labels: 20261202T153752901277Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Actual conversation separated from linked tool files."
+    },
+    {
+      "name": "Paired archive 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.md",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0-tools.html",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Paired archive 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0.jsonl",
+      "passed": true,
+      "proof": "Timestamp/thread basename matches."
+    },
+    {
+      "name": "Archive contains message/tool records only: 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Reasoning and state/accounting records excluded."
+    },
+    {
+      "name": "Readable conversation labels: 20261202T154745473421Z_01a23765-e4ae-7d61-a7fd-3005610f6dd0",
+      "passed": true,
+      "proof": "Actual conversation separated from linked tool files."
+    }
+  ],
+  "passed": true
+}

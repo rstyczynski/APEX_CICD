@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01-oracle-project-support.png",
+    "title": "Oracle documents native PROJECT support",
+    "action": "Opened SQLcl 26.2 release notes in native Chrome.",
+    "result": "The New Features section explicitly announces APEXlang applications in SQLcl Projects. This verifies published support, not project qualification.",
+    "requirement": "PBI-096 / R1 / R3"
+  },
+  {
+    "file": "02-static-file-fix.png",
+    "title": "Inspect the static-file export fix",
+    "action": "Opened the changelog and clicked the 26.2.2 anchor.",
+    "result": "The Issues Fixed section identifies corrupted static files in PROJECT APEXlang export. No defect was reproduced locally.",
+    "requirement": "PBI-096 / R1 / R4"
+  },
+  {
+    "file": "03-research-start.png",
+    "title": "Open the delivered investigation",
+    "action": "Opened research.html directly from the checkout in Chrome.",
+    "result": "The actual report shows the date, requirement authority, source links and bounded recommendation.",
+    "requirement": "PBI-096 / R4 / R5"
+  },
+  {
+    "file": "04-use-case-navigation-final.png",
+    "title": "Navigate the use-case assessment",
+    "action": "Clicked Use cases in the local report navigation.",
+    "result": "The actor and use-case mapping is visible. Initial anchor alignment hid its section heading, corrected and recaptured during review.",
+    "requirement": "PBI-096 / R2 / R5"
+  },
+  {
+    "file": "05-lifecycle-navigation-final.png",
+    "title": "Navigate native lifecycle ownership",
+    "action": "Clicked Lifecycle in the delivered report.",
+    "result": "Native responsibilities and configuration/compilation gaps are visible. Anchor heading alignment is corrected in the final view.",
+    "requirement": "PBI-096 / R3 / R5"
+  },
+  {
+    "file": "06-qualification-questions-final.png",
+    "title": "Inspect unresolved qualification questions",
+    "action": "Clicked Questions in the delivered report.",
+    "result": "Q1\u2013Q6 separate unresolved configuration, packaging, fidelity, identity, collaboration and measurement needs. No runtime result is implied.",
+    "requirement": "PBI-096 / R4 / R5"
+  },
+  {
+    "file": "07-recommendation.png",
+    "title": "Read the bounded recommendation",
+    "action": "Clicked Recommendation after reviewing lifecycle and use-case findings.",
+    "result": "The report recommends a separate qualification experiment and retains adoption and product acceptance decisions.",
+    "requirement": "PBI-096 / R4 / R5"
+  },
+  {
+    "file": "08-gallery-navigation.png",
+    "title": "Verify gallery navigation",
+    "action": "Opened the offline gallery, selected capture 1, clicked Next then Previous and opened the full-resolution image.",
+    "result": "Browser state confirmed capture-1, capture-2, return to capture-1 and the actual PNG, then returned to the overview. This capture records the six-image gallery before adding the last two observations.",
+    "requirement": "R5 / screenshot gallery"
+  }
+]

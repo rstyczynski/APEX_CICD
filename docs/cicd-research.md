@@ -1,5 +1,67 @@
 # APEX CI/CD approach and infrastructure procedure assessment
 
+## APEXlang CI/CD investigation — 2026-12-02
+
+This initial desk research is the starting input to [Sprint E.23](../PLAN.md#sprint-e23---investigate-apexlang-cicd-against-sqlcl-project-use-cases). The [reviewed investigation](apexlang-investigation.md) refines these findings with explicit lifecycle and use-case assessments, qualification questions and a [source ledger](../progress/E.23/sources.md). [PBI-096](../BACKLOG.md#pbi-096-investigate-apexlang-cicd-against-current-sqlcl-project-use-cases) owns acceptance; the [handover](../progress/E.23/sprint_E.23_handover.md) records its outcome. No implementation or toolchain-adoption decision follows from the research. [Project orientation](../README.md#apexlang-cicd-investigation), [SRS use cases](srs.md#use-cases-and-success-criteria) and [architecture](architecture.md#native-technology-responsibilities) retain their respective orientation, requirements and design authority. Earlier research below retains its historical context.
+
+### Finding and source authority
+
+APEXlang is a candidate application source representation within the existing native delivery model. Oracle's [SQLcl 26.2 release notes](https://www.oracle.com/tools/sqlcl/sqlcl-relnotes-26.2.html) explicitly announce PROJECT support for APEXlang. This is stronger evidence of integration than the availability of standalone APEX export/import commands, but does not establish that our complete workflow is qualified.
+
+No universal industry standard defines an APEXlang CI/CD workflow or its mapping to SQLcl PROJECT. This investigation uses Oracle's documented native lifecycle as the vendor practice, while retaining the project's Git authority, reviewed candidates, immutable artifact promotion and qualification requirements as project decisions. Oracle product documentation and release notes establish supported interfaces; named Oracle expert blogs explain techniques and release-specific behavior. The mappings below are project analysis, not Oracle guarantees.
+
+### Version prerequisites and export completeness
+
+The [Oracle getting-started guidance](https://www.oracle.com/apex/ai-application-generator/) requires APEX 26.1 and SQLcl or SQL Developer for VS Code 26.1.2 or later for initial APEXlang support. Native PROJECT support arrives in SQLcl 26.2. The project's [E.20 qualified baseline](../progress/E.20/sprint_E.20_design.md) uses SQLcl 25.4.1.022.0618; the architecture records APEX 24.2. These existing versions cannot be presumed to support the new path. This investigation leaves them untouched.
+
+Patch selection matters: the [SQLcl changelog](https://www.oracle.com/tools/sqlcl/sqlcl-changelog.html) records an APEXlang PROJECT static-file corruption fix in 26.2.2 and export-layout corrections in 26.3.1. These are reasons to assess an exact release/build and asset fidelity, not to adopt the newest download automatically. Historical Git states must retain their compatible toolchains under the existing NFR-5 policy.
+
+Oracle's [APEX 26.2 platform enhancements](https://blogs.oracle.com/apex/oracle-apex-26-2-additional-platform-enhancements), by Kornana Shanmukh and Aravind Madhavan, document translation-repository inclusion with APEX 26.2 and SQLcl 26.3. Investigate static files, translations, plug-ins, subscriptions and supporting objects explicitly; a readable application export is not proof of complete dependency capture.
+
+### Mapping the native PROJECT lifecycle
+
+The [PROJECT command reference](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.3/sqcug/project.html) defines init/config, export, stage, verify, release, gen-artifact and deploy. Retain those native responsibilities. For init/config, investigate how an existing project selects APEXlang and how its version contract and application mappings are represented; this research has not established the exact configuration property, so it supplies no invented setting.
+
+For export, compare native PROJECT capture with the standalone APEXlang representation and verify that deleted pages and shared definitions disappear correctly. For stage, inspect the native changesets produced from committed APEXlang changes, including database dependencies and import ordering. For verify, distinguish native project/source/changelog checks from APEXlang compiler validation and application tests. For release and gen-artifact, determine exactly which source, compiled or generated files the immutable archive carries and whether deployment recompiles them. For deploy, establish compiler/tool requirements, target mappings, safe repeat and retained-state behavior. PROJECT support is documented; these specific artifact semantics remain unresolved here.
+
+The [SQLcl APEXlang command reference](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.1/sqcug/apexlang.html) documents export, validate and import. Validation compiles definitions and can work without a database connection; connection and deployment context can affect compilation. Import compiles and executes PL/SQL, with deployment-file settings and override options. This provides a possible early source check, not evidence that migrations, authorization, transactions or browser behavior pass. No standalone import is proposed as an alternative production release route.
+
+### UC-8, UC-9 and UC-12: onboarding, task preparation and adoption
+
+For **UC-8**, assess the supported APEX/client/compiler combination, private schema/workspace access and optional editor setup against the existing onboarding contract. The editor is a development convenience; headless delivery must be independently understood. For **UC-9**, reconstruct the selected accepted Git baseline in the developer area only after component reservation. APEXlang files and editor locks do not establish atomic ownership of Foundation, Hello or World.
+
+For **UC-12**, compare application capture in APEXlang with the current SQL baseline, including database definitions, assets, deployment metadata and reconstruction coverage. Oracle documents portable [SQL and APEXlang exports](https://docs.oracle.com/en/database/oracle/apex/26.2/apxdc/exporting-and-importing-applications.html), including combined export formats. A dual export could aid a future comparison, but this investigation does not choose two authoritative source formats. Baseline acceptance still requires consistent capture, secret review and reconstruction evidence.
+
+### UC-10 and UC-7: capture, review and integration
+
+For **UC-10**, investigate whether readable page/shared-component files improve review of actual changes while preserving deletions, identities and declared scope. Steve Muench's [Upgrading APEXlang for a New APEX Release](https://blogs.oracle.com/apex/upgrading-apexlang-for-a-new-apex-release) explains that upgrades change MMD metadata, file organization and omitted defaults; generated artifacts may be noneditable. He recommends isolating the format upgrade in its own commit. This is Oracle expert guidance, and a reason to separate format churn from feature changes in any later qualification.
+
+For **UC-7**, compare simultaneous Hello/World edits, same-component conflicts and shared definitions with the existing reservation and combined-candidate rules. The [E.20 experiment](../progress/E.20/sprint_E.20_design.md) used three separate applications and did not qualify concurrent edits within one application. APEXlang's file granularity is a promising investigation target, not evidence that semantic conflicts or that qualification gap disappear. Combined import, backend tests and browser checks remain necessary evidence.
+
+### File-level import: development technique to assess
+
+Chaitanya Koratamaddi and Ashwin Rao's [Introducing File-Level Import with APEXlang in Oracle APEX 26.2](https://blogs.oracle.com/apex/introducing-file-level-import-with-apexlang-in-oracle-apex) describes selected-file imports into an existing application, plus compare/pull before import to reconcile live edits. The [APEX 26.2 SQLcl guide](https://docs.oracle.com/en/database/oracle/apex/26.2/apxdc/using-sqlcl-apexlang.html) documents the selected-files option and whole-application default. This may shorten private developer edit/import feedback under UC-9/10. It does not establish dependency closure, deletion handling, concurrent deployment exclusion or equivalence to a complete release archive. Investigate those boundaries before considering any controlled-target use; the current full-application promotion contract remains authoritative.
+
+### UC-1 and UC-4: Foundation and reviewed delivery
+
+For **UC-1**, retain ordered native database migrations and Foundation-first assembly. An application definition language cannot be presumed to supply the project's component-version compatibility or retained-data guarantees. Initial Foundation-only work must still work without an application to export.
+
+For **UC-4**, assess native APEXlang packaging against the existing reviewed-source-to-archive provenance, disposable integration qualification and promotion of identical archive bytes to user_acceptance_test. Investigate fresh installation, supported upgrade, repeat, app/workspace/schema mapping, import offsets and wrong-target refusal. The SQLcl 26.2 release notes also report a PROJECT import-offset fix, making identity preservation a concrete qualification concern. Source validation alone cannot authorize release publication.
+
+### UC-5: drift, partial failure and recovery
+
+Determine whether live APEXlang comparison can assist drift inspection without replacing the existing verified application fingerprint and independent schema-definition checks. Compare/pull is an authoring aid, not proof of a locked, unchanged deployment target. Research interruption after database DDL or application import, the relationship to native migration history, and which partial states permit safe repeat or a new reviewed repair. Availability of file-level import does not demonstrate atomic recovery, maintenance fencing or preservation of application identities and private user settings.
+
+### UC-2, UC-3, UC-11 and UC-6: behavior and reproduction
+
+For **UC-2**, retain independent Hello/World configuration and rejection without partial writes. For **UC-3**, retain exact greeting/history semantics and all-field data preservation through upgrade. These are behavioral regression obligations; no APEXlang language check proves them. Map the [E.5/E.6 apxTest examples](../sprint-work/E.21/README.md) to any changed source paths and shared dependencies, including embedded code, while retaining native utPLSQL and browser responsibilities and authenticated evidence rules.
+
+For **UC-11**, correlate observed target behavior, installed identities and retained history with the same accepted source/archive, then assess developer refresh without losing uncaptured work. For **UC-6**, identify all compiler metadata, generated assets, versions and target prerequisites needed for another operator to reconstruct the cycle from Git. Existing evidence from the older stack cannot qualify an APEXlang toolchain by implication.
+
+### Recommendation and remaining research
+
+Continue PBI-096 as a bounded investigation of native PROJECT with APEXlang. The likely value is clearer source review and faster private-development feedback, with PROJECT retaining release ownership. Before proposing an experiment, resolve exact PROJECT format configuration, archive/compilation semantics, complete export coverage, identity and deletion handling, and version-specific limits through additional Oracle documentation or expert clarification. Record unsupported or undocumented behavior explicitly. Any subsequent prototype, toolchain upgrade or pipeline adoption requires separate authorized work; this research supplies no implementation and makes no production-readiness claim.
+
 ## Laboratory validation planning — 2026-11-25
 
 The [validation programme](validation-programme.md) maps laboratory design questions to
