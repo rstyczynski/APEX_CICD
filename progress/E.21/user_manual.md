@@ -2,6 +2,8 @@
 
 For answers to the developer questions about selection, discovery, configuration, single tests, evidence and utPLSQL options, start with the [developer FAQ and actual E.6 configuration](#developer-faq-and-actual-e6-configuration). It separates the delivered E.21 fixture-based behavior from the [proposed exported-source mapping](#proposed-mapping-to-sqlcl-exported-source--not-implemented). The [complete walkthrough](sprint_E.21_increment_demo.md) owns the demonstrated journey and the [verification record](sprint_E.21_tests.md#resumed-correction-verification) owns executed results. This manual's reproducible examples remain pinned to the corrected E.21 source; the later [E.22 operating reference](../E.22/user_manual.md#version-evidence-and-upgrades) explains subsequent executing-version attribution, not an implementation of the proposed exported-source integration.
 
+For native SQL interaction without the JavaScript wrapper, see [Manual utPLSQL execution behind apxTest](#manual-utplsql-execution-behind-apxtest). Its [manual-evidence proposal](#can-manual-utplsql-produce-pipeline-acceptable-apxtest-evidence) distinguishes output capture available today from a future supported recording/import mechanism.
+
 ## Current correction walkthrough — slides 35–37
 
 Use this sequence for the corrected implementation at immutable source/controller e79a355e42352f3b9a98b3a161ba5ebd96b4388b. Start in a fresh Bash session in this APEX_CICD progress checkout. It requires the already prepared macOS Oracle/APEX host described below, Git/npm/Node and the existing apex-cicd Podman connection. It creates a new temporary clone and isolated Oracle fixtures. The versioned fixture SQL below remains the complete application/test input; no saved connection or credentials belong in checkout scratch. The [correction record](sprint_E.21_corrections.md) owns requirement/evidence applicability.
@@ -2161,3 +2163,222 @@ For the E.21 export, substitute src/database/e21_e6/. Remove the broad shared sr
 Changing scope alone is insufficient: the ordinary install list would otherwise continue testing duplicate fixture production definitions. Prepare the controlled target from the committed native project through supported SQLcl lifecycle operations, validate its database definitions against an independently materialized source baseline, then install only the test support/packages and execute utPLSQL through the prepared-target path. The exported SQL is schema-qualified; simply feeding it into the random-schema fixture installer does not perform native schema remapping. The original E.6 app 810603 and E.21 test app 812103/context assumptions must also be deliberately reconciled. The current prepared adapter supplies part of this mechanism, but a generic exported-source workflow is not implemented by copying this JSON.
 
 Once that source preparation and independently approved policy are delivered, the existing selective run/verify command shapes can select E.6 from a changed exported package/table file; native suite annotations need not be renamed. Until then, the current fixture configuration and the bounded native qualification workflow above are the supported examples. This proposal adds no code, migration, test mapping or acceptance claim. Suite annotations/discovery follow [native utPLSQL annotations](https://www.utplsql.org/utPLSQL/latest/userguide/annotations.html); the apxTest mapping and evidence format are project choices, not a universal industry standard.
+
+## Manual utPLSQL execution behind apxTest
+
+This walkthrough exposes the native interactions performed by [lib/oracle.cjs](../../sprint-work/E.21/lib/oracle.cjs): install the declared source/test files in an isolated owner, inspect native inventory, invoke ut.run and capture a native report. A developer can execute these SQL statements directly in SQLcl and inspect or debug the tests without apxTest. These are native diagnostic recipes derived from the delivered sources and documented utPLSQL interfaces, not an apxTest evidence-import feature. They have been checked against source and documented interfaces for this documentation amendment; no fresh manual Oracle execution is claimed here. The existing [native execution records](sprint_E.21_tests.md#resumed-correction-verification) retain their original scope and provenance.
+
+### Prerequisites and ownership before connecting
+
+Use the prepared Oracle 23.26.3/APEX 24.2 laboratory with workspace E21_APP, context application 812103 and the qualified local E5_UT framework already installed. Use the approved SQLcl 25.4.1.022.0618 client for this versioned example. An operator must first provide an empty, disposable test owner with a privately supplied login, quota and the same CREATE SESSION/TABLE/PROCEDURE/TRIGGER/SYNONYM/SEQUENCE privileges and framework EXECUTE grants that the wrapper provisions. For E.6, the owner must also be associated with E21_APP through the native APEX administration API. This subsection does not create accounts, provision a new database or save passwords in the repository. A separate empty owner is needed for the E.5 variation below.
+
+Connect as that test owner, not SYS, the framework owner, the original retained E.5/E.6 author or UAT. USER in the statements below resolves the actual owner; E6_TEST is an apxTest logical label, not a connection that necessarily exists. An apxTest-generated E21_<hex>E6 owner normally disappears during cleanup and must not be assumed available after a completed run. The operator should allocate a separate owner whose lifetime spans this manual session.
+
+The E.6 beforeeach/aftereach procedures delete fixture rows and commit setup/cleanup, and the fault trigger deliberately fails a selected audit insert. They are appropriate only for the disposable owner. Test hooks remove their test rows and sessions; they do not drop the installed test packages, fault trigger, workspace mapping or schema. The operator remains responsible for retiring only the allocated manual owner and its mapping/sessions afterward, including after an interrupted SQLcl session. Do not copy the fixture cleanup into a retained business schema.
+
+Start SQLcl with its working directory at the root of the versioned apxTest product checkout, where fixtures/e6 exists, and connect through your authorized test-owner connection. The following installation applies only to a newly allocated empty owner; do not repeat CREATE statements against an occupied owner. If production/test objects are already installed and qualified for this exact source, skip installation and inspect discovery instead. Use a new external output directory for each session, created by your shell before starting SQLcl; the later ACCEPT prompt asks for its existing absolute path. Passwords must not be included in that path, output or spool files.
+
+### Install the E.6 source and tests as the manual test owner
+
+The complete source of each invoked file is already displayed under [Complete fixture SQL, before execution](#complete-fixture-sql-before-execution). schema.sql creates the three application tables; contract.sql and api.sql create the called contract and multi-table operation. test-support.sql creates caller_markers, fault.sql installs the selected second-write failure and tests.sql defines both annotated test packages with their complete assertions and cleanup. The synonyms below expose the existing framework; they do not grant access or install utPLSQL. E5_UT is the prepared local framework owner; hosted qualification uses UT3 with its separately supplied grants. The permission insert matches the wrapper's fresh E.6 setup and lets the connected test identity submit PL requests.
+
+Run the following in SQLcl as the empty test owner. Unexpected SQL/setup errors stop this session; the later compilation check also refuses invalid packages before discovery. Native assertion failures require inspection of utPLSQL results rather than inference from SQL statement completion.
+
+```sql
+whenever sqlerror exit failure rollback
+set echo off
+set verify off
+set define off
+set sqlblanklines on
+
+create synonym ut for E5_UT.ut;
+create synonym ut_runner for E5_UT.ut_runner;
+create synonym ut_junit_reporter for E5_UT.ut_junit_reporter;
+create synonym ut_varchar2_list for E5_UT.ut_varchar2_list;
+
+@fixtures/e6/schema.sql
+@fixtures/e6/contract.sql
+@fixtures/e6/api.sql
+@fixtures/e6/test-support.sql
+@fixtures/e6/fault.sql
+@fixtures/e6/tests.sql
+
+insert into country_permissions values (user, 'PL', 'Y');
+commit;
+
+declare
+  invalid_count number;
+begin
+  select count(*) into invalid_count from user_errors;
+  if invalid_count > 0 then
+    raise_application_error(-20990, 'Inspect USER_ERRORS before running tests');
+  end if;
+end;
+/
+
+select user as test_owner, ut.version as utplsql_version from dual;
+```
+
+This follows the delivered ordinary fixture runner. Testing native deployed source instead requires the qualified prepared-target/source-baseline path; this installation does not implement the [proposed exported-source integration](#proposed-mapping-to-sqlcl-exported-source--not-implemented).
+
+### Discover the actual installed tests
+
+The following read-only query is the native discovery call used by the wrapper, using USER in place of its bound generated owner name. In the unchanged E.6 example it returns nine tests: seven in TEST_SECURE_GREETINGS and two in TEST_SECURE_TRANSACTIONS. Both packages belong to e6.requests. Zero rows, missing packages or disabled tests require investigation; the reviewed mandatory inventory and the full result-accounting checks remain additional apxTest responsibilities.
+
+```sql
+select object_name,
+       item_name,
+       path,
+       disabled_flag,
+       item_description
+from table(ut_runner.get_suites_info(user))
+where item_type = 'UT_TEST'
+order by object_name, item_name;
+```
+
+### Execute a single test, a package and a full suite
+
+The procedure form of ut.run uses the native human-readable documentation reporter by default. It executes annotation-driven beforeeach/aftereach hooks, including creation/deletion of the APEX session and P1_COUNTRY setup in these packages. Do not create a second session manually for these tests or replace ut.run with a direct call to creates_pair if you expect framework-managed setup, assertions and reporting. The three calls below are three separate executions: one test, seven tests and nine tests respectively. A successful single test is not a full-suite result.
+
+```sql
+set serveroutput on size unlimited
+
+begin
+  ut.run(a_path => user || '.test_secure_greetings.creates_pair');
+end;
+/
+
+begin
+  ut.run(a_path => user || '.test_secure_greetings');
+end;
+/
+
+begin
+  ut.run(a_path => user || ':e6.requests');
+end;
+/
+```
+
+The creates_pair test submits a request and checks the corresponding audit row and expected message/actor/country. The transaction package additionally verifies that an audit failure removes partial writes while preserving earlier caller work, and that caller rollback removes successful operation writes. Privileged test-session creation establishes APEX context; it does not demonstrate password or browser authentication.
+
+### Capture a native JUnit report using SQLcl
+
+The function form below is the same native JUnit mechanism as the wrapper's bound SELECT. It reruns the full E.6 suite; it does not convert an earlier procedure run into XML. The current directory still contains the product's fixture files. Supply an already created external results directory at the prompt so report files stay outside the committed source checkout. These formatting and SPOOL commands are SQLcl client operations; an IDE user can execute the query and save its returned rows using the IDE's corresponding facility.
+
+```sql
+set define on
+accept manual_results char prompt 'Existing external results directory: '
+set sqlformat default
+set echo off
+set verify off
+set feedback off
+set heading off
+set pagesize 0
+set linesize 32767
+set long 10000000
+set longchunksize 32767
+set trimspool on
+set serveroutput off
+column column_value format a32767
+
+spool "&manual_results/e6-manual-junit.xml"
+
+select column_value
+from table(
+  ut.run(
+    a_path     => user || ':e6.requests',
+    a_reporter => ut_junit_reporter()
+  )
+);
+
+spool off
+```
+
+Inspect testcases and failure/error/skipped outcomes in the XML. A successful SELECT or SQLcl process exit is not proof of zero failed assertions; whenever sqlerror handles SQL errors, not every reported test failure. A client error, truncation or stray diagnostic can also make a spool file unusable as XML. apxTest additionally validates native XML, discovered/executed inventory, counts, mandatory coverage and report hashes. SQLcl SPOOL provides output capture, not those checks or evidence authenticity. Using a different reporter or choosing only one procedure changes the recorded result format/scope and cannot silently satisfy the full required run.
+
+For a human-readable execution log, restore SERVEROUTPUT and spool a separate procedure invocation. This is another execution with its own results, not a transcript retroactively proving what produced the earlier XML:
+
+```sql
+set serveroutput on size unlimited
+spool "&manual_results/e6-manual-readable.log"
+begin
+  ut.run(a_path => user || ':e6.requests');
+end;
+/
+spool off
+```
+
+### Use additional native options when debugging
+
+A developer using utPLSQL directly can request native options not exposed by the E.21 CLI. For example, the following full-suite execution randomizes test order and records a repeatable seed in native output. It does not change the committed test definitions or establish that a previous narrower run covered the suite. The current apxTest evidence interface has no option for importing this separately executed invocation.
+
+```sql
+begin
+  ut.run(
+    a_path                   => user || ':e6.requests',
+    a_random_test_order      => true,
+    a_random_test_order_seed => 12345
+  );
+end;
+/
+```
+
+### Run the E.5 half of a manual bulk check
+
+Use a separate fresh E.5 test-owner connection with its quota and qualified framework grants. Do not install the E.5 tables into the E.6 owner merely to combine commands. In the E.5 owner, the following complete installation sequence uses the source already printed earlier: schema.sql creates hello_entries and its unrelated sentinel; api.sql defines HELLO_ENTRY_API; tests.sql defines five behavior cases; preservation-tests.sql adds the sixth preservation test. Test packages use native utPLSQL transaction handling. As above, skip installation only if the exact source/tests and synonyms are already installed in this deliberately prepared owner.
+
+```sql
+whenever sqlerror exit failure rollback
+set define off
+set sqlblanklines on
+
+create synonym ut for E5_UT.ut;
+create synonym ut_runner for E5_UT.ut_runner;
+create synonym ut_junit_reporter for E5_UT.ut_junit_reporter;
+create synonym ut_varchar2_list for E5_UT.ut_varchar2_list;
+
+@fixtures/e5/schema.sql
+@fixtures/e5/api.sql
+@fixtures/e5/tests.sql
+@fixtures/e5/preservation-tests.sql
+
+declare
+  invalid_count number;
+begin
+  select count(*) into invalid_count from user_errors;
+  if invalid_count > 0 then
+    raise_application_error(-20990, 'Inspect USER_ERRORS before running tests');
+  end if;
+end;
+/
+
+set serveroutput on size unlimited
+begin
+  ut.run(a_path => user || ':e5.entries');
+end;
+/
+```
+
+This yields the six-test E.5 half; the E.6 owner supplies its separate nine-test half. For an E.5 JUnit file, repeat the native JUnit capture recipe in that connection using selector user || ':e5.entries' and a different output filename. apxTest --all automates both schema executions and their shared complete-scope verification. Manually running both suites is useful diagnostic coverage, but merely placing two XML files together does not create a verified bulk acceptance result. Retire both allocated owners/mappings after completing the manual exercise and preserve the external reports for their actual runs.
+
+### What is added by the wrapper rather than utPLSQL?
+
+Native utPLSQL owns annotation interpretation, lifecycle hooks, assertions, discovery and reporting. apxTest adds file-to-suite selection under approved policy, committed Git input and runner identities, isolated preparation, database/source and before/after definition checks, input freshness, execution metadata, required-scope accounting, log/report digests, cleanup and evidence verification. The shared action adds the configured enforced workflow acceptance path; native GitHub/Sigstore verification authenticates the permitted publisher and run. The manual native calls above reproduce the test execution, not all of those surrounding guarantees.
+
+The native documentation is authoritative for [ut.run procedures/functions and options](https://www.utplsql.org/utPLSQL/v.3.2.3/userguide/running-unit-tests.html), [reporters](https://www.utplsql.org/utPLSQL/latest/userguide/reporters.html) and [SQLcl script interaction](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/working-sqlcl.html). This manual fixes the demonstrated fixture/source versions; it does not introduce another testing framework or a universal evidence-file standard.
+
+### Can manual utPLSQL produce pipeline-acceptable apxTest evidence?
+
+Saving native test output is possible now, as shown above. A developer can also write metadata files, but file-format compatibility alone does not establish that the stated tests ran against the stated committed/database source. The delivered CLI provides run and verify, not supported start-recording, finish-recording or import-manual-report operations. No such command is introduced here. Editing an old manifest or inventing runner/source-match/cleanup claims is not a supported evidence-production path. Default local verification is feedback, not cryptographic proof of execution; enforced acceptance still requires approved provenance.
+
+The requested four-step flow is tracked as [PBI-094: supported manual-run recording](../../BACKLOG.md#pbi-094-record-manual-utplsql-runs-as-verifiable-apxtest-evidence), Proposed and unscheduled. It calls for delivered tooling: developers supply their native SQL and options while apxTest prepares metadata and generates evidence from observed execution. Developers should not have to hand-build manifests. It is a feasible future recording capability, distinct from the current manual diagnostic recipe:
+
+1. **Prepare test metadata before execution.** A supported recorder would resolve approved policy, exact committed candidate/base, full dependency and test/runner identities, native suite selection and effective options. It would establish the real database/source baseline and environment/tool identities before any test call. The actual manual SQL script and any custom setup must be reviewed and bound as inputs, not left outside the record.
+
+2. **Execute native utPLSQL with capture.** The developer's SQL would invoke normal ut.run calls, with native discovery and machine-readable reporting retained for that same invocation. Capture real failures, timestamps and client errors. A later successful rerun or separately captured readable run must not overwrite or be presented as the earlier run. A partial selector must remain partial evidence.
+
+3. **Finalize evidence from observations.** The recorder would validate discovered/executed inventory and reports, check source/database state again, perform or verify scoped cleanup, and generate the compatible manifest plus immutable report/log hashes from those observations. Missing metadata, failed tests, incomplete suites, source drift or failed cleanup must prevent acceptance. It must not turn developer-supplied PASS flags into trusted facts.
+
+4. **Apply the independent pipeline gate.** The existing trust policy requires authenticated GitHub-hosted execution with independently expected workflow/controller/run/candidate identities and complete required scope. A future approved hosted workflow could execute the reviewed native SQL under a qualified recorder; alternatively it could rerun validation independently and accept that fresh hosted result. Direct acceptance of workstation-produced evidence would require a separately agreed and implemented trust mechanism. Signing or hashing local JSON alone does not meet the current policy, and a complete integration/release gate still needs the actual current proposed merge and all mandatory suites.
+
+The present supported route to accepted pipeline evidence remains the existing approved workflow and shared verifier action. Native output captured manually can be retained for developer understanding and diagnosis without being mislabeled as that evidence. The proposed recorder would be additional implementation and qualification work; this documentation-only amendment neither implements it nor changes current PR enforcement or the exported-source proposal above.

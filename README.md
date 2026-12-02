@@ -40,6 +40,8 @@ The corrected apxTest source rejects hidden or unbound committed inputs and comp
 
 Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.md), [paired PowerPoint](progress/E.21/sprint_E.21_increment_demo.pptx), [operating reference](progress/E.21/user_manual.md), [mandatory checklist](progress/E.21/sprint_E.21_checklist.md), [handover](progress/E.21/sprint_E.21_handover.md), [offline gallery](progress/E.21/screenshots/index.html) and [accessible chat archive](progress/E.21/chat/index.html). Broader production readiness and Lifecycle Architecture acceptance remain separate decisions.
 
+The [manual native utPLSQL walkthrough](progress/E.21/user_manual.md#manual-utplsql-execution-behind-apxtest) explains direct SQL calls, output capture and evidence limits. [PBI-094](BACKLOG.md#pbi-094-record-manual-utplsql-runs-as-verifiable-apxtest-evidence) proposes supported recording tools for this flow; it is unscheduled and does not change current pipeline acceptance.
+
 ## Laboratory design validation — Elaboration
 
 The [validation programme](docs/validation-programme.md) plans ten capability-focused

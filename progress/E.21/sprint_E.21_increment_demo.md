@@ -2,6 +2,8 @@
 
 For the developer-facing explanation of file-to-suite selection, the complete actual E.6 configuration, native test discovery versus mandatory inventory, individual-test execution, supported options and evidence assurance, see the [manual's developer FAQ](user_manual.md#developer-faq-and-actual-e6-configuration). Its [exported-source mapping subsection](user_manual.md#proposed-mapping-to-sqlcl-exported-source--not-implemented) is explicitly a proposal, separate from the delivered fixture-based replay below. This documentation addition does not change the recorded source, slide sequence or execution evidence.
 
+The [manual native utPLSQL walkthrough](user_manual.md#manual-utplsql-execution-behind-apxtest) exposes discovery, single/package/suite execution, native JUnit capture and E.5/E.6 bulk-equivalent calls with explicit prepared-owner prerequisites. Its [four-step manual-evidence discussion](user_manual.md#can-manual-utplsql-produce-pipeline-acceptable-apxtest-evidence) is a future capability proposal; manually spooled XML is not authenticated apxTest acceptance evidence.
+
 ## Current correction walkthrough — slides 35–37
 
 Use this sequence for the corrected implementation at immutable source/controller e79a355e42352f3b9a98b3a161ba5ebd96b4388b. Start in a fresh Bash session in this APEX_CICD progress checkout. It requires the already prepared macOS Oracle/APEX host described below, Git/npm/Node and the existing apex-cicd Podman connection. It creates a new temporary clone and isolated Oracle fixtures. The versioned fixture SQL below remains the complete application/test input; no saved connection or credentials belong in checkout scratch. The [correction record](sprint_E.21_corrections.md) owns requirement/evidence applicability.

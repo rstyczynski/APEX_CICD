@@ -768,3 +768,11 @@ First audit existing regression groups and their requirement coverage, source an
 Test: Demonstrate an audit-backed regression grouping and dependency map, explicitly justified sprint test levels and scope consistent with the design-phase test specification, earlier detection of representative source and trust-boundary defects, and measured validation savings from removing unjustified duplicate runs or setup, with all required coverage traceable, fresh affected checks after relevant changes, applicable local RUP policy and skill behavior verified, and no canonical submodule changes.
 
 Status: Proposed
+
+### PBI-094. Record manual utPLSQL runs as verifiable apxTest evidence
+
+Provide supported apxTest tooling that prepares test metadata, captures developer-authored native utPLSQL executions and generates evidence without developers constructing evidence manifests themselves. Support single-test, suite and bulk recording from the developer CLI and approved developer-triggered and PR workflows, preserving native utPLSQL discovery, hooks, options and reporting and using the existing shared CLI and GitHub Actions verifier. Bind observed results to the committed application, dependencies, tests, manual SQL and effective options, independently validated database definitions, execution environment and cleanup; retain unrelated-file reuse while rejecting relevant drift, incomplete coverage, failures and tampering. Distinguish local diagnostic evidence from authenticated pipeline acceptance: workstation output alone must not satisfy the existing publisher and candidate trust policy, and partial runs must not authorize complete integration or release gates.
+
+Test: Demonstrate real E.5 and E.6 single-test, suite and bulk native calls recorded without hand-written evidence through CLI and approved workflows, equivalent shared-verifier decisions, unchanged-scope reuse and enforced rejection of stale source or database definitions, altered scripts/options/reports, failed or missing tests, incomplete coverage, failed cleanup and unauthenticated workstation evidence, followed by accepted fresh complete hosted evidence.
+
+Status: Proposed
