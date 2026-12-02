@@ -72,6 +72,7 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ s=re.sub(r'(?i)([?&](?:cs|dialogCs)=)[A-Za-z0-9_%+/.=-]+',r'\1[REDACTED APEX checksum token]',s)
  s=re.sub(r'Aa1_[a-fA-F0-9]{24,64}', '[REDACTED transient generated secret]', s)
  s=re.sub(r'(?i)(session=)[0-9]+',r'\1[REDACTED APEX session token]',s)
  s=re.sub(r'(f\?p=[0-9]+:[^: <>]*:)[0-9]+',r'\1[REDACTED APEX session token]',s)

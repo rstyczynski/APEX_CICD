@@ -1,0 +1,8 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project stage -help
+
+Output:
+'-help' at column 14: Option not recognized
+
+Use 'HELP PROJECT STAGE' to view usage details

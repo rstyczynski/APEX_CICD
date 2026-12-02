@@ -1,0 +1,17 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project init -name e25mixed -schemas E24_TARGET
+project config set -name apex.apexlang -value true
+
+Output:
+
+------------------------
+PROJECT DETAILS
+------------------------
+Project name:    e25mixed 
+Schema(s):       E24_TARGET 
+Directory:       /Users/rstyczynski/projects/APEX_CICD/.local-apex/e25-mixed 
+Connection name: e25-target 
+Project root:     e25-mixed
+Your project has been successfully created
+Process completed successfully

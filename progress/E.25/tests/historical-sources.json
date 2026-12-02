@@ -1,0 +1,227 @@
+[
+  {
+    "path": "progress/E.5/tests/native-release.json",
+    "sha256": "9578cf845f9df3c9a22e16ce750fa22e17bed831945d0fb4457956ede8d13015",
+    "record": {
+      "archive": "e5-backend-1.0.0.zip",
+      "sha256": "04cd78d3f4818a4f4555eb639748e06ef498e239c9cd7b3c3bb5d545efe21110",
+      "entries": 33,
+      "schemas": [
+        "E5_PAGE"
+      ],
+      "excluded_test_owners": [
+        "E5_TEST",
+        "E5_UT"
+      ],
+      "sqlcl": "SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618",
+      "source_commit": "0c9e98f21e7b176d4eee8d00ff7461febaf4ce23"
+    }
+  },
+  {
+    "path": "progress/E.6/tests/native-release.json",
+    "sha256": "236c896a3d5a5b1ff6afc522cc820cf73d52a649a65817181c152c7186b57c00",
+    "record": {
+      "archive": "e6-backend-1.0.0.zip",
+      "sha256": "7d6564f2274cbaf15174eda12dcb16056c5ef3d79303158c9070ce0d85bb37f2",
+      "entries": 20,
+      "schemas": [
+        "E6_APP"
+      ],
+      "excluded_test_owners": [
+        "E6_TEST",
+        "E5_UT"
+      ],
+      "sqlcl": "SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618",
+      "source_commit": "5390878d58e36054ba9cd3da88016e2243dfbd44",
+      "component_versions": {
+        "Greeting": "1.1.0",
+        "CountryPolicy": "1.0.0",
+        "Request": "1.0.0"
+      },
+      "component_declarations_sha256": "2420d599b0bedf0066e9a9f30994f42a32efd72a786596ffce1465d0340a7669"
+    }
+  },
+  {
+    "path": "progress/E.6/tests/toolchain.json",
+    "sha256": "5418a822962f8799eaa44213ebc58da32ca98eb1761dbb72f6e407ed4598a29f",
+    "record": {
+      "sqlcl_release": "25.4.1.0",
+      "sqlcl_build": "25.4.1.022.0618",
+      "utplsql_release": "3.2.3",
+      "utplsql_zip_sha256": "6e650fc497bce02ae611e185e66c72204f0b984a024a41733b5452e7fb6db47a",
+      "database_service": "FREEPDB1",
+      "page_schema": "E6_APP",
+      "test_schema": "E6_TEST",
+      "public_grants_added": false,
+      "deployment_claim": "whole-application native packaging only; no target deployment"
+    }
+  },
+  {
+    "path": "progress/E.21/tests/authenticated-release/evidence.json",
+    "sha256": "00e76a0348c1d3826f54972a70868487acded707f56efc2fe0e3a8a95b79d2d8",
+    "apxTest": null,
+    "tools": {
+      "node": "v24.22.3",
+      "oracledb": "6.10.0",
+      "utPLSQL": "v3.1.14.4197-develop",
+      "oracle": "23.26.3.0.0",
+      "apex": "24.2.0"
+    },
+    "started": "2026-12-01T17:20:52.212Z",
+    "finished": "2026-12-01T17:21:01.625Z",
+    "selection": {
+      "candidate": "87b57229409b4234a54c61c39ce3c8eac4b5b709",
+      "base": "87b57229409b4234a54c61c39ce3c8eac4b5b709",
+      "suites": [
+        "e5",
+        "e6"
+      ]
+    },
+    "results": {
+      "e5": {
+        "counts": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "elapsed": null
+      },
+      "e6": {
+        "counts": {
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "disabled": 0
+        },
+        "elapsed": null
+      }
+    }
+  },
+  {
+    "path": "progress/E.21/tests/hosted-ledger.json",
+    "sha256": "59cd3524a06f8797e0f963c7eb977d268a8aef3036470d161f66b0836eed8dc5",
+    "record": {
+      "repository": "rstyczynski/APEX_CICD_E.21",
+      "controller": "060787f9435086d56f0fddafba10aca58d486a81",
+      "runs": {
+        "e5_failure": {
+          "id": 46684919254,
+          "expected": "failure",
+          "artifact": "hosted-e5-failure",
+          "head": "6d1aeeaf85ab2179a575dda5794c1e5f1a27d56d"
+        },
+        "e6_failure": {
+          "id": 46684943096,
+          "expected": "failure",
+          "artifact": "hosted-e6-failure",
+          "head": "3f8c74c4d7c73c145650857b64824f9dcc7452c8"
+        },
+        "integration": {
+          "id": 46693666349,
+          "expected": "success",
+          "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81",
+          "artifact": "authenticated-integration",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "base": "a9b710f7faa996d36872c2a7889e7afb1b6f6ac2",
+          "head": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "manual_bulk": {
+          "id": 46693674913,
+          "expected": "success",
+          "artifact": "authenticated-manual-bulk",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "candidate": "23ba703eb91435fb794e1847026bf1fdf2a40fbd",
+          "base": "a9b710f7faa996d36872c2a7889e7afb1b6f6ac2",
+          "head": "060787f9435086d56f0fddafba10aca58d486a81",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "e5_recovery": {
+          "id": 46696225812,
+          "expected": "success",
+          "artifact": "authenticated-e5-recovery",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "head": "a38bf79117b3b617bdbf3c2e18e28746a5c7c6eb",
+          "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+          "candidate": "1180d8f8a5127f12622583b4f4b57cad42e32225",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "e6_recovery": {
+          "id": 46699193765,
+          "expected": "success",
+          "artifact": "authenticated-e6-current-recovery",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "head": "26eb946a8f2a846a89af249105f20d7c6ee4b7dc",
+          "base": "09582b54941dae0592982e7a3010887e41ba7229",
+          "candidate": "725c3d08776c2392e86620740d0696d3499e47d9",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "manual_e5": {
+          "id": 46696217244,
+          "expected": "success",
+          "artifact": "authenticated-manual-e5",
+          "required": [
+            "e5"
+          ],
+          "candidate": "a38bf79117b3b617bdbf3c2e18e28746a5c7c6eb",
+          "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "manual_e6": {
+          "id": 46696237638,
+          "expected": "success",
+          "artifact": "authenticated-manual-e6",
+          "required": [
+            "e6"
+          ],
+          "candidate": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+          "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        },
+        "release": {
+          "id": 46700946640,
+          "expected": "success",
+          "artifact": "authenticated-release",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "base": "060787f9435086d56f0fddafba10aca58d486a81",
+          "head": "594eaabae947fd07616c7de9f08463824ba5b560",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81",
+          "candidate": "87b57229409b4234a54c61c39ce3c8eac4b5b709"
+        },
+        "equivalence": {
+          "id": 46696444785,
+          "expected": "success"
+        },
+        "e6_recovery_before_base_advance": {
+          "id": 46696248039,
+          "expected": "success",
+          "artifact": "authenticated-e6-recovery",
+          "required": [
+            "e5",
+            "e6"
+          ],
+          "head": "7b98bc8acef233bb430d4cf0062948019982a9eb",
+          "base": "b4d8617d60a2caf7c1ea47a21fbdcfa366a97538",
+          "candidate": "e5db79b5c1b1e0652250a6c456dc833fc87ed86e",
+          "workflowSha": "060787f9435086d56f0fddafba10aca58d486a81"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "revisions": {
+    "main": "50dc0f5e7cfa4e1a9a6a297c008437f7d976570c",
+    "hello-classic": "b714a54a2d382c557c6ea0cb12481ceb4fb31556",
+    "world-apexlang": "cb2575f53d8fef5a57eaa95148c6314b4e12dec6",
+    "mixed-review": "7e2c40a8d1d5283c21b8ec91a165f503886fd583"
+  },
+  "application": 812103,
+  "workspace": "E24_TARGET_APP",
+  "schema": "E24_TARGET",
+  "sameApplication": true,
+  "classicTitle": "E25 Hello classic contribution",
+  "apexlangSnapshotTitle": "Secure greetings",
+  "apexlangWorldLov": "WORLD_ENTRIES.E25_WORLD",
+  "staleState": "Independent World full snapshot starts from baseline and lacks the captured Hello title. Classic full snapshot lacks renamed World LOV. No deployment ordering alone composes those states. This is source evidence, not an observed overwritten target.",
+  "nativeMode": "Each independently staged mode verifies; combined native verify rejects the other representation, in both global modes.",
+  "coexistenceQualified": false,
+  "conflictProtectionQualified": false,
+  "acceptedRelease": false,
+  "rawLogs": [
+    "mixed-classic-stage-verify.log",
+    "mixed-apexlang-stage-verify.log",
+    "mixed-combined-classic-mode-verify.log",
+    "mixed-combined-apexlang-mode-verify.log",
+    "mixed-native-restage-verify.log"
+  ],
+  "overlapRevision": "f790630df21124f6c61e7a02f914cc597787a97d",
+  "overlapEvidence": "mixed-overlap-verify.log",
+  "overlapObserved": "Compiler accepts overlapping title, native verify refuses changed APX source/staged payload hashes plus mixed legacy payload. No combined accepted release or overwrite prevention claim.",
+  "bundleSha256": "3d4632a9b7775c6d387c5cdff0f9c47b9926cbbffef22c2df1ffdb5c7014c9bf"
+}

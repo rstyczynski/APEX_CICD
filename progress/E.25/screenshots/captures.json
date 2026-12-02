@@ -1,0 +1,58 @@
+[
+  {
+    "file": "e25-00-connection-error.png",
+    "title": "Connection failure",
+    "observed": "Owned ORDS clone initially returns HTTP 571. Native log identifies a missing wallet password secret.",
+    "requirement": "S5 / R102",
+    "evidence": "../tests/ords-private-wallet-repair.log"
+  },
+  {
+    "file": "e25-01-recovered-login.png",
+    "title": "Recovered application login",
+    "observed": "Native secret setup repairs the owned pool and the real application login renders. No credentials entered in this capture.",
+    "requirement": "S5 / R102",
+    "evidence": "../tests/ords-private-wallet-repair.log"
+  },
+  {
+    "file": "e25-02-baseline-form.png",
+    "title": "Baseline authenticated form",
+    "observed": "E24_USER reaches the owned E25PDB greeting form before replay deployment. E24 names identify the reused fixture.",
+    "requirement": "S2 / R102",
+    "evidence": "../tests/owned-pdb-clone.log"
+  },
+  {
+    "file": "e25-03-builder-login.png",
+    "title": "Private developer login",
+    "observed": "Actual App Builder workspace sign-in starting state for the owned clone. No credential values captured.",
+    "requirement": "S1/S5 / R102",
+    "evidence": "../tests/builder-user-provision.log"
+  },
+  {
+    "file": "e25-04-builder-application.png",
+    "title": "Same logical application",
+    "observed": "App Builder lists application 812103 and its existing pages in E24_TARGET_APP on the isolated E.25 endpoint.",
+    "requirement": "R99/R100",
+    "evidence": "../mixed-staging-result.md"
+  },
+  {
+    "file": "e25-05-builder-start.png",
+    "title": "Classic author starting state",
+    "observed": "Page Designer shows the baseline Secure greetings title before the classic Hello contribution.",
+    "requirement": "R99 / S1",
+    "evidence": "../tests/mixed-classic-export.log"
+  },
+  {
+    "file": "e25-06-builder-title-edit.png",
+    "title": "Classic Hello title edit",
+    "observed": "The developer changes the title to E25 Hello classic contribution. The field clips its final characters visually; native captured source retains the exact full value.",
+    "requirement": "R99 / S1",
+    "evidence": "../tests/mixed-native-limitation.json"
+  },
+  {
+    "file": "e25-07-builder-saved.png",
+    "title": "Classic edit saved",
+    "observed": "Native Changes saved notification and edited title. Subsequent classic PROJECT capture and independent stage/verify retain this contribution.",
+    "requirement": "R99 / S1",
+    "evidence": "../tests/mixed-classic-stage-verify.log"
+  }
+]

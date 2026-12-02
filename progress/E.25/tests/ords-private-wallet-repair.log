@@ -1,0 +1,15 @@
+
+Session altered.
+
+
+User altered.
+
+
+ORDS: Release 25.3 Production on Wed Dec 02 21:06:19 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/e25-config
+
+The setting named: db.password was set to: ****** in configuration: default

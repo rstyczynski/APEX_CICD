@@ -1,0 +1,13 @@
+Name: e25-target
+Connect String: //127.0.0.1:1521/E25PDB
+User: E24_TARGET
+Password: ******
+Name: e25-author
+Connect String: //127.0.0.1:1521/E25PDB
+User: E24_OWNER
+Password: ******
+
+[1mUSER[m         [1mSYS_CONTEXT('USERENV','CON_NAME')[m    
+____________ ____________________________________ 
+E24_OWNER    E25PDB                               
+

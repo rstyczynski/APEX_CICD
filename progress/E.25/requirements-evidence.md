@@ -4,9 +4,9 @@
 
 ## Mandatory acceptance
 
-R99 — PBI-099 Test: independently staged classic/APEXlang contributions in the same repository/session, same logical application, one native artifact and deployment/safe repeat preserving both changes, attributable stage/target state; OR reproducible native limitation, explicitly unqualified coexistence. Pending.
+R99 — PBI-099 Test: independently staged classic/APEXlang contributions in the same repository/session, same logical application, one native artifact and deployment/safe repeat preserving both changes, attributable stage/target state; OR reproducible native limitation, explicitly unqualified coexistence. Observed allowed limitation branch; [result](mixed-staging-result.md), [source/bundle assertions](tests/mixed-development-check.log). Full ordered gates pending.
 
-R100 — PBI-100 Test: stale/conflicting mixed contributions cannot gain accepted release until correction/revalidation with both changes retained, original failure preserved; OR evidenced native limitation without claiming protection. Pending; reuse R99 fixture.
+R100 — PBI-100 Test: stale/conflicting mixed contributions cannot gain accepted release until correction/revalidation with both changes retained, original failure preserved; OR evidenced native limitation without claiming protection. Observed allowed limitation branch; [result](mixed-staging-result.md) and [native receipt](tests/mixed-native-limitation.json), with zero-error independent stages and combined/stale refusals. Full ordered gates pending.
 
 R102 — PBI-102 Test and investigation replay definition: real selected APEXlang executions, historical classic records, original actor goals/outcomes, source/fixture/baseline identities, justified exclusions/reuse, fresh affected validation per candidate, identified differences/gaps. Pending. Includes page/embedded behavior, developer-to-release and affected application integration boundaries; no full classic research repeat.
 
