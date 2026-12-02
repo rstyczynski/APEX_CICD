@@ -1,0 +1,36 @@
+[1202/002353.432322:ERROR:electron/shell/common/mac/codesign_util.cc:79] task_name_for_pid: (os/kern) failure (5)
+[1202/002354.662486:ERROR:electron/shell/common/mac/codesign_util.cc:79] task_name_for_pid: (os/kern) failure (5)
+unit:test_apxtest.sh:test_apxtest_version_contract
+unit:test_validation.sh:test_validation_preflight
+unit:test_apxtest.sh:test_apxtest_current_contract
+unit:test_runner.sh:test_runner_final_record
+unit:test_runner.sh:test_private_sql_binding
+unit:test_regression_boundary.sh:test_regression_private_boundary
+Manifest preflight refused: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/tmp.03Eo1GqWAj:2: Invalid manifest entry
+
+added 10 packages, and audited 11 packages in 974ms
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+0.2.1
+Native discovery e5: [["TEST_ENTRY_PRESERVATION","PRESERVES_SENTINEL","e5.entries.test_entry_preservation.preserves_sentinel",0,"Sentinel remains after blank rejection"],["TEST_HELLO_ENTRY_API","ACCEPTS_LIMIT","e5.entries.test_hello_entry_api.accepts_limit",0,"Accepts exactly one hundred characters"],["TEST_HELLO_ENTRY_API","REJECTS_ACTIVE","e5.entries.test_hello_entry_api.rejects_active",0,"Rejects invalid active flag without writes"],["TEST_HELLO_ENTRY_API","REJECTS_BLANK","e5.entries.test_hello_entry_api.rejects_blank",0,"Rejects blank input without writes"],["TEST_HELLO_ENTRY_API","REJECTS_LONG","e5.entries.test_hello_entry_api.rejects_long",0,"Rejects one hundred and one characters without writes"],["TEST_HELLO_ENTRY_API","TRIMS_TEXT","e5.entries.test_hello_entry_api.trims_text",0,"Trims valid text"]]
+e5: 6 native tests; 0 failures; 0 errors; 0 disabled
+Native discovery e6: [["TEST_SECURE_GREETINGS","CREATES_PAIR","e6.requests.test_secure_greetings.creates_pair",0,"Creates one expected request and audit pair"],["TEST_SECURE_GREETINGS","DENIED","e6.requests.test_secure_greetings.denied",0,"Denied country makes no writes"],["TEST_SECURE_GREETINGS","DUPLICATE_REQUEST","e6.requests.test_secure_greetings.duplicate_request",0,"Duplicate preserves original rows"],["TEST_SECURE_GREETINGS","INVALID_INPUT","e6.requests.test_secure_greetings.invalid_input",0,"Invalid input makes no writes"],["TEST_SECURE_GREETINGS","MISMATCH","e6.requests.test_secure_greetings.mismatch",0,"Mismatched country makes no writes"],["TEST_SECURE_GREETINGS","MISSING_CONTEXT","e6.requests.test_secure_greetings.missing_context",0,"Missing APEX context makes no writes"],["TEST_SECURE_GREETINGS","WRONG_APPLICATION","e6.requests.test_secure_greetings.wrong_application",0,"Wrong application context makes no writes"],["TEST_SECURE_TRANSACTIONS","CALLER_ROLLBACK","e6.requests.test_secure_transactions.caller_rollback",0,"Caller rollback removes successful writes"],["TEST_SECURE_TRANSACTIONS","SECOND_WRITE_FAILURE","e6.requests.test_secure_transactions.second_write_failure",0,"Second write failure preserves earlier caller work"]]
+e6: 9 native tests; 0 failures; 0 errors; 0 disabled
+E21_563FF23673E6: schema, fixtures, fault trigger and APEX sessions removed
+E21_563FF23673E5: schema, fixtures, fault trigger and APEX sessions removed
+
+Evidence: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/tmp.SdCvhR4ovF/native/evidence.json
+ACCEPT: local developer feedback
+Executing apxTest 0.2.1 package 0ebf96474659e430a46189302c75894a79647e7f3fe0c4d1a96a5fde8725a90d
+e5 { tests: 6, failures: 0, errors: 0, disabled: 0 }
+e6 { tests: 9, failures: 0, errors: 0, disabled: 0 }
+source stable true database match true cleanup true
+E22_DEMO_WORK=/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/tmp.SdCvhR4ovF

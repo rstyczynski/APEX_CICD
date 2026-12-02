@@ -1,0 +1,65 @@
+Command: bash tests/run.sh --unit --component e22_validation
+RUN unit:test_apxtest.sh:test_apxtest_current_contract
+✔ valid synthetic feedback; README-only commit preserves scoped identity (1045.028542ms)
+✔ reject scoped modified (647.1335ms)
+✔ reject scoped staged (703.724791ms)
+✔ reject scoped new (674.571667ms)
+✔ reject scoped deleted (658.689917ms)
+✔ reject scoped renamed (665.553916ms)
+✔ reject scoped mode (641.166958ms)
+✔ refuse report (669.031417ms)
+✔ refuse partial (664.698791ms)
+✔ refuse missing (671.680625ms)
+✔ refuse disabled (655.682625ms)
+✔ refuse failed (661.072167ms)
+✔ refuse cleanup (648.120666ms)
+✔ refuse dbmatch (634.879916ms)
+✔ refuse freshness (667.234417ms)
+✔ refuse reduced (652.048ms)
+✔ refuse cancelled (667.723375ms)
+✔ native XML outcomes and zero inventory (0.415708ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1049.045209ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (708.720917ms)
+✔ Git-ignore conflict with dependency refuses (782.658708ms)
+✔ same CLI and action decision with mocked provider: valid (1780.130292ms)
+✔ same CLI and action decision with mocked provider: stale (1426.551375ms)
+✔ same CLI and action decision with mocked provider: tampered (1414.947333ms)
+✔ same CLI and action decision with mocked provider: incomplete (1445.678791ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1466.40725ms)
+✔ renames report deletion and addition under immutable baseline (804.831791ms)
+✔ direct committed comparison catches --assume-unchanged content (1535.802208ms)
+✔ direct committed comparison catches --assume-unchanged mode (1631.985667ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1639.934334ms)
+✔ direct committed comparison catches --skip-worktree content (1912.416334ms)
+✔ direct committed comparison catches --skip-worktree mode (1595.721792ms)
+✔ direct committed comparison catches --skip-worktree deletion (1531.338ms)
+✔ index-only change is rejected even after worktree restored (1020.367167ms)
+✔ recorded evidence must match its original committed inputs (709.868292ms)
+✔ new scoped broken symlink participates in run, verify and action membership (1570.236125ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1210.471208ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1237.709834ms)
+✔ native complete DDL and dependent grants affect definition identity (1.388125ms)
+✔ unsupported production object refuses instead of disappearing (0.298166ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38182.957
+PASS test_apxtest_current_contract
+RUN unit:test_runner.sh:test_runner_final_record
+PASS actual runner final record with/without newline and manifest protected from stdin-draining child
+PASS test_runner_final_record
+RUN unit:test_runner.sh:test_private_sql_binding
+PASS invalid descriptors rejected before credential access; private profile keeps pinned tool path
+PASS test_private_sql_binding
+RUN unit:test_regression_boundary.sh:test_regression_private_boundary
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.055s
+
+OK
+PASS test_regression_private_boundary
+Tests: 4; failed: 0

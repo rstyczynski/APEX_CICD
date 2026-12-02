@@ -1,0 +1,12 @@
+{
+  "gate": "A3_upgrade_later_head",
+  "args": [
+    "--integration",
+    "--new-only",
+    "progress/E.22/upgrade_tests.manifest"
+  ],
+  "log": "progress/E.22/test_run_A3_upgrade_later_head_20261201_234314.log",
+  "exit": 0,
+  "seconds": 19.338341833034065,
+  "finished": "2026-12-01T23:43:34.021933+00:00"
+}

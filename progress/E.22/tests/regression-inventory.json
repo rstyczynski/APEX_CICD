@@ -4,10 +4,10 @@
     "entry": "integration:test_apex_identity.sh:test_IT_identity",
     "source": "tests/integration/test_apex_identity.sh",
     "sourceSha256": "67e5f89017bd21e116b9c0f88cc6537b5648fb0e2bf49c43f10c2e544d7dd4b8",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 APEX import identity and unchanged-target refusal",
+    "prerequisites": "real disposable Oracle/APEX, qualified SQLcl, native export",
+    "cost": "minutes",
+    "disposition": "No identity/import helper change; current packaged qualification covers affected tool emitter only"
   },
   {
     "manifest": "tests/manifests/component_backend.manifest",
@@ -144,60 +144,60 @@
     "entry": "integration:test_development.sh:test_IT11_isolation",
     "source": "tests/integration/test_development.sh",
     "sourceSha256": "155ca23db709f9ccd2f16426d59d963d909a3e1eca2b0da50bbeb583648d8b0e",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 single-author ownership and assembly",
+    "prerequisites": "owned legacy Oracle/APEX/ORDS fixture, private ephemeral inputs",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged application/controller; no claimed fixture reuse"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
     "entry": "integration:test_development.sh:test_IT4_assembly",
     "source": "tests/integration/test_development.sh",
     "sourceSha256": "155ca23db709f9ccd2f16426d59d963d909a3e1eca2b0da50bbeb583648d8b0e",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 single-author ownership and assembly",
+    "prerequisites": "owned legacy Oracle/APEX/ORDS fixture, private ephemeral inputs",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged application/controller; no claimed fixture reuse"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
     "entry": "integration:test_release.sh:test_IT1_release",
     "source": "tests/integration/test_release.sh",
     "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 complete release, additive upgrade and patch",
+    "prerequisites": "owned Oracle/APEX/ORDS fixture, qualified25.3 legacy Git state",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged legacy release code; affected current native tool qualified in E.22"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
     "entry": "integration:test_release.sh:test_IT2_patch",
     "source": "tests/integration/test_release.sh",
     "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 complete release, additive upgrade and patch",
+    "prerequisites": "owned Oracle/APEX/ORDS fixture, qualified25.3 legacy Git state",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged legacy release code; affected current native tool qualified in E.22"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
     "entry": "integration:test_controls.sh:test_SM2_compatibility",
     "source": "tests/integration/test_controls.sh",
     "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 compatibility/drift rejection",
+    "prerequisites": "owned legacy Oracle fixture, native SQLcl25.3 and synthetic release archives",
+    "cost": "minutes",
+    "disposition": "Unchanged legacy controller; full replay remains available"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
     "entry": "integration:test_controls.sh:test_IT7_drift",
     "source": "tests/integration/test_controls.sh",
     "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 compatibility/drift rejection",
+    "prerequisites": "owned legacy Oracle fixture, native SQLcl25.3 and synthetic release archives",
+    "cost": "minutes",
+    "disposition": "Unchanged legacy controller; full replay remains available"
   },
   {
     "manifest": "tests/manifests/component_delivery.manifest",
@@ -1024,30 +1024,30 @@
     "entry": "smoke:test_release_validation.sh:test_SM1_release_sources",
     "source": "tests/smoke/test_release_validation.sh",
     "sourceSha256": "7eaa511b68a3d61c7569265aa4cb5c0462a37f0e1261e8bc2dff72e255c17501",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-064 release qualification and failure/staleness integrity",
+    "prerequisites": "offline contracts or disposable Oracle release lab",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "No release-validation engine change; exclude"
   },
   {
     "manifest": "tests/manifests/component_release_validation.manifest",
     "entry": "unit:test_release_validation.sh:test_UT1_release_integrity",
     "source": "tests/unit/test_release_validation.sh",
     "sourceSha256": "46376b691ff0d15565ceab2155cf42408b945a3097eb32f396fc79a990b5ba0d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-064 release qualification and failure/staleness integrity",
+    "prerequisites": "offline contracts or disposable Oracle release lab",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "No release-validation engine change; exclude"
   },
   {
     "manifest": "tests/manifests/component_release_validation.manifest",
     "entry": "integration:test_release_validation.sh:test_IT1_release_upgrade",
     "source": "tests/integration/test_release_validation.sh",
     "sourceSha256": "2d5869052a819bc8968d7c65949ad581f3407100372b506772e9068ab02f8716",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-064 release qualification and failure/staleness integrity",
+    "prerequisites": "offline contracts or disposable Oracle release lab",
+    "cost": "seconds/contracts to minutes/native",
+    "disposition": "No release-validation engine change; exclude"
   },
   {
     "manifest": "tests/manifests/component_reproducibility.manifest",
@@ -1234,319 +1234,319 @@
     "entry": "unit:test_verification_loop.sh:test_C_loop_retries_missing_snapshot",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_C_loop_quit_preserves_checkpoint",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_C_loop_unexpected_sql_failure_stops",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_release_loop_retries_missing_snapshot",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_release_loop_quit_preserves_checkpoint",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_release_loop_unexpected_sql_failure_stops",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_initial_resume_rejects_published_checkpoint",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_initial_resume_rejects_wrong_archive",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_examples_keep_existing_baseline",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_examples_capture_only_after_success",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/development_verification.manifest",
     "entry": "unit:test_verification_loop.sh:test_examples_failure_does_not_capture",
     "source": "tests/unit/test_verification_loop.sh",
     "sourceSha256": "1fb041c16a31d2b1bfc817de074d4a59601a6eb0b2f2a1d742ca81d65348841d",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-060 explicit expected drift and repeat validation loop",
+    "prerequisites": "offline shell or environment-specific loop prerequisites in linked source",
+    "cost": "seconds to minutes",
+    "disposition": "No verification-loop code change; exclude"
   },
   {
     "manifest": "tests/manifests/drift_review.manifest",
     "entry": "unit:test_drift_review.sh:test_read_only_drift_report",
     "source": "tests/unit/test_drift_review.sh",
     "sourceSha256": "4d13d16c14892954af1f9f79a3452a143d67ad3b7a071b5391f1029300c3aabd",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-057/079 read-only drift classification",
+    "prerequisites": "offline captured source/review fixtures",
+    "cost": "seconds",
+    "disposition": "Unchanged drift engine; exclude"
   },
   {
     "manifest": "tests/manifests/initial_release.manifest",
     "entry": "integration:test_release.sh:test_IT1_initial_result",
     "source": "tests/integration/test_release.sh",
     "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 complete release, additive upgrade and patch",
+    "prerequisites": "owned Oracle/APEX/ORDS fixture, qualified25.3 legacy Git state",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged legacy release code; affected current native tool qualified in E.22"
   },
   {
     "manifest": "tests/manifests/patch_protections.manifest",
     "entry": "integration:test_release.sh:test_IT2_patch",
     "source": "tests/integration/test_release.sh",
     "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 complete release, additive upgrade and patch",
+    "prerequisites": "owned Oracle/APEX/ORDS fixture, qualified25.3 legacy Git state",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged legacy release code; affected current native tool qualified in E.22"
   },
   {
     "manifest": "tests/manifests/patch_protections.manifest",
     "entry": "integration:test_controls.sh:test_SM2_compatibility",
     "source": "tests/integration/test_controls.sh",
     "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 compatibility/drift rejection",
+    "prerequisites": "owned legacy Oracle fixture, native SQLcl25.3 and synthetic release archives",
+    "cost": "minutes",
+    "disposition": "Unchanged legacy controller; full replay remains available"
   },
   {
     "manifest": "tests/manifests/patch_protections.manifest",
     "entry": "integration:test_controls.sh:test_IT7_drift",
     "source": "tests/integration/test_controls.sh",
     "sourceSha256": "66064d867c062eaa1af8959490daa40365b1a20d841ed3164673931a5860b462",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 compatibility/drift rejection",
+    "prerequisites": "owned legacy Oracle fixture, native SQLcl25.3 and synthetic release archives",
+    "cost": "minutes",
+    "disposition": "Unchanged legacy controller; full replay remains available"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_clean_drift_check_passes",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_changed_drift_check_passes",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_unexpected_error_is_not_drift",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_silent_failure_is_not_drift",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_fixture_requires_actual_drift",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_baseline_requires_clean_target",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_compatibility_still_requires_specific_rejection",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_show_option_combines_with_expected_drift",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_show_is_not_a_compatibility_option",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/protection_outcomes.manifest",
     "entry": "unit:test_protection_outcome.sh:test_conflicting_drift_options_are_rejected",
     "source": "tests/unit/test_protection_outcome.sh",
     "sourceSha256": "dc3b5d170c45233e2628d87fc48492cbc11cc98609d52ff8af120ba1e95f4344",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/058 compatible/drift-specific diagnosis",
+    "prerequisites": "offline captured output, no Oracle calls",
+    "cost": "seconds",
+    "disposition": "No protection diagnostics change; exclude"
   },
   {
     "manifest": "tests/manifests/recovery_artifact.manifest",
     "entry": "unit:test_recovery_artifact.sh:test_recovery_artifact_integrity",
     "source": "tests/unit/test_recovery_artifact.sh",
     "sourceSha256": "db75ff4df24e5d7e55aebd3c076a4bd7168a741ab1e2fbe6cb78a7cfc6263fb4",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-052/064 immutable repair artifact integrity",
+    "prerequisites": "offline archive fixtures",
+    "cost": "seconds",
+    "disposition": "No repair artifact implementation change; exclude"
   },
   {
     "manifest": "tests/manifests/review_fixes.manifest",
     "entry": "unit:test_review_fixes.sh:test_external_review_fixes",
     "source": "tests/unit/test_review_fixes.sh",
     "sourceSha256": "8e3e6e560ac1f353fb974736d90ff7a2715a68a3ba2bbb32d9daa059467a4e0b",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "E.1 review BUG2\u20137 provenance/release/config protections",
+    "prerequisites": "offline fixture contracts",
+    "cost": "seconds",
+    "disposition": "No legacy controller/config changes; exclude"
   },
   {
     "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
     "entry": "unit:test_lifecycle.sh:test_lab_cleanup_boundary",
     "source": "tests/unit/test_lifecycle.sh",
     "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 isolated inventory, onboarding, environment/cleanup boundaries",
+    "prerequisites": "offline Python fixture contracts",
+    "cost": "seconds",
+    "disposition": "No lifecycle policy or credential store change; private-regression boundary retained separately"
   },
   {
     "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
     "entry": "integration:test_release.sh:test_IT2_patch",
     "source": "tests/integration/test_release.sh",
     "sourceSha256": "692d0c9c3a521d73ecbd365540f7bc2ac6c79cb5202c3fde1ceafa319c0c83a5",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051/053 complete release, additive upgrade and patch",
+    "prerequisites": "owned Oracle/APEX/ORDS fixture, qualified25.3 legacy Git state",
+    "cost": "minutes plus fixture preparation",
+    "disposition": "Unchanged legacy release code; affected current native tool qualified in E.22"
   },
   {
     "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
     "entry": "unit:test_lifecycle.sh:test_onboarding_boundaries",
     "source": "tests/unit/test_lifecycle.sh",
     "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 isolated inventory, onboarding, environment/cleanup boundaries",
+    "prerequisites": "offline Python fixture contracts",
+    "cost": "seconds",
+    "disposition": "No lifecycle policy or credential store change; private-regression boundary retained separately"
   },
   {
     "manifest": "tests/manifests/walkthrough_lifecycle.manifest",
     "entry": "unit:test_lifecycle.sh:test_environment_name_boundary",
     "source": "tests/unit/test_lifecycle.sh",
     "sourceSha256": "06f734371740e092c7aea02c0b7ed46f24f3b079ecf8a35003ff37a379b521c6",
-    "requirementRisk": "Focused optional contract manifest; see linked source",
-    "prerequisites": "source-specific, inspect before selection",
-    "cost": "not newly measured",
-    "disposition": "Not changed in E.22; preserve registry"
+    "requirementRisk": "PBI-051 isolated inventory, onboarding, environment/cleanup boundaries",
+    "prerequisites": "offline Python fixture contracts",
+    "cost": "seconds",
+    "disposition": "No lifecycle policy or credential store change; private-regression boundary retained separately"
   }
 ]

@@ -1,0 +1,24 @@
+Command: bash tests/run.sh --integration --component e22_validation
+RUN integration:test_apxtest.sh:test_apxtest_current_real
+PASS e5 check: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 check-expression: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 column-grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 index: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 trigger: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 default: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 grant: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 C-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e5 P-HELLO_ENTRIES: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 C-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-COUNTRY_PERMISSIONS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 R-GREETING_AUDIT: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS e6 P-GREETING_REQUESTS: independent baseline refusal and restoration; package bodies/column types unchanged
+PASS actual E5/E6 selective, bulk, mutations/recovery, dependency staleness and input race; /Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/native-matrix-2026-12-01T23-23-00-104Z/matrix
+PASS current full direct native matrix and independent definition challenges; /Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/native-matrix-2026-12-01T23-23-00-104Z
+PASS test_apxtest_current_real
+Tests: 1; failed: 0

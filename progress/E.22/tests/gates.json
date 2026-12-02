@@ -1,0 +1,62 @@
+[
+  {
+    "gate": "A2_unit_early",
+    "args": [
+      "--unit",
+      "--new-only",
+      "progress/E.22/new_tests.manifest"
+    ],
+    "log": "progress/E.22/test_run_A2_unit_early_20261201_231521.log",
+    "exit": 0,
+    "seconds": 2.774251916038338,
+    "finished": "2026-12-01T23:15:24.657128+00:00"
+  },
+  {
+    "gate": "A3_integration",
+    "args": [
+      "--integration",
+      "--new-only",
+      "progress/E.22/new_tests.manifest"
+    ],
+    "log": "progress/E.22/test_run_A3_integration_20261201_231450.log",
+    "exit": 0,
+    "seconds": 377.2631255419692,
+    "finished": "2026-12-01T23:21:07.697108+00:00"
+  },
+  {
+    "gate": "B1_smoke",
+    "args": [
+      "--smoke",
+      "--component",
+      "e22_validation"
+    ],
+    "log": "progress/E.22/test_run_B1_smoke_20261201_232219.log",
+    "exit": 0,
+    "seconds": 0.7551650000386871,
+    "finished": "2026-12-01T23:22:20.646194+00:00"
+  },
+  {
+    "gate": "B2_unit",
+    "args": [
+      "--unit",
+      "--component",
+      "e22_validation"
+    ],
+    "log": "progress/E.22/test_run_B2_unit_20261201_232220.log",
+    "exit": 0,
+    "seconds": 39.11302854097448,
+    "finished": "2026-12-01T23:22:59.823283+00:00"
+  },
+  {
+    "gate": "B3_integration",
+    "args": [
+      "--integration",
+      "--component",
+      "e22_validation"
+    ],
+    "log": "progress/E.22/test_run_B3_integration_20261201_232259.log",
+    "exit": 0,
+    "seconds": 147.91247291699983,
+    "finished": "2026-12-01T23:25:27.815246+00:00"
+  }
+]

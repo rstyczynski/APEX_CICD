@@ -1,0 +1,8 @@
+Command: bash tests/run.sh --smoke --component e22_validation
+RUN smoke:test_apxtest.sh:test_apxtest_current_source
+0.2.1
+PASS test_apxtest_current_source
+RUN smoke:test_platform.sh:test_e12_regression_source
+PASS isolated regression source parses
+PASS test_e12_regression_source
+Tests: 2; failed: 0

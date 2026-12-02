@@ -26,6 +26,14 @@ An executable delivery example for Oracle APEX and Oracle Database. A small Foun
 
 The prototype runs on one Podman host using supported Oracle automation interfaces and small Bash/Python scripts. The source is public at [rstyczynski/APEX_CICD](https://github.com/rstyczynski/APEX_CICD). E.15 adds a bounded hosted GitHub/Oracle experiment; its assigned hosted experiment is verified; production qualification remains future work.
 
+## Sprint E.22 — traceable, shorter validation
+
+Functional verification passes. Final gallery browser/navigation verification and sprint closure remain pending supported display/browser access; the [remaining-work audit](progress/E.22/sprint_E.22_remaining_work.md) records the exact dependency.
+
+The [complete walkthrough](progress/E.22/sprint_E.22_increment_demo.md) demonstrates executing apxTest version attribution, whole-manifest refusal before setup, actual two-version Oracle evidence and audited validation selection. The equal 43-case contract workload measured 78.442s versus 41.877s median across three paired runs, a 46.6% reduction from removing repeated cases. This does not claim a hosted/Oracle setup speedup. [Verification](progress/E.22/sprint_E.22_tests.md) owns current gate/native results and limits; [handover](progress/E.22/sprint_E.22_handover.md) owns review/closure state.
+
+Use the [paired PowerPoint](progress/E.22/sprint_E.22_increment_demo.pptx), [manual](progress/E.22/user_manual.md), [checklist](progress/E.22/sprint_E.22_checklist.md), [offline screenshot gallery](progress/E.22/screenshots/index.html) and [accessible chat archive](progress/E.22/chat/index.html). [P15](RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost) and the [test profile](docs/test-profile.md#deliberate-validation-design) govern deliberate future validation design. The canonical method submodule remains unchanged.
+
 ## Sprint E.21 — apxTest delivery
 
 The corrected apxTest source rejects hidden or unbound committed inputs and compares native Oracle definitions with independently frozen source references. All 40 JavaScript contracts, six required gates (full regression20/22/30), current integration/manual/release workflows and five actual CLI/action decisions pass. Native SQLcl PROJECT fresh/upgrade/repeat each pass 15 tests and preserve 40 complete retained rows. The [ordinary protected main merge](progress/E.21/tests/directory-pr10-merged.json) and [39-file mirror audit](progress/E.21/tests/directory-mirror-audit.json) identify the delivered source. Final handover inspection and renewed closure pass; [current tests](progress/E.21/sprint_E.21_tests.md) and [corrections](progress/E.21/sprint_E.21_corrections.md) own status.

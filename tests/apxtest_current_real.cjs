@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),tool=path.join(root,'sprint-work/E.22'),repo=process.env.E22_TOOL_REPO||path.join(root,'.local-apex/e22-repo'),out=path.join(root,'progress/E.22/tests','native-matrix-'+new Date().toISOString().replaceAll(/[:.]/g,'-'));fs.mkdirSync(out,{recursive:true});
+const revision=require('node:child_process').execFileSync('git',['-C',repo,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const env={...process.env,APXTEST_ROOT:repo,APXTEST_POLICY_COMMIT:revision,APXTEST_FIXTURE_REPO:repo,APXTEST_DRIFT_LOCAL:'1',APXTEST_DRIFT_OUT:path.join(out,'definitions'),APXTEST_MATRIX_OUT:path.join(out,'matrix'),APXTEST_ADMIN_COMMAND:process.env.APXTEST_ADMIN_COMMAND||'["podman","--connection","apex-cicd","exec","-i","--user","oracle","apex-db","bash","-lc","sqlplus -s / as sysdba"]'};
+for(const script of ['definitions-real.cjs','real.cjs']){const r=spawnSync(process.execPath,[path.join(tool,'test',script)],{env,encoding:'utf8',timeout:900000,maxBuffer:16000000});fs.writeFileSync(path.join(out,script+'.log'),r.stdout+r.stderr);process.stdout.write(r.stdout+r.stderr);if(r.status!==0)process.exit(r.status||1);}
+fs.writeFileSync(path.join(root,'progress/E.22/tests/matrix-latest.txt'),path.relative(root,out)+'\n');console.log('PASS current full direct native matrix and independent definition challenges; '+out);

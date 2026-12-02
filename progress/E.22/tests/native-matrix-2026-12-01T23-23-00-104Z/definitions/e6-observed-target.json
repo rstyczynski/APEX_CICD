@@ -1,0 +1,79 @@
+{
+  "format": 2,
+  "objects": [
+    {
+      "name": "GREETING_CONTRACT",
+      "type": "PACKAGE",
+      "status": "VALID",
+      "ddl": [
+        "CREATE OR REPLACE EDITIONABLE PACKAGE \"APXTEST_SCHEMA\".\"GREETING_CONTRACT\" authid definer as\n function render(p_text varchar2, p_suffix varchar2 default null) return varchar2;\n -- Deprecated in 1.1; callable for all 1.x consumers, removal requires 2.0.\n function hello(p_name varchar2) return varchar2;\n function render_v2(p_text varchar2) return varchar2;\nend;",
+        "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"GREETING_CONTRACT\" as\n function render(p_text varchar2, p_suffix varchar2 default null) return varchar2 is\n begin\n  if trim(p_text) is null or length(trim(p_text))>100 then\n   raise_application_error(-20410,'Greeting text must contain 1 to 100 characters.');\n  end if;\n  return 'Hello '||trim(p_text)||p_suffix;\n end;\n function hello(p_name varchar2) return varchar2 is\n begin\n  return render(p_text=>p_name);\n end;\n function render_v2(p_text varchar2) return varchar2 is\n begin\n  return json_object('message' value render(p_text) returning varchar2);\n end;\nend;"
+      ]
+    },
+    {
+      "name": "SECURE_GREETINGS",
+      "type": "PACKAGE",
+      "status": "VALID",
+      "ddl": [
+        "CREATE OR REPLACE EDITIONABLE PACKAGE \"APXTEST_SCHEMA\".\"SECURE_GREETINGS\" authid definer as\n procedure submit_request(p_key varchar2,p_country varchar2,p_text varchar2);\nend;",
+        "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"SECURE_GREETINGS\" as\n procedure submit_request(p_key varchar2,p_country varchar2,p_text varchar2) is\n  l_actor varchar2(255):=upper(apex_application.g_user);\n  l_country varchar2(2);\n  l_message varchar2(200);\n  l_count number;\n  c_application_id constant pls_integer:=812103;\n begin\n  savepoint greeting_operation;\n  if apex_application.g_flow_id<>c_application_id or apex_application.g_flow_id is null\n     or apex_application.g_instance is null or apex_application.g_instance=0\n     or l_actor is null or l_actor in ('NOBODY','ANONYMOUS','APEX_PUBLIC_USER') then\n   raise_application_error(-20400,'An authenticated application context is required.');\n  end if;\n  l_country:=apex_util.get_session_state('P1_COUNTRY');\n  if l_country is null or p_country is null or p_country<>l_country then\n   raise_application_error(-20401,'Country context mismatch.');\n  end if;\n  select count(*) into l_count from country_permissions\n   where user_name=l_actor and country_code=p_country and enabled='Y';\n  if l_count<>1 then raise_application_error(-20402,'Country access denied.'); end if;\n  if trim(p_key) is null or length(p_key)>80 then\n   raise_application_error(-20404,'A request key of 1 to 80 characters is required.');\n  end if;\n  l_message:=greeting_contract.render(p_text);\n  insert into greeting_requests values(p_country,p_key,l_message,l_actor);\n  insert into greeting_audit values(p_country,p_key,l_actor);\n exception\n  when dup_val_on_index then\n   rollback to greeting_operation;\n   raise_application_error(-20403,'Duplicate request rejected.');\n  when others then\n   rollback to greeting_operation;\n   raise;\n end;\nend;"
+      ]
+    },
+    {
+      "name": "GREETING_CONTRACT",
+      "type": "PACKAGE BODY",
+      "status": "VALID",
+      "ddl": [
+        "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"GREETING_CONTRACT\" as\n function render(p_text varchar2, p_suffix varchar2 default null) return varchar2 is\n begin\n  if trim(p_text) is null or length(trim(p_text))>100 then\n   raise_application_error(-20410,'Greeting text must contain 1 to 100 characters.');\n  end if;\n  return 'Hello '||trim(p_text)||p_suffix;\n end;\n function hello(p_name varchar2) return varchar2 is\n begin\n  return render(p_text=>p_name);\n end;\n function render_v2(p_text varchar2) return varchar2 is\n begin\n  return json_object('message' value render(p_text) returning varchar2);\n end;\nend;"
+      ]
+    },
+    {
+      "name": "SECURE_GREETINGS",
+      "type": "PACKAGE BODY",
+      "status": "INVALID",
+      "ddl": [
+        "CREATE OR REPLACE EDITIONABLE PACKAGE BODY \"APXTEST_SCHEMA\".\"SECURE_GREETINGS\" as\n procedure submit_request(p_key varchar2,p_country varchar2,p_text varchar2) is\n  l_actor varchar2(255):=upper(apex_application.g_user);\n  l_country varchar2(2);\n  l_message varchar2(200);\n  l_count number;\n  c_application_id constant pls_integer:=812103;\n begin\n  savepoint greeting_operation;\n  if apex_application.g_flow_id<>c_application_id or apex_application.g_flow_id is null\n     or apex_application.g_instance is null or apex_application.g_instance=0\n     or l_actor is null or l_actor in ('NOBODY','ANONYMOUS','APEX_PUBLIC_USER') then\n   raise_application_error(-20400,'An authenticated application context is required.');\n  end if;\n  l_country:=apex_util.get_session_state('P1_COUNTRY');\n  if l_country is null or p_country is null or p_country<>l_country then\n   raise_application_error(-20401,'Country context mismatch.');\n  end if;\n  select count(*) into l_count from country_permissions\n   where user_name=l_actor and country_code=p_country and enabled='Y';\n  if l_count<>1 then raise_application_error(-20402,'Country access denied.'); end if;\n  if trim(p_key) is null or length(p_key)>80 then\n   raise_application_error(-20404,'A request key of 1 to 80 characters is required.');\n  end if;\n  l_message:=greeting_contract.render(p_text);\n  insert into greeting_requests values(p_country,p_key,l_message,l_actor);\n  insert into greeting_audit values(p_country,p_key,l_actor);\n exception\n  when dup_val_on_index then\n   rollback to greeting_operation;\n   raise_application_error(-20403,'Duplicate request rejected.');\n  when others then\n   rollback to greeting_operation;\n   raise;\n end;\nend;"
+      ]
+    },
+    {
+      "name": "COUNTRY_PERMISSIONS",
+      "type": "TABLE",
+      "status": "VALID",
+      "ddl": [
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"COUNTRY_PERMISSIONS\" ADD CHECK (country_code in ('PL','DE')) ENABLE",
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"COUNTRY_PERMISSIONS\" ADD CHECK (enabled in ('Y','N')) ENABLE",
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"COUNTRY_PERMISSIONS\" ADD PRIMARY KEY (\"USER_NAME\", \"COUNTRY_CODE\")\n  USING INDEX  ENABLE",
+        "CREATE TABLE \"APXTEST_SCHEMA\".\"COUNTRY_PERMISSIONS\" \n   (\t\"USER_NAME\" VARCHAR2(255) NOT NULL ENABLE, \n\t\"COUNTRY_CODE\" VARCHAR2(2) NOT NULL ENABLE, \n\t\"ENABLED\" CHAR(1) DEFAULT 'Y' NOT NULL ENABLE\n   )"
+      ]
+    },
+    {
+      "name": "GREETING_AUDIT",
+      "type": "TABLE",
+      "status": "VALID",
+      "ddl": [
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"GREETING_AUDIT\" ADD FOREIGN KEY (\"COUNTRY_CODE\", \"REQUEST_KEY\")\n\t  REFERENCES \"APXTEST_SCHEMA\".\"GREETING_REQUESTS\" (\"COUNTRY_CODE\", \"REQUEST_KEY\") ENABLE",
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"GREETING_AUDIT\" ADD PRIMARY KEY (\"COUNTRY_CODE\", \"REQUEST_KEY\")\n  USING INDEX  ENABLE",
+        "CREATE TABLE \"APXTEST_SCHEMA\".\"GREETING_AUDIT\" \n   (\t\"COUNTRY_CODE\" VARCHAR2(2) NOT NULL ENABLE, \n\t\"REQUEST_KEY\" VARCHAR2(80) NOT NULL ENABLE, \n\t\"ACTOR\" VARCHAR2(255) NOT NULL ENABLE\n   )"
+      ]
+    },
+    {
+      "name": "GREETING_REQUESTS",
+      "type": "TABLE",
+      "status": "VALID",
+      "ddl": [
+        "ALTER TABLE \"APXTEST_SCHEMA\".\"GREETING_REQUESTS\" ADD PRIMARY KEY (\"COUNTRY_CODE\", \"REQUEST_KEY\")\n  USING INDEX  ENABLE",
+        "CREATE TABLE \"APXTEST_SCHEMA\".\"GREETING_REQUESTS\" \n   (\t\"COUNTRY_CODE\" VARCHAR2(2) NOT NULL ENABLE, \n\t\"REQUEST_KEY\" VARCHAR2(80) NOT NULL ENABLE, \n\t\"GREETING_TEXT\" VARCHAR2(200) NOT NULL ENABLE, \n\t\"ACTOR\" VARCHAR2(255) NOT NULL ENABLE\n   )"
+      ]
+    }
+  ],
+  "grants": [
+    [
+      "PUBLIC",
+      "APXTEST_SCHEMA",
+      "INHERIT PRIVILEGES",
+      "NO",
+      "NO"
+    ]
+  ],
+  "columnGrants": []
+}

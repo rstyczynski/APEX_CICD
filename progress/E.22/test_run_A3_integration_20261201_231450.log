@@ -1,0 +1,8 @@
+Command: bash tests/run.sh --integration --new-only progress/E.22/new_tests.manifest
+RUN integration:test_apxtest.sh:test_apxtest_upgrade
+PASS two real apxTest versions,30 native assertions, stable retained bytes, source and cleanup; /Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/upgrade-2026-12-01T23-14-50-636Z
+PASS test_apxtest_upgrade
+RUN integration:test_validation.sh:test_validation_savings
+PASS equal 43-case union; median 78.442s -> 41.877s; 46.6% less wall time; duplicate assertions removed, source stable; /Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/benchmark-20261201T231510Z
+PASS test_validation_savings
+Tests: 2; failed: 0

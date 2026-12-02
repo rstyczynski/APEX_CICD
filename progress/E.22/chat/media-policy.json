@@ -1,0 +1,284 @@
+{
+  "images": [
+    {
+      "path": "progress/E.22/screenshots/originals/04-original-e5-native-junit.png",
+      "sha256": "6a95b2a51f8958fe4fc7ddc40594786d52c93eac747c3e4b7767116064366984",
+      "pixelIdentity": "(2924, 1898)7198eb93efc4b81d1c070646224ac693192b1effa69ae3f2d70bfd654d3c6150"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/06-upgraded-version-native-evidence.png",
+      "sha256": "513da0240df387b1f0a1f7672a7af217405c600c0631ec471d941637c052dc62",
+      "pixelIdentity": "(2924, 1898)a6871d8e100ed6df04c05e974faf8e115b4807eb43e66e8eca1c4e7c52eecf83"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/07-both-executing-package-identities.png",
+      "sha256": "97974f436ceb79b8afbf958ce8de298a23ffd5a54b669dd160ca571e4a897da8",
+      "pixelIdentity": "(2924, 1898)f7bf7b04e7e1a6c6a567e5b17a5b561246b75e22cdea846ecf9c08be851c9bd0"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/02-native-step-execution.png",
+      "sha256": "ef31df60b7b8f9dfd1078c8fa708f702564f1b42718e1406b3ea053d33134a14",
+      "pixelIdentity": "(2924, 1898)d5caf2fd9ee3cb20001beb2de714cb41fb822df524b70b4d7808217877a6baf6"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/05-upgraded-evidence-and-early-refusals.png",
+      "sha256": "035c470e0c6af97e4cdc8c1cd3ef31680f53e04fb339a7dfd51fdc40043eb8f3",
+      "pixelIdentity": "(2924, 1898)ec4ba590e81d19dae9de6de8e6f6bc8609656602d990128a3f2da971e1ae5c0b"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/03-two-version-retained-evidence.png",
+      "sha256": "27dc002359f7ebf8c29cff2f2fbcc9f5477229c60a04df5d0616c3973ddc1250",
+      "pixelIdentity": "(2924, 1898)5c3a8ce689fb36ee1eef0fea24df9c2916bff062166958ab3a90ac459e3ad390"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/08-native-qualification-success.png",
+      "sha256": "ec4b547cb808f219a911aaa24d87c7b2def6e2feaecbbff8731edeb37ba9921b",
+      "pixelIdentity": "(2924, 1898)6e4fa93d1004c361aaeb49238eac2fd286768fb68f649ba84dd816bd93e7abb0"
+    },
+    {
+      "path": "progress/E.22/screenshots/originals/01-native-qualification-start.png",
+      "sha256": "a34ce2adffed730559128115bbcf7aa50f9b4edc75f4bd8cca4fdb57bd3b5e87",
+      "pixelIdentity": "(2924, 1898)786302b1bfd63748cc150db14533f30e7bdd1b517f24e6b691b41552272575f3"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-8.png",
+      "sha256": "03bb2977ee6c357c69e4df4ae7d2b14e7f7a48d3ae6c7fa966abea80c675f8ea",
+      "pixelIdentity": "(1280, 720)25951d309f7ed8faa8b7189a730c707a3103f14d26dd998f1788e2b648d769aa"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-9.png",
+      "sha256": "725e5950967477b26ec07123ff19236825721dd5e71b5c7a7a42b31dbfc34d2f",
+      "pixelIdentity": "(1280, 720)4b39513586b99b01aa2ecb8ca2b2afddc4001bc0b5c49733cde38e36de17530a"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-22.png",
+      "sha256": "c7df2292857f143c6c9b5272273c21f910f723af53031756145365eceb778799",
+      "pixelIdentity": "(1280, 720)bc86d7851fe012e3539e8a2544a986eb45e853d04899fbaab013568ca583afcb"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-23.png",
+      "sha256": "30f95a6b0ed8ef938eaeafe3abec25c4ddd93daf4c74d9fb7c164116b22c148f",
+      "pixelIdentity": "(1280, 720)bb12159c707595cf194b30da21f14c07453b6e2bb9a012602f2aceab5d5aa70a"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-21.png",
+      "sha256": "375977d57bbcc1666fb23f8bd3a7bf0f9c50651d6f16ae0effcb312d7b4d0e38",
+      "pixelIdentity": "(1280, 720)b08d70e0bb15ab2f6ef34b3acfee4172f596f70b0d68ea7acf8bf7fcd8cdebea"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-20.png",
+      "sha256": "d6c4722579a86bab980dacf9c76c365938c97a3fd53505df4cdba3f797b2bc48",
+      "pixelIdentity": "(1280, 720)0618fd36ed8f5043819418d823334899e7a278317596a1abdc9f62d12cd0fa31"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-18.png",
+      "sha256": "9198d94d9c1b4a549c25935e4e54580d60b363f94210e3e06feb7c7d3923856b",
+      "pixelIdentity": "(1280, 720)7cb823ce7ffded39f00eacc6e3b67733cdcbc7485c6169c662da850cba9eb2ea"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-24.png",
+      "sha256": "26809ae0e17abbc6f7a2aaedfa1699eb4d0a9690cc75010e8feade913e98b002",
+      "pixelIdentity": "(1280, 720)9f2428da60443c7eb841760fc18424598f337848b8051f02953374f5c27ee732"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-19.png",
+      "sha256": "2c72148528a6a386fafb494a1a6257c1f603cc83d6a0fe30fbab72b5f2e4984f",
+      "pixelIdentity": "(1280, 720)2fa6f3246ef825b43caea7edd27ac741a15c3668e35e2a09022b40577455225d"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-17.png",
+      "sha256": "4bb27887abee02da9aedb1eaa051cfaae5d7bb08b3e710abcf60c33661f58fec",
+      "pixelIdentity": "(1280, 720)0d5a758a43d274e84ac37aab94fcf75335e01ce316da06bbfea11a2bb5f226d2"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-16.png",
+      "sha256": "98c11cb01b9ad07563155cf3af3736e4d80d96d1b0d726734569f1fe29dabaf9",
+      "pixelIdentity": "(1280, 720)a514102f4a98005fa29f7c002115c873abdbf7333dc74725e5de56f122255a6e"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-14.png",
+      "sha256": "36ea944b425e5e266b24552879135a9bf8f2c5ec8ae71a92ef79e2bbd617e18c",
+      "pixelIdentity": "(1280, 720)3d7d992690cb72794696b00cd10c14984637e0372b01dddffe84cb5a4d6501e5"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-15.png",
+      "sha256": "2bd85f1f7e9ef33e84a62a097fd985f0f0250a6718d1d95008bc434c7a9ccea6",
+      "pixelIdentity": "(1280, 720)078338d7dffe67556eb0100799c5e8f9717a8ed3bd03fc587a77276c323e22f1"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-11.png",
+      "sha256": "77d926d21adc846e2327bc52daac1e028181e58a61875d74a5bdcd1d4434a832",
+      "pixelIdentity": "(1280, 720)23481a13e608fc6cff681a51c5404cf4d4c13fb8afd62d8de9c678befecce65b"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-10.png",
+      "sha256": "f0e100675cc94e27c3fc3abdf2b83722e4b0e99ff0fb9dd0a7c1ed3651275d9c",
+      "pixelIdentity": "(1280, 720)bcee690922947107f4be8ff0284f72c0457c436f3238aad92957de43578293e7"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-12.png",
+      "sha256": "2e38a1749221ffffd5176198d8da4178c9b05adbcbeb821137b3502fa4555727",
+      "pixelIdentity": "(1280, 720)08b7eff18b199a2c8432af9a52d7a3bec2349920bc967dcfed3f6d0759e702e1"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-13.png",
+      "sha256": "ad5c0dcbbe290785f763200d8736b7c2016890b20f54a698d6f50687b6476aa2",
+      "pixelIdentity": "(1280, 720)a0e24acab92e5fc587d61a96b0adc13240a849ae0b4f3f2d6923bc7742202b38"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-2.png",
+      "sha256": "3f2df940d59ba339f3808527dcf441004baca82b75329b5e617408a773db1b65",
+      "pixelIdentity": "(1280, 720)167d459d947d5c48fa55369cc5a7125468c4bddcd9f427599aaefdc9e28299c8"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-3.png",
+      "sha256": "8a8f716a280c5001811cc8dc3ab895ba0e8a7cc9e0d976a032f3bcfe44696b0c",
+      "pixelIdentity": "(1280, 720)84968cd49061c9a0df1ec82e98fde54294cca6a8b88d30c299991d14eabae33e"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-1.png",
+      "sha256": "4ed3e031ca48bccb742c84c88a794b080e97efd2a732e87042df8ef7b48ab363",
+      "pixelIdentity": "(1280, 720)59d0c47409d996b1806358569db2071e6c17a565e9c22f0ab81c5b7dc7364b58"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-4.png",
+      "sha256": "5b927c18ba1dbb97d221b78af7a632b69922038a12b3c0a1083a84529f789b78",
+      "pixelIdentity": "(1280, 720)ea9692494bb178f1b8e7cf26e3e0fd26717096d6117de4ecd51fa1b896ba7747"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-5.png",
+      "sha256": "072ca3ffcd4de0154e8ac8f572b378b726028c3895363335465b3d7c8a287576",
+      "pixelIdentity": "(1280, 720)600886ccd9745986e2f5c64a85732940784d8817f5403be51b259fff25cfcfd2"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-7.png",
+      "sha256": "bc5e18fab4318dbfa4e0a1d72b2e0d8a570a7285ec58780ee183bd472c04d926",
+      "pixelIdentity": "(1280, 720)e3f138b10b5bc6ba836a087b94b10708616c1a428422f90bd9e14a85a08e10c7"
+    },
+    {
+      "path": ".local-apex/e22-deck/slide-6.png",
+      "sha256": "8007e4b18cf64d0bfdb8d581c7e5578c7aaf44330425389608a8619aeec4f4f7",
+      "pixelIdentity": "(1280, 720)1d202e9bcff10689577de603aac5389deea3f666ae60333bce3865ab6d9e96ff"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-8.png",
+      "sha256": "03bb2977ee6c357c69e4df4ae7d2b14e7f7a48d3ae6c7fa966abea80c675f8ea",
+      "pixelIdentity": "(1280, 720)25951d309f7ed8faa8b7189a730c707a3103f14d26dd998f1788e2b648d769aa"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-9.png",
+      "sha256": "725e5950967477b26ec07123ff19236825721dd5e71b5c7a7a42b31dbfc34d2f",
+      "pixelIdentity": "(1280, 720)4b39513586b99b01aa2ecb8ca2b2afddc4001bc0b5c49733cde38e36de17530a"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-22.png",
+      "sha256": "c7df2292857f143c6c9b5272273c21f910f723af53031756145365eceb778799",
+      "pixelIdentity": "(1280, 720)bc86d7851fe012e3539e8a2544a986eb45e853d04899fbaab013568ca583afcb"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-23.png",
+      "sha256": "30f95a6b0ed8ef938eaeafe3abec25c4ddd93daf4c74d9fb7c164116b22c148f",
+      "pixelIdentity": "(1280, 720)bb12159c707595cf194b30da21f14c07453b6e2bb9a012602f2aceab5d5aa70a"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-21.png",
+      "sha256": "375977d57bbcc1666fb23f8bd3a7bf0f9c50651d6f16ae0effcb312d7b4d0e38",
+      "pixelIdentity": "(1280, 720)b08d70e0bb15ab2f6ef34b3acfee4172f596f70b0d68ea7acf8bf7fcd8cdebea"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-20.png",
+      "sha256": "33e5abbc84854af93b56f6837512ce7cf4525ddab637dfdf697b8a344e34891b",
+      "pixelIdentity": "(1280, 720)a73d9deaed50f3fb000c267bc3d5e3af6012eef7cac72e52932766a58ba47620"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-18.png",
+      "sha256": "9198d94d9c1b4a549c25935e4e54580d60b363f94210e3e06feb7c7d3923856b",
+      "pixelIdentity": "(1280, 720)7cb823ce7ffded39f00eacc6e3b67733cdcbc7485c6169c662da850cba9eb2ea"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-24.png",
+      "sha256": "26809ae0e17abbc6f7a2aaedfa1699eb4d0a9690cc75010e8feade913e98b002",
+      "pixelIdentity": "(1280, 720)9f2428da60443c7eb841760fc18424598f337848b8051f02953374f5c27ee732"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-19.png",
+      "sha256": "2c72148528a6a386fafb494a1a6257c1f603cc83d6a0fe30fbab72b5f2e4984f",
+      "pixelIdentity": "(1280, 720)2fa6f3246ef825b43caea7edd27ac741a15c3668e35e2a09022b40577455225d"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-17.png",
+      "sha256": "4bb27887abee02da9aedb1eaa051cfaae5d7bb08b3e710abcf60c33661f58fec",
+      "pixelIdentity": "(1280, 720)0d5a758a43d274e84ac37aab94fcf75335e01ce316da06bbfea11a2bb5f226d2"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-16.png",
+      "sha256": "98c11cb01b9ad07563155cf3af3736e4d80d96d1b0d726734569f1fe29dabaf9",
+      "pixelIdentity": "(1280, 720)a514102f4a98005fa29f7c002115c873abdbf7333dc74725e5de56f122255a6e"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-14.png",
+      "sha256": "7481b6384393ed8bc320b85be1db13f50717dbfe53a03701f20ef462a0372c41",
+      "pixelIdentity": "(1280, 720)bd6c09bd8b7f30c0f829ed33a57eb240e8fcb714a71717dbd40f817aeb4f2f3c"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-15.png",
+      "sha256": "2bd85f1f7e9ef33e84a62a097fd985f0f0250a6718d1d95008bc434c7a9ccea6",
+      "pixelIdentity": "(1280, 720)078338d7dffe67556eb0100799c5e8f9717a8ed3bd03fc587a77276c323e22f1"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-11.png",
+      "sha256": "77d926d21adc846e2327bc52daac1e028181e58a61875d74a5bdcd1d4434a832",
+      "pixelIdentity": "(1280, 720)23481a13e608fc6cff681a51c5404cf4d4c13fb8afd62d8de9c678befecce65b"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-10.png",
+      "sha256": "8738687451c87f999eb9a44eafbc4d13a20621a45ad8391849cc347d33629e9a",
+      "pixelIdentity": "(1280, 720)ac253a4e4a8d4bfaa867f0ff4bf245e87af442336eb81fcb8c3726726b7850c4"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-12.png",
+      "sha256": "2e38a1749221ffffd5176198d8da4178c9b05adbcbeb821137b3502fa4555727",
+      "pixelIdentity": "(1280, 720)08b7eff18b199a2c8432af9a52d7a3bec2349920bc967dcfed3f6d0759e702e1"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-13.png",
+      "sha256": "ad5c0dcbbe290785f763200d8736b7c2016890b20f54a698d6f50687b6476aa2",
+      "pixelIdentity": "(1280, 720)a0e24acab92e5fc587d61a96b0adc13240a849ae0b4f3f2d6923bc7742202b38"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-2.png",
+      "sha256": "3f2df940d59ba339f3808527dcf441004baca82b75329b5e617408a773db1b65",
+      "pixelIdentity": "(1280, 720)167d459d947d5c48fa55369cc5a7125468c4bddcd9f427599aaefdc9e28299c8"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-3.png",
+      "sha256": "8a8f716a280c5001811cc8dc3ab895ba0e8a7cc9e0d976a032f3bcfe44696b0c",
+      "pixelIdentity": "(1280, 720)84968cd49061c9a0df1ec82e98fde54294cca6a8b88d30c299991d14eabae33e"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-1.png",
+      "sha256": "4ed3e031ca48bccb742c84c88a794b080e97efd2a732e87042df8ef7b48ab363",
+      "pixelIdentity": "(1280, 720)59d0c47409d996b1806358569db2071e6c17a565e9c22f0ab81c5b7dc7364b58"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-4.png",
+      "sha256": "5b927c18ba1dbb97d221b78af7a632b69922038a12b3c0a1083a84529f789b78",
+      "pixelIdentity": "(1280, 720)ea9692494bb178f1b8e7cf26e3e0fd26717096d6117de4ecd51fa1b896ba7747"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-5.png",
+      "sha256": "072ca3ffcd4de0154e8ac8f572b378b726028c3895363335465b3d7c8a287576",
+      "pixelIdentity": "(1280, 720)600886ccd9745986e2f5c64a85732940784d8817f5403be51b259fff25cfcfd2"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-7.png",
+      "sha256": "bc5e18fab4318dbfa4e0a1d72b2e0d8a570a7285ec58780ee183bd472c04d926",
+      "pixelIdentity": "(1280, 720)e3f138b10b5bc6ba836a087b94b10708616c1a428422f90bd9e14a85a08e10c7"
+    },
+    {
+      "path": ".local-apex/e22-deck/final-render/slide-6.png",
+      "sha256": "8007e4b18cf64d0bfdb8d581c7e5578c7aaf44330425389608a8619aeec4f4f7",
+      "pixelIdentity": "(1280, 720)1d202e9bcff10689577de603aac5389deea3f666ae60333bce3865ab6d9e96ff"
+    }
+  ]
+}

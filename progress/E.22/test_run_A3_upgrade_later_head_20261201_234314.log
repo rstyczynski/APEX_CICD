@@ -1,0 +1,5 @@
+Command: bash tests/run.sh --integration --new-only progress/E.22/upgrade_tests.manifest
+RUN integration:test_apxtest.sh:test_apxtest_upgrade
+PASS two real apxTest versions,30 native assertions, stable retained bytes, source and cleanup; /Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/upgrade-2026-12-01T23-43-14-884Z
+PASS test_apxtest_upgrade
+Tests: 1; failed: 0

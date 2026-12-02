@@ -1,0 +1,60 @@
+{
+  "run": 46767609854,
+  "workflowSource": "b9aa266eb008a998a0cbf04a901552136d969368",
+  "url": "https://github.com/rstyczynski/APEX_CICD_E.22/actions/runs/46767609854",
+  "requiredSteps": [
+    "Install qualified checksum pinned SQLcl",
+    "Export initial API source natively",
+    "Developer apxTest before native staging",
+    "Stage initial native changes",
+    "Verify initial native project",
+    "Package initial release natively",
+    "Challenge definitions against frozen independent source baseline",
+    "Execute full apxTest against native fresh installation",
+    "Deploy packaged native upgrade",
+    "Execute full apxTest against native upgraded target",
+    "Repeat identical native package safely",
+    "Execute full apxTest after native repeat",
+    "Remove private inputs and disposable database"
+  ],
+  "phases": [
+    {
+      "phase": "fresh",
+      "tests": {
+        "e5": 6,
+        "e6": 9
+      },
+      "source": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "tool": "0.2.1",
+      "sourceAndRunnerStable": true,
+      "cleanup": true
+    },
+    {
+      "phase": "upgrade",
+      "tests": {
+        "e5": 6,
+        "e6": 9
+      },
+      "source": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "tool": "0.2.1",
+      "sourceAndRunnerStable": true,
+      "cleanup": true
+    },
+    {
+      "phase": "repeat",
+      "tests": {
+        "e5": 6,
+        "e6": 9
+      },
+      "source": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "tool": "0.2.1",
+      "sourceAndRunnerStable": true,
+      "cleanup": true
+    }
+  ],
+  "nativeDefinitionChallenges": 20,
+  "retainedRows": 40,
+  "archiveHashesVerified": true,
+  "cleanup": true,
+  "method": "actual GitHub run metadata and original downloaded artifact assertions; not new target execution"
+}

@@ -1,0 +1,12 @@
+{
+  "gate": "A2_unit",
+  "args": [
+    "--unit",
+    "--new-only",
+    "progress/E.22/new_tests.manifest"
+  ],
+  "log": "progress/E.22/test_run_A2_unit_20261201_231351.log",
+  "exit": 0,
+  "seconds": 1.0983399590477347,
+  "finished": "2026-12-01T23:13:52.228798+00:00"
+}

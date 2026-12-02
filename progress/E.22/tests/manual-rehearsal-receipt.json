@@ -1,0 +1,12 @@
+{
+  "source": "b9aa266eb008a998a0cbf04a901552136d969368",
+  "method": "actual printed preparation/refusal/acquisition/native commands in one guarded shell",
+  "expectedRefusal": 2,
+  "nativeTests": 15,
+  "version": "0.2.1",
+  "sourceMatch": true,
+  "cleanup": true,
+  "evidence": "manual-native/evidence.json",
+  "firstAttempt": "manual-rehearsal.log",
+  "corrected": "manual-rehearsal-corrected.log"
+}

@@ -27,6 +27,23 @@ class ManifestBoundary(unittest.TestCase):
    r=subprocess.run(['bash','tests/run.sh','--integration'],cwd=root,text=True,capture_output=True);self.assertEqual(r.returncode,2,r.stderr);self.assertFalse(marker.exists())
    m.write_text('integration:test_development.sh:test_IT11_isolation\n')
    r=subprocess.run(['bash','tests/run.sh','--integration'],cwd=root,text=True,capture_output=True);self.assertEqual(r.returncode,0,r.stderr);self.assertTrue(marker.exists())
+ def test_early_source_and_policy_boundary(self):
+  import time
+  with tempfile.TemporaryDirectory() as td:
+   folder=Path(td);candidate=folder/'candidate';repository=ROOT/'.local-apex/e22-repo'
+   subprocess.run(['git','clone','--quiet',str(repository),str(candidate)],check=True)
+   revision=subprocess.check_output(['git','-C',str(candidate),'rev-parse','HEAD'],text=True).strip()
+   sentinel=folder/'admin-started';admin=folder/'admin.sh';admin.write_text('touch '+str(sentinel)+'\n');admin.chmod(0o700)
+   env={**os.environ,'APXTEST_ROOT':str(candidate),'APXTEST_POLICY_COMMIT':revision,'APXTEST_ADMIN_COMMAND':json.dumps(['bash',str(admin)])};results=[]
+   source=candidate/'fixtures/e5/api.sql';original=source.read_bytes()
+   subprocess.run(['git','-C',str(candidate),'update-index','--assume-unchanged','fixtures/e5/api.sql'],check=True);source.write_bytes(original+b'\n-- hidden source defect\n')
+   for name,expected in [('hidden-committed-source','Commit relevant'),('candidate-self-authorized-policy','independent approval')]:
+    if name.startswith('candidate'):
+     source.write_bytes(original);(candidate/'.testignore').write_text((candidate/'.testignore').read_text()+'untrusted/\n')
+    started=time.perf_counter();r=subprocess.run(['node',str(ROOT/'sprint-work/E.22/bin/apxTest.cjs'),'run','--all','--out',str(folder/name)],env=env,text=True,capture_output=True)
+    elapsed=time.perf_counter()-started;self.assertEqual(r.returncode,1,r.stdout+r.stderr);self.assertIn(expected,r.stderr);self.assertFalse(sentinel.exists());self.assertFalse((folder/name).exists())
+    results.append(dict(case=name,seconds=elapsed,exit=r.returncode,adminStarted=False,evidenceCreated=False,diagnostic=r.stderr))
+   (ROOT/'progress/E.22/tests/early-boundaries.json').write_text(json.dumps(results,indent=2)+'\n')
  def test_registered_manifests(self):
   for p in (ROOT/'tests/manifests').glob('*.manifest'):
    for level in {s.split(':')[0] for s in p.read_text().splitlines() if s and not s.startswith('#')}:

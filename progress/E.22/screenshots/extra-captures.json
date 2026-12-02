@@ -1,0 +1,10 @@
+[
+  [
+    "08-native-qualification-success.png",
+    "Hosted native qualification outcome",
+    "Returned to the completed native workflow",
+    "GitHub shows Success for run46767609854 and exact candidate b9aa266 after14m6s. Native receipts independently verify assertions, retained rows and cleanup. Two upstream action deprecation notices remain visible in the original window.",
+    "T5/H2",
+    "../tests/native-run.json"
+  ]
+]

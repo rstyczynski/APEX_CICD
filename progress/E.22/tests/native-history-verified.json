@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "fresh",
+    "exportCommit": "2114b70e73ec30b6631fdf2300f2b5b7b83cf775",
+    "releasedNativeProjectCommit": "2cc136d73fd956cb6da0b46110700737d4afc86a",
+    "exportIsAncestor": true
+  },
+  {
+    "phase": "upgrade",
+    "exportCommit": "ef71cf2f260b8ec551f118ae38db3970c0eb2d61",
+    "releasedNativeProjectCommit": "b81f0bf856aef0c3211cfe90e8c277a7b98c81eb",
+    "exportIsAncestor": true
+  },
+  {
+    "phase": "repeat",
+    "exportCommit": "ef71cf2f260b8ec551f118ae38db3970c0eb2d61",
+    "releasedNativeProjectCommit": "b81f0bf856aef0c3211cfe90e8c277a7b98c81eb",
+    "exportIsAncestor": true
+  }
+]

@@ -177,11 +177,28 @@ def main():
  if api is not None:(ROOT/(BASE+'-api.json')).write_text(json.dumps(api,ensure_ascii=False,indent=2)+'\n')
  if api is not None:
   native_texts={(role.lower(),value.strip()) for _,_,role,_,value in turns}
-  if not api_texts.issubset(native_texts):raise RuntimeError('API returned messages absent from persisted timestamp stream; retained API source is saved, readable export must be retried')
+  # UI question cards may exist as actual native API assistant messages but only
+  # as a tool invocation in persisted history. Preserve API text verbatim and
+  # associate it with that exact call, without inventing a message timestamp.
+  for turn in api['thread'].get('turns',[]):
+   for item in turn.get('items',[]):
+    if item.get('type')!='agentMessage':continue
+    value=item.get('text','').strip()
+    if ('assistant',value) in native_texts:continue
+    title=value.splitlines()[0] if value else ''
+    associations=[x for x in retained if x.get('type')=='call' and 'request_user_input' in x.get('name','') and title and title in str(x.get('content',''))]
+    if len(associations)!=1:raise RuntimeError('Unmatched native API message; source retained, no chronology reconstructed')
+    associated=associations[0];number=associated['record']+0.25
+    stamp='Timestamp unavailable in native API UI card; associated tool call '+str(associated['timestamp'])
+    body=redact(value);turns.append((number,stamp,'Assistant','native UI question card',body))
+    retained.append({'record':number,'timestamp':None,'associatedToolRecord':associated['record'],'associatedToolTimestamp':associated['timestamp'],'apiMessageId':item.get('id'),'type':'message','role':'assistant','phase':'native UI question card','text':body})
+    native_texts.add(('assistant',value))
+  turns.sort(key=lambda x:x[0]);retained.sort(key=lambda x:x['record'])
+  if not api_texts.issubset(native_texts):raise RuntimeError('Native API coverage mismatch; retained source requires inspection')
  source=ROOT/(BASE+'.jsonl');source.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in retained))
  method=('Supported native thread/read snapshot, with '+', '.join(str(v)+' '+k for k,v in api_counts.items())+' accessible non-reasoning items, plus supplemental native persisted records for original tool arguments/results and initial project-instructions context.' if api is not None else 'Native thread/read unavailable: '+str(api_error)+'. Supplemental persisted-record fallback only.')
  message_range=(f'Conversation messages 1–{len(turns)}, user messages 1–{sum(t[2]=="User" for t in turns)}, assistant messages 1–{sum(t[2]=="Assistant" for t in turns)}; message timestamps {turns[0][1] if turns else "unavailable"} through {turns[-1][1] if turns else "unavailable"}. Upstream tool-output truncation notices are retained as received; omitted tool text is not reconstructed.')
- coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use persisted timestamps and actual message text, cross-checked against the API where available. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete. {message_range}'
+ coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use actual message text and available persisted timestamps, cross-checked against the API. Native UI question cards found only in the API are associated with their exact tool call and explicitly have no invented message timestamp. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens are explicitly redacted. This archive is not claimed complete. {message_range}'
  coverage+=' Reviewed accessible sprint tool images are linked as separate local assets ('+str(len(list(MEDIA.glob('*'))) if MEDIA.exists() else 0)+' unique files); unreviewed/private or inaccessible media is explicitly omitted. This does not restore images absent from the source history.'
  api_nav=(f' · <a href="{BASE}-api.json">Native history API source</a>' if api is not None else '')
  nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a>{api_nav}</nav>'

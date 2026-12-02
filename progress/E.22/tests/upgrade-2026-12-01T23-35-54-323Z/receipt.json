@@ -1,0 +1,24 @@
+{
+  "kind": "two actual immutable executing tools, same committed Oracle candidate",
+  "candidate": "b9aa266eb008a998a0cbf04a901552136d969368",
+  "runs": [
+    {
+      "version": "0.2.0",
+      "revision": "7413054bc9a9b0bb06a87de30bc424cb7b3cd1b4",
+      "candidate": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "evidence": "/Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/upgrade-2026-12-01T23-35-54-323Z/0.2.0/evidence.json",
+      "bytesSha256": "1b2708ea5b0ff09a01d64a73298e3bee4bf2d0e8eb7e5f91b261177db7d059aa",
+      "manifestSha256": "bd9d4fb866aa59b9edbc37d6d72293db543e6a906fea9b202a6f375dfca8bb17"
+    },
+    {
+      "version": "0.2.1",
+      "revision": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "candidate": "b9aa266eb008a998a0cbf04a901552136d969368",
+      "evidence": "/Users/rstyczynski/projects/APEX_CICD/progress/E.22/tests/upgrade-2026-12-01T23-35-54-323Z/0.2.1/evidence.json",
+      "bytesSha256": "50c22fb367666c02cf8a6fe34edcb1f9c0328bec9c006b8e8a0fdc9ad025feec",
+      "manifestSha256": "0ebf96474659e430a46189302c75894a79647e7f3fe0c4d1a96a5fde8725a90d"
+    }
+  ],
+  "oldEvidenceUnchanged": true,
+  "pass": true
+}

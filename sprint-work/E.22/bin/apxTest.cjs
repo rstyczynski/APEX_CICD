@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),core=require('../lib/core.cjs');
 async function main(){
  const args=process.argv.slice(2),op=args.shift(),opts={};
+ if(op==='--version'){console.log(require('../lib/version.cjs').identity().version);return;}
  if(!op||op==='--help'){console.log('apxTest run [--base REF --explain | --all | --suite PATH | --test PATH] [--out DIR]\napxTest verify --evidence FILE [--enforce]\nConfigure APXTEST_POLICY_COMMIT, APXTEST_ROOT, APXTEST_ADMIN_COMMAND, APXTEST_CONNECT; enforced verification also APXTEST_TRUST and APXTEST_EXPECTED_ORIGIN.');return;}
  const flags=new Set(['all','explain','enforce']);for(let i=0;i<args.length;i++){if(!args[i].startsWith('--'))throw Error('Unexpected argument '+args[i]);const key=args[i].slice(2);if(!['base','all','suite','test','out','explain','evidence','enforce','required'].includes(key))throw Error('Unknown option '+key);if(flags.has(key))opts[key]=true;else {if(!args[i+1]||args[i+1].startsWith('--'))throw Error('Missing option value '+key);opts[key]=args[++i];}}
  const root=process.env.APXTEST_ROOT||process.cwd();

@@ -84,9 +84,9 @@
 | Sprint E.21 | Done | PBI-089.3 | Done |
 | Sprint E.21 | Done | PBI-089.4 | Done |
 | Sprint E.21 | Done | PBI-089.5 | Done |
-| Sprint E.22 | under_construction | PBI-090 | under_construction |
-| Sprint E.22 | under_construction | PBI-092 | under_construction |
-| Sprint E.22 | under_construction | PBI-090.1 | tested |
-| Sprint E.22 | under_construction | PBI-090.2 | test_specified |
-| Sprint E.22 | under_construction | PBI-092.1 | tested |
-| Sprint E.22 | under_construction | PBI-092.2 | under_construction |
+| Sprint E.22 | implemented | PBI-090 | tested |
+| Sprint E.22 | implemented | PBI-092 | tested |
+| Sprint E.22 | implemented | PBI-090.1 | tested |
+| Sprint E.22 | implemented | PBI-090.2 | tested |
+| Sprint E.22 | implemented | PBI-092.1 | tested |
+| Sprint E.22 | implemented | PBI-092.2 | tested |

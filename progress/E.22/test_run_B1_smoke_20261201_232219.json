@@ -1,0 +1,12 @@
+{
+  "gate": "B1_smoke",
+  "args": [
+    "--smoke",
+    "--component",
+    "e22_validation"
+  ],
+  "log": "progress/E.22/test_run_B1_smoke_20261201_232219.log",
+  "exit": 0,
+  "seconds": 0.7551650000386871,
+  "finished": "2026-12-01T23:22:20.646194+00:00"
+}

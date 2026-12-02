@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "1d8258341c33d219bc51bc4c8325590606c4575cf5e5c3693f76df5cfd6a2771",
+  "byteCount": 989766,
+  "packageIntegrity": {
+    "chart_count": 1,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 24,
+    "relationship_part_count": 61,
+    "slide_count": 24,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "chart_workbook_text_uses": {
+        "ppt/embeddings/chart-data-snapshot-001.xlsx": 7
+      },
+      "checked_text_script_count": 188,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial",
+        "Courier"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 156,
+        "Courier": 32
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial",
+        "Courier"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    },
+    "semantic_headings_checked_by_slide": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "19": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "23": 1,
+      "24": 1
+    },
+    "slide_count": 24,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "speaker_notes_slides_checked": 24,
+    "subtitle_rules": {
+      "checked_slides": 24,
+      "matched_rules": [],
+      "passed": true,
+      "performed": true,
+      "template_sha256": null
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "chart_workbook_text_uses": {
+        "ppt/embeddings/chart-data-snapshot-001.xlsx": 7
+      },
+      "checked_text_script_count": 188,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial",
+        "Courier"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 156,
+        "Courier": 32
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial",
+        "Courier"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    }
+  },
+  "fontSelection": {
+    "basis": "user_request",
+    "approvedFamilies": [
+      "Arial",
+      "Courier"
+    ],
+    "scriptFonts": {},
+    "userRequestQuoteSha256": "c4e5f3afb8f7a41e7f4ee0490e60b701734af118bcf00947526acfeb10840bbf",
+    "referenceSha256": null,
+    "referenceFontsVerifiedInEncodedText": false,
+    "chart_workbook_text_uses": {
+      "ppt/embeddings/chart-data-snapshot-001.xlsx": 7
+    },
+    "checked_text_script_count": 188,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Arial",
+      "Courier"
+    ],
+    "observed_font_use_counts": {
+      "Arial": 156,
+      "Courier": 32
+    },
+    "passed": true,
+    "performed": true,
+    "primary_font_families": [
+      "Arial",
+      "Courier"
+    ],
+    "size_grid": {
+      "increment_pt": 0.5,
+      "nonconforming_uses": 0,
+      "passed": true,
+      "preserved_source_uses": 0
+    }
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 24,
+    "sha256": "1d8258341c33d219bc51bc4c8325590606c4575cf5e5c3693f76df5cfd6a2771",
+    "runtimeNodeModules": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "nodeExecutable": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 0,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [],
+    "slide_count": 24,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [
+      {
+        "chart": 1,
+        "slide": 17,
+        "status": "absent"
+      }
+    ],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 1,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "1d8258341c33d219bc51bc4c8325590606c4575cf5e5c3693f76df5cfd6a2771",
+    "review_items": [],
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 24,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-bullet-geometry",
+    "--cover-role",
+    "cover",
+    "--require-semantic-heading-punctuation",
+    "--approved-font-family",
+    "Arial",
+    "--approved-font-family",
+    "Courier",
+    "--check-subtitle-rules"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [
+      17
+    ],
+    "detectedChartCount": 1,
+    "targetApplication": "portable",
+    "sourceChartOwnersExplicitlyDeclared": true,
+    "validatorRan": true,
+    "passed": true
+  },
+  "nativeQuantitativeCharts": {
+    "report": {
+      "claim_boundary": "OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.",
+      "expected_quantitative_chart_slides": [
+        17
+      ],
+      "failed_slide_count": 0,
+      "failed_slides": [],
+      "formal_human_reviewed": false,
+      "native_application_open_verified": false,
+      "package_sha256": "1d8258341c33d219bc51bc4c8325590606c4575cf5e5c3693f76df5cfd6a2771",
+      "passed": true,
+      "results": [
+        {
+          "approved_source_figure_exception": false,
+          "charts": [
+            {
+              "cache_reference_ranges_verified": true,
+              "embedded_workbook_count": 1,
+              "embedded_workbook_sheet_count": 1,
+              "native_chart_types": [
+                "barChart"
+              ],
+              "numeric_cache_point_count": 2,
+              "series_formula_count": 2,
+              "workbook_numeric_cell_count": 2
+            }
+          ],
+          "failure_codes": [],
+          "native_chart_count": 1,
+          "raster_picture_count": 0,
+          "required_native_chart_count": 1,
+          "slide_number": 17,
+          "status": "passed"
+        }
+      ],
+      "schema_version": "owner-private.quantitative-chart-native-gate.v1",
+      "slide_count": 24,
+      "source_attachments_accessed": false,
+      "validated_slide_count": 1
+    },
+    "exitCode": 0,
+    "validatedSlideCount": 1,
+    "requiredOwnerSlides": [
+      17
+    ],
+    "approvedSourceFigureExceptionSlides": []
+  },
+  "chartDataPackaging": {
+    "conversion": "chart_data_snapshot",
+    "converted_chart_count": 1,
+    "converted_charts": [
+      {
+        "chart_part": "ppt/slides/charts/chart1.xml",
+        "owner_slide": 17,
+        "point_count": 2,
+        "series_count": 1,
+        "source_note": "progress/E.22/tests/benchmark-20261201T231510Z/receipt.json. Median total wall time in seconds, rounded to three decimals, from three actual paired Node contract workloads on one host. Same 43 unique cases in both workloads. No Oracle/hosted speedup inferred.",
+        "workbook_part": "ppt/embeddings/chart-data-snapshot-001.xlsx"
+      }
+    ],
+    "detected_chart_owner_slides": [
+      17
+    ],
+    "experimental": true,
+    "input_sha256": "482fc3e517db0793a7c36da0ad5b176535cc571d4e1b15b4086f1833fa3c15d3",
+    "new_formulas_describe_snapshot_only": true,
+    "output_bytes": 989766,
+    "output_sha256": "1d8258341c33d219bc51bc4c8325590606c4575cf5e5c3693f76df5cfd6a2771",
+    "portable_chart_validation_passed": true,
+    "portable_validated_owner_slides": [
+      17
+    ],
+    "preserved_existing_workbook_chart_count": 0,
+    "preserved_existing_workbook_charts": [],
+    "schema_version": "experimental.literal-chart-workbook-snapshot.v1",
+    "source_formula_required_slides": [],
+    "source_formulas_preserved": false,
+    "source_workbook_preserved": false,
+    "source_workbook_required_slides": []
+  }
+}

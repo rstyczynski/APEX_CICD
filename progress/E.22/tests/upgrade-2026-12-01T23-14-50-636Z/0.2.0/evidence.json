@@ -1,0 +1,1009 @@
+{
+  "origin": null,
+  "runner": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "lib/version.cjs",
+      "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "90d04c95ccde7b29ad23c23393170cbd9c66b3c6449cd4360fb686b66fbefda9"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bd9d4fb866aa59b9edbc37d6d72293db543e6a906fea9b202a6f375dfca8bb17"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e1562061bf4484d459125fe6dbc85ed957b39971c40455dfcd72b4c9565301d5"
+    }
+  ],
+  "runnerAfter": [
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "lib/version.cjs",
+      "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+    },
+    {
+      "path": "bin/apxTest",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "90d04c95ccde7b29ad23c23393170cbd9c66b3c6449cd4360fb686b66fbefda9"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bd9d4fb866aa59b9edbc37d6d72293db543e6a906fea9b202a6f375dfca8bb17"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e1562061bf4484d459125fe6dbc85ed957b39971c40455dfcd72b4c9565301d5"
+    }
+  ],
+  "format": 1,
+  "runId": "70f7f20f-f7c4-4069-9104-3a5e2215ff33",
+  "started": "2026-12-01T23:14:51.904Z",
+  "finished": "2026-12-01T23:14:58.978Z",
+  "policy": {
+    "revision": "b9aa266eb008a998a0cbf04a901552136d969368",
+    "sha256": "e9aeaa8fa19e88072b96c6c7ad605c5c23c77baafdedcc73d86aa0c375ae3d5f"
+  },
+  "selection": {
+    "candidate": "b9aa266eb008a998a0cbf04a901552136d969368",
+    "base": "b9aa266eb008a998a0cbf04a901552136d969368",
+    "mergeBase": "b9aa266eb008a998a0cbf04a901552136d969368",
+    "changed": [],
+    "suites": [
+      "e5",
+      "e6"
+    ],
+    "explicit": null,
+    "partial": false,
+    "all": true,
+    "inputs": [
+      {
+        "path": ".github/workflows/attest-probe.yml",
+        "mode": "100644",
+        "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+      },
+      {
+        "path": ".github/workflows/contracts.yml",
+        "mode": "100644",
+        "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+      },
+      {
+        "path": ".github/workflows/native.yml",
+        "mode": "100644",
+        "sha256": "fb6931f7c19fc4a8c933d07bb63c00f5153f191a21a9f8cb6a8353da6bc872d1"
+      },
+      {
+        "path": ".github/workflows/testing.yml",
+        "mode": "100644",
+        "sha256": "32f50322d500dca6c07af565bc86123ec644a87a9406e683f011364e2e6b8c58"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+      },
+      {
+        "path": ".testignore",
+        "mode": "100644",
+        "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+      },
+      {
+        "path": "action/action.yml",
+        "mode": "100644",
+        "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+      },
+      {
+        "path": "action/index.cjs",
+        "mode": "100644",
+        "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+      },
+      {
+        "path": "bin/apxTest",
+        "mode": "100755",
+        "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+      },
+      {
+        "path": "bin/apxTest.cjs",
+        "mode": "100755",
+        "sha256": "0c18c49769629b35e29caaa685d6265bbabfe2ac22a3b88d52c662d2d5242fda"
+      },
+      {
+        "path": "fixtures/e5/api.sql",
+        "mode": "100644",
+        "sha256": "d912866d72415bd52e26a3cae322f4ce6352e8d24964b0fb062b6fdbf27cddc1"
+      },
+      {
+        "path": "fixtures/e5/preservation-tests.sql",
+        "mode": "100644",
+        "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+      },
+      {
+        "path": "fixtures/e5/schema.sql",
+        "mode": "100644",
+        "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+      },
+      {
+        "path": "fixtures/e5/tests.sql",
+        "mode": "100644",
+        "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+      },
+      {
+        "path": "fixtures/e6/api.sql",
+        "mode": "100644",
+        "sha256": "553a86e7b533c439612a30d229b9cb7d2e3a6dafca8d1832aeb2f3590206edae"
+      },
+      {
+        "path": "fixtures/e6/contract.sql",
+        "mode": "100644",
+        "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+      },
+      {
+        "path": "fixtures/e6/fault.sql",
+        "mode": "100644",
+        "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+      },
+      {
+        "path": "fixtures/e6/schema.sql",
+        "mode": "100644",
+        "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+      },
+      {
+        "path": "fixtures/e6/test-support.sql",
+        "mode": "100644",
+        "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+      },
+      {
+        "path": "fixtures/e6/tests.sql",
+        "mode": "100644",
+        "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+      },
+      {
+        "path": "lib/auth.cjs",
+        "mode": "100644",
+        "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+      },
+      {
+        "path": "lib/core.cjs",
+        "mode": "100644",
+        "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+      },
+      {
+        "path": "lib/definitions.cjs",
+        "mode": "100644",
+        "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+      },
+      {
+        "path": "lib/oracle.cjs",
+        "mode": "100644",
+        "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+      },
+      {
+        "path": "lib/prepared.cjs",
+        "mode": "100644",
+        "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+      },
+      {
+        "path": "lib/version.cjs",
+        "mode": "100644",
+        "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "sha256": "f6f00d7d55078080242266d0dfe7c166b04648df8b74d3cc134a96209d7f952e"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "sha256": "0ebf96474659e430a46189302c75894a79647e7f3fe0c4d1a96a5fde8725a90d"
+      },
+      {
+        "path": "platform/application.sql",
+        "mode": "100644",
+        "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+      },
+      {
+        "path": "platform/bind.cjs",
+        "mode": "100644",
+        "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+      },
+      {
+        "path": "platform/native.cjs",
+        "mode": "100644",
+        "sha256": "73f6e5617ed85520921c5952efe433ea5bf3f9faa3cfeb3dd6472af979679870"
+      },
+      {
+        "path": "platform/prepare.cjs",
+        "mode": "100644",
+        "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+      },
+      {
+        "path": "platform/sql.sh",
+        "mode": "100644",
+        "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+      },
+      {
+        "path": "policy/apxtest.json",
+        "mode": "100644",
+        "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+      },
+      {
+        "path": "test/core.test.cjs",
+        "mode": "100644",
+        "sha256": "90640ee25e2bc19dffcca2f47a895362881cc4525ee235528ff28a6e7a245dfd"
+      },
+      {
+        "path": "test/definitions-real.cjs",
+        "mode": "100644",
+        "sha256": "dab3420ae9b6beb266f8c38eb70434707c0ba1d5ed21caf8560b8f0adbb871ae"
+      },
+      {
+        "path": "test/definitions.test.cjs",
+        "mode": "100644",
+        "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+      },
+      {
+        "path": "test/real.cjs",
+        "mode": "100644",
+        "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+      },
+      {
+        "path": "test/version.test.cjs",
+        "mode": "100644",
+        "sha256": "82614b9b6969de371f7cdcf06865f65c46de79135b17146851004a7baab58f8e"
+      },
+      {
+        "path": "toolchain.json",
+        "mode": "100644",
+        "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+      }
+    ],
+    "dirty": [],
+    "note": "Configured mappings do not prove assertion adequacy. Explain does not query installed tests."
+  },
+  "inputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "fb6931f7c19fc4a8c933d07bb63c00f5153f191a21a9f8cb6a8353da6bc872d1"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "32f50322d500dca6c07af565bc86123ec644a87a9406e683f011364e2e6b8c58"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "0c18c49769629b35e29caaa685d6265bbabfe2ac22a3b88d52c662d2d5242fda"
+    },
+    {
+      "path": "fixtures/e5/api.sql",
+      "mode": "100644",
+      "sha256": "d912866d72415bd52e26a3cae322f4ce6352e8d24964b0fb062b6fdbf27cddc1"
+    },
+    {
+      "path": "fixtures/e5/preservation-tests.sql",
+      "mode": "100644",
+      "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+    },
+    {
+      "path": "fixtures/e5/schema.sql",
+      "mode": "100644",
+      "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+    },
+    {
+      "path": "fixtures/e5/tests.sql",
+      "mode": "100644",
+      "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+    },
+    {
+      "path": "fixtures/e6/api.sql",
+      "mode": "100644",
+      "sha256": "553a86e7b533c439612a30d229b9cb7d2e3a6dafca8d1832aeb2f3590206edae"
+    },
+    {
+      "path": "fixtures/e6/contract.sql",
+      "mode": "100644",
+      "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+    },
+    {
+      "path": "fixtures/e6/fault.sql",
+      "mode": "100644",
+      "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+    },
+    {
+      "path": "fixtures/e6/schema.sql",
+      "mode": "100644",
+      "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+    },
+    {
+      "path": "fixtures/e6/test-support.sql",
+      "mode": "100644",
+      "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+    },
+    {
+      "path": "fixtures/e6/tests.sql",
+      "mode": "100644",
+      "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "lib/version.cjs",
+      "mode": "100644",
+      "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "f6f00d7d55078080242266d0dfe7c166b04648df8b74d3cc134a96209d7f952e"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "0ebf96474659e430a46189302c75894a79647e7f3fe0c4d1a96a5fde8725a90d"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "73f6e5617ed85520921c5952efe433ea5bf3f9faa3cfeb3dd6472af979679870"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "90640ee25e2bc19dffcca2f47a895362881cc4525ee235528ff28a6e7a245dfd"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "dab3420ae9b6beb266f8c38eb70434707c0ba1d5ed21caf8560b8f0adbb871ae"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "test/version.test.cjs",
+      "mode": "100644",
+      "sha256": "82614b9b6969de371f7cdcf06865f65c46de79135b17146851004a7baab58f8e"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "afterInputs": [
+    {
+      "path": ".github/workflows/attest-probe.yml",
+      "mode": "100644",
+      "sha256": "30a24fa1dff12d20dc1462eba4dbea5fcb78820d0149d318cba6ed77b86185da"
+    },
+    {
+      "path": ".github/workflows/contracts.yml",
+      "mode": "100644",
+      "sha256": "a4e21cb863d757100cf9433d992f4ae864add18aa92db709bda7114d99100094"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "mode": "100644",
+      "sha256": "fb6931f7c19fc4a8c933d07bb63c00f5153f191a21a9f8cb6a8353da6bc872d1"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "mode": "100644",
+      "sha256": "32f50322d500dca6c07af565bc86123ec644a87a9406e683f011364e2e6b8c58"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "a7073890205b5038f18b43d7e71b39555bad43c66a7aa18f66fc382e0341b26c"
+    },
+    {
+      "path": ".testignore",
+      "mode": "100644",
+      "sha256": "49a29b20e706afb5666f721a021cd1780b7d7951dbd2e6bca703cff5a84e98f5"
+    },
+    {
+      "path": "action/action.yml",
+      "mode": "100644",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "mode": "100644",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "bin/apxTest",
+      "mode": "100755",
+      "sha256": "5345bd3909fb4e48da5f98a4040c0451b9bab4cc6aa4ffbd2cc9054736abd3ec"
+    },
+    {
+      "path": "bin/apxTest.cjs",
+      "mode": "100755",
+      "sha256": "0c18c49769629b35e29caaa685d6265bbabfe2ac22a3b88d52c662d2d5242fda"
+    },
+    {
+      "path": "fixtures/e5/api.sql",
+      "mode": "100644",
+      "sha256": "d912866d72415bd52e26a3cae322f4ce6352e8d24964b0fb062b6fdbf27cddc1"
+    },
+    {
+      "path": "fixtures/e5/preservation-tests.sql",
+      "mode": "100644",
+      "sha256": "c5f381523d33cc00fc650c1493fc483edee5b64a4bc1fa41f085731bf715217c"
+    },
+    {
+      "path": "fixtures/e5/schema.sql",
+      "mode": "100644",
+      "sha256": "a1fbc7e3588685444a682ee7797f450d317fc6394d2333dfe717bb0fc38f8ab4"
+    },
+    {
+      "path": "fixtures/e5/tests.sql",
+      "mode": "100644",
+      "sha256": "0f703424ac458c28f4d73ff020644a10f6d9a771387f15e7457d58e98531227e"
+    },
+    {
+      "path": "fixtures/e6/api.sql",
+      "mode": "100644",
+      "sha256": "553a86e7b533c439612a30d229b9cb7d2e3a6dafca8d1832aeb2f3590206edae"
+    },
+    {
+      "path": "fixtures/e6/contract.sql",
+      "mode": "100644",
+      "sha256": "b3c6975735efdbae645bda8de4e6b216c9e108819a3cb464276cca2bb554d158"
+    },
+    {
+      "path": "fixtures/e6/fault.sql",
+      "mode": "100644",
+      "sha256": "4d3d4d841238f7086a0d0094e86ba452d6be0d7bfa80f324a8e43e6dcf9a58ea"
+    },
+    {
+      "path": "fixtures/e6/schema.sql",
+      "mode": "100644",
+      "sha256": "a32dcbd421271fe0583698bb1654ff3fcdb1b1307a197956a843d62de5516c65"
+    },
+    {
+      "path": "fixtures/e6/test-support.sql",
+      "mode": "100644",
+      "sha256": "74e975a6de44b6b04d48237f199aec5dbaef0c5a1c307c37e29417f403dd69d1"
+    },
+    {
+      "path": "fixtures/e6/tests.sql",
+      "mode": "100644",
+      "sha256": "27b9a89576fae13aa013a8e0e1724f023a7018f7b28fe300bf4717e4cebfb7af"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "mode": "100644",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/core.cjs",
+      "mode": "100644",
+      "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "mode": "100644",
+      "sha256": "60aca16410f70ef2df72bdf610fa42196456036627f6a676aa388459021d125a"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "mode": "100644",
+      "sha256": "aa49b3cb658fc5e5f8e744a4796894ce06c64cde0442675a871dceef341629d7"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "mode": "100644",
+      "sha256": "33e3624214078fcd66946978ed47277075afaf3337fa63cefa2f8e0c1af81a4b"
+    },
+    {
+      "path": "lib/version.cjs",
+      "mode": "100644",
+      "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "sha256": "f6f00d7d55078080242266d0dfe7c166b04648df8b74d3cc134a96209d7f952e"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha256": "0ebf96474659e430a46189302c75894a79647e7f3fe0c4d1a96a5fde8725a90d"
+    },
+    {
+      "path": "platform/application.sql",
+      "mode": "100644",
+      "sha256": "74bcc18dcefc2b1a7c2f6183886c013b553f5b2a1107be8902dedbe5fd3a081b"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "mode": "100644",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "platform/native.cjs",
+      "mode": "100644",
+      "sha256": "73f6e5617ed85520921c5952efe433ea5bf3f9faa3cfeb3dd6472af979679870"
+    },
+    {
+      "path": "platform/prepare.cjs",
+      "mode": "100644",
+      "sha256": "63ddf49f16a02a835832015dc4ac7d99cd4069277b7a8502147864af97ce6250"
+    },
+    {
+      "path": "platform/sql.sh",
+      "mode": "100644",
+      "sha256": "9d10701d26ff742b5a0d89f110dec793af940e981986f4903ca3d7f2089c9618"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "mode": "100644",
+      "sha256": "46bd4119fd7142853e8005163069084391ded4c99ce871a0a60ba0cbf96bd510"
+    },
+    {
+      "path": "test/core.test.cjs",
+      "mode": "100644",
+      "sha256": "90640ee25e2bc19dffcca2f47a895362881cc4525ee235528ff28a6e7a245dfd"
+    },
+    {
+      "path": "test/definitions-real.cjs",
+      "mode": "100644",
+      "sha256": "dab3420ae9b6beb266f8c38eb70434707c0ba1d5ed21caf8560b8f0adbb871ae"
+    },
+    {
+      "path": "test/definitions.test.cjs",
+      "mode": "100644",
+      "sha256": "5d9ab71ba70e4f3fdd72ccfa9ca752e94cee02e1d391d4913d1b96ee5573e9eb"
+    },
+    {
+      "path": "test/real.cjs",
+      "mode": "100644",
+      "sha256": "8b8274d18d69ae41d8afb29a8d6b74334e7f5b3bd2246171cb53ef5334458d1c"
+    },
+    {
+      "path": "test/version.test.cjs",
+      "mode": "100644",
+      "sha256": "82614b9b6969de371f7cdcf06865f65c46de79135b17146851004a7baab58f8e"
+    },
+    {
+      "path": "toolchain.json",
+      "mode": "100644",
+      "sha256": "0d3c82e7ee7f61884fc70315b00866e7b5f9b90fca7a4bb11093916e7fb0fa94"
+    }
+  ],
+  "freshness": true,
+  "results": {
+    "e5": {
+      "report": "e5-junit.xml",
+      "sha256": "15203a7cf1129c2d5a9d980e1897dc7dcabc02d7a10bf02dbdbdc55a144df9e2",
+      "discovered": [
+        {
+          "id": "e21_4c07c798bce5.test_entry_preservation.preserves_sentinel",
+          "logical": "e5_test.test_entry_preservation.preserves_sentinel",
+          "path": "e5.entries.test_entry_preservation.preserves_sentinel",
+          "reportId": "e5.entries.test_entry_preservation.Sentinel remains after blank rejection",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce5.test_hello_entry_api.accepts_limit",
+          "logical": "e5_test.test_hello_entry_api.accepts_limit",
+          "path": "e5.entries.test_hello_entry_api.accepts_limit",
+          "reportId": "e5.entries.test_hello_entry_api.Accepts exactly one hundred characters",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce5.test_hello_entry_api.rejects_active",
+          "logical": "e5_test.test_hello_entry_api.rejects_active",
+          "path": "e5.entries.test_hello_entry_api.rejects_active",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects invalid active flag without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce5.test_hello_entry_api.rejects_blank",
+          "logical": "e5_test.test_hello_entry_api.rejects_blank",
+          "path": "e5.entries.test_hello_entry_api.rejects_blank",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects blank input without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce5.test_hello_entry_api.rejects_long",
+          "logical": "e5_test.test_hello_entry_api.rejects_long",
+          "path": "e5.entries.test_hello_entry_api.rejects_long",
+          "reportId": "e5.entries.test_hello_entry_api.Rejects one hundred and one characters without writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce5.test_hello_entry_api.trims_text",
+          "logical": "e5_test.test_hello_entry_api.trims_text",
+          "path": "e5.entries.test_hello_entry_api.trims_text",
+          "reportId": "e5.entries.test_hello_entry_api.Trims valid text",
+          "disabled": false
+        }
+      ],
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "executed": [
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Trims valid text",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects blank input without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Accepts exactly one hundred characters",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects one hundred and one characters without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_hello_entry_api",
+          "name": "Rejects invalid active flag without writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e5.entries.test_entry_preservation",
+          "name": "Sentinel remains after blank rejection",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        }
+      ],
+      "selector": "E21_4C07C798BCE5:e5.entries",
+      "sourceMethod": "Fresh isolated install from committed candidate fixture files; before/after Oracle DBMS_METADATA logical DDL and dependent grants digest",
+      "definitionBefore": "13546bc9e8e6107ebbb3dd34d92066ffb8ce00c036dcad5ce6b3d10fe9a34223",
+      "definitionAfter": "13546bc9e8e6107ebbb3dd34d92066ffb8ce00c036dcad5ce6b3d10fe9a34223"
+    },
+    "e6": {
+      "report": "e6-junit.xml",
+      "sha256": "1524f2c62f483e3d60ec02274e772865d0db01b599df10294b02a6bd1cb4f82e",
+      "discovered": [
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.creates_pair",
+          "logical": "e6_test.test_secure_greetings.creates_pair",
+          "path": "e6.requests.test_secure_greetings.creates_pair",
+          "reportId": "e6.requests.test_secure_greetings.Creates one expected request and audit pair",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.denied",
+          "logical": "e6_test.test_secure_greetings.denied",
+          "path": "e6.requests.test_secure_greetings.denied",
+          "reportId": "e6.requests.test_secure_greetings.Denied country makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.duplicate_request",
+          "logical": "e6_test.test_secure_greetings.duplicate_request",
+          "path": "e6.requests.test_secure_greetings.duplicate_request",
+          "reportId": "e6.requests.test_secure_greetings.Duplicate preserves original rows",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.invalid_input",
+          "logical": "e6_test.test_secure_greetings.invalid_input",
+          "path": "e6.requests.test_secure_greetings.invalid_input",
+          "reportId": "e6.requests.test_secure_greetings.Invalid input makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.mismatch",
+          "logical": "e6_test.test_secure_greetings.mismatch",
+          "path": "e6.requests.test_secure_greetings.mismatch",
+          "reportId": "e6.requests.test_secure_greetings.Mismatched country makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.missing_context",
+          "logical": "e6_test.test_secure_greetings.missing_context",
+          "path": "e6.requests.test_secure_greetings.missing_context",
+          "reportId": "e6.requests.test_secure_greetings.Missing APEX context makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_greetings.wrong_application",
+          "logical": "e6_test.test_secure_greetings.wrong_application",
+          "path": "e6.requests.test_secure_greetings.wrong_application",
+          "reportId": "e6.requests.test_secure_greetings.Wrong application context makes no writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_transactions.caller_rollback",
+          "logical": "e6_test.test_secure_transactions.caller_rollback",
+          "path": "e6.requests.test_secure_transactions.caller_rollback",
+          "reportId": "e6.requests.test_secure_transactions.Caller rollback removes successful writes",
+          "disabled": false
+        },
+        {
+          "id": "e21_4c07c798bce6.test_secure_transactions.second_write_failure",
+          "logical": "e6_test.test_secure_transactions.second_write_failure",
+          "path": "e6.requests.test_secure_transactions.second_write_failure",
+          "reportId": "e6.requests.test_secure_transactions.Second write failure preserves earlier caller work",
+          "disabled": false
+        }
+      ],
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "executed": [
+        {
+          "class": "e6.requests.test_secure_transactions",
+          "name": "Second write failure preserves earlier caller work",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_transactions",
+          "name": "Caller rollback removes successful writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Creates one expected request and audit pair",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Invalid input makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Missing APEX context makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Wrong application context makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Mismatched country makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Denied country makes no writes",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        },
+        {
+          "class": "e6.requests.test_secure_greetings",
+          "name": "Duplicate preserves original rows",
+          "failed": false,
+          "error": false,
+          "disabled": false
+        }
+      ],
+      "selector": "E21_4C07C798BCE6:e6.requests",
+      "sourceMethod": "Fresh isolated install from committed candidate fixture files; before/after Oracle DBMS_METADATA logical DDL and dependent grants digest",
+      "definitionBefore": "0e5ab7b15e85d8c89ca293b5a2ac9d9f58d47764145b6f38dfbb63d5f7b75ff6",
+      "definitionAfter": "0e5ab7b15e85d8c89ca293b5a2ac9d9f58d47764145b6f38dfbb63d5f7b75ff6"
+    }
+  },
+  "cleanup": true,
+  "databaseMatch": true,
+  "exitStatus": 0,
+  "environment": {
+    "connect": "127.0.0.1:1521/FREEPDB1",
+    "pdb": "FREEPDB1",
+    "application": 812103,
+    "schemas": [
+      "E21_4C07C798BCE5",
+      "E21_4C07C798BCE6"
+    ]
+  },
+  "tools": {
+    "node": "v26.4.0",
+    "oracledb": "6.10.0",
+    "utPLSQL": "v.3.2.3.4508",
+    "oracle": "23.26.3.0.0",
+    "apex": "24.2.0",
+    "apxTest": "0.2.0"
+  },
+  "apxTest": {
+    "name": "apxtest",
+    "version": "0.2.0",
+    "manifestSha256": "bd9d4fb866aa59b9edbc37d6d72293db543e6a906fea9b202a6f375dfca8bb17"
+  },
+  "artifacts": {
+    "execution.log": "c8743ceb02b15f8d299d7adf653fde8ccf381282dcbe63682e7439591d8ac8c7"
+  }
+}

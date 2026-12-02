@@ -1,0 +1,18 @@
+[
+  {
+    "case": "hidden-committed-source",
+    "seconds": 1.0806513339630328,
+    "exit": 1,
+    "adminStarted": false,
+    "evidenceCreated": false,
+    "diagnostic": "REJECT: Commit relevant staged/unstaged/untracked inputs first: fixtures/e5/api.sql\nRerun after correcting inputs: apxTest run --all --out <external-output-directory>\n"
+  },
+  {
+    "case": "candidate-self-authorized-policy",
+    "seconds": 0.12002558400854468,
+    "exit": 1,
+    "adminStarted": false,
+    "evidenceCreated": false,
+    "diagnostic": "REJECT: Policy change requires independent approval: .testignore\nRerun after correcting inputs: apxTest run --all --out <external-output-directory>\n"
+  }
+]

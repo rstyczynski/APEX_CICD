@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: valid synthetic feedback; README-only commit preserves scoped identity
+ok 1 - valid synthetic feedback; README-only commit preserves scoped identity
+  ---
+  duration_ms: 1207.602292
+  type: 'test'
+  ...
+# Subtest: reject scoped modified
+ok 2 - reject scoped modified
+  ---
+  duration_ms: 756.919959
+  type: 'test'
+  ...
+# Subtest: reject scoped staged
+ok 3 - reject scoped staged
+  ---
+  duration_ms: 772.945375
+  type: 'test'
+  ...
+# Subtest: reject scoped new
+ok 4 - reject scoped new
+  ---
+  duration_ms: 744.484917
+  type: 'test'
+  ...
+# Subtest: reject scoped deleted
+ok 5 - reject scoped deleted
+  ---
+  duration_ms: 732.004959
+  type: 'test'
+  ...
+# Subtest: reject scoped renamed
+ok 6 - reject scoped renamed
+  ---
+  duration_ms: 773.604292
+  type: 'test'
+  ...
+# Subtest: reject scoped mode
+ok 7 - reject scoped mode
+  ---
+  duration_ms: 761.130667
+  type: 'test'
+  ...
+# Subtest: refuse report
+ok 8 - refuse report
+  ---
+  duration_ms: 745.124292
+  type: 'test'
+  ...
+# Subtest: refuse partial
+ok 9 - refuse partial
+  ---
+  duration_ms: 762.236416
+  type: 'test'
+  ...
+# Subtest: refuse missing
+ok 10 - refuse missing
+  ---
+  duration_ms: 768.101833
+  type: 'test'
+  ...
+# Subtest: refuse disabled
+ok 11 - refuse disabled
+  ---
+  duration_ms: 734.127708
+  type: 'test'
+  ...
+# Subtest: refuse failed
+ok 12 - refuse failed
+  ---
+  duration_ms: 722.376041
+  type: 'test'
+  ...
+# Subtest: refuse cleanup
+ok 13 - refuse cleanup
+  ---
+  duration_ms: 750.189542
+  type: 'test'
+  ...
+# Subtest: refuse dbmatch
+ok 14 - refuse dbmatch
+  ---
+  duration_ms: 746.450291
+  type: 'test'
+  ...
+# Subtest: refuse freshness
+ok 15 - refuse freshness
+  ---
+  duration_ms: 756.460375
+  type: 'test'
+  ...
+# Subtest: refuse reduced
+ok 16 - refuse reduced
+  ---
+  duration_ms: 772.121125
+  type: 'test'
+  ...
+# Subtest: refuse cancelled
+ok 17 - refuse cancelled
+  ---
+  duration_ms: 761.08675
+  type: 'test'
+  ...
+# Subtest: native XML outcomes and zero inventory
+ok 18 - native XML outcomes and zero inventory
+  ---
+  duration_ms: 0.445083
+  type: 'test'
+  ...
+# Subtest: deterministic mergebase selection deduplicates and reports exclusions
+ok 19 - deterministic mergebase selection deduplicates and reports exclusions
+  ---
+  duration_ms: 1184.528792
+  type: 'test'
+  ...
+# Subtest: unmapped refuses and candidate policy cannot authorize itself
+ok 20 - unmapped refuses and candidate policy cannot authorize itself
+  ---
+  duration_ms: 814.112875
+  type: 'test'
+  ...
+# Subtest: Git-ignore conflict with dependency refuses
+ok 21 - Git-ignore conflict with dependency refuses
+  ---
+  duration_ms: 859.041333
+  type: 'test'
+  ...
+# Subtest: same CLI and action decision with mocked provider: valid
+ok 22 - same CLI and action decision with mocked provider: valid
+  ---
+  duration_ms: 1569.053667
+  type: 'test'
+  ...
+# Subtest: same CLI and action decision with mocked provider: stale
+ok 23 - same CLI and action decision with mocked provider: stale
+  ---
+  duration_ms: 1556.480584
+  type: 'test'
+  ...
+# Subtest: same CLI and action decision with mocked provider: tampered
+ok 24 - same CLI and action decision with mocked provider: tampered
+  ---
+  duration_ms: 1568.536125
+  type: 'test'
+  ...
+# Subtest: same CLI and action decision with mocked provider: incomplete
+ok 25 - same CLI and action decision with mocked provider: incomplete
+  ---
+  duration_ms: 1581.10925
+  type: 'test'
+  ...
+# Subtest: same CLI and action decision with mocked provider: unauthorized
+ok 26 - same CLI and action decision with mocked provider: unauthorized
+  ---
+  duration_ms: 1603.0655
+  type: 'test'
+  ...
+# Subtest: renames report deletion and addition under immutable baseline
+ok 27 - renames report deletion and addition under immutable baseline
+  ---
+  duration_ms: 860.455833
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --assume-unchanged content
+ok 28 - direct committed comparison catches --assume-unchanged content
+  ---
+  duration_ms: 1780.868459
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --assume-unchanged mode
+ok 29 - direct committed comparison catches --assume-unchanged mode
+  ---
+  duration_ms: 1728.696042
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --assume-unchanged deletion
+ok 30 - direct committed comparison catches --assume-unchanged deletion
+  ---
+  duration_ms: 1695.456208
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --skip-worktree content
+ok 31 - direct committed comparison catches --skip-worktree content
+  ---
+  duration_ms: 1760.948
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --skip-worktree mode
+ok 32 - direct committed comparison catches --skip-worktree mode
+  ---
+  duration_ms: 1655.144625
+  type: 'test'
+  ...
+# Subtest: direct committed comparison catches --skip-worktree deletion
+ok 33 - direct committed comparison catches --skip-worktree deletion
+  ---
+  duration_ms: 1730.573542
+  type: 'test'
+  ...
+# Subtest: index-only change is rejected even after worktree restored
+ok 34 - index-only change is rejected even after worktree restored
+  ---
+  duration_ms: 1081.86775
+  type: 'test'
+  ...
+# Subtest: recorded evidence must match its original committed inputs
+ok 35 - recorded evidence must match its original committed inputs
+  ---
+  duration_ms: 749.7355
+  type: 'test'
+  ...
+# Subtest: new scoped broken symlink participates in run, verify and action membership
+ok 36 - new scoped broken symlink participates in run, verify and action membership
+  ---
+  duration_ms: 1802.58475
+  type: 'test'
+  ...
+# Subtest: committed scoped file symlinks are refused rather than trusting unbound target bytes
+ok 37 - committed scoped file symlinks are refused rather than trusting unbound target bytes
+  ---
+  duration_ms: 1340.442334
+  type: 'test'
+  ...
+# Subtest: scope directory boundary includes and refuses a committed directory symlink
+ok 38 - scope directory boundary includes and refuses a committed directory symlink
+  ---
+  duration_ms: 1352.583084
+  type: 'test'
+  ...
+# Subtest: native complete DDL and dependent grants affect definition identity
+ok 39 - native complete DDL and dependent grants affect definition identity
+  ---
+  duration_ms: 1.326791
+  type: 'test'
+  ...
+# Subtest: unsupported production object refuses instead of disappearing
+ok 40 - unsupported production object refuses instead of disappearing
+  ---
+  duration_ms: 0.277417
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41635.987125

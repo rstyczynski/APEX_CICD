@@ -1,0 +1,22 @@
+Command: bash tests/run.sh --unit --new-only progress/E.22/new_tests.manifest
+RUN unit:test_apxtest.sh:test_apxtest_version_contract
+✔ executing module identity ignores environment, cwd and candidate package (2.540667ms)
+✔ version, manifest and recorded runner must agree; absent and forged metadata refused (2.52075ms)
+✔ invalid module identity and package-lock mismatch fail closed in an isolated tool copy (8.841667ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.093333
+PASS test_apxtest_version_contract
+RUN unit:test_validation.sh:test_validation_preflight
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.427s
+
+OK
+PASS test_validation_preflight
+Tests: 2; failed: 0

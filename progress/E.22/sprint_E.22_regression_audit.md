@@ -10,7 +10,7 @@ PBI-051/053 runtime readiness and NFR-5; E.12 isolation. Dependencies/prerequisi
 
 ### greeting
 
-PBI-051 composition/history. Dependencies/prerequisites: prepared dedicated Oracle lab-dev-c, SQLcl25.3. Cost class: seconds/native. Disposition: Unchanged legacy application assertions; exclude.
+PBI-051 composition/history. Dependencies/prerequisites: prepared dedicated Oracle lab-dev-c, SQLcl 25.3. Cost class: seconds/native. Disposition: Unchanged legacy application assertions; exclude.
 
 ### pipeline
 
@@ -80,7 +80,7 @@ PBI-089/090 committed identity, selection, inventory, trust, DDL, cleanup. Depen
 
 The aggregate registers 72 checks. Multiple component manifests reference the same check; those are alternate selection views, not redundant executions by themselves. Do not remove those memberships. The actual redundancy targeted here is repeating the same full current contract suite in new-code and regression phases. The three-pair benchmark will compare the repeated baseline against disjoint new/existing partitions with the same unique test IDs. It measures actual process startup/test time, not an assumed historical integration speedup.
 
-tests/run.sh currently reads and executes a manifest line by line. Invalid later records can be found after earlier test/fixture side effects. Integration selecting development/release/controls enters legacy_regression.py before whole-manifest validation. That wrapper already batches one isolated setup for its selected cases: no claim is made that it presently sets up once per case. Its ownership lock, qualified25.3 build check, temporary private credentials, cleanup and before/after source hashes remain required and unchanged. A whole-manifest preflight is the narrow gap; no new fixture cache is justified.
+tests/run.sh currently reads and executes a manifest line by line. Invalid later records can be found after earlier test/fixture side effects. Integration selecting development/release/controls enters legacy_regression.py before whole-manifest validation. That wrapper already batches one isolated setup for its selected cases: no claim is made that it presently sets up once per case. Its ownership lock, qualified 25.3 build check, temporary private credentials, cleanup and before/after source hashes remain required and unchanged. A whole-manifest preflight is the narrow gap; no new fixture cache is justified.
 
 Shared dependencies: test-runner grammar/dispatch affect all test entry points; validate every manifest plus runner edge/fake-fixture forwarding contracts. apxTest core/CLI/evidence affect current E.5/E.6 selection, action verification and prepared/native runs: retain all current source/trust/definition contracts, actual direct Oracle matrix and fresh packaged qualification. Historical Python controllers, Foundation bridges, host provisioning and capacity algorithms are unchanged; their full live suites are not acceptance requirements for this bounded change. Re-reading immutable successful runs from E.15–E.20 would not establish new E.22 behavior. Unknown future shared dependency changes require revisiting this disposition.
 
@@ -89,3 +89,51 @@ Costs above are qualitative estimates from source operations and prior [E.21 act
 ## Evidence and environment reuse
 
 No prior result becomes evidence for a new candidate. Reuse verified dependencies/downloads and unchanged native framework installation only. Fresh random isolated schema names and cleanup/source stability checks apply to every Oracle run. Full historical aggregate remains available through the unscoped runner; no accepted historical criterion is rewritten or deleted. New policy requires a deliberate audit each sprint rather than a blanket exemption.
+
+## Optional and legacy registry refinement
+
+The initial inventory already retained every entry and source digest. These annotations refine optional manifest groups without changing their original identities.
+
+### apex_identity
+
+PBI-051/053 APEX import identity and unchanged-target refusal. Prerequisites: real disposable Oracle/APEX, qualified SQLcl, native export. Cost class: minutes. Disposition: No identity/import helper change; current packaged qualification covers affected tool emitter only.
+
+### controls
+
+PBI-051 compatibility/drift rejection. Prerequisites: owned legacy Oracle fixture, native SQLcl 25.3 and synthetic release archives. Cost class: minutes. Disposition: Unchanged legacy controller; full replay remains available.
+
+### development
+
+PBI-051 single-author ownership and assembly. Prerequisites: owned legacy Oracle/APEX/ORDS fixture, private ephemeral inputs. Cost class: minutes plus fixture preparation. Disposition: Unchanged application/controller; no claimed fixture reuse.
+
+### release
+
+PBI-051/053 complete release, additive upgrade and patch. Prerequisites: owned Oracle/APEX/ORDS fixture, qualified 25.3 legacy Git state. Cost class: minutes plus fixture preparation. Disposition: Unchanged legacy release code; affected current native tool qualified in E.22.
+
+### release_validation
+
+PBI-064 release qualification and failure/staleness integrity. Prerequisites: offline contracts or disposable Oracle release lab. Cost class: seconds/contracts to minutes/native. Disposition: No release-validation engine change; exclude.
+
+### drift_review
+
+PBI-057/079 read-only drift classification. Prerequisites: offline captured source/review fixtures. Cost class: seconds. Disposition: Unchanged drift engine; exclude.
+
+### lifecycle
+
+PBI-051 isolated inventory, onboarding, environment/cleanup boundaries. Prerequisites: offline Python fixture contracts. Cost class: seconds. Disposition: No lifecycle policy or credential store change; private-regression boundary retained separately.
+
+### protection_outcome
+
+PBI-051/058 compatible/drift-specific diagnosis. Prerequisites: offline captured output, no Oracle calls. Cost class: seconds. Disposition: No protection diagnostics change; exclude.
+
+### recovery_artifact
+
+PBI-052/064 immutable repair artifact integrity. Prerequisites: offline archive fixtures. Cost class: seconds. Disposition: No repair artifact implementation change; exclude.
+
+### review_fixes
+
+E.1 review BUG2–7 provenance/release/config protections. Prerequisites: offline fixture contracts. Cost class: seconds. Disposition: No legacy controller/config changes; exclude.
+
+### verification_loop
+
+PBI-060 explicit expected drift and repeat validation loop. Prerequisites: offline shell or environment-specific loop prerequisites in linked source. Cost class: seconds to minutes. Disposition: No verification-loop code change; exclude.
