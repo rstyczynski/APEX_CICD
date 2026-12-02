@@ -1,0 +1,109 @@
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+...Removing Oracle APEX
+...set_appun.sql
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+...set_ufrom_and_upgrade.sql
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+...set_appun.sql
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+...set_ufrom_and_upgrade.sql
+...Attempting to drop REST for APEX_PUBLIC_ROUTER
+
+PL/SQL procedure successfully completed.
+
+
+User dropped.
+
+
+PL/SQL procedure successfully completed.
+
+ORA-04043: Object APEX$SESSION does not exist.
+... when running: drop context APEX$SESSION
+
+PL/SQL procedure successfully completed.
+
+begin
+*
+ERROR at line 1:
+ORA-04043: Object VALIDATE_APEX does not exist.
+ORA-06512: at line 3
+Help: https://docs.oracle.com/error-help/db/ora-04043/
+
+
+
+Package dropped.
+
+
+Package dropped.
+
+
+PL/SQL procedure successfully completed.
+
+...Oracle APEX Removed
+
+********************************************************************
+** You must exit this SQL*Plus session before running apexins.sql **
+********************************************************************

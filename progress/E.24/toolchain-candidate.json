@@ -12,5 +12,11 @@
     "url": "https://download.oracle.com/otn_software/apex/apex_26.2.zip",
     "sha256": "50e27e5451435aa79205acbcd22ee44353d36d96768634695eb01b93fa02d782",
     "status": "publisher SHA256 verified; install pending"
+  },
+  "utPLSQL": {
+    "commit": "072dfbc1d0ed37f8da9c0ff87823906483ea3887",
+    "archiveSHA256": "82821e4b740ffb9b4af73104607d643b7ee9d8ca09034cb8eb3a5604cc78b3b6",
+    "url": "https://codeload.github.com/utPLSQL/utPLSQL/tar.gz/072dfbc1d0ed37f8da9c0ff87823906483ea3887",
+    "status": "fresh pinned dependency input; Oracle install pending"
   }
 }

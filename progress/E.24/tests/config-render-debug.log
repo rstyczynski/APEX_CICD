@@ -1,0 +1,33 @@
+
+-----  DISPLAY ARGUMENTS  -----
+
+  REQUIRED  LIST: true
+  NAME:           apex.apexlang
+  VERBOSE:        false
+  DEBUG:          true
+
+-----  END ARGUMENTS -----
+
+Unable to render the settings in a table format due to an error in the printing process
+java.lang.IllegalArgumentException: count is negative: -3
+	at java.base/java.lang.String.repeat(String.java:4651)
+	at oracle.dbtools.extension.project.core.utils.ProjectUtils.printTable(ProjectUtils.java:299)
+	at oracle.dbtools.extension.project.commands.config.ConfigCommand.printSettings(ConfigCommand.java:109)
+	at oracle.dbtools.extension.project.commands.config.ConfigCommand.run(ConfigCommand.java:61)
+	at oracle.dbtools.extension.project.commands.handler.CommandHandler.ConfigCommand(CommandHandler.java:120)
+	at oracle.dbtools.extension.project.commands.handler.ProjectCommand.handleEvent(ProjectCommand.java:74)
+	at oracle.dbtools.raptor.newscriptrunner.util.command.ParsedCommandListener.handleEvent(ParsedCommandListener.java:66)
+	at oracle.dbtools.raptor.newscriptrunner.CommandRegistry.lambda$fireListeners$4(CommandRegistry.java:445)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptRunnerContext.runWithStoredContext(ScriptRunnerContext.java:898)
+	at oracle.dbtools.raptor.newscriptrunner.CommandRegistry.runWithStoredContext(CommandRegistry.java:665)
+	at oracle.dbtools.raptor.newscriptrunner.CommandRegistry.fireListeners(CommandRegistry.java:423)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptRunner.lambda$run$0(ScriptRunner.java:248)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptRunnerContext.runWithStoredContext(ScriptRunnerContext.java:898)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptRunner.run(ScriptRunner.java:130)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptExecutor.run(ScriptExecutor.java:371)
+	at oracle.dbtools.raptor.newscriptrunner.ScriptExecutor.run(ScriptExecutor.java:250)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.processLine(SqlCli.java:1652)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.runSqlcl(SqlCli.java:1816)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.main(SqlCli.java:404)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.main(SqlCli.java:305)
+

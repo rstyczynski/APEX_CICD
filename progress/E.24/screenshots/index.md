@@ -1,0 +1,3 @@
+# E.24 screenshot evidence
+
+The user requires real application captures during major interactions, linked to requirements and execution records. CLI operations so far ran through the shell tool and retained actual logs. A direct native Terminal screenshot was attempted through Computer Use, but access to com.apple.Terminal was denied by tool policy. No terminal screenshot or recreated terminal UI is presented as execution evidence. Browser/application interactions and their captures remain pending; this is a current coverage gap, not an accepted waiver. See [checklist](../requirements-evidence.md) and [native records](../sprint_E.24_tests.md).
