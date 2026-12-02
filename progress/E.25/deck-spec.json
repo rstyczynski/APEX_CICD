@@ -151,7 +151,7 @@
   },
   {
     "title": "Separate measurements from unknowns",
-    "body": "Classic SQLcl 25.4.1/APEX 24.2 differs from 26.3.2/APEX 26.2.\nLocal prepared VM and fresh hosted runner setup have different costs.\nEach named workflow purpose has sample count one.\nComparable human effort, review time and no-op churn remain unknown.\nNo controlled speedup or productivity percentage is claimed.",
+    "body": "Actual fault / automatic PR / clean / merged-source wall times:\n11m36s / 8m10s / 10m51s / 10m51s; one sample per purpose.\nTotal observed job time: 2,475 seconds; no billed-time claim.\nTools and hosts differ: SQLcl 25.4.1/APEX 24.2 vs 26.3.2/APEX 26.2.\nComparable human effort, review time and no-op churn remain unknown.\nNo controlled speedup or productivity percentage is claimed.",
     "sources": [
       "progress/E.25/comparison.md",
       "progress/E.25/tests/historical-sources.json"
@@ -164,12 +164,21 @@
   },
   {
     "title": "Assigned outcomes and remaining product scope",
-    "body": "PBI-099 / PBI-100: permitted native limitation; coexistence stays unqualified.\nPBI-102: five bounded stories with actual native and browser evidence.\nPBI-103: source-linked comparison with explicit unknowns.\nBUG-1: fixed; real report retention and cleanup status failure/success.\nPBI-093, PBI-094, PBI-095: Proposed; broader CLI/evidence scope.\nPBI-054: Proposed; NFR-4 independent fresh-host environment.",
+    "body": "PBI-099 / PBI-100 \u2014 Done: permitted native limitation; coexistence stays unqualified.\nPBI-102 \u2014 Done: five bounded stories with actual native and browser evidence.\nPBI-103 \u2014 Done: source-linked comparison with explicit unknowns.\nBUG-1: fixed; real report retention and cleanup status failure/success.\nPBI-093, PBI-094, PBI-095: Proposed; broader CLI/evidence scope.\nPBI-054: Proposed; NFR-4 independent fresh-host environment.",
     "sources": [
       "progress/E.25/requirements-evidence.md",
       "BUGS.md",
       "BACKLOG.md",
-      "BACKLOG.md PBI-054/093/094/095"
+      "BACKLOG.md PBI-054/093/094/095",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-054-generate-the-complete-local-environment-from-a-fresh-checkout",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-093-test-sqlcl-exported-e5e6-source-through-apxtest-cli-and-pr-workflows",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-094-record-manual-utplsql-runs-as-verifiable-apxtest-evidence",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-095-reuse-verified-apxtest-evidence-before-rerunning-tests",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-100-verify-conflicts-and-stale-state-handling-in-mixed-staging",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-102-replay-representative-completed-user-stories-using-apexlang",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-103-compare-apexlang-replay-with-historical-classic-evidence",
+      "https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.25/sprint_E.25_closure.md"
     ]
   },
   {
@@ -184,6 +193,6 @@
   {
     "title": "Questions and next steps",
     "body": "Retain one agreed representation per accepted release\nSelect any alternative to the mixed limitation through the Product Owner\nKeep production/Lifecycle Architecture acceptance separate",
-    "kind": "divider"
+    "kind": "closing"
   }
 ]

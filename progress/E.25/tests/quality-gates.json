@@ -50,5 +50,12 @@
   "A1_A2": "Not selected: Test integration, no new pure product/support function",
   "coverage": "Exact disjoint4new+3existing=7 functions; B2 freshly executes58 active cases",
   "developmentFailures": "Original red skeletons, Unicode literal assertion, sandbox cache refusal and initial deck finalizer environment refusal retained; supported corrections pass",
-  "measuredSavings": "Unknown; four fresh hosted executions counted, no paired benchmark"
+  "measuredSavings": "Unknown; four fresh hosted executions counted, no paired benchmark",
+  "finalDocumentRecheck": {
+    "command": "node tests/apexlang_replay.cjs handover",
+    "log": "progress/E.25/tests/handover-final-recheck.log",
+    "sha256": "c1b887af1ef3332445becac0ddff8a1758f2e7fccbe9911bbfcab5b2fc6815c8",
+    "exitStatus": 0,
+    "reason": "Final closure statuses, cost slide, native closing bullets, unchanged canonical26-slide journey; no app/controller/source change"
+  }
 }

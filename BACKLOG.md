@@ -823,7 +823,7 @@ Determine whether one classic-export contribution and one APEXlang contribution 
 
 Test: Demonstrate one classic and one APEXlang contribution staged independently and assembled into one native artifact whose deployment and safe repeat preserve both changes in one application, with attributable staging and target-state evidence, or reproduce the native limitation and explicitly leave coexistence unqualified.
 
-Status: Proposed
+Status: Done
 
 ### PBI-100. Verify conflicts and stale-state handling in mixed staging
 
@@ -831,7 +831,7 @@ Challenge the mixed classic and APEXlang release scenario with overlapping appli
 
 Test: Demonstrate that stale or conflicting mixed-format contributions cannot receive accepted release status until corrected and revalidated, with both intended changes present in the corrected deployment and original failure evidence retained, or record the evidenced native limitation without claiming protection.
 
-Status: Proposed
+Status: Done
 
 ### PBI-101. Validate APEXlang-aware test selection and evidence freshness
 
@@ -847,7 +847,7 @@ Replay a nonduplicated selection of already demonstrated user stories using APEX
 
 Test: Demonstrate real APEXlang executions of the selected stories linked to their historical classic evidence, with acceptance outcomes, justified exclusions and reuse, identified baseline differences and missing evidence, and no claim that historical runs validate the new candidate.
 
-Status: Proposed
+Status: Done
 
 ### PBI-103. Compare APEXlang replay with historical classic evidence
 
@@ -855,4 +855,4 @@ Compare new APEXlang story results with existing classic E.x execution evidence 
 
 Test: Review source-linked historical and new results, comparable observations, unknowns and confounding differences, the mixed-staging outcome and a justified recommendation without duplicate classic replay or unsupported savings claims.
 
-Status: Proposed
+Status: Done

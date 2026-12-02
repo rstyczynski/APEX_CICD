@@ -1,6 +1,6 @@
 # E.25 requirement-to-evidence checklist
 
-[BACKLOG](../../BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) owns PBI criteria; [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) owns assignments and test/reuse obligations. [SRS](../../docs/srs.md#use-cases-and-success-criteria), [architecture](../../docs/architecture.md#native-technology-responsibilities), local [P8/P9/P15](../../RUPStrikesBack.patch/RUP_patch.md) and the user's execution instructions supply applicable constraints. This checklist separates requirements from design choices. Functional evidence and all ordered gates pass; final audit, recorded lifecycle closure and origin publication govern H4.
+[BACKLOG](../../BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) owns PBI criteria; [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) owns assignments and test/reuse obligations. [SRS](../../docs/srs.md#use-cases-and-success-criteria), [architecture](../../docs/architecture.md#native-technology-responsibilities), local [P8/P9/P15](../../RUPStrikesBack.patch/RUP_patch.md) and the user's execution instructions supply applicable constraints. This checklist separates requirements from design choices. Functional evidence and all ordered gates pass; [recorded closure](sprint_E.25_closure.md) and final origin publication govern H4.
 
 ## Mandatory acceptance
 
@@ -22,7 +22,7 @@ H2 — User gallery instructions: offline relative assets/links, grouped executi
 
 H3 — User archive instructions: timestamp/thread snapshots, paired readable actual conversation and separate tools, structured source, coverage/index/limits/redactions, refresh before handover/final and after any --continue. Initial fallback and supported API snapshots exist in [archive](chat/index.md); successive native snapshots and pre-handover refresh retained; [readable integrity](tests/archive-readable-check.json) and actual browser navigation pass. Completeness is not claimed.
 
-H4 — User plus P8/P9: implementation/docs/demo, manual, matching Markdown/PPTX handover, rendered slide inspection, audit/reconciliation, local commits, recorded truthful closure and final origin push. Pending.
+H4 — User plus P8/P9: implementation/docs/demo, manual, matching Markdown/PPTX handover, rendered slide inspection, audit/reconciliation, local commits, recorded truthful closure and final origin push. Review/gates and [recorded closure](sprint_E.25_closure.md) verified; finalization verifies origin publication in the handover.
 
 ## Implementation choices
 

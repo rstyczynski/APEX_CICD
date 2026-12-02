@@ -18,7 +18,8 @@ for(let i=0;i<specs.length;i++){
  const a=specs[i],cover=a.kind==='cover',s=cover?p.slides.add():p.slides.add({layoutId:layout.id});s.background.fill='#102638';
  if(cover){tx(s,a.title,{left:60,top:150,width:1160,height:160},'42pt',false,'Title');tx(s,a.body,{left:60,top:360,width:1120,height:200},'25pt');}
  else {fillLayoutSlot(s,title,a.title);
- if(a.kind==='divider')tx(s,a.body,{left:60,top:230,width:1120,height:300},'29pt');
+ if(a.kind==='closing')tx(s,a.body,{left:60,top:230,width:1120,height:350},'29pt',true);
+ else if(a.kind==='divider')tx(s,a.body,{left:60,top:230,width:1120,height:300},'29pt');
  else if(a.kind==='architecture'){
  const rows=[['Git and reviewer','Accepted application and migration source','Git history, PR review and current candidate identity'],['SQLcl PROJECT 26.3.2','Committed source and project metadata','Export, stage, verify, release, package and deploy'],['APEXlang / APEX 26.2','Definitions, MMD and target context','Compile definitions, then execute application behavior'],['GitHub Actions / utPLSQL / browser','Reviewed candidate and explicit test inputs','Visible orchestration, API assertions and UI checks']];
  rows.forEach((v,j)=>{let y=150+j*120;tx(s,v[0],{left:60,top:y,width:380,height:80},'22pt');tx(s,v[1],{left:470,top:y,width:730,height:42},'20pt');tx(s,v[2],{left:470,top:y+48,width:730,height:65},'20pt');});

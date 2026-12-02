@@ -24,6 +24,8 @@ Development failures remain historical alongside the named final passing gates. 
 
 [tests/existing-contracts-development.log](existing-contracts-development.log)
 
+[tests/handover-final-recheck.log](handover-final-recheck.log)
+
 [tests/hosted-cleanup-failure/authenticated-evidence-46970171898/execution.log](hosted-cleanup-failure/authenticated-evidence-46970171898/execution.log)
 
 [tests/hosted-cleanup-failure/native-e24-46970171898/apex-install.log](hosted-cleanup-failure/native-e24-46970171898/apex-install.log)

@@ -124,7 +124,7 @@ Expected: real current-candidate acceptance, relevant-edit stale refusal, exact 
 
 ## 7. Review evidence, quality and decision — slides 23–26
 
-The four assigned PBIs retain individual criteria: PBI-099/100 accept only the documented permitted limitation outcome, PBI-102 requires real bounded replay, and PBI-103 requires the qualified comparison. BUG-1 additionally requires real fault/clean hosted status evidence. No new backlog item or implicit assignment arises. Broader PBI-093–095, NFR-4 and production/Lifecycle Architecture acceptance retain separate owners. The [handover](sprint_E.25_handover.md) records actual completed review/gates and truthful lifecycle decision.
+Current statuses after verified manager closure: PBI-099, PBI-100, PBI-102 and PBI-103 are Done; BUG-1 is fixed. PBI-054 and PBI-093–095 remain Proposed. No sprint children or new proposals were registered. The four assigned PBIs retain individual criteria: PBI-099/100 accept only the documented permitted limitation outcome, PBI-102 requires real bounded replay, and PBI-103 requires the qualified comparison. BUG-1 additionally requires real fault/clean hosted status evidence. No new backlog item or implicit assignment arises. Broader PBI-093–095, NFR-4 and production/Lifecycle Architecture acceptance retain separate owners. The [handover](sprint_E.25_handover.md) records actual completed review/gates and truthful lifecycle decision.
 
 ### Offline navigation and provenance
 

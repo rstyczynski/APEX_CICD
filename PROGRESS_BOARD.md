@@ -98,7 +98,7 @@
 | Sprint E.24 | Done | PBI-097.2 | Done |
 | Sprint E.24 | Done | PBI-101.1 | Done |
 | Sprint E.24 | Done | PBI-101.2 | Done |
-| Sprint E.25 | implemented | PBI-099 | tested |
-| Sprint E.25 | implemented | PBI-100 | tested |
-| Sprint E.25 | implemented | PBI-102 | tested |
-| Sprint E.25 | implemented | PBI-103 | tested |
+| Sprint E.25 | Done | PBI-099 | Done |
+| Sprint E.25 | Done | PBI-100 | Done |
+| Sprint E.25 | Done | PBI-102 | Done |
+| Sprint E.25 | Done | PBI-103 | Done |
