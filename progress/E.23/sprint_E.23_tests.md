@@ -41,3 +41,7 @@ The closure deck changes only slide 20’s final lifecycle wording from delivere
 ## Timestamped check artifacts
 
 [Document-review command log](tests/test_run_document_review_20261202T155353Z.log) records exact commands, outputs and exit codes.
+
+[Publication evidence](tests/publication.md) confirms the remote closure hash. The initial local tracking-ref lock denial did not prevent the remote update; an approved repeat recovered local bookkeeping. This is Git publication evidence, not an Oracle execution result.
+
+[Final receipt review command log](tests/test_run_final_review_20261202T155605Z.log) records the refreshed archive/link/deck integrity check and diff check.

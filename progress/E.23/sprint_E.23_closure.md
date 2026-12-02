@@ -1,6 +1,6 @@
 # E.23 closure record
 
-Closed 2026-12-02 under the Product Owner’s explicit end-to-end YOLO authorization. PLAN: Done. Progress board: Sprint E.23 / PBI-096 Done. Root PBI-096: Done. The first completed research increment is local commit `cacf2ee` (reviewed report and handover evidence). The closure commit follows this record and is discoverable in Git history by its E.23 closure subject.
+Closed 2026-12-02 under the Product Owner’s explicit end-to-end YOLO authorization. PLAN: Done. Progress board: Sprint E.23 / PBI-096 Done. Root PBI-096: Done. The first completed research increment is local commit `cacf2ee` (reviewed report and handover evidence). Closure commit: `62bf00e`.
 
 ## Acceptance basis
 
@@ -19,3 +19,5 @@ Q1–Q6 remain research findings for a separately authorized qualification exper
 ## Publication and archive
 
 The user explicitly authorizes final publication to the existing APEX_CICD origin. No remote sprint implementation or GitHub operation required APEX_CICD_E.23. Final push and remote-identity verification are recorded in the publication receipt after execution. The chat archive is refreshed before final response, retaining prior snapshots and explicit coverage limits. The final response and later tool activity can only be captured in a subsequent continuation export; no complete-history claim is made.
+
+[Publication receipt](tests/publication.md) records the verified origin closure hash and recovered local tracking-ref sandbox denial. All R1–R7 outcomes are satisfied. Final receipt/archive publication is verified before the final response.

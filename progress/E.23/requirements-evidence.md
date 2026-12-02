@@ -12,7 +12,7 @@ The [assigned PBI-096](../../BACKLOG.md#pbi-096-investigate-apexlang-cicd-agains
 - [x] R4 — Justified recommendation, documented support separate from inference and unknowns, no implementation/environment changes. Evidence: [recommendation](../../docs/apexlang-investigation.md#recommendation), [implementation record](sprint_E.23_implementation.md). Source: PBI-096/Test, PLAN, AGENTS native-technology/NFR-5 policies.
 - [x] R5 — Real artifact walkthrough, representative readable captures, indexed offline gallery, presentation pair/manual and visual review. Evidence: [walkthrough](sprint_E.23_increment_demo.md), [gallery](screenshots/index.html), [capture index](screenshots/index.md), [handover](sprint_E.23_handover.md). Source: execution message screenshot/gallery sections and local P9.
 - [x] R6 — Native accessible chat archive, timestamp/thread naming, readable conversation/tool separation, accurate limits and final refresh. Evidence: [archive index](chat/index.md), [method](chat/export-method.md). Source: execution message chat-history section.
-- [ ] R7 — Audit, applicable checks, local commits, recorded closure and final push to APEX_CICD origin. Evidence: [tests](sprint_E.23_tests.md), [audit](sprint_E.23_documentation_audit.md), [closure](sprint_E.23_closure.md). Source: execution message completion/publication sections, canonical manager/sprint close, local P8.
+- [x] R7 — Audit, applicable checks, local commits, recorded closure and final push to APEX_CICD origin. Evidence: [tests](sprint_E.23_tests.md), [audit](sprint_E.23_documentation_audit.md), [closure](sprint_E.23_closure.md). Source: execution message completion/publication sections, canonical manager/sprint close, local P8.
 
 ## Implementation choices
 
@@ -21,3 +21,5 @@ A separate durable report, R1–R7 labels, offline HTML reading view, source led
 ## Unverified product behavior
 
 No APEXlang export/import, PROJECT packaging/deployment, identity/data preservation, concurrency or performance experiment runs in this sprint. They are questions for separately authorized qualification. Their absence does not block the accepted desk-research outcome. Source gaps remain findings rather than declarations that Oracle lacks a capability.
+
+R7 publication: [remote closure receipt](tests/publication.md). The first research and closure commits are `cacf2ee` and `62bf00e`. The final receipt/archive increment follows them; final remote identity is verified before answering.

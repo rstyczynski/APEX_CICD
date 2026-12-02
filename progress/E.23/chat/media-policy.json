@@ -103,6 +103,94 @@
     {
       "sha256": "4174cfce4558f1e200c2ded402f85ec585175a38da7f4605b048667407f69e67",
       "pixelIdentity": "(1720, 300)e041eabe6a0c04cc6b5880d56ab9ccb523eecb20f51954fc86a4dc3399bcf14d"
+    },
+    {
+      "sha256": "5e3c219f23f7d8b417f2eacb0415f20c60a03e0eff236ce86315f0d37900f451",
+      "pixelIdentity": "(1280, 720)e7f71f13641fc56f8ac72c9ac0e2bb8c09ba0a276bc78bda71a246d89a5ed2a2"
+    },
+    {
+      "sha256": "e20e295e1e2cdc77efa28995adc28d9c9737e3f90cb3c1a84f32b7e00659cfcc",
+      "pixelIdentity": "(1280, 720)669ac501e3c7b66cefcd38dbfd6b385e5f2c66fc064ab3512aa0d81ef4820156"
+    },
+    {
+      "sha256": "eb0dfdc9141016c218a296cd625506a225d31a4a8cf62a4f7a91c3348f259fc1",
+      "pixelIdentity": "(1280, 720)bb3f46788078da485a695c582d8af7c813c0b8ad733ded71e4ffda76d6d1ee29"
+    },
+    {
+      "sha256": "4b2834b1d72158cb7943327de36ba41331a3d1791d6eafeb79bc72506b568157",
+      "pixelIdentity": "(1280, 720)177d5aeceebe0e80313830225c56741e60155cae21cfc71e9a46b86f3aa8e0ba"
+    },
+    {
+      "sha256": "9664d0fd4160c92bc6f59efe5110d2f6a771a930c57213216466db8551902317",
+      "pixelIdentity": "(1280, 720)0dfed1dca8f8fade72eb859c9b925c32791206f4e28dc4124c3da175e40bedd1"
+    },
+    {
+      "sha256": "a643d5c0593d4891d4a5a512377acd51eaae576b254a14c7ba5984cb3b92bc72",
+      "pixelIdentity": "(1280, 720)23e40a4a85d61146a5d78186204c38d1006a6180e798c9defb7de70be6c3f6fc"
+    },
+    {
+      "sha256": "50fc0097f5b54a5136f2b8c080a57ebaa6026955ad8e22518786a0b8b05dee6d",
+      "pixelIdentity": "(1280, 720)88753499f5bd7baf71584e4a2f0e78fc977ec8eec3fe6f37c4cd8fecc7e731f7"
+    },
+    {
+      "sha256": "f0ace406f8013d7d7c48693b952fb91301e92d55e1b2b4924f74b2300b10caf5",
+      "pixelIdentity": "(1280, 720)06d1d6bff9d9d34d82acb1f03f4ee2d2e55fb9ee8e695fe6c3fcdb3c1368ce2f"
+    },
+    {
+      "sha256": "0dac998b1700542323a17055e6424ccb5a4c0d234416bd45419ffd8ef5d5edfe",
+      "pixelIdentity": "(1280, 720)65e54ec90fcc86e51ad603ea730a418cf52b68db7d3c0f11c20713d44bb5cd61"
+    },
+    {
+      "sha256": "9514b8fd03441cbd8a98bdaccb00a2b4dc30755f61a381c9c52742c674545f9d",
+      "pixelIdentity": "(1280, 720)478331c540af6a6559e32f0d2394500288fc91158886d8c31897fbe4a8a8cada"
+    },
+    {
+      "sha256": "65f2a9a89293f53f4ea3d718e313674dc2c620b5d1efed657d9ad2aafb94aa86",
+      "pixelIdentity": "(1280, 720)a042fe82f3a5fe46bffeecaa1cd32324cfe256fd3ea926c66c8eadde62b7e55e"
+    },
+    {
+      "sha256": "415e9be854046bd92bbacccc2a13eebd87dada504bcbe5c5cf3a132c0957bb91",
+      "pixelIdentity": "(1280, 720)eae97761f6e6f80b98ea2e08c6365e13e4749e515fc6c1924bc6d5793045805f"
+    },
+    {
+      "sha256": "0db083fb19f0f8581f9c6dcf4217ec0580bb8e5b70bf8b7f016e8d224112a800",
+      "pixelIdentity": "(1280, 720)36022ed51b98aec0afb4ae617e37e76f60d888e03d6830c2d7843eb4c804b04e"
+    },
+    {
+      "sha256": "8cf643bb29b7f0aee3771ce66973a6d966b76bb87601ed93675c8e9e5a3f700d",
+      "pixelIdentity": "(1280, 720)0cfea522d3f1739e91dee01894771786cd01f17c1dba1017b86e0dae5cd404b9"
+    },
+    {
+      "sha256": "7e9ff1c7066c7df54471d22750f0db327748911a0612ade698c13c5a26d4cc85",
+      "pixelIdentity": "(1280, 720)1fe59c95579ca74ddb1a5b2a4e0eee0a30a849c0806bb06ceb90996a0a7ffbcc"
+    },
+    {
+      "sha256": "d9cae0c0ea262ea7c8f6336a22228c190d8ec19a5861376e0e05d4dbebe2cc9b",
+      "pixelIdentity": "(1280, 720)7d4a5fa438c561568707970223258ce3e219cf5cf2665243947275218d9f8a8c"
+    },
+    {
+      "sha256": "134ce88acc1c094188b015e5a74fdbb5558437de1b3b7347112e4bdc06037694",
+      "pixelIdentity": "(1280, 720)bc8f2becc38e25647474890df8239c1f179cefdc438b9f479f97f52b0123433b"
+    },
+    {
+      "sha256": "24be4cf1cc770ac8f27ad94181367919c00cd4159d30cfbfb24f6acfcd3d19ae",
+      "pixelIdentity": "(1280, 720)8d7660307d746b621882f3437cbf300c7e2e7b37b4ccbb55635408f1c02bff6c"
+    },
+    {
+      "sha256": "b23b8a4f7629e23f3d5f6f0ad3e3643d5e3cfb215465424fb9d5805c9d783cb9",
+      "pixelIdentity": "(1280, 720)e4d965fb658bf991a9ad9c373a593e1c012a58318ea129d35892eb380ea229d1"
+    },
+    {
+      "sha256": "812c8a952a95f5a93892cf81607343f6865359192da347d0847ac8825311753b",
+      "pixelIdentity": "(1280, 720)640a802461b55c03b08b9683ed5d9fddb6833e8bf2f468df36a7ee248428c348"
+    },
+    {
+      "sha256": "6e36d3b4a8f89604816bcca2abb47f1e6c9f57487e99813f79ac4d5c93b53c03",
+      "pixelIdentity": "(1280, 720)a160692b5b46bcac4d3a88efddbfd82edf89a122a329d33e7ed8add8727256f9"
+    },
+    {
+      "sha256": "f9fea155b39af706da59976ac2c3d0c22141cb344a0a74240869c8b8ee3b3ffd",
+      "pixelIdentity": "(1280, 720)dc5f460353ace297a88e015de178d8f7567aef6c44106a73cd8eea5bcb63b6ed"
     }
   ]
 }
