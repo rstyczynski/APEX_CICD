@@ -62,7 +62,7 @@ def redact(s):
  # Unrelated document titles/customer/personal folder labels surfaced in Office
  # open dialogs are outside this sprint's evidence and explicitly redacted.
  for private_label in PRIVATE_LABELS:
-  s=s.replace(private_label,'[REDACTED unrelated private document/folder metadata]')
+  s=re.sub(re.escape(private_label),'[REDACTED unrelated private document/folder metadata]',s,flags=re.IGNORECASE)
  s=re.sub(r'([?&]sig=)[A-Za-z0-9%_+/.=-]+',r'\1[REDACTED signed artifact signature]',s)
  return re.sub(r'(?i)gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}', '[REDACTED credential]',s)
 
