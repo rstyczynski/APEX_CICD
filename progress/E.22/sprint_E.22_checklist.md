@@ -13,7 +13,7 @@
 - [ ] H1 — user execution instructions and P8/P9: tests/regression, documentation audit, live demonstration, rendered/inspected presentation, local commits and truthful closure.
 - [ ] H2 — user screenshots/gallery: application viewport captures, descriptive evidence index, readable offline gallery with working navigation/links.
 - [x] H3 — user chat archive: timestamp/thread snapshots, actual readable conversation, separate tools, coverage limitations and checked local indexes; refresh before final response. Evidence: [Native accessible archive index](chat/index.html) and [readable coverage verification](tests/archive-validation.json). Refreshed again before final response; coverage limits remain explicit.
-- [ ] H4 — user repositories/publication: sprint remote work in E.22 repository; final progress publication to origin APEX_CICD.
+- [x] H4 — user repositories/publication: sprint remote work in E.22 repository; final progress publication to origin APEX_CICD. Evidence: [verified root publication](tests/progress-publication.json) and [dedicated repository/tags](tests/dedicated-publication.json).
 
 Choice boundaries: a specific version schema, manifest preflight API and component manifest name are design choices. No requirement mandates a new scheduler, production release, replay of every historical sprint, or completion of unrelated production NFRs. Existing applicable coverage cannot be dropped merely for cost. Test claims will distinguish synthetic rejection contracts, real Oracle assertions, immutable historical receipt revalidation and fresh hosted behavior.
 
