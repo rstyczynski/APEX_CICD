@@ -1,0 +1,11 @@
+{
+  "backend": "github-attestation",
+  "repository": "rstyczynski/APEX_CICD_E.25-verifier",
+  "workflow": ".github/workflows/testing.yml",
+  "controllers": [
+    "5ec1dc60f830630f73bf911a3abd1d0506647fd5"
+  ],
+  "workflowBlobs": [
+    "8c447e7c190c29fbe5a0766d805621ed05e8977e"
+  ]
+}

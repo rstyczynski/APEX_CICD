@@ -1,0 +1,13 @@
+RUN integration:test_apexlang_replay.sh:test_replay_cleanup_status
+PENDING: real E.25 cleanup_status evidence required
+FAIL test_replay_cleanup_status
+RUN integration:test_apexlang_replay.sh:test_replay_mixed
+PENDING: real E.25 mixed evidence required
+FAIL test_replay_mixed
+RUN integration:test_apexlang_replay.sh:test_replay_stories
+PENDING: real E.25 stories evidence required
+FAIL test_replay_stories
+RUN integration:test_apexlang_replay.sh:test_replay_handover
+PENDING: real E.25 handover evidence required
+FAIL test_replay_handover
+Tests: 4; failed: 4

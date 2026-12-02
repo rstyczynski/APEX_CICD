@@ -1,0 +1,4 @@
+integration:test_apexlang_replay.sh:test_replay_cleanup_status
+integration:test_apexlang_replay.sh:test_replay_mixed
+integration:test_apexlang_replay.sh:test_replay_stories
+integration:test_apexlang_replay.sh:test_replay_handover
