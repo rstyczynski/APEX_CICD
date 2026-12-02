@@ -219,12 +219,37 @@ def main():
   toolhtml+=f'<details id="r{n}"><summary>{html.escape(title)}</summary><pre>{html.escape(value)}</pre>{media_links}</details>'
  (ROOT/(BASE+'.md')).write_text('\n'.join(md));(ROOT/(BASE+'.html')).write_text(page('E.22 conversation',body))
  (ROOT/(BASE+'-tools.md')).write_text('\n'.join(toolmd));(ROOT/(BASE+'-tools.html')).write_text(page('E.22 tool activity',toolhtml))
+ # Retain readable native API tool details too: these can expose richer
+ # command output than the bounded outer tool return. Keep actual API order.
+ if api is not None:
+  am=['# Native API tool activity','',coverage,'',f'[Conversation]({BASE}.md) · [Returned tool timeline]({BASE}-tools.md)','']
+  ah=f'<nav><a href="{BASE}.html">Conversation</a> · <a href="{BASE}-tools.html">Returned tool timeline</a> · <a href="index.html">Index</a></nav><h1>Native API tool activity</h1>'
+  previous=None;ordinal=0
+  for turn in api['thread'].get('turns',[]):
+   for item in turn.get('items',[]):
+    kind=item.get('type')
+    if kind in ('userMessage','agentMessage'):
+     role='User' if kind=='userMessage' else 'Assistant';value=text(item.get('content',[])) if kind=='userMessage' else item.get('text','')
+     previous=next((v[0] for v in turns if v[2]==role and v[4].strip()==value.strip()),None);continue
+    if kind not in ('commandExecution','mcpToolCall','webSearch','imageView','fileChange'):continue
+    ordinal+=1;label=f"{ordinal}. {kind} · native item {item.get('id','unavailable')}";value=pretty(item)
+    association=(f'[Preceding conversation message]({BASE}.md)' if previous is not None else 'No preceding accessible message association')
+    fence='`'*max(3,max([len(m.group())+1 for m in re.finditer(r'`{3,}',value)]+[3]))
+    am.extend(['## '+label,'',association,'',fence+'text',value,fence,''])
+    nav=(f'<a href="{BASE}.html#r{previous}">Preceding conversation message</a>' if previous is not None else 'No preceding accessible message association')
+    ah+='<details><summary>'+html.escape(label)+'</summary>'+nav+'<pre>'+html.escape(value)+'</pre></details>'
+  (ROOT/(BASE+'-api-tools.md')).write_text('\n'.join(am));(ROOT/(BASE+'-api-tools.html')).write_text(page('Native API tool activity',ah))
+  # Link the supplemental details from the main two readable views.
+  for suffix in ['.md','-tools.md']:
+   f=ROOT/(BASE+suffix);f.write_text(f.read_text()+f'\n[Supplemental native API tool activity]({BASE}-api-tools.md)\n')
+  for suffix in ['.html','-tools.html']:
+   f=ROOT/(BASE+suffix);f.write_text(f.read_text()+f'<p><a href="{BASE}-api-tools.html">Supplemental native API tool activity</a></p>')
  manifest=ROOT/'snapshots.json';snapshots=json.loads(manifest.read_text()) if manifest.exists() else []
  snapshots.append({'api':api is not None,'base':BASE,'thread':THREAD,'exported':STAMP,'context':CONTEXT,'coverage':coverage});manifest.write_text(json.dumps(snapshots,indent=2)+'\n')
  idx=['# E.22 chat archive','', '[Export method and coverage](export-method.md)','', 'Accessible native history snapshots; coverage and limitations are stated for every snapshot. No reconstruction or completeness claim.',''];ih='<h1>E.22 chat archive</h1><p><a href="export-method.md">Export method and coverage</a></p>'
  for s in snapshots:
-  b=s['base'];idx.extend([f'## {b}','',s['coverage'],'',f'[Conversation Markdown]({b}.md) · [HTML]({b}.html) · [Tools Markdown]({b}-tools.md) · [Tools HTML]({b}-tools.html) · [Structured source]({b}.jsonl)'+(f' · [Native history API source]({b}-api.json)' if s.get('api') else ''),''])
-  ih+='<article><h2>'+html.escape(b)+'</h2><p>'+html.escape(s['coverage'])+'</p>'+ ' · '.join(f'<a href="{b}{suffix}">{label}</a>' for suffix,label in [('.md','Markdown'),('.html','HTML'),('-tools.md','Tools Markdown'),('-tools.html','Tools HTML'),('.jsonl','Structured source')]+([('-api.json','Native history API source')] if s.get('api') else []))+'</article>'
+  b=s['base'];idx.extend([f'## {b}','',s['coverage'],'',f'[Conversation Markdown]({b}.md) · [HTML]({b}.html) · [Tools Markdown]({b}-tools.md) · [Tools HTML]({b}-tools.html) · [Structured source]({b}.jsonl)'+(f' · [Native history API source]({b}-api.json)' if s.get('api') else '')+(f' · [Native tools Markdown]({b}-api-tools.md) · [Native tools HTML]({b}-api-tools.html)' if (ROOT/(b+'-api-tools.md')).exists() else ''),''])
+  ih+='<article><h2>'+html.escape(b)+'</h2><p>'+html.escape(s['coverage'])+'</p>'+ ' · '.join(f'<a href="{b}{suffix}">{label}</a>' for suffix,label in [('.md','Markdown'),('.html','HTML'),('-tools.md','Tools Markdown'),('-tools.html','Tools HTML'),('.jsonl','Structured source')]+([('-api.json','Native history API source')] if s.get('api') else [])+([('-api-tools.md','Native tools Markdown'),('-api-tools.html','Native tools HTML')] if (ROOT/(b+'-api-tools.md')).exists() else []))+'</article>'
  (ROOT/'index.md').write_text('\n'.join(idx));(ROOT/'index.html').write_text(page('E.22 chat archive',ih))
  print(coverage)
 if __name__=='__main__':main()
