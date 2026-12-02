@@ -175,4 +175,3 @@ Slide 31: Assigned items and scoped supporting increments.
 Slide 32: The missing prerequisite needs the PLAN decision.
 
 Slide 33: Next decision and completion conditions.
-
