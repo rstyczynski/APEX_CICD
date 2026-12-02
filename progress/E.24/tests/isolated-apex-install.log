@@ -1,0 +1,222 @@
+Isolated E24PDB only. APEX archive publisher SHA256 verified; native apexins.sql installation.
+
+Session altered.
+
+...set_appun.sql
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+...set_ufrom_and_upgrade.sql
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+
+Session altered.
+
+
+FOO3
+------------------------------
+install2026-12-02_17-09-11.log
+
+. ORACLE
+.
+. Oracle APEX Installation.
+..........................................
+.
+...set_appun.sql
+... Checking prerequisites (MANUAL)
+.
+. SYSDBA Privilege
+.   pass - Connection with SYSDBA privilege.
+. Database rolling upgrade
+.   pass - No rolling upgrade.
+. DB components
+.   pass - Database version: 23.26.3.0.0
+.   pass - XDB: version=23.0.0.0.0
+. XDB
+.   pass - is valid
+. DB parameters
+.   pass - workarea_size_policy is AUTO
+. PL/SQL Web Toolkit
+.   pass - version 20.0.0.0.1
+. Tablespaces
+.   pass - found SYSAUX
+.   pass - found SYSAUX
+.   pass - found TEMP
+. PHASES (1,2,3)...
+
+PL/SQL procedure successfully completed.
+
+.
+... Prerequisite checks passed.
+.
+...gen_adm_pwd.sql
+Phase 1 (Installation)
+#
+# Bootstrapping
+#
+...apxsqler_exit.sql
+...setting session environment
+...Configuring SHARING clause
+...Creating users
+...create user APEX_260200
+...create user FLOWS_FILES
+...create user APEX_PUBLIC_USER
+...create user APEX_PUBLIC_ROUTER
+...core_grants.sql
+...grant APEX owner core privileges
+...done grant APEX owner core privileges
+...Creating APEX_260200 Install Objects
+...wwv_flows_release
+...wwv_flows_apexlang_version
+...wwv_install_api.sql
+No errors.
+...wwv_install_tabs.sql
+...wwv_install_seq
+...wwv_install$
+...wwv_install_action$
+...wwv_install_error$
+...wwv_flow_install_errors
+No errors.
+...wwv_install_api.plb
+No errors.
+...wwv_install_error$_bi
+No errors.
+# Proceeding with new installation.
+
+timing for: Bootstrapping
+Elapsed:    0.03
+
+#
+# Creating APEX_GRANTS_FOR_NEW_USERS_ROLE
+#
+...create_apex_roles.sql false
+
+timing for: Creating APEX_GRANTS_FOR_NEW_USERS_ROLE
+Elapsed:    0.00
+
+#
+# Creating SYS Objects
+#
+
+
+
+No errors.
+...wwv_util_APEX_260200
+No errors.
+...wwv_util_APEX_260200
+No errors.
+... Key created.
+... created package wwv_flow_key
+... created package body wwv_flow_key
+...sys.wwv_flow_val
+No errors.
+...wwv_flow_val
+No errors.
+...CONNECT as the Oracle user who will own the Oracle APEX engine
+
+timing for: Creating SYS Objects
+Elapsed:    0.00
+
+#
+# Creating APEX Tables
+#
+...flows_files_upgrade
+...create or upgrade wwv_flow_file_objects
+...create flow objects
+GENERIC OBJECTS
+WORKSPACE
+SESSION STATE MANAGEMENT
+PROPERTY EDITOR
+APPLICATION > SHARED COMPONENTS > CREDENTIALS
+APPLICATION > SHARED COMPONENTS > REMOTE SERVERS
+APPLICATION
+...wwv_flow_application_groups
+...wwv_flows_reserved
+...wwv_flow_pages_reserved
+WORKSPACE USERS AND GROUPS
+...wwv_flow_fnd_user
+...wwv_flow_developers
+...wwv_flow_password_history
+...wwv_flow_fnd_user_groups
+...wwv_flow_fnd_group_users
+...wwv_flow_fnd_group_groups
+...wwv_flow_acl_group_users
+...wwv_flow_preferences$
+...wwv_flow_persistent_auth$
+APPLICATION > SHARED COMPONENTS > DATA PROFILES
+APPLICATION > SHARED COMPONENTS > WEB SOURCES
+APPLICATION > SHARED COMPONENTS > AUTHORIZATION
+...create wwv_flow_security_schemes
+APPLICATION > SHARED COMPONENTS > BUILD OPTIONS
+APPLICATION > SHARED COMPONENTS > THEMES
+themes
+APPLICATION > SHARED COMPONENTS > TEMPLATES
+...wwv_flow_list_templates
+calendar templates
+APPLICATION > SHARED COMPONENTS > SHORTCUTS
+APPLICATION > SHARED COMPONENTS > PLUGINS
+APPLICATION > SHARED COMPONENTS > REPORTS
+APPLICATION > SHARED COMPONENTS > GLOBALIZATION
+APPLICATION > SHARED COMPONENTS > EMAIL TEMPLATES
+APPLICATION > SHARED COMPONENTS > APPLICATION PROCESSES
+APPLICATION > SHARED COMPONENTS > APPLICATION ITEMS
+APPLICATION > SHARED COMPONENTS > APPLICATION COMPUTATIONS
+APPLICATION > SHARED COMPONENTS > AUTHENTICATIONS
+APPLICATION > SHARED COMPONENTS > WEB SERVICE REFERENCES
+APPLICATION > SHARED COMPONENTS > TABS
+APPLICATION > SHARED COMPONENTS > LISTS
+APPLICATION > SHARED COMPONENTS > BREADCRUMBS
+APPLICATION > SHARED COMPONENTS > TREES
+APPLICATION > SHARED COMPONENTS > NAVIGATION BAR ENTRIES
+APPLICATION > SHARED COMPONENTS > LISTS OF VALUES
+APPLICATION > SHARED COMPONENTS > DATA LOADING
+APPLICATION > SHARED COMPONENTS > USER INTERFACE > COMBINED FILES
+APPLICATION > SHARED COMPONENTS > APPLICATION SETTINGS
+APPLICATION > SHARED COMPONENTS > AUTOMATIONS
+APPLICATION > PAGE
+...create indexes on wwv_flow_steps table
+APPLICATION > PAGE > META TAG
+APPLICATION > PAGE > REGION (GENERIC)
+APPLICATION > PAGE > BUTTON
+APPLICATION > PAGE > ITEM
+APPLICATION > PAGE > DYNAMIC ACTIONS
+APPLICATION > PAGE > REGION (TREE)
+APPLICATION > PAGE > REGION (CALENDAR)
+APPLICATION > PAGE > REGION > COLUMN GROUPS
+APPLICATION > PAGE > REGION > COLUMNS
+APPLICATION > PAGE > REGION (INTERACTIVE REPORTS - GENERIC)
+APPLICATION > PAGE > REGION (MAP)
+APPLICATION > PAGE > REGION (CARD)
+APPLICATION > PAGE > CACHING
+APPLICATION > DEVELOPER LOCKING
+APPLICATION > SUPPORTING OBJECTS
+APPLICATION > APPLICATION MODELS
+WORKSHEETS (INTERACTIVE REPORTS)
+REGION > INTERACTIVE GRID
+REGION > INTERACTIVE GRID > REPORTS
+ADVISOR
+USER INTERFACE DEFAULTS
+FEEDBACK
+MAIL QUEUE
+LOGS
+PURGE
+TEAM DEVELOPMENT
+SQL WORKSHOP > SAVED SQL
+...create wwv_flow_sw_stmts

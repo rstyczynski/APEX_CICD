@@ -1,0 +1,1601 @@
+CICD SQLcl project extension
+
+Subcommands:
+
+  INIT
+
+  Initialize a new project
+
+  Usage:
+
+    init|in {OPTIONS}
+
+  Options:
+
+    -name|-n <name> [required]
+    Define the project name
+
+    -schemas|-s <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    -directory|-d <directory> {PATH}
+    Define the directory in which the project will be created
+    If not specified, the project will be created in the current directory
+
+    -connection-name|-con <connection-name>
+    Specify the SQLcl connection name
+    If not provided, and you are connecting via a named connection, it will
+    automatically add that connection name to the connectionName configuration
+    property
+    If no named connection is used, the connectionName property will remain
+    empty
+
+    -makeroot|-mr
+    Create a root folder named after the project and store all files in this
+    directory
+
+    -package-init|-pi
+    Create the canonical metadata.json template for an OPM-enabled project
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    Initialize a project named "apexsb", linked to the "apexsb_data" and
+    "apexsb" schemas, within the directory "/workspace/projects/", and using the
+    connection name "apexsb_conn" 
+      SQL> project init -name apexsb -schemas apexsb_data,apexsb -d
+      /workspace/projects -con apexsb_conn
+    Initialize an OPM-enabled project and create metadata.json
+      SQL> project init -name hr-app -package-init
+
+
+  EXPORT
+
+  Export database objects to your repository
+
+  Usage:
+
+    export|ex {OPTIONS}
+
+  Options:
+
+    -list|-l
+    List all objects in alphabetical order 
+    Outputs the list of objects that will be exported based on the current
+    parameters
+
+    -objects|-o <objects>
+    Define a comma-separated list of objects to export, e.g.
+    HR.COUNTRIES,HR.EMPLOYEES 
+    or export a specific object like and Apex application using APEX.<app_id>
+
+    -schemas|-s <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    -threads|-t <threads>
+    Specify the number of concurrent threads to use with cloned JDBC connections
+    for executing DBMS_METADATA.getDDL. The default value is 5
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    Examples of custom export filters are in ".dbtools/filters/ddl.filters" 
+      SQL> project export -debug -list -objects REGIONS,COUNTRIES -schemas
+      HR,SCOTT -threads 4 
+    
+    Export a specific Apex application:
+      SQL> project export -objects APEX.100 -schemas APEXUSER 
+
+
+  CONFIG
+
+  The config command is used to view and manage your project configuration
+  properties
+
+  Usage:
+
+    config|cfg {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    SET
+
+    Add a new config parameter, or update an existing one
+
+    Usage:
+
+      set|s {OPTIONS}
+
+    Options:
+
+      -name|-n <name> [required]
+      Define the config parameter name
+
+      -value|-va <value> [required]
+      The value to set the config parameter to
+
+      -debug|-de
+      Enable debug information in the output
+
+      -verbose|-v
+      Show additional details about the current process
+
+    Examples:
+
+      Set the parameter "sqlcl.version" to the value 24 with the data type
+      specified as INTEGER
+        SQL> project config set -name sqlcl.version -type INTEGER -value 24
+        -verbose
+      
+      Set the parameter export.demo.demoComments to True
+        SQL> project config set -name export.demo.demoComments -type BOOLEAN 
+        -value TRUE -verbose
+      
+      Exclude the AUDIT_LOG table in the HR schema from deployments
+        SQL> project config set -name stage.excludeObjects -value HR.AUDIT_LOG
+      
+      Exclude multiple objects
+        SQL> project config set -name stage.excludeObjects -value
+        "ALL.user,HR.AUDIT_LOG,HR.apex.100"
+      
+      Exclude an entire schema from deployments
+        SQL> project config set -name stage.excludeObjects -value TEST_SCHEMA
+      
+
+
+    DELETE
+
+    Remove a configuration parameter from the project configuration
+    file
+
+    Usage:
+
+      delete|d {OPTIONS}
+
+    Options:
+
+      -name|-n <name>
+      The config parameter name can be used when filtering or editing
+
+      -debug|-de
+      Enable debug information in the output
+
+      -verbose|-v
+      Show additional details about the current process
+
+    Examples:
+
+      Remove the configuration parameter named "schemas" from the project
+      configuration file
+        SQL> project config delete -name schemas  
+
+  Options:
+
+    -list|-li [required]
+    List your current configuration settings
+
+    -name|-n <name>
+    The config parameter name can be used when filtering or editing
+
+    -verbose|-v
+    Show additional details about the current process
+
+    -debug|-de
+    Enable debug information in the output
+
+  Examples:
+
+    List all configuration parameters within the project and their values in a
+    table format
+      SQL> project config -list 
+    
+    List  the configuration for the "sqlcl.version" parameter. Use -verbose to
+    include default value and description 
+      SQL> project config -list -name sqlcl.version -verbose 
+    
+    List all configuration parameters that include the specified name stage 
+      SQL> project config -list -name stage -verbose
+    
+    List the stage.excludeObjects setting to see syntax patterns and examples
+      SQL> project config -list -name stage.excludeObjects -verbose
+    
+
+
+  DML-DIFF
+
+  Usage:
+
+    dml-diff|dml {OPTIONS}
+
+  Options:
+
+    -connection-name|-con <connection-name>
+    Specify the SQLcl connection name
+    If not provided, and you are connecting via a named connection, it will
+    automatically add that connection name to the connectionName configuration
+    property
+    If no named connection is used, the connectionName property will remain
+    empty
+
+    -objects|-o <objects>
+    Define a comma-separated list of objects to export, e.g.
+    HR.COUNTRIES,HR.EMPLOYEES 
+    or export a specific object like and Apex application using APEX.<app_id>
+
+    -schemas|-s <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    -verbose|-v
+    Show additional details about the current process
+
+    -debug|-de
+    Enable debug information in the output
+
+
+  GEN-ARTIFACT
+
+  Generate an artifact that represents the current state of your
+  project
+
+  Usage:
+
+    gen-artifact|ga {OPTIONS}
+
+  Options:
+
+    -name|-n <name>
+    Specify a custom name for the artifact
+
+    -format|-fo <format> (zip)
+    Choose the desired compression format: zip or tgz
+
+    -version|-ve <version>
+    Specify the version for the artifact
+
+    -force|-f
+    Overwrites the artifact if it exists
+
+    -verbose|-v
+    Show additional details about the current process
+
+    -debug|-de
+    Enable debug information in the output
+
+  Examples:
+
+    Generate an artifact named R1-1 in zip format. The artifact is saved in the
+    artifact folder, which will be created if it does not exist
+      SQL> project gen-artifact -name R1 -version 1 -format zip -verbose 
+
+
+  DEPLOY
+
+  Deploy the artifact on a target database
+
+  Usage:
+
+    deploy|dp {OPTIONS}
+
+  Options:
+
+    -file|-fs <file> [required]
+    Specify the path to the artifact file
+
+    -log-path|-ld <log-path> {PATH}
+    Provide path to where log files should be placed
+
+    -defaults-file|-def <defaults-file>
+    Specify the absolute path to the properties file that needs to be used
+    instead of env/default.properties
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    Extract the artifact file from the specified path, the command will execute
+    @dist/install.sql, and initiate the Liquibase installer on the target
+    database
+      SQL> project deploy -file /Users/user1/Desktop/project1/artifact/R1-1.zip
+      -verbose  
+
+
+  RELEASE
+
+  Move the current set of work into a release state and start a new body of
+  work
+
+  Usage:
+
+    release|re {OPTIONS}
+
+  Options:
+
+    -version|-ve <version> [required]
+    Specify the version to label this release
+
+    -include|-inc <include> [Mutually exclusive with: EXCLUDE]
+    Enable to release only the specified changes
+    Nb: In case of multiple changes, the lists should be comma-delimited with no
+    spaces between change IDs
+
+    -exclude|-exc <exclude> [Mutually exclusive with: INCLUDE]
+    Enable to release all except the specified changes
+    Nb: In case of multiple changes, the lists should be comma-delimited with no
+    spaces between change IDs
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    To package a unit of work into a release:
+      SQL> project release -version 1.0 
+    
+    Enable release of only the specified changes:
+      SQL> project release -version 1.0 -include CHANGE-101,CHANGE-102
+    
+    Enable release of all except the specified changes:
+      SQL> project release -version 1.0 -exclude CHANGE-101,CHANGE-102
+
+
+  VERIFY
+
+  Test different aspects of your project, including snapshots, stages, and the
+  overall project
+
+  Usage:
+
+    verify|v {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    VERIFY-STAGE
+
+    Execute all the verify tests registered for the stage
+    group
+
+    Usage:
+
+      verify-stage|st {OPTIONS}
+
+    Options:
+
+      -debug|-de
+      Enable debug information in the output
+
+      -verbose|-v
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Execute all the verify tests registered for the stage group
+        SQL> project verify verify-stage 
+
+
+    SNAPSHOT
+
+    Execute all the verify tests registered for the snapshot
+    group
+
+    Usage:
+
+      snapshot|ss {OPTIONS}
+
+    Options:
+
+      -debug|-de
+      Enable debug information in the output
+
+      -verbose|-v
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Execute all the verify tests registered for the snapshot group
+        SQL> project verify snapshot
+
+  Options:
+
+    -group|-gr <group>
+    Execute a group of verify tests
+
+    -test|-se <test>
+    Execute a Verification test
+
+    -list-groups|-lig
+    List all the registered verify service groups
+
+    -list-tests|-lit
+    If a group is supplied will list all the verify tests in that group,
+    otherwise will list all verify tests registered
+
+    -compared-branch-name|-cbn <compared-branch-name>
+    The name of the branch which the differences with the current branch will be
+    checked for.
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    Run verification tests on your project
+      SQL> project verify
+    
+    Execute a specific verification test
+      SQL> project verify -test <name>
+    
+    Execute verification tests for a specified group
+      SQL> project verify -group <name>
+    
+    List all registered verification tests
+      SQL> project verify -list-tests
+    
+    List all registered verification test groups
+      SQL> project verify -list-groups
+
+
+  STAGE
+
+  Generate Liquibase changelogs and changesets for all src and custom SQL
+  files
+
+  Usage:
+
+    stage|st {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    ADD-CUSTOM
+
+    Add a custom file to the stage
+
+    Usage:
+
+      add-custom|ac {OPTIONS}
+
+    Options:
+
+      -file-name|-fn <file-name> [required]
+      Name of the custom file
+
+      -changelog|-ch <changelog> (STAGE)
+      Name of the target changelog (STAGE, RELEASE or MAIN)
+
+      -debug|-de
+      Enable debug information in the output
+
+      -verbose|-v
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Create a custom file under the dist/releases/next/branch-name/_custom and
+      include it to the stage.changelog file. In this case, the -changelog
+      option defaults to STAGE. Therefore, even if the option is not explicitly
+      specified, its value will be STAGE.
+         SQL> project stage add-custom -file-name feature1.sql 
+      
+      Create a custom file under dist/releases/next/_custom and include it in
+      the release.changelog file.
+         SQL>project stage add-custom -file-name feature1.sql -changelog RELEASE
+      
+      
+      Create a custom file under dist/releases/_custom and include it in the
+      main.changelog file.
+        SQL>project stage add-custom -file-name feature1.sql -changelog MAIN 
+      
+
+  Options:
+
+    -branch-name|-bn <branch-name>
+    Specify the branch name for comparison. If not provided, the value from the
+    configuration file (git.defaultBranch) will be used, with "develop" as the
+    default
+
+    -no-resort|-nrs
+    Setting this flag will cause stage to not resort the changelog on any
+    additional stage executions, all new changes will be appended to the stage
+    changelog.
+
+    -debug|-de
+    Enable debug information in the output
+
+    -verbose|-v
+    Show additional details about the current process
+
+  Examples:
+
+    Create a new directory under dist/releases/next based on the current branch
+    name. it Adds changelogs and changesets to the folder by diffing files in
+    the current branch and the "from" branch. If no branch specified, it uses
+    the default from the config stage.branch parameter
+       SQL> project stage 
+    
+    Create a new directory under dist/releases/next based on the current branch
+    name. it Adds changelogs and changesets to the folder by diffing files in
+    the current branch and the "from" branch. The "from" branch here is
+    specified as "dev"
+       SQL> project stage -branch-name dev 
+    
+    Create a new directory under dist/releases/next specifying the branch name
+      SQL> project stage -branch-name branch1 
+    
+
+Examples:
+
+  The project command supports several sub commands which create a project,
+  export objects from users, generate diffs between versions, generate a release
+  of the changes, generate an artifact with all the changes for the release,
+  deploy an artifact to a database
+  
+    - Project init command: 
+    SQL> project init -name demoproject -schemas hr -verbose
+  
+    - Project export command: 
+    SQL> project export -schemas hr
+  
+    - Project stage command: 
+    SQL> project stage -verbose
+  
+    - Project release command: 
+    SQL> project release -version 1.0
+  
+    - Project gen_artifact command: 
+    SQL> project gen_artifact -name demo -version 1.0 -format zip
+  
+    - Project deploy command: 
+    SQL> project deploy -file demo_1.0.zip
+  
+Export APEX Applications
+
+Subcommands:
+
+  EXPORT
+
+  Export APEX applications and or workspaces. 
+
+  Usage:
+
+    export|ex {OPTIONS}
+
+  Options:
+
+    -applicationid|-api <applicationid> {INTEGER}
+    ID for application to be exported
+
+    -audittype|-auty <audittype> {DATES_ONLY|NAMES_AND_DATES|NULL} (NULL)
+    Specifies the detail of audit information to include: 
+    * NULL: export will not include any audit information 
+    * NAMES_AND_DATES: export will include created on, created by, updated on,
+    updated by values if they exist.
+    * DATES_ONLY: export will include created on and updated on values if they
+    exist. Usernames will not be included.
+
+    -debug|-de
+    Enable Debug output
+
+    -deploymentsystem|-desy <deploymentsystem>
+    Deployment system for exported feedback
+
+    -dir|-di <dir> {PATH}
+    Save all files in the given directory, e.g. -dir some/sub/directory
+
+    -disable-exp-comments|-dexc
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expaclassignments|-exacl
+    Export ACL User Role Assignments 
+
+    -expcomments|-exco
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    -expcomponents|-exc <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    -expfeedback|-exfe
+    Export team development feedback for all workspaces or identified by
+    -workspaceid 
+
+    -expfeedbacksince|-exfs <expfeedbacksince> {yyyy-MM-dd}
+    Export team development feedback since date in the format YYYYMMDD
+
+    -expfiles|-exfi
+    Export all workspace files identified by -workspaceid
+
+    -expirnotif|-exir
+    Export all interactive report notifications 
+
+    -expminimal|-exmi
+    Only export workspace definition, users, and groups
+
+    -expnosubscriptions|-exns
+    Do not export references to subscribed components 
+
+    -exporiginalids|-exoi
+    Causes export to emit ids as they are in the system
+
+    -exppubreports|-exre
+    Export all user saved public interactive reports 
+
+    -expruntimeinstances|-exrin <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    -expsavedreports|-exsr
+    Export all user saved interactive reports 
+
+    -expsupportingobjects|-exso <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    -expteamdevdata|-exte
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    -exptranslations|-extr
+    Export the translation mappings and all text from the translation repository
+    
+
+    -exptype|-exty <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    -expworkspace|-exwo
+    Export workspace identified by -workspaceid or all workspaces if
+    -workspaceid not specified 
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -instance|-in
+    Export all applications 
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -split|-sp
+    Split applications into multiple files
+
+    -workspaceid|-woi <workspaceid> {INTEGER}
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export an application with the application id is 1234.
+      SQL> apex export -applicationid 1234
+    
+    Export all applications in the workspace with id is 1908816359534887.
+      SQL> apex export -workspaceid 1908816359534887
+    
+    To export an application as a directory with each application component
+    split into a separate file, use the apex export command and include the
+    application ID and the -split option.
+      SQL> apex export -applicationid 1234 -split
+    
+    To export an application in APEXlang format, use the apex export command,
+    include the application ID and set -exptype to APEXLANG.
+      SQL> apex export -applicationid 1234 -exptype APEXLANG
+
+
+  EXPORT-ALL-APPLICATIONS
+
+  Export all applications in a workspace
+
+  Usage:
+
+    export-all-applications|exaa {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -disable-exp-comments|-dexc
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expaclassignments|-exacl
+    Export ACL User Role Assignments 
+
+    -expcomments|-exco
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    -expcomponents|-exc <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    -expirnotif|-exir
+    Export all interactive report notifications 
+
+    -expnosubscriptions|-exns
+    Do not export references to subscribed components 
+
+    -exporiginalids|-exoi
+    Causes export to emit ids as they are in the system
+
+    -exppubreports|-exre
+    Export all user saved public interactive reports 
+
+    -expruntimeinstances|-exrin <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    -expsavedreports|-exsr
+    Export all user saved interactive reports 
+
+    -expsupportingobjects|-exso <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    -exptranslations|-extr
+    Export the translation mappings and all text from the translation repository
+    
+
+    -exptype|-exty <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -split|-sp
+    Split applications into multiple files
+
+    -workspaceid|-woi <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export all applications in the workspace with id is 1908816359534887.
+     SQL> apex export-all-applications -workspaceid 1908816359534887
+    
+    Export all applications in the workspace with id is 1908816359534887 in
+    APEXlang format.
+     SQL> apex export-all-applications -workspaceid 1908816359534887 -exptype
+    APEXLANG
+    
+
+
+  EXPORT-ALL-WORKSPACES
+
+  Export all workspaces without their applications, structure
+  only.
+
+  Usage:
+
+    export-all-workspaces|exaw {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expminimal|-exmi
+    Only export workspace definition, users, and groups
+
+    -expteamdevdata|-exte
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+  Examples:
+
+    Export all workspaces.
+     SQL> apex export-all-workspaces 
+    
+
+
+  EXPORT-APPLICATION
+
+  Export all or the parts of an application
+
+  Usage:
+
+    export-application|exap {OPTIONS}
+
+  Options:
+
+    -applicationid|-api <applicationid> {INTEGER} [required]
+    ID for application to be exported
+
+    -audittype|-auty <audittype> {DATES_ONLY|NAMES_AND_DATES|NULL} (NULL)
+    Specifies the detail of audit information to include: 
+    * NULL: export will not include any audit information 
+    * NAMES_AND_DATES: export will include created on, created by, updated on,
+    updated by values if they exist.
+    * DATES_ONLY: export will include created on and updated on values if they
+    exist. Usernames will not be included.
+
+    -debug|-de
+    Enable Debug output
+
+    -disable-exp-comments|-dexc
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expaclassignments|-exacl
+    Export ACL User Role Assignments 
+
+    -expcomments|-exco
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    -expcomponents|-exc <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    -expirnotif|-exir
+    Export all interactive report notifications 
+
+    -expnosubscriptions|-exns
+    Do not export references to subscribed components 
+
+    -exporiginalids|-exoi
+    Causes export to emit ids as they are in the system
+
+    -exppubreports|-exre
+    Export all user saved public interactive reports 
+
+    -expruntimeinstances|-exrin <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    -expsavedreports|-exsr
+    Export all user saved interactive reports 
+
+    -expsupportingobjects|-exso <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    -exptranslations|-extr
+    Export the translation mappings and all text from the translation repository
+    
+
+    -exptype|-exty <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -split|-sp
+    Split applications into multiple files
+
+  Examples:
+
+    Export a single application.
+     SQL> apex export-application -api 101
+    
+    Export a single application in APEXlang format.
+     SQL> apex export-application -api 101 -exptype APEXLANG
+
+
+  EXPORT-COMPONENTS
+
+  Export specific components within an application
+
+  Usage:
+
+    export-components|exco {OPTIONS}
+
+  Options:
+
+    -applicationid|-api <applicationid> {INTEGER} [required]
+    ID for application to be exported
+
+    -debug|-de
+    Enable Debug output
+
+    -disable-exp-comments|-dexc
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expaclassignments|-exacl
+    Export ACL User Role Assignments 
+
+    -expcomments|-exco
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    -expcomponents|-exc <expcomponents> [required]
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    -expirnotif|-exir
+    Export all interactive report notifications 
+
+    -expnosubscriptions|-exns
+    Do not export references to subscribed components 
+
+    -exporiginalids|-exoi
+    Causes export to emit ids as they are in the system
+
+    -exppubreports|-exre
+    Export all user saved public interactive reports 
+
+    -expsavedreports|-exsr
+    Export all user saved interactive reports 
+
+    -expsupportingobjects|-exso <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    -exptranslations|-extr
+    Export the translation mappings and all text from the translation repository
+    
+
+    -exptype|-exty <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -split|-sp
+    Split applications into multiple files
+
+  Examples:
+
+    Export application components.
+     SQL> apex export-components -api 101 -expcomponents PAGE:1
+    
+    Export application components in APEXlang format.
+     SQL> apex export-components -api 101 -expcomponents PAGE:1 -exptype
+    APEXLANG
+
+
+  EXPORT-FEEDBACK
+
+  Export workspace feedback 
+
+  Usage:
+
+    export-feedback|exfe {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -deploymentsystem|-desy <deploymentsystem>
+    Deployment system for exported feedback
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expfeedbacksince|-exfs <expfeedbacksince> {yyyy-MM-dd}
+    Export team development feedback since date in the format YYYYMMDD
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -workspaceid|-woi <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export a workspace feedback.
+     SQL> apex export-feedback -woi 1908816359534887
+
+
+  EXPORT-INSTANCE
+
+  Export all applications in all workspaces that are not
+  hidden
+
+  Usage:
+
+    export-instance|exin {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -disable-exp-comments|-dexc
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expaclassignments|-exacl
+    Export ACL User Role Assignments 
+
+    -expcomments|-exco
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    -expcomponents|-exc <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    -expirnotif|-exir
+    Export all interactive report notifications 
+
+    -expnosubscriptions|-exns
+    Do not export references to subscribed components 
+
+    -exporiginalids|-exoi
+    Causes export to emit ids as they are in the system
+
+    -exppubreports|-exre
+    Export all user saved public interactive reports 
+
+    -expruntimeinstances|-exrin <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    -expsavedreports|-exsr
+    Export all user saved interactive reports 
+
+    -expsupportingobjects|-exso <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    -exptranslations|-extr
+    Export the translation mappings and all text from the translation repository
+    
+
+    -exptype|-exty <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -split|-sp
+    Split applications into multiple files
+
+  Examples:
+
+    Export all applications in all workspaces that are not hidden.
+     SQL> apex export-instance
+    
+    Export all applications in all workspaces that are not hidden in APEXlang
+    format.
+     SQL> apex export-instance -exptype APEXLANG
+
+
+  EXPORT-STATIC-FILES
+
+  Export static files in a workspace
+
+  Usage:
+
+    export-static-files|exsf {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -workspaceid|-woi <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export static files in a workspace.
+     SQL> apex export-static-files -woi 1908816359534887
+
+
+  EXPORT-WORKSPACE
+
+  Export workspace without the applications, structure
+  only.
+
+  Usage:
+
+    export-workspace|exwo {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -exitwhendone|-exwd
+    When true will cause SqlCl to exit upon completion of command.
+
+    -expminimal|-exmi
+    Only export workspace definition, users, and groups
+
+    -expteamdevdata|-exte
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    -overwrite-files|-ovf
+    Overwrite any files produced by this process if they already exist
+
+    -skipexportdate|-sked
+    Skip export date in application export files
+
+    -workspaceid|-woi <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export workspace without the applications, structure only.
+     SQL> apex export-workspace -woi 1908816359534887
+
+
+  GENERATE
+
+  Generates starter application in APEXlang format.
+
+  Usage:
+
+    generate|gen {OPTIONS}
+
+  Options:
+
+    -alias|-al <alias>
+    Specify the application alias that will be used in the generated application
+    files instead of the default
+
+    -dir|-di <dir> {PATH}
+    The directory to generate starter application files
+
+    -force|-f
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    -id|-id <id> {INTEGER}
+    Specify the application id that will be put in the generated default
+    deployment file
+
+    -name|-n <name>
+    Specify the application name that will be used in the generated application
+    files instead of the default
+
+    -schema|-sch <schema>
+    Specify the parsing schema that will be put in the generated default
+    deployment file
+
+    -workspace|-ws <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    -workspaceid|-woi <workspaceid> {INTEGER}
+    Specify the workspace id which will retrieve the workspace name to be put in
+    the generated default deployment file
+
+  Examples:
+
+    Generate starter application in current directory.
+      SQL> apex generate
+    
+    Generate starter application in specified directory.
+      SQL> apex generate -dir ./projects
+    
+    Generate starter application with specific name.
+      SQL> apex generate -name "Hello World"
+    
+    Generate with specific workspace id.
+      SQL> apex generate -workspaceid 90000
+    
+
+
+  IMPORT
+
+  Imports the APEXlang input using current connection. When no input path is
+  provided, defaults to using current directory.
+
+  Usage:
+
+    import|imp {OPTIONS}
+
+  Options:
+
+    -alias|-al <alias>
+    Override the alias in the APEXlang input that the APEX application will use
+    on import.
+
+    -debug|-de
+    Enable Debug output
+
+    -deployment|-d <deployment>
+    Specify the path to the deployment file to use for import.
+
+    -files|-fi <files>
+    Space-delimited list of paths to files from the application input directory
+    to import exclusively. File paths containing wild cards and globs are
+    supported. This option is supported in APEX 26.2 and later.
+
+    -id|-id <id> {INTEGER}
+    Override the application id in the APEXlang input that the APEX application
+    will use on import.
+
+    -image-prefix|-impr <image-prefix>
+    Override the image prefix in the APEXlang input that the APEX application
+    will use on import.
+
+    -input|-i <input>
+    The path to the APEXlang input to be imported. Can be directory, zip file or
+    single APEXlang file containing the entire app.
+
+    -name|-n <name>
+    Override the application name in the APEXlang input that the APEX
+    application will use on import.
+
+    -proxy|-pr <proxy>
+    Override the application proxy in the APEXlang input that the APEX
+    application will use on import.
+
+    -schema|-sch <schema>
+    Override the application schema in the APEXlang input that the APEX
+    application will use on import.
+
+    -workspace|-ws <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    -workspaceid|-woi <workspaceid> {INTEGER}
+    The workspace id used for the import process if multiple workspaces are
+    available with current connection.
+
+  Examples:
+
+    Import current directory.
+      SQL> apex import
+    
+    Import directory.
+      SQL> apex import -input ./projects/brookstrut
+    
+    Import zip file
+      SQL> apex import -input ./brookstrut.zip
+    
+    Import APEXlang file.
+      SQL> apex import -input ./application.apx
+    
+    Import under different application id.
+      SQL> apex import -input ./projects/brookstrut -id 1001
+    
+    Import with specific workspace id.
+      SQL> apex import -input ./projects/brookstrut -workspaceid 90000
+    
+    Import of only specific files.
+      SQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/pages/p00001-home.apx ./brookstrut/pages/p00019-reports.apx
+    
+    Import of only specific files using glob pattern.
+      SQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/pages/*.apx
+    
+    Import of only specific files using nested glob pattern.
+      SQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/shared-components/plugins/template-component/**
+    
+    ZIP safety limits for APEXlang import are configured with the apexlang_zip
+    settings namespace.
+      SQL> set apexlang_zip max_entry_count 1024
+
+
+  LIST
+
+  Lists applications installed in the database.
+
+  Usage:
+
+    list|li {OPTIONS}
+
+  Options:
+
+    -applicationid|-api <applicationid> {INTEGER}
+    List all components in the application 
+
+    -changesby|-chb <changesby>
+    Expects string parameter. Limit list values to changes by the given user
+
+    -changessince|-chs <changessince> {yyyy-MM-dd}
+    Expects date parameter (yyyy-mm-dd). Limit list values to changes since the
+    given date
+
+    -workspaceid|-woi <workspaceid> {INTEGER}
+    List all applications installed in the workspace
+
+  Examples:
+
+    Lists applications installed in the database.
+      SQL> apex list
+    
+    Lists applications in the workspace with id 1908816359534887.
+      SQL> apex list -workspaceid  1908816359534887
+    
+    Lists components of the application with id 123.
+      SQL> apex list -applicationid 123
+    
+    Lists components of the application with id 123 and changed by ora_user.
+      SQL> apex list -applicationid 123 -changesby ora_user
+    
+    Lists components of the application with id 123 and changed since
+    2024-05-16.
+      SQL> apex list -applicationid 123 -changessince 2024-05-16
+
+
+  LOG
+
+  Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+
+  Examples:
+
+    Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+      SQL> apex log
+
+
+  VALIDATE
+
+  Validates that the APEXlang input can be compiled. When no input path is
+  provided, defaults to using current directory.
+
+  Usage:
+
+    validate|val {OPTIONS}
+
+  Options:
+
+    -debug|-de
+    Enable Debug output
+
+    -deployment|-d <deployment>
+    Specify the path to the deployment file to use for import.
+
+    -input|-i <input>
+    The path to the APEXlang input to validate. Input must be a path to a
+    directory, zip or APEXlang file. APEXlang file input must define the full
+    APEX application.
+
+    -workspace|-ws <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    -workspaceid|-woi <workspaceid> {INTEGER}
+    The workspace id used for the validation process if multiple workspaces are
+    available with current connection.
+
+  Examples:
+
+    Validate current directory.
+      SQL> apex validate
+    
+    Validate directory.
+      SQL> apex validate -input ./projects/brookstrut
+    
+    Validate zip file
+      SQL> apex validate -input ./brookstrut.zip
+    
+    Validate APEXlang file.
+      SQL> apex validate -input ./application.apx
+    
+    Validate with specific workspace id.
+      SQL> apex validate -input ./projects/brookstrut -workspaceid 90000
+    
+
+
+  VERSION
+
+  Display Version information
+
+  Examples:
+
+    Display Version information
+      SQL> apex version
+
+Examples:
+
+  Export an application with the application id is 1234.
+    SQL> apex export -applicationid 1234
+  
+  Export all applications in the workspace with id is 1908816359534887.
+    SQL> apex export -workspaceid 1908816359534887
+  
+  To export an application as a directory with each application component split
+  into a separate file, use the apex export command and include the application
+  ID and the -split option.
+    SQL> apex export -applicationid 1234 -split
+  
+  To export an application in APEXlang format, use the apex export command,
+  include the application ID and set -exptype to APEXLANG.
+    SQL> apex export -applicationid 1234 -exptype APEXLANG
+  
+  Lists applications installed in the database.
+    SQL> apex list
+  Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+    SQL> apex log 

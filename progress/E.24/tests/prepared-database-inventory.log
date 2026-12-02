@@ -1,0 +1,149 @@
+
+Session altered.
+
+
+VERSION_NO
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+24.2.0
+
+
+APPLICATION_ID
+--------------
+APPLICATION_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+WORKSPACE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+	   100
+APEX Delivery Laboratory (Working Copy: E3 heading patch)
+E1_DEV_C
+E1_DEV_C
+
+	   101
+E2 F1 rehearsal (Working Copy: F1 rehearsal headings)
+E1_DEV_C
+E1_DEV_C
+
+	   102
+APEX Delivery Laboratory (Working Copy: E2 Hello patch)
+E1_DEV_C
+E1_DEV_C
+
+	   103
+APEX Delivery Laboratory (Working Copy: E3 screenshot guide)
+E1_DEV_C
+E1_DEV_C
+
+	   104
+APEX Delivery Laboratory (Working Copy: E3 screenshot guide)
+E1_DEV_C
+E1_DEV_C
+
+	   105
+APEX Delivery Laboratory (Working Copy: test5)
+E1_DEV_C
+E1_DEV_C
+
+	  4000
+Oracle APEX App Builder
+INTERNAL
+APEX_240200
+
+	  4020
+Oracle APEX Create App Wizard
+INTERNAL
+APEX_240200
+
+	  4050
+Oracle APEX Internal Administration
+INTERNAL
+APEX_240200
+
+	  4100
+Oracle APEX Home
+INTERNAL
+APEX_240200
+
+	  4155
+Scheme Authentication Login
+INTERNAL
+APEX_240200
+
+	  4300
+Oracle APEX Data Workshop
+INTERNAL
+APEX_240200
+
+	  4350
+Oracle APEX Workspace Administration
+INTERNAL
+APEX_240200
+
+	  4411
+Oracle APEX Builder, Wizard Messages and Native Plug-Ins
+INTERNAL
+APEX_240200
+
+	  4470
+Oracle APEX Runtime Messages
+INTERNAL
+APEX_240200
+
+	  4500
+Oracle APEX SQL Workshop
+INTERNAL
+APEX_240200
+
+	  4550
+Oracle APEX Workspace / INTERNAL Login
+INTERNAL
+APEX_240200
+
+	  4600
+Oracle APEX Issues
+INTERNAL
+APEX_240200
+
+	  4650
+
+APPLICATION_ID
+--------------
+APPLICATION_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+WORKSPACE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+Oracle APEX Feedback
+INTERNAL
+APEX_240200
+
+	  4700
+Oracle APEX New Service Signup
+INTERNAL
+APEX_240200
+
+	  4750
+Oracle APEX Productivity and Sample Applications
+INTERNAL
+APEX_240200
+
+	  4850
+Oracle APEX RESTful Services
+INTERNAL
+APEX_240200
+
+	  8842
+Universal Theme Legacy
+COM.ORACLE.CUST.REPOSITORY
+APEX_240200
+
+      8842.242
+Universal Theme 24.2
+COM.ORACLE.CUST.REPOSITORY
+APEX_240200
+
+
+24 rows selected.
+

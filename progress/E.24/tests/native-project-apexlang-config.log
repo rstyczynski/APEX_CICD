@@ -1,0 +1,10 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project config set -name apex.apexlang -value true
+project config -list -name apex.apexlang
+project config -list -name sqlcl.version
+
+Output:
+Process completed successfully
+Unable to render the settings in a table format due to an error in the printing process
+Unable to render the settings in a table format due to an error in the printing process

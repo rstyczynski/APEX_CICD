@@ -1,0 +1,26 @@
+PDB initialization; random unused administrative password redacted and account locked.
+whenever sqlerror exit failure
+create pluggable database E24PDB admin user e24_admin identified by "[REDACTED generated password]" file_name_convert=('/opt/oracle/oradata/FREE/pdbseed/','/opt/oracle/oradata/FREE/E24PDB/');
+alter pluggable database E24PDB open;
+alter session set container=E24PDB;
+alter user e24_admin account lock;
+select sys_context('USERENV','CON_NAME') from dual;
+exit
+
+
+Pluggable database created.
+
+
+Pluggable database altered.
+
+
+Session altered.
+
+
+User altered.
+
+
+SYS_CONTEXT('USERENV','CON_NAME')
+--------------------------------------------------------------------------------
+E24PDB
+

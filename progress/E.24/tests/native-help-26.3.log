@@ -1,0 +1,2178 @@
+Export APEX Applications
+
+Subcommands:
+
+  [1mEXPORT[0m
+
+  Export APEX applications and or workspaces. 
+
+  Usage:
+
+    [33mexport[0m|[33mex[0m {OPTIONS}
+
+  Options:
+
+    [33m-applicationid[0m|[33m-api[0m <applicationid> {INTEGER}
+    ID for application to be exported
+
+    [33m-audittype[0m|[33m-auty[0m <audittype> {DATES_ONLY|NAMES_AND_DATES|NULL} (NULL)
+    Specifies the detail of audit information to include: 
+    * NULL: export will not include any audit information 
+    * NAMES_AND_DATES: export will include created on, created by, updated on,
+    updated by values if they exist.
+    * DATES_ONLY: export will include created on and updated on values if they
+    exist. Usernames will not be included.
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-deploymentsystem[0m|[33m-desy[0m <deploymentsystem>
+    Deployment system for exported feedback
+
+    [33m-dir[0m|[33m-di[0m <dir> {PATH}
+    Save all files in the given directory, e.g. -dir some/sub/directory
+
+    [33m-disable-exp-comments[0m|[33m-dexc[0m
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expaclassignments[0m|[33m-exacl[0m
+    Export ACL User Role Assignments 
+
+    [33m-expcomments[0m|[33m-exco[0m
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    [33m-expcomponents[0m|[33m-exc[0m <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    [33m-expfeedback[0m|[33m-exfe[0m
+    Export team development feedback for all workspaces or identified by
+    -workspaceid 
+
+    [33m-expfeedbacksince[0m|[33m-exfs[0m <expfeedbacksince> {yyyy-MM-dd}
+    Export team development feedback since date in the format YYYYMMDD
+
+    [33m-expfiles[0m|[33m-exfi[0m
+    Export all workspace files identified by -workspaceid
+
+    [33m-expirnotif[0m|[33m-exir[0m
+    Export all interactive report notifications 
+
+    [33m-expminimal[0m|[33m-exmi[0m
+    Only export workspace definition, users, and groups
+
+    [33m-expnosubscriptions[0m|[33m-exns[0m
+    Do not export references to subscribed components 
+
+    [33m-exporiginalids[0m|[33m-exoi[0m
+    Causes export to emit ids as they are in the system
+
+    [33m-exppubreports[0m|[33m-exre[0m
+    Export all user saved public interactive reports 
+
+    [33m-expruntimeinstances[0m|[33m-exrin[0m <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    [33m-expsavedreports[0m|[33m-exsr[0m
+    Export all user saved interactive reports 
+
+    [33m-expsupportingobjects[0m|[33m-exso[0m <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    [33m-expteamdevdata[0m|[33m-exte[0m
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    [33m-exptranslations[0m|[33m-extr[0m
+    Export the translation mappings and all text from the translation repository
+    
+
+    [33m-exptype[0m|[33m-exty[0m <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML|SQL,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * SQL: Export am APEX application in to SQL format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    [33m-expworkspace[0m|[33m-exwo[0m
+    Export workspace identified by -workspaceid or all workspaces if
+    -workspaceid not specified 
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-instance[0m|[33m-in[0m
+    Export all applications 
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-split[0m|[33m-sp[0m
+    Split applications into multiple files
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER}
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export an application with the application id is 1234.
+      [33mSQL> apex export -applicationid 1234[0m
+    
+    Export all applications in the workspace with id is 1908816359534887.
+      [33mSQL> apex export -workspaceid 1908816359534887[0m
+    
+    To export an application as a directory with each application component
+    split into a separate file, use the apex export command and include the
+    application ID and the -split option.
+      [33mSQL> apex export -applicationid 1234 -split[0m
+    
+    To export an application in APEXlang format, use the apex export command,
+    include the application ID and set -exptype to APEXLANG.
+      [33mSQL> apex export -applicationid 1234 -exptype APEXLANG[0m
+
+
+  [1mEXPORT-ALL-APPLICATIONS[0m
+
+  Export all applications in a workspace
+
+  Usage:
+
+    [33mexport-all-applications[0m|[33mexaa[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-disable-exp-comments[0m|[33m-dexc[0m
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expaclassignments[0m|[33m-exacl[0m
+    Export ACL User Role Assignments 
+
+    [33m-expcomments[0m|[33m-exco[0m
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    [33m-expcomponents[0m|[33m-exc[0m <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    [33m-expirnotif[0m|[33m-exir[0m
+    Export all interactive report notifications 
+
+    [33m-expnosubscriptions[0m|[33m-exns[0m
+    Do not export references to subscribed components 
+
+    [33m-exporiginalids[0m|[33m-exoi[0m
+    Causes export to emit ids as they are in the system
+
+    [33m-exppubreports[0m|[33m-exre[0m
+    Export all user saved public interactive reports 
+
+    [33m-expruntimeinstances[0m|[33m-exrin[0m <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    [33m-expsavedreports[0m|[33m-exsr[0m
+    Export all user saved interactive reports 
+
+    [33m-expsupportingobjects[0m|[33m-exso[0m <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    [33m-exptranslations[0m|[33m-extr[0m
+    Export the translation mappings and all text from the translation repository
+    
+
+    [33m-exptype[0m|[33m-exty[0m <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML|SQL,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * SQL: Export am APEX application in to SQL format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-split[0m|[33m-sp[0m
+    Split applications into multiple files
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export all applications in the workspace with id is 1908816359534887.
+     [33mSQL> apex export-all-applications -workspaceid 1908816359534887[0m
+    
+    Export all applications in the workspace with id is 1908816359534887 in
+    APEXlang format.
+     [33mSQL> apex export-all-applications -workspaceid 1908816359534887 -exptype
+    APEXLANG[0m
+    
+
+
+  [1mEXPORT-ALL-WORKSPACES[0m
+
+  Export all workspaces without their applications, structure
+  only.
+
+  Usage:
+
+    [33mexport-all-workspaces[0m|[33mexaw[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expminimal[0m|[33m-exmi[0m
+    Only export workspace definition, users, and groups
+
+    [33m-expteamdevdata[0m|[33m-exte[0m
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+  Examples:
+
+    Export all workspaces.
+     [33mSQL> apex export-all-workspaces[0m 
+    
+
+
+  [1mEXPORT-APPLICATION[0m
+
+  Export all or the parts of an application
+
+  Usage:
+
+    [33mexport-application[0m|[33mexap[0m {OPTIONS}
+
+  Options:
+
+    [33m-applicationid[0m|[33m-api[0m <applicationid> {INTEGER} [required]
+    ID for application to be exported
+
+    [33m-audittype[0m|[33m-auty[0m <audittype> {DATES_ONLY|NAMES_AND_DATES|NULL} (NULL)
+    Specifies the detail of audit information to include: 
+    * NULL: export will not include any audit information 
+    * NAMES_AND_DATES: export will include created on, created by, updated on,
+    updated by values if they exist.
+    * DATES_ONLY: export will include created on and updated on values if they
+    exist. Usernames will not be included.
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-disable-exp-comments[0m|[33m-dexc[0m
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expaclassignments[0m|[33m-exacl[0m
+    Export ACL User Role Assignments 
+
+    [33m-expcomments[0m|[33m-exco[0m
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    [33m-expcomponents[0m|[33m-exc[0m <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    [33m-expirnotif[0m|[33m-exir[0m
+    Export all interactive report notifications 
+
+    [33m-expnosubscriptions[0m|[33m-exns[0m
+    Do not export references to subscribed components 
+
+    [33m-exporiginalids[0m|[33m-exoi[0m
+    Causes export to emit ids as they are in the system
+
+    [33m-exppubreports[0m|[33m-exre[0m
+    Export all user saved public interactive reports 
+
+    [33m-expruntimeinstances[0m|[33m-exrin[0m <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    [33m-expsavedreports[0m|[33m-exsr[0m
+    Export all user saved interactive reports 
+
+    [33m-expsupportingobjects[0m|[33m-exso[0m <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    [33m-exptranslations[0m|[33m-extr[0m
+    Export the translation mappings and all text from the translation repository
+    
+
+    [33m-exptype[0m|[33m-exty[0m <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML|SQL,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * SQL: Export am APEX application in to SQL format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-split[0m|[33m-sp[0m
+    Split applications into multiple files
+
+  Examples:
+
+    Export a single application.
+     [33mSQL> apex export-application -api 101[0m
+    
+    Export a single application in APEXlang format.
+     [33mSQL> apex export-application -api 101 -exptype APEXLANG[0m
+
+
+  [1mEXPORT-COMPONENTS[0m
+
+  Export specific components within an application
+
+  Usage:
+
+    [33mexport-components[0m|[33mexco[0m {OPTIONS}
+
+  Options:
+
+    [33m-applicationid[0m|[33m-api[0m <applicationid> {INTEGER} [required]
+    ID for application to be exported
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-disable-exp-comments[0m|[33m-dexc[0m
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expaclassignments[0m|[33m-exacl[0m
+    Export ACL User Role Assignments 
+
+    [33m-expcomments[0m|[33m-exco[0m
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    [33m-expcomponents[0m|[33m-exc[0m <expcomponents> [required]
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    [33m-expirnotif[0m|[33m-exir[0m
+    Export all interactive report notifications 
+
+    [33m-expnosubscriptions[0m|[33m-exns[0m
+    Do not export references to subscribed components 
+
+    [33m-exporiginalids[0m|[33m-exoi[0m
+    Causes export to emit ids as they are in the system
+
+    [33m-exppubreports[0m|[33m-exre[0m
+    Export all user saved public interactive reports 
+
+    [33m-expsavedreports[0m|[33m-exsr[0m
+    Export all user saved interactive reports 
+
+    [33m-expsupportingobjects[0m|[33m-exso[0m <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    [33m-exptranslations[0m|[33m-extr[0m
+    Export the translation mappings and all text from the translation repository
+    
+
+    [33m-exptype[0m|[33m-exty[0m <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML|SQL,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * SQL: Export am APEX application in to SQL format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-split[0m|[33m-sp[0m
+    Split applications into multiple files
+
+  Examples:
+
+    Export application components.
+     [33mSQL> apex export-components -api 101 -expcomponents PAGE:1[0m
+    
+    Export application components in APEXlang format.
+     [33mSQL> apex export-components -api 101 -expcomponents PAGE:1 -exptype
+    APEXLANG[0m
+
+
+  [1mEXPORT-FEEDBACK[0m
+
+  Export workspace feedback 
+
+  Usage:
+
+    [33mexport-feedback[0m|[33mexfe[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-deploymentsystem[0m|[33m-desy[0m <deploymentsystem>
+    Deployment system for exported feedback
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expfeedbacksince[0m|[33m-exfs[0m <expfeedbacksince> {yyyy-MM-dd}
+    Export team development feedback since date in the format YYYYMMDD
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export a workspace feedback.
+     [33mSQL> apex export-feedback -woi 1908816359534887[0m
+
+
+  [1mEXPORT-INSTANCE[0m
+
+  Export all applications in all workspaces that are not
+  hidden
+
+  Usage:
+
+    [33mexport-instance[0m|[33mexin[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-disable-exp-comments[0m|[33m-dexc[0m
+    Disable comments in export in APEX 26.1 on higher. Use EXPCOMMENTS option on
+    earlier APEX versions.
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expaclassignments[0m|[33m-exacl[0m
+    Export ACL User Role Assignments 
+
+    [33m-expcomments[0m|[33m-exco[0m
+    Export developer comments. Deprecated for APEX 26.1 or higher since comments
+    are included in export by default. Use DISABLE-EXP-COMMENTS option to omit
+    them.
+
+    [33m-expcomponents[0m|[33m-exc[0m <expcomponents>
+    Export application components. Parameters must be of form TYPE:ID, multiple
+    values must be quoted "TYPE:ID TYPE:ID" 
+
+    [33m-expirnotif[0m|[33m-exir[0m
+    Export all interactive report notifications 
+
+    [33m-expnosubscriptions[0m|[33m-exns[0m
+    Do not export references to subscribed components 
+
+    [33m-exporiginalids[0m|[33m-exoi[0m
+    Causes export to emit ids as they are in the system
+
+    [33m-exppubreports[0m|[33m-exre[0m
+    Export all user saved public interactive reports 
+
+    [33m-expruntimeinstances[0m|[33m-exrin[0m <expruntimeinstances> {TASK|WORKFLOW,...} (NULL)
+    Comma separated list for which to export runtime instance data.
+    * WORKFLOW: Export workflow instances and task instances associated to a
+    workflow.
+    * TASK: Export task instances not associated to any workflow.
+
+    [33m-expsavedreports[0m|[33m-exsr[0m
+    Export all user saved interactive reports 
+
+    [33m-expsupportingobjects[0m|[33m-exso[0m <expsupportingobjects> {I|N|Y} (Y)
+    Pass (Y)es, (N)o or (I)nstall to override the default 
+
+    [33m-exptranslations[0m|[33m-extr[0m
+    Export the translation mappings and all text from the translation repository
+    
+
+    [33m-exptype[0m|[33m-exty[0m <exptype>
+    {APEXLANG|APPLICATION_SOURCE|CHECKSUM-SH1|CHECKSUM-SH256|EMBEDDED_CODE|READABLE_JSON|READABLE_YAML|SQL,...}
+    (APPLICATION_SOURCE)
+    Comma delimited list of export types to perform: 
+    * APPLICATION_SOURCE: Export an APEX application using other parameters
+    passed.
+    * APEXLANG: Export a readable version of the application meta-data in
+    APEXlang format.
+    * SQL: Export am APEX application in to SQL format.
+    * EMBEDDED_CODE: Export code such as SQL, PL/SQL and Javascript. APEX
+    ignores all other options when EMBEDDED_CODE is selected.
+    * CHECKSUM-SH1: Export a SHA1 checksum that is independent of IDs and can be
+    compared across instances and workspaces.
+    * CHECKSUM-SH256: Export a SHA-256 checksum that is independent of IDs and
+    can be compared across instances and workspaces.
+    * READABLE_JSON: Export a readable version of the application meta-data in
+    JSON format.
+    * READABLE_YAML: Export a readable version of the application meta-data in
+    YAML format.
+    On APEX version 26.1 and after readable formats will be exported as
+    APEXlang.
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-split[0m|[33m-sp[0m
+    Split applications into multiple files
+
+  Examples:
+
+    Export all applications in all workspaces that are not hidden.
+     [33mSQL> apex export-instance[0m
+    
+    Export all applications in all workspaces that are not hidden in APEXlang
+    format.
+     [33mSQL> apex export-instance -exptype APEXLANG[0m
+
+
+  [1mEXPORT-STATIC-FILES[0m
+
+  Export static files in a workspace
+
+  Usage:
+
+    [33mexport-static-files[0m|[33mexsf[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export static files in a workspace.
+     [33mSQL> apex export-static-files -woi 1908816359534887[0m
+
+
+  [1mEXPORT-WORKSPACE[0m
+
+  Export workspace without the applications, structure
+  only.
+
+  Usage:
+
+    [33mexport-workspace[0m|[33mexwo[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-exitwhendone[0m|[33m-exwd[0m
+    When true will cause SqlCl to exit upon completion of command.
+
+    [33m-expminimal[0m|[33m-exmi[0m
+    Only export workspace definition, users, and groups
+
+    [33m-expteamdevdata[0m|[33m-exte[0m
+    Export team development data for all workspaces or identified by
+    -workspaceid 
+
+    [33m-overwrite-files[0m|[33m-ovf[0m
+    Overwrite any files produced by this process if they already exist
+
+    [33m-skipexportdate[0m|[33m-sked[0m
+    Skip export date in application export files
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER} [required]
+    Workspace ID for which all applications to be exported or the workspace to
+    be exported
+
+  Examples:
+
+    Export workspace without the applications, structure only.
+     [33mSQL> apex export-workspace -woi 1908816359534887[0m
+
+
+  [1mGENERATE[0m
+
+  Generates starter application in APEXlang format.
+
+  Usage:
+
+    [33mgenerate[0m|[33mgen[0m {OPTIONS}
+
+  Options:
+
+    [33m-alias[0m|[33m-al[0m <alias>
+    Specify the application alias that will be used in the generated application
+    files instead of the default
+
+    [33m-dir[0m|[33m-di[0m <dir> {PATH}
+    The directory to generate starter application files
+
+    [33m-force[0m|[33m-f[0m
+    If the directory and files already exist in creation location, providing
+    this parameter will remove all existing directory and files. If exporting
+    component, only the component files will be removed.
+
+    [33m-id[0m|[33m-id[0m <id> {INTEGER}
+    Specify the application id that will be put in the generated default
+    deployment file
+
+    [33m-name[0m|[33m-n[0m <name>
+    Specify the application name that will be used in the generated application
+    files instead of the default
+
+    [33m-schema[0m|[33m-sch[0m <schema>
+    Specify the parsing schema that will be put in the generated default
+    deployment file
+
+    [33m-workspace[0m|[33m-ws[0m <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER}
+    Specify the workspace id which will retrieve the workspace name to be put in
+    the generated default deployment file
+
+  Examples:
+
+    Generate starter application in current directory.
+      [33mSQL> apex generate[0m
+    
+    Generate starter application in specified directory.
+      [33mSQL> apex generate -dir ./projects[0m
+    
+    Generate starter application with specific name.
+      [33mSQL> apex generate -name "Hello World"[0m
+    
+    Generate with specific workspace id.
+      [33mSQL> apex generate -workspaceid 90000[0m
+    
+
+
+  [1mIMPORT[0m
+
+  Imports the APEXlang input using current connection. When no input path is
+  provided, defaults to using current directory.
+
+  Usage:
+
+    [33mimport[0m|[33mimp[0m {OPTIONS}
+
+  Options:
+
+    [33m-alias[0m|[33m-al[0m <alias>
+    Override the alias in the APEXlang input that the APEX application will use
+    on import.
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-deployment[0m|[33m-d[0m <deployment>
+    Specify the path to the deployment file to use for import.
+
+    [33m-files[0m|[33m-fi[0m <files>
+    Space-delimited list of paths to files from the application input directory
+    to import exclusively. File paths containing wild cards and globs are
+    supported. This option is supported in APEX 26.2 and later.
+
+    [33m-id[0m|[33m-id[0m <id> {INTEGER}
+    Override the application id in the APEXlang input that the APEX application
+    will use on import.
+
+    [33m-image-prefix[0m|[33m-impr[0m <image-prefix>
+    Override the image prefix in the APEXlang input that the APEX application
+    will use on import.
+
+    [33m-input[0m|[33m-i[0m <input>
+    The path to the APEXlang input to be imported. Can be directory, zip file or
+    single APEXlang file containing the entire app.
+
+    [33m-name[0m|[33m-n[0m <name>
+    Override the application name in the APEXlang input that the APEX
+    application will use on import.
+
+    [33m-proxy[0m|[33m-pr[0m <proxy>
+    Override the application proxy in the APEXlang input that the APEX
+    application will use on import.
+
+    [33m-schema[0m|[33m-sch[0m <schema>
+    Override the application schema in the APEXlang input that the APEX
+    application will use on import.
+
+    [33m-workspace[0m|[33m-ws[0m <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER}
+    The workspace id used for the import process if multiple workspaces are
+    available with current connection.
+
+  Examples:
+
+    Import current directory.
+      [33mSQL> apex import[0m
+    
+    Import directory.
+      [33mSQL> apex import -input ./projects/brookstrut[0m
+    
+    Import zip file
+      [33mSQL> apex import -input ./brookstrut.zip[0m
+    
+    Import APEXlang file.
+      [33mSQL> apex import -input ./application.apx[0m
+    
+    Import under different application id.
+      [33mSQL> apex import -input ./projects/brookstrut -id 1001[0m
+    
+    Import with specific workspace id.
+      [33mSQL> apex import -input ./projects/brookstrut -workspaceid 90000[0m
+    
+    Import of only specific files.
+      [33mSQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/pages/p00001-home.apx ./brookstrut/pages/p00019-reports.apx[0m
+    
+    Import of only specific files using glob pattern.
+      [33mSQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/pages/*.apx[0m
+    
+    Import of only specific files using nested glob pattern.
+      [33mSQL> apex import -id 100 -input ./brookstrut -files
+    ./brookstrut/shared-components/plugins/template-component/**[0m
+    
+    ZIP safety limits for APEXlang import are configured with the apexlang_zip
+    settings namespace.
+      [33mSQL> set apexlang_zip max_entry_count 1024[0m
+
+
+  [1mLIST[0m
+
+  Lists applications installed in the database.
+
+  Usage:
+
+    [33mlist[0m|[33mli[0m {OPTIONS}
+
+  Options:
+
+    [33m-applicationid[0m|[33m-api[0m <applicationid> {INTEGER}
+    List all components in the application 
+
+    [33m-changesby[0m|[33m-chb[0m <changesby>
+    Expects string parameter. Limit list values to changes by the given user
+
+    [33m-changessince[0m|[33m-chs[0m <changessince> {yyyy-MM-dd}
+    Expects date parameter (yyyy-mm-dd). Limit list values to changes since the
+    given date
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER}
+    List all applications installed in the workspace
+
+  Examples:
+
+    Lists applications installed in the database.
+      [33mSQL> apex list[0m
+    
+    Lists applications in the workspace with id 1908816359534887.
+      [33mSQL> apex list -workspaceid  1908816359534887[0m
+    
+    Lists components of the application with id 123.
+      [33mSQL> apex list -applicationid 123[0m
+    
+    Lists components of the application with id 123 and changed by ora_user.
+      [33mSQL> apex list -applicationid 123 -changesby ora_user[0m
+    
+    Lists components of the application with id 123 and changed since
+    2024-05-16.
+      [33mSQL> apex list -applicationid 123 -changessince 2024-05-16[0m
+
+
+  [1mLOG[0m
+
+  Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+
+  Examples:
+
+    Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+      [33mSQL> apex log[0m
+
+
+  [1mVALIDATE[0m
+
+  Validates that the APEXlang input can be compiled. When no input path is
+  provided, defaults to using current directory.
+
+  Usage:
+
+    [33mvalidate[0m|[33mval[0m {OPTIONS}
+
+  Options:
+
+    [33m-debug[0m|[33m-de[0m
+    Enable Debug output
+
+    [33m-deployment[0m|[33m-d[0m <deployment>
+    Specify the path to the deployment file to use for import.
+
+    [33m-input[0m|[33m-i[0m <input>
+    The path to the APEXlang input to validate. Input must be a path to a
+    directory, zip or APEXlang file. APEXlang file input must define the full
+    APEX application.
+
+    [33m-workspace[0m|[33m-ws[0m <workspace>
+    The workspace name used for generate, validate or import commands if
+    multiple workspaces are available with current connection. If workspace id
+    option is also provided, that value will be used instead of this option.
+
+    [33m-workspaceid[0m|[33m-woi[0m <workspaceid> {INTEGER}
+    The workspace id used for the validation process if multiple workspaces are
+    available with current connection.
+
+  Examples:
+
+    Validate current directory.
+      [33mSQL> apex validate[0m
+    
+    Validate directory.
+      [33mSQL> apex validate -input ./projects/brookstrut[0m
+    
+    Validate zip file
+      [33mSQL> apex validate -input ./brookstrut.zip[0m
+    
+    Validate APEXlang file.
+      [33mSQL> apex validate -input ./application.apx[0m
+    
+    Validate with specific workspace id.
+      [33mSQL> apex validate -input ./projects/brookstrut -workspaceid 90000[0m
+    
+
+
+  [1mVERSION[0m
+
+  Display Version information
+
+  Examples:
+
+    Display Version information
+      [33mSQL> apex version[0m
+
+Examples:
+
+  Export an application with the application id is 1234.
+    [33mSQL> apex export -applicationid 1234[0m
+  
+  Export all applications in the workspace with id is 1908816359534887.
+    [33mSQL> apex export -workspaceid 1908816359534887[0m
+  
+  To export an application as a directory with each application component split
+  into a separate file, use the apex export command and include the application
+  ID and the -split option.
+    [33mSQL> apex export -applicationid 1234 -split[0m
+  
+  To export an application in APEXlang format, use the apex export command,
+  include the application ID and set -exptype to APEXLANG.
+    [33mSQL> apex export -applicationid 1234 -exptype APEXLANG[0m
+  
+  Lists applications installed in the database.
+    [33mSQL> apex list[0m
+  Reports APEX application usage from APEX_WORKSPACE_LOG_SUMMARY.
+    [33mSQL> apex log[0m 
+APEXLANG not found.
+For help on a topic type help <topic> 
+List of Help topics available:
+                                            
+  /                  Executes the most      
+                     recently executed SQL  
+                     command or PL/SQL      
+                     block which is stored  
+                     in the SQL buffer      
+                                            
+  @                  Runs the SQLcl         
+                     statements in the      
+                     specified script. The  
+                     script can be called   
+                     from the local file    
+                     system or a web        
+                     server.                
+                                            
+  @@                 Runs the specified     
+                     script. This command   
+                     is almost identical    
+                     to the @ command. It   
+                     is useful for running  
+                     nested scripts         
+                     because it has the     
+                     additional             
+                     functionality of       
+                     looking for the        
+                     nested script in the   
+                     same url or path as    
+                     the calling script.    
+                                            
+  ACCEPT             Reads a line of input  
+                     and stores it in a     
+                     given substitution     
+                     variable               
+                                            
+  [1;4mALIAS[m              Alias is a command     
+                     which allows you to    
+                     save a sql, plsql or   
+                     sqlplus script and     
+                     assign it a shortcut   
+                     command                
+                                            
+  [1;4mANNOTATION[m         Manage schema          
+                     annotations and        
+                     enrich database        
+                     metadata               
+                                            
+  [1;4mAPEX[m               Export APEX            
+                     Applications           
+                                            
+  APPEND             Adds text to the end   
+                     of the current line    
+                     in the SQL buffer      
+                                            
+  [1;4mAQ[m                 Advanced Queue         
+                     command-line           
+                                            
+  [1;4mARBORI[m             Arbori is a query      
+                     language that takes a  
+                     parse tree as an       
+                     input and builds a     
+                     result set per         
+                     specifications         
+                     defined in a query     
+                                            
+  ARCHIVE_LOG        Displays information   
+                     about redo log files   
+                                            
+  [1;4mARGUMENT[m           Define SQL*Plus        
+                     parameters to SQL      
+                     scripts. The argument  
+                     command will add a     
+                     DEFINE for the         
+                     parameter if one does  
+                     not exist              
+                                            
+  [1;4mAWR[m                Creates and retrieves  
+                     AWR reports for the    
+                     currently connected    
+                     instance               
+                                            
+  [1;4mBACKGROUND[m         Run commands in the    
+                     background             
+                                            
+  [1;4mBLOCKCHAIN_TABLE[m   Integrates the         
+                     DBMS_BLOCKCHAIN_TABLE  
+                     package into SQLcl     
+                                            
+  BREAK              Specifies where        
+                     changes occur in a     
+                     report and the         
+                     formatting action to   
+                     perform                
+                                            
+  [1;4mBRIDGE[m             Used mainly to script  
+                     data move between      
+                     two                    
+                     connections/schemas    
+                                            
+  BTITLE             Places and formats a   
+                     specified title at     
+                     the bottom of each     
+                     report page, or lists  
+                     the current BTITLE     
+                     definition             
+                                            
+  [1;4mCD[m                 Changes the path used  
+                     to look for scripts    
+                     after startup          
+                                            
+  [1;4mCERTIFICATE[m        Integrates the         
+                     DBMS_USER_CERTS        
+                     package into SQLcl     
+                                            
+  CHANGE             Changes the first      
+                     occurrence of the      
+                     specified text on the  
+                     current line of the    
+                     SQL buffer             
+                                            
+  CLEAR              Clear the screen       
+                                            
+  [1;4mCLOUDSTORAGE[m       configure cloud        
+                     storage settings and   
+                     manage objects (list,  
+                     get, put, delete,      
+                     peek)                  
+                                            
+  [1;4mCODESCAN[m           Analyze PL/SQL code    
+                     for quality, style,    
+                     and best practices.    
+                                            
+  COLUMN             Specifies display      
+                     attributes for a       
+                     given column           
+                                            
+  COMPUTE            In combination with    
+                     the BREAK command,     
+                     calculates and prints  
+                     summary lines using    
+                     various standard       
+                     computations           
+                                            
+  CONNECT            Connects a given       
+                     username to the        
+                     Oracle Database        
+                                            
+  [1;4mCONNMGR[m            The Connection         
+                     manager (CONNMGR)      
+                     command allows you to  
+                     import connections     
+                     from SQLDeveloper,     
+                     list and test them.    
+                                            
+  [1;4mCOPY[m               Copies data from a     
+                     query to a table in    
+                     the same or another    
+                     database               
+                                            
+  [1;4mCTAS[m               Uses DBMS_METADATA to  
+                     extract the DDL for    
+                     the existing table     
+                     Then modifies that     
+                     into a create table    
+                     as select * from       
+                                            
+  [1;4mDATAPUMP[m           DataPump Commands for  
+                     exporting and          
+                     importing databases    
+                                            
+  [1;4mDBCCRED[m            DB CLOUD CREDENTIAL    
+                     command provides       
+                     DBMS_CLOUD package     
+                     support to manage      
+                     DBMS_CLOUD             
+                     credentials            
+                                            
+  [1;4mDDL[m                Generates the code to  
+                     reconstruct the        
+                     selected object        
+                                            
+  DEFINE             Specifies a            
+                     substitution variable  
+                     and assigns a CHAR     
+                     value to it, or lists  
+                     the value and          
+                     variable type of a     
+                     single variable or     
+                     all variables.         
+                                            
+  DEL                Deletes one or more    
+                     lines of the SQL       
+                     buffer                 
+                                            
+  [1;4mDEP[m                Display database       
+                     object dependencies    
+                                            
+  DESCRIBE           Lists the column       
+                     definitions for a      
+                     table, view, or        
+                     synonym, or the        
+                     specifications for a   
+                     function or procedure  
+                                            
+  [1;4mDG[m                 Manage a Data Guard    
+                     broker configuration   
+                     and its databases      
+                     directly from the CLI  
+                                            
+  [1;4mDIFF[m               Compares two schemas   
+                     and generates a SQL    
+                     file with the          
+                     differences            
+                                            
+  [1;4mDIRS[m               Display the list of    
+                     currently remembered   
+                     directories            
+                                            
+  DISCONNECT         Disconnect from the    
+                     current database       
+                                            
+  EDIT               Invokes an operating   
+                     system text editor on  
+                     the contents of the    
+                     specified file or on   
+                     the contents of the    
+                     SQL buffer             
+                                            
+  EXECUTE            Executes a single      
+                     PL/SQL statement or    
+                     runs a stored          
+                     procedure              
+                                            
+  EXIT               Commits or rolls back  
+                     all pending changes,   
+                     logs out of Oracle,    
+                     terminates SQLcl and   
+                     returns control to     
+                     the operating system   
+                                            
+  [1;4mFIND[m               Find all occurrences   
+                     of a given file        
+                                            
+  [1;4mFORMAT[m             formats the script in  
+                     the SQLcl Buffer       
+                                            
+  GET                Loads a SQL statement  
+                     or PL/SQL block from   
+                     a script into the      
+                     SQL buffer             
+                                            
+  [1;4mHELP[m                                      
+                                            
+  [1;4mHISTORY[m            View, search and       
+                     manage command         
+                     history                
+                                            
+  HOST               Executes an operating  
+                     system command         
+                     without leaving SQLcl  
+                                            
+  [1;4mIMMUTABLE_TABLE[m    Integrates the         
+                     DBMS_IMMUTABLE_TABLE   
+                     package into SQLcl     
+                                            
+  [1;4mINFO[m               Provides a detailed    
+                     description of the     
+                     objects requested      
+                                            
+  [1;4mINFO+[m              Provides a detailed    
+                     description of the     
+                     objects requested      
+                     with additional        
+                     column statistics      
+                                            
+  [1;4mINFORMATION[m        Provides a detailed    
+                     description of the     
+                     objects requested      
+                                            
+  INPUT              Adds one or more new   
+                     lines of text after    
+                     the current line in    
+                     the SQL buffer         
+                                            
+  [1;4mJOBS[m               List Jobs details      
+                     that are running in    
+                     the background         
+                                            
+  [1;4mKEYMAP[m             Keymap actions,        
+                     bindings, detection,   
+                     and reset              
+                                            
+  [1;4mLIQUIBASE[m          Integrates Liquibase   
+                     and provides custom    
+                     changelog generation   
+                     features.              
+                                            
+  LIST               Lists one or more      
+                     lines of the most      
+                     recently executed SQL  
+                     command or PL/SQL      
+                     block which is stored  
+                     in the SQL buffer      
+                                            
+  [1;4mLOAD[m               Loads a comma          
+                     separated value (csv)  
+                     or excel file into a   
+                     table                  
+                                            
+  [1;4mMDB[m                Imports data from MS   
+                     Access Database to     
+                     Oracle Database        
+                                            
+  [1;4mMIGRATEADVISOR[m     Migrate Advisor        
+                     Command for            
+                     pre-migration advisor  
+                     reports                
+                                            
+  [1;4mMLE[m                Load javascript        
+                     libraries to the       
+                     database as MLE        
+                     modules                
+                                            
+  [1;4mMODEL[m              Configure model chat   
+                     and embedding models,  
+                     ingest documents       
+                     into vector tables,    
+                     and manage ingested    
+                     documents.             
+                                            
+  [1;4mMODELER[m            Adds Modeler           
+                     functionality to       
+                     SQLcl                  
+                                            
+  [1;4mNET[m                NET command allows     
+                     you to save a network  
+                     details and assign     
+                     it a shortcut command  
+                                            
+  [1;4mOBJECTSTORAGE[m      The OBJECTSTORAGE      
+                     command provides       
+                     interaction with OCI   
+                     Object Storage         
+                     Services               
+                                            
+  [1;4mOCI[m                The OCI command        
+                     provides interaction   
+                     with OCI Services      
+                                            
+  [1;4mOCIDBMETRICS[m       The ocidbmetrics       
+                     command collects       
+                     metrics from the       
+                     Oracle Database        
+                     Dictionary and sends   
+                     them to the Oracle     
+                     Cloud Infrastructure   
+                     (OCI) Metrics service  
+                                            
+  [1;4mOERR[m               Command to expose      
+                     OERR in the script     
+                     runner                 
+                                            
+  [1;4mORAPKI[m             The orapki utility is  
+                     a command-line tool    
+                     provided to manage     
+                     public key             
+                     infrastructure (PKI)   
+                     elements, such as      
+                     wallets and            
+                     certificate            
+                     revocation lists.      
+                                            
+  PASSWORD           Allows you to change   
+                     a password without     
+                     displaying it on an    
+                     input device           
+                                            
+  PAUSE              Displays the           
+                     specified text then    
+                     waits for the user to  
+                     press RETURN           
+                                            
+  [1;4mPOPD[m               Utilities Pushd, popd  
+                     and dirs commands      
+                                            
+  PRINT              Displays the current   
+                     values of bind         
+                     variables, or lists    
+                     all bind variables.    
+                                            
+  [1;4mPROJECT[m            Provides process and   
+                     tools to standardize   
+                     database CICD          
+                     workflow               
+                                            
+  PROMPT             Sends the specified    
+                     message or a blank     
+                     line to the user's     
+                     screen                 
+                                            
+  [1;4mPUSHD[m              Utilities Pushd, popd  
+                     and dirs commands      
+                                            
+  QUIT               Commits or rolls back  
+                     all pending changes,   
+                     logs out of Oracle,    
+                     terminates SQLcl and   
+                     returns control to     
+                     the operating system   
+                                            
+  [1;4mRCV[m                Manages database       
+                     backups to the         
+                     Autonomous Recovery    
+                     Service                
+                                            
+  REMARK             Begins a comment in a  
+                     script                 
+                                            
+  [1;4mREPEAT[m             repeat sql buffer      
+                                            
+  RESERVED_WORDS     Reserved words in SQL  
+                     and PLSQL              
+                                            
+  [1;4mREST[m               REST command           
+                     generates export       
+                     script which contains  
+                     REST Definitions.      
+                                            
+  RUN                Lists and executes     
+                     the most recently      
+                     executed SQL command   
+                     or PL/SQL block which  
+                     is stored in the SQL   
+                     buffer                 
+                                            
+  SAVE               Saves the contents of  
+                     the SQL buffer in a    
+                     script                 
+                                            
+  [1;4mSCHEMA-INFO[m        Returns schema         
+                     metadata optimized     
+                     for structural         
+                     inspection.            
+                                            
+  [1;4mSCRIPT[m             run a javascript file  
+                                            
+  [1;4mSDK[m                SDKs Command for       
+                     managing sdk versions  
+                                            
+  [1;4mSECRET[m             The Secret command is  
+                     used to store secret   
+                     values securely        
+                                            
+  SET                Sets a system          
+                     variable to alter the  
+                     SQLcl environment      
+                     settings for your      
+                     current session        
+                                            
+  [1;4mSHOW[m               Shows the value of a   
+                     SQLcl system           
+                     variable, or the       
+                     current SQLcl          
+                     environment            
+                                            
+  SHUTDOWN           Shuts down a           
+                     currently running      
+                     Oracle Database        
+                     instance               
+                                            
+  [1;4mSKILLS[m             Manages SQLcl DBTools  
+                     skills.                
+                                            
+  [1;4mSODA[m               Simple Oracle          
+                     Document Access        
+                     (SODA) is a set of     
+                     NoSQL-style APIs       
+                                            
+  SPOOL              Stores command         
+                     results in a file, or  
+                     optionally sends the   
+                     file to a printer      
+                                            
+  [1;4mSSHTUNNEL[m          Creates a tunnel       
+                     using standard ssh     
+                     options                
+                                            
+  START              Runs the SQLcl         
+                     statements in the      
+                     specified script       
+                                            
+  STARTUP            Starts an Oracle       
+                     instance with several  
+                     options, including     
+                     mounting, and opening  
+                     a database             
+                                            
+  STORE              Saves attributes of    
+                     the current SQLcl      
+                     environment in a       
+                     script                 
+                                            
+  TIMING             Timing is only         
+                     available as a switch  
+                                            
+  [1;4mTNSPING[m            ping command           
+                     description            
+                                            
+  [1;4mTOSUB[m              Converts CHAR/VARCHAR  
+                     bind into              
+                     substitution variable  
+                                            
+  TTITLE             Places and formats a   
+                     title at the top of    
+                     each report page       
+                                            
+  UNDEFINE           Deletes one or more    
+                     substitution           
+                     variables that you     
+                     defined either         
+                     explicitly (with the   
+                     DEFINE command), or    
+                     implicitly (with a     
+                     START command          
+                     argument)              
+                                            
+  [1;4mUNLOAD[m             Unload table data      
+                     into a locally         
+                     accessible directory   
+                     or cloud storage       
+                     location               
+                                            
+  VARIABLE           Declares a bind        
+                     variable that can be   
+                     referenced in PL/SQL,  
+                     or lists the current   
+                     display                
+                     characteristics for a  
+                     single variable or     
+                     all variables          
+                                            
+  [1;4mVAULT[m              Adds Hashicorp Vault   
+                     support                
+                                            
+  [1;4mVERSION[m            Displays the current   
+                     SQLcl version or       
+                     validates the current  
+                     session against a      
+                     specified version.     
+                                            
+  [1;4mWAIT4[m              Wait for one or more   
+                     tasks to be finished   
+                     before continuing      
+                     with processing        
+                                            
+  WHENEVER           Performs the           
+                     specified action       
+                     (exits by default)     
+                                            
+  [1;4mWHICH[m              which will list the    
+                     first <filename> it    
+                     finds on the SQLPATH   
+                                            
+  XQUERY             Performs an XQuery     
+                     1.0 query on a         
+                     specified database     
+                                            
+
+CICD SQLcl project extension
+
+Subcommands:
+
+  [1mINIT[0m
+
+  Initialize a new project
+
+  Usage:
+
+    [33minit[0m|[33min[0m {OPTIONS}
+
+  Options:
+
+    [33m-name[0m|[33m-n[0m <name> [required]
+    Define the project name
+
+    [33m-schemas[0m|[33m-s[0m <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    [33m-directory[0m|[33m-d[0m <directory> {PATH}
+    Define the directory in which the project will be created
+    If not specified, the project will be created in the current directory
+
+    [33m-connection-name[0m|[33m-con[0m <connection-name>
+    Specify the SQLcl connection name
+    If not provided, and you are connecting via a named connection, it will
+    automatically add that connection name to the connectionName configuration
+    property
+    If no named connection is used, the connectionName property will remain
+    empty
+
+    [33m-makeroot[0m|[33m-mr[0m
+    Create a root folder named after the project and store all files in this
+    directory
+
+    [33m-package-init[0m|[33m-pi[0m
+    Create the canonical metadata.json template for an OPM-enabled project
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    Initialize a project named "apexsb", linked to the "apexsb_data" and
+    "apexsb" schemas, within the directory "/workspace/projects/", and using the
+    connection name "apexsb_conn" 
+    [33m  SQL> project init -name apexsb -schemas apexsb_data,apexsb -d
+      /workspace/projects -con apexsb_conn[0m
+    Initialize an OPM-enabled project and create metadata.json
+    [33m  SQL> project init -name hr-app -package-init[0m
+
+
+  [1mEXPORT[0m
+
+  Export database objects to your repository
+
+  Usage:
+
+    [33mexport[0m|[33mex[0m {OPTIONS}
+
+  Options:
+
+    [33m-list[0m|[33m-l[0m
+    List all objects in alphabetical order 
+    Outputs the list of objects that will be exported based on the current
+    parameters
+
+    [33m-objects[0m|[33m-o[0m <objects>
+    Define a comma-separated list of objects to export, e.g.
+    HR.COUNTRIES,HR.EMPLOYEES 
+    or export a specific object like and Apex application using APEX.<app_id>
+
+    [33m-schemas[0m|[33m-s[0m <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    [33m-threads[0m|[33m-t[0m <threads>
+    Specify the number of concurrent threads to use with cloned JDBC connections
+    for executing DBMS_METADATA.getDDL. The default value is 5
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    Examples of custom export filters are in ".dbtools/filters/ddl.filters" 
+    [33m  SQL> project export -debug -list -objects REGIONS,COUNTRIES -schemas
+      HR,SCOTT -threads 4 [0m
+    
+    Export a specific Apex application:
+    [33m  SQL> project export -objects APEX.100 -schemas APEXUSER [0m
+
+
+  [1mCONFIG[0m
+
+  The config command is used to view and manage your project configuration
+  properties
+
+  Usage:
+
+    [33mconfig[0m|[33mcfg[0m {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    [1mSET[0m
+
+    Add a new config parameter, or update an existing one
+
+    Usage:
+
+      [33mset[0m|[33ms[0m {OPTIONS}
+
+    Options:
+
+      [33m-name[0m|[33m-n[0m <name> [required]
+      Define the config parameter name
+
+      [33m-value[0m|[33m-va[0m <value> [required]
+      The value to set the config parameter to
+
+      [33m-debug[0m|[33m-de[0m
+      Enable debug information in the output
+
+      [33m-verbose[0m|[33m-v[0m
+      Show additional details about the current process
+
+    Examples:
+
+      Set the parameter "sqlcl.version" to the value 24 with the data type
+      specified as INTEGER
+      [33m  SQL> project config set -name sqlcl.version -type INTEGER -value 24
+        -verbose[0m
+      
+      Set the parameter export.demo.demoComments to True
+      [33m  SQL> project config set -name export.demo.demoComments -type BOOLEAN 
+        -value TRUE -verbose[0m
+      
+      Exclude the AUDIT_LOG table in the HR schema from deployments
+      [33m  SQL> project config set -name stage.excludeObjects -value HR.AUDIT_LOG[0m
+      
+      Exclude multiple objects
+      [33m  SQL> project config set -name stage.excludeObjects -value
+        "ALL.user,HR.AUDIT_LOG,HR.apex.100"[0m
+      
+      Exclude an entire schema from deployments
+      [33m  SQL> project config set -name stage.excludeObjects -value TEST_SCHEMA[0m
+      
+
+
+    [1mDELETE[0m
+
+    Remove a configuration parameter from the project configuration
+    file
+
+    Usage:
+
+      [33mdelete[0m|[33md[0m {OPTIONS}
+
+    Options:
+
+      [33m-name[0m|[33m-n[0m <name>
+      The config parameter name can be used when filtering or editing
+
+      [33m-debug[0m|[33m-de[0m
+      Enable debug information in the output
+
+      [33m-verbose[0m|[33m-v[0m
+      Show additional details about the current process
+
+    Examples:
+
+      Remove the configuration parameter named "schemas" from the project
+      configuration file
+      [33m  SQL> project config delete -name schemas  [0m
+
+  Options:
+
+    [33m-list[0m|[33m-li[0m [required]
+    List your current configuration settings
+
+    [33m-name[0m|[33m-n[0m <name>
+    The config parameter name can be used when filtering or editing
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+  Examples:
+
+    List all configuration parameters within the project and their values in a
+    table format
+    [33m  SQL> project config -list[0m 
+    
+    List  the configuration for the "sqlcl.version" parameter. Use -verbose to
+    include default value and description 
+    [33m  SQL> project config -list -name sqlcl.version -verbose [0m
+    
+    List all configuration parameters that include the specified name stage 
+    [33m  SQL> project config -list -name stage -verbose[0m
+    
+    List the stage.excludeObjects setting to see syntax patterns and examples
+    [33m  SQL> project config -list -name stage.excludeObjects -verbose[0m
+    
+
+
+  [1mDML-DIFF[0m
+
+  Usage:
+
+    [33mdml-diff[0m|[33mdml[0m {OPTIONS}
+
+  Options:
+
+    [33m-connection-name[0m|[33m-con[0m <connection-name>
+    Specify the SQLcl connection name
+    If not provided, and you are connecting via a named connection, it will
+    automatically add that connection name to the connectionName configuration
+    property
+    If no named connection is used, the connectionName property will remain
+    empty
+
+    [33m-objects[0m|[33m-o[0m <objects>
+    Define a comma-separated list of objects to export, e.g.
+    HR.COUNTRIES,HR.EMPLOYEES 
+    or export a specific object like and Apex application using APEX.<app_id>
+
+    [33m-schemas[0m|[33m-s[0m <schemas>
+    Specify a comma-separated list of schemas to export, e.g., HR
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+
+  [1mGEN-ARTIFACT[0m
+
+  Generate an artifact that represents the current state of your
+  project
+
+  Usage:
+
+    [33mgen-artifact[0m|[33mga[0m {OPTIONS}
+
+  Options:
+
+    [33m-name[0m|[33m-n[0m <name>
+    Specify a custom name for the artifact
+
+    [33m-format[0m|[33m-fo[0m <format> (zip)
+    Choose the desired compression format: zip or tgz
+
+    [33m-version[0m|[33m-ve[0m <version>
+    Specify the version for the artifact
+
+    [33m-force[0m|[33m-f[0m
+    Overwrites the artifact if it exists
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+  Examples:
+
+    Generate an artifact named R1-1 in zip format. The artifact is saved in the
+    artifact folder, which will be created if it does not exist
+    [33m  SQL> project gen-artifact -name R1 -version 1 -format zip -verbose [0m
+
+
+  [1mDEPLOY[0m
+
+  Deploy the artifact on a target database
+
+  Usage:
+
+    [33mdeploy[0m|[33mdp[0m {OPTIONS}
+
+  Options:
+
+    [33m-file[0m|[33m-fs[0m <file> [required]
+    Specify the path to the artifact file
+
+    [33m-log-path[0m|[33m-ld[0m <log-path> {PATH}
+    Provide path to where log files should be placed
+
+    [33m-defaults-file[0m|[33m-def[0m <defaults-file>
+    Specify the absolute path to the properties file that needs to be used
+    instead of env/default.properties
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    Extract the artifact file from the specified path, the command will execute
+    @dist/install.sql, and initiate the Liquibase installer on the target
+    database
+    [33m  SQL> project deploy -file /Users/user1/Desktop/project1/artifact/R1-1.zip
+      -verbose  [0m
+
+
+  [1mRELEASE[0m
+
+  Move the current set of work into a release state and start a new body of
+  work
+
+  Usage:
+
+    [33mrelease[0m|[33mre[0m {OPTIONS}
+
+  Options:
+
+    [33m-version[0m|[33m-ve[0m <version> [required]
+    Specify the version to label this release
+
+    [33m-include[0m|[33m-inc[0m <include> [Mutually exclusive with: EXCLUDE]
+    Enable to release only the specified changes
+    Nb: In case of multiple changes, the lists should be comma-delimited with no
+    spaces between change IDs
+
+    [33m-exclude[0m|[33m-exc[0m <exclude> [Mutually exclusive with: INCLUDE]
+    Enable to release all except the specified changes
+    Nb: In case of multiple changes, the lists should be comma-delimited with no
+    spaces between change IDs
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    To package a unit of work into a release:
+    [33m  SQL> project release -version 1.0 [0m
+    
+    Enable release of only the specified changes:
+    [33m  SQL> project release -version 1.0 -include CHANGE-101,CHANGE-102[0m
+    
+    Enable release of all except the specified changes:
+    [33m  SQL> project release -version 1.0 -exclude CHANGE-101,CHANGE-102[0m
+
+
+  [1mVERIFY[0m
+
+  Test different aspects of your project, including snapshots, stages, and the
+  overall project
+
+  Usage:
+
+    [33mverify[0m|[33mv[0m {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    [1mVERIFY-STAGE[0m
+
+    Execute all the verify tests registered for the stage
+    group
+
+    Usage:
+
+      [33mverify-stage[0m|[33mst[0m {OPTIONS}
+
+    Options:
+
+      [33m-debug[0m|[33m-de[0m
+      Enable debug information in the output
+
+      [33m-verbose[0m|[33m-v[0m
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Execute all the verify tests registered for the stage group
+        [33mSQL> project verify verify-stage [0m
+
+
+    [1mSNAPSHOT[0m
+
+    Execute all the verify tests registered for the snapshot
+    group
+
+    Usage:
+
+      [33msnapshot[0m|[33mss[0m {OPTIONS}
+
+    Options:
+
+      [33m-debug[0m|[33m-de[0m
+      Enable debug information in the output
+
+      [33m-verbose[0m|[33m-v[0m
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Execute all the verify tests registered for the snapshot group
+        [33mSQL> project verify snapshot[0m
+
+  Options:
+
+    [33m-group[0m|[33m-gr[0m <group>
+    Execute a group of verify tests
+
+    [33m-test[0m|[33m-se[0m <test>
+    Execute a Verification test
+
+    [33m-list-groups[0m|[33m-lig[0m
+    List all the registered verify service groups
+
+    [33m-list-tests[0m|[33m-lit[0m
+    If a group is supplied will list all the verify tests in that group,
+    otherwise will list all verify tests registered
+
+    [33m-compared-branch-name[0m|[33m-cbn[0m <compared-branch-name>
+    The name of the branch which the differences with the current branch will be
+    checked for.
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    Run verification tests on your project
+      [33mSQL> project verify[0m
+    
+    Execute a specific verification test
+      [33mSQL> project verify -test <name>[0m
+    
+    Execute verification tests for a specified group
+      [33mSQL> project verify -group <name>[0m
+    
+    List all registered verification tests
+      [33mSQL> project verify -list-tests[0m
+    
+    List all registered verification test groups
+      [33mSQL> project verify -list-groups[0m
+
+
+  [1mSTAGE[0m
+
+  Generate Liquibase changelogs and changesets for all src and custom SQL
+  files
+
+  Usage:
+
+    [33mstage[0m|[33mst[0m {SUBCOMMAND} {OPTIONS}
+
+  Subcommands:
+
+    [1mADD-CUSTOM[0m
+
+    Add a custom file to the stage
+
+    Usage:
+
+      [33madd-custom[0m|[33mac[0m {OPTIONS}
+
+    Options:
+
+      [33m-file-name[0m|[33m-fn[0m <file-name> [required]
+      Name of the custom file
+
+      [33m-changelog[0m|[33m-ch[0m <changelog> (STAGE)
+      Name of the target changelog (STAGE, RELEASE or MAIN)
+
+      [33m-debug[0m|[33m-de[0m
+      Enable debug information in the output
+
+      [33m-verbose[0m|[33m-v[0m
+      Show additional details about the current
+      process
+
+    Examples:
+
+      Create a custom file under the dist/releases/next/branch-name/_custom and
+      include it to the stage.changelog file. In this case, the -changelog
+      option defaults to STAGE. Therefore, even if the option is not explicitly
+      specified, its value will be STAGE.
+       [33m  SQL> project stage add-custom -file-name feature1.sql [0m
+      
+      Create a custom file under dist/releases/next/_custom and include it in
+      the release.changelog file.
+       [33m  SQL>project stage add-custom -file-name feature1.sql -changelog RELEASE
+      [0m
+      
+      Create a custom file under dist/releases/_custom and include it in the
+      main.changelog file.
+      [33m  SQL>project stage add-custom -file-name feature1.sql -changelog MAIN [0m
+      
+
+  Options:
+
+    [33m-branch-name[0m|[33m-bn[0m <branch-name>
+    Specify the branch name for comparison. If not provided, the value from the
+    configuration file (git.defaultBranch) will be used, with "develop" as the
+    default
+
+    [33m-no-resort[0m|[33m-nrs[0m
+    Setting this flag will cause stage to not resort the changelog on any
+    additional stage executions, all new changes will be appended to the stage
+    changelog.
+
+    [33m-debug[0m|[33m-de[0m
+    Enable debug information in the output
+
+    [33m-verbose[0m|[33m-v[0m
+    Show additional details about the current process
+
+  Examples:
+
+    Create a new directory under dist/releases/next based on the current branch
+    name. it Adds changelogs and changesets to the folder by diffing files in
+    the current branch and the "from" branch. If no branch specified, it uses
+    the default from the config stage.branch parameter
+     [33m  SQL> project stage [0m
+    
+    Create a new directory under dist/releases/next based on the current branch
+    name. it Adds changelogs and changesets to the folder by diffing files in
+    the current branch and the "from" branch. The "from" branch here is
+    specified as "dev"
+     [33m  SQL> project stage -branch-name dev [0m
+    
+    Create a new directory under dist/releases/next specifying the branch name
+    [33m  SQL> project stage -branch-name branch1 [0m
+    
+
+Examples:
+
+  The project command supports several sub commands which create a project,
+  export objects from users, generate diffs between versions, generate a release
+  of the changes, generate an artifact with all the changes for the release,
+  deploy an artifact to a database
+  
+    - Project init command: 
+  [33m  SQL> project init -name demoproject -schemas hr -verbose[0m
+  
+    - Project export command: 
+  [33m  SQL> project export -schemas hr[0m
+  
+    - Project stage command: 
+  [33m  SQL> project stage -verbose[0m
+  
+    - Project release command: 
+  [33m  SQL> project release -version 1.0[0m
+  
+    - Project gen_artifact command: 
+  [33m  SQL> project gen_artifact -name demo -version 1.0 -format zip[0m
+  
+    - Project deploy command: 
+  [33m  SQL> project deploy -file demo_1.0.zip[0m
+  
+Could not identify the project you are in, configuration files not found
+Please ensure you can access the files and are in the correct directory
