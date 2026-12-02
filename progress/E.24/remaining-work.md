@@ -1,6 +1,6 @@
 # E.24 completion and boundary audit
 
-All mandatory R97/R98/R101 functional criteria and ordered A2/A3/B1/B2/B3 gates pass. The [checklist](requirements-evidence.md), [quality receipt](tests/quality-gates.json) and [handover](sprint_E.24_handover.md) own evidence and final acceptance/closure. No external blocker is established and no required functional outcome remains unimplemented. Final documentation audit and canonical closure are recorded; authorized origin publication is the last finalization operation and is recorded in the handover after confirmation.
+All mandatory R97/R98/R101 functional criteria and ordered A2/A3/B1/B2/B3 gates pass. The [checklist](requirements-evidence.md), [quality receipt](tests/quality-gates.json) and [handover](sprint_E.24_handover.md) own evidence and final acceptance/closure. No external blocker is established and no required functional outcome remains unimplemented. Final documentation audit and canonical closure are recorded; authorized origin publication is confirmed in the handover and tests/final-publication.json. The final history/receipt-only commit preserves the publication operations.
 
 ## Resolved prior dependency assessment
 

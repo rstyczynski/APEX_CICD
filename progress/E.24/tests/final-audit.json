@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-02T20:22:37.711282+00:00",
+  "auditedAt": "2026-12-02T20:26:21.279018+00:00",
   "result": "PASS",
   "checks": {
     "orderedQualityGates": "PASS: five complete gates; raw log digests and exact selected shell counts",
@@ -9,14 +9,14 @@
     "traceability": "PASS: all current parent backlinks resolve, including canonical materialized analysis/inception",
     "archiveReadableIntegrity": {
       "result": "PASS",
-      "snapshots": 15,
-      "readableMessagesAcrossRetainedSnapshots": 667,
-      "latest": "20261202T201836648315Z_01a237b5-7aee-7620-aaef-4d3908832167",
+      "snapshots": 16,
+      "readableMessagesAcrossRetainedSnapshots": 747,
+      "latest": "20261202T202618405051Z_01a237b5-7aee-7620-aaef-4d3908832167",
       "coverage": "Actual text/roles match escaped HTML; Markdown role counts match structured records; old failed finals/retry/interruption requests retained; paired tools and native sources parse; limitations remain explicit"
     },
     "sensitiveValues": {
       "result": "PASS",
-      "introducedChangedOrUntrackedPathsScanned": 552,
+      "introducedChangedOrUntrackedPathsScanned": 635,
       "scope": "Actual transient CLI and UI credentials plus credential-shaped patterns; known private credential accommodation untouched; no secret values recorded"
     },
     "walkthrough": "PASS: seven actual Bash stages and seven zero exits; full SQL and all 41 slide titles checked separately",
