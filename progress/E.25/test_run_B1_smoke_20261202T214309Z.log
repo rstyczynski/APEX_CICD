@@ -1,0 +1,9 @@
+Started UTC: 2026-12-02T21:43:09.599677+00:00
+Command: tests/run.sh --smoke --new-only progress/E.25/existing_tests.manifest
+RUN smoke:test_apexlang_replay.sh:test_replay_source
+PASS immutable shared controller/workflow and actual compatible SQLcl release/build
+PASS test_replay_source
+Tests: 1; failed: 0
+
+Completed UTC: 2026-12-02T21:43:10.747020+00:00
+Exit: 0

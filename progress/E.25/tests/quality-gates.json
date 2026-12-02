@@ -1,0 +1,54 @@
+{
+  "candidate": "585645de9b9c292f8cc4aa41dbd609008b4b40c3",
+  "order": [
+    "A3",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "gates": {
+    "A3": {
+      "log": "progress/E.25/test_run_A3_integration_20261202T214212Z.log",
+      "startedAt": "2026-12-02T21:42:12.518285+00:00",
+      "command": "tests/run.sh --integration --new-only progress/E.25/new_tests.manifest",
+      "filenameCorrection": "Initial estimated timestamp replaced with actual filesystem creation timestamp; original invocation retained in chat.",
+      "completedObservedAt": "2026-12-02T21:43:09.599312+00:00",
+      "exitStatus": 0,
+      "sha256": "3307029e0aa612e67f2aa46cf78b6ba77cc1d5c3f31aed853f2c528cf9a55a27",
+      "shellFunctions": 4
+    },
+    "B1": {
+      "startedAt": "2026-12-02T21:43:09.599677+00:00",
+      "completedAt": "2026-12-02T21:43:10.747161+00:00",
+      "log": "progress/E.25/test_run_B1_smoke_20261202T214309Z.log",
+      "command": "tests/run.sh --smoke --new-only progress/E.25/existing_tests.manifest",
+      "exitStatus": 0,
+      "sha256": "c6b0071008288f6732617a0d69ac0d32b439c012ed8198fab54991a78d40c409",
+      "shellFunctions": 1
+    },
+    "B2": {
+      "startedAt": "2026-12-02T21:43:16.212230+00:00",
+      "completedAt": "2026-12-02T21:43:54.038528+00:00",
+      "log": "progress/E.25/test_run_B2_unit_20261202T214316Z.log",
+      "command": "tests/run.sh --unit --new-only progress/E.25/existing_tests.manifest",
+      "exitStatus": 0,
+      "sha256": "b2a8450ff108d682f8badee88382afb6726ab165bd4a66d3ba420cb756d843b5",
+      "shellFunctions": 1
+    },
+    "B3": {
+      "startedAt": "2026-12-02T21:44:10.527047+00:00",
+      "completedAt": "2026-12-02T21:44:11.960494+00:00",
+      "log": "progress/E.25/test_run_B3_integration_20261202T214410Z.log",
+      "command": "tests/run.sh --integration --new-only progress/E.25/existing_tests.manifest",
+      "exitStatus": 0,
+      "sha256": "f345e38405affed4e78663ba15d1c94685b7a736d9c2fba05f5b20d3920cead4",
+      "shellFunctions": 1
+    }
+  },
+  "allPassed": true,
+  "skippedMandatoryChecks": 0,
+  "A1_A2": "Not selected: Test integration, no new pure product/support function",
+  "coverage": "Exact disjoint4new+3existing=7 functions; B2 freshly executes58 active cases",
+  "developmentFailures": "Original red skeletons, Unicode literal assertion, sandbox cache refusal and initial deck finalizer environment refusal retained; supported corrections pass",
+  "measuredSavings": "Unknown; four fresh hosted executions counted, no paired benchmark"
+}

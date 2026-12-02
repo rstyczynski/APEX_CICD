@@ -516,3 +516,7 @@ Architecture acceptance are not implied by this bounded increment.
 ## APEXlang research traceability
 
 The [E.23 investigation](apexlang-investigation.md) maps all twelve use cases to published APEXlang capabilities and remaining qualification questions. It is research evidence and changes no accepted behavior or acceptance criterion.
+
+## E.25 supporting replay evidence
+
+The [five-story E.25 selection](../progress/E.25/story-selection.md) maps representative existing actor goals and source-format boundaries to classic historical records and actual APEXlang execution. [Requirements/evidence](../progress/E.25/requirements-evidence.md), [comparison](../progress/E.25/comparison.md) and [handover](../progress/E.25/sprint_E.25_handover.md) disclose exact scope and acceptance. The native mixed limitation answers only PBI-099/100's explicitly permitted experimental branch; it neither weakens FR-8 nor qualifies coexistence. Bounded reproduction does not establish NFR-4 independent-operator acceptance, full product use-case coverage or production toolchain adoption. This section adds evidence navigation and changes no requirement.

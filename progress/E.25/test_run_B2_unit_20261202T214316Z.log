@@ -1,0 +1,74 @@
+Started UTC: 2026-12-02T21:43:16.212230+00:00
+Command: tests/run.sh --unit --new-only progress/E.25/existing_tests.manifest
+RUN unit:test_apexlang_replay.sh:test_replay_existing_contracts
+✔ tool requires log and matching native metadata (4.828917ms)
+✔ output rejects error signatures and empty/missing files (8.013041ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (3.3975ms)
+✔ candidate binds open PR and valid source identities (5.921ms)
+✔ trusted review binds exact sole candidate file and decision (6.37575ms)
+✔ APEXlang native refusals cannot look like successful partial export (2.445584ms)
+✔ valid synthetic feedback; README-only commit preserves scoped identity (986.697ms)
+✔ reject scoped modified (654.379458ms)
+✔ reject scoped staged (681.101042ms)
+✔ reject scoped new (682.422625ms)
+✔ reject scoped deleted (628.571959ms)
+✔ reject scoped renamed (636.977625ms)
+✔ reject scoped mode (625.9605ms)
+✔ refuse report (658.716167ms)
+✔ refuse partial (622.782125ms)
+✔ refuse missing (640.649459ms)
+✔ refuse disabled (679.933667ms)
+✔ refuse failed (656.80575ms)
+✔ refuse cleanup (630.511333ms)
+✔ refuse dbmatch (642.090709ms)
+✔ refuse freshness (719.058ms)
+✔ refuse reduced (644.180084ms)
+✔ refuse cancelled (644.448458ms)
+✔ native XML outcomes and zero inventory (0.49675ms)
+✔ deterministic mergebase selection deduplicates and reports exclusions (1059.604333ms)
+✔ unmapped refuses and candidate policy cannot authorize itself (768.842292ms)
+✔ Git-ignore conflict with dependency refuses (758.71675ms)
+✔ same CLI and action decision with mocked provider: valid (1732.034791ms)
+✔ same CLI and action decision with mocked provider: stale (1421.60625ms)
+✔ same CLI and action decision with mocked provider: tampered (1468.847375ms)
+✔ same CLI and action decision with mocked provider: incomplete (1391.643291ms)
+✔ same CLI and action decision with mocked provider: unauthorized (1440.774792ms)
+✔ renames report deletion and addition under immutable baseline (816.534125ms)
+✔ direct committed comparison catches --assume-unchanged content (1548.050667ms)
+✔ direct committed comparison catches --assume-unchanged mode (1588.98575ms)
+✔ direct committed comparison catches --assume-unchanged deletion (1580.675458ms)
+✔ direct committed comparison catches --skip-worktree content (1590.271958ms)
+✔ direct committed comparison catches --skip-worktree mode (1512.896209ms)
+✔ direct committed comparison catches --skip-worktree deletion (1615.198792ms)
+✔ index-only change is rejected even after worktree restored (996.856125ms)
+✔ recorded evidence must match its original committed inputs (730.947334ms)
+✔ new scoped broken symlink participates in run, verify and action membership (1541.076542ms)
+✔ committed scoped file symlinks are refused rather than trusting unbound target bytes (1285.316667ms)
+✔ scope directory boundary includes and refuses a committed directory symlink (1277.8535ms)
+✔ native complete DDL and dependent grants affect definition identity (1.338625ms)
+✔ unsupported production object refuses instead of disappearing (0.262625ms)
+✔ qualified historical context remains unchanged (0.67525ms)
+✔ qualified E24 context FREEPDB1 (0.068125ms)
+✔ qualified E24 context E24CLIPDB (0.042958ms)
+✔ refuse unqualified E24 method (0.167167ms)
+✔ refuse unqualified E24 build (0.05975ms)
+✔ refuse unqualified E24 workspace (0.035292ms)
+✔ refuse unqualified E24 application (0.039959ms)
+✔ refuse unqualified E24 pdb (0.036833ms)
+✔ native prepared policy refuses missing preparation before any database setup (0.88275ms)
+✔ executing module identity ignores environment, cwd and candidate package (3.422417ms)
+✔ version, manifest and recorded runner must agree; absent and forged metadata refused (4.669958ms)
+✔ invalid module identity and package-lock mismatch fail closed in an isolated tool copy (8.910833ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37669.954
+PASS test_replay_existing_contracts
+Tests: 1; failed: 0
+
+Completed UTC: 2026-12-02T21:43:54.038348+00:00
+Exit: 0

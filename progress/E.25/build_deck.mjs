@@ -30,6 +30,7 @@ for(let i=0;i<specs.length;i++){
 else if(a.code){tx(s,a.body,{left:60,top:140,width:1160,height:165},'20pt');tx(s,a.code,{left:60,top:340,width:1160,height:280},'16pt',false,'Command','Courier');}
  else tx(s,a.body,{left:60,top:150,width:1160,height:500},a.kind==='agenda'?'25pt':'21pt',a.kind!=='agenda');
  }
+ if(a.image)tx(s,a.image==='builder'?'Evidence: R99, capture 8, mixed-classic-stage-verify.log':'Evidence: R102 / S2, actual application captures, native-browser-assertions.log',{left:60,top:675,width:1110,height:23},'10.5pt',false,'Evidence reference');
  s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:['Follow the E.25 walkthrough and identify the exact tested source. Distinguish native compiler checks, actual behavior, authenticated evidence and mixed-staging limitations.'],sources:['docs/apexlang-investigation.md','progress/E.25/sprint_E.25_tests.md','progress/E.25/sprint_E.25_bugs.md','progress/E.25/requirements-evidence.md','progress/E.25/sprint_E.25_increment_demo.md',...(a.image?['progress/E.25/screenshots/evidence-index.md']:[]),'BACKLOG.md PBI-099/100/102/103','PLAN.md Sprint E.25',...(a.sources||[])]});
  const png=await p.export({slide:s,format:'png',scale:1});await fs.writeFile(`${dir}/slide-${i+1}.png`,new Uint8Array(await png.arrayBuffer()));
 }

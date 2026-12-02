@@ -13,5 +13,10 @@
     "run": "46972369559",
     "directory": "tests/hosted-cleanup-success"
   },
-  "automaticPrRun": "46970178270"
+  "automaticPrRun": "46970178270",
+  "releaseCandidate": "585645de9b9c292f8cc4aa41dbd609008b4b40c3",
+  "release": {
+    "run": "46974665639",
+    "directory": "tests/hosted-postmerge-release"
+  }
 }

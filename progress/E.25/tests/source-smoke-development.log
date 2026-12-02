@@ -1,0 +1,4 @@
+RUN smoke:test_apexlang_replay.sh:test_replay_source
+PASS immutable shared controller/workflow and actual compatible SQLcl release/build
+PASS test_replay_source
+Tests: 1; failed: 0

@@ -77,7 +77,7 @@
   },
   {
     "title": "Require fresh successful cleanup",
-    "body": "Fresh dispatch 46972369559 rebuilds the isolated Oracle/APEX target.\nThe same complete sixteen-case inventory and native source checks are required.\nSuccessful cleanup must precede Testing success.\nThe automatic PR run is recorded separately in cost/evidence accounting.",
+    "body": "Fresh dispatch 46972369559 passes all sixteen real Oracle cases.\nActual private-file/database cleanup succeeds before Testing success.\nBranch protection permits the ordinary merge at 585645d.\nPost-merge run 46974665639 freshly validates that integrated source.\nThe automatic PR run is recorded separately in cost/evidence accounting.",
     "sources": [
       "progress/E.25/tests/executions.json"
     ]
@@ -164,16 +164,17 @@
   },
   {
     "title": "Assigned outcomes and remaining product scope",
-    "body": "PBI-099/100: evidenced limitation branch, with coexistence unqualified.\nPBI-102: five bounded actor stories with real native and browser evidence.\nPBI-103: source-linked historical comparison and explicit unknowns.\nBUG-1: hosted failure/success evidence retains reports and propagates cleanup result.\nProduction adoption, NFR-4 and broader proposed PBIs retain separate owners.",
+    "body": "PBI-099 / PBI-100: permitted native limitation; coexistence stays unqualified.\nPBI-102: five bounded stories with actual native and browser evidence.\nPBI-103: source-linked comparison with explicit unknowns.\nBUG-1: fixed; real report retention and cleanup status failure/success.\nPBI-093, PBI-094, PBI-095: Proposed; broader CLI/evidence scope.\nPBI-054: Proposed; NFR-4 independent fresh-host environment.",
     "sources": [
       "progress/E.25/requirements-evidence.md",
       "BUGS.md",
-      "BACKLOG.md"
+      "BACKLOG.md",
+      "BACKLOG.md PBI-054/093/094/095"
     ]
   },
   {
     "title": "Use the delivered evidence package",
-    "body": "The Markdown walkthrough follows the same journey and slide numbers.\nThe operating manual states prerequisites, recovery and known limits.\nThe offline gallery provides actual captures and links to functional assertions.\nThe chat index preserves accessible conversation and separate tools with exact limits.\nLocal commits, final audit and closure records govern the sprint decision.",
+    "body": "The Markdown walkthrough follows the same journey and slide numbers.\nThe manual states prerequisites, recovery and known limits.\nThe offline gallery links sixteen actual captures to functional assertions.\nThe chat index preserves actual accessible messages and separate tools.\nLocal commits, final audit and closure records govern the sprint decision.",
     "sources": [
       "progress/E.25/sprint_E.25_increment_demo.md",
       "progress/E.25/user_manual.md",

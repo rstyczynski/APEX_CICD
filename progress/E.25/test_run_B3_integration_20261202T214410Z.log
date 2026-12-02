@@ -1,0 +1,11 @@
+Started UTC: 2026-12-02T21:44:10.527047+00:00
+Command: tests/run.sh --integration --new-only progress/E.25/existing_tests.manifest
+RUN integration:test_apexlang_replay.sh:test_replay_native_regression
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-ln7sgo'...
+HEAD is now at 585645d Merge pull request #1 from rstyczynski/story/apexlang-replay
+PASS 44 exact native archive members, candidate source, 23 captured app files, independent Oracle definitions, twenty retained pairs and safe zero-change repeat
+PASS test_replay_native_regression
+Tests: 1; failed: 0
+
+Completed UTC: 2026-12-02T21:44:11.960362+00:00
+Exit: 0

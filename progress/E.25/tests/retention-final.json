@@ -1,0 +1,197 @@
+{
+  "candidate": "585645de9b9c292f8cc4aa41dbd609008b4b40c3",
+  "archiveSha256": "84461933596da733b0597133aff37c0938928bd272f27a64d52112af378bcf95",
+  "identity": [
+    "E24_TARGET",
+    "E25PDB"
+  ],
+  "expected": "1cdccfc618458dbfaf3383c6368ff7203b12e443fe1ad4133f6d2138298b8cae",
+  "actual": "1cdccfc618458dbfaf3383c6368ff7203b12e443fe1ad4133f6d2138298b8cae",
+  "definitionMatches": true,
+  "method": "Actual Oracle DBMS_METADATA and full expected row-set comparison after native upgrade/repeat",
+  "retainedRows": [
+    [
+      "PL",
+      "E25-RETAIN-01",
+      "E25 retained greeting 1",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-01",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-02",
+      "E25 retained greeting 2",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-02",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-03",
+      "E25 retained greeting 3",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-03",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-04",
+      "E25 retained greeting 4",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-04",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-05",
+      "E25 retained greeting 5",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-05",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-06",
+      "E25 retained greeting 6",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-06",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-07",
+      "E25 retained greeting 7",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-07",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-08",
+      "E25 retained greeting 8",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-08",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-09",
+      "E25 retained greeting 9",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-09",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-10",
+      "E25 retained greeting 10",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-10",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-11",
+      "E25 retained greeting 11",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-11",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-12",
+      "E25 retained greeting 12",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-12",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-13",
+      "E25 retained greeting 13",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-13",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-14",
+      "E25 retained greeting 14",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-14",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-15",
+      "E25 retained greeting 15",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-15",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-16",
+      "E25 retained greeting 16",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-16",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-17",
+      "E25 retained greeting 17",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-17",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-18",
+      "E25 retained greeting 18",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-18",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-19",
+      "E25 retained greeting 19",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-19",
+      "E24_USER"
+    ],
+    [
+      "PL",
+      "E25-RETAIN-20",
+      "E25 retained greeting 20",
+      "E24_USER",
+      "PL",
+      "E25-RETAIN-20",
+      "E24_USER"
+    ]
+  ],
+  "exactRetainedRowsMatch": true,
+  "browserPairPreserved": true,
+  "nativeRepeat": true
+}

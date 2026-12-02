@@ -1,0 +1,19 @@
+{
+  "galleryRendered": true,
+  "navigationExercised": true,
+  "screenshotReadability": true,
+  "walkthroughRehearsed": true,
+  "allSlidesInspected": true,
+  "archiveReadableVerified": true,
+  "presentationSha256": "730c68a1e3573a5feabc5fb0aa1f750cd8155132b5723ab3ced8d0f840d01ba7",
+  "observations": [
+    "tests/gallery-verification.md",
+    "tests/walkthrough-rehearsal.log",
+    "tests/controller-acquisition-rehearsal.log",
+    "tests/native-powerpoint-review.md",
+    "tests/archive-readable-check.json",
+    "tests/deck-validation-4.json",
+    "tests/presentation-structure.json"
+  ],
+  "scope": "26 individual rendered slides plus native representative slides;16 actual viewport captures; acquisition plus6 read-only Bash blocks; final candidate freshness edit rechecked by A3"
+}

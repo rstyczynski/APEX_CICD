@@ -1,0 +1,22 @@
+RUN integration:test_apexlang_replay.sh:test_replay_cleanup_status
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-DrKBLQ'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual fault run 46970171898: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-AQfrIm'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual clean run 46972369559: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated
+PASS test_replay_cleanup_status
+RUN integration:test_apexlang_replay.sh:test_replay_mixed
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-mixed-f2CJfX'...
+PASS independently staged native classic/APEXlang sources; same-app stale states; both combined-mode refusals and stale APX payload refusal; no coexistence/protection claim
+PASS test_replay_mixed
+RUN integration:test_apexlang_replay.sh:test_replay_stories
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-4qPSYI'...
+HEAD is now at 585645d Merge pull request #1 from rstyczynski/story/apexlang-replay
+PASS current-candidate relevant source edit rejects genuine prior evidence
+PASS actual browser/database story, five nonduplicated selections and source-linked historical comparisons, actual new-candidate retained rows
+PASS test_replay_stories
+RUN integration:test_apexlang_replay.sh:test_replay_handover
+PASS source-linked comparison, rendered gallery/navigation, actual walkthrough rehearsal, full-slide readable review and paired archive integrity
+PASS test_replay_handover
+Tests: 4; failed: 0

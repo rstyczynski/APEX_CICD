@@ -1,6 +1,6 @@
 # E.25 representative story selection
 
-[PBI-102](../../BACKLOG.md#pbi-102-replay-representative-completed-user-stories-using-apexlang), [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) and the [accepted replay definition](../../docs/apexlang-investigation.md#apexlang-qualification-and-story-replay) own selection. Each case below is a unique actor outcome/affected format boundary. Historical observations never validate a new candidate. Current replay execution remains pending until receipts are linked.
+[PBI-102](../../BACKLOG.md#pbi-102-replay-representative-completed-user-stories-using-apexlang), [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) and the [accepted replay definition](../../docs/apexlang-investigation.md#apexlang-qualification-and-story-replay) own selection. Each case below is a unique actor outcome/affected format boundary. Historical observations never validate a new candidate. Actual execution is linked from the [test record](sprint_E.25_tests.md): PR fault/clean and a fresh complete actual merged-source run, genuine native target upgrade/repeat, browser outcomes and exact retained-state observations.
 
 ## S1 — Edit, capture and review the page/package boundary
 

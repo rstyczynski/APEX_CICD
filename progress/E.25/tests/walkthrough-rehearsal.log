@@ -1,0 +1,159 @@
+Actual prepared-host walkthrough. 2026-12-02T21:40:40.809747+00:00
+Acquisition block 1 was separately executed after preserving the previous disposable source checkout; exact final bundle clone/npm completed. See controller-acquisition-rehearsal.log and actual chat command/result. Do not clone over existing directory.
+
+Stage 2
+cd "$(git rev-parse --show-toplevel)"
+git -C .local-apex/e25-approved-controller rev-parse HEAD
+cat progress/E.25/tests/executions.json
+cat progress/E.25/story-selection.md
+
+5ec1dc60f830630f73bf911a3abd1d0506647fd5
+{
+  "repository": "rstyczynski/APEX_CICD_E.25-verifier",
+  "pr": 1,
+  "controller": "5ec1dc60f830630f73bf911a3abd1d0506647fd5",
+  "candidate": "d74403d52029ce22dbb6e578d57ef03d624aaa13",
+  "head": "56a1a8911d783c196a12b2e4be0e45a13d5612f7",
+  "trust": "progress/E.25/tests/trust.json",
+  "fault": {
+    "run": "46970171898",
+    "directory": "tests/hosted-cleanup-failure"
+  },
+  "clean": {
+    "run": "46972369559",
+    "directory": "tests/hosted-cleanup-success"
+  },
+  "automaticPrRun": "46970178270",
+  "releaseCandidate": "585645de9b9c292f8cc4aa41dbd609008b4b40c3",
+  "release": {
+    "run": "46974665639",
+    "directory": "tests/hosted-postmerge-release"
+  }
+}
+# E.25 representative story selection
+
+[PBI-102](../../BACKLOG.md#pbi-102-replay-representative-completed-user-stories-using-apexlang), [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) and the [accepted replay definition](../../docs/apexlang-investigation.md#apexlang-qualification-and-story-replay) own selection. Each case below is a unique actor outcome/affected format boundary. Historical observations never validate a new candidate. Actual execution is linked from the [test record](sprint_E.25_tests.md): PR fault/clean and a fresh complete actual merged-source run, genuine native target upgrade/repeat, browser outcomes and exact retained-state observations.
+
+## S1 — Edit, capture and review the page/package boundary
+
+A-01 edits a visible page property and embedded PL/SQL, captures/commits it, A-02 reviews the diff. Original [E.5 page-to-package test record](../E.5/sprint_E.5_tests.md#page-and-release-evidence), [page assertions](../E.5/tests/page-assertions.log) and [browser observations](../E.5/tests/browser-observations.json) prove actual classic page validation/process mapping and native packaging at source 0c9e98f21e7b176d4eee8d00ff7461febaf4ce23, SQLcl 25.4.1.022.0618. E.25 uses a synthetic E.24/E.6 greeting request form, equivalent process comment edit and changed title/button; this preserves the page-to-package goal but does not claim the original modal CRUD form is replayed unchanged. Require exact native source/capture equality, real deployed process execution and browser positive/rejection checks. The classic mixed contribution additionally uses real App Builder title editing and native classic capture, solely for the required coexistence experiment.
+
+## S2 — Authenticated greeting, allowed/denied/duplicate and atomic API behavior
+
+A-04 signs in, submits an allowed request, receives an unchanged duplicate or denied-country refusal, and inspects exact stored state. Original [E.6 native context/transaction and browser records](../E.6/sprint_E.6_tests.md#native-context-and-transaction-evidence), [browser observations](../E.6/tests/browser-observations.json), [business assertions](../E.6/tests/page-business-check.log), [transaction results](../E.6/tests/transaction-results.json) and [native release identity](../E.6/tests/native-release.json) establish classic ALICE/PL and BOB/DE outcomes on APEX 24.2 with SQLcl 25.4.1.022.0618. E.25 uses E24_USER/PL and denied DE in the same explicitly synthetic request/audit fixture plus six e5 and ten e6 native tests. Those tests cover API constraints, session/context/permission/duplicate and operation rollback; they do not re-measure every E.6 transaction interleaving or prove every original Hello/World UI operation.
+
+## S3 — Reviewed candidate through native installation/upgrade/repeat
+
+A-02/A-03 bind Git/PR source, independently validate committed DDL, stage/verify/release/package/deploy native PROJECT and check app identity plus retained records through repeat. Original [E.3 native correction](../E.3/sprint_E.3_native_correction.md), [E.3 native workflow evidence](../E.3/sprint_E.3_tests.md#native-and-hosted-observations) and the later [E.21 actual native release](../E.21/sprint_E.21_handover.md#release-review) establish unique review-to-release and retained-data goals. E.21 runs fifteen native cases and twenty exact synthetic rows/schema, source controller e79a355e42352f3b9a98b3a161ba5ebd96b4388b; its 16m33s workflow is one differently conditioned observation. E.25 must use its own new candidate/archive/target evidence, with sixteen tests and exact retained request/audit pairs. A native mixed snapshot test is new qualification, since E.20 explicitly used three separate applications.
+
+## S4 — Reject a bad or stale candidate and obtain fresh feedback
+
+A-01 receives a real failed test/PR gate, corrects the candidate and A-02 assesses fresh complete results. Original [E.21 hosted ledger](../E.21/tests/hosted-ledger.json), [authenticated release evidence](../E.21/tests/authenticated-release/evidence.json) and [handover](../E.21/sprint_E.21_handover.md) retain genuine failed and corrected outcomes and native attestation; E.22 refines feedback-cost selection without granting old evidence authority. Unchanged exact E.24 no-op source  cbaa75ef1ee148198a9dbd4211ddcc270aaf3858 and [real red run](../E.24/tests/hosted-red/authenticated-evidence-46954064248/evidence.json) may establish that already-covered APEXlang failing-process boundary on the same pins/shared algorithms. E.25 adds a new native cleanup-failure boundary and fresh complete corrected Oracle execution; it must also challenge relevant candidate mutation against its own evidence. Compile success remains distinct from behavioral acceptance.
+
+## S5 — Reconstruct the baseline in a private area/fresh checkout
+
+A-01/A-03 select declared tools, Git revision, source and private target mapping before work. Original [E.3 capture rehearsal](../E.3/tests/capture-rehearsal.json), E.20 private developer areas and E.24 exact native round trip are the relevant classic/format predecessors; [E.20 handover](../E.20/sprint_E.20_handover.md) expressly bounds separate-application evidence. E.25's fresh hosted checkouts and owned E25PDB plus separate native profiles establish bounded reproducibility. This is Codex in actor roles, not an independent human operator or full NFR-4 clean-host provisioning acceptance.
+
+## Exclusions and evidence reuse
+
+UC-1/5: include affected app import/failure, upgrade and retained-data boundary. Unchanged Foundation backfill, dual-write, maintenance windows and platform experiments from E.1/E.2/E.8–E.17 are excluded from fresh replay because application representation does not change those migrations/algorithms. Their historical results remain limited to their original versions. No claimed new drift/repair controller or recovery from a misleading native EXECUTED ledger.
+
+UC-6/8/9/12: include only S5 minimum baseline reconstruction, private-area access and fresh checkout needed by S1–S4. Independent-operator provisioning, the full greenfield A/B/C sequence and reservation race remain product requirements in SRS/PBI-054 and later validation; bounded replay does not claim them completed. The native mixed experiment is an isolated unaccepted diagnostic of composition, not a bypass granting release status or a second ownership control plane. Existing component reservation/review/current-candidate controls are retained as prerequisites for accepted operational delivery.
+
+E.4/E.7/E.18/E.19/E.20 duplicate iterations of native release, private development, helper runtime or source composition are not separate stories merely because they have sprint IDs. E.20's separate-app composition specifically cannot prove one-app mixed success. E.21/E.22 repeat candidate verification/selection mechanisms; select S4 once and rerun affected active contracts, not every historical setup. E.24 fidelity add/edit/delete/rename/shared/assets observations are reusable only at their exact frozen source and do not attest E.25 candidate edits. Full fixture/API transaction research and metrics absent in the classic record remain unknown. No scope or acceptance criterion is weakened by these exclusions.
+
+Exit 0
+
+Stage 3
+node tests/apexlang_replay.cjs mixed
+
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-mixed-7kXt2g'...
+PASS independently staged native classic/APEXlang sources; same-app stale states; both combined-mode refusals and stale APX payload refusal; no coexistence/protection claim
+
+Exit 0
+
+Stage 4
+node tests/apexlang_replay.cjs cleanup
+
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-bSIad3'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual fault run 46970171898: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-vMNw5C'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS actual clean run 46972369559: sixteen real Oracle cases, raw/auth report retained, signature valid, upstream result and Testing status propagated
+
+Exit 0
+
+Stage 5
+python3 progress/E.25/native_sqlcl.py progress/E.25/tests/browser-assertions.sql /private/tmp/e25-demo-browser-check.log --connection e25-target
+
+
+TARGET_SCHEMA    TARGET_PDB    
+________________ _____________ 
+E24_TARGET       E25PDB        
+
+PASS exact allowed browser pair, no duplicate pair, no denied request/audit, replay page identity
+
+
+PL/SQL procedure successfully completed.
+
+
+
+Exit 0
+
+Stage 6
+node tests/apexlang_replay.cjs native
+
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-5dDs2R'...
+HEAD is now at 585645d Merge pull request #1 from rstyczynski/story/apexlang-replay
+PASS 44 exact native archive members, candidate source, 23 captured app files, independent Oracle definitions, twenty retained pairs and safe zero-change repeat
+
+Exit 0
+
+Stage 7
+node tests/apexlang_replay.cjs stories
+cat progress/E.25/comparison.md
+
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-RUeuuV'...
+HEAD is now at d74403d Merge 56a1a8911d783c196a12b2e4be0e45a13d5612f7 into 5ec1dc60f830630f73bf911a3abd1d0506647fd5
+PASS current-candidate relevant source edit rejects genuine prior evidence
+Cloning into '/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e25-native-cczCjP'...
+HEAD is now at 585645d Merge pull request #1 from rstyczynski/story/apexlang-replay
+PASS actual browser/database story, five nonduplicated selections and source-linked historical comparisons, actual new-candidate retained rows
+# APEXlang replay compared with historical classic evidence
+
+Recommendation: retain native PROJECT and one agreed application representation per accepted release. E.25's separately staged classic/APEXlang same-application fixture fails native combined verification under both global modes, so coexistence remains unqualified. Do not select mixed staging for delivery on this evidence. APEXlang supports a bounded source-driven replay and readable definition review on the qualified build; production toolchain adoption and broader product acceptance remain separate decisions. [Story selection](story-selection.md) owns exact original actor goals/exclusions, [mixed result](mixed-staging-result.md) owns the native limitation, and [requirements](requirements-evidence.md) owns acceptance. Fresh PR-clean and actual integrated-source runs both pass all sixteen Oracle cases; the [test record](sprint_E.25_tests.md) owns the final ordered local gates.
+
+## Correctness and fidelity
+
+Historical [E.5](../E.5/sprint_E.5_tests.md) proves the classic modal form-to-package boundary, five native API cases and a 33-entry native package at source 0c9e98f21e7b176d4eee8d00ff7461febaf4ce23. [E.6](../E.6/sprint_E.6_tests.md) proves actual password/page permissions and transaction behavior at source 5390878d58e36054ba9cd3da88016e2243dfbd44, with a 20-entry native package and explicit context/country/duplicate checks. Neither original sprint claims target deployment of those packages. [E.21](../E.21/sprint_E.21_handover.md#release-review) supplies the later native release/upgrade/repeat and authenticated current-candidate reference with fifteen native cases and twenty retained rows/schema.
+
+E.25 uses the corrected E.24 synthetic fixture, changes the title/button/embedded process comment and runs the same shared verifier at version 0.3.0. Genuine hosted cleanup-fault run 46970171898 passes sixteen native cases (six e5, ten e6), matches all 23 captured application files and independent source definitions, while its workflow status correctly fails. A real owned E25PDB native upgrade imports the replay title/button. Actual browser PL success, duplicate ORA-20403 and denied DE ORA-20402 are backed by exact independent Oracle state checks. Twenty newly seeded request/audit pairs and the browser pair match exact expected keys/fields after the first upgrade. Fresh clean run 46972369559 and actual merged-source run 46974665639 both pass sixteen cases, native source/capture/definitions and cleanup. The final integrated archive is applied and repeated with zero new changesets after the earlier actual two-changeset upgrade; exact-row checks preserve all twenty expected pairs plus the browser pair. [Tests](sprint_E.25_tests.md) owns final ordered gate results.
+
+Both representations can express the selected page/package and authenticated greeting goals. The workload differs: the E.5 modal CRUD form is not the E.25 request form, and full original Hello/World UI operations or every transaction interleaving are not replayed. APEXlang compilation is a source syntax check, not behavioral acceptance. Failed native import/ledger repair and independent operator provisioning remain outside this bounded replay.
+
+## Source churn and review
+
+The E.25 actor replay changes one APX page file: a visible title, a button label and an equivalent process comment. Native PROJECT then creates a whole application APX/MMD/assets staging payload. Its compiler and source/staged hashes make representation drift visible, but generated payload size alone does not measure reviewer effort. The classic mixed contribution comes from an actual saved Builder title edit and native PROJECT export. Default classic export includes f812103.sql plus readable APX sidecars on this toolchain, so counting every captured line as classic executable source would mislead.
+
+Unknown: comparable historical no-op line churn, review duration, human authoring effort, conflict frequency or reviewer error rate. The native source histories and [hashed historical records](tests/historical-sources.json) support exact file/byte observations only. No controlled paired source-size or productivity improvement is claimed.
+
+## Conflicts and application-state ordering
+
+Independent classic/APX staging each verifies with zero errors. Their native include-index merge needs an explicit reviewer resolution retaining both generated includes. Combined native verification fails in classic mode looking for e24-qualify.sql and in APX mode looking for f812103/. Native restaging retains the same failure. Overlapping APX title input compiles, but native verify rejects stale source/staged hashes. That narrower result cannot establish mixed semantic conflict protection or preservation of both intentions after two installs. No mixed accepted release or deployment is presented.
+
+Historical E.20 combines three applications; its own handover excludes same-application conflict proof. That record cannot answer the new coexistence question. The classic and APX full snapshots in E.25 each omit the other's new definition. This is source inspection, not an observed target overwrite, and the report keeps that distinction. Alternative integration into one common source representation would require a Product Owner choice and fresh combined validation.
+
+## Feedback, release time and setup
+
+Historical SQLcl is 25.4.1.022.0618 with APEX 24.2. E.25 uses 26.3.2.330.1443 with APEX 26.2. Downloads, compiler behavior and whole application reconstruction differ. E.21's recorded native workflow took 16m33s in one run including repeated Oracle/APEX setup. E.25 has one controlled fault run (11m36s), one automatic PR run (8m10s), one separately dispatched clean run (10m51s), and one actual merged-source run (10m51s). These are actual wall intervals from the first job start to last job completion, excluding queue. Their total summed job time is 2,475 seconds (41m15s), not a claim about billed minutes. [Raw job timestamps and calculation](tests/hosted-costs.json) retain the denominators and separate purposes. Count all executed setup, including the duplicate automatic PR event; do not claim deliberate-validation savings from omitting it in a denominator.
+
+Local authoring/reconstruction uses the prepared four-CPU/12-GiB apex-cicd VM with an owned E25PDB clone and cached exact SQLcl/APEX inputs. Hosted runs use fresh ubuntu-24.04 GitHub runners and checksum-pinned fresh database/APEX/utPLSQL setup. Shared runner CPU contention, network/cache state, database/application versions and workloads confound timing differences. Each observed workflow has sample count one for its named purpose, not repeated benchmark samples.
+
+Unknown: equal-workload paired feedback latency, classic authoring/setup cost on this host, isolated compiler overhead, end-to-end human review/release effort, memory/CPU peaks and causal speedup. No percentage saving, throughput or production performance claim follows. [Test profile](../../docs/test-profile.md#deliberate-validation-design) still governs future comparisons with equal required coverage.
+
+## Decision boundary
+
+The allowed PBI-099/100 limitation outcome answers native coexistence without claiming protection. PBI-102 requires its real selected replay evidence and PBI-103 consumes those observations plus historical limits without another classic campaign. Existing production metadata stays unchanged. Broader PBI-093–095, NFR-4 independent-operator acceptance and Lifecycle Architecture readiness retain their existing owners and statuses. No new work is registered by this recommendation.
+
+Exit 0

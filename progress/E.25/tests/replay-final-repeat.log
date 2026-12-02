@@ -1,0 +1,24 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project deploy -file ../../progress/E.25/tests/hosted-postmerge-release/native-e24-46974665639/e24-cli-0.2.0.zip -defaults-file /private/tmp/e25-target.properties
+
+Output:
+Defaults-file properties successfully applied
+Starting the migration...
+Installing/updating schemas
+--Starting Liquibase at 2026-12-02T22:39:56.859377 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              22
+Filtered out:                 0
+-------------------------------
+Total change sets:           22
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796247596853.log
+
+Operation completed successfully.
+
+

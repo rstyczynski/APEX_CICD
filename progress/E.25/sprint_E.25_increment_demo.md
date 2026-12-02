@@ -14,7 +14,7 @@ Acquisition, executed during this sprint from the repository root:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-git clone --branch main progress/E.25/artifacts/verifier-controller.bundle .local-apex/e25-approved-controller
+git clone --branch main progress/E.25/artifacts/verifier-controller-final.bundle .local-apex/e25-approved-controller
 npm ci --ignore-scripts --prefix .local-apex/e25-approved-controller
 ```
 
@@ -31,7 +31,7 @@ cat progress/E.25/tests/executions.json
 cat progress/E.25/story-selection.md
 ```
 
-Expected controller 5ec1dc6, candidate d74403d, explicit fault/clean run IDs and five selected stories. Native prepared-host receipts identify E25PDB, E24_TARGET_APP and app 812103. The original E24PDB remains intact. HTTP 571 from the new pool was repaired through native ORDS secret configuration. Screenshots 1–3 show failure/recovery, and screenshots 4–8 show actual private developer login and a saved Builder edit. R102/S5 proves this bounded reconstruction, not independent human provisioning.
+Expected controller 5ec1dc6, proposed candidate d74403d, integrated candidate 585645d and explicit fault/clean/release run IDs and five selected stories. Native prepared-host receipts identify E25PDB, E24_TARGET_APP and app 812103. The original E24PDB remains intact. HTTP 571 from the new pool was repaired through native ORDS secret configuration. Screenshots 1–3 show failure/recovery, and screenshots 4–8 show actual private developer login and a saved Builder edit. R102/S5 proves this bounded reconstruction, not independent human provisioning.
 
 ## 2. Author, capture and inspect the native stages — slides 8–10
 
@@ -53,19 +53,19 @@ The hosted replay workflow independently binds source, materializes committed SQ
 
 ### What the cleanup consumer checks
 
-The reader obtains actual GitHub job/status records and verifies both native-attested reports using the unchanged shared CLI/action trust logic. It checks all sixteen Oracle cases, unchanged raw/authenticated report bytes, actual cleanup step conclusions and current PR status. A passing behavioral report remains independently verifiable when platform cleanup fails, but that failed workflow cannot publish Testing success. The exact controller/workflow trust is external to candidate code. The function reconstructs native bundle source in owned temporary directories and cleans them.
+The reader obtains actual GitHub job/status records and verifies both native-attested reports using the unchanged shared CLI/action trust logic. It checks all sixteen Oracle cases, unchanged raw/authenticated report bytes, actual cleanup step conclusions and attributable PR status history. A passing behavioral report remains independently verifiable when platform cleanup fails, but that failed workflow cannot publish Testing success. The exact controller/workflow trust is external to candidate code. The function reconstructs native bundle source in owned temporary directories and cleans them.
 
 ```bash
 node tests/apexlang_replay.cjs cleanup
 ```
 
-Expected: fault run 46970171898 has passing real Oracle/report verification, failed cleanup/result guard and Testing failure. Branch protection refuses its ordinary merge. Fresh run 46972369559 must pass complete setup/tests/cleanup and publish success. The automatic PR run 46970178270 is a separately recorded additional fresh execution. Historical green reports cannot accept a new candidate. R102/S4 and BUG-1 retain exact provenance.
+Expected: fault run 46970171898 has passing real Oracle/report verification, failed cleanup/result guard and Testing failure. Branch protection refuses its ordinary merge. Fresh run 46972369559 passes complete setup/tests/cleanup and publishes success; ordinary protected merge produces 585645d. Run 46974665639 freshly validates that actual integrated source. The automatic PR run 46970178270 is a separately recorded additional fresh execution. Historical green reports cannot accept a new candidate. R102/S4 and BUG-1 retain exact provenance.
 
 ## 4. Use the actual reconstructed form — slides 13–15
 
 Open http://127.0.0.1:8185/ords/r/e24_target_app/e24-qualify/ on the prepared host. Sign in with the operator-supplied E24_USER password, without saving it. The page title is E25 replay — secure greetings and its button is Save E25 greeting. Credentials and session tokens are excluded from captures. If native deployment invalidates a prior session, open the base URL and sign in again rather than relying on an old browser tab.
 
-Enter PL, a distinct new request key and APEXlang replay, then press Save E25 greeting. Expect Greeting request saved. Repeating that key reports ORA-20403. Change country to DE and use a distinct denied key; expect ORA-20402. The recorded key E25-UI-01 is retained evidence and should report duplicate if repeated. A new success changes synthetic target data; use an owned disposable target if rehearsing a fresh saved case. Captures 9–15 show actual login, inputs and outcomes in order. A previous notification can remain visible during input changes until the next submit, as capture 14 discloses.
+Enter PL, a distinct new request key and APEXlang replay, then press Save E25 greeting. Expect Greeting request saved. Repeating that key reports ORA-20403. Change country to DE and use a distinct denied key; expect ORA-20402. The recorded key E25-UI-01 is retained evidence and should report duplicate if repeated. A new success changes synthetic target data; use an owned disposable target if rehearsing a fresh saved case. Captures 9–16 show actual login, inputs and outcomes in order. A previous notification can remain visible during input changes until the next submit, as capture 14 discloses.
 
 ### Independent Oracle checks
 
@@ -113,7 +113,7 @@ Expected: all archive bytes/source/definitions match and exact retained rows sur
 
 ### What the story consumer checks
 
-The reader runs the existing authentic CLI verifier against the final genuine report and exact proposed-merge source. An actual pending relevant APX edit in its owned temporary checkout must reject that prior evidence. It also checks browser/retention receipts and hashes the historical records used by the five-story inventory. The temporary source is removed after checking. It never changes the original candidate or report.
+The reader runs the existing authentic CLI verifier against the final genuine merged-source report and exact integrated source. An actual pending relevant APX edit in its owned temporary checkout must reject that prior evidence. It also checks browser/retention receipts and hashes the historical records used by the five-story inventory. The temporary source is removed after checking. It never changes the original candidate or report.
 
 ```bash
 node tests/apexlang_replay.cjs stories

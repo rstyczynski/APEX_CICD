@@ -2,5 +2,17 @@
   "repository": "rstyczynski/APEX_CICD_E.25",
   "importedSourceRepository": "rstyczynski/APEX_CICD_E.24-verifier",
   "importedSourceCommit": "b16a97b178312800df8b087e59d9906ec7d6c1b7",
-  "scope": "Native synthetic greeting fixture and shared E.22-derived 0.3.0 verifier; no production adoption"
+  "scope": "Native synthetic request fixture and shared E.22-derived 0.3.0 verifier; actual integrated-candidate fresh validation; mixed limitation only; no production adoption",
+  "controller": "5ec1dc60f830630f73bf911a3abd1d0506647fd5",
+  "workflowGitBlob": "8c447e7c190c29fbe5a0766d805621ed05e8977e",
+  "proposedMergeCandidate": "d74403d52029ce22dbb6e578d57ef03d624aaa13",
+  "storyHead": "56a1a8911d783c196a12b2e4be0e45a13d5612f7",
+  "integratedReleaseCandidate": "585645de9b9c292f8cc4aa41dbd609008b4b40c3",
+  "nativeProjectCommit": "fdc6072bfbc9faa937483a2b37cb72900e5f1525",
+  "privateMain": "c6377e6de8cf8291229fa031d3a4a5cd63a8d3f9",
+  "privateReplayBranch": "qualified-apexlang-replay",
+  "privateNativeBranch": "native-project-release",
+  "privateNativeTag": "e25-replay-0.2.0",
+  "companionRepository": "rstyczynski/APEX_CICD_E.25-verifier",
+  "controllerBundle": "artifacts/verifier-controller-final.bundle"
 }

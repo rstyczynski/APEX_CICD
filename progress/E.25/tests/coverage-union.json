@@ -1,0 +1,25 @@
+{
+  "new": [
+    "integration:test_apexlang_replay.sh:test_replay_cleanup_status",
+    "integration:test_apexlang_replay.sh:test_replay_handover",
+    "integration:test_apexlang_replay.sh:test_replay_mixed",
+    "integration:test_apexlang_replay.sh:test_replay_stories"
+  ],
+  "existing": [
+    "integration:test_apexlang_replay.sh:test_replay_native_regression",
+    "smoke:test_apexlang_replay.sh:test_replay_source",
+    "unit:test_apexlang_replay.sh:test_replay_existing_contracts"
+  ],
+  "component": [
+    "integration:test_apexlang_replay.sh:test_replay_cleanup_status",
+    "integration:test_apexlang_replay.sh:test_replay_handover",
+    "integration:test_apexlang_replay.sh:test_replay_mixed",
+    "integration:test_apexlang_replay.sh:test_replay_native_regression",
+    "integration:test_apexlang_replay.sh:test_replay_stories",
+    "smoke:test_apexlang_replay.sh:test_replay_source",
+    "unit:test_apexlang_replay.sh:test_replay_existing_contracts"
+  ],
+  "disjoint": true,
+  "exactUnion": true,
+  "functions": 7
+}

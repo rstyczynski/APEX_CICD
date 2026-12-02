@@ -1,0 +1,485 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 143790326316,
+      "run_id": 46972369559,
+      "workflow_name": "E25 apxTest e25-cleanup-success",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/actions/runs/46972369559",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWErI6s8AAAAhepJCLA",
+      "head_sha": "5ec1dc60f830630f73bf911a3abd1d0506647fd5",
+      "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/actions/jobs/143790326316",
+      "html_url": "https://github.com/rstyczynski/APEX_CICD_E.25-verifier/actions/runs/46972369559/job/143790326316",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T21:15:35Z",
+      "started_at": "2026-12-02T21:15:37Z",
+      "completed_at": "2026-12-02T21:26:06Z",
+      "name": "Native PROJECT and actual CLI",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T21:15:38Z",
+          "completed_at": "2026-12-02T21:15:40Z"
+        },
+        {
+          "name": "Bind transient private paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T21:15:40Z",
+          "completed_at": "2026-12-02T21:15:40Z"
+        },
+        {
+          "name": "Checkout approved controller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T21:15:40Z",
+          "completed_at": "2026-12-02T21:15:41Z"
+        },
+        {
+          "name": "Checkout candidate as data",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T21:15:41Z",
+          "completed_at": "2026-12-02T21:15:42Z"
+        },
+        {
+          "name": "Set up Node runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T21:15:42Z",
+          "completed_at": "2026-12-02T21:15:46Z"
+        },
+        {
+          "name": "Install trusted pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T21:15:46Z",
+          "completed_at": "2026-12-02T21:15:48Z"
+        },
+        {
+          "name": "Resolve and validate native merge parents and immutable policy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T21:15:48Z",
+          "completed_at": "2026-12-02T21:15:51Z"
+        },
+        {
+          "name": "Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T21:15:51Z",
+          "completed_at": "2026-12-02T21:15:52Z"
+        },
+        {
+          "name": "Install exact checksum-pinned SQLcl",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T21:15:52Z",
+          "completed_at": "2026-12-02T21:15:55Z"
+        },
+        {
+          "name": "Check exact toolchain before lifecycle processing",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T21:15:55Z",
+          "completed_at": "2026-12-02T21:15:59Z"
+        },
+        {
+          "name": "Start isolated Oracle database",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T21:15:59Z",
+          "completed_at": "2026-12-02T21:16:54Z"
+        },
+        {
+          "name": "Download exact APEX input",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T21:16:54Z",
+          "completed_at": "2026-12-02T21:17:12Z"
+        },
+        {
+          "name": "Install native APEX and verify registry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T21:17:12Z",
+          "completed_at": "2026-12-02T21:23:38Z"
+        },
+        {
+          "name": "Install pinned native utPLSQL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T21:23:38Z",
+          "completed_at": "2026-12-02T21:23:47Z"
+        },
+        {
+          "name": "Create separate source reference and mapped target",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T21:23:47Z",
+          "completed_at": "2026-12-02T21:23:55Z"
+        },
+        {
+          "name": "Materialize independently committed Oracle source reference",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-02T21:23:55Z",
+          "completed_at": "2026-12-02T21:24:12Z"
+        },
+        {
+          "name": "Prepare disposable native PROJECT branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-02T21:24:12Z",
+          "completed_at": "2026-12-02T21:24:12Z"
+        },
+        {
+          "name": "Stage candidate with native PROJECT",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-02T21:24:12Z",
+          "completed_at": "2026-12-02T21:24:20Z"
+        },
+        {
+          "name": "Verify native PROJECT branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T21:24:20Z",
+          "completed_at": "2026-12-02T21:24:32Z"
+        },
+        {
+          "name": "Release through native PROJECT",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T21:24:32Z",
+          "completed_at": "2026-12-02T21:24:36Z"
+        },
+        {
+          "name": "Record native release commit and package exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T21:24:36Z",
+          "completed_at": "2026-12-02T21:24:39Z"
+        },
+        {
+          "name": "Deploy exact native archive into mapped empty target",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-02T21:24:39Z",
+          "completed_at": "2026-12-02T21:25:09Z"
+        },
+        {
+          "name": "Capture deployed application through native PROJECT",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-02T21:25:09Z",
+          "completed_at": "2026-12-02T21:25:32Z"
+        },
+        {
+          "name": "Compare complete native application capture and bind prepared ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-02T21:25:32Z",
+          "completed_at": "2026-12-02T21:25:33Z"
+        },
+        {
+          "name": "Explain relevant candidate suites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-02T21:25:33Z",
+          "completed_at": "2026-12-02T21:25:33Z"
+        },
+        {
+          "name": "Execute existing CLI against actual native installed application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-02T21:25:33Z",
+          "completed_at": "2026-12-02T21:25:56Z"
+        },
+        {
+          "name": "Verify local feedback including complete approved inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-02T21:25:56Z",
+          "completed_at": "2026-12-02T21:25:56Z"
+        },
+        {
+          "name": "Preserve reports including genuine failed outcomes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-02T21:25:56Z",
+          "completed_at": "2026-12-02T21:25:57Z"
+        },
+        {
+          "name": "Remove private profiles and disposable database",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-02T21:25:57Z",
+          "completed_at": "2026-12-02T21:26:01Z"
+        },
+        {
+          "name": "Preserve native lifecycle evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-02T21:26:01Z",
+          "completed_at": "2026-12-02T21:26:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57,
+          "started_at": "2026-12-02T21:26:02Z",
+          "completed_at": "2026-12-02T21:26:02Z"
+        },
+        {
+          "name": "Post Set up Node runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 58,
+          "started_at": "2026-12-02T21:26:02Z",
+          "completed_at": "2026-12-02T21:26:02Z"
+        },
+        {
+          "name": "Post Checkout candidate as data",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59,
+          "started_at": "2026-12-02T21:26:02Z",
+          "completed_at": "2026-12-02T21:26:03Z"
+        },
+        {
+          "name": "Post Checkout approved controller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 60,
+          "started_at": "2026-12-02T21:26:03Z",
+          "completed_at": "2026-12-02T21:26:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 61,
+          "started_at": "2026-12-02T21:26:03Z",
+          "completed_at": "2026-12-02T21:26:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/check-runs/143790326316",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000014545,
+      "runner_name": "GitHub Actions 1000014545",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143797274817,
+      "run_id": 46972369559,
+      "workflow_name": "E25 apxTest e25-cleanup-success",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/actions/runs/46972369559",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWErI6s8AAAAhevxIwQ",
+      "head_sha": "5ec1dc60f830630f73bf911a3abd1d0506647fd5",
+      "url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/actions/jobs/143797274817",
+      "html_url": "https://github.com/rstyczynski/APEX_CICD_E.25-verifier/actions/runs/46972369559/job/143797274817",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T21:26:07Z",
+      "started_at": "2026-12-02T21:26:09Z",
+      "completed_at": "2026-12-02T21:26:28Z",
+      "name": "Testing",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T21:26:10Z",
+          "completed_at": "2026-12-02T21:26:12Z"
+        },
+        {
+          "name": "Checkout independently approved verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T21:26:12Z",
+          "completed_at": "2026-12-02T21:26:13Z"
+        },
+        {
+          "name": "Checkout tested candidate for verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T21:26:13Z",
+          "completed_at": "2026-12-02T21:26:14Z"
+        },
+        {
+          "name": "Set up trusted Node runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T21:26:14Z",
+          "completed_at": "2026-12-02T21:26:14Z"
+        },
+        {
+          "name": "Install trusted verifier dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T21:26:14Z",
+          "completed_at": "2026-12-02T21:26:15Z"
+        },
+        {
+          "name": "Download this execution's native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T21:26:15Z",
+          "completed_at": "2026-12-02T21:26:16Z"
+        },
+        {
+          "name": "Bind independent trust and expected origin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T21:26:16Z",
+          "completed_at": "2026-12-02T21:26:16Z"
+        },
+        {
+          "name": "Attest native evidence using GitHub OIDC identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T21:26:16Z",
+          "completed_at": "2026-12-02T21:26:18Z"
+        },
+        {
+          "name": "Retain native attestation bundle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T21:26:18Z",
+          "completed_at": "2026-12-02T21:26:18Z"
+        },
+        {
+          "name": "Verify authenticated evidence with reusable action",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T21:26:18Z",
+          "completed_at": "2026-12-02T21:26:22Z"
+        },
+        {
+          "name": "Preserve authenticated outcome evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-02T21:26:22Z",
+          "completed_at": "2026-12-02T21:26:23Z"
+        },
+        {
+          "name": "Require successful native execution and platform cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T21:26:23Z",
+          "completed_at": "2026-12-02T21:26:23Z"
+        },
+        {
+          "name": "Publish only current PR candidate status",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T21:26:23Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        },
+        {
+          "name": "Publish failed PR Testing outcome",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-02T21:26:25Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        },
+        {
+          "name": "Post Set up trusted Node runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-02T21:26:25Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        },
+        {
+          "name": "Post Checkout tested candidate for verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-02T21:26:25Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        },
+        {
+          "name": "Post Checkout independently approved verifier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-02T21:26:25Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-02T21:26:25Z",
+          "completed_at": "2026-12-02T21:26:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/rstyczynski/APEX_CICD_E.25-verifier/check-runs/143797274817",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000014546,
+      "runner_name": "GitHub Actions 1000014546",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

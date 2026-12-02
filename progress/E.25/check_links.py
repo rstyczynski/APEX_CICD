@@ -16,7 +16,7 @@ def mdids(p):
  for text in re.findall(r'(?m)^#{1,6}\s+(.+)$',p.read_text()):
   slug=re.sub(r'[^\w\- ]','',text.lower()).replace(' ','-');n=counts.get(slug,0);counts[slug]=n+1;ids.add(slug+(('-'+str(n)) if n else ''))
  return ids
-files=list(R.glob('*.md'))+list((R/'screenshots').glob('*.md'))+[R/'chat/index.md',R/'chat/export-method.md']+[ROOT/'README.md',ROOT/'docs/srs.md',ROOT/'docs/architecture.md',ROOT/'docs/test-profile.md',ROOT/'docs/cicd-research.md',ROOT/'docs/apexlang-investigation.md',ROOT/'PLAN.md']
+files=list(R.glob('*.md'))+list((R/'tests').glob('*.md'))+list((R/'screenshots').glob('*.md'))+[R/'chat/index.md',R/'chat/export-method.md']+[ROOT/'README.md',ROOT/'docs/srs.md',ROOT/'docs/architecture.md',ROOT/'docs/test-profile.md',ROOT/'docs/cicd-research.md',ROOT/'docs/apexlang-investigation.md',ROOT/'PLAN.md']
 # Historical parts of maintained root files retain their own prior audits. Check new E.25/P15 links there.
 errors=[];count=0
 for p in files:
