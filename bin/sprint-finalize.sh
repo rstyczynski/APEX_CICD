@@ -14,6 +14,8 @@ Usage: sprint-finalize.sh --sprint ID [--continue [RUN_DIR]] [--interrupt-pendin
   --sprint ID          Sprint to complete (required).
   --continue          Resume this sprint's last saved chat in this checkout.
                       An optional RUN_DIR selects a specific previous run.
+                      An active-turn error triggers one automatic recovery
+                      with --interrupt-pending in the same saved chat.
   --interrupt-pending With --continue, interrupt the saved chat's active turn
                       before the first attempt (explicit recovery after Ctrl-C).
   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
@@ -165,6 +167,7 @@ max_attempts=10
 next_prompt="$prompt"
 new_chat=(--new)
 interrupt_args=()
+active_recovery_attempted=$interrupt_pending
 if [ "$interrupt_pending" = true ]; then
     interrupt_args=(--interrupt-pending)
 fi
@@ -237,7 +240,7 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     diagnostic_rc=0
     wait "$diagnostic_pid" || diagnostic_rc=$?
     rm -f "$diagnostic_pipe"
-    # Recovery is explicit and applies only to the initial continuation attempt.
+    # Apply interruption only to the next call, never to ordinary retries.
     interrupt_args=()
 
     if [ "$log_rc" -ne 0 ] || [ "$diagnostic_rc" -ne 0 ]; then
@@ -246,16 +249,23 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
         exit "$diagnostic_rc"
     fi
 
-    # Retrying unchanged cannot resolve an active turn. Preserve the same chat
-    # and show the CLI's explicit recovery option rather than consuming retries.
-    if [ "$rc" -ne 0 ] && awk '
+    # Recover once from the broker's exact active-turn refusal, using the same
+    # saved chat and unconsumed prompt. Never create a replacement chat or loop
+    # on an interruption that fails to clear the active turn.
+    if [ "$rc" -eq 2 ] && awk '
         { sub(/\r$/, "") }
         /^codex-cli: thread has active turn [^[:space:]]+; use --interrupt-pending$/ { active = 1 }
         END { exit !active }
     ' "$diagnostic_file"; then
-        printf '\nSaved chat still has an active turn; stopping without retrying.\n' >&2
-        printf 'To interrupt that turn and resume the same chat:\n  bash %q --sprint %q --continue %q --interrupt-pending\n' \
-            "$project_root/bin/sprint-finalize.sh" "$sprint" "$run_dir" >&2
+        if [ "$active_recovery_attempted" = false ] &&
+           [ -s "$state_file" ] && [ "$attempt" -lt "$max_attempts" ]; then
+            active_recovery_attempted=true
+            interrupt_args=(--interrupt-pending)
+            new_chat=()
+            printf '\nRecovering the active turn with --interrupt-pending in the same saved chat...\n' >&2
+            continue
+        fi
+        printf '\nCannot automatically recover the active turn: recovery already attempted, saved state unavailable, or attempt limit reached.\n' >&2
         printf 'Logs and saved state are retained in: %s\n' "$run_dir" >&2
         exit "$rc"
     fi

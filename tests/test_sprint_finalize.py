@@ -2,7 +2,6 @@
 import json
 import os
 import shutil
-import shlex
 from pathlib import Path
 import subprocess
 import tempfile
@@ -30,6 +29,14 @@ active = "codex-cli: thread has active turn saved-turn; use --interrupt-pending"
 if mode == "active" or (mode == "active_after_retry" and previous):
     print(active, file=sys.stderr)
     sys.exit(2)
+if mode in ("recover_active", "recover_then_transient", "recover_after_retry"):
+    active_call = 1 if mode == "recover_after_retry" else 0
+    if len(previous) == active_call:
+        print(active, file=sys.stderr)
+        sys.exit(2)
+    if mode == "recover_then_transient" and len(previous) == 1:
+        print("codex-cli: connection reset by peer", file=sys.stderr)
+        sys.exit(2)
 if mode == "missing" or (mode == "missing_after_retry" and previous):
     print(missing, file=sys.stderr)
     sys.exit(2)
@@ -43,7 +50,7 @@ if not state.exists():
 if mode == "signal":
     import signal
     os.kill(os.getppid(), signal.SIGINT)
-complete = mode in ("retry", "transient", "missing_stdout", "active_stdout") and bool(previous)
+complete = mode in ("retry", "transient", "missing_stdout", "active_stdout", "recover_active", "recover_then_transient", "recover_after_retry") and bool(previous)
 print("Sprint status: COMPLETE")  # An interim status must never suffice.
 if mode != "unmarked":
     print("Sprint result:")
@@ -114,7 +121,7 @@ class SprintFinalizeTest(unittest.TestCase):
         self.assertNotIn("--new", calls[1]["args"])
         self.assertIn("Saved chat is unavailable", result.stderr)
 
-    def test_active_turn_stops_once_and_printed_recovery_preserves_chat(self):
+    def test_active_turn_recovers_automatically_in_same_chat(self):
         run = self.project_root / "previous run"
         run.mkdir()
         original = {"thread.json": b'{"threadId":"saved-thread"}\n',
@@ -122,45 +129,70 @@ class SprintFinalizeTest(unittest.TestCase):
                     "attempt-1.txt": b"Earlier assistant output.\n"}
         for name, data in original.items():
             (run / name).write_bytes(data)
-        result, calls = self.run_launcher("active", "--sprint", "E.18",
-                                          "--continue", str(run))
-        self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertEqual(len(calls), 1)
-        self.assertNotIn("--new", calls[0]["args"])
-        self.assertNotIn("--interrupt-pending", calls[0]["args"])
-        self.assertNotIn("Retrying in the same chat", result.stderr)
-        self.assertIn("stopping without retrying", result.stderr)
-        self.assertEqual(self.saved_pointer.strip(), str(run))
-        for name, data in original.items():
-            self.assertEqual(self.saved_files[name], data)
-        self.assertTrue(any(b"thread has active turn saved-turn" in data
-                            for name, data in self.saved_files.items()
-                            if name.endswith("attempt-1-stderr.txt")))
+        for mode, count in (("recover_active", 2), ("recover_then_transient", 3)):
+            with self.subTest(mode=mode):
+                result, calls = self.run_launcher(mode, "--sprint", "E.18",
+                                                  "--continue", str(run))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(calls), count)
+                self.assertIn("Recovering the active turn", result.stderr)
+                self.assertEqual(self.saved_pointer.strip(), str(run))
+                for index, call in enumerate(calls):
+                    args = call["args"]
+                    self.assertNotIn("--new", args)
+                    self.assertEqual("--interrupt-pending" in args, index == 1)
+                    self.assertEqual(args[args.index("--state") + 1], str(run / "thread.json"))
+                    self.assertIn("Original instructions.", args[args.index("--prompt") + 1])
+                self.assertEqual(calls[0]["args"][calls[0]["args"].index("--prompt") + 1],
+                                 calls[1]["args"][calls[1]["args"].index("--prompt") + 1])
+                for name, data in original.items():
+                    self.assertEqual(self.saved_files[name], data)
+                self.assertTrue(any(b"thread has active turn saved-turn" in data
+                                    for name, data in self.saved_files.items()
+                                    if name.endswith("attempt-1-stderr.txt")))
 
-        # Execute the actual suggested command against the mock CLI. A transient
-        # failure after interruption must retry without interrupting again.
-        command = next(line.strip() for line in result.stderr.splitlines()
-                       if line.startswith("  bash ") and "--interrupt-pending" in line)
-        result, calls = self.run_launcher("transient", *shlex.split(command)[2:])
+    def test_active_turn_during_automatic_retry_recovers(self):
+        result, calls = self.run_launcher("recover_after_retry", "--sprint", "E.18")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(len(calls), 2)
-        self.assertIn("--interrupt-pending", calls[0]["args"])
-        self.assertNotIn("--interrupt-pending", calls[1]["args"])
-        for call in calls:
-            args = call["args"]
-            self.assertNotIn("--new", args)
-            self.assertEqual(args[args.index("--state") + 1], str(run / "thread.json"))
-            self.assertIn("Original instructions.", args[args.index("--prompt") + 1])
-        for name, data in original.items():
-            self.assertEqual(self.saved_files[name], data)
+        self.assertEqual(len(calls), 3)
+        self.assertIn("--new", calls[0]["args"])
+        self.assertTrue(all("--new" not in call["args"] for call in calls[1:]))
+        self.assertEqual(["--interrupt-pending" in call["args"] for call in calls],
+                         [False, False, True])
+        self.assertEqual(len({call["args"][call["args"].index("--state") + 1]
+                              for call in calls}), 1)
 
-    def test_active_turn_during_automatic_retry_stops(self):
+    def test_persistent_active_turn_stops_after_one_recovery(self):
         result, calls = self.run_launcher("active_after_retry", "--sprint", "E.18")
         self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
         self.assertIn("--new", calls[0]["args"])
         self.assertNotIn("--new", calls[1]["args"])
-        self.assertIn("stopping without retrying", result.stderr)
+        self.assertNotIn("--new", calls[2]["args"])
+        self.assertIn("--interrupt-pending", calls[2]["args"])
+        self.assertIn("Cannot automatically recover", result.stderr)
+
+    def test_active_turn_without_saved_state_never_creates_replacement(self):
+        result, calls = self.run_launcher("active", "--sprint", "E.18")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("Cannot automatically recover", result.stderr)
+
+    def test_explicit_interruption_is_once_only_and_not_repeated_automatically(self):
+        run = self.project_root / "previous-run"
+        run.mkdir()
+        for name, value in {"thread.json": '{"threadId":"saved-thread"}\n',
+                            "sprint.txt": "E.18\n", "prompt.txt": "Original instructions.\n"}.items():
+            (run / name).write_text(value)
+        for mode, count, status in (("transient", 2, 0), ("active", 1, 2)):
+            with self.subTest(mode=mode):
+                result, calls = self.run_launcher(mode, "--sprint", "E.18", "--continue",
+                                                  str(run), "--interrupt-pending")
+                self.assertEqual(result.returncode, status, result.stderr)
+                self.assertEqual(len(calls), count)
+                self.assertIn("--interrupt-pending", calls[0]["args"])
+                self.assertTrue(all("--interrupt-pending" not in call["args"] for call in calls[1:]))
+                self.assertTrue(all("--new" not in call["args"] for call in calls))
 
     def test_transient_failure_and_assistant_diagnostic_text_still_retry(self):
         run = self.project_root / "previous-run"
@@ -174,6 +206,7 @@ class SprintFinalizeTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(len(calls), 2)
                 self.assertTrue(all("--new" not in call["args"] for call in calls))
+                self.assertTrue(all("--interrupt-pending" not in call["args"] for call in calls))
 
     def test_retry_resumes_checkout_and_preserves_literal_instructions(self):
         literal = 'Keep $(do-not-execute) and `literal text`.'
