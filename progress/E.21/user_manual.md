@@ -1,5 +1,7 @@
 # apxTest operating reference — Sprint E.21
 
+For answers to the developer questions about selection, discovery, configuration, single tests, evidence and utPLSQL options, start with the [developer FAQ and actual E.6 configuration](#developer-faq-and-actual-e6-configuration). It separates the delivered E.21 fixture-based behavior from the [proposed exported-source mapping](#proposed-mapping-to-sqlcl-exported-source--not-implemented). The [complete walkthrough](sprint_E.21_increment_demo.md) owns the demonstrated journey and the [verification record](sprint_E.21_tests.md#resumed-correction-verification) owns executed results. This manual's reproducible examples remain pinned to the corrected E.21 source; the later [E.22 operating reference](../E.22/user_manual.md#version-evidence-and-upgrades) explains subsequent executing-version attribution, not an implementation of the proposed exported-source integration.
+
 ## Current correction walkthrough — slides 35–37
 
 Use this sequence for the corrected implementation at immutable source/controller e79a355e42352f3b9a98b3a161ba5ebd96b4388b. Start in a fresh Bash session in this APEX_CICD progress checkout. It requires the already prepared macOS Oracle/APEX host described below, Git/npm/Node and the existing apex-cicd Podman connection. It creates a new temporary clone and isolated Oracle fixtures. The versioned fixture SQL below remains the complete application/test input; no saved connection or credentials belong in checkout scratch. The [correction record](sprint_E.21_corrections.md) owns requirement/evidence applicability.
@@ -1938,3 +1940,224 @@ Expected: `ACCEPT: authenticated GitHub-hosted workflow evidence`. The compact a
 Relevant dirty input: review and commit it, then use a new output directory. Policy conflict: obtain independent policy review, never edit the candidate to self-approve. Missing report/disabled or removed test: restore execution or approve the legitimate inventory change through policy review. Assertion failure: correct the application/test cause and execute again; prior failed reports stay attributable. Cleanup failure: stop acceptance, inspect the recorded random schemas/sessions and perform scoped recovery only; never reset unrelated users. Database-definition or input-race failure: restore a known committed state and run again. Native SQLcl version mismatch: select the qualified release for the Git state before native processing; never change metadata to bypass compatibility.
 
 Evidence contains synthetic identifiers and nonsecret versions, report hashes, run UUID/timestamps, full file membership, source-match and cleanup. The prepared-host admin transport is not password authentication proof. Browser/page authentication and two-session concurrency are distinct scopes, retained separately in regression. No browser authentication capability or production readiness is inferred from this sprint's API unit results. Screenshots are actual observations, with native window capture gaps explicitly recorded in the evidence index.
+
+## Developer FAQ and actual E.6 configuration
+
+This section documents the corrected E.21 implementation at e79a355e42352f3b9a98b3a161ba5ebd96b4388b, mirrored under [sprint-work/E.21](../../sprint-work/E.21/README.md). It answers how the delivered tool works; proposals are isolated in the final subsection. It does not change policy, implement another runner or claim a new Oracle execution. Current reproducible commands and their actual execution receipts are in the [selective/package/procedure journey](#current-selective-package-and-procedure-journey--slides-918), [bulk correction journey](#current-correction-walkthrough--slides-3537) and [authenticated release replay](#current-release-evidence-replay--slides-3740).
+
+### Is apxTest a JavaScript script or an AI agent?
+
+apxTest is a Node.js CLI. Git supplies changed paths and immutable source identities, reviewed JSON supplies suite mappings, and native utPLSQL supplies discovery, execution and reporting. No AI inference is used to select tests, explain a selection or verify evidence. The same source and approved configuration produce the same selection; generated run identifiers and timestamps naturally differ between executions. The executable is [bin/apxTest](../../sprint-work/E.21/bin/apxTest), which starts [bin/apxTest.cjs](../../sprint-work/E.21/bin/apxTest.cjs).
+
+### Does scope mean changed files or changed live database objects?
+
+Scope means repository-relative Git file paths. A trailing slash selects a directory and its descendants; a path without a trailing slash selects that exact file. The delivered scope matcher uses literal paths and directory prefixes, not arbitrary glob expressions. This is separate from .testignore, which uses Git ignore patterns.
+
+For example, changing fixtures/e6/api.sql selects the suite associated with fixtures/e6/. Adding, deleting or renaming a file in that scope also affects selection and evidence membership. A database object edited without exporting its definition does not become a changed Git file. Native export captures definitions into the initialized SQLcl project; application data is not an implicit test-selection input. Database/source matching and detection of definition changes during execution are additional checks, not a discovery service for all live developer edits.
+
+The E.6 API example operates over country_permissions, greeting_requests and greeting_audit, with greeting_contract as a called package. Its tests exercise the operation's observable results and transaction contract across these tables. This does not require every APEX table read or native form operation to use a package API, nor does backend utPLSQL prove browser rendering, JavaScript or password authentication. E.6 creates a privileged test session to establish application context; actual browser authentication remains a separate validation scope.
+
+### What is the actual E.6 mapping today?
+
+The following is the complete, unchanged e6 entry from [policy/apxtest.json](../../sprint-work/E.21/policy/apxtest.json), wrapped as an object for readability. In the actual file it is one member of suites beside e5; it is not a standalone replacement policy. The approved policy commit is supplied independently through APXTEST_POLICY_COMMIT, optionally using APXTEST_POLICY_REPO to locate the trusted checkout.
+
+```json
+{
+  "e6": {
+    "logicalSchema": "E6_TEST",
+    "path": "e6.requests",
+    "selector": "E6_TEST:e6.requests",
+    "scope": [
+      "fixtures/e6/"
+    ],
+    "install": [
+      "fixtures/e6/schema.sql",
+      "fixtures/e6/contract.sql",
+      "fixtures/e6/api.sql",
+      "fixtures/e6/test-support.sql",
+      "fixtures/e6/fault.sql",
+      "fixtures/e6/tests.sql"
+    ],
+    "inventory": [
+      "E6_TEST.TEST_SECURE_GREETINGS.CREATES_PAIR",
+      "E6_TEST.TEST_SECURE_GREETINGS.INVALID_INPUT",
+      "E6_TEST.TEST_SECURE_GREETINGS.MISSING_CONTEXT",
+      "E6_TEST.TEST_SECURE_GREETINGS.MISMATCH",
+      "E6_TEST.TEST_SECURE_GREETINGS.DENIED",
+      "E6_TEST.TEST_SECURE_GREETINGS.DUPLICATE_REQUEST",
+      "E6_TEST.TEST_SECURE_TRANSACTIONS.SECOND_WRITE_FAILURE",
+      "E6_TEST.TEST_SECURE_TRANSACTIONS.CALLER_ROLLBACK",
+      "E6_TEST.TEST_SECURE_GREETINGS.WRONG_APPLICATION"
+    ],
+    "testFiles": [
+      "fixtures/e6/test-support.sql",
+      "fixtures/e6/fault.sql",
+      "fixtures/e6/tests.sql"
+    ]
+  }
+}
+```
+
+scope associates changed source/test paths with the suite and contributes all matching files, including unchanged files, to evidence identity. install lists the ordered files installed by the ordinary isolated-fixture runner: production tables, called package, API and test support/packages. The complete SQL for these files appears earlier in [Complete fixture SQL, before execution](#complete-fixture-sql-before-execution). testFiles identifies test-only inputs installed separately by the prepared native-target adapter; it is not a second list of test procedures.
+
+logicalSchema is the stable developer-facing schema label. The runner resolves it to an isolated execution schema, so E6_TEST does not require a fixed shared database login. path is the native utPLSQL hierarchy e6.requests, and selector combines logical schema and path. The current schema aliases, isolated application 812103 and context setup belong to the E.21 fixture; they are not automatic mappings to the original E.6 application's schema/application identities.
+
+inventory is a reviewed minimum list of mandatory tests, not the execution selector. The top-level shared list adds common dependencies to every suite. Today it includes src/, .dbtools/, policy/, platform/, lib/, bin/, action/, test/, workflow definitions, tool pins, package manifests and exclusion configuration. Consequently, a fixtures/e6/ change selects E.6 alone, whereas a native src/ change currently selects both E.5 and E.6. A meaningful change to the shared runner or configuration also selects both.
+
+### Who creates the mapping, and how should a developer add tests?
+
+The component developer or maintainer registers the component-to-suite relationship and its supporting inputs in the versioned policy. Reviewers approve that relationship and changes to scope, installation order, exclusions or mandatory inventory. apxTest does not infer a complete static or dynamic PL/SQL dependency graph, and utPLSQL does not derive Git directory ownership. Candidate policy edits cannot approve themselves against an older approved policy revision.
+
+To add another procedure to an already installed package, declare it with a native --%test annotation and implement its assertions. No per-procedure execution-list update is necessary: utPLSQL discovers the additional test. Another annotated package can use the same --%suitepath(e6.requests) to join the suite. If it is placed in the already installed tests.sql file, no new install entry is needed. A new SQL file must be added to install and, when test-only, testFiles; those policy changes require approval. Its path must also be covered by the relevant scope. The blank line separating package annotations from procedure annotations and the direct association of --%test with its procedure are significant native annotation rules.
+
+The actual [fixtures/e6/tests.sql](../../sprint-work/E.21/fixtures/e6/tests.sql), reproduced completely earlier in this manual, contains test_secure_greetings with seven tests and test_secure_transactions with two. Both use e6.requests, manual rollback and beforeeach/aftereach setup/cleanup. setup creates an APEX session and country state; cleanup rolls back, removes the session and clears disposable test rows. The creates_pair assertion verifies the request/audit pair and expected text, actor and country. second_write_failure checks the injected audit error, absence of both partial rows and preservation of the caller marker. These cleanup procedures delete fixture rows and must run only in the declared isolated test environment.
+
+### Why list mandatory inventory when utPLSQL discovers tests?
+
+Discovery determines the installed tests that can execute. A required full-suite run is verified against the native discovered inventory and JUnit results. Mandatory inventory supplies a reviewed minimum so removing a critical test cannot make a smaller passing suite look sufficient. The current verifier allows additional discovered tests but rejects a missing mandatory entry, failed/errored/disabled execution or a discovery/result mismatch.
+
+For example, if A, B and C are mandatory and discovery finds A, B, C and D, all four run without an inventory update. If discovery finds only A and C, required verification rejects the missing B. Developers do not need to edit inventory for every addition to an existing package. Rename/removal of a mandatory test, or a decision to make a new test mandatory, requires a reviewed inventory change. Removing a test that is outside the minimum floor is not automatically detected as a reduction against an earlier run by this list alone; human review still owns test adequacy and legitimate changes to coverage.
+
+### How does a changed E.6 file become an executed utPLSQL test?
+
+The delivered selection and execution path is:
+
+```text
+Git reports fixtures/e6/api.sql changed
+  -> scope prefix fixtures/e6/ matches
+  -> apxTest selects logical suite e6 once
+  -> the ordinary runner installs the configured E.6 SQL files
+  -> ut_runner.get_suites_info discovers installed annotated tests
+  -> ut.run executes the isolated schema's e6.requests hierarchy
+  -> native JUnit results and source-bound evidence are written
+```
+
+Changing more than one file mapped to E.6 does not run that suite repeatedly. Suites are deduplicated. The runner queries native metadata rather than searching API source for calls from tests. It substitutes the isolated schema for the logical E6_TEST prefix and supplies the selector as a bind value. The following complete statements show the adapter's discovery and execution queries; they illustrate the internal driver operations, not a standalone SQLcl script with preconfigured bind variables.
+
+```sql
+select object_name, item_name, path, disabled_flag, item_description
+from table(ut_runner.get_suites_info(:owner))
+where item_type = 'UT_TEST'
+order by object_name, item_name;
+
+select column_value
+from table(
+  ut.run(a_path => :selector, a_reporter => ut_junit_reporter())
+);
+```
+
+### Why does explain not show a utPLSQL run?
+
+With --explain, run means plan a run: it reads Git and approved configuration and prints JSON showing changed files, matching rules and locations, exclusions, selected suites, scoped input identities and dirty files. It does not connect to Oracle, install tests, discover installed procedures or call ut.run. Treat it as preview only, not a passing test result. Removing --explain executes the selected tests.
+
+The examples below continue the prepared-host setup from [Current selective, package and procedure journey](#current-selective-package-and-procedure-journey--slides-918): its clone, PATH, APXTEST_ROOT, immutable E21_BASE, approved policy and Oracle transport must already be configured. This avoids implying that merely copying the JSON config initializes Oracle. A new external temporary directory keeps these examples separate from previous evidence. Explain inspects the active branch; on that journey's E.6-only branch it selects E.6, and on its E.5-only branch it selects E.5. Execution uses the complete fixture SQL printed above, then native discovery/ut.run and scoped cleanup as explained in the preceding subsection.
+
+```bash
+E21_FAQ_RESULTS=$(mktemp -d "${TMPDIR:-/tmp}/e21-faq-results.XXXXXXXX")
+apxTest run --base "$E21_BASE" --explain
+apxTest run --base "$E21_BASE" --out "$E21_FAQ_RESULTS/selected"
+apxTest verify --evidence "$E21_FAQ_RESULTS/selected/evidence.json"
+```
+
+For the unchanged reviewed examples, a complete E.6 selection executes nine tests and E.5 executes six. A failed assertion produces a failed result; verification also checks reports, required inventory, committed inputs, source matching and cleanup. The configuration, not AI reasoning, explains which suite was selected. Selection does not prove that the assertions are adequate.
+
+### How do I run one test, a package, a suite or every suite?
+
+These commands reuse the same configured execution mechanism and the existing full SQL. An explicit selector overrides change-based suite selection; it does not depend on a matching source edit. The logical selector is mapped to the generated isolated schema. Each output directory must be fresh. The package run below executes seven tests, the creates_pair run one and the complete E.6 hierarchy nine, with each selected test's native setup and cleanup. These are the demonstrated fixture counts, not permanent required counts for every project.
+
+```bash
+apxTest run --test E6_TEST.TEST_SECURE_GREETINGS.creates_pair \
+  --out "$E21_FAQ_RESULTS/e6-single"
+apxTest run --suite E6_TEST.TEST_SECURE_GREETINGS \
+  --out "$E21_FAQ_RESULTS/e6-package"
+apxTest run --suite E6_TEST:e6.requests \
+  --out "$E21_FAQ_RESULTS/e6-suite"
+apxTest verify --evidence "$E21_FAQ_RESULTS/e6-suite/evidence.json" --required e6
+```
+
+A single-test execution may succeed, but it does not satisfy the required full E.6 suite. The following verification intentionally returns nonzero because partial evidence cannot authorize the broader gate; it is not an example of a failing creates_pair assertion. In this implementation even default required-suite verification of partial evidence is conservative; there is no separate partial-evidence acceptance mode.
+
+```bash
+if apxTest verify --evidence "$E21_FAQ_RESULTS/e6-single/evidence.json" --required e6; then
+  printf 'Unexpected acceptance of a single test as the complete suite\n'
+  false
+else
+  printf 'Observed required partial-scope refusal\n'
+fi
+```
+
+For bulk execution, use the same previously explained runner with --all. It executes every required registered suite independent of changed-file filtering and .testignore. The second command validates complete evidence for the run, rather than aggregating separate developer passes. RUNNER_TEMP is supplied by GitHub Actions; here the local temporary directory supplies its equivalent. In the E.21 example the expected complete inventory is six E.5 plus nine E.6 tests.
+
+```bash
+export RUNNER_TEMP="$E21_FAQ_RESULTS/bulk-output"
+mkdir -p "$RUNNER_TEMP"
+apxTest run --all --out "$RUNNER_TEMP/apxTest"
+apxTest verify --evidence "$RUNNER_TEMP/apxTest/evidence.json"
+```
+
+The native JUnit files, execution.log and evidence.json contain the actual results; a command listing or a selection preview is not execution evidence. With the optional VS Code code command on PATH, inspect these generated files as follows:
+
+```bash
+code "$RUNNER_TEMP/apxTest/evidence.json"
+code "$RUNNER_TEMP/apxTest/execution.log"
+code "$RUNNER_TEMP/apxTest/e5-junit.xml"
+code "$RUNNER_TEMP/apxTest/e6-junit.xml"
+```
+
+### Does the developer have all native utPLSQL options?
+
+No. The delivered run interface exposes --base, --explain, --all, --suite, --test and --out; --all, --suite and --test are mutually exclusive. Verification uses --evidence, optional --required suite keys and --enforce. The Oracle adapter fixes the native reporter to ut_junit_reporter and passes a_path as shown above. There is no arbitrary utPLSQL-argument passthrough or CLI control of native random-order, tag, alternate-reporter or coverage options. Native annotation-based setup/cleanup still applies. These statements describe the E.21 executable; later additions such as E.22 --version belong to their own versioned reference.
+
+A developer may call native utPLSQL directly for additional capabilities, but those results do not automatically become acceptable apxTest evidence. Exposing more options and binding their effective values to evidence would be future work; an option that narrows execution must not authorize a wider required suite. Native capability follows the [utPLSQL execution documentation](https://www.utplsql.org/utPLSQL/latest/userguide/running-unit-tests.html), while the smaller delivered interface follows [bin/apxTest.cjs](../../sprint-work/E.21/bin/apxTest.cjs). No new option is introduced by this manual update.
+
+### How are exclusions, commit identity and trusted evidence related?
+
+The current .testignore contains *.md and docs/. A matching unrelated README edit does not select tests or invalidate a prior run whose required inputs are unchanged. Exclusion is from selection, not from Git: the developer can still add and commit README. A declared dependency cannot silently be removed by an ignore rule; such a conflict is rejected. A relevant nonexcluded change with no mapping rejects selective planning. A selective documentation-only change can report no tests required, which is not a claim that tests passed.
+
+A commit identifies its tracked file snapshot but not uncommitted exports, ignored inputs, external dependencies or live database state. apxTest compares scoped working-tree and index bytes/modes/membership to the committed snapshot, including hidden-index edits. It records full relevant dependencies, not only the changed files, and checks inputs again after execution. Later commits with identical relevant inputs may reuse local evidence; relevant changes require a new run. Every run uses a new evidence directory, preserving failures and avoiding replacement of accepted reports.
+
+Evidence records source/policy and runner identities, native discovered/executed inventory, outcomes, report/log hashes, actual tools, environment, database matching and cleanup. Neither a hand-written PASS nor a self-supplied digest establishes execution authenticity. Default verify reports local developer feedback. Enforced verification additionally requires independently configured trust and expected origin plus the native GitHub attestation bundle; follow the [current authenticated release replay](#current-release-evidence-replay--slides-3740), not identities copied from an untrusted manifest. Current integration and release PRs run all required suites for their actual proposed merge, invoke the same verifier through the reusable JavaScript action and require current successful Testing. A manually dispatched developer workflow is available, but its result cannot authorize another candidate. The following [configuration and evidence sources](../../sprint-work/E.21/README.md#policy-and-evidence) explain the supported trust boundary.
+
+### Where does native export fit in the current workflow?
+
+In an initialized SQLcl project with the qualified client and declared author connection, project export captures current database/APEX definitions into source files. Review and commit application/test inputs, run apxTest, verify evidence, and only then stage and perform native project verification. Native verify checks project/snapshot/stage consistency; it does not execute utPLSQL business tests. The E.21 [native qualification workflow](../../sprint-work/E.21/.github/workflows/native.yml) visibly demonstrates that order with schemas E21_E5/E21_E6, committed exported src/ plus copied fixture/test policy, and a separately qualified prepared-target adapter for fresh/upgrade/repeat. This manual's selective local examples start from already supplied fixture source; they do not initialize that native project.
+
+In the ordinary run, install still points at fixtures/e6/schema.sql, contract.sql and api.sql. Adding src/ to the evidence scope or displaying project export before that command does not make the ordinary installer execute arbitrary exported definitions. The prepared-target mode is available through declared APXTEST_PREPARED_JSON inputs in the native workflow, with frozen independent references and source/target binding; it is not automatic onboarding for another developer's schema. Wider source-layout adaptation remains the explicit proposal below. Oracle owns these lifecycle commands; see the [SQLcl 25.4 PROJECT reference](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html).
+
+### Proposed mapping to SQLcl-exported source — not implemented
+
+This is a future configuration/preparation proposal from the developer discussion, not the policy currently installed or a working replacement JSON file. The original E.6 project exports E6_APP objects under src/database/e6_app/. The E.21 native qualification uses E21_E6 and therefore src/database/e21_e6/. Use the actual configured schema prefix rather than assuming these names are interchangeable. SQLcl's separate native package, table, foreign-key and grant files must all remain dependencies; for the small E.6 example, selecting the whole exported schema directory avoids omitting a related file or future object.
+
+The original E.6 exported layout includes:
+
+```text
+src/database/e6_app/package_specs/secure_greetings.sql
+src/database/e6_app/package_bodies/secure_greetings.sql
+src/database/e6_app/package_specs/greeting_contract.sql
+src/database/e6_app/package_bodies/greeting_contract.sql
+src/database/e6_app/tables/country_permissions.sql
+src/database/e6_app/tables/greeting_requests.sql
+src/database/e6_app/tables/greeting_audit.sql
+src/database/e6_app/ref_constraints/greeting_audit.e6_app.greeting_requests.sql
+src/database/e6_app/object_grants/
+src/database/e6_app/apex_apps/f810603/
+```
+
+A proposed change to the existing e6 entry's scope only is shown below. Retain the existing logicalSchema/path/selector, inventory and testFiles fields; this fragment deliberately does not pretend to be a complete runnable e6 definition. The installation/preparation behavior must be changed and qualified alongside it before adoption.
+
+```json
+{
+  "scope": [
+    "src/database/e6_app/",
+    "fixtures/e6/test-support.sql",
+    "fixtures/e6/fault.sql",
+    "fixtures/e6/tests.sql"
+  ]
+}
+```
+
+For the E.21 export, substitute src/database/e21_e6/. Remove the broad shared src/ entry only when explicit corresponding E.5 and other required source mappings are in place; otherwise relevant source can become unmapped. Keeping shared src/ would still select both suites for an E.6 export, regardless of this narrower entry. Shared tool/configuration dependencies remain shared, and unexported database-object edits still do not enter file-based selection.
+
+Changing scope alone is insufficient: the ordinary install list would otherwise continue testing duplicate fixture production definitions. Prepare the controlled target from the committed native project through supported SQLcl lifecycle operations, validate its database definitions against an independently materialized source baseline, then install only the test support/packages and execute utPLSQL through the prepared-target path. The exported SQL is schema-qualified; simply feeding it into the random-schema fixture installer does not perform native schema remapping. The original E.6 app 810603 and E.21 test app 812103/context assumptions must also be deliberately reconciled. The current prepared adapter supplies part of this mechanism, but a generic exported-source workflow is not implemented by copying this JSON.
+
+Once that source preparation and independently approved policy are delivered, the existing selective run/verify command shapes can select E.6 from a changed exported package/table file; native suite annotations need not be renamed. Until then, the current fixture configuration and the bounded native qualification workflow above are the supported examples. This proposal adds no code, migration, test mapping or acceptance claim. Suite annotations/discovery follow [native utPLSQL annotations](https://www.utplsql.org/utPLSQL/latest/userguide/annotations.html); the apxTest mapping and evidence format are project choices, not a universal industry standard.
