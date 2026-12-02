@@ -1,0 +1,16 @@
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+deleted file mode 100644
+index cecf721..0000000
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
++++ /dev/null
+@@ -1,10 +0,0 @@
+-page 10 (
+-    name: Fidelity addition
+-    alias: FIDELITY-ADDITION
+-    title: Fidelity addition
+-    appearance {
+-        pageTemplate: @/standard
+-        templateOptions: #DEFAULT#
+-    }
+-)
+-

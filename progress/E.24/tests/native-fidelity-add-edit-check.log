@@ -1,0 +1,25 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set serveroutput on
+set pagesize 100 linesize 200
+select page_id,page_name,page_alias,page_title from apex_application_pages where application_id=812103 and page_id in (1,10) order by page_id;
+select file_name,dbms_lob.getlength(file_content) bytes,rawtohex(dbms_crypto.hash(file_content,4)) sha256 from apex_application_static_files where application_id=812103 and file_name='fidelity-probe.bin';
+@qualification/target-check.sql
+
+Output:
+
+   PAGE_ID PAGE_NAME            PAGE_ALIAS           PAGE_TITLE                        
+__________ ____________________ ____________________ _________________________________ 
+         1 Secure greetings     HOME                 Secure greetings qualification    
+        10 Fidelity addition    FIDELITY-ADDITION    Fidelity addition                 
+
+
+FILE_NAME                BYTES SHA256                                                              
+_____________________ ________ ___________________________________________________________________ 
+fidelity-probe.bin        1045 A955720D90F770126E21020BEC326BEFFD85D5B891941BE41FF7858786D38B29    
+
+PASS exact target identity, valid definitions and all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+

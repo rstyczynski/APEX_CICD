@@ -1,0 +1,31 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project deploy -file artifact/e24-0.1.0.zip -defaults-file /private/tmp/e24-target.properties -verbose
+
+Output:
+Check database connection...
+Extract the file name: e24-0.1.0
+Extract the file name: e24-0.1.0
+Artifact decompression in progress...
+Artifact decompressed: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/5262f61e-ef70-41be-a802-44a44f87f93f2634221189105542866
+Defaults-file properties successfully applied
+Starting the migration...
+Installing/updating schemas
+--Starting Liquibase at 2026-12-02T18:47:25.936081 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              21
+Filtered out:                 0
+-------------------------------
+Total change sets:           21
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796233645931.log
+
+Operation completed successfully.
+
+
+Log file(s) location: /Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24
+Removing the decompressed artifact: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/5262f61e-ef70-41be-a802-44a44f87f93f2634221189105542866...

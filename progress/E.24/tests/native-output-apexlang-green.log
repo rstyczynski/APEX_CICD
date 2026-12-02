@@ -1,0 +1,14 @@
+✔ tool requires log and matching native metadata (2.347417ms)
+✔ output rejects error signatures and empty/missing files (3.495417ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.148416ms)
+✔ candidate binds open PR and valid source identities (2.878834ms)
+✔ trusted review binds exact sole candidate file and decision (3.614125ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.338416ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.288041

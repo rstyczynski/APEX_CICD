@@ -1,0 +1,86 @@
+[
+  {
+    "file": "01-login.png",
+    "title": "Baseline sign-in",
+    "outcome": "The imported historical E.6 application presents its real login page in isolated E24PDB. No credentials are visible.",
+    "evidence": "../tests/native-baseline-import.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "02-baseline-home.png",
+    "title": "Authenticated baseline",
+    "outcome": "E24_USER signs in and reaches country, request-key and greeting-text controls. This is the pre-round-trip baseline.",
+    "evidence": "../tests/native-application-permissions.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "03-baseline-input.png",
+    "title": "Baseline request input",
+    "outcome": "Operator enters PL, request key E24-BASELINE-UI and text APEXlang baseline before submission.",
+    "evidence": "../tests/native-baseline-runtime-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "04-baseline-success.png",
+    "title": "Baseline successful submission",
+    "outcome": "The actual application reports Greeting request saved. Oracle assertions separately verify Hello APEXlang baseline and exactly one request/audit pair.",
+    "evidence": "../tests/native-baseline-runtime-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "05-baseline-duplicate.png",
+    "title": "Duplicate request refused",
+    "outcome": "Submitting the same request again produces ORA-20403. The database retains exactly one matching request/audit pair. Change the request key before retrying.",
+    "evidence": "../tests/native-baseline-runtime-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "06-target-login.png",
+    "title": "Reconstructed target login",
+    "outcome": "Native mapped reconstruction presents the real login page.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "07-target-home.png",
+    "title": "Reconstructed target authenticated",
+    "outcome": "E24_USER reaches the reconstructed native form.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "08-target-input.png",
+    "title": "Reconstructed request input",
+    "outcome": "PL / E24-ROUNDTRIP-UI-01 / APEXlang reconstructed UI entered before submit.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "09-target-success.png",
+    "title": "Reconstructed successful request",
+    "outcome": "Visible Greeting request saved; separate SQL proves exactly one matching pair.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "10-target-duplicate.png",
+    "title": "Reconstructed duplicate refused",
+    "outcome": "Second submit visibly reports ORA-20403; SQL verifies no duplicate pair.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "11-target-denied-input.png",
+    "title": "Country-denial input",
+    "outcome": "DE and a distinct denied request key entered before submit.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  },
+  {
+    "file": "12-target-denied.png",
+    "title": "Reconstructed country denial",
+    "outcome": "Visible ORA-20402; SQL verifies zero request/audit rows for denied key.",
+    "evidence": "../tests/native-browser-database-check.log",
+    "requirement": "../requirements-evidence.md#mandatory-acceptance"
+  }
+]

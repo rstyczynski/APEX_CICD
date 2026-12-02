@@ -1,0 +1,115 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set serveroutput on
+declare
+ report clob;
+ executed number;
+ rejected number;
+begin
+ dbms_lob.createtemporary(report,true);
+ for r in (select column_value line from table(ut.run(a_paths=>ut_varchar2_list(user||':e5.entries',user||':e6.requests'),a_reporter=>ut_junit_reporter()))) loop
+  dbms_lob.writeappend(report,length(r.line||chr(10)),r.line||chr(10));
+ end loop;
+ select count(*) into executed from xmltable('//testcase' passing xmltype(report));
+ select count(*) into rejected from xmltable('//testcase[failure or error or skipped]' passing xmltype(report));
+ dbms_output.put_line(dbms_lob.substr(report,32767,1));
+ dbms_output.put_line('Native executed tests: '||executed||'; failed/errored/skipped: '||rejected);
+ if executed<>15 or rejected<>0 then raise_application_error(-20005,'Native behavioral test count or outcomes failed');end if;
+ dbms_lob.freetemporary(report);
+end;
+/
+
+Output:
+<?xml version="1.0"?>
+<testsuites tests="15" disabled="0" errors="0" failures="0" name="" time=".195221" >
+<testsuite tests="6" id="1" package="e5"  disabled="0" errors="0" failures="0" name="e5" time=".023238" >
+<testsuite tests="6" id="2" package="e5.entries"  disabled="0" errors="0" failures="0" name="entries" time=".023076" >
+<testsuite tests="5" id="3" package="e5.entries.test_hello_entry_api"  disabled="0" errors="0" failures="0" name="Hello entry API" time=".020608" >
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Trims valid text" time=".014115" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects blank input without writes" time=".002593" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="1" name="Accepts exactly one hundred characters" time=".001286" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="2" name="Rejects one hundred and one characters without writes" time=".000815" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e5.entries.test_hello_entry_api" assertions="4" name="Rejects invalid active flag without writes" time=".000836" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="1" id="4" package="e5.entries.test_entry_preservation"  disabled="0" errors="0" failures="0" name="Rejected operations preserve existing rows" time=".002206" >
+<testcase classname="e5.entries.test_entry_preservation" assertions="1" name="Sentinel remains after blank rejection" time=".002055" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+<testsuite tests="9" id="5" package="e6"  disabled="0" errors="0" failures="0" name="e6" time=".171528" >
+<testsuite tests="9" id="6" package="e6.requests"  disabled="0" errors="0" failures="0" name="requests" time=".171271" >
+<testsuite tests="2" id="7" package="e6.requests.test_secure_transactions"  disabled="0" errors="0" failures="0" name="Caller transaction ownership" time=".1417" >
+<testcase classname="e6.requests.test_secure_transactions" assertions="4" name="Second write failure preserves earlier caller work" time=".136032" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_transactions" assertions="2" name="Caller rollback removes successful writes" time=".005515" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+<testsuite tests="7" id="8" package="e6.requests.test_secure_greetings"  disabled="0" errors="0" failures="0" name="Secure greeting requests" time=".02935" >
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Creates one expected request and audit pair" time=".006561" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Invalid input makes no writes" time=".004259" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Missing APEX context makes no writes" time=".002512" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Wrong application context makes no writes" time=".002592" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Mismatched country makes no writes" time=".002407" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="3" name="Denied country makes no writes" time=".002543" >
+<system-out/>
+<system-err/>
+</testcase>
+<testcase classname="e6.requests.test_secure_greetings" assertions="4" name="Duplicate preserves original rows" time=".008053" >
+<system-out/>
+<system-err/>
+</testcase>
+<system-out/>
+<system-err/>
+</testsuite>
+</testsuite>
+</testsuite>
+</testsuites>
+
+Native executed tests: 15; failed/errored/skipped: 0
+
+
+PL/SQL procedure successfully completed.
+

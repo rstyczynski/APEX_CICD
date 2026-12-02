@@ -1,0 +1,1 @@
+@qualification/cleanup-tests.sql

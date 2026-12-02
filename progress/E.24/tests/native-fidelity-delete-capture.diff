@@ -1,0 +1,58 @@
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json b/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
+index fdc5997..3fe140c 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
++++ b/src/database/e24_target/apex_apps/e24-qualify/deployments/default.json
+@@ -1,8 +1,5 @@
+ {
+   "app" : {
+-    "id" : 812103,
+-    "sessionStateProtection" : {
+-      "checksumSalt" : "59EEC5DFFC07FF8C22AD0EFA1BC54193CFDE680960C2F68F83A676D72090DAB9"
+-    }
++    "id" : 812103
+   }
+ }
+\ No newline at end of file
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+deleted file mode 100644
+index d9476f2..0000000
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
++++ /dev/null
+@@ -1,10 +0,0 @@
+-page 10 (
+-    name: Fidelity renamed
+-    alias: FIDELITY-RENAMED
+-    title: Fidelity renamed
+-    appearance {
+-        pageTemplate: @/standard
+-        templateOptions: #DEFAULT#
+-    }
+-)
+-
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+index 7296d09..e2f2840 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+@@ -1,7 +1,3 @@
+-file fidelity-probe.bin (
+-    mimeType: application/octet-stream
+-)
+-
+ file "icons/app-icon-144-rounded.png" (
+     mimeType: image/png
+     charSet: utf-8
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin
+deleted file mode 100644
+index bc468c6eaa4a11cd2d166822ce63f50d7fa1f6e2..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 1045
+zcmZQzWMXDvWn<^y<l^Sx<>MC+6cQE@6%&_`l#-T_m6KOcR8m$^Ra4i{)Y8_`)zddH
+zG%_|ZH8Z!cw6eCbwX=6{baHlab#wRd^z!!c_45x13<?ej4GWKmjEatljf+o6OiE5k
+zO-s+n%*xKm&C4$+EGjN3Ei136tg5c5t*dWnY-(<4ZENr7?CS36?dzW~anj@|Q>RUz
+zF>}`JIdkXDU$Ah|;w4L$Enl&6)#^2C*R9{Mant54TeofBv2)k%J$v`<KXCBS;Uh<n
+z9Y1mM)af&4&z-+;@zUihSFc^aar4&gJ9qEhfAH|p<0ns_J%91?)$2EJ-@X6v@zduo
+vU%!3-@$=X3KY#!IXBhSWX#9`h^zUk9qL7rCmsnJ(kd~Q}nv+>l$?zWl2^R(E
+

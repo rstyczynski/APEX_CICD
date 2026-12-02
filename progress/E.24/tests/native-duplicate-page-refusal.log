@@ -1,0 +1,64 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+apex validate -input ../../progress/E.24/tests/negative-duplicate-page.zip -workspace E24_TARGET_APP
+
+Output:
+APEXlang Compile Errors:
+File: pages/p00001-conflicting-home.apx
+Line: 1
+Column: 0
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within parent scope. For properties: 
+identification.alias: HOME
+
+File: pages/p00001-home.apx
+Line: 1
+Column: 0
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within parent scope. For properties: 
+identification.alias: HOME
+
+File: pages/p00001-conflicting-home.apx
+Line: 25
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_COUNTRY
+
+File: pages/p00001-home.apx
+Line: 25
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_COUNTRY
+
+File: pages/p00001-conflicting-home.apx
+Line: 71
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_TEXT
+
+File: pages/p00001-home.apx
+Line: 71
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_TEXT
+
+File: pages/p00001-conflicting-home.apx
+Line: 50
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_REQUEST_KEY
+
+File: pages/p00001-home.apx
+Line: 50
+Column: 4
+Type: DUPLICATED_COMPONENT
+Error: Duplicated component within scope. For properties: 
+identification.name: P1_REQUEST_KEY
+
+
+

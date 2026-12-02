@@ -1,0 +1,26 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+insert into country_permissions values ('E24_USER','PL','Y');
+commit;
+select name,display_name,plugin_type from apex_appl_plugins where application_id=812103 order by name;
+
+Output:
+
+1 row inserted.
+
+
+Commit complete.
+
+
+NAME                 DISPLAY_NAME    PLUGIN_TYPE           
+____________________ _______________ _____________________ 
+THEME$AVATAR         Avatar          Template Component    
+THEME$BADGE          Badge           Template Component    
+THEME$BUTTON         Button          Template Component    
+THEME$COMMENTS       Comments        Template Component    
+THEME$CONTENT_ROW    Content Row     Template Component    
+THEME$MEDIA_LIST     Media List      Template Component    
+THEME$TIMELINE       Timeline        Template Component    
+
+7 rows selected. 
+

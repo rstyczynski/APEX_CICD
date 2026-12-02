@@ -1,0 +1,11 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project release -version 0.1.0 -verbose
+
+Output:
+Creating a release version 0.1.0 for the current body of work
+
+Moved folder "dist/releases/next" to "dist/releases/0.1.0"
+Updated change:dist/releases/main.changelog.xml
+Updated file:  E.24/.dbtools/project.config.json
+Process completed successfully

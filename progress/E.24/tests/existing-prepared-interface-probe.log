@@ -1,0 +1,2 @@
+Observed existing prepared-target preflight refusal: Unqualified native preparation
+Isolated interface probe only. No database connection or actual test execution requested. The qualified new build cannot be passed through this unchanged interface with truthful metadata.

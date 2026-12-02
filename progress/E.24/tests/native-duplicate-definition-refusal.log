@@ -1,0 +1,15 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+apex validate -input ../../progress/E.24/tests/negative-duplicate-app.zip -workspace E24_TARGET_APP
+
+Output:
+APEXlang Compile Warnings:
+File: duplicate-application.apx
+Line: 0
+Column: 0
+Type: FILE_IGNORED
+Warning: APEXlang source file ignored.
+
+
+Validation successful.
+

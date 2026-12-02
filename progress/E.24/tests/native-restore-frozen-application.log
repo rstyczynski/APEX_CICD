@@ -1,0 +1,14 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+apex import -input src/database/e24_owner/apex_apps/e24-qualify -deployment src/database/e24_owner/apex_apps/e24-qualify/deployments/default.json -workspace E24_TARGET_APP -schema E24_TARGET -id 812103 -alias E24-QUALIFY
+@qualification/target-check.sql
+
+Output:
+Importing application ID: 812103 into workspace: E24_TARGET_APP
+Import successful.
+
+PASS exact target identity, valid definitions and all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+

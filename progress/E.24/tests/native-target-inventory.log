@@ -1,0 +1,56 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set pagesize 100 linesize 200
+select application_id,application_name,workspace,owner from apex_applications where application_id=812103;
+select page_id,page_name,page_alias from apex_application_pages where application_id=812103 order by page_id;
+select file_name,dbms_lob.getlength(file_content) bytes,rawtohex(dbms_crypto.hash(file_content,4)) sha256 from apex_application_static_files where application_id=812103 order by file_name;
+select theme_number,theme_name from apex_application_themes where application_id=812103;
+select count(*) custom_plugins from apex_appl_plugins where application_id=812103;
+select count(*) translations from apex_application_trans_map where primary_application_id=812103;
+select ut.version() utplsql_version from dual;
+select name,line,text from user_errors;
+
+Output:
+
+   APPLICATION_ID APPLICATION_NAME                 WORKSPACE         OWNER         
+_________________ ________________________________ _________________ _____________ 
+           812103 E6 Secure Greeting Laboratory    E24_TARGET_APP    E24_TARGET    
+
+
+   PAGE_ID PAGE_NAME           PAGE_ALIAS    
+__________ ___________________ _____________ 
+         0 Global Page                       
+         1 Secure greetings    HOME          
+      9999 Login Page          LOGIN         
+
+
+FILE_NAME                            BYTES SHA256                                                              
+_________________________________ ________ ___________________________________________________________________ 
+icons/app-icon-144-rounded.png        2948 02FD325460FDC4ECCAF62BF2796F053CA5CDD577FCE375A05FD710968945FBE6    
+icons/app-icon-192.png                3874 05C81685EBC612305AB2622A83FADFA2F63BC5876895C300BF40D1C784FE4A02    
+icons/app-icon-256-rounded.png        6307 9D456E72F509BFA9F8146288108857724D28FBE985B82B5F64BBBC4BD6233DA3    
+icons/app-icon-32.png                  516 A8B77E4F8523E2569BBC3DB9A526D0179CD2FA91A7AD7D6112E18DF182499FC8    
+icons/app-icon-512.png               14410 0199F802784A509EE2FF8A2200B671248B56504BC0578E9F574B153E1EF72F86    
+
+
+   THEME_NUMBER THEME_NAME         
+_______________ __________________ 
+             42 Universal Theme    
+
+
+   CUSTOM_PLUGINS 
+_________________ 
+                7 
+
+
+   TRANSLATIONS 
+_______________ 
+              0 
+
+
+UTPLSQL_VERSION         
+_______________________ 
+v3.1.14.4197-develop    
+
+
+no rows selected

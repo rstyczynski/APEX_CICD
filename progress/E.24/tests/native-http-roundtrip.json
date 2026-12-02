@@ -1,0 +1,16 @@
+{
+  "method": "Real authenticated HTTP form posts to the native APEX server; no rendered browser or screenshot claim",
+  "application": 812103,
+  "workspace": "E24_TARGET_APP",
+  "actor": "E24_USER",
+  "observations": [
+    "Authenticated native target form reached",
+    "Greeting request saved.",
+    "ORA-20403 duplicate refused",
+    "ORA-20402 country denied"
+  ],
+  "request": "E24-ROUNDTRIP-HTTP-01",
+  "expectedGreeting": "Hello APEXlang round trip",
+  "databaseAssertion": "Separate native SQL checks exact pair and absent denied row",
+  "secrets": "Password, cookies, hidden fields, CSRF/session tokens and raw HTML are not retained"
+}

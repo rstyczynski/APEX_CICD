@@ -1,0 +1,24 @@
+Defaults-file properties successfully applied
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-02T18:28:00.677270411 using Java 21.0.13.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              21
+Filtered out:                 0
+-------------------------------
+Total change sets:           21
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796236080656.log
+
+Operation completed successfully.
+
+
+PASS exact target identity, valid definitions and all fields of twenty retained request/audit pairs
+
+
+PL/SQL procedure successfully completed.
+

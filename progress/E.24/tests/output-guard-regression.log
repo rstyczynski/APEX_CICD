@@ -1,0 +1,13 @@
+✔ tool requires log and matching native metadata (2.732208ms)
+✔ output rejects error signatures and empty/missing files (3.557791ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.013166ms)
+✔ candidate binds open PR and valid source identities (1.677167ms)
+✔ trusted review binds exact sole candidate file and decision (5.091834ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.355917

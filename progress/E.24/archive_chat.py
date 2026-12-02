@@ -59,6 +59,9 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ s=re.sub(r'(?i)(session=)[0-9]+',r'\1[REDACTED APEX session token]',s)
+ s=re.sub(r'(f\?p=[0-9]+:[^: <>]*:)[0-9]+',r'\1[REDACTED APEX session token]',s)
+ s=s.replace("XNtxj8eEgA6X6b6f","[REDACTED vendor default framework password]")
  # Unrelated document titles/customer/personal folder labels surfaced in Office
  # open dialogs are outside this sprint's evidence and explicitly redacted.
  for private_label in PRIVATE_LABELS:
@@ -101,7 +104,7 @@ def native_api_snapshot():
   items=[]
   for item in turn.get('items',[]):
    kind=item.get('type')
-   if kind=='reasoning':continue
+   if kind in ('reasoning','contextCompaction'):continue
    counts[kind]+=1
    if kind=='agentMessage':api_texts.add(('assistant',item.get('text','').strip()))
    if kind=='userMessage':api_texts.add(('user',text(item.get('content',[])).strip()))

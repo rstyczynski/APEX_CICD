@@ -1,0 +1,29 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set pagesize 100 linesize 200
+select user from dual;
+select application_id,workspace,owner from apex_applications where application_id=812103;
+select id,author,filename,exectype from databasechangelog where id='INSTALL_e24-qualify';
+select table_name from user_tables where table_name in ('HELLO_ENTRIES','GREETING_REQUESTS','GREETING_AUDIT','COUNTRY_PERMISSIONS') order by table_name;
+
+Output:
+
+USER          
+_____________ 
+E24_TARGET    
+
+
+no rows selected
+
+ID                     AUTHOR             FILENAME                                     EXECTYPE    
+______________________ __________________ ____________________________________________ ___________ 
+INSTALL_e24-qualify    SQLCL-Generated    releases/apex/e24-qualify/e24-qualify.xml    EXECUTED    
+
+
+TABLE_NAME             
+______________________ 
+COUNTRY_PERMISSIONS    
+GREETING_AUDIT         
+GREETING_REQUESTS      
+HELLO_ENTRIES          
+

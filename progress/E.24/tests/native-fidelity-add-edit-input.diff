@@ -1,0 +1,67 @@
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/application.apx b/src/database/e24_target/apex_apps/e24-qualify/application.apx
+index d20c21c..5dfe3c7 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/application.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/application.apx
+@@ -60,7 +60,7 @@ app E24-QUALIFY (
+ 
+     substitution APP_NAME (
+         value {
+-            staticValue: E6 Secure Greeting Laboratory
++            staticValue: E24 shared definition check
+         }
+     )
+ 
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00001-home.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00001-home.apx
+index 6d46c3a..2ce4400 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00001-home.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/pages/p00001-home.apx
+@@ -1,7 +1,7 @@
+ page 1 (
+     name: Secure greetings
+     alias: HOME
+-    title: Secure greetings
++    title: Secure greetings qualification
+     appearance {
+         pageTemplate: @/standard
+         templateOptions: #DEFAULT#
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+new file mode 100644
+index 0000000..62a1990
+--- /dev/null
++++ b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+@@ -0,0 +1,9 @@
++page 10 (
++    name: Fidelity addition
++    alias: FIDELITY-ADDITION
++    title: Fidelity addition
++    appearance {
++        pageTemplate: @/standard
++        templateOptions: #DEFAULT#
++    }
++)
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+index e2f2840..021986a 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+@@ -23,3 +23,6 @@ file "icons/app-icon-512.png" (
+     charSet: utf-8
+ )
+ 
++file "fidelity-probe.bin" (
++    mimeType: application/octet-stream
++)
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files/fidelity-probe.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..bc468c6eaa4a11cd2d166822ce63f50d7fa1f6e2
+GIT binary patch
+literal 1045
+zcmZQzWMXDvWn<^y<l^Sx<>MC+6cQE@6%&_`l#-T_m6KOcR8m$^Ra4i{)Y8_`)zddH
+zG%_|ZH8Z!cw6eCbwX=6{baHlab#wRd^z!!c_45x13<?ej4GWKmjEatljf+o6OiE5k
+zO-s+n%*xKm&C4$+EGjN3Ei136tg5c5t*dWnY-(<4ZENr7?CS36?dzW~anj@|Q>RUz
+zF>}`JIdkXDU$Ah|;w4L$Enl&6)#^2C*R9{Mant54TeofBv2)k%J$v`<KXCBS;Uh<n
+z9Y1mM)af&4&z-+;@zUihSFc^aar4&gJ9qEhfAH|p<0ns_J%91?)$2EJ-@X6v@zduo
+vU%!3-@$=X3KY#!IXBhSWX#9`h^zUk9qL7rCmsnJ(kd~Q}nv+>l$?zWl2^R(E
+
+literal 0
+HcmV?d00001
+

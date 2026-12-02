@@ -1,0 +1,18 @@
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+similarity index 54%
+rename from src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+rename to src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+index cecf721..d9476f2 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-renamed.apx
+@@ -1,7 +1,7 @@
+ page 10 (
+-    name: Fidelity addition
+-    alias: FIDELITY-ADDITION
+-    title: Fidelity addition
++    name: Fidelity renamed
++    alias: FIDELITY-RENAMED
++    title: Fidelity renamed
+     appearance {
+         pageTemplate: @/standard
+         templateOptions: #DEFAULT#

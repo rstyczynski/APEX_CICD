@@ -1,0 +1,22 @@
+
+Session altered.
+
+
+no rows selected
+
+
+
+
+
+
+
+
+
+Creating utPLSQL user UT3
+create user UT3 identified by "[REDACTED vendor default password; user creation failed]" default tablespace users quota unlimited on users
+*
+ERROR at line 1:
+ORA-00959: tablespace 'USERS' does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00959/
+
+

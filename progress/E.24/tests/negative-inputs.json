@@ -1,0 +1,12 @@
+[
+  {
+    "case": "missing-theme",
+    "sha256": "b1aad4774c6ae5d670bc38a9e157e1b911e2c8e7f86f0f52bf742fb5ff0ff934",
+    "input": "negative-missing-theme.zip"
+  },
+  {
+    "case": "duplicate-app",
+    "sha256": "71d0bc465ed54ea09ee578d5d11b38c49574718b459fdeaeb21ba8aad3165279",
+    "input": "negative-duplicate-app.zip"
+  }
+]

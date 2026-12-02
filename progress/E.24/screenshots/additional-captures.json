@@ -1,0 +1,44 @@
+[
+  [
+    "06-target-login.png",
+    "Reconstructed target login",
+    "Native mapped reconstruction presents the real login page.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "07-target-home.png",
+    "Reconstructed target authenticated",
+    "E24_USER reaches the reconstructed native form.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "08-target-input.png",
+    "Reconstructed request input",
+    "PL / E24-ROUNDTRIP-UI-01 / APEXlang reconstructed UI entered before submit.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "09-target-success.png",
+    "Reconstructed successful request",
+    "Visible Greeting request saved; separate SQL proves exactly one matching pair.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "10-target-duplicate.png",
+    "Reconstructed duplicate refused",
+    "Second submit visibly reports ORA-20403; SQL verifies no duplicate pair.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "11-target-denied-input.png",
+    "Country-denial input",
+    "DE and a distinct denied request key entered before submit.",
+    "native-browser-database-check.log"
+  ],
+  [
+    "12-target-denied.png",
+    "Reconstructed country denial",
+    "Visible ORA-20402; SQL verifies zero request/audit rows for denied key.",
+    "native-browser-database-check.log"
+  ]
+]

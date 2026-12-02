@@ -1,0 +1,66 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project verify -compared-branch-name released-baseline -verbose
+
+Output:
+WARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET
+-------- Results Summary ----------
+Errors:     1
+Warnings:   0
+Info:       16
+---------------------------------
+
+ ------- ----------- -------------------------------------- -------------------------------------------------------------------------------- 
+  Level   Group       Test Name                              Message                                                                         
+          Name                                                                                                                               
+ ------- ----------- -------------------------------------- -------------------------------------------------------------------------------- 
+  INFO    Init        VerifyProjectName                      The final project name will be "e24"                                            
+                                                                                                                                             
+  INFO    Init        InitConfigFilesChanges                 Comparison with current SQLcl version:                                          
+                                                             There are no differences found.                                                 
+                                                                                                                                             
+  INFO    StageApex   ApexChangelogComplete                  All Apex apps have been verified, all staged apps have an entry in apex         
+                                                             changelog.                                                                      
+                                                                                                                                             
+  INFO    StageApex   ApexChangelogFilesValid                All Apex apps have been verified, everything is as expected.                    
+                                                                                                                                             
+  INFO    StageApex   ApexInSrcMatchesDist                   Legacy APEX SQL source/dist comparison skipped for APEXlang project mode.       
+                                                                                                                                             
+  INFO    StageApex   ApexLangProjectVerify                  APEXlang source and staged payloads match.                                      
+                                                                                                                                             
+  INFO    Stage       StageChangelogFilesValid               .dbtools/project.config.json generated format: liquibase                        
+                                                             All included scripts are present, not cross-referencing and readable (15        
+                                                             checked)                                                                        
+                                                                                                                                             
+  INFO    Stage       StageSoftObjectIsolationSprintChange   Next folder is empty, SoftObjectIsolation value can be changed.                 
+                                                                                                                                             
+  INFO    Stage       StageSoftObjectIsolation               SoftObjectIsolation: Change                                                     
+                                                             OK: Code folder is absent.                                                      
+                                                                                                                                             
+  INFO    Stage       StageDuplicateEntries                  .dbtools/project.config.json generated format: liquibase                        
+                                                             dist/releases/main.changelog.xml - There are no duplicate entries.              
+                                                             Release Changelogs - There are no duplicate entries.                            
+                                                             Stage Changelogs - There are no duplicate entries.                              
+                                                                                                                                             
+  INFO    Stage       StageChangelogComplete                 Stage Changelog validation found no issues.                                     
+                                                                                                                                             
+  INFO    Stage       StageSourceDiff                        All modified files are represented in dist folder                               
+                                                             All changes in dist folder are represented in src folder                        
+                                                                                                                                             
+  INFO    Project     SQLclVersion                           SQLcl Version check passed                                                      
+                                                                                                                                             
+  INFO    Project     SubstituteSchemas                      SubstituteSchemas and EmitSchema values are compatible                          
+                                                                                                                                             
+  ERROR   Export      ExportValidateFilters                  Filters validation lead to error(s).                                            
+                                                             oracle.dbtools.extension.project.core.exceptions.ProjectDBConnectionException:  
+                                                             Unable to execute the command because there is no active connection.            
+                                                             Please ensure that a valid connection is established or specified in the        
+                                                             project configuration.                                                          
+                                                                                                                                             
+  INFO    Export      ExportFormatterRules                   The XML parsing of project.sqlformat.xml file passed successfully.              
+                                                             Keys and values for project.sqlformat.xml are all valid.                        
+                                                                                                                                             
+  INFO    Snapshot    VerifySnapshot                         Snapshot validation found no issues.                                            
+                                                                                                                                             
+

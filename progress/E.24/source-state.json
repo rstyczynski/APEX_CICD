@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/rstyczynski/APEX_CICD_E.24",
+  "controllerCommit": "a81d0d8d5f3555698871005a0448c06c42d8eb90",
+  "productReleaseCommit": "071fe7c859a8f96d97536da76c8024222637ebe0",
+  "tag": "e24-native-0.1.0",
+  "cloneLocation": "sprint-work/E.24 (independent Git repository; not a root gitlink)",
+  "historicalComparator": "progress/E.22 and companion APEX_CICD_E.22; no fresh classic full replay",
+  "status": "Native qualification observations; PBI-101 and overall gates pending"
+}

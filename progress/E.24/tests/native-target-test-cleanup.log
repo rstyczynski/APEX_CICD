@@ -1,0 +1,25 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+@qualification/cleanup-tests.sql
+@qualification/target-check.sql
+
+Output:
+
+PL/SQL procedure successfully completed.
+
+
+Table CALLER_MARKERS dropped.
+
+
+   REMAINING_TEST_OBJECTS 
+_________________________ 
+                        0 
+
+Rollback
+declare n number; a number; bad number; begin
+*
+ERROR at line 1:
+ORA-20001: Retained request/audit fields changed
+ORA-06512: at line 4
+Help: https://docs.oracle.com/error-help/db/ora-20001/
+

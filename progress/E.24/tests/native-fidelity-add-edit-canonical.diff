@@ -1,0 +1,28 @@
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+index 62a1990..cecf721 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/pages/p00010-fidelity-addition.apx
+@@ -7,3 +7,4 @@ page 10 (
+         templateOptions: #DEFAULT#
+     }
+ )
++
+diff --git a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+index 021986a..7296d09 100644
+--- a/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
++++ b/src/database/e24_target/apex_apps/e24-qualify/shared-components/static-files.apx
+@@ -1,3 +1,7 @@
++file fidelity-probe.bin (
++    mimeType: application/octet-stream
++)
++
+ file "icons/app-icon-144-rounded.png" (
+     mimeType: image/png
+     charSet: utf-8
+@@ -23,6 +27,3 @@ file "icons/app-icon-512.png" (
+     charSet: utf-8
+ )
+ 
+-file "fidelity-probe.bin" (
+-    mimeType: application/octet-stream
+-)

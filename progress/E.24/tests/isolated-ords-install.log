@@ -1,0 +1,13 @@
+Command: podman --connection apex-cicd exec -i e24-ords /opt/oracle/ords/bin/ords --config /etc/ords/e24-config install --admin-user E24_ORDS_INSTALL as sysdba --db-hostname apex-db --db-port 1521 --db-servicename E24PDB --proxy-user --gateway-mode proxied --feature-db-api false --feature-rest-enabled-sql false --feature-sdw false --schema-tablespace E24_DATA --proxy-user-tablespace E24_DATA --password-stdin
+Passwords supplied through stdin, redacted.
+
+ORDS: Release 25.3 Production on Wed Dec 02 17:20:10 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/e24-config
+
+ERROR: The PLSQL gateway user is not specified and the gateway mode is proxied.
+
+ERROR: Invalid option(s) specified on the command-line.

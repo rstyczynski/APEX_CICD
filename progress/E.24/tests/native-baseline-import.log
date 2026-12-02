@@ -1,0 +1,123 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set define off
+@qualification/historical-inputs/fixtures/e5/schema.sql
+@qualification/historical-inputs/fixtures/e5/api.sql
+@qualification/historical-inputs/fixtures/e6/schema.sql
+@qualification/historical-inputs/fixtures/e6/contract.sql
+@qualification/historical-inputs/fixtures/e6/api.sql
+begin
+ apex_application_install.set_workspace('E24_APP');
+ apex_application_install.set_schema('E24_OWNER');
+ apex_application_install.set_application_id(812103);
+ apex_application_install.set_application_alias('E24-QUALIFY');
+ apex_application_install.generate_offset;
+end;
+/
+@qualification/historical-inputs/platform/application.sql
+set pagesize 100 linesize 200
+select application_id,application_name,workspace,owner from apex_applications where application_id=812103;
+select page_id,page_name from apex_application_pages where application_id=812103 order by page_id;
+select name,type,line,text from user_errors order by name,sequence;
+
+Output:
+
+Table HELLO_ENTRIES created.
+
+
+1 row inserted.
+
+
+Commit complete.
+
+
+Package HELLO_ENTRY_API compiled
+
+
+Package Body HELLO_ENTRY_API compiled
+
+
+Table COUNTRY_PERMISSIONS created.
+
+
+Table GREETING_REQUESTS created.
+
+
+Table GREETING_AUDIT created.
+
+
+Package GREETING_CONTRACT compiled
+
+
+Package Body GREETING_CONTRACT compiled
+
+
+Package SECURE_GREETINGS compiled
+
+
+Package Body SECURE_GREETINGS compiled
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+APPLICATION 810603 - E6 Secure Greeting Laboratory
+--application/delete_application
+--application/create_application
+--application/user_interfaces
+--application/shared_components/navigation/lists/navigation_menu
+--application/shared_components/navigation/lists/navigation_bar
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_144_rounded_png
+--application/shared_components/files/icons_app_icon_32_png
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/files/icons_app_icon_256_rounded_png
+--application/shared_components/files/icons_app_icon_512_png
+--application/plugin_settings
+--application/shared_components/security/authorizations/administration_rights
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/hello_entries_entry_text
+--application/shared_components/user_interface/lovs/world_entries_entry_text
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/templates/popuplov
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/oracle_apex_accounts
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_09999
+--application/end_environment
+...done
+
+   APPLICATION_ID APPLICATION_NAME                 WORKSPACE    OWNER        
+_________________ ________________________________ ____________ ____________ 
+           812103 E6 Secure Greeting Laboratory    E24_APP      E24_OWNER    
+
+1 row selected. 
+
+
+   PAGE_ID PAGE_NAME           
+__________ ___________________ 
+         0 Global Page         
+         1 Secure greetings    
+      9999 Login Page          
+
+3 rows selected. 
+
+
+
+0 rows selected. 
+

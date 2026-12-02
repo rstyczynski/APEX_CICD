@@ -1,0 +1,80 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project deploy -file artifact/e24-0.1.0.zip -defaults-file /private/tmp/e24-target.properties -verbose
+
+Output:
+Check database connection...
+Extract the file name: e24-0.1.0
+Extract the file name: e24-0.1.0
+Artifact decompression in progress...
+Artifact decompressed: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/fd844715-545a-4065-a262-396887a7701b10645546710203421356
+Defaults-file properties successfully applied
+Starting the migration...
+Installing/updating schemas
+--Starting Liquibase at 2026-12-02T18:30:13.058640 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: e24-qualification/e24_owner/package_specs/greeting_contract.sql::1796232373618::E24_OWNER
+Package E24_TARGET.GREETING_CONTRACT compiled
+Running Changeset: e24-qualification/e24_owner/package_specs/hello_entry_api.sql::1796232373690::E24_OWNER
+Package E24_TARGET.HELLO_ENTRY_API compiled
+Running Changeset: e24-qualification/e24_owner/package_specs/secure_greetings.sql::1796232373654::E24_OWNER
+Package E24_TARGET.SECURE_GREETINGS compiled
+Running Changeset: e24-qualification/e24_owner/tables/country_permissions.sql::1796232373676::E24_OWNER
+Table E24_TARGET.COUNTRY_PERMISSIONS created.
+Running Changeset: e24-qualification/e24_owner/tables/country_permissions.sql::1796232373701::E24_OWNER
+Table E24_TARGET.COUNTRY_PERMISSIONS altered.
+Running Changeset: e24-qualification/e24_owner/tables/country_permissions.sql::1796232373708::E24_OWNER
+Table E24_TARGET.COUNTRY_PERMISSIONS altered.
+Running Changeset: e24-qualification/e24_owner/tables/country_permissions.sql::1796232373717::E24_OWNER
+Table E24_TARGET.COUNTRY_PERMISSIONS altered.
+Running Changeset: e24-qualification/e24_owner/tables/greeting_audit.sql::1796232373685::E24_OWNER
+Table E24_TARGET.GREETING_AUDIT created.
+Running Changeset: e24-qualification/e24_owner/tables/greeting_audit.sql::1796232373693::E24_OWNER
+Table E24_TARGET.GREETING_AUDIT altered.
+Running Changeset: e24-qualification/e24_owner/tables/greeting_requests.sql::1796232373672::E24_OWNER
+Table E24_TARGET.GREETING_REQUESTS created.
+Running Changeset: e24-qualification/e24_owner/tables/greeting_requests.sql::1796232373705::E24_OWNER
+Table E24_TARGET.GREETING_REQUESTS altered.
+Running Changeset: e24-qualification/e24_owner/tables/hello_entries.sql::1796232373681::E24_OWNER
+Table E24_TARGET.HELLO_ENTRIES created.
+Running Changeset: e24-qualification/e24_owner/tables/hello_entries.sql::1796232373697::E24_OWNER
+Table E24_TARGET.HELLO_ENTRIES altered.
+Running Changeset: e24-qualification/e24_owner/tables/hello_entries.sql::1796232373714::E24_OWNER
+Table E24_TARGET.HELLO_ENTRIES altered.
+Running Changeset: e24-qualification/e24_owner/tables/hello_entries.sql::1796232373720::E24_OWNER
+Table E24_TARGET.HELLO_ENTRIES altered.
+Running Changeset: e24-qualification/e24_owner/package_bodies/greeting_contract.sql::1796232373667::E24_OWNER
+Package Body E24_TARGET.GREETING_CONTRACT compiled
+Running Changeset: e24-qualification/e24_owner/package_bodies/hello_entry_api.sql::1796232373629::E24_OWNER
+Package Body E24_TARGET.HELLO_ENTRY_API compiled
+Running Changeset: e24-qualification/e24_owner/package_bodies/secure_greetings.sql::1796232373650::E24_OWNER
+Package Body E24_TARGET.SECURE_GREETINGS compiled
+Running Changeset: e24-qualification/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql::1796232373659::E24_OWNER
+Table E24_TARGET.GREETING_AUDIT altered.
+Running Changeset: releases/0.1.0/release.changelog.xml::release-0.1.0::E24_OWNER
+Running Changeset: releases/apex/e24-qualify/e24-qualify.xml::INSTALL_e24-qualify::SQLCL-Generated
+PL/SQL procedure successfully completed.
+
+Importing application ID: 812103 into workspace: E24_TARGET_APP
+APEXlang Import Errors:
+File: 
+Line: 1
+Column: 0
+Type: PLSQL_ERROR
+Error: ORA-20987: APEX - Can not delete application 812103, it is installed in a different workspace! - Contact your application administrator.
+
+UPDATE SUMMARY
+Run:                         21
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:           21
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796232613054.log
+
+Operation completed successfully.
+
+
+Log file(s) location: /Users/rstyczynski/projects/APEX_CICD/sprint-work/E.24
+Removing the decompressed artifact: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/fd844715-545a-4065-a262-396887a7701b10645546710203421356...

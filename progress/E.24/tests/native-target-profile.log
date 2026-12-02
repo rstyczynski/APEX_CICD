@@ -1,0 +1,9 @@
+Name: e24-target
+Connect String: //127.0.0.1:1521/E24PDB
+User: E24_TARGET
+Password: ******
+
+[1mUSER[m          [1mSYS_CONTEXT('USERENV','CON_NAME')[m    
+_____________ ____________________________________ 
+E24_TARGET    E24PDB                               
+

@@ -1,0 +1,25 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+begin
+ apex_application_install.set_workspace('E24_APP');
+ apex_application_install.set_keep_sessions(false);
+ apex_application_install.remove_application(812103);
+end;
+/
+select count(*) author_app_remaining from apex_applications where application_id=812103;
+select country_code,request_key,greeting_text,actor from greeting_requests order by request_key;
+
+Output:
+
+PL/SQL procedure successfully completed.
+
+
+   AUTHOR_APP_REMAINING 
+_______________________ 
+                      0 
+
+
+COUNTRY_CODE    REQUEST_KEY        GREETING_TEXT              ACTOR       
+_______________ __________________ __________________________ ___________ 
+PL              E24-BASELINE-UI    Hello APEXlang baseline    E24_USER    
+

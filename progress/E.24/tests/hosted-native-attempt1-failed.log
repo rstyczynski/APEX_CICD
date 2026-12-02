@@ -1,0 +1,119 @@
+native	Verify frozen native PROJECT source and distribution	﻿2026-12-02T17:55:46.8664615Z ##[group]Run git branch baseline 6050224
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8664980Z ^[[36;1mgit branch baseline 6050224^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8665493Z ^[[36;1msql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/project-verify.log^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8665984Z ^[[36;1mconnect -name e24-target^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8666308Z ^[[36;1mproject verify -compared-branch-name baseline -verbose^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8666631Z ^[[36;1mexit^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8666823Z ^[[36;1mSQL^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8667127Z ^[[36;1mINPUT_LOG=result/project-verify.log node support/checks.cjs output^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8717979Z shell: /usr/bin/bash -e {0}
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8718201Z env:
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8718418Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8718725Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:55:46.8719163Z ##[endgroup]
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.3690801Z ^[[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.3691756Z Please update project.config.json or use PROJECT CONFIG SET^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9640264Z -------- Results Summary ----------
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9660983Z ^[[0;31mErrors:     2^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9713015Z ^[[0;33mWarnings:   0^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9736600Z ^[[0;32mInfo:       15^[[0m
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9759563Z ---------------------------------
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9940406Z 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:02.9964910Z  ------- ----------- -------------------------------------- --------------------------------------------------------------------------------------- 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0161711Z   Level   Group       Test Name                              Message                                                                                
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0179831Z           Name                                                                                                                                      
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0416154Z  ------- ----------- -------------------------------------- --------------------------------------------------------------------------------------- 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0683081Z   ^[[0;32mINFO^[[0m    Init        VerifyProjectName                      The final project name will be "e24"                                                   
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0684177Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0901255Z   ^[[0;32mINFO^[[0m    Init        InitConfigFilesChanges                 Comparison with current SQLcl version:                                                 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0902109Z                                                              There are no differences found.                                                        
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0902641Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0903447Z   ^[[0;32mINFO^[[0m    StageApex   ApexChangelogComplete                  All Apex apps have been verified, all staged apps have an entry in apex changelog.     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0904197Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0905035Z   ^[[0;32mINFO^[[0m    StageApex   ApexChangelogFilesValid                All Apex apps have been verified, everything is as expected.                           
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0905737Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0906547Z   ^[[0;32mINFO^[[0m    StageApex   ApexInSrcMatchesDist                   Legacy APEX SQL source/dist comparison skipped for APEXlang project mode.              
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0907248Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0908726Z   ^[[0;32mINFO^[[0m    StageApex   ApexLangProjectVerify                  APEXlang source and staged payloads match.                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0909568Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0910411Z   ^[[0;32mINFO^[[0m    Stage       StageChangelogFilesValid               .dbtools/project.config.json generated format: liquibase                               
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0911443Z                                                              All included scripts are present, not cross-referencing and readable (15 checked)      
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0912055Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0912853Z   ^[[0;31mERROR^[[0m   Stage       StageSoftObjectIsolationSprintChange   Next folder is missing.                                                                
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0913550Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0914316Z   ^[[0;32mINFO^[[0m    Stage       StageSoftObjectIsolation               SoftObjectIsolation: Change                                                            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0915039Z                                                              OK: Code folder is absent.                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0915608Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0916444Z   ^[[0;32mINFO^[[0m    Stage       StageDuplicateEntries                  .dbtools/project.config.json generated format: liquibase                               
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0917263Z                                                              dist/releases/main.changelog.xml - There are no duplicate entries.                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0917945Z                                                              Release Changelogs - There are no duplicate entries.                                   
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0918610Z                                                              Stage Changelogs - There are no duplicate entries.                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0919302Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0920106Z   ^[[0;32mINFO^[[0m    Stage       StageChangelogComplete                 Stage Changelog validation found no issues.                                            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0920887Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0921675Z   ^[[0;31mERROR^[[0m   Stage       StageSourceDiff                        There are 11 modified files not represented in dist folder                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0922464Z                                                              Added src/database/e24_owner/package_bodies/greeting_contract.sql file is not          
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0923150Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0923817Z                                                              Added src/database/e24_owner/package_bodies/hello_entry_api.sql file is not            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0924495Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0925775Z                                                              Added src/database/e24_owner/package_bodies/secure_greetings.sql file is not           
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0926461Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0927130Z                                                              Added src/database/e24_owner/package_specs/greeting_contract.sql file is not           
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0927800Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0928597Z                                                              Added src/database/e24_owner/package_specs/hello_entry_api.sql file is not             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0929343Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0929952Z                                                              Added src/database/e24_owner/package_specs/secure_greetings.sql file is not            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0930547Z                                                              represented in dist folder                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0931075Z                                                              Added                                                                                  
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0931646Z                                                              src/database/e24_owner/ref_constraints/greeting_audit.e24_owner.greeting_requests.sql  
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0932291Z                                                              file is not represented in dist folder                                                 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0932928Z                                                              Added src/database/e24_owner/tables/country_permissions.sql file is not represented    
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0933526Z                                                              in dist folder                                                                         
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0934128Z                                                              Added src/database/e24_owner/tables/greeting_audit.sql file is not represented in      
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0934771Z                                                              dist folder                                                                            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0935410Z                                                              Added src/database/e24_owner/tables/greeting_requests.sql file is not represented in   
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0936025Z                                                              dist folder                                                                            
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0936673Z                                                              Added src/database/e24_owner/tables/hello_entries.sql file is not represented in dist  
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0937305Z                                                              folder                                                                                 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0937868Z                                                              All changes in dist folder are represented in src folder                               
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0938408Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0943289Z   ^[[0;32mINFO^[[0m    Project     SQLclVersion                           SQLcl Version check passed                                                             
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0943954Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0945078Z   ^[[0;32mINFO^[[0m    Project     SubstituteSchemas                      SubstituteSchemas and EmitSchema values are compatible                                 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0945749Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0946522Z   ^[[0;32mINFO^[[0m    Export      ExportValidateFilters                  Filters validation is successful.                                                      
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0947229Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0950790Z   ^[[0;32mINFO^[[0m    Export      ExportFormatterRules                   The XML parsing of project.sqlformat.xml file passed successfully.                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0951619Z                                                              Keys and values for project.sqlformat.xml are all valid.                               
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0952235Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0953062Z   ^[[0;32mINFO^[[0m    Snapshot    VerifySnapshot                         Snapshot validation found no issues.                                                   
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0953852Z                                                                                                                                                     
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.0954148Z 
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.4250574Z Support check rejected: native output contains errors
+native	Verify frozen native PROJECT source and distribution	2026-12-02T17:56:03.4307809Z ##[error]Process completed with exit code 1.
+native	Remove test-only objects from disposable test target	﻿2026-12-02T17:56:03.4346900Z ##[group]Run sql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/test-cleanup.log
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4347395Z ^[[36;1msql -nohistory -noupdates -home "$RUNNER_TEMP/private-sqlcl" -S /nolog <<'SQL' | tee result/test-cleanup.log^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4347709Z ^[[36;1mwhenever sqlerror exit failure^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4347871Z ^[[36;1mconnect -name e24-target^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4348037Z ^[[36;1m@qualification/cleanup-tests.sql^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4348197Z ^[[36;1mexit^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4348315Z ^[[36;1mSQL^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4348500Z ^[[36;1mINPUT_LOG=result/test-cleanup.log node support/checks.cjs output^[[0m
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4446796Z shell: /usr/bin/bash -e {0}
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4446982Z env:
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4447174Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4447469Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:03.4447683Z ##[endgroup]
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4370793Z 
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4383220Z PL/SQL procedure successfully completed.
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4383837Z 
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4880389Z 
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4885013Z Error starting at line : 9 File @ /home/runner/work/APEX_CICD_E.24/APEX_CICD_E.24/qualification/cleanup-tests.sql
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4886235Z In command -
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4886855Z drop table caller_markers purge
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4887268Z Error report -
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4887785Z ORA-00942: table or view "E24_TARGET"."CALLER_MARKERS" does not exist
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4888447Z Help: https://docs.oracle.com/error-help/db/ora-00942/
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.4912902Z Rollback
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.7914905Z Support check rejected: native output contains errors
+native	Remove test-only objects from disposable test target	2026-12-02T17:56:06.7959571Z ##[error]Process completed with exit code 1.

@@ -91,9 +91,9 @@
 | Sprint E.22 | Done | PBI-092.1 | Done |
 | Sprint E.22 | Done | PBI-092.2 | Done |
 | Sprint E.23 | Done | PBI-096 | Done |
-| Sprint E.24 | under_design | PBI-097 | under_design |
-| Sprint E.24 | under_design | PBI-098 | under_design |
-| Sprint E.24 | under_design | PBI-101 | under_design |
+| Sprint E.24 | under_construction | PBI-097 | under_construction |
+| Sprint E.24 | under_construction | PBI-098 | under_construction |
+| Sprint E.24 | under_construction | PBI-101 | under_design |
 | Sprint E.25 | Planned | PBI-099 | Planned |
 | Sprint E.25 | Planned | PBI-100 | Planned |
 | Sprint E.25 | Planned | PBI-102 | Planned |

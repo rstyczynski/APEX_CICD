@@ -8133,3 +8133,2020 @@ APPLICATION 4550 - Oracle APEX Workspace / INTERNAL Login
 --application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
 --application/shared_components/user_interface/templates/button/apex_4_1_button
 --application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_text_link
+--application/shared_components/user_interface/templates/region/apex_26_1_workspace_login_content_region
+--application/shared_components/user_interface/templates/region/apex_26_1_workspace_login_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/list/apex_26_1_login_actions
+--application/shared_components/user_interface/templates/list/x_apex_5_0_media_list
+--application/shared_components/user_interface/templates/report/apex_26_1_workspace_list
+--application/shared_components/user_interface/templates/label/apex_26_1_workspace_filter_label
+--application/shared_components/user_interface/templates/label/apex_5_0_workspace_login_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_workspace_login_label
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00002
+--application/pages/page_00004
+--application/pages/page_00007
+--application/pages/page_00008
+--application/pages/page_00010
+--application/pages/page_00020
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: .48 sec
+...done
+
+timing for: Installing 4550
+Elapsed:    0.00
+
+#
+# Installing 4600
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4600 - Oracle APEX Issues
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/dynamic_action/com_oracle_apex_add_checkall_checkbox
+--application/plugin_settings
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/issues_action_menu
+--application/shared_components/navigation/lists/issues_jump_menu
+--application/shared_components/navigation/lists/issues_utilities
+--application/shared_components/navigation/lists/user_tabs
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/service_requests_enabled
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/security/authorizations/team_dev_file_enabled
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/ajax_ws_action
+--application/shared_components/logic/application_items/ajax_ws_column
+--application/shared_components/logic/application_items/ajax_ws_filter
+--application/shared_components/logic/application_items/ajax_ws_filter_type
+--application/shared_components/logic/application_items/ajax_ws_num
+--application/shared_components/logic/application_items/approval_status
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/f4600_last_view
+--application/shared_components/logic/application_items/folder_id
+--application/shared_components/logic/application_items/fsp_after_login_url
+--application/shared_components/logic/application_items/item_id
+--application/shared_components/logic/application_items/msg_company
+--application/shared_components/logic/application_items/owner_id
+--application/shared_components/logic/application_items/rpt_id
+--application/shared_components/logic/application_items/shownav
+--application/shared_components/logic/application_items/temporary_action
+--application/shared_components/logic/application_items/temporary_filter
+--application/shared_components/logic/application_items/temporary_folder
+--application/shared_components/logic/application_items/temporary_item
+--application/shared_components/logic/application_items/workgroup
+--application/shared_components/logic/application_items/workgroup_id
+--application/shared_components/logic/application_items/worksheet_filter_type
+--application/shared_components/logic/application_items/worksheet_name
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_computations/shownav
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/application_and_page_search
+--application/shared_components/user_interface/lovs/application_name_returning_id
+--application/shared_components/user_interface/lovs/intervals
+--application/shared_components/user_interface/lovs/issue_statuses_static
+--application/shared_components/user_interface/lovs/label_group_colors
+--application/shared_components/user_interface/lovs/localized_open_closed
+--application/shared_components/user_interface/lovs/notification_types
+--application/shared_components/user_interface/lovs/response_templates
+--application/shared_components/user_interface/lovs/template_types
+--application/shared_components/user_interface/lovs/workspace_users
+--application/shared_components/user_interface/lovs/yes_no_returns_y_n
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/issues_breadcrumbs
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/shortcuts/delete_confirm_msg
+--application/shared_components/user_interface/shortcuts/ok_to_get_next_prev_pk_value
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_edit_screen
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_badge_button
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_alert
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_interactive_report_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region_dialog
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_title_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/apex_second_level_tabs_navigation
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/list/x_apex_5_0_media_list
+--application/shared_components/user_interface/templates/report/apex_19_2_empty_report
+--application/shared_components/user_interface/templates/report/apex_5_0_badge_list_named_column
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_column_template
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_row_template
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/report/content_row
+--application/shared_components/user_interface/templates/report/content_row_link
+--application/shared_components/user_interface/templates/report/issue_timeline
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label_above
+--application/shared_components/user_interface/templates/label/hidden_label_read_by_screen_reader
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/email/templates/issues_summary
+--application/shared_components/email/templates/issue_change
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00010
+--application/pages/page_00011
+--application/pages/page_00100
+--application/pages/page_00101
+--application/pages/page_00102
+--application/pages/page_00103
+--application/pages/page_00104
+--application/pages/page_00105
+--application/pages/page_00106
+--application/pages/page_00107
+--application/pages/page_00108
+--application/pages/page_00109
+--application/pages/page_00110
+--application/pages/page_00111
+--application/pages/page_00112
+--application/pages/page_00120
+--application/pages/page_00200
+--application/pages/page_00205
+--application/pages/page_00210
+--application/pages/page_00300
+--application/pages/page_00301
+--application/pages/page_00305
+--application/pages/page_00500
+--application/pages/page_00501
+--application/pages/page_00502
+--application/pages/page_00999
+--application/pages/page_01000
+--application/pages/page_01010
+--application/pages/page_02000
+--application/pages/page_02010
+--application/pages/page_02020
+--application/pages/page_02030
+--application/pages/page_02040
+--application/pages/page_02045
+--application/pages/page_02050
+--application/pages/page_02055
+--application/pages/page_02060
+--application/pages/page_02065
+--application/pages/page_02070
+--application/pages/page_02075
+--application/pages/page_02080
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: 2.67 sec
+...done
+
+timing for: Installing 4600
+Elapsed:    0.05
+
+#
+# Installing 4650
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4650 - Oracle APEX Feedback
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/region_type/com_oracle_apex_html5_bar_chart
+--application/plugin_settings
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/feedback_tabs
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/navigation_icons
+--application/shared_components/navigation/lists/navigation_icons_dashboard
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/service_requests_enabled
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/security/authorizations/team_dev_file_enabled
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/ajax_ws_action
+--application/shared_components/logic/application_items/ajax_ws_column
+--application/shared_components/logic/application_items/ajax_ws_filter
+--application/shared_components/logic/application_items/ajax_ws_filter_type
+--application/shared_components/logic/application_items/ajax_ws_num
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/f4600_last_view
+--application/shared_components/logic/application_items/folder_id
+--application/shared_components/logic/application_items/fsp_after_login_url
+--application/shared_components/logic/application_items/item_id
+--application/shared_components/logic/application_items/msg_company
+--application/shared_components/logic/application_items/owner_id
+--application/shared_components/logic/application_items/rpt_id
+--application/shared_components/logic/application_items/shownav
+--application/shared_components/logic/application_items/temporary_action
+--application/shared_components/logic/application_items/temporary_filter
+--application/shared_components/logic/application_items/temporary_folder
+--application/shared_components/logic/application_items/temporary_item
+--application/shared_components/logic/application_items/workgroup
+--application/shared_components/logic/application_items/workgroup_id
+--application/shared_components/logic/application_items/worksheet_filter_type
+--application/shared_components/logic/application_items/worksheet_name
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_computations/shownav
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/feedback_status
+--application/shared_components/user_interface/lovs/feedback_type
+--application/shared_components/user_interface/lovs/workspace_developers
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/feedback_breadcrumb
+--application/shared_components/navigation/breadcrumbs/worksheet_standard
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/shortcuts/delete_confirm_msg
+--application/shared_components/user_interface/shortcuts/ok_to_get_next_prev_pk_value
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_4_1_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/xp_square_c5d5c5
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/div_with_id_c_htmldbhid
+--application/shared_components/user_interface/templates/region/gray_box_worksheet
+--application/shared_components/user_interface/templates/region/x_apex_4_0_div_with_id_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_hide_show_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_interactive_report_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_page_anchors
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_4_2_run_edit_bar
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/apex_5_0_sub_tabs
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/report/apex_5_0_badge_list
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/report/dhtml_automatic_ppr_pagination_report_from_4999
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/label/formfield_optional
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_08000
+--application/pages/page_08001
+--application/pages/page_08004
+--application/pages/page_08005
+--application/pages/page_08011
+--application/pages/page_08012
+--application/pages/page_08014
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: 1.16 sec
+...done
+
+timing for: Installing 4650
+Elapsed:    0.02
+
+#
+# Installing 4700
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4700 - Oracle APEX New Service Signup
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/plugin_settings
+--application/shared_components/navigation/lists/provisionnewservice
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/display_aoc_page_footer
+--application/shared_components/security/authorizations/display_country_disclaimer
+--application/shared_components/security/authorizations/display_usage_info_questions
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/security/authorizations/workspace_requests_enabled
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_items/a1
+--application/shared_components/logic/application_items/a10
+--application/shared_components/logic/application_items/a2
+--application/shared_components/logic/application_items/a3
+--application/shared_components/logic/application_items/a4
+--application/shared_components/logic/application_items/a5
+--application/shared_components/logic/application_items/a6
+--application/shared_components/logic/application_items/a7
+--application/shared_components/logic/application_items/a8
+--application/shared_components/logic/application_items/a9
+--application/shared_components/logic/application_items/agreement_accepted
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/f4700_req_new_schema
+--application/shared_components/logic/application_items/help_page
+--application/shared_components/logic/application_items/login_message
+--application/shared_components/logic/application_items/lov_1
+--application/shared_components/logic/application_items/lov_10
+--application/shared_components/logic/application_items/lov_2
+--application/shared_components/logic/application_items/lov_3
+--application/shared_components/logic/application_items/lov_4
+--application/shared_components/logic/application_items/lov_5
+--application/shared_components/logic/application_items/lov_6
+--application/shared_components/logic/application_items/lov_7
+--application/shared_components/logic/application_items/lov_8
+--application/shared_components/logic/application_items/lov_9
+--application/shared_components/logic/application_items/pages_visited
+--application/shared_components/logic/application_items/q1
+--application/shared_components/logic/application_items/q10
+--application/shared_components/logic/application_items/q2
+--application/shared_components/logic/application_items/q3
+--application/shared_components/logic/application_items/q4
+--application/shared_components/logic/application_items/q5
+--application/shared_components/logic/application_items/q6
+--application/shared_components/logic/application_items/q7
+--application/shared_components/logic/application_items/q8
+--application/shared_components/logic/application_items/q9
+--application/shared_components/logic/application_items/show_schema_yn
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/f4700_req_new_schema
+--application/shared_components/logic/application_computations/pages_visited
+--application/shared_components/logic/application_computations/show_schema_yn
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/countries
+--application/shared_components/user_interface/lovs/new_or_existing_schema
+--application/shared_components/user_interface/lovs/usage_type
+--application/shared_components/user_interface/lovs/workspace_type
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/shortcuts/item_help
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/printer_friendly
+--application/shared_components/user_interface/templates/page/x_apex_5_0_sign_up_wizard
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/button/eba_button
+--application/shared_components/user_interface/templates/region/apex_5_0_wizard
+--application/shared_components/user_interface/templates/region/apex_5_0_wizard_progress_buttons
+--application/shared_components/user_interface/templates/region/eba_form_region
+--application/shared_components/user_interface/templates/region/eba_wizard_buttons
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_title_region
+--application/shared_components/user_interface/templates/list/apex_5_0_wizard_progress
+--application/shared_components/user_interface/templates/list/standard_list_c_htmldbstandardlist_from_4999
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label_above
+--application/shared_components/user_interface/templates/label/eba_optional_w_help
+--application/shared_components/user_interface/templates/label/no_label
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/database
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00002
+--application/pages/page_00003
+--application/pages/page_00024
+--application/pages/page_00025
+--application/pages/page_00026
+--application/pages/page_00027
+--application/pages/page_00028
+--application/pages/page_00030
+--application/pages/page_00073
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: .84 sec
+...done
+
+timing for: Installing 4700
+Elapsed:    0.02
+
+#
+# Installing 4750
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4750 - Oracle APEX Productivity and Sample Applications
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/region_type/com_oracle_apex_client_side_templator
+--application/plugin_settings
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/gallery_get_started_list
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/apex_builder_workspace_authentication
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/service_requests_enabled
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/f4750_p301_user_id
+--application/shared_components/logic/application_items/last_view
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/app_groups
+--application/shared_components/user_interface/lovs/available_schemas
+--application/shared_components/user_interface/lovs/new_flow_options
+--application/shared_components/user_interface/lovs/p11001_component
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_alert
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_hide_show_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/x_apex_5_0_media_list
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00040
+--application/pages/page_00050
+--application/pages/page_00060
+--application/pages/page_11001
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: .73 sec
+...done
+
+timing for: Installing 4750
+Elapsed:    0.02
+
+#
+# Installing 4500
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4500 - Oracle APEX SQL Workshop
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/dynamic_action/com_oracle_apex_add_checkall_checkbox
+--application/shared_components/plugins/item_type/ai_item_plugin
+--application/shared_components/plugins/item_type/com_oracle_apex_code_editor
+--application/shared_components/plugins/item_type/com_oracle_apex_code_language
+--application/shared_components/plugins/item_type/com_oracle_apex_plugin_dynamic_attribute
+--application/shared_components/plugins/region_type/com_oracle_apex_ai_hook
+--application/shared_components/plugins/region_type/com_oracle_apex_clob_code_editor
+--application/shared_components/plugins/region_type/object_browser
+--application/shared_components/plugins/region_type/com_oracle_apex_splitter
+--application/shared_components/plugins/template_component/theme_3_actions
+--application/shared_components/plugins/template_component/theme_3_list_item
+--application/shared_components/plugins/template_component/theme_3_avatar
+--application/shared_components/plugins/template_component/theme_3_badge
+--application/shared_components/plugins/template_component/theme_3_button
+--application/plugin_settings
+--application/shared_components/ai_agent/create_datamodel_agent
+--application/shared_components/navigation/lists/4500_24_tablescolums
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/all_object_reports
+--application/shared_components/navigation/lists/ddl_wizard
+--application/shared_components/navigation/lists/exception_reports
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/pl_sql_reports
+--application/shared_components/navigation/lists/quicksql_actions
+--application/shared_components/navigation/lists/recycle_bin
+--application/shared_components/navigation/lists/sql_command_tabs
+--application/shared_components/navigation/lists/sql_script_actions
+--application/shared_components/navigation/lists/sql_workshop_tasks
+--application/shared_components/navigation/lists/script_tasks
+--application/shared_components/navigation/lists/security_reports
+--application/shared_components/navigation/lists/table_reports
+--application/shared_components/navigation/lists/ui_defaults_navigation
+--application/shared_components/navigation/lists/utilities_line_1
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/attribute_dictionary_tasks
+--application/shared_components/navigation/lists/create_package_progress
+--application/shared_components/navigation/lists/database_monitor
+--application/shared_components/navigation/lists/dg_bp_create_wizard
+--application/shared_components/navigation/lists/dg_bp_tasks
+--application/shared_components/navigation/lists/p2000_ob_create_menu
+--application/shared_components/navigation/lists/p2000_ob_tree_menu
+--application/shared_components/navigation/lists/p4100_menu
+--application/shared_components/navigation/lists/recyclebin
+--application/shared_components/navigation/lists/session_tabs
+--application/shared_components/navigation/lists/sql_workshop_home_list_apex_4_0
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/lists/sql_workshop_navigation
+--application/shared_components/navigation/lists/table_dictionary_tasks
+--application/shared_components/navigation/lists/ui_default_tasks
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/db_10_1_or_higher
+--application/shared_components/security/authorizations/db_10_2_or_higher
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_data_loader
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_edit_or_sql
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/flow_sql
+--application/shared_components/security/authorizations/flow_sql_and_not_cloudy
+--application/shared_components/security/authorizations/quicksql_ords_allowed
+--application/shared_components/security/authorizations/registered_dba_login_and_db_monitor_enabled
+--application/shared_components/security/authorizations/service_requests_enabled
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sql_scripts_not_supported
+--application/shared_components/security/authorizations/sql_scripts_supported
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/security/authorizations/ui_def_exists_for_object
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/ajax_set_ui_mode
+--application/shared_components/logic/application_processes/check_avail_jobs
+--application/shared_components/logic/application_processes/check_job_queue
+--application/shared_components/logic/application_processes/get_message
+--application/shared_components/logic/application_processes/load_prism_js_file
+--application/shared_components/logic/application_processes/ob_get_object_feed
+--application/shared_components/logic/application_processes/returnnothing
+--application/shared_components/logic/application_processes/sc_buildsql
+--application/shared_components/logic/application_processes/sc_create_job
+--application/shared_components/logic/application_processes/sc_getbind
+--application/shared_components/logic/application_processes/sc_posthistory
+--application/shared_components/logic/application_processes/sc_postsavedsql
+--application/shared_components/logic/application_processes/sc_read_dbms
+--application/shared_components/logic/application_processes/sc_read_out
+--application/shared_components/logic/application_processes/sc_remove_job
+--application/shared_components/logic/application_processes/sc_savequery
+--application/shared_components/logic/application_processes/sc_sql_trans
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_processes/sr_create_script
+--application/shared_components/logic/application_processes/sr_dup_name
+--application/shared_components/logic/application_processes/sr_parsing
+--application/shared_components/logic/application_processes/sr_replace_script
+--application/shared_components/logic/application_processes/sr_save_script
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/current_object_id
+--application/shared_components/logic/application_items/datagen_schema
+--application/shared_components/logic/application_items/dba_username
+--application/shared_components/logic/application_items/f4500_dba_login
+--application/shared_components/logic/application_items/f4500_last_view
+--application/shared_components/logic/application_items/f4500_p502_object_type
+--application/shared_components/logic/application_items/fsp_after_login_url
+--application/shared_components/logic/application_items/g_ctrl_file_id
+--application/shared_components/logic/application_items/g_user_default_date_format
+--application/shared_components/logic/application_items/last_selected_parse_as
+--application/shared_components/logic/application_items/last_step
+--application/shared_components/logic/application_items/object_id
+--application/shared_components/logic/application_items/object_locker
+--application/shared_components/logic/application_items/object_name
+--application/shared_components/logic/application_items/object_owner
+--application/shared_components/logic/application_items/object_type
+--application/shared_components/logic/application_items/ob_object_id
+--application/shared_components/logic/application_items/success_msg
+--application/shared_components/logic/application_items/system_message
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_computations/datagen_schema
+--application/shared_components/logic/application_computations/g_user_default_date_format
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/access_restrictions
+--application/shared_components/user_interface/lovs/accessibility_mode
+--application/shared_components/user_interface/lovs/active_inactive
+--application/shared_components/user_interface/lovs/alignment_left_right
+--application/shared_components/user_interface/lovs/all_or_varchar2_column_types
+--application/shared_components/user_interface/lovs/all_selected_cols
+--application/shared_components/user_interface/lovs/apex_dictionary_query_conditions
+--application/shared_components/user_interface/lovs/apex_dictionary_view_modes
+--application/shared_components/user_interface/lovs/apex_view_names
+--application/shared_components/user_interface/lovs/asc_desc_returns_asc_desc
+--application/shared_components/user_interface/lovs/ascdesc
+--application/shared_components/user_interface/lovs/before_or_after
+--application/shared_components/user_interface/lovs/cascade_checkbox
+--application/shared_components/user_interface/lovs/cascade_constraints
+--application/shared_components/user_interface/lovs/case_sensitive_y
+--application/shared_components/user_interface/lovs/constraint_status
+--application/shared_components/user_interface/lovs/constraint_types
+--application/shared_components/user_interface/lovs/constraint_types_002
+--application/shared_components/user_interface/lovs/contraint_types
+--application/shared_components/user_interface/lovs/create_index_types
+--application/shared_components/user_interface/lovs/create_mle_module_javascript_how
+--application/shared_components/user_interface/lovs/create_package_how
+--application/shared_components/user_interface/lovs/create_table_fk_type
+--application/shared_components/user_interface/lovs/create_table_how
+--application/shared_components/user_interface/lovs/create_table_now_script
+--application/shared_components/user_interface/lovs/create_user_privileges
+--application/shared_components/user_interface/lovs/data_load_csv_col_delimiter
+--application/shared_components/user_interface/lovs/data_load_csv_enclosed_by
+--application/shared_components/user_interface/lovs/data_load_data_types
+--application/shared_components/user_interface/lovs/data_load_first_line
+--application/shared_components/user_interface/lovs/data_load_force_sysguid
+--application/shared_components/user_interface/lovs/data_load_max_row_range
+--application/shared_components/user_interface/lovs/data_load_source_type
+--application/shared_components/user_interface/lovs/data_load_status
+--application/shared_components/user_interface/lovs/data_types
+--application/shared_components/user_interface/lovs/data_upload_type
+--application/shared_components/user_interface/lovs/db_parm_non_default
+--application/shared_components/user_interface/lovs/db_session_status
+--application/shared_components/user_interface/lovs/ddl_actions
+--application/shared_components/user_interface/lovs/describe_types
+--application/shared_components/user_interface/lovs/dg_builtins_options
+--application/shared_components/user_interface/lovs/dg_create_bp_from_options
+--application/shared_components/user_interface/lovs/dg_custom_data_sources
+--application/shared_components/user_interface/lovs/dg_data_source_types
+--application/shared_components/user_interface/lovs/dg_file_output_formats
+--application/shared_components/user_interface/lovs/dg_generated_data_options
+--application/shared_components/user_interface/lovs/dg_insert_data_methods
+--application/shared_components/user_interface/lovs/dg_languages
+--application/shared_components/user_interface/lovs/dg_scaling_options
+--application/shared_components/user_interface/lovs/dg_source_types
+--application/shared_components/user_interface/lovs/display_as_reports
+--application/shared_components/user_interface/lovs/display_as_tabular_forms
+--application/shared_components/user_interface/lovs/display_inline
+--application/shared_components/user_interface/lovs/display_or_save
+--application/shared_components/user_interface/lovs/distinct_columns
+--application/shared_components/user_interface/lovs/dynamic_object_types
+--application/shared_components/user_interface/lovs/expire_password
+--application/shared_components/user_interface/lovs/for_each_row
+--application/shared_components/user_interface/lovs/form_validation_data_type_from_4000
+--application/shared_components/user_interface/lovs/format_mask_dynamic_dates_no_since_from_4000
+--application/shared_components/user_interface/lovs/format_mask_dynamic_from_4000
+--application/shared_components/user_interface/lovs/format_mask_dynamic_number_from_4000
+--application/shared_components/user_interface/lovs/i18n_iana_charset
+--application/shared_components/user_interface/lovs/i18n_iana_db_charset
+--application/shared_components/user_interface/lovs/icon_detail_view_modes
+--application/shared_components/user_interface/lovs/identity_options
+--application/shared_components/user_interface/lovs/include_args_y
+--application/shared_components/user_interface/lovs/intra_component_navigator
+--application/shared_components/user_interface/lovs/item_types_without_plugins
+--application/shared_components/user_interface/lovs/language_selector
+--application/shared_components/user_interface/lovs/list_all_schemas
+--application/shared_components/user_interface/lovs/list_available_schemas
+--application/shared_components/user_interface/lovs/list_available_schemas_sc
+--application/shared_components/user_interface/lovs/list_users
+--application/shared_components/user_interface/lovs/login_message
+--application/shared_components/user_interface/lovs/lov_objectstore_references
+--application/shared_components/user_interface/lovs/manage_table_constraints
+--application/shared_components/user_interface/lovs/max_rows_a
+--application/shared_components/user_interface/lovs/max_rows_b
+--application/shared_components/user_interface/lovs/more_less_columns
+--application/shared_components/user_interface/lovs/my_job
+--application/shared_components/user_interface/lovs/null_notnull
+--application/shared_components/user_interface/lovs/ob_create_table_handler
+--application/shared_components/user_interface/lovs/ob_cycle
+--application/shared_components/user_interface/lovs/ob_order
+--application/shared_components/user_interface/lovs/object_types
+--application/shared_components/user_interface/lovs/object_types_with_images2
+--application/shared_components/user_interface/lovs/object_types2
+--application/shared_components/user_interface/lovs/object_types3
+--application/shared_components/user_interface/lovs/on_delete_cascade_y
+--application/shared_components/user_interface/lovs/order_by
+--application/shared_components/user_interface/lovs/output_format
+--application/shared_components/user_interface/lovs/p1000_show
+--application/shared_components/user_interface/lovs/p1004_show_results
+--application/shared_components/user_interface/lovs/p101_columns
+--application/shared_components/user_interface/lovs/p1101_audit_col_options
+--application/shared_components/user_interface/lovs/p1101_date_type
+--application/shared_components/user_interface/lovs/p1101_db_version
+--application/shared_components/user_interface/lovs/p1101_length_semantics
+--application/shared_components/user_interface/lovs/p1101_on_delete
+--application/shared_components/user_interface/lovs/p1101_trigger_method
+--application/shared_components/user_interface/lovs/p1220_script_files
+--application/shared_components/user_interface/lovs/p1301_session_opts
+--application/shared_components/user_interface/lovs/p1302_sesopt
+--application/shared_components/user_interface/lovs/p2000_comment_on
+--application/shared_components/user_interface/lovs/p2000_constraint_types
+--application/shared_components/user_interface/lovs/p2000_dummy
+--application/shared_components/user_interface/lovs/p2000_filter_operation
+--application/shared_components/user_interface/lovs/p2000_fk_type
+--application/shared_components/user_interface/lovs/p2000_redact_types
+--application/shared_components/user_interface/lovs/p2000_rem_col_policy
+--application/shared_components/user_interface/lovs/p2000_remove_redact
+--application/shared_components/user_interface/lovs/p2000_semantics
+--application/shared_components/user_interface/lovs/p2000_show_cols
+--application/shared_components/user_interface/lovs/p2010_syn_object
+--application/shared_components/user_interface/lovs/p2610_users
+--application/shared_components/user_interface/lovs/p2613_locked_unlocked
+--application/shared_components/user_interface/lovs/p3100_load_to
+--application/shared_components/user_interface/lovs/p3100_update_method
+--application/shared_components/user_interface/lovs/p3120_table_columns
+--application/shared_components/user_interface/lovs/p3142_table_columns
+--application/shared_components/user_interface/lovs/p35_timeframe
+--application/shared_components/user_interface/lovs/p36_display_options
+--application/shared_components/user_interface/lovs/p42_order_columns
+--application/shared_components/user_interface/lovs/p64_obj_types
+--application/shared_components/user_interface/lovs/p71_columns
+--application/shared_components/user_interface/lovs/p76_columns
+--application/shared_components/user_interface/lovs/p82_constraints
+--application/shared_components/user_interface/lovs/p86_triggers
+--application/shared_components/user_interface/lovs/parameter_type
+--application/shared_components/user_interface/lovs/pl_sql_object_types
+--application/shared_components/user_interface/lovs/privileges_table_show
+--application/shared_components/user_interface/lovs/public_private
+--application/shared_components/user_interface/lovs/query_owners
+--application/shared_components/user_interface/lovs/quicksql_data_lang
+--application/shared_components/user_interface/lovs/quota_size
+--application/shared_components/user_interface/lovs/recycle_bin_object_types
+--application/shared_components/user_interface/lovs/redact_expressions
+--application/shared_components/user_interface/lovs/redact_func_parms
+--application/shared_components/user_interface/lovs/redact_regexp_pattern
+--application/shared_components/user_interface/lovs/redact_regexp_repl_str
+--application/shared_components/user_interface/lovs/redaction_enabled
+--application/shared_components/user_interface/lovs/regexp_match_param
+--application/shared_components/user_interface/lovs/row_select
+--application/shared_components/user_interface/lovs/sample_data_spreadsheets
+--application/shared_components/user_interface/lovs/schema_compare_categories
+--application/shared_components/user_interface/lovs/script_output_view_mode
+--application/shared_components/user_interface/lovs/script_result_status
+--application/shared_components/user_interface/lovs/search_type
+--application/shared_components/user_interface/lovs/session_monitoring_status
+--application/shared_components/user_interface/lovs/sga_target_lov
+--application/shared_components/user_interface/lovs/show_hide_y_n
+--application/shared_components/user_interface/lovs/show_tables_with_and_without_comments
+--application/shared_components/user_interface/lovs/sid_service
+--application/shared_components/user_interface/lovs/sql_filetype
+--application/shared_components/user_interface/lovs/sql_script_result_view_mode
+--application/shared_components/user_interface/lovs/sql_txt_filetype
+--application/shared_components/user_interface/lovs/sql_workshop_scripts
+--application/shared_components/user_interface/lovs/syn_db_location
+--application/shared_components/user_interface/lovs/synchronize_defaults_p809
+--application/shared_components/user_interface/lovs/system_privileges
+--application/shared_components/user_interface/lovs/tabular_form_display_types_from_4000
+--application/shared_components/user_interface/lovs/top_sql_by
+--application/shared_components/user_interface/lovs/type_collection_type
+--application/shared_components/user_interface/lovs/type_data_types
+--application/shared_components/user_interface/lovs/type_of_type
+--application/shared_components/user_interface/lovs/ui_def_alignment_l_c_r
+--application/shared_components/user_interface/lovs/ui_def_alignment_left_center_right
+--application/shared_components/user_interface/lovs/ui_def_display_as_tabular_forms
+--application/shared_components/user_interface/lovs/ui_def_static_dynamic
+--application/shared_components/user_interface/lovs/ui_default_exp_imp_formats
+--application/shared_components/user_interface/lovs/unix_dos
+--application/shared_components/user_interface/lovs/user_interface_form_defaults_sync_options
+--application/shared_components/user_interface/lovs/view_detail_summary
+--application/shared_components/user_interface/lovs/web_credentials_for_dbms_cloud
+--application/shared_components/user_interface/lovs/y_n_returns_y_n
+--application/shared_components/user_interface/lovs/y_noprompt
+--application/shared_components/user_interface/lovs/yes_no_returns_y_n
+--application/shared_components/user_interface/lovs/yes_no_true_false
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/alternative_sql_plan
+--application/shared_components/navigation/breadcrumbs/sql_workshop_breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/shortcuts/delete_confirm_msg
+--application/shared_components/user_interface/shortcuts/dup_script_name
+--application/shared_components/user_interface/shortcuts/max_script_size
+--application/shared_components/user_interface/shortcuts/null_script
+--application/shared_components/user_interface/shortcuts/null_script_name
+--application/shared_components/user_interface/shortcuts/ok_to_get_next_prev_pk_value
+--application/shared_components/user_interface/shortcuts/rename_script_name
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_data_generator
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/apex_rw_faceted_search
+--application/shared_components/user_interface/templates/page/x_apex_4_2_popup
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_edit_screen
+--application/shared_components/user_interface/templates/page/x_apex_5_0_sql_workshop_iframe_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/page/x_minimal_for_ppr_pulls
+--application/shared_components/user_interface/templates/page/x_popup
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_menu_button
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/apex_5_0_nested_splitter
+--application/shared_components/user_interface/templates/region/apex_5_0_region_with_icon
+--application/shared_components/user_interface/templates/region/apex_5_0_toolbar
+--application/shared_components/user_interface/templates/region/ppr_region
+--application/shared_components/user_interface/templates/region/x_apex_4_0_div_float_left
+--application/shared_components/user_interface/templates/region/x_apex_4_0_div_with_id_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_4_0_hide_and_show_region_2
+--application/shared_components/user_interface/templates/region/x_apex_4_2_wizard_body
+--application/shared_components/user_interface/templates/region/x_apex_5_0_alert
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_interactive_report_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_page_anchors
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region_dialog
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region_hidden_heading
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_body_hide_show
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_title_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_26_1_navigation_cards
+--application/shared_components/user_interface/templates/list/apex_4_2_run_edit_bar
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/apex_5_0_sub_tabs
+--application/shared_components/user_interface/templates/list/apex_5_0_wizard_progress
+--application/shared_components/user_interface/templates/list/dhtml_list_button_with_sublist
+--application/shared_components/user_interface/templates/list/done_simple_tabbed_navigation_list
+--application/shared_components/user_interface/templates/list/done_simple_tabbed_navigation_list_ppr
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/list/x_apex_5_0_media_list
+--application/shared_components/user_interface/templates/report/apex_23_1_object_browser_cards
+--application/shared_components/user_interface/templates/report/apex_4_0_standard_report
+--application/shared_components/user_interface/templates/report/apex_5_0_badge_list
+--application/shared_components/user_interface/templates/report/apex_5_0_badge_list_named_column
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_column_template
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_row_template
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/report/apex_5_0_vertical_report
+--application/shared_components/user_interface/templates/report/dhtml_automatic_ppr_pagination_report_from_4999
+--application/shared_components/user_interface/templates/report/standard_new_ajax
+--application/shared_components/user_interface/templates/label/apex_5_0_dynamic_attribute
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label_above
+--application/shared_components/user_interface/templates/label/formfield_optional
+--application/shared_components/user_interface/templates/label/hidden_label_read_by_screen_reader
+--application/shared_components/user_interface/templates/label/htmldb_greenarealabel_c_htmldbgalabel
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00002
+--application/pages/page_00006
+--application/pages/page_00010
+--application/pages/page_00011
+--application/pages/page_00012
+--application/pages/page_00013
+--application/pages/page_00014
+--application/pages/page_00015
+--application/pages/page_00017
+--application/pages/page_00018
+--application/pages/page_00019
+--application/pages/page_00020
+--application/pages/page_00021
+--application/pages/page_00024
+--application/pages/page_00027
+--application/pages/page_00028
+--application/pages/page_00029
+--application/pages/page_00030
+--application/pages/page_00031
+--application/pages/page_00032
+--application/pages/page_00033
+--application/pages/page_00034
+--application/pages/page_00036
+--application/pages/page_00037
+--application/pages/page_00039
+--application/pages/page_00040
+--application/pages/page_00041
+--application/pages/page_00043
+--application/pages/page_00044
+--application/pages/page_00045
+--application/pages/page_00056
+--application/pages/page_00060
+--application/pages/page_00064
+--application/pages/page_00065
+--application/pages/page_00070
+--application/pages/page_00105
+--application/pages/page_00112
+--application/pages/page_00115
+--application/pages/page_00120
+--application/pages/page_00124
+--application/pages/page_00125
+--application/pages/page_00126
+--application/pages/page_00138
+--application/pages/page_00139
+--application/pages/page_00200
+--application/pages/page_00201
+--application/pages/page_00400
+--application/pages/page_00401
+--application/pages/page_00403
+--application/pages/page_00500
+--application/pages/page_00540
+--application/pages/page_00541
+--application/pages/page_00542
+--application/pages/page_00543
+--application/pages/page_00545
+--application/pages/page_00546
+--application/pages/page_00548
+--application/pages/page_00549
+--application/pages/page_00550
+--application/pages/page_00551
+--application/pages/page_00560
+--application/pages/page_00640
+--application/pages/page_00701
+--application/pages/page_00702
+--application/pages/page_00704
+--application/pages/page_00706
+--application/pages/page_00707
+--application/pages/page_00800
+--application/pages/page_00801
+--application/pages/page_00802
+--application/pages/page_00803
+--application/pages/page_00804
+--application/pages/page_00805
+--application/pages/page_00807
+--application/pages/page_00813
+--application/pages/page_00830
+--application/pages/page_00840
+--application/pages/page_00841
+--application/pages/page_00842
+--application/pages/page_00843
+--application/pages/page_00900
+--application/pages/page_01003
+--application/pages/page_01004
+--application/pages/page_01005
+--application/pages/page_01017
+--application/pages/page_01020
+--application/pages/page_01022
+--application/pages/page_01023
+--application/pages/page_01040
+--application/pages/page_01042
+--application/pages/page_01046
+--application/pages/page_01047
+--application/pages/page_01048
+--application/pages/page_01052
+--application/pages/page_01054
+--application/pages/page_01055
+--application/pages/page_01059
+--application/pages/page_01070
+--application/pages/page_01100
+--application/pages/page_01101
+--application/pages/page_01102
+--application/pages/page_01103
+--application/pages/page_01104
+--application/pages/page_01105
+--application/pages/page_01107
+--application/pages/page_01108
+--application/pages/page_01200
+--application/pages/page_01201
+--application/pages/page_01202
+--application/pages/page_01203
+--application/pages/page_01204
+--application/pages/page_01220
+--application/pages/page_01225
+--application/pages/page_01350
+--application/pages/page_01401
+--application/pages/page_01402
+--application/pages/page_01404
+--application/pages/page_01502
+--application/pages/page_01600
+--application/pages/page_02000
+--application/pages/page_02001
+--application/pages/page_02010
+--application/pages/page_02015
+--application/pages/page_02016
+--application/pages/page_02020
+--application/pages/page_02022
+--application/pages/page_02025
+--application/pages/page_02026
+--application/pages/page_02027
+--application/pages/page_02030
+--application/pages/page_02035
+--application/pages/page_02040
+--application/pages/page_02055
+--application/pages/page_02060
+--application/pages/page_02061
+--application/pages/page_02065
+--application/pages/page_02070
+--application/pages/page_02300
+--application/pages/page_03002
+--application/pages/page_03100
+--application/pages/page_03110
+--application/pages/page_03120
+--application/pages/page_03130
+--application/pages/page_03131
+--application/pages/page_03132
+--application/pages/page_03140
+--application/pages/page_03141
+--application/pages/page_03142
+--application/pages/page_03150
+--application/pages/page_03151
+--application/pages/page_04000
+--application/pages/page_04001
+--application/pages/page_04005
+--application/pages/page_04007
+--application/pages/page_04009
+--application/pages/page_04010
+--application/pages/page_04011
+--application/pages/page_04012
+--application/pages/page_04014
+--application/pages/page_04015
+--application/pages/page_04020
+--application/pages/page_04100
+--application/pages/page_05005
+--application/pages/page_05015
+--application/pages/page_08000
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: 8.25 sec
+...done
+
+timing for: Installing 4500
+Elapsed:    0.13
+
+#
+# Installing 4300
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4300 - Oracle APEX Data Workshop
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/item_type/com_oracle_apex_wizard_selection
+--application/plugin_settings
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/plain_text_data_export
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/data_workshop_options
+--application/shared_components/navigation/lists/data_workshop_tasks
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_data_loader
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/ajax_collect_clob
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/f4300_imex_batch_id
+--application/shared_components/logic/application_items/f4300_last_view
+--application/shared_components/logic/application_items/f4300_load_job
+--application/shared_components/logic/application_items/fsp_after_login_url
+--application/shared_components/logic/application_items/g_user_default_date_format
+--application/shared_components/logic/application_items/last_view
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_computations/g_user_default_date_format
+--application/shared_components/logic/application_computations/p1_schema
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/export_file_format
+--application/shared_components/user_interface/lovs/i18n_iana_charset
+--application/shared_components/user_interface/lovs/i18n_languages_locales
+--application/shared_components/user_interface/lovs/list_schema_owners
+--application/shared_components/user_interface/lovs/unload_options
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/dataworkshop_menu
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/shortcuts/item_help
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/4300_printer_friendly
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/apex_5_0_wizard_progress
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/list/x_apex_5_0_media_list
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/report/dhtml_automatic_ppr_pagination_report_from_4999_2
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00080
+--application/pages/page_00090
+--application/pages/page_00100
+--application/pages/page_00110
+--application/pages/page_00120
+--application/pages/page_00130
+--application/pages/page_00150
+--application/pages/page_00180
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: .67 sec
+...done
+
+timing for: Installing 4300
+Elapsed:    0.02
+
+#
+# Installing 4100
+#
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4100 - Oracle APEX Home
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/plugin_settings
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/home_resources_links
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_0_homepage_large_icons
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/home_team_dev_link
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/flow_sql
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/p3_timeframe
+--application/shared_components/user_interface/lovs/yes_no_returns_y_n
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_alert
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region_dialog
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_26_1_navigation_cards
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/report/apex_5_0_links_list
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_column_template
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00003
+--application/pages/page_00004
+--application/pages/page_00005
+--application/pages/page_00006
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: .5 sec
+...done
+
+timing for: Installing 4100
+Elapsed:    0.00
+
+#
+# Installing 4320
+#
+--application/set_environment
+API Last Extended: 20260407
+Your Current Version: 20260407
+This import is compatible with version: 20260407
+COMPATIBLE (You should be able to run this import without issues.)
+ID offset during import: 0
+New ID offset for application: 0
+APPLICATION 4320 - Oracle APEX Data Reporter
+--application/delete_application
+--application/create_application
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_adb
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_db
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_header
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_ldap
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_apex
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_sso
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_cloud_idm
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_saml
+--application/shared_components/plugins/authentication_type/com_oracle_apex_authn_internal_social
+--application/shared_components/plugins/authorization_type/com_oracle_apex_developer_authorization
+--application/shared_components/plugins/item_type/com_oracle_apex_code_editor
+--application/shared_components/plugins/item_type/com_oracle_apex_wizard_selection
+--application/shared_components/plugins/template_component/theme_3_actions
+--application/shared_components/plugins/template_component/theme_3_list_item
+--application/shared_components/plugins/template_component/theme_3_page_header
+--application/shared_components/plugins/template_component/theme_3_yes_no
+--application/shared_components/plugins/template_component/theme_3_avatar
+--application/shared_components/plugins/template_component/theme_3_badge
+--application/shared_components/plugins/template_component/theme_3_button
+--application/plugin_settings
+--application/shared_components/ai_agent/p1010_app_upd_desc_prompt
+--application/shared_components/ai_agent/p1140_dr_nl2sql_lov_prompt
+--application/shared_components/ai_agent/p1150_report_upd_desc_prompt
+--application/shared_components/ai_agent/p2000_app_desc_prompt
+--application/shared_components/ai_agent/p210_dataset_upd_desc_prompt
+--application/shared_components/ai_agent/p2200_dataset_desc_prompt
+--application/shared_components/ai_agent/p230_object_upd_desc_prompt
+--application/shared_components/ai_agent/p240_object_col_upd_desc_prompt
+--application/shared_components/ai_agent/p240_object_col_upd_label_prompt
+--application/shared_components/ai_agent/p250_object_desc_prompt
+--application/shared_components/ai_agent/p2610_dr_nl2sql_prompt
+--application/shared_components/ai_agent/p26xx_report_desc_prompt
+--application/shared_components/navigation/lists/apex_shared_navigation_menu
+--application/shared_components/navigation/lists/extension_links_menu
+--application/shared_components/navigation/lists/account_user_menu
+--application/shared_components/navigation/lists/apex_5_administration_header
+--application/shared_components/navigation/lists/apex_5_help
+--application/shared_components/navigation/lists/apex_5_0_homepage_large_icons
+--application/shared_components/navigation/lists/app_builder_menu
+--application/shared_components/navigation/lists/data_reporter_navigation
+--application/shared_components/navigation/lists/home_page_nav
+--application/shared_components/navigation/lists/home_resources_links
+--application/shared_components/navigation/lists/manage_users_tasks
+--application/shared_components/navigation/lists/p1120_columns
+--application/shared_components/navigation/lists/reporting_app_and_datasets_tasks
+--application/shared_components/navigation/lists/sql_workshop_menu
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/security/authorizations/apex_5_0_app_builder_enabled
+--application/shared_components/security/authorizations/apex_5_0_sql_workshop_enabled
+--application/shared_components/security/authorizations/apex_5_0_team_development_enabled
+--application/shared_components/security/authorizations/dashboard_access
+--application/shared_components/security/authorizations/data_reporter_admin
+--application/shared_components/security/authorizations/data_reporter_admin_or_editor
+--application/shared_components/security/authorizations/data_reporter_editor
+--application/shared_components/security/authorizations/data_reporter_enabled
+--application/shared_components/security/authorizations/extension_links_exist
+--application/shared_components/security/authorizations/flow_admin
+--application/shared_components/security/authorizations/flow_data_generator
+--application/shared_components/security/authorizations/flow_edit
+--application/shared_components/security/authorizations/flow_restful
+--application/shared_components/security/authorizations/flow_sql
+--application/shared_components/security/authorizations/sql_developer_web_enabled
+--application/shared_components/security/authorizations/sso_authentication
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_processes/load_prism_js_file
+--application/shared_components/logic/application_processes/redirect_when_no_authentication_scheme
+--application/shared_components/logic/application_processes/set_breadcrumb_app_icon
+--application/shared_components/logic/application_processes/spotlightindex
+--application/shared_components/logic/application_items/ai_service
+--application/shared_components/logic/application_items/bc_dataset_id
+--application/shared_components/logic/application_items/bc_dataset_name
+--application/shared_components/logic/application_items/breadcrumb_app_icon
+--application/shared_components/logic/application_items/breadcrumb_app_locked
+--application/shared_components/logic/application_items/company
+--application/shared_components/logic/application_items/dr_app_name
+--application/shared_components/logic/application_items/f4320_last_view
+--application/shared_components/logic/application_items/fb_flow_id
+--application/shared_components/logic/application_items/fb_flow_page_id
+--application/shared_components/logic/application_computations/ai_service
+--application/shared_components/logic/application_computations/company
+--application/shared_components/logic/application_computations/dr_app_name
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/list_available_schemas
+--application/shared_components/user_interface/lovs/report_query_columns
+--application/shared_components/user_interface/lovs/yes_no_returns_y_n
+--application/shared_components/user_interface/lovs/account_lock_status
+--application/shared_components/user_interface/lovs/p2610_dataset_objects
+--application/shared_components/user_interface/lovs/avatar_image_source
+--application/shared_components/user_interface/lovs/avatar_type
+--application/shared_components/user_interface/lovs/badge_position
+--application/shared_components/user_interface/lovs/create_mult_user_strip_domain
+--application/shared_components/user_interface/lovs/data_reporter_apps
+--application/shared_components/user_interface/lovs/data_types
+--application/shared_components/user_interface/lovs/object_types
+--application/shared_components/user_interface/lovs/export_import_options
+--application/shared_components/user_interface/lovs/facet_display_as
+--application/shared_components/user_interface/lovs/facet_types_page_1140
+--application/shared_components/user_interface/lovs/format_mask
+--application/shared_components/user_interface/lovs/format_mask_page_1140
+--application/shared_components/user_interface/lovs/format_mask_page_240
+--application/shared_components/user_interface/lovs/i18n_iana_charset
+--application/shared_components/user_interface/lovs/list_schemas_have_privs
+--application/shared_components/user_interface/lovs/order_by_null_sort
+--application/shared_components/user_interface/lovs/order_by_order
+--application/shared_components/user_interface/lovs/p1020_icon_classes
+--application/shared_components/user_interface/lovs/p1020_icon_colors
+--application/shared_components/user_interface/lovs/p1100_columns
+--application/shared_components/user_interface/lovs/p1100_columns_plain
+--application/shared_components/user_interface/lovs/p1120_columns
+--application/shared_components/user_interface/lovs/p1120_columns_plain
+--application/shared_components/user_interface/lovs/p1150_report_tags
+--application/shared_components/user_interface/lovs/p310_user_roles
+--application/shared_components/user_interface/lovs/report_query_sortable_cols
+--application/shared_components/user_interface/lovs/report_source_type
+--application/shared_components/user_interface/lovs/report_status
+--application/shared_components/user_interface/lovs/report_types
+--application/shared_components/user_interface/lovs/user_roles
+--application/shared_components/user_interface/lovs/visual_type
+--application/shared_components/user_interface/lovs/y_n_returns_published_unpublished
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/data_reporter_breadcrumbs
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/user_interface/templates/page/apex_5_0_no_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_right_side_bar
+--application/shared_components/user_interface/templates/page/apex_5_0_wizard_page
+--application/shared_components/user_interface/templates/page/x_apex_5_0_dialog
+--application/shared_components/user_interface/templates/page/x_apex_5_0_edit_screen
+--application/shared_components/user_interface/templates/page/x_apex_5_0_wizard_dialog
+--application/shared_components/user_interface/templates/button/apex_26_1_header_action
+--application/shared_components/user_interface/templates/button/apex_5_0_button
+--application/shared_components/user_interface/templates/button/apex_5_0_button_with_icon
+--application/shared_components/user_interface/templates/button/apex_5_0_icon_only_button
+--application/shared_components/user_interface/templates/region/apex_5_0_button_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_interactive_report_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_page_anchors
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_alert
+--application/shared_components/user_interface/templates/region/x_apex_5_0_div_with_id_class_and_region_attributes
+--application/shared_components/user_interface/templates/region/x_apex_5_0_message_region
+--application/shared_components/user_interface/templates/region/x_apex_5_0_region_dialog
+--application/shared_components/user_interface/templates/region/x_apex_5_0_wizard_region
+--application/shared_components/user_interface/templates/list/apex_26_1_header_navigation
+--application/shared_components/user_interface/templates/list/apex_26_1_navigation_cards
+--application/shared_components/user_interface/templates/list/apex_5_0_image_navigation
+--application/shared_components/user_interface/templates/list/apex_5_0_menu_popup
+--application/shared_components/user_interface/templates/list/x_apex_5_0_links_list
+--application/shared_components/user_interface/templates/report/apex_5_0_portlet_column_template
+--application/shared_components/user_interface/templates/report/apex_5_0_standard_report
+--application/shared_components/user_interface/templates/label/apex_5_0_hidden_label
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label
+--application/shared_components/user_interface/templates/label/apex_5_0_required_label_above
+--application/shared_components/user_interface/templates/label/apex_5_0_optional_label
+--application/shared_components/user_interface/templates/label/outline_label_required
+--application/shared_components/user_interface/templates/breadcrumb/apex_5_0_breadcrumbs
+--application/shared_components/user_interface/templates/popuplov/search_dialog
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/internal_authentication
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00100
+--application/pages/page_00200
+--application/pages/page_00210
+--application/pages/page_00230
+--application/pages/page_00240
+--application/pages/page_00250
+--application/pages/page_00300
+--application/pages/page_00310
+--application/pages/page_00320
+--application/pages/page_00330
+--application/pages/page_00340
+--application/pages/page_00400
+--application/pages/page_00500
+--application/pages/page_00510
+--application/pages/page_00520
+--application/pages/page_00530
+--application/pages/page_00550
+--application/pages/page_00560
+--application/pages/page_00900
+--application/pages/page_01000
+--application/pages/page_01010
+--application/pages/page_01020
+--application/pages/page_01030
+--application/pages/page_01100
+--application/pages/page_01110
+--application/pages/page_01120
+--application/pages/page_01130
+--application/pages/page_01140
+--application/pages/page_01150
+--application/pages/page_01160
+--application/pages/page_01170
+--application/pages/page_01180
+--application/pages/page_02000
+--application/pages/page_02200
+--application/pages/page_02210
+--application/pages/page_02600
+--application/pages/page_02610
+--application/pages/page_02620
+--application/pages/page_02630
+--application/shared_components/logic/component_groups/builder_shared_components
+--application/deployment/definition
+--application/deployment/checks
+--application/deployment/buildoptions
+--application/end_environment
+... elapsed: 2.74 sec
+...done
+
+timing for: Installing 4320
+Elapsed:    0.05
+
+#
+# Resetting Internal Authentication
+#
+
+timing for: Resetting Internal Authentication
+Elapsed:    0.00
+
+#
+# Installing Dictionary View Metadata
+#
+
+...insert into wwv_flow_dictionary_views
+
+
+timing for: Installing Dictionary View Metadata
+Elapsed:    0.00
+
+#
+# Installing Advisor Metadata
+#
+
+...insert into wwv_flow_advisor_categories
+
+
+...insert into wwv_flow_advisor_checks
+
+
+...insert into wwv_flow_advisor_check_msgs
+
+
+timing for: Installing Advisor Metadata
+Elapsed:    0.00
+
+#
+# Updating App Owner/Version
+#
+... set_force_no_capture.sql false
+
+timing for: Updating App Owner/Version
+Elapsed:    0.00
+
+#
+# Updating Plug-in Settings of Applications
+#
+
+timing for: Updating Plug-in Settings of Applications
+Elapsed:    0.00
+
+#
+# Copying Instance Settings
+#
+...apxsqler_exit.sql
+#
+# Actions in Phase 2:
+#
+    ok 1 - BEGIN							|   0.00
+    ok 2 - Upgrade Metadata (1) 					|   0.00
+    ok 3 - Upgrade Metadata (2) 					|   0.00
+    ok 4 - Recompiling APEX_260200 schema				|   0.00
+    ok 5 - Configuring Restricted Schemas				|   0.02
+    ok 6 - Upgrading Host ACL						|   0.00
+    ok 7 - Upgrading Wallet ACL 					|   0.00
+    ok 8 - Upgrading DIRECTORY object grants				|   0.00
+    ok 9 - Upgrading CREDENTIAL object grants				|   0.00
+    ok 10 - Upgrading CREDENTIAL private synonyms			|   0.00
+    ok 11 - Installing 4411						|   0.17
+    ok 12 - Installing 4470						|   0.02
+    ok 13 - Installing 4155						|   0.02
+    ok 14 - Installing Central Themes					|   0.05
+    ok 15 - Installing 4000						|   0.77
+    ok 16 - Installing 4020						|   0.05
+    ok 17 - Installing 4350						|   0.07
+    ok 18 - Installing 4050						|   0.15
+    ok 19 - Installing 4550						|   0.00
+    ok 20 - Installing 4600						|   0.05
+    ok 21 - Installing 4650						|   0.02
+    ok 22 - Installing 4700						|   0.02
+    ok 23 - Installing 4750						|   0.02
+    ok 24 - Installing 4500						|   0.13
+    ok 25 - Installing 4300						|   0.02
+    ok 26 - Installing 4100						|   0.00
+    ok 27 - Installing 4320						|   0.05
+    ok 28 - Resetting Internal Authentication				|   0.00
+    ok 29 - Installing Dictionary View Metadata 			|   0.00
+    ok 30 - Installing Advisor Metadata 				|   0.00
+    ok 31 - Updating App Owner/Version					|   0.00
+    ok 32 - Updating Plug-in Settings of Applications			|   0.00
+    ok 33 - Copying Instance Settings					|   0.00
+ok 2 - 33 actions passed, 0 actions failed				|   1.60
+
+timing for: Copying Instance Settings
+Elapsed:    0.00
+
+
+timing for: Phase 2 (Upgrade)
+Elapsed:    1.60
+
+Phase 3 (Switch)
+
+timing for: Enabling Phase 3
+Elapsed:    0.00
+
+#
+# Updating DBA_REGISTRY
+#
+...Create validate procedure in SYS schema and start registration
+...validate_apex
+No errors.
+
+timing for: Updating DBA_REGISTRY
+Elapsed:    0.00
+
+#
+# Computing Pub Syn Dependents
+#
+...reset_state_and_show_invalid.sql
+
+timing for: Computing Pub Syn Dependents
+Elapsed:    0.02
+
+#
+# Upgrade Hot Metadata and Switch Schemas
+#
+
+timing for: Upgrade Hot Metadata and Switch Schemas
+Elapsed:    0.05
+
+#
+# Installing FLOWS_FILES Objects
+#
+...create flows_files
+...trigger wwv_biu_flow_file_objects
+No errors.
+
+timing for: Installing FLOWS_FILES Objects
+Elapsed:    0.00
+
+#
+# Installing APEX$SESSION Context
+#
+
+timing for: Installing APEX$SESSION Context
+Elapsed:    0.00
+
+#
+# Recompiling APEX_260200
+#
+...reset_state_and_show_invalid.sql
+
+timing for: Recompiling APEX_260200
+Elapsed:    0.00
+
+#
+# Installing APEX REST Config
+#
+...gen_adm_pwd.sql
+...null1.sql
+
+timing for: Installing APEX REST Config
+Elapsed:    0.02
+
+#
+# Set Loaded/Upgraded in Registry
+#
+
+timing for: Set Loaded/Upgraded in Registry
+Elapsed:    0.00
+
+#
+# Removing Unused SYS Objects and Public Privs
+#
+
+timing for: Removing Unused SYS Objects and Public Privs
+Elapsed:    0.00
+
+#
+# Validating Installation
+#
+...(17:19:11) Starting validate_apex for APEX_260200
+...(17:19:11) Checking missing privileges for APEX_260200
+...(17:19:11) Checking missing privileges for APEX_GRANTS_FOR_NEW_USERS_ROLE
+...(17:19:11) Re-generating APEX_260200.wwv_flow_db_version
+... wwv_flow_db_version is up to date
+...(17:19:11) Checking for sys.wwv_flow_cu_constraints
+...(17:19:11) Checking for the existence of APEX public synonyms
+...(17:19:11) Checking invalid public synonyms
+...(17:19:11) Key object existence check
+...(17:19:11) Post-ORDS updates
+...(17:19:11) calling wwv_util_apex_260200.post_ords_upgrade
+...(17:19:11) Setting DBMS Registry for APEX to valid
+...(17:19:11) Exiting validate_apex
+JOB_QUEUE_PROCESSES: 10
+
+timing for: Validating Installation
+Elapsed:    0.00
+
+#
+# Actions in Phase 3:
+#
+    ok 1 - BEGIN							|   0.00
+    ok 2 - Updating DBA_REGISTRY					|   0.00
+    ok 3 - Computing Pub Syn Dependents 				|   0.02
+    ok 4 - Upgrade Hot Metadata and Switch Schemas			|   0.00
+    ok 5 - Removing Jobs						|   0.00
+    ok 6 - Creating Public Synonyms					|   0.00
+    ok 7 - Granting Public Synonyms					|   0.05
+    ok 8 - Granting to FLOWS_FILES					|   0.00
+    ok 9 - Creating FLOWS_FILES grants and synonyms			|   0.00
+    ok 10 - Syncing ORDS Gateway Allow List				|   0.00
+    ok 11 - Creating Jobs						|   0.00
+    ok 12 - Creating Dev Jobs						|   0.00
+    ok 13 - Installing FLOWS_FILES Objects				|   0.00
+    ok 14 - Installing APEX$SESSION Context				|   0.00
+    ok 15 - Recompiling APEX_260200					|   0.00
+    ok 16 - Installing APEX REST Config 				|   0.02
+    ok 17 - Set Loaded/Upgraded in Registry				|   0.00
+    ok 18 - Setting Patch Status: APPLIED				|   0.00
+    ok 19 - Removing Unused SYS Objects and Public Privs		|   0.00
+    ok 20 - Validating Installation					|   0.00
+ok 3 - 20 actions passed, 0 actions failed				|   0.08
+
+
+
+Thank you for installing Oracle APEX 26.2.0
+
+Oracle APEX is installed in the APEX_260200 schema.
+
+The structure of the link to the Oracle APEX Administration Services is as follows:
+http://host:port/ords/apex_admin
+
+The structure of the link to the Oracle APEX development environment is as follows:
+http://host:port/ords/apex
+
+
+timing for: Phase 3 (Switch)
+Elapsed:    0.08
+
+
+timing for: Complete Installation
+Elapsed:    3.02
+

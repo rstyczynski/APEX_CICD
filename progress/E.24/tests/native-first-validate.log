@@ -1,0 +1,7 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+apex validate -input src/database/e24_owner/apex_apps/e24-qualify
+
+Output:
+Validation successful.
+

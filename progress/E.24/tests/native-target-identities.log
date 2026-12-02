@@ -1,0 +1,60 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set sqlformat json
+select application_id,application_name,alias,owner,workspace from apex_applications where application_id=812103;
+select page_id,page_name,page_alias from apex_application_pages where application_id=812103 order by page_id;
+select page_id,item_id,item_name,display_as,region from apex_application_page_items where application_id=812103 order by page_id,item_name;
+select page_id,process_id,process_name,process_point,process_type from apex_application_page_proc where application_id=812103 order by page_id,process_name;
+select file_name,dbms_lob.getlength(file_content) bytes,rawtohex(dbms_crypto.hash(file_content,4)) sha256 from apex_application_static_files where application_id=812103 order by file_name;
+select name,display_name,plugin_type from apex_appl_plugins where application_id=812103 order by name;
+
+Output:
+{"results":[{"columns":[{"name":"APPLICATION_ID","type":"NUMBER"},{"name":"APPLICATION_NAME","type":"VARCHAR2"},{"name":"ALIAS","type":"VARCHAR2"},{"name":"OWNER","type":"VARCHAR2"},{"name":"WORKSPACE","type":"VARCHAR2"}],"items":
+[
+{"application_id":812103,"application_name":"E6 Secure Greeting Laboratory","alias":"E24-QUALIFY","owner":"E24_TARGET","workspace":"E24_TARGET_APP"}
+]}]}
+{"results":[{"columns":[{"name":"PAGE_ID","type":"NUMBER"},{"name":"PAGE_NAME","type":"VARCHAR2"},{"name":"PAGE_ALIAS","type":"VARCHAR2"}],"items":
+[
+{"page_id":0,"page_name":"Global Page"}
+,{"page_id":1,"page_name":"Secure greetings","page_alias":"HOME"}
+,{"page_id":9999,"page_name":"Login Page","page_alias":"LOGIN"}
+]}]}
+{"results":[{"columns":[{"name":"PAGE_ID","type":"NUMBER"},{"name":"ITEM_ID","type":"NUMBER"},{"name":"ITEM_NAME","type":"VARCHAR2"},{"name":"DISPLAY_AS","type":"VARCHAR2"},{"name":"REGION","type":"VARCHAR2"}],"items":
+[
+{"page_id":1,"item_id":2207808975113423,"item_name":"P1_COUNTRY","display_as":"Text Field","region":"Country-scoped greeting request"}
+,{"page_id":1,"item_id":2207969932113425,"item_name":"P1_REQUEST_KEY","display_as":"Text Field","region":"Country-scoped greeting request"}
+,{"page_id":1,"item_id":2208082891113425,"item_name":"P1_TEXT","display_as":"Text Field","region":"Country-scoped greeting request"}
+,{"page_id":9999,"item_id":2208547215113428,"item_name":"P9999_PASSWORD","display_as":"Password","region":"E6 Secure Greeting Laboratory"}
+,{"page_id":9999,"item_id":2208624044113428,"item_name":"P9999_REMEMBER","display_as":"Checkbox","region":"E6 Secure Greeting Laboratory"}
+,{"page_id":9999,"item_id":2208759897113429,"item_name":"P9999_USERNAME","display_as":"Text Field","region":"E6 Secure Greeting Laboratory"}
+]}]}
+6 rows selected. 
+
+{"results":[{"columns":[{"name":"PAGE_ID","type":"NUMBER"},{"name":"PROCESS_ID","type":"NUMBER"},{"name":"PROCESS_NAME","type":"VARCHAR2"},{"name":"PROCESS_POINT","type":"VARCHAR2"},{"name":"PROCESS_TYPE","type":"VARCHAR2"}],"items":
+[
+{"page_id":1,"process_id":2208213501113426,"process_name":"Submit country greeting","process_point":"On Submit - After Computations and Validations","process_type":"PL\/SQL anonymous block"}
+,{"page_id":9999,"process_id":2208973090113429,"process_name":"Clear Page(s) Cache","process_point":"On Submit - After Computations and Validations","process_type":"Clear Cache for all Items on Pages (PageID,PageID,PageID)"}
+,{"page_id":9999,"process_id":2209086835113429,"process_name":"Get Username Cookie","process_point":"On Load - Before Header","process_type":"PL\/SQL anonymous block"}
+,{"page_id":9999,"process_id":2209191751113429,"process_name":"Login","process_point":"On Submit - After Computations and Validations","process_type":"Invoke API"}
+,{"page_id":9999,"process_id":2209524681113429,"process_name":"Set Username Cookie","process_point":"On Submit - After Computations and Validations","process_type":"Invoke API"}
+]}]}
+{"results":[{"columns":[{"name":"FILE_NAME","type":"VARCHAR2"},{"name":"BYTES","type":"NUMBER"},{"name":"SHA256","type":"VARCHAR2"}],"items":
+[
+{"file_name":"icons\/app-icon-144-rounded.png","bytes":2948,"sha256":"02FD325460FDC4ECCAF62BF2796F053CA5CDD577FCE375A05FD710968945FBE6"}
+,{"file_name":"icons\/app-icon-192.png","bytes":3874,"sha256":"05C81685EBC612305AB2622A83FADFA2F63BC5876895C300BF40D1C784FE4A02"}
+,{"file_name":"icons\/app-icon-256-rounded.png","bytes":6307,"sha256":"9D456E72F509BFA9F8146288108857724D28FBE985B82B5F64BBBC4BD6233DA3"}
+,{"file_name":"icons\/app-icon-32.png","bytes":516,"sha256":"A8B77E4F8523E2569BBC3DB9A526D0179CD2FA91A7AD7D6112E18DF182499FC8"}
+,{"file_name":"icons\/app-icon-512.png","bytes":14410,"sha256":"0199F802784A509EE2FF8A2200B671248B56504BC0578E9F574B153E1EF72F86"}
+]}]}
+{"results":[{"columns":[{"name":"NAME","type":"VARCHAR2"},{"name":"DISPLAY_NAME","type":"VARCHAR2"},{"name":"PLUGIN_TYPE","type":"VARCHAR2"}],"items":
+[
+{"name":"THEME$AVATAR","display_name":"Avatar","plugin_type":"Template Component"}
+,{"name":"THEME$BADGE","display_name":"Badge","plugin_type":"Template Component"}
+,{"name":"THEME$BUTTON","display_name":"Button","plugin_type":"Template Component"}
+,{"name":"THEME$COMMENTS","display_name":"Comments","plugin_type":"Template Component"}
+,{"name":"THEME$CONTENT_ROW","display_name":"Content Row","plugin_type":"Template Component"}
+,{"name":"THEME$MEDIA_LIST","display_name":"Media List","plugin_type":"Template Component"}
+,{"name":"THEME$TIMELINE","display_name":"Timeline","plugin_type":"Template Component"}
+]}]}
+7 rows selected. 
+

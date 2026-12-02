@@ -1,0 +1,16 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project init -name e24target -schemas E24_TARGET
+project config set -name apex.apexlang -value true
+Output:
+
+------------------------
+PROJECT DETAILS
+------------------------
+Project name:    e24target 
+Schema(s):       E24_TARGET 
+Directory:       /Users/rstyczynski/projects/APEX_CICD/.local-apex/e24-target-capture 
+Connection name:  
+Project root:     e24-target-capture
+Your project has been successfully created
+Process completed successfully

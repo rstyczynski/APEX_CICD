@@ -1,0 +1,19 @@
+whenever sqlerror exit failure
+alter session set container=E24PDB;
+alter user UT3 account lock;
+drop user E24_ORDS_INSTALL;
+grant execute on sys.dbms_crypto to E24_OWNER;
+exit
+
+
+Session altered.
+
+
+User altered.
+
+
+User dropped.
+
+
+Grant succeeded.
+

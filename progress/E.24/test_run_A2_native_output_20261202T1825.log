@@ -1,0 +1,17 @@
+RUN unit:test_apexlang.sh:test_apexlang_output_contracts
+✔ tool requires log and matching native metadata (2.151708ms)
+✔ output rejects error signatures and empty/missing files (3.171458ms)
+✔ provenance explicit checks reject substitutions and malformed evidence (2.0315ms)
+✔ candidate binds open PR and valid source identities (1.744375ms)
+✔ trusted review binds exact sole candidate file and decision (2.935958ms)
+✔ APEXlang native refusals cannot look like successful partial export (1.149708ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.170041
+PASS test_apexlang_output_contracts
+Tests: 1; failed: 0

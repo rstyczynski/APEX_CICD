@@ -1,0 +1,19 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set pagesize 100 linesize 180
+select synonym_name,table_owner,table_name from all_synonyms where synonym_name in ('APEX_APPLICATION_INSTALL','APEX_APPLICATION_ADMIN','APEX_INSTANCE_ADMIN') and owner='PUBLIC';
+select owner,object_name,procedure_name from all_procedures where object_name in (select table_name from all_synonyms where synonym_name in ('APEX_APPLICATION_INSTALL','APEX_APPLICATION_ADMIN','APEX_INSTANCE_ADMIN') and owner='PUBLIC') and procedure_name like '%REMOVE%';
+
+Output:
+
+SYNONYM_NAME                TABLE_OWNER    TABLE_NAME                        
+___________________________ ______________ _________________________________ 
+APEX_INSTANCE_ADMIN         APEX_260200    WWV_FLOW_INSTANCE_ADMIN           
+APEX_APPLICATION_INSTALL    APEX_260200    WWV_FLOW_APPLICATION_INSTALL      
+APEX_APPLICATION_ADMIN      APEX_260200    WWV_FLOW_APPLICATION_ADMIN_API    
+
+
+OWNER          OBJECT_NAME                     PROCEDURE_NAME        
+______________ _______________________________ _____________________ 
+APEX_260200    WWV_FLOW_APPLICATION_INSTALL    REMOVE_APPLICATION    
+
