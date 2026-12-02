@@ -21,3 +21,7 @@ PBI-099, PBI-100, PBI-102 and PBI-103 are Done against their individual accepted
 ## Final audit
 
 [Scoped final audit](tests/final-audit.json) passes source/native remote refs, exact gate log hashes, assigned-only lifecycle states, actual media/archive/traceability/privacy and native technology responsibilities. [Manager report](sprint_E.25_completion_report.md) records all phases, outcomes, commits and separate product limits. Root origin publication follows this closure commit and is attested by the finalization receipt.
+
+## Origin publication
+
+Closure commit 09733be7 is pushed to origin/main in APEX_CICD; a read-only remote-head query equals the local full SHA. [Publication receipt](tests/publication.json) records the observed match and exact source/native branches/tag in the sprint repository. This receipt and the final accessible conversation refresh form the final local/archive supplement; its remote/local equality is checked after push. Later messages, including this supplement result and the final response, can only enter a subsequent continuation snapshot. Accessible history is preserved with exact range/limits; no complete-export claim.

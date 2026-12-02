@@ -1,6 +1,6 @@
 {
-  "snapshots": 5,
-  "readableMessagesAcrossSnapshots": 80,
+  "snapshots": 6,
+  "readableMessagesAcrossSnapshots": 114,
   "actualMessageTextMatchesEscapedHtml": true,
   "markdownRoleCountsMatch": true,
   "method": "Native thread/read and persisted actual message/tool records; coverage limits retained"

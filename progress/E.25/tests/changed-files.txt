@@ -42,6 +42,22 @@ progress/E.25/chat/20261202T213553629002Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-t
 progress/E.25/chat/20261202T213553629002Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html
 progress/E.25/chat/20261202T213553629002Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.jsonl
 progress/E.25/chat/20261202T213553629002Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.md
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api-tools.html
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api-tools.md
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api.json
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-tools.html
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-tools.md
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.jsonl
+progress/E.25/chat/20261202T214819396963Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.md
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api-tools.html
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api-tools.md
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-api.json
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-tools.html
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc-tools.md
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.html
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.jsonl
+progress/E.25/chat/20261202T215003728164Z_01a2388d-a847-7d53-ad7f-52904cbc35dc.md
 progress/E.25/chat/export-method.md
 progress/E.25/chat/index.html
 progress/E.25/chat/index.md
@@ -113,6 +129,7 @@ progress/E.25/test_run_design_red.log
 progress/E.25/tests/archive-readable-check.json
 progress/E.25/tests/browser-assertions.sql
 progress/E.25/tests/builder-user-provision.log
+progress/E.25/tests/changed-files.txt
 progress/E.25/tests/cleanup-development-check-sandbox-refused.log
 progress/E.25/tests/cleanup-development-check.log
 progress/E.25/tests/cleanup-failure-merge-refused.log
@@ -127,7 +144,11 @@ progress/E.25/tests/deck-validation-5.json
 progress/E.25/tests/deck-validation-6.json
 progress/E.25/tests/executions.json
 progress/E.25/tests/existing-contracts-development.log
+progress/E.25/tests/final-audit.json
+progress/E.25/tests/final-slide-review.json
 progress/E.25/tests/gallery-verification.md
+progress/E.25/tests/handover-final-recheck.log
+progress/E.25/tests/handover-publication-recheck.log
 progress/E.25/tests/handover-qa.json
 progress/E.25/tests/historical-sources.json
 progress/E.25/tests/hosted-automatic-pr-jobs.json
@@ -266,6 +287,7 @@ progress/E.25/tests/pr-before-merge.json
 progress/E.25/tests/pr-merged.json
 progress/E.25/tests/presentation-structure.json
 progress/E.25/tests/privacy-audit.json
+progress/E.25/tests/publication.json
 progress/E.25/tests/quality-gates.json
 progress/E.25/tests/render-review-revision5.json
 progress/E.25/tests/replay-capture-init.log
@@ -289,6 +311,8 @@ progress/E.25/tests/walkthrough-rehearsal.log
 progress/E.25/user_manual.md
 progress/backlog/PBI-099/sprint_E.25_analysis.md
 progress/backlog/PBI-099/sprint_E.25_bugs.md
+progress/backlog/PBI-099/sprint_E.25_closure.md
+progress/backlog/PBI-099/sprint_E.25_completion_report.md
 progress/backlog/PBI-099/sprint_E.25_contract.md
 progress/backlog/PBI-099/sprint_E.25_design.md
 progress/backlog/PBI-099/sprint_E.25_documentation.md
@@ -301,6 +325,8 @@ progress/backlog/PBI-099/sprint_E.25_setup.md
 progress/backlog/PBI-099/sprint_E.25_tests.md
 progress/backlog/PBI-100/sprint_E.25_analysis.md
 progress/backlog/PBI-100/sprint_E.25_bugs.md
+progress/backlog/PBI-100/sprint_E.25_closure.md
+progress/backlog/PBI-100/sprint_E.25_completion_report.md
 progress/backlog/PBI-100/sprint_E.25_contract.md
 progress/backlog/PBI-100/sprint_E.25_design.md
 progress/backlog/PBI-100/sprint_E.25_documentation.md
@@ -313,6 +339,8 @@ progress/backlog/PBI-100/sprint_E.25_setup.md
 progress/backlog/PBI-100/sprint_E.25_tests.md
 progress/backlog/PBI-102/sprint_E.25_analysis.md
 progress/backlog/PBI-102/sprint_E.25_bugs.md
+progress/backlog/PBI-102/sprint_E.25_closure.md
+progress/backlog/PBI-102/sprint_E.25_completion_report.md
 progress/backlog/PBI-102/sprint_E.25_contract.md
 progress/backlog/PBI-102/sprint_E.25_design.md
 progress/backlog/PBI-102/sprint_E.25_documentation.md
@@ -325,6 +353,8 @@ progress/backlog/PBI-102/sprint_E.25_setup.md
 progress/backlog/PBI-102/sprint_E.25_tests.md
 progress/backlog/PBI-103/sprint_E.25_analysis.md
 progress/backlog/PBI-103/sprint_E.25_bugs.md
+progress/backlog/PBI-103/sprint_E.25_closure.md
+progress/backlog/PBI-103/sprint_E.25_completion_report.md
 progress/backlog/PBI-103/sprint_E.25_contract.md
 progress/backlog/PBI-103/sprint_E.25_design.md
 progress/backlog/PBI-103/sprint_E.25_documentation.md

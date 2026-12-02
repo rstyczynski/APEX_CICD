@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-02T21:48:53.912053+00:00",
+  "auditedAt": "2026-12-02T21:50:28.581693+00:00",
   "mandatoryRequirements": "R99/R100 allowed native-limitation branch; R102 actual bounded fresh replay; R103 qualified comparison; BUG1 actual status failure/success; G1 complete exact ordered gates; H1-4 materials/archive/audit/closure",
   "allRequiredChecksPassed": true,
   "orderedLogHashesMatch": true,

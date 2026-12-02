@@ -37,3 +37,5 @@ B3: PASS, 1 shell function(s), zero failed. [Actual log](test_run_B3_integration
 [Exact coverage union](tests/coverage-union.json), [complete log paths](tests/log-index.md), [walkthrough rehearsal](tests/walkthrough-rehearsal.log), [privacy scan](tests/privacy-audit.json) and [relative links](tests/local-links.json) retain supporting checks. The final doc-only reconciliation repeats the affected handover consumer; unchanged Oracle/algorithm gates are not duplicated.
 
 [Final document/status/cost handover recheck](tests/handover-final-recheck.log), [final 26-slide visual receipt](tests/final-slide-review.json), [current package/layout/import](tests/deck-validation-6.json) and [notes/native layout structure](tests/presentation-structure.json) pass after canonical closure reflection. No app, controller, policy or native artifact changes invalidate earlier complete gates.
+
+[Publication/archive handover recheck](tests/handover-publication-recheck.log) passes after the sixth supported snapshot and [observed origin closure publication](tests/publication.json). Full exact native/algorithm gates remain unchanged and passing.

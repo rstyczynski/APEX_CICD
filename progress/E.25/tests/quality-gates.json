@@ -57,5 +57,11 @@
     "sha256": "c1b887af1ef3332445becac0ddff8a1758f2e7fccbe9911bbfcab5b2fc6815c8",
     "exitStatus": 0,
     "reason": "Final closure statuses, cost slide, native closing bullets, unchanged canonical26-slide journey; no app/controller/source change"
+  },
+  "publicationDocumentRecheck": {
+    "log": "progress/E.25/tests/handover-publication-recheck.log",
+    "sha256": "c1b887af1ef3332445becac0ddff8a1758f2e7fccbe9911bbfcab5b2fc6815c8",
+    "exitStatus": 0,
+    "scope": "New archive snapshot/index and observed-publication links only; native/source/controller unchanged"
   }
 }

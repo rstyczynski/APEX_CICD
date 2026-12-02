@@ -22,7 +22,7 @@ H2 — User gallery instructions: offline relative assets/links, grouped executi
 
 H3 — User archive instructions: timestamp/thread snapshots, paired readable actual conversation and separate tools, structured source, coverage/index/limits/redactions, refresh before handover/final and after any --continue. Initial fallback and supported API snapshots exist in [archive](chat/index.md); successive native snapshots and pre-handover refresh retained; [readable integrity](tests/archive-readable-check.json) and actual browser navigation pass. Completeness is not claimed.
 
-H4 — User plus P8/P9: implementation/docs/demo, manual, matching Markdown/PPTX handover, rendered slide inspection, audit/reconciliation, local commits, recorded truthful closure and final origin push. Review/gates and [recorded closure](sprint_E.25_closure.md) verified; finalization verifies origin publication in the handover.
+H4 — User plus P8/P9: implementation/docs/demo, manual, matching Markdown/PPTX handover, rendered slide inspection, audit/reconciliation, local commits, recorded truthful closure and final origin push. Verified: review/gates, [recorded closure](sprint_E.25_closure.md), local commits and [observed origin publication](tests/publication.json).
 
 ## Implementation choices
 
