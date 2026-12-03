@@ -19,3 +19,7 @@ The review deck explains the intended actor journey, commands, observed failure,
 ## Continuation artifact review
 
 The Product Owner retained the exact criterion. All sixteen final slides were rendered and individually inspected; reframed diagnostic slides and the changed ending were reinspected. The actual final PPTX opened in PowerPoint, with readable diagnostic and closing slides and retained notes/sources. Five actual viewport/slide-content captures are indexed. Chrome exercised gallery thumbnail/Next/Previous/full-resolution navigation and readable archive conversation/tool navigation. Local-link, markup-escaping, actual message preservation, PPTX receipt/notes and source-cleanliness checks pass. These checks do not accept the missing combined application journey. Final publication is recorded separately after Git confirms it.
+
+## Verified publication
+
+Activation/design commit 7c7c9e9d and investigation/evidence commit 66e81d40 are local durable checkpoints. Origin/main was verified equal to full commit 66e81d40445e76ad0e9289393786d0f8ca31db67 after the authorized push. [Publication receipt](tests/publication.json) records the exact observed hash and time. The five dedicated sprint-repository branches match [source state](source-state.json). A final accessible-history/receipt supplement follows this observed publication and does not change application source or the unresolved criterion. PLAN remains Progress and no closure is recorded.

@@ -1,0 +1,10 @@
+{
+  "verifiedAtUTC": "2026-12-03T08:54:52.318197+00:00",
+  "progressOrigin": "https://github.com/rstyczynski/APEX_CICD.git",
+  "publishedMain": "66e81d40445e76ad0e9289393786d0f8ca31db67",
+  "remoteMain": "66e81d40445e76ad0e9289393786d0f8ca31db67",
+  "matches": true,
+  "sprintRepository": "https://github.com/rstyczynski/APEX_CICD_E.26",
+  "lifecycle": "Progress, PBI-104 unmet, closure not recorded",
+  "scope": "Verified investigation publication. A later archive/receipt supplement is committed and pushed separately; no self-referential final hash is invented."
+}
