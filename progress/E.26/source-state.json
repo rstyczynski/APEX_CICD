@@ -15,5 +15,9 @@
   },
   "acceptedCombinedRelease": false,
   "targetMutations": false,
-  "generatedPayloadEdits": false
+  "generatedPayloadEdits": false,
+  "diagnosticBranches": {
+    "e26-sql-format": "27f4c6ebb5a3999df38038274d294f353e4dc384"
+  },
+  "diagnosticBranchBoundary": "Failed native SQL output-mode attempt only; original five frozen branches unchanged. Working checkout returned clean to e26-combined."
 }

@@ -22,14 +22,26 @@ Requirements R1/R2/R6. [Exact execution record](../tests/combined-classic-verify
 
 Requirements R1/R2/R6. [Exact execution record](../tests/restage-apexlang.log). Captured during actual log inspection after execution or actual native presentation review, as described above.
 
-## 4. Native PowerPoint diagnostic-slide review
+## 4. Native PowerPoint diagnostic-slide review (revision2)
 
-[04-powerpoint-slide-9.png](04-powerpoint-slide-9.png) — The actual final deck opens in PowerPoint. Slide 9 retains a readable native-error detail and honest unresolved-result caption.
+[04-powerpoint-slide-9.png](04-powerpoint-slide-9.png) — The then-current 16-slide revision2 opens in PowerPoint. Slide 9 retains a readable native-error detail and honest unresolved-result caption.
 
 Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
 
-## 5. Native PowerPoint closing-slide review
+## 5. Native PowerPoint closing-slide review (revision2)
 
-[05-powerpoint-slide-16.png](05-powerpoint-slide-16.png) — The final slide records the Product Owner decision to retain the exact criterion and states that the tested composition remains unaccepted.
+[05-powerpoint-slide-16.png](05-powerpoint-slide-16.png) — Revision2 closing slide16 records the Product Owner decision to retain the exact criterion and states that the tested composition remains unaccepted.
+
+Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
+
+## 6. Revised native PowerPoint recovery-slide review
+
+[06-powerpoint-slide-13-revision-3.png](06-powerpoint-slide-13-revision-3.png) — Revision3 has18 slides. Slide13 records the additional SQL output-mode experiments and their failed outcomes.
+
+Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
+
+## 7. Revised native PowerPoint closing-slide review
+
+[07-powerpoint-slide-18-revision-3.png](07-powerpoint-slide-18-revision-3.png) — Revision3 closing slide18 retains the exact criterion and unresolved acceptance boundary.
 
 Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.

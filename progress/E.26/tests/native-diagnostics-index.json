@@ -56,5 +56,31 @@
       "observedNativeErrorCount": 1
     }
   ],
-  "acceptance": "PBI-104 unmet; native success branch fails and explicit documentation alternative unestablished. Counts are diagnostic observations, not a passing acceptance suite."
+  "acceptance": "PBI-104 unmet; native success branch fails and explicit documentation alternative unestablished. Counts are diagnostic observations, not a passing acceptance suite.",
+  "sqlFormatDiagnostics": [
+    {
+      "log": "sql-format-apexlang.log",
+      "sha256": "19542bb6a3d004a2e882e1ccb58b7f78d9319b6e14859dc0c773f0a5262221de",
+      "observedNativeErrorCount": 3,
+      "accepted": false
+    },
+    {
+      "log": "sql-format-regenerate.log",
+      "sha256": "f1ab87a5c445c4e89802810b973eb06d9804d6c98e810715e13ca99e8abfce42",
+      "observedNativeErrorCount": 1,
+      "accepted": false
+    },
+    {
+      "log": "sql-format-install-only-recovery.log",
+      "sha256": "8226fb0517a1a47a3e1c0a00de18a3928819fc098c93252166f837f189a2819c",
+      "observedNativeErrorCount": 2,
+      "accepted": false
+    },
+    {
+      "log": "sql-format-classic.log",
+      "sha256": "d16d078b17772a80f258a33bb8728131551f548bc03c72485d146b3ea8a19e93",
+      "observedNativeErrorCount": 2,
+      "accepted": false
+    }
+  ]
 }

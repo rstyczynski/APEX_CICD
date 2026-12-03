@@ -26,11 +26,11 @@ for p in (R/'chat').glob('*.html'):
 for p in (R/'screenshots').glob('*.png'):
  assert p.stat().st_size>1000
 for p in Path('progress/backlog/PBI-104').glob('*.md'):assert p.is_symlink() and p.exists()
-ppt=R/'sprint_E.26_increment_demo.pptx';receipt=json.loads((R/'tests/deck-validation-2.json').read_text())
+ppt=R/'sprint_E.26_increment_demo.pptx';receipt=json.loads((R/'tests/deck-validation-3.json').read_text())
 assert hashlib.sha256(ppt.read_bytes()).hexdigest()==receipt['finalSha256']
 with zipfile.ZipFile(ppt) as z:
- assert len([n for n in z.namelist() if re.fullmatch('ppt/slides/slide[0-9]+.xml',n)])==16
- assert len([n for n in z.namelist() if re.fullmatch('ppt/notesSlides/notesSlide[0-9]+.xml',n)])==16
+ assert len([n for n in z.namelist() if re.fullmatch('ppt/slides/slide[0-9]+.xml',n)])==18
+ assert len([n for n in z.namelist() if re.fullmatch('ppt/notesSlides/notesSlide[0-9]+.xml',n)])==18
 assert not subprocess.check_output(['git','-C','sprint-work/E.26','status','--porcelain'],text=True).strip()
 plan=Path('PLAN.md').read_text();assert len(re.findall(r'^Status: Progress$',plan,re.M))==1
 assert 'Status: Progress' in plan.split('## Sprint E.26',1)[1]

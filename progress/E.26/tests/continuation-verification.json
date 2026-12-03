@@ -1,0 +1,10 @@
+{
+  "verifiedAtUTC": "2026-12-03T09:07:05.391964+00:00",
+  "nativeLogHashesChecked": 15,
+  "originalBranchesPreserved": true,
+  "diagnosticBranchPublished": {
+    "e26-sql-format": "27f4c6ebb5a3999df38038274d294f353e4dc384"
+  },
+  "sourceCheckoutClean": true,
+  "acceptance": "Unmet; artifact and source-preservation checks only"
+}

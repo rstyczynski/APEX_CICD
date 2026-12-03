@@ -39,3 +39,13 @@ AGENTS native responsibility rule and [P1.4](../../RUPStrikesBack.patch/RUP_patc
 ## Continuation decision — 2026-12-03
 
 After the interrupted attempt, the Product Owner explicitly directed: “Retain the exact criterion”. The earlier scope question is resolved. No alternative representation, custom staging or reduced acceptance is authorized. The native mismatch remains unresolved. The supported history snapshot immediately after continuation preserves both attempts within its stated accessible coverage.
+
+## Additional native SQL output-mode experiment
+
+The continuation tested the native `stage.generatedFormat=sql` alternative while retaining the exact criterion. [Oracle-shipped setting descriptions](tests/bundled-setting-descriptions.json) expose SQL/Liquibase output formats and the global APEXlang source-of-truth mode. These descriptions do not promise mixed staging or explicitly declare it impossible.
+
+The [initial SQL-format attempt](tests/sql-format-apexlang.log) refuses the old XML install entry and reports three verification errors. Its native error instructs removal of install.sql or the distribution before restaging. Both recovery options were actually tried with preserved originals and no payload-content edits. [Whole-distribution regeneration](tests/sql-format-regenerate.log) reports one scaffold error, but also omits the independently staged Classic payload entirely. [Install-only regeneration](tests/sql-format-install-only-recovery.log) preserves the original stages but reports two errors, including the same mixed missing-path error. [Classic mode](tests/sql-format-classic.log) likewise reports two errors, including missing e24-qualify.sql. The missing SQL APEX changelog is an additional observed error.
+
+[Recovery actions](tests/sql-format-native-recovery.json) and [distribution inventories](tests/sql-format-distribution-inventory.json) establish exactly what moved/generated and that source definitions stayed unchanged. The missing-next scaffold on whole regeneration is recoverable in principle and is not asserted as the external blocker. Restoring scaffold alone cannot restore the independently staged contribution that native regeneration omitted. No release/package/deploy follows these failed candidates.
+
+The failed output is committed separately on diagnostic branch e26-sql-format in the sprint repository. The working checkout is clean on the original e26-combined branch. The [diagnostic index](tests/native-diagnostics-index.json) separately records these four new runs and hashes, preserving the original eleven observations. R1/R2 remain unmet and R7 remains unproven.

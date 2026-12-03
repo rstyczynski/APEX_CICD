@@ -91,6 +91,42 @@
     {
       "sha256": "99ceabe9c8c84df67d7ea075c4d6aa9aa83d500e36db9a84e804a5561f019dd6",
       "pixelIdentity": "(1280, 720)ccc4a3be59780ce14d6257870e3c43a10b0390c2dd5781536a1def9e178578a0"
+    },
+    {
+      "sha256": "9600d68e9f127ffcaa892549758ae371b227d7cb7678883d2475555580cb5d78",
+      "pixelIdentity": "(1280, 720)c2de8a4a0b8ba5414224de8a1c036791a4b021f55085da1c066d2d2494f98182"
+    },
+    {
+      "sha256": "14868088408e224cd6e934a8b3831171192b44ac468bc660351e48943a70e737",
+      "pixelIdentity": "(1280, 720)f3c068baf5d140a08bc6bb121055c03dccfb0546596bfde83552adb971e8a72e"
+    },
+    {
+      "sha256": "ab4727c179f3c381cc34a15f6ed76f7c3b8696e61a7f098b15a6605d154638cb",
+      "pixelIdentity": "(1280, 720)c51816e9dae269b233878a2fd7169e2e85e83328bd8a3a12386d67d2e10e540b"
+    },
+    {
+      "sha256": "938ab025207621ba3987c6236493f9edb21bc790ce7352f9473eec73569b5a45",
+      "pixelIdentity": "(1280, 720)f3f9c7e9b31c8e77517f82e89304c72d41b4a51844f808cb581fa7f9fa93cabf"
+    },
+    {
+      "sha256": "aa6c748cedea3143948157b6ec75fa399a74f240e2e83a6542b9402e05f9f0d3",
+      "pixelIdentity": "(1280, 720)17f59a319ed4deac0ba152288dfe509ad38a03ce67699448fbaddfddf7e20500"
+    },
+    {
+      "sha256": "b1c08b7314fc7357e36e0a24d71eb2511c02f63ef0d61555130048b15a6d5b2f",
+      "pixelIdentity": "(1280, 720)acfc30fcc3db29bd766f14458d5a676a63ab2fe5dc0bfd3ac8541f4af562f639"
+    },
+    {
+      "sha256": "a3a258547a39f20c7cd05a9a498de3c140870d31edafcf8b6f758b5074aa048f",
+      "pixelIdentity": "(1280, 720)2eb39af6aedd8770be05d3ae60631a43ff62ceb54a5d135759d79f0a5d186455"
+    },
+    {
+      "sha256": "23c1fe677168b5b216620a1fea09b57db6c545e5b6814f32c30fe44d26723ab1",
+      "pixelIdentity": "(2188, 1230)3f31b082d215ff1e91a3af6985696192064fe22523bd6d0ac19d20b3f37e7f35"
+    },
+    {
+      "sha256": "a58a0493e47869bf4e4c717b4a467d6655e94066854b6a3e130bc82a138be11e",
+      "pixelIdentity": "(2188, 1230)ceb286beff39c881fa9af1c953ae7950e60d4b9da2329b13af2f1c2d1b523680"
     }
   ],
   "scope": "Only individually reviewed nonsecret E.26 images may be copied into archive tool assets; other returned images remain explicitly omitted/redacted."

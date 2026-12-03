@@ -1,0 +1,9 @@
+{
+  "nativeInstruction": "Stage error says remove install.sql or dist and run stage again.",
+  "action": "Moved only the owned generated dist to disposable evidence scratch; no generated payload file patched.",
+  "preservedDistribution": ".local-apex/e26-sql-original-dist-20261203T085835Z",
+  "sourceRepository": "sprint-work/E.26",
+  "accepted": false,
+  "secondRecovery": "Preserved full regenerated dist, restored pristine original native dist, moved only original install.sql aside as the original native error explicitly permits. No generated payload content edited.",
+  "preservedSQLAttempt": ".local-apex/e26-sql-regenerated-dist-20261203T085920Z"
+}

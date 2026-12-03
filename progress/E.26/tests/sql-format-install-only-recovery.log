@@ -1,0 +1,84 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project stage -verbose
+project verify -verbose
+
+Output:
+The current connection E24_TARGET will be used for all operations
+
+Starting execution of stage command using the current branch
+
+Stage is Comparing:
+Old Branch	refs/heads/main
+New Branch	refs/heads/e26-sql-format
+
+Created file:  dist/releases/main.changelog.sql
+Created file:  dist/install.sql
+WARN: apex.apexlang=true, but legacy APEX SQL source or stage content remains. Remove legacy src/database/<schema>/apex_apps/f<app_id> directories, remove legacy dist/releases/apex/f<app_id> directories, then run project export and project stage again. Found: src/database/e24_target/apex_apps/f812103/f812103.sql, dist/releases/apex/f812103/f812103.sql
+WARN: apex.apexlang=true, but legacy APEX SQL source or stage content remains. Remove legacy src/database/<schema>/apex_apps/f<app_id> directories, remove legacy dist/releases/apex/f<app_id> directories, then run project export and project stage again. Found: src/database/e24_target/apex_apps/f812103/f812103.sql, dist/releases/apex/f812103/f812103.sql
+
+Completed executing stage command on branch: e26-sql-format
+
+Stage processing completed, please review and commit your changes to repository
+
+Changes not staged for commit
+	modified: .dbtools/project.config.json
+	modified: dist/install.sql
+
+ Untracked files:
+The current connection E24_TARGET will be used for all operations
+-------- Results Summary ----------
+Errors:     2
+Warnings:   0
+Info:       15
+---------------------------------
+
+ ------- ----------- -------------------------------------- ---------------------------------------------------------------------------------------------- 
+  Level   Group       Test Name                              Message                                                                                       
+          Name                                                                                                                                             
+ ------- ----------- -------------------------------------- ---------------------------------------------------------------------------------------------- 
+  INFO    Init        VerifyProjectName                      The final project name will be "e25mixed"                                                     
+                                                                                                                                                           
+  INFO    Init        InitConfigFilesChanges                 Comparison with current SQLcl version:                                                        
+                                                             There are no differences found.                                                               
+                                                                                                                                                           
+  INFO    StageApex   ApexChangelogComplete                  All Apex apps have been verified, all staged apps have an entry in apex changelog.            
+                                                                                                                                                           
+  ERROR   StageApex   ApexChangelogFilesValid                Apex file missing: f812103/                                                                   
+                                                                                                                                                           
+  INFO    StageApex   ApexInSrcMatchesDist                   Legacy APEX SQL source/dist comparison skipped for APEXlang project mode.                     
+                                                                                                                                                           
+  INFO    StageApex   ApexLangProjectVerify                  APEXlang source and staged payloads match.                                                    
+                                                                                                                                                           
+  INFO    Stage       StageChangelogFilesValid               .dbtools/project.config.json generated format: sql                                            
+                                                             All included scripts are present, not cross-referencing and readable (3 checked)              
+                                                                                                                                                           
+  INFO    Stage       StageSoftObjectIsolationSprintChange   Next folder is empty, SoftObjectIsolation value can be changed.                               
+                                                                                                                                                           
+  INFO    Stage       StageSoftObjectIsolation               SoftObjectIsolation: Change                                                                   
+                                                             OK: Code folder is absent.                                                                    
+                                                                                                                                                           
+  INFO    Stage       StageDuplicateEntries                  .dbtools/project.config.json generated format: sql                                            
+                                                             dist/releases/main.changelog.sql - There are no duplicate entries.                            
+                                                             Release Changelogs - There are no duplicate entries.                                          
+                                                             Stage Changelogs - There are no duplicate entries.                                            
+                                                                                                                                                           
+  ERROR   Stage       StageChangelogComplete                 file not found                                                                                
+                                                             /Users/rstyczynski/projects/APEX_CICD/sprint-work/E.26/dist/releases/apex/apex.changelog.sql  
+                                                                                                                                                           
+                                                                                                                                                           
+  INFO    Stage       StageSourceDiff                        All modified files are represented in dist folder                                             
+                                                             All changes in dist folder are represented in src folder                                      
+                                                                                                                                                           
+  INFO    Project     SQLclVersion                           SQLcl Version check passed                                                                    
+                                                                                                                                                           
+  INFO    Project     SubstituteSchemas                      SubstituteSchemas and EmitSchema values are compatible                                        
+                                                                                                                                                           
+  INFO    Export      ExportValidateFilters                  Filters validation is successful.                                                             
+                                                                                                                                                           
+  INFO    Export      ExportFormatterRules                   The XML parsing of project.sqlformat.xml file passed successfully.                            
+                                                             Keys and values for project.sqlformat.xml are all valid.                                      
+                                                                                                                                                           
+  INFO    Snapshot    VerifySnapshot                         Snapshot validation found no issues.                                                          
+                                                                                                                                                           
+

@@ -1,7 +1,7 @@
 {
-  "snapshotsVerified": 5,
-  "messageInstancesVerifiedAcrossSnapshots": 52,
-  "toolRecordsAcrossSnapshots": 637,
+  "snapshotsVerified": 7,
+  "messageInstancesVerifiedAcrossSnapshots": 97,
+  "toolRecordsAcrossSnapshots": 1253,
   "htmlRecordedMarkupEscaped": true,
   "pptxReceiptAndNotesMatch": true,
   "nativeCheckoutUnmodified": true,

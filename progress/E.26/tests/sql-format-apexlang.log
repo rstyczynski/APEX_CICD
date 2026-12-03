@@ -1,0 +1,75 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project config set -name stage.generatedFormat -value sql
+project stage -verbose
+project verify -verbose
+
+Output:
+Process completed successfully
+The current connection E24_TARGET will be used for all operations
+
+Starting execution of stage command using the current branch
+
+Stage is Comparing:
+Old Branch	refs/heads/main
+New Branch	refs/heads/e26-sql-format
+
+ERROR: An error has occurred processing your request:
+The install.sql file in your dist folder is not using the correct call for sql project.
+This must be fixed before stage can be run, you can remove the file or the dist directory and run stage again.
+The current connection E24_TARGET will be used for all operations
+-------- Results Summary ----------
+Errors:     3
+Warnings:   0
+Info:       14
+---------------------------------
+
+ ------- ----------- -------------------------------------- ---------------------------------------------------------------------------------------------- 
+  Level   Group       Test Name                              Message                                                                                       
+          Name                                                                                                                                             
+ ------- ----------- -------------------------------------- ---------------------------------------------------------------------------------------------- 
+  INFO    Init        VerifyProjectName                      The final project name will be "e25mixed"                                                     
+                                                                                                                                                           
+  INFO    Init        InitConfigFilesChanges                 Comparison with current SQLcl version:                                                        
+                                                             There are no differences found.                                                               
+                                                                                                                                                           
+  INFO    StageApex   ApexChangelogComplete                  All Apex apps have been verified, all staged apps have an entry in apex changelog.            
+                                                                                                                                                           
+  ERROR   StageApex   ApexChangelogFilesValid                Apex file missing: f812103/                                                                   
+                                                                                                                                                           
+  INFO    StageApex   ApexInSrcMatchesDist                   Legacy APEX SQL source/dist comparison skipped for APEXlang project mode.                     
+                                                                                                                                                           
+  INFO    StageApex   ApexLangProjectVerify                  APEXlang source and staged payloads match.                                                    
+                                                                                                                                                           
+  INFO    Stage       StageChangelogFilesValid               .dbtools/project.config.json generated format: sql                                            
+                                                             All included scripts are present, not cross-referencing and readable (0 checked)              
+                                                                                                                                                           
+  INFO    Stage       StageSoftObjectIsolationSprintChange   Next folder is empty, SoftObjectIsolation value can be changed.                               
+                                                                                                                                                           
+  INFO    Stage       StageSoftObjectIsolation               SoftObjectIsolation: Change                                                                   
+                                                             OK: Code folder is absent.                                                                    
+                                                                                                                                                           
+  ERROR   Stage       StageDuplicateEntries                  .dbtools/project.config.json generated format: sql                                            
+                                                             Issue reading file: dist/releases/main.changelog.sql                                          
+                                                             Release Changelogs - There are no duplicate entries.                                          
+                                                             Stage Changelogs - There are no duplicate entries.                                            
+                                                                                                                                                           
+  ERROR   Stage       StageChangelogComplete                 file not found                                                                                
+                                                             /Users/rstyczynski/projects/APEX_CICD/sprint-work/E.26/dist/releases/apex/apex.changelog.sql  
+                                                                                                                                                           
+                                                                                                                                                           
+  INFO    Stage       StageSourceDiff                        All modified files are represented in dist folder                                             
+                                                             All changes in dist folder are represented in src folder                                      
+                                                                                                                                                           
+  INFO    Project     SQLclVersion                           SQLcl Version check passed                                                                    
+                                                                                                                                                           
+  INFO    Project     SubstituteSchemas                      SubstituteSchemas and EmitSchema values are compatible                                        
+                                                                                                                                                           
+  INFO    Export      ExportValidateFilters                  Filters validation is successful.                                                             
+                                                                                                                                                           
+  INFO    Export      ExportFormatterRules                   The XML parsing of project.sqlformat.xml file passed successfully.                            
+                                                             Keys and values for project.sqlformat.xml are all valid.                                      
+                                                                                                                                                           
+  INFO    Snapshot    VerifySnapshot                         Snapshot validation found no issues.                                                          
+                                                                                                                                                           
+

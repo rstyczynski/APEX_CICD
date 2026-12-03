@@ -72,6 +72,25 @@
     ]
   },
   {
+    "title": "SQL output mode tests another native option",
+    "body": "The installed Oracle settings expose SQL and Liquibase changelog output.\nSwitching output format first rejects the original XML install entry.\nNative stage asks to remove install.sql or the distribution and retry.\nBoth recovery instructions were tried with preserved originals.",
+    "code": "project config set -name stage.generatedFormat -value sql\nproject stage -verbose\nproject verify -verbose",
+    "sources": [
+      "progress/E.26/tests/bundled-setting-descriptions.json",
+      "progress/E.26/tests/sql-format-apexlang.log"
+    ]
+  },
+  {
+    "title": "Native regeneration still misses the criterion",
+    "body": "Whole-distribution regeneration omits the independent Classic payload. It also reports a missing-next scaffold error.\nRemoving only install.sql retains both stages, but verification reports two errors.\nClassic mode also reports two errors, including the mixed missing-path refusal.\nFixing scaffold alone cannot restore the contribution omitted by regeneration.\nThe failed diagnostic branch preserves output. The original source remains unchanged.",
+    "sources": [
+      "progress/E.26/tests/sql-format-regenerate.log",
+      "progress/E.26/tests/sql-format-install-only-recovery.log",
+      "progress/E.26/tests/sql-format-classic.log",
+      "progress/E.26/tests/sql-format-distribution-inventory.json"
+    ]
+  },
+  {
     "kind": "divider",
     "title": "Remaining requirements and next decision",
     "body": "The success branch and the documented-impossibility alternative both remain unfulfilled."

@@ -1,0 +1,32 @@
+{
+  "jarSHA256": "d17f3b7801fd0d862e38656245f369ad2c14aa3d79116a6098cf4ae8fea5696f",
+  "resource": "oracle/dbtools/extension/project/commands/init/templates/projectDefaultSettings.json",
+  "resourceSHA256": "842d9e547674155e86262190b0ade2bafadbd4261b8c9d0c0aa1171205f3b80c",
+  "settings": [
+    {
+      "key": "apex.apexlang",
+      "type": "BOOLEAN",
+      "pub": "Y",
+      "defaultVal": false,
+      "allowedVal": "true,false",
+      "description": "Use APEXlang as the source of truth for APEX application export, stage, deploy, and verify workflows."
+    },
+    {
+      "key": "stage.generatedFormat",
+      "type": "STRING",
+      "pub": "Y",
+      "defaultVal": "liquibase",
+      "allowedVal": "liquibase,sql",
+      "description": "Set the output format for the stage command, either liquibase or SQL. Liquibase will produce xml changelogs and sql will produce Sql scripts."
+    },
+    {
+      "key": "stage.softObjectIsolation",
+      "type": "STRING",
+      "pub": "Y",
+      "defaultVal": "change",
+      "allowedVal": "release,change",
+      "description": "Determines where a soft object is copied to from src  when it is modified. They're two options for this: - change (default) will be copied to dist/releases/next/changes/<name>/#SOFT_OBJECT#. - release will be copied to dist/releases/next/code_objects"
+    }
+  ],
+  "claim": "Oracle-supplied setting descriptions packaged with the exact installed build. Not an explicit impossibility statement."
+}

@@ -15,3 +15,7 @@ Use the [walkthrough](sprint_E.26_increment_demo.md) for executable inspection/r
 ## YOLO decisions
 
 Retain the original branch objects and generated controllers without edits, reproduce in the dedicated E.26 repository, and stop before package/deploy on failed verification. This avoids changing acceptance or production state to manufacture a successful result. No historical receipt attests the new candidate. Accepting the investigation design does not accept PBI-104. No production readiness, Lifecycle Architecture acceptance or sprint closure is claimed. Token accounting unavailable.
+
+## Latest continuation
+
+The native SQL changelog output alternative was executed, including both recovery instructions printed by native stage. [Results and inventories](sprint_E.26_tests.md#additional-native-sql-output-mode-experiment) record four additional failed verification runs. Full regeneration omits the independent Classic stage. Preserving that stage leaves mixed verification failure under both modes. No generated payload content or application source was patched. Failed native output is preserved on diagnostic branch e26-sql-format; the original five branches remain unchanged and the working checkout is clean on e26-combined. No database state changed. The exact criterion, missing acceptance and Progress lifecycle remain unchanged.

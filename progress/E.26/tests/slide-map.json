@@ -45,22 +45,30 @@
   },
   {
     "slide": 12,
-    "title": "Remaining requirements and next decision"
+    "title": "SQL output mode tests another native option"
   },
   {
     "slide": 13,
-    "title": "Documented options preserve the scope boundary"
+    "title": "Native regeneration still misses the criterion"
   },
   {
     "slide": 14,
-    "title": "PBI-104 remains unresolved"
+    "title": "Remaining requirements and next decision"
   },
   {
     "slide": 15,
-    "title": "Resume with a supported native remedy"
+    "title": "Documented options preserve the scope boundary"
   },
   {
     "slide": 16,
+    "title": "PBI-104 remains unresolved"
+  },
+  {
+    "slide": 17,
+    "title": "Resume with a supported native remedy"
+  },
+  {
+    "slide": 18,
     "title": "Questions and next steps"
   }
 ]

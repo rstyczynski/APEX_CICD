@@ -2,7 +2,7 @@
 
 ## Goal and starting state
 
-This review explains the tested failure of same-application mixed native delivery and lets an engineer inspect/reproduce it. It does not demonstrate a completed PBI-104. The actual independent Classic and APEXlang branches originate in the E.25 synthetic app 812103. Fresh E.26 native checks use release 26.3.2.0/build 26.3.2.330.1443. The [16-slide presentation](sprint_E.26_increment_demo.pptx) borrows the dark palette, Arial body and Courier commands from the E.25 technical review, using current E.26 facts. The cover is intentionally plain for this technical investigation.
+This review explains the tested failure of same-application mixed native delivery and lets an engineer inspect/reproduce it. It does not demonstrate a completed PBI-104. The actual independent Classic and APEXlang branches originate in the E.25 synthetic app 812103. Fresh E.26 native checks use release 26.3.2.0/build 26.3.2.330.1443. The [18-slide presentation](sprint_E.26_increment_demo.pptx) borrows the dark palette, Arial body and Courier commands from the E.25 technical review, using current E.26 facts. The cover is intentionally plain for this technical investigation.
 
 [Requirements](requirements-evidence.md) own coverage, [results](sprint_E.26_tests.md) own execution, [source review](oracle-sources.md) owns source interpretation and [handover](sprint_E.26_handover.md) owns review state. [Manual](user_manual.md), [gallery](screenshots/index.html) and [chat archive](chat/index.md) provide operating context and accessible history. The gallery opens locally without a server or external assets.
 
@@ -97,7 +97,34 @@ project verify -verbose
 
 [Executed SQL](tests/restage-apexlang.sql) and [output](tests/restage-apexlang.log) show native warnings asking to remove Classic source/stage content, then the same one-error verification. [Capture 3](screenshots/03-native-restage-warning.png) preserves that visible warning. The warning's proposed removal would lose the required independent Classic stage. No removal or payload patch was made. Both native restage attempts left tracked source/distribution unchanged after restoring the selected mode.
 
-## 6. Review alternatives and remaining acceptance — slides 12–16
+## 6. Inspect the native SQL output alternative — slides 12–13
+
+The continuation tests native changelog output selection without changing application source. The complete SQL for the initial attempt is:
+
+```sql
+project config set -name stage.generatedFormat -value sql
+project stage -verbose
+project verify -verbose
+```
+
+[Initial SQL](tests/sql-format-apexlang.sql) and [output](tests/sql-format-apexlang.log) record the incompatible original install entry. Native stage explicitly permits removal of install.sql or the distribution before restaging. Both recovery instructions were tried, preserving the moved originals outside the checkout. The full SQL after each recovery is:
+
+```sql
+project stage -verbose
+project verify -verbose
+```
+
+[Recovery actions](tests/sql-format-native-recovery.json), [whole regeneration](tests/sql-format-regenerate.log), [install-only recovery](tests/sql-format-install-only-recovery.log) and [inventories](tests/sql-format-distribution-inventory.json) preserve the observed states. Whole regeneration omits the independent Classic payload. Install-only recovery leaves mixed verification failure. The final native Classic-mode SQL is:
+
+```sql
+project config set -name apex.apexlang -value false
+project stage -verbose
+project verify -verbose
+```
+
+[Classic output](tests/sql-format-classic.log) reports two errors. The isolated diagnostic branch preserves this failed native output; the current checkout returned to the original clean combined branch. Do not execute recovery instructions against a valuable distribution without preserving it. No generated payload content was patched and no target state changed. This experiment supplies no successful mixed candidate or explicit impossibility statement.
+
+## 7. Review alternatives and remaining acceptance — slides 14–18
 
 The [source review](oracle-sources.md) distinguishes native PROJECT documentation, development selected-file import and older source-layout statements. None establishes an explicit exact-scenario impossibility restriction. R7 therefore remains unproven. Native add-custom support does not authorize a replacement APEX staging/controller implementation. PBI-104 excludes common-format staging, separate apps/releases, bypasses and payload repair.
 
