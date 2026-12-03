@@ -1,5 +1,7 @@
 # E.26 native verification results
 
+> Current disposition — 2026-12-03: Sprint E.26 and PBI-104 are Done by explicit Product Owner acceptance of the answer “request not supported by Oracle”. See the [closure decision](sprint_E.26_closure.md). The record below preserves the earlier criterion, findings and then-current unresolved status. Native failures and unverified functional capabilities remain unchanged; no Oracle documentation proof or delivery pass is invented.
+
 ## Scope and actual outcome
 
 PBI-104 remains unmet. [Design](sprint_E.26_design.md) owns the P15 selection and [checklist](requirements-evidence.md) owns requirement coverage. These are fresh native feasibility executions on the frozen synthetic E.25 branch inputs in the new E.26 checkout, not a new successful combined release. SQLcl release 26.3.2.0/build 26.3.2.330.1443 matched project metadata before every lifecycle command through the existing guarded invocation helper. Private saved profile e25-target remains outside checkout. No deployment, import, schema mutation or data changes were performed.

@@ -1,0 +1,17 @@
+{
+  "verifiedAtUTC": "2026-12-03T10:34:31.117942+00:00",
+  "acceptanceAuthority": "tests/product-owner-acceptance.json",
+  "sprintStatus": "Done",
+  "pbiStatus": "Done",
+  "nativeCombinedDeliveryPassed": false,
+  "originalCriterionPreserved": true,
+  "unrelatedManagedContentPreserved": true,
+  "nativeDiagnosticRecordsPreserved": 15,
+  "sprintRemoteRefsVerified": 6,
+  "presentationReceipt": "tests/deck-validation-5.json",
+  "notesChecked": 18,
+  "captures": 9,
+  "archiveSnapshotsVerified": 20,
+  "privacyFindings": 0,
+  "claimBoundary": "Accepted unsupported investigation closure and artifact/lifecycle/evidence checks. No functional delivery qualification or explicit Oracle documentation proof claimed."
+}

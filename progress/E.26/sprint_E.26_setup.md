@@ -1,5 +1,7 @@
 # Sprint E.26 setup and analysis
 
+> Current disposition — 2026-12-03: Sprint E.26 and PBI-104 are Done by explicit Product Owner acceptance of the answer “request not supported by Oracle”. See the [closure decision](sprint_E.26_closure.md). The record below preserves the earlier criterion, findings and then-current unresolved status. Native failures and unverified functional capabilities remain unchanged; no Oracle documentation proof or delivery pass is invented.
+
 ## Contract
 
 The Product Owner explicitly authorized activation and end-to-end YOLO execution on 2026-12-03. [PLAN](../../PLAN.md#sprint-e26---resolve-combined-classicapexlang-delivery-for-the-same-app) now records Progress/YOLO; PBI-104 is the sole assignment. Test: integration. Regression: smoke, unit, integration, refined under P15 before construction. The manager and contract/analysis, design/test, construction and quality/wrap-up adapters apply serially. Local P8/P9/P15 apply. No agents delegated. Phase token accounting is unavailable.

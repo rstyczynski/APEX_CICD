@@ -2,7 +2,7 @@
 
 ## Goal and starting state
 
-This review explains the tested failure of same-application mixed native delivery and lets an engineer inspect/reproduce it. It does not demonstrate a completed PBI-104. The actual independent Classic and APEXlang branches originate in the E.25 synthetic app 812103. Fresh E.26 native checks use release 26.3.2.0/build 26.3.2.330.1443. The [18-slide presentation](sprint_E.26_increment_demo.pptx) borrows the dark palette, Arial body and Courier commands from the E.25 technical review, using current E.26 facts. The cover is intentionally plain for this technical investigation.
+This review explains the native experiment and the Product Owner’s accepted closure: PBI-104 request is not supported by Oracle. The sprint is complete as an accepted investigation outcome. The mixed native capability remains unavailable. [Closure](sprint_E.26_closure.md) preserves the decision and original evidence boundary. The actual independent Classic and APEXlang branches originate in the E.25 synthetic app 812103. Fresh E.26 native checks use release 26.3.2.0/build 26.3.2.330.1443. The [18-slide presentation](sprint_E.26_increment_demo.pptx) borrows the dark palette, Arial body and Courier commands from the E.25 technical review, using current E.26 facts. The cover is intentionally plain for this technical investigation.
 
 [Requirements](requirements-evidence.md) own coverage, [results](sprint_E.26_tests.md) own execution, [source review](oracle-sources.md) owns source interpretation and [handover](sprint_E.26_handover.md) owns review state. [Manual](user_manual.md), [gallery](screenshots/index.html) and [chat archive](chat/index.md) provide operating context and accessible history. The gallery opens locally without a server or external assets.
 
@@ -124,11 +124,11 @@ project verify -verbose
 
 [Classic output](tests/sql-format-classic.log) reports two errors. The isolated diagnostic branch preserves this failed native output; the current checkout returned to the original clean combined branch. Do not execute recovery instructions against a valuable distribution without preserving it. No generated payload content was patched and no target state changed. This experiment supplies no successful mixed candidate or explicit impossibility statement.
 
-## 7. Review alternatives and remaining acceptance — slides 14–18
+## 7. Review the accepted outcome and closure — slides 14–18
 
-The [source review](oracle-sources.md) distinguishes native PROJECT documentation, development selected-file import and older source-layout statements. None establishes an explicit exact-scenario impossibility restriction. R7 therefore remains unproven. Native add-custom support does not authorize a replacement APEX staging/controller implementation. PBI-104 excludes common-format staging, separate apps/releases, bypasses and payload repair.
+The [source review](oracle-sources.md) and [original requirement audit](remaining-requirements.md) preserve the earlier failed success criterion and unestablished explicit-documentation alternative. They are historical findings, not newly passing gates.
 
-The [remaining-requirement audit](remaining-requirements.md) links every unfinished criterion to its attempted path, supported alternatives, exclusion/dependency and required external remedy. R1/R2 remain unresolved. R3/R4/R5 and ordered downstream qualification depend on a valid composition. No successful combined application demonstration, acceptance or closure is recorded. The next step is a documented supported Oracle remedy, qualifying explicit documentation, under the retained exact criterion. The Product Owner explicitly retained the exact criterion on continuation after the interruption. Common-format staging remains excluded.
+The Product Owner later explicitly declared the sprint completed with the answer that PBI-104 is not supported by Oracle. The [closure decision](sprint_E.26_closure.md) supersedes the earlier requirement to remain open. PLAN/backlog/board record Done for the accepted unsupported investigation outcome. The capability remains unavailable, and no new Oracle statement or successful mixed application demonstration is claimed. Original native logs and unverified deployment/preservation/revalidation remain unchanged. No later implementation scope is inferred.
 
 ## Capture and review limitations
 

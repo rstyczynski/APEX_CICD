@@ -1,14 +1,22 @@
 {
-  "prior16SlideReview": {
-    "pptxSHA256": "0e9d5db8fc26f222a7b45170a5593c532ddf0ef8f6188eaef9596977252f3261",
-    "notesInspected": 16,
+  "priorRevision3Review": {
+    "prior16SlideReview": {
+      "pptxSHA256": "0e9d5db8fc26f222a7b45170a5593c532ddf0ef8f6188eaef9596977252f3261",
+      "notesInspected": 16,
+      "allContainCuesAndSources": true,
+      "slideRenderReview": "All 16 individually inspected. Reframed screenshots 9/10 and changed ending15/16 reinspected.",
+      "nativePowerPoint": "Opened actual final deck; inspected slide9 and closing16 in presenter view, including retained notes and source links. No native master editing check claimed."
+    },
+    "pptxSHA256": "c2ba70192c0482e7871e7cf39b39d51e9b92b2eabfa0eea1978ce75274436319",
+    "notesInspected": 18,
     "allContainCuesAndSources": true,
-    "slideRenderReview": "All 16 individually inspected. Reframed screenshots 9/10 and changed ending15/16 reinspected.",
-    "nativePowerPoint": "Opened actual final deck; inspected slide9 and closing16 in presenter view, including retained notes and source links. No native master editing check claimed."
+    "slideRenderReview": "Slides1\u201311 retain reviewed content. All added/renumbered slides12\u201318 individually rendered and inspected at1280x720.",
+    "nativePowerPoint": "Reopened actual revision3 file in PowerPoint, confirmed18 slides, inspected recovery13 and closing18 with readable content. Captures06/07 preserve slide content."
   },
-  "pptxSHA256": "c2ba70192c0482e7871e7cf39b39d51e9b92b2eabfa0eea1978ce75274436319",
+  "revision": 5,
+  "pptxSHA256": "744aa10c81eb22f5d9fd7f8907beed0360b85cada1612f47c120ea28b0a0ec75",
   "notesInspected": 18,
   "allContainCuesAndSources": true,
-  "slideRenderReview": "Slides1\u201311 retain reviewed content. All added/renumbered slides12\u201318 individually rendered and inspected at1280x720.",
-  "nativePowerPoint": "Reopened actual revision3 file in PowerPoint, confirmed18 slides, inspected recovery13 and closing18 with readable content. Captures06/07 preserve slide content."
+  "slideRenderReview": "Changed slides2/3/4 and14\u201318 individually rendered and inspected at1280x720. Slide3 reinspected after agenda-label reconciliation. Unchanged slides retain earlier reviewed content.",
+  "nativePowerPoint": "Reset expired CUA session, reopened actual revision5 from disk after detecting cached revision3. Inspected accepted-outcome16 and closing18 readably with notes present. Captures08/09 preserve actual slide content. No successful mixed application demonstration claimed."
 }

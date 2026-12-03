@@ -1,4 +1,14 @@
-# E.26 review and resumable handover
+# E.26 accepted handover
+
+The Product Owner explicitly accepted Sprint E.26 as completed on2026-12-03 with the answer: **PBI-104 request is not supported by Oracle**. [Closure](sprint_E.26_closure.md) owns the exact decision and evidence boundary. PLAN/backlog/board are Done for this accepted investigation disposition.
+
+The capability remains unavailable. Native failures and missing original R7 proof remain visible; no successful mixed application delivery or new Oracle documentation proof is claimed. The [walkthrough and current presentation](sprint_E.26_increment_demo.md), [manual](user_manual.md), [gallery](screenshots/index.html), [native records](sprint_E.26_tests.md), [requirement evidence](requirements-evidence.md) and [chat archive](chat/index.md) support inspection. The final closure review is recorded in the documentation audit.
+
+## Historical handover before Product Owner acceptance
+
+The following record describes the investigation before the later explicit closure decision and retains its prior statuses and original slide versions for provenance.
+
+### Investigation record before acceptance
 
 ## Outcome
 
@@ -33,3 +43,9 @@ The current revision3 deck has18 slides, including dedicated SQL output-mode att
 ## Latest verified publication
 
 Continuation commit070171ab2f690d85a1feb5d9bbdcbdc3ec42e620 was pushed to APEX_CICD origin/main and remote equality verified with a clean root working tree. [Continuation publication receipt](tests/continuation-publication.json) records the observation. Diagnostic branch27f4c6e is published separately in APEX_CICD_E.26. The final receipt/history supplement follows this observed publication. No completion or closure is inferred from Git publication.
+
+## Accepted closure artifact review
+
+The current revision5 presentation has18 slides. Changed slides2–4 and14–18 were rendered and individually inspected; slide3 was rechecked after agenda wording reconciliation. PowerPoint reopened the final file from disk after detecting a cached earlier deck, then displayed accepted-outcome16 and closing18 readably with notes present. All18 saved notes retain cues and sources. Two actual slide-content captures were cropped and inspected at1500px display width. The gallery now has nine captures with prior revisions labeled historical. Chrome rendered the additions and followed thumbnail, Next, Previous and full-resolution navigation. Expired computer-use sessions were reset successfully; no simulated application or mixed-delivery success was substituted.
+
+The Product Owner decision is the acceptance authority. This review demonstrates the delivered decision/evidence artifacts. Original failed functional execution remains unchanged and is not reported as passing.

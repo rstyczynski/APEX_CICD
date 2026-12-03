@@ -863,4 +863,6 @@ Resolve the failed same-application combined delivery experiment so independentl
 
 Test: Demonstrate successful native verification, packaging, combined deployment and safe repeat of one release containing independently staged Classic and APEXlang contributions to the same application, with fresh combined-candidate tests and independent source/target and behavioral evidence that both intended changes and existing data survive, including stale/conflicting-input rejection followed by corrected revalidation, or substantiate technical impossibility with an explicit, cited Oracle documentation claim applicable to the exact scenario and toolchain plus reproducible native evidence, while clearly reporting the capability as unavailable rather than passed.
 
-Status: Proposed
+Status: Done
+
+Product Owner disposition — 2026-12-03: accepted as completed with the answer that this request is not supported by Oracle. This later explicit decision closes the investigation; the original Test criterion above is retained and is not reported as passed.

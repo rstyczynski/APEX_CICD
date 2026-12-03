@@ -19,5 +19,7 @@
   "diagnosticBranches": {
     "e26-sql-format": "27f4c6ebb5a3999df38038274d294f353e4dc384"
   },
-  "diagnosticBranchBoundary": "Failed native SQL output-mode attempt only; original five frozen branches unchanged. Working checkout returned clean to e26-combined."
+  "diagnosticBranchBoundary": "Failed native SQL output-mode attempt only; original five frozen branches unchanged. Working checkout returned clean to e26-combined.",
+  "acceptedDisposition": "PBI-104 completed as unsupported by Oracle by explicit Product Owner decision on2026-12-03",
+  "closureRecord": "sprint_E.26_closure.md"
 }

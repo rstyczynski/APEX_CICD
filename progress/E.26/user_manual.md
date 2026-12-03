@@ -1,5 +1,7 @@
 # E.26 diagnostic user manual
 
+Current disposition: PBI-104 is closed as unsupported by Oracle by explicit Product Owner acceptance. The [closure](sprint_E.26_closure.md) distinguishes this accepted answer from a delivered mixed capability or explicit vendor impossibility proof. This manual supports diagnostic inspection/reproduction only; mixed delivery remains unavailable.
+
 The supported task is inspecting/reproducing the native mixed-stage refusal. Combined delivery is unavailable in the tested composition and remains unresolved under PBI-104. Follow the [complete walkthrough](sprint_E.26_increment_demo.md), which includes exact Git inputs, SQL, expected results and slide references. [Handover](sprint_E.26_handover.md), [gallery](screenshots/index.html), [requirements](requirements-evidence.md) and [remaining-requirement audit](remaining-requirements.md) retain evidence and scope.
 
 Prerequisites for inspection are the checkout and VS Code with `code` on PATH. The offline gallery needs only a browser. Native reproduction additionally requires the pinned SQLcl/JDK artifacts already recorded in E.24, Python 3, Node, the retained E.24 output guard and the existing protected e25-target profile outside the checkout. The shared helper locates tools in disposable download scratch; it does not store credentials there. Its default profile home is outside checkout. This prepared-host command is not a new-host provisioning recipe.

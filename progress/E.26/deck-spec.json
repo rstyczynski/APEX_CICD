@@ -7,15 +7,15 @@
   {
     "kind": "agenda",
     "title": "Review agenda",
-    "body": "1. Scope and intended user journey\n2. Fresh native verification\n3. Remaining requirements and next decision"
+    "body": "1. Scope and original user journey\n2. Fresh native verification\n3. Accepted outcome and closure"
   },
   {
     "kind": "divider",
-    "title": "Scope and intended user journey",
-    "body": "PBI-104 requires a combined native release that preserves both developers\u2019 intentions."
+    "title": "Scope and original user journey",
+    "body": "The original PBI-104 request was a combined native release preserving both developers\u2019 intentions."
   },
   {
-    "title": "The promised application journey",
+    "title": "The original requested application journey",
     "body": "A developer changes the Hello page title in Classic source.\nAnother developer changes the World list definition in APEXlang.\nThe integrator retains their independent stages in one release.\nThe deployer verifies, packages, deploys and safely repeats it.\nUsers see both intended changes and keep existing application data."
   },
   {
@@ -92,28 +92,41 @@
   },
   {
     "kind": "divider",
-    "title": "Remaining requirements and next decision",
-    "body": "The success branch and the documented-impossibility alternative both remain unfulfilled."
+    "title": "Accepted outcome and closure",
+    "body": "The Product Owner completed Sprint E.26 with the answer that PBI-104 is not supported by Oracle."
   },
   {
-    "title": "Documented options preserve the scope boundary",
-    "body": "Oracle documents selected-file APEXlang import for development. It does not establish mixed native PROJECT staging for this case.\nConverging both intentions before a full export would require common-format staging, which PBI-104 excludes.\nCustom controllers, payload patches, two apps and separate releases also fall outside the accepted criterion.\nNo exact Oracle documentation claim has qualified the impossibility alternative.",
+    "title": "Evidence and acceptance have separate sources",
+    "body": "The native experiment establishes failure of the tested mixed path.\nThe original explicit Oracle-documentation alternative remains unproven.\nThe Product Owner subsequently accepted \u201crequest not supported by Oracle\u201d as the sprint outcome.\nThis later explicit decision closes the investigation. Native failures remain failures.",
     "sources": [
-      "progress/E.26/oracle-sources.md",
-      "BACKLOG.md PBI-104"
+      "progress/E.26/sprint_E.26_closure.md",
+      "progress/E.26/tests/product-owner-acceptance.json",
+      "progress/E.26/oracle-sources.md"
     ]
   },
   {
-    "title": "PBI-104 remains unresolved",
-    "body": "Successful combined verification and packaging remain absent.\nCombined deployment, repeat, behavior and retained-data checks depend on a valid composition.\nCorrected mixed stale/conflict revalidation remains unqualified.\nA3 and dependent B1/B2/B3 qualification have not passed.\nPLAN remains Progress. No sprint closure or handover acceptance is recorded."
+    "title": "PBI-104 closed as unsupported",
+    "body": "Sprint E.26 and PBI-104 are Done by Product Owner acceptance.\nThe requested mixed native delivery capability remains unavailable.\nCombined deploy, repeat, behavior and retained-data qualification were not achieved.\nOriginal A3/B qualification remains failed or not run as recorded.\nThe closure records an accepted investigation outcome.",
+    "sources": [
+      "progress/E.26/sprint_E.26_closure.md",
+      "PLAN.md",
+      "PROGRESS_BOARD.md"
+    ]
   },
   {
-    "title": "Resume with a supported native remedy",
-    "body": "Oracle can supply a documented path or corrected native implementation for the exact mixed scenario.\nAn applicable explicit documentation restriction plus the reproducer could satisfy the alternative while reporting capability unavailable.\nOn continuation, the Product Owner retained the exact criterion. Common-format staging remains excluded.\nPreserved branches, logs, gallery and chat archive support resumption."
+    "title": "Operating boundary after closure",
+    "body": "Use the preserved branches and logs to inspect or reproduce the diagnostic result.\nDo not treat the mixed candidate as a qualified deployment.\nA future vendor remedy or changed scope requires separate authorization.\nNo new backlog item or subsequent sprint is activated by this closure.",
+    "sources": [
+      "progress/E.26/user_manual.md",
+      "progress/E.26/sprint_E.26_closure.md"
+    ]
   },
   {
     "kind": "closing",
     "title": "Questions and next steps",
-    "body": "The Product Owner retained the exact criterion.\nResume with an Oracle-documented supported mixed path, corrected native tool, or qualifying explicit documentation.\nThe tested combined composition remains unaccepted."
+    "body": "Sprint E.26 completed.\nAccepted answer: the PBI-104 request is not supported by Oracle.\nThe mixed capability remains unavailable.\nEvidence and limitations remain preserved.",
+    "sources": [
+      "progress/E.26/sprint_E.26_closure.md"
+    ]
   }
 ]

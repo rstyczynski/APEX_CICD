@@ -1,3 +1,11 @@
+# E.26 documentation review — accepted unsupported outcome
+
+[Closure](sprint_E.26_closure.md) records the explicit Product Owner decision completing E.26/PBI-104 as unsupported by Oracle. [PLAN](../../PLAN.md#sprint-e26---resolve-combined-classicapexlang-delivery-for-the-same-app), backlog and board are Done for that disposition. The original criterion, native failures and unverified functional capabilities remain in the linked records, not converted to passes.
+
+The [walkthrough/presentation](sprint_E.26_increment_demo.md), [manual](user_manual.md), [handover](sprint_E.26_handover.md), [gallery](screenshots/index.html), [chat index](chat/index.md) and [audit](sprint_E.26_documentation_audit.md) form the review package. Current status supersedes the pre-acceptance summary below.
+
+## Historical documentation review
+
 # E.26 documentation review
 
 The documentation describes an unresolved native delivery requirement. It does not claim implementation completion, successful combined application demonstration, passing qualification gates, Product Owner acceptance or closure. [Setup](sprint_E.26_setup.md), [design](sprint_E.26_design.md), [implementation](sprint_E.26_implementation.md), [tests](sprint_E.26_tests.md), [checklist](requirements-evidence.md) and [remaining-requirement audit](remaining-requirements.md) preserve that distinction.

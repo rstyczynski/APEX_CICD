@@ -41,7 +41,7 @@
   },
   {
     "file": "06-powerpoint-slide-13-revision-3.png",
-    "title": "Revised native PowerPoint recovery-slide review",
+    "title": "Historical native PowerPoint recovery-slide review (revision3)",
     "observed": "Revision3 has18 slides. Slide13 records the additional SQL output-mode experiments and their failed outcomes.",
     "requirement": "P9/presentation review",
     "evidence": "../tests/presentation-review.json",
@@ -49,10 +49,26 @@
   },
   {
     "file": "07-powerpoint-slide-18-revision-3.png",
-    "title": "Revised native PowerPoint closing-slide review",
+    "title": "Historical native PowerPoint closing-slide review (revision3)",
     "observed": "Revision3 closing slide18 retains the exact criterion and unresolved acceptance boundary.",
     "requirement": "P9/presentation review",
     "evidence": "../tests/presentation-review.json",
+    "captureMethod": "PowerPoint native app screenshot, cropped to the actual slide content during presentation review"
+  },
+  {
+    "file": "08-powerpoint-slide-16-accepted-closure.png",
+    "title": "Accepted unsupported-outcome review (revision5)",
+    "observed": "Current slide16 records PBI-104 and E.26 Done by explicit Product Owner acceptance, with native qualification limits retained.",
+    "requirement": "P9/presentation review",
+    "evidence": "../sprint_E.26_closure.md",
+    "captureMethod": "PowerPoint native app screenshot, cropped to the actual slide content during presentation review"
+  },
+  {
+    "file": "09-powerpoint-slide-18-accepted-closure.png",
+    "title": "Accepted sprint closing review (revision5)",
+    "observed": "Current closing slide18 records the accepted unsupported answer and unavailable mixed capability.",
+    "requirement": "P9/presentation review",
+    "evidence": "../sprint_E.26_closure.md",
     "captureMethod": "PowerPoint native app screenshot, cropped to the actual slide content during presentation review"
   }
 ]

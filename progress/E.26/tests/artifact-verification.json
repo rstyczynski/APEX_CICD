@@ -1,9 +1,11 @@
 {
-  "snapshotsVerified": 17,
-  "messageInstancesVerifiedAcrossSnapshots": 464,
-  "toolRecordsAcrossSnapshots": 5239,
+  "productOwnerClosureRecorded": true,
+  "nativeDiagnosticRecordsPreserved": 15,
+  "snapshotsVerified": 20,
+  "messageInstancesVerifiedAcrossSnapshots": 633,
+  "toolRecordsAcrossSnapshots": 6647,
   "htmlRecordedMarkupEscaped": true,
   "pptxReceiptAndNotesMatch": true,
   "nativeCheckoutUnmodified": true,
-  "claimBoundary": "Artifact integrity/readability/security checks only. PBI-104 and native integration qualification remain unmet."
+  "claimBoundary": "Artifact integrity/readability/security checks only. Native integration qualification remains unmet; sprint/PBI closed by explicit Product Owner unsupported-outcome acceptance."
 }

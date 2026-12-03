@@ -127,6 +127,46 @@
     {
       "sha256": "a58a0493e47869bf4e4c717b4a467d6655e94066854b6a3e130bc82a138be11e",
       "pixelIdentity": "(2188, 1230)ceb286beff39c881fa9af1c953ae7950e60d4b9da2329b13af2f1c2d1b523680"
+    },
+    {
+      "sha256": "ea41a780168b7c858ada82a87a8794bb805a19e1acf880141d99441ae57ba77f",
+      "pixelIdentity": "(1280, 720)a98de881ffd920f10c526a0956d01a235b0056956bffdfd3df881b8cc77003c5"
+    },
+    {
+      "sha256": "62b2e6ac9f63af42218baaaaf19e610c72c1151bb8c53f95c8f87b663990d7ca",
+      "pixelIdentity": "(1280, 720)120ec0624db6cf2cc72a18ebd26db04de04b355c1ecbdbc881cc30274c7585a1"
+    },
+    {
+      "sha256": "e83c2acfea3a93cfc06d0c869ed110887ca26b77a8af64c071128c8768e09d30",
+      "pixelIdentity": "(1280, 720)37772b09b6bf8365384ec1506ec69026772c7a46fc6ce7ac29c86bd1bbd2856d"
+    },
+    {
+      "sha256": "2bb50f375ac684e128d592b3adb97150fbd098b720d8131f6b83f225737bf670",
+      "pixelIdentity": "(1280, 720)7d21464ab9898ceaf533eb0e6bb4a8c7472a1d79b6c83b25e46cad0a4dd694c9"
+    },
+    {
+      "sha256": "f06ac6c90458e8ecb5e1f68da92feb01c4b886d89906ae776ae0407b46a4d716",
+      "pixelIdentity": "(1280, 720)366918340636aed87bd946471d2e30a6e976290508bd73d666a32f10529adffc"
+    },
+    {
+      "sha256": "089fcdc1dfeed5a269928f88922b77e704b269c9ee7f4dd58f2e40e3deafcbd1",
+      "pixelIdentity": "(1280, 720)8eec46b832bd9af1b979b8d3c1211fd37c3b20194779638394c3a0cd7c2fbba7"
+    },
+    {
+      "sha256": "3101a4444fe51e16f7518580109883825894dfbd7fdce524fa861b08d06a003d",
+      "pixelIdentity": "(1280, 720)eccdfe3acf2457ac8c169232667dd8a3c78ae5029099a1a7f94d6af5cac83bda"
+    },
+    {
+      "sha256": "e4af64885c7534453d703a4c6379e50f8a809647c66a264cccf36c369da5b931",
+      "pixelIdentity": "(1280, 720)1bd858e5ede8242346db29e98913993dc720f2ebe0641afea257dddcc6d3e290"
+    },
+    {
+      "sha256": "765f493c07ce40f0579379d78cef5d037f63918fc5fe232e4d68f04a0c29cec3",
+      "pixelIdentity": "(2188, 1230)f709f67fb3dee3dbfae28cd4adccdb9416892514e8beb8bf7780f6a15b53de47"
+    },
+    {
+      "sha256": "4b46c149ccd1a70c69ede868a69fd1e1c21b492f3faf6f80dbb6268f91b31179",
+      "pixelIdentity": "(2188, 1230)ec7c850d907d23d945708e7716e0425ee77f3c0075c3f6ec6c66706a5349df7f"
     }
   ],
   "scope": "Only individually reviewed nonsecret E.26 images may be copied into archive tool assets; other returned images remain explicitly omitted/redacted."

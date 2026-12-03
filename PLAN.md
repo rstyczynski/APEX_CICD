@@ -666,12 +666,12 @@ Closure: all four assigned criteria (including the expressly permitted mixed nat
 
 ## Sprint E.26 - Resolve combined Classic/APEXlang delivery for the same app
 
-Status: Progress
+Status: Done
 Mode: YOLO
-Test: integration
-Regression: smoke, unit, integration
+Test: none
+Regression: none
 
-By Product Owner direction on 2026-12-03, assign [PBI-104](BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) to this Elaboration sprint in YOLO mode. The [combined-delivery follow-up](docs/apexlang-investigation.md#combined-delivery-resolution--2026-12-03) provides context; BACKLOG owns the unchanged acceptance criteria. Activated on 2026-12-03 by explicit Product Owner end-to-end execution authorization, superseding the earlier planning-only restriction. PBI-104 remains Proposed, and no production-readiness or Lifecycle Architecture acceptance is implied.
+By Product Owner direction on 2026-12-03, assign [PBI-104](BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) to this Elaboration sprint in YOLO mode. The [combined-delivery follow-up](docs/apexlang-investigation.md#combined-delivery-resolution--2026-12-03) provides context; BACKLOG owns the unchanged acceptance criteria. Activated on 2026-12-03 by explicit Product Owner end-to-end execution authorization, superseding the earlier planning-only restriction. At activation PBI-104 was Proposed; the closure decision below records its final disposition. No production-readiness or Lifecycle Architecture acceptance is implied.
 
 New integration validation must cover one native release for the same application containing independently staged Classic and APEXlang contributions, combined deployment and safe repeat, preservation of both intended changes and existing data, and stale/conflicting-input rejection followed by corrected revalidation. Only regular Oracle-documented paths on a compatible pinned toolchain are allowed. The sole technical-impossibility outcome requires an explicit applicable Oracle documentation claim plus reproducible native evidence and must report the capability as unavailable. Failed local verification or documentation silence alone does not satisfy acceptance.
 
@@ -681,4 +681,6 @@ Backlog Items:
 
 * PBI-104. Resolve combined Classic/APEXlang delivery for the same app
 
-E.26 execution remains Progress after fresh native combined-verification failures. The Product Owner retained the exact criterion on continuation after interruption. The [execution outcome](progress/E.26/sprint_E.26_completion_report.md), [handover](progress/E.26/sprint_E.26_handover.md) and [remaining-requirement audit](progress/E.26/remaining-requirements.md) preserve actual evidence and the unresolved native boundary; no successful closure is recorded.
+Closed on 2026-12-03 by explicit Product Owner decision: PBI-104 is completed with the answer that the request is not supported by Oracle. The [closure record](progress/E.26/sprint_E.26_closure.md) and [accepted handover](progress/E.26/sprint_E.26_handover.md) own the current disposition. The paragraphs above retain the original investigation criterion. The later decision accepts the unsupported outcome without claiming successful delivery or a newly found explicit Oracle impossibility passage.
+
+Originally Test was integration and Regression was smoke, unit, integration. Their functional success remains unqualified in the [native record](progress/E.26/sprint_E.26_tests.md). Current none/none fields apply to the accepted non-code decision outcome, validated through evidence, documentation, archive/gallery and presentation review under local P1. No failing native gate is relabeled pass, no production readiness is inferred and no subsequent sprint is activated.

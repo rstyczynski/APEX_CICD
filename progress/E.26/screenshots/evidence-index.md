@@ -34,14 +34,26 @@ Requirements P9/presentation review. [Exact execution record](../tests/presentat
 
 Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
 
-## 6. Revised native PowerPoint recovery-slide review
+## 6. Historical native PowerPoint recovery-slide review (revision3)
 
 [06-powerpoint-slide-13-revision-3.png](06-powerpoint-slide-13-revision-3.png) — Revision3 has18 slides. Slide13 records the additional SQL output-mode experiments and their failed outcomes.
 
 Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
 
-## 7. Revised native PowerPoint closing-slide review
+## 7. Historical native PowerPoint closing-slide review (revision3)
 
 [07-powerpoint-slide-18-revision-3.png](07-powerpoint-slide-18-revision-3.png) — Revision3 closing slide18 retains the exact criterion and unresolved acceptance boundary.
 
 Requirements P9/presentation review. [Exact execution record](../tests/presentation-review.json). Captured during actual log inspection after execution or actual native presentation review, as described above.
+
+## 8. Accepted unsupported-outcome review (revision5)
+
+[08-powerpoint-slide-16-accepted-closure.png](08-powerpoint-slide-16-accepted-closure.png) — Current slide16 records PBI-104 and E.26 Done by explicit Product Owner acceptance, with native qualification limits retained.
+
+Requirements P9/presentation review. [Exact execution record](../sprint_E.26_closure.md). Captured during actual log inspection after execution or actual native presentation review, as described above.
+
+## 9. Accepted sprint closing review (revision5)
+
+[09-powerpoint-slide-18-accepted-closure.png](09-powerpoint-slide-18-accepted-closure.png) — Current closing slide18 records the accepted unsupported answer and unavailable mixed capability.
+
+Requirements P9/presentation review. [Exact execution record](../sprint_E.26_closure.md). Captured during actual log inspection after execution or actual native presentation review, as described above.

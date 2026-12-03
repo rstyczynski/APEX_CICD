@@ -1,5 +1,7 @@
 # E.26 remaining-requirement and blocker audit
 
+> Current disposition — 2026-12-03: Sprint E.26 and PBI-104 are Done by explicit Product Owner acceptance of the answer “request not supported by Oracle”. See the [closure decision](sprint_E.26_closure.md). The record below preserves the earlier criterion, findings and then-current unresolved status. Native failures and unverified functional capabilities remain unchanged; no Oracle documentation proof or delivery pass is invented.
+
 ## Exact boundary
 
 PBI-104's success branch requires a native verified mixed release for the same app. Its alternative requires an explicit applicable Oracle documentation claim of impossibility plus native evidence. Neither branch is satisfied. [Checklist](requirements-evidence.md), [native results](sprint_E.26_tests.md), [source review](oracle-sources.md) and [design](sprint_E.26_design.md) retain authority and exact observations. Do not mark the item Done or close the sprint.
