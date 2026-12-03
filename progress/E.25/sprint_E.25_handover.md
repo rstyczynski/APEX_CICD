@@ -1,5 +1,13 @@
 # Sprint E.25 handover
 
+## Reporting correction — 2026-12-03
+
+**The APEXlang-only replay passed; combined Classic/APEXlang delivery for the same app failed verification and was not delivered.** PBI-099/PBI-100 were historically closed under criteria allowing a reproduced limitation. Successful evidence-consumer/gate results below must not be presented as a successful mixed release, deployment or preservation of both contributions. No explicit Oracle documentation claim establishing technical impossibility has been supplied by this experiment.
+
+The [corrected completion report](sprint_E.25_completion_report.md#reporting-correction--2026-12-03) explains the outcome and the Product Owner's follow-up. [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) requires successful combined delivery using regular Oracle-documented paths or an explicit applicable Oracle documentation claim substantiating impossibility with reproducible evidence. It is Proposed and unscheduled. The original handover/publication record below is historical; no new run or combined-delivery acceptance is claimed.
+
+## Historical handover record — 2026-12-02
+
 Sprint closed Done under explicit YOLO authority after all ordered gates and documentation/demonstration review pass. [Closure record](sprint_E.25_closure.md) and [quality receipt](tests/quality-gates.json) identify the decision; origin publication is recorded below after verification. The [end-to-end Markdown walkthrough](sprint_E.25_increment_demo.md) and [26-slide editable PPTX](sprint_E.25_increment_demo.pptx) lead through the actual selected source, developer and laboratory user journey, native mixed limitation and historical comparison. [Manual](user_manual.md), [checklist](requirements-evidence.md), [tests](sprint_E.25_tests.md), [comparison](comparison.md), [gallery](screenshots/index.html) and [chat archive](chat/index.html) provide direct operating/evidence navigation.
 
 ## Observed actions and preflight

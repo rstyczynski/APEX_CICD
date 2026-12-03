@@ -856,3 +856,11 @@ Compare new APEXlang story results with existing classic E.x execution evidence 
 Test: Review source-linked historical and new results, comparable observations, unknowns and confounding differences, the mixed-staging outcome and a justified recommendation without duplicate classic replay or unsupported savings claims.
 
 Status: Done
+
+### PBI-104. Resolve combined Classic/APEXlang delivery for the same app
+
+Resolve the failed same-application combined delivery experiment so independently staged Classic and APEXlang contributions reach one native release without losing either developer's intended change. Use only regular, Oracle-documented paths with a compatible, pinned toolchain; no hacks, verification bypasses, manual patches to generated delivery payloads or custom staging/deployment substitutes are allowed. A technical-impossibility conclusion is acceptable only when an explicit claim in authoritative Oracle documentation applies to this exact same-application scenario and toolchain, with a cited passage and reproducible evidence; failed local verification or documentation silence alone is insufficient. Converting both contributions to a common format before staging, using two applications or delivering separate releases does not satisfy this requirement.
+
+Test: Demonstrate successful native verification, packaging, combined deployment and safe repeat of one release containing independently staged Classic and APEXlang contributions to the same application, with fresh combined-candidate tests and independent source/target and behavioral evidence that both intended changes and existing data survive, including stale/conflicting-input rejection followed by corrected revalidation, or substantiate technical impossibility with an explicit, cited Oracle documentation claim applicable to the exact scenario and toolchain plus reproducible native evidence, while clearly reporting the capability as unavailable rather than passed.
+
+Status: Proposed

@@ -1,5 +1,9 @@
 # E.25 requirement-to-evidence checklist
 
+## Outcome correction — 2026-12-03
+
+PBI-099/PBI-100 met only their original reproduced-limitation alternatives: combined verification failed, and successful combined deployment, safe repeat, preservation of both contributions and cross-format protection were not demonstrated. Evidence-consumer/gate passes do not establish those capabilities or Oracle-documented technical impossibility. The [corrected completion report](sprint_E.25_completion_report.md#reporting-correction--2026-12-03) owns the correction, and [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) owns the stricter resolution criterion through regular Oracle-documented paths without hacks. Original criteria and receipts below remain historical.
+
 [BACKLOG](../../BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) owns PBI criteria; [PLAN](../../PLAN.md#sprint-e25---replay-apexlang-stories-and-qualify-mixed-format-staging) owns assignments and test/reuse obligations. [SRS](../../docs/srs.md#use-cases-and-success-criteria), [architecture](../../docs/architecture.md#native-technology-responsibilities), local [P8/P9/P15](../../RUPStrikesBack.patch/RUP_patch.md) and the user's execution instructions supply applicable constraints. This checklist separates requirements from design choices. Functional evidence and all ordered gates pass; [recorded closure](sprint_E.25_closure.md) and final origin publication govern H4.
 
 ## Mandatory acceptance

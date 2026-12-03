@@ -1,0 +1,97 @@
+{
+  "images": [
+    {
+      "sha256": "e862263f209048788bf0a89b16bbd24767b1d27d79eb7077b5f9b051c9ff9046",
+      "pixelIdentity": "(1530, 1110)654a2564cf6e73f3a5a5f5c48c870618c76cc861f159aa417a4d64ef24c62e64"
+    },
+    {
+      "sha256": "8df414ba9cc303ad7f998ad545b711aafa1a890d47e0db1c87e8cc03a80520cc",
+      "pixelIdentity": "(2924, 1110)3bf21cabb9c5c6a9ad6b556ccc9d85bec0aa5cc6f6c69798d281897895d8ef0d"
+    },
+    {
+      "sha256": "a5ed8ba275815b5ba1ebd3fe9a53c2f76d26acb8ffb306d8f8b1545f81861e5f",
+      "pixelIdentity": "(1530, 1110)dc18c3b3e040bb20fe3910ae75429326a5b746a38691b8424e5faec50e355207"
+    },
+    {
+      "sha256": "c25fe99fbbcf626cd801be83ae898261a88992cb3979516e325e2196843b9fab",
+      "pixelIdentity": "(1866, 1050)7bc8e692184f2dd04e10ae4b90084e73aa3ec01bc3509ef974a371d103dbe2dd"
+    },
+    {
+      "sha256": "03e588fe5170f35af1dfb0315aea6bb9a3b17a764fca8b257bfd0f0b98ed9015",
+      "pixelIdentity": "(1866, 1050)83d59e948fe57f1cf2e22b665a945bdbde69d763e9c845417bc36f54d003c687"
+    },
+    {
+      "sha256": "3beb0738125ee986c9860cc24e691f9f5646c6bd53c583f1fe771a68f6e431e5",
+      "pixelIdentity": "(1530, 70)44a7dc99cfa6e46675667f155fcb4e7ce53fe0496767c9b6b39b2acc8f3185d8"
+    },
+    {
+      "sha256": "54c494493458dedb217e34c65c48b76a98161ab7258ee1f56f10e60e20389125",
+      "pixelIdentity": "(1530, 100)0de2fba73ec7d4a6fb7aa310a98d45b3b11ee3adb01456dc30a60804bb65c3f1"
+    },
+    {
+      "sha256": "557ddc405c90b8639ea4b295c5d9f4b90a3576f76fbe0c72891001fc65ece0c6",
+      "pixelIdentity": "(1280, 720)502e2586698418d7e10e35227646247f67c3702de2092a8004cc73df76ab456f"
+    },
+    {
+      "sha256": "20528f3655466f24e4e5bc8ac0cdf311f003ff6be7b11b3040a170a0624a0017",
+      "pixelIdentity": "(1280, 720)f95f1496c7348ec44ff0eaf6e7c18303ac224281062f6fc85ec0d1aeb09612d3"
+    },
+    {
+      "sha256": "9aa07da8af26401cdd9795351b7c3f131dd26218232e45eb159bc8ddbbdda061",
+      "pixelIdentity": "(1280, 720)a58dfcabbf31e2b234e1ba143d4017e19a2b5ffc95dbc28430e19812fac5859a"
+    },
+    {
+      "sha256": "69382092e9551c1c6c1900ddf3862b40ec53fa6b94eca8dfc20b627b2d077041",
+      "pixelIdentity": "(1280, 720)6fed09228be49f67fb3e542513381c0da5f2a04f78a24792d36d91a4612478b9"
+    },
+    {
+      "sha256": "c90e26d8b1c73fd2f35509efb139105d8a012dee858f387026646d4669c7d7f2",
+      "pixelIdentity": "(1280, 720)230f3d4ee5de639bd01999c0b3620dea5d5a9817b04b3125517aa0f623fd1f4a"
+    },
+    {
+      "sha256": "e1a7267e9b2117c01ed1cbe016e10c5fed0cbae46adbd914f3497fd045e5157c",
+      "pixelIdentity": "(1280, 720)8ae74a1360b178d5b1ecf074598a523919bd5912e4cb7b539e6b8bbe5f5243a8"
+    },
+    {
+      "sha256": "6aab0c069bc9b68fd6cb14de72969d5b487b38e63885e09deea1491e361d9aa3",
+      "pixelIdentity": "(1280, 720)553d75e11e842f586afac4f75452146a6dfcfd5f70ed7d51058eea44f4f7f195"
+    },
+    {
+      "sha256": "443bd147c0b482fb48dbe5deafadc165c23b37994884b62485b41c3f1852dd2a",
+      "pixelIdentity": "(1280, 720)f561df1e191cc4310f286b7cc414a7bdd556c7561aee72b8348f301e96d934cf"
+    },
+    {
+      "sha256": "19bcd358d6bdbeb04bf6b9f1e3814e996f43c99a95ee2eec23c0d869765b25ae",
+      "pixelIdentity": "(1280, 720)47b3371ea62e44d84a70a7f2b402828f0452cb4fb85286ab1e2575f3dac8a414"
+    },
+    {
+      "sha256": "0788a4c39c8f99f330237886e466eb184a35040d24a123986c1a9cbb73308699",
+      "pixelIdentity": "(1280, 720)029a3ea2bd1ac115084e296e0d58682e5ec17901bb190c4a3bd0978ffa490695"
+    },
+    {
+      "sha256": "4c32bb79eb23c47fdcb8a0639e6ccc7d52bebfdb62dd4d3d72deab04b7d27162",
+      "pixelIdentity": "(1280, 720)e089980ca2d2d64cb908f4fdddd3b3f12547a7ca7f2b830a89b00c57815fb4c2"
+    },
+    {
+      "sha256": "b2171f9902699c6442d17fb4fcc905c5282d2463a14ea492d990e0bfb36492b9",
+      "pixelIdentity": "(1280, 720)1661ca871d6d0e674ed8723a71a993f7618fb55b77ed85d6889154d0d4330e39"
+    },
+    {
+      "sha256": "bd23d72a43b5eac9ff1d7be7f76b34b854d6ed16b421d865c582ed1b6c7f6e3a",
+      "pixelIdentity": "(1280, 720)33cda9c81a4068ba6cb0af460edc7d179a876e84f2515eeae6e398a0e4db4ed5"
+    },
+    {
+      "sha256": "8ad17b749c955e86793243118c4c078fc7ade33a4910acfb0044f3db6a5a621b",
+      "pixelIdentity": "(1280, 720)f4b5858c4c53f34948507a7c358a6b724b972f8a2b4ddda1c731077f2c7656e2"
+    },
+    {
+      "sha256": "1fc64609ecc514acf204e205a9f42aa46ed631d8ae8ae6666c3c9e2171613417",
+      "pixelIdentity": "(1280, 720)4855702f56370136819ec54bfcec36bacbb9d16340a51b671122d7b4eb66e969"
+    },
+    {
+      "sha256": "99ceabe9c8c84df67d7ea075c4d6aa9aa83d500e36db9a84e804a5561f019dd6",
+      "pixelIdentity": "(1280, 720)ccc4a3be59780ce14d6257870e3c43a10b0390c2dd5781536a1def9e178578a0"
+    }
+  ],
+  "scope": "Only individually reviewed nonsecret E.26 images may be copied into archive tool assets; other returned images remain explicitly omitted/redacted."
+}

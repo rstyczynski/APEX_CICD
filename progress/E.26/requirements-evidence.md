@@ -13,3 +13,11 @@
 - [ ] P8/P9 and user execution instructions: actual demonstration, readable PPTX/walkthrough, manual, evidence index/gallery, archive, audited local commits and final origin publication. Closure only after every required outcome passes.
 
 Investigation choices, not extra acceptance requirements: reuse frozen E.25 branches for reproduction, test global modes and native restage, investigate component scope and documented representation settings. These do not weaken the criterion or predetermine a limitation outcome.
+
+## Current observations and pending acceptance
+
+R1: independent frozen stages and same app identity are preserved in [source state](source-state.json), but no accepted combined native release exists. R2: the matching executable release/build and archive pin are [verified](tests/tool-pin-verification.json), while both combined verify modes fail in the [native record](sprint_E.26_tests.md). R3/R4: no combined package, deploy, repeat, target/behavior or retained-data acceptance exists. R5: corrected mixed candidate revalidation is unqualified. R6: no banned workaround or target mutation was introduced, but diagnostic compliance alone does not deliver the capability. R7: [Oracle source review](oracle-sources.md) supplies no qualifying explicit impossibility passage.
+
+P15: [design](sprint_E.26_design.md) performs the dependency/coverage/cost audit before feasibility work. Full executable acceptance partition and ordered A3/B qualification remain pending a supported path, with no passing component fabricated. P8/P9 artifact work and review are detailed in the [audit](sprint_E.26_documentation_audit.md), [handover](sprint_E.26_handover.md), [gallery](screenshots/index.html) and [chat archive](chat/index.md). These do not replace the missing application demonstration or accept closure.
+
+The Product Owner retained the exact criterion on continuation after interruption. The [remaining-requirement audit](remaining-requirements.md) records the unresolved native boundary and required external remedy.

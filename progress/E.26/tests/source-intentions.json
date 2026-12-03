@@ -1,0 +1,83 @@
+{
+  "candidate": "7e2c40a8d1d5283c21b8ec91a165f503886fd583",
+  "observations": [
+    {
+      "path": "dist/releases/apex/e24-qualify/e24-qualify/deployments/default.json",
+      "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": true
+    },
+    {
+      "path": "dist/releases/apex/e24-qualify/e24-qualify/pages/p00001-home.apx",
+      "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": false
+    },
+    {
+      "path": "dist/releases/apex/e24-qualify/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+      "sha256": "7e0706a1c998d4c58cbc9f4d39b10e76ae42b22f2cc0f37c6cd67880d0ec5b40",
+      "classicTitlePresent": false,
+      "worldRenamePresent": true,
+      "applicationIdPresent": false
+    },
+    {
+      "path": "dist/releases/apex/f812103/f812103.sql",
+      "sha256": "d81a5b172be99f9fd8372eed735c3082822f340c61f500a3620687f0ad96ef87",
+      "classicTitlePresent": true,
+      "worldRenamePresent": false,
+      "applicationIdPresent": true
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/e24-qualify/deployments/default.json",
+      "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": true
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/e24-qualify/pages/p00001-home.apx",
+      "sha256": "73b17856ab4f6c3e9a6db92eb3bb1843ca0dd482252f5272e85f42624e647e74",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": false
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/e24-qualify/shared-components/lovs/world-entries-entry-text.apx",
+      "sha256": "7e0706a1c998d4c58cbc9f4d39b10e76ae42b22f2cc0f37c6cd67880d0ec5b40",
+      "classicTitlePresent": false,
+      "worldRenamePresent": true,
+      "applicationIdPresent": false
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/f812103/f812103.sql",
+      "sha256": "d81a5b172be99f9fd8372eed735c3082822f340c61f500a3620687f0ad96ef87",
+      "classicTitlePresent": true,
+      "worldRenamePresent": false,
+      "applicationIdPresent": true
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/f812103/readable/deployments/default.json",
+      "sha256": "06f540337c27b094086813118962ee36cb0a8881bb5b8a97c25669d2c29d14e5",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": true
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/f812103/readable/pages/p00001-home.apx",
+      "sha256": "5b6001aeacf96c6939cc88afb86a9d1061d4ce3ca2fb547797e55365932601ec",
+      "classicTitlePresent": true,
+      "worldRenamePresent": false,
+      "applicationIdPresent": false
+    },
+    {
+      "path": "src/database/e24_target/apex_apps/f812103/readable/shared-components/lovs/world-entries-entry-text.apx",
+      "sha256": "f9ea347e46ce1f1d710835b4b0f7e81a13729bfa1596818383f0ddc4970b5cd6",
+      "classicTitlePresent": false,
+      "worldRenamePresent": false,
+      "applicationIdPresent": false
+    }
+  ],
+  "claim": "Direct text/source observations only, not a deployment or target preservation test"
+}

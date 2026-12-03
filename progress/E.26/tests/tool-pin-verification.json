@@ -1,0 +1,6 @@
+{
+  "archive": ".local-apex/tools/sqlcl-26.3.2.330.1443.zip",
+  "actualSHA256": "3b808a192e86b1bba07c9d80c7378c555c6150f72cfe65a7ec3403a873e5bf69",
+  "expectedSHA256": "3b808a192e86b1bba07c9d80c7378c555c6150f72cfe65a7ec3403a873e5bf69",
+  "matches": true
+}

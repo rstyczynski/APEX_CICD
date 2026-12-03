@@ -1,0 +1,66 @@
+[
+  {
+    "slide": 1,
+    "title": "Sprint E.26\nCombined application delivery"
+  },
+  {
+    "slide": 2,
+    "title": "Review agenda"
+  },
+  {
+    "slide": 3,
+    "title": "Scope and intended user journey"
+  },
+  {
+    "slide": 4,
+    "title": "The promised application journey"
+  },
+  {
+    "slide": 5,
+    "title": "Native responsibilities"
+  },
+  {
+    "slide": 6,
+    "title": "Fresh native verification"
+  },
+  {
+    "slide": 7,
+    "title": "Start from the frozen source"
+  },
+  {
+    "slide": 8,
+    "title": "Each independent stage verifies"
+  },
+  {
+    "slide": 9,
+    "title": "APEXlang mode refuses the Classic stage"
+  },
+  {
+    "slide": 10,
+    "title": "Classic mode refuses the APEXlang stage"
+  },
+  {
+    "slide": 11,
+    "title": "Native restage leaves the refusal in place"
+  },
+  {
+    "slide": 12,
+    "title": "Remaining requirements and next decision"
+  },
+  {
+    "slide": 13,
+    "title": "Documented options preserve the scope boundary"
+  },
+  {
+    "slide": 14,
+    "title": "PBI-104 remains unresolved"
+  },
+  {
+    "slide": 15,
+    "title": "Resume with a supported native remedy"
+  },
+  {
+    "slide": 16,
+    "title": "Questions and next steps"
+  }
+]

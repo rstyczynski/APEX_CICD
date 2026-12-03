@@ -1,0 +1,100 @@
+[
+  {
+    "kind": "cover",
+    "title": "Sprint E.26\nCombined application delivery",
+    "body": "Native SQLcl investigation\nSame application, independent Classic and APEXlang stages\n3 December 2026"
+  },
+  {
+    "kind": "agenda",
+    "title": "Review agenda",
+    "body": "1. Scope and intended user journey\n2. Fresh native verification\n3. Remaining requirements and next decision"
+  },
+  {
+    "kind": "divider",
+    "title": "Scope and intended user journey",
+    "body": "PBI-104 requires a combined native release that preserves both developers\u2019 intentions."
+  },
+  {
+    "title": "The promised application journey",
+    "body": "A developer changes the Hello page title in Classic source.\nAnother developer changes the World list definition in APEXlang.\nThe integrator retains their independent stages in one release.\nThe deployer verifies, packages, deploys and safely repeats it.\nUsers see both intended changes and keep existing application data."
+  },
+  {
+    "title": "Native responsibilities",
+    "body": "Git stores independent branches and their integration history.\nSQLcl PROJECT owns stage, verify, release, packaging and deployment.\nThe APEXlang compiler checks definitions and references.\nOracle queries and application interactions must prove saved behavior and retained data.\nThe existing invocation guard checks the tool release/build and preserves native output."
+  },
+  {
+    "kind": "divider",
+    "title": "Fresh native verification",
+    "body": "The independent stages verify. Their combined state fails in both project modes."
+  },
+  {
+    "title": "Start from the frozen source",
+    "body": "The E.26 repository preserves the original independent and combined Git objects. The project requires SQLcl 26.3.2.0, qualified build 26.3.2.330.1443. The downloaded archive matches the recorded SHA256 pin.",
+    "code": "git -C sprint-work/E.26 log -1 e26-classic\ngit -C sprint-work/E.26 log -1 e26-apexlang\ngit -C sprint-work/E.26 show e26-combined:.dbtools/project.config.json",
+    "sources": [
+      "progress/E.26/source-state.json",
+      "progress/E.26/tests/tool-pin-verification.json"
+    ]
+  },
+  {
+    "title": "Each independent stage verifies",
+    "body": "Classic: native verification reports zero errors.\nAPEXlang: native verification reports zero errors.\nThe initial missing local main branch caused a clone setup error. Creating the branch at the frozen baseline repaired it.\nThese observations establish independent stage validity. Combined delivery still needs its own successful verification.",
+    "sources": [
+      "progress/E.26/tests/classic-verify-corrected.log",
+      "progress/E.26/tests/apexlang-verify.log"
+    ]
+  },
+  {
+    "title": "APEXlang mode refuses the Classic stage",
+    "image": "apexlang-refusal.png",
+    "body": "Fresh verify reports one error: the Classic application path is missing under APEXlang interpretation. Native source/stage payload matching otherwise passes.",
+    "sources": [
+      "progress/E.26/tests/combined-apexlang-verify.log",
+      "progress/E.26/screenshots/01-combined-apexlang-verification.png"
+    ]
+  },
+  {
+    "title": "Classic mode refuses the APEXlang stage",
+    "image": "classic-refusal.png",
+    "body": "Changing the project mode still leaves one error: the expected SQL file for the APEXlang alias is missing. Both representations remain preserved in the source.",
+    "sources": [
+      "progress/E.26/tests/combined-classic-verify.log",
+      "progress/E.26/screenshots/02-combined-classic-verification.png"
+    ]
+  },
+  {
+    "title": "Native restage leaves the refusal in place",
+    "body": "The attempted repair reruns native stage and verify under both modes.\nBoth stage operations complete. Verification still fails.\nAPEXlang stage warns to remove the legacy source and staged payload. That would drop the required independent Classic contribution.\nNo generated controller patch or verification bypass was applied.",
+    "code": "project config set -name apex.apexlang -value true\nproject stage -verbose\nproject verify -verbose",
+    "sources": [
+      "progress/E.26/tests/restage-apexlang.log",
+      "progress/E.26/tests/restage-classic.log"
+    ]
+  },
+  {
+    "kind": "divider",
+    "title": "Remaining requirements and next decision",
+    "body": "The success branch and the documented-impossibility alternative both remain unfulfilled."
+  },
+  {
+    "title": "Documented options preserve the scope boundary",
+    "body": "Oracle documents selected-file APEXlang import for development. It does not establish mixed native PROJECT staging for this case.\nConverging both intentions before a full export would require common-format staging, which PBI-104 excludes.\nCustom controllers, payload patches, two apps and separate releases also fall outside the accepted criterion.\nNo exact Oracle documentation claim has qualified the impossibility alternative.",
+    "sources": [
+      "progress/E.26/oracle-sources.md",
+      "BACKLOG.md PBI-104"
+    ]
+  },
+  {
+    "title": "PBI-104 remains unresolved",
+    "body": "Successful combined verification and packaging remain absent.\nCombined deployment, repeat, behavior and retained-data checks depend on a valid composition.\nCorrected mixed stale/conflict revalidation remains unqualified.\nA3 and dependent B1/B2/B3 qualification have not passed.\nPLAN remains Progress. No sprint closure or handover acceptance is recorded."
+  },
+  {
+    "title": "Resume with a supported native remedy",
+    "body": "Oracle can supply a documented path or corrected native implementation for the exact mixed scenario.\nAn applicable explicit documentation restriction plus the reproducer could satisfy the alternative while reporting capability unavailable.\nOn continuation, the Product Owner retained the exact criterion. Common-format staging remains excluded.\nPreserved branches, logs, gallery and chat archive support resumption."
+  },
+  {
+    "kind": "closing",
+    "title": "Questions and next steps",
+    "body": "The Product Owner retained the exact criterion.\nResume with an Oracle-documented supported mixed path, corrected native tool, or qualifying explicit documentation.\nThe tested combined composition remains unaccepted."
+  }
+]

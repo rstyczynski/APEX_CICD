@@ -1,5 +1,9 @@
 # E.24 verification record
 
+## Reporting correction — 2026-12-03
+
+The passing E.24 gates and sixteen corrected Oracle cases below concern the APEXlang-only candidate, not independently staged Classic/APEXlang contributions combined into one release for the same app. E.25's subsequent combined verification failed, with no accepted mixed deployment or preservation proof for both changes. The [corrected E.25 report](../E.25/sprint_E.25_completion_report.md#reporting-correction--2026-12-03) and [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) separate the unresolved capability from the completed experiment. Existing results are retained unchanged; no fresh Oracle run is claimed by this correction.
+
 ## Current execution state
 
 All required gates pass in order: A2 unit (23 selected contract cases), A3 integration (two real-evidence groups), B1 smoke (two groups), B2 unit (43 existing active contracts) and B3 integration (native provenance, independent definitions and exact retained-data/repeat checks). The final B3 strengthens the earlier count/derived-value assertion with an actual complete expected row-set comparison. The [quality receipt](tests/quality-gates.json) identifies exact logs and hashes; [design](sprint_E.24_design.md) owns scope and [checklist](requirements-evidence.md) owns acceptance. The corrected hosted candidate passes all sixteen Oracle tests and authenticated PR Testing. The red candidate's one intentional behavioral failure authenticates but remains rejected. No synthetic contract result establishes Oracle execution or cryptography.

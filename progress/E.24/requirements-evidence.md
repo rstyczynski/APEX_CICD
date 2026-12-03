@@ -1,5 +1,9 @@
 # E.24 requirement-to-evidence checklist
 
+## Scope correction — 2026-12-03
+
+The passes below apply to E.24's bounded APEXlang-only qualification. They do not qualify combined Classic/APEXlang delivery for one application, which failed verification in E.25. See the [corrected E.24 report](sprint_E.24_closure.md#reporting-correction--2026-12-03), [corrected E.25 report](../E.25/sprint_E.25_completion_report.md#reporting-correction--2026-12-03) and unresolved [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app). Historical criteria and evidence remain unchanged.
+
 Requirements come from [PBI-097](../../BACKLOG.md#pbi-097-qualify-apexlang-sources-in-the-existing-native-project-pipeline), [PBI-098](../../BACKLOG.md#pbi-098-verify-apexlang-application-capture-and-reconstruction-fidelity), [PBI-101](../../BACKLOG.md#pbi-101-validate-apexlang-aware-test-selection-and-evidence-freshness), the [sprint plan](../../PLAN.md#sprint-e24---qualify-native-apexlang-processing-and-test-evidence), [NFR-5](../../docs/srs.md#quality-requirements-and-initial-release), and local [P8/P9/P15](../../RUPStrikesBack.patch/RUP_patch.md). The user instruction additionally owns screenshot/gallery, history/archive and final publication requirements. Design mechanisms are choices, not extra acceptance requirements.
 
 ## Mandatory acceptance

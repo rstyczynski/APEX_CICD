@@ -1,0 +1,9 @@
+{
+  "snapshotsVerified": 4,
+  "messageInstancesVerifiedAcrossSnapshots": 35,
+  "toolRecordsAcrossSnapshots": 390,
+  "htmlRecordedMarkupEscaped": true,
+  "pptxReceiptAndNotesMatch": true,
+  "nativeCheckoutUnmodified": true,
+  "claimBoundary": "Artifact integrity/readability/security checks only. PBI-104 and native integration qualification remain unmet."
+}

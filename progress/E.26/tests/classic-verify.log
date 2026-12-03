@@ -1,0 +1,12 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project verify
+
+Output:
+The current connection E24_TARGET will be used for all operations
+-------- Results Summary ----------
+Errors:     1
+Warnings:   0
+Info:       16
+---------------------------------
+

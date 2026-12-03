@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "log": "classic-verify-corrected.log",
+      "sha256": "a29d28c3a01bcc13b3c499ea9a0ba18b8b188969bd60ba27f8056a90d74c9937",
+      "observedNativeErrorCount": 0
+    },
+    {
+      "log": "apexlang-verify.log",
+      "sha256": "66d91eb532c08e33e1df4269ddd79306354d3c955fd4454515f7f4f6feff48f4",
+      "observedNativeErrorCount": 0
+    },
+    {
+      "log": "combined-apexlang-verify.log",
+      "sha256": "6b9fca49bc33bbf6551d13b14715ae5e60fb7d5ba25dda73cbe2f196660f5804",
+      "observedNativeErrorCount": 1
+    },
+    {
+      "log": "combined-classic-verify.log",
+      "sha256": "8cd41ca88e91e383b966e90aa964389d03d6c2b3805454ff742f3755649ad404",
+      "observedNativeErrorCount": 1
+    },
+    {
+      "log": "restage-classic.log",
+      "sha256": "f1a67d35faa0997edb1c839734fe5c35296ef075c035acd240b630fc2fb1249a",
+      "observedNativeErrorCount": 1
+    },
+    {
+      "log": "restage-apexlang.log",
+      "sha256": "1e5c2a0cad54d9816300ee6f40c75069a77cedac60265488614a3b537cff89a4",
+      "observedNativeErrorCount": 1
+    },
+    {
+      "log": "rehearsal-classic.log",
+      "sha256": "a29d28c3a01bcc13b3c499ea9a0ba18b8b188969bd60ba27f8056a90d74c9937",
+      "observedNativeErrorCount": 0
+    },
+    {
+      "log": "rehearsal-apexlang.log",
+      "sha256": "66d91eb532c08e33e1df4269ddd79306354d3c955fd4454515f7f4f6feff48f4",
+      "observedNativeErrorCount": 0
+    },
+    {
+      "log": "rehearsal-combined.log",
+      "sha256": "6b9fca49bc33bbf6551d13b14715ae5e60fb7d5ba25dda73cbe2f196660f5804",
+      "observedNativeErrorCount": 1
+    },
+    {
+      "log": "overlap-diagnostic.log",
+      "sha256": "67068b5fc023aa754a3d22bb890c1da4ff2050e23a41e1797fa600e0e7d05405",
+      "observedNativeErrorCount": 2
+    },
+    {
+      "log": "overlap-return-to-combined.log",
+      "sha256": "6b9fca49bc33bbf6551d13b14715ae5e60fb7d5ba25dda73cbe2f196660f5804",
+      "observedNativeErrorCount": 1
+    }
+  ],
+  "acceptance": "PBI-104 unmet; native success branch fails and explicit documentation alternative unestablished. Counts are diagnostic observations, not a passing acceptance suite."
+}

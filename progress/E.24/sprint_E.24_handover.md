@@ -1,5 +1,11 @@
 # E.24 handover
 
+## Reporting correction — 2026-12-03
+
+**APEXlang-only qualification passed; combined Classic/APEXlang delivery was not qualified by E.24 and failed verification in E.25.** The green results below cover E.24's assigned scope only. No successful combined deployment or preservation of both independently staged contributions was demonstrated. See the [corrected E.24 closure](sprint_E.24_closure.md#reporting-correction--2026-12-03), [E.25 report](../E.25/sprint_E.25_completion_report.md#reporting-correction--2026-12-03) and [PBI-104 follow-up](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app). Historical handover, publication and run evidence below are retained; they are not new executions or acceptance of combined delivery.
+
+## Historical handover record — 2026-12-02
+
 All assigned functional outcomes and required quality gates are verified. The final handover pairs the [41-slide presentation](sprint_E.24_increment_demo.pptx) with its [complete walkthrough](sprint_E.24_increment_demo.md), [manual](user_manual.md), [requirement checklist](requirements-evidence.md), [test record](sprint_E.24_tests.md), [gallery](screenshots/index.html) and [chat archive](chat/index.html). PLAN and the closure record below own final lifecycle state; publication is recorded only after Git confirms it.
 
 ## Delivered outcomes and identities

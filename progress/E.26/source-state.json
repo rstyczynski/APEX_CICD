@@ -1,0 +1,19 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.26",
+  "inputBundle": "progress/E.25/tests/mixed-native-history.bundle",
+  "inputBundleSHA256": "3d4632a9b7775c6d387c5cdff0f9c47b9926cbbffef22c2df1ffdb5c7014c9bf",
+  "application": 812103,
+  "sqlclRelease": "26.3.2.0",
+  "sqlclBuild": "26.3.2.330.1443",
+  "qualifiedToolPins": "progress/E.24/toolchain-candidate.json",
+  "branches": {
+    "main": "50dc0f5e7cfa4e1a9a6a297c008437f7d976570c",
+    "e26-classic": "b714a54a2d382c557c6ea0cb12481ceb4fb31556",
+    "e26-apexlang": "cb2575f53d8fef5a57eaa95148c6314b4e12dec6",
+    "e26-combined": "7e2c40a8d1d5283c21b8ec91a165f503886fd583",
+    "mixed-review": "f790630df21124f6c61e7a02f914cc597787a97d"
+  },
+  "acceptedCombinedRelease": false,
+  "targetMutations": false,
+  "generatedPayloadEdits": false
+}

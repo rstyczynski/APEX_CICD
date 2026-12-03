@@ -76,3 +76,8 @@ progress/E.24/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 
 # Exact captured APX fixture bytes used by E.24 verifier contracts.
 progress/E.24/validation-source/qualification/selection-inputs/*.apx whitespace=-blank-at-eol,-blank-at-eof
+
+# E.26 preserves exact native diagnostic logs and actual exported chat text.
+# Utility source and maintained narrative retain strict whitespace checks.
+progress/E.26/tests/*.log whitespace=-blank-at-eol,-blank-at-eof
+progress/E.26/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

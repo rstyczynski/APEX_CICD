@@ -1,5 +1,13 @@
 # Sprint E.25 closure
 
+## Reporting correction — 2026-12-03
+
+**Combined same-app Classic/APEXlang verification failed; combined delivery remains unresolved.** PBI-099/PBI-100's historical Done status records completion under their original reproduced-limitation alternatives, not a working combined release. Green evidence checks and APEXlang-only replay do not establish successful combined deployment, preservation of both changes or cross-format conflict protection. The existing experiment also does not establish technical impossibility supported by an explicit Oracle documentation claim.
+
+The [corrected completion report](sprint_E.25_completion_report.md#reporting-correction--2026-12-03) owns this interpretation and the Product Owner's stricter acceptance. [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) is Proposed for resolution through regular Oracle-documented paths, without hacks. Historical closure and evidence below remain unchanged; the statement that no E.25 mandatory work remained does not mean this product capability was delivered.
+
+## Historical closure record — 2026-12-02
+
 Closure accepted in explicitly authorized YOLO mode at 2026-12-02T21:46:46.562064+00:00. All four assigned acceptance criteria, BUG-1, actual fresh integrated-source validation, ordered quality gates and documentation/demonstration review pass. No unfinished mandatory sprint requirement or external blocker remains. Final origin publication is verified separately in the handover/finalization receipt. This closure does not adopt a production toolchain or accept Lifecycle Architecture/product readiness.
 
 ## Outcomes and proof

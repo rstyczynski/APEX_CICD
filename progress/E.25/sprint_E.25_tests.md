@@ -1,5 +1,11 @@
 # E.25 test execution
 
+## Reporting correction — 2026-12-03
+
+**Combined native verification failed in both global modes and after restaging.** The mixed evidence-consumer passed because it checked reproducible failure evidence under PBI-099/PBI-100's original limitation alternatives. Its passing result is not a successful combined-delivery test. No mixed release was accepted, deployed or safely repeated; preservation of both contributions and cross-format conflict protection remain undemonstrated. The green APEXlang-only replay results are separate.
+
+The [corrected completion report](sprint_E.25_completion_report.md#reporting-correction--2026-12-03) owns the reporting correction and [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) owns stricter follow-up acceptance. Existing native errors alone do not establish technical impossibility; that exception now requires an explicit applicable Oracle documentation claim and reproducible evidence. Raw logs and test receipts below remain historical and unchanged; this edit does not rerun or turn a failed native check green.
+
 ## Current execution state
 
 All ordered A3/B1/B2/B3 gates pass. Four new functions and three existing regression functions form the exact disjoint seven-function component; B2 freshly passes all 58 active cases, none skipped. [Quality receipt](tests/quality-gates.json) pins source, commands, actual timestamps, logs and hashes. A1/A2 are not selected by Test integration; no new pure product/support function needs a unit layer. Initial four new integration skeletons fail for missing evidence, as expected. Test is integration; no new pure product/support function warrants a new unit layer. Regression covers exact source/workflow/tool identity, all existing active verifier/definition/version/prepared/output contracts and actual current-candidate native provenance/retention. The [accepted design](sprint_E.25_design.md#testing-strategy) and exact disjoint [new](new_tests.manifest)/[existing](existing_tests.manifest) manifests own scope. No historical aggregate, subset, compiler-only or synthetic report is a candidate pass.

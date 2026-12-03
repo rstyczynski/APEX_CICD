@@ -1,0 +1,13 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+set sqlformat ansiconsole
+set linesize 200
+set pagesize 200
+project config -list -name apex.apexlang
+project config -list -name stage.softObjectIsolation
+project config -list -name export.apex.exptype
+
+Output:
+Unable to render the settings in a table format due to an error in the printing process
+Unable to render the settings in a table format due to an error in the printing process
+Unable to render the settings in a table format due to an error in the printing process

@@ -31,3 +31,7 @@ IT-2: stale and overlapping inputs fail before accepted delivery; corrected same
 IT-3: cite the exact Oracle restriction for this scenario/build, reproduce native boundary, explicitly report capability unavailable. No qualifying passage identified at design time. Pending.
 
 Material decision: freeze deployment until verification succeeds. Packaging a failed composition or manually importing selected components would not establish PBI-104. If documented native technology cannot meet the criterion, follow P1.4 and report the mismatch and alternatives for a Product Owner decision; do not implement a substitute. This is a feasibility decision gate, not a routine approval pause.
+
+## Continuation diagnostic refinement
+
+With the exact criterion retained, independently refresh the preserved overlapping APX-source/staged-payload case and then return to the combined pre-overlap revision. Compare native error identities before/after, rather than calling rejection of every mixed candidate conflict protection. This diagnostic can establish present same-format hash checking and correction only. It cannot satisfy IT-2's successful corrected mixed revalidation, IT-1 deployment or the R7 documentation alternative. No production/shared logic, gate level or acceptance change is introduced.

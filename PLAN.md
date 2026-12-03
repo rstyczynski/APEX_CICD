@@ -680,3 +680,5 @@ The initial regression levels protect source/toolchain readiness, affected share
 Backlog Items:
 
 * PBI-104. Resolve combined Classic/APEXlang delivery for the same app
+
+E.26 execution remains Progress after fresh native combined-verification failures. The Product Owner retained the exact criterion on continuation after interruption. The [execution outcome](progress/E.26/sprint_E.26_completion_report.md), [handover](progress/E.26/sprint_E.26_handover.md) and [remaining-requirement audit](progress/E.26/remaining-requirements.md) preserve actual evidence and the unresolved native boundary; no successful closure is recorded.

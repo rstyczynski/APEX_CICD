@@ -72,6 +72,7 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ s=re.sub(r"https?://login\.microsoftonline\.com/[^\s<>\"\']+", "[REDACTED unrelated authentication URL]",s)
  s=re.sub(r'(?i)([?&](?:cs|dialogCs)=)[A-Za-z0-9_%+/.=-]+',r'\1[REDACTED APEX checksum token]',s)
  s=re.sub(r'Aa1_[a-fA-F0-9]{24,64}', '[REDACTED transient generated secret]', s)
  s=re.sub(r'(?i)(session=)[0-9]+',r'\1[REDACTED APEX session token]',s)
@@ -111,7 +112,7 @@ def native_api_snapshot():
    return {k:clean(x) for k,x in v.items() if k not in ('memoryCitation',)}
   if isinstance(v,list):return [clean(x) for x in v if not (isinstance(x,dict) and x.get('type') in ('reasoning','Reasoning'))]
   if isinstance(v,str):
-   if any(x in v for x in PRIVATE_LABELS+('PID COMMAND','KeePassXC','ID: DocStage','outline sidebar')):return '[REDACTED unrelated private browser/process context]'
+   if any(x in v for x in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','KeePassXC','ID: DocStage','outline sidebar')):return '[REDACTED unrelated private browser/process context]'
    return redact(PRIVATE_LINE_PATTERN.sub( '[REDACTED unrelated personal browser tab]',v))
   return v
  kept=[]
@@ -162,7 +163,7 @@ def main():
     name=(p.get('namespace','')+'.' if p.get('namespace') else '')+p.get('name','Tool');calls[p.get('call_id')]=name;label='call';value=p.get('arguments',p.get('input',''))
    else:name=calls.get(p.get('call_id'),'Tool');label='result';value=p.get('output','')
    item={'record':n,'timestamp':stamp,'type':label,'name':name,'call_id':p.get('call_id'),'content':value}
-   if label=='result' and any(v in str(item['content']) for v in PRIVATE_LABELS+('PID COMMAND','KeePassXC','ID: DocStage','outline sidebar')):item['content']='[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]'
+   if label=='result' and any(v in str(item['content']) for v in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','KeePassXC','ID: DocStage','outline sidebar')):item['content']='[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]'
    if label=='result' and 'cua_repl' in name:
     try:
      value=json.loads(item['content']) if isinstance(item['content'],str) else item['content']

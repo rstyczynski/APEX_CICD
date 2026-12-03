@@ -1,5 +1,23 @@
 # RUP cycle — Sprint E.25 completion report
 
+## Reporting correction — 2026-12-03
+
+**Combined Classic/APEXlang delivery for the same application failed verification and was not delivered.** The APEXlang-only replay and its required gates passed; those results do not qualify mixed delivery. Each independently staged representation verified, but their combined distribution failed under both global modes and after native restaging on SQLcl 26.3.2.330.1443. No combined release was accepted, deployed or safely repeated, and preservation of both contributions and cross-format conflict protection were not demonstrated. The [native result and raw logs](mixed-staging-result.md) own that evidence.
+
+PBI-099/PBI-100 were historically closed Done because their original criteria explicitly allowed a reproduced limitation. Passing the evidence-consumer and sprint quality gates established that the experiment and reporting met those criteria; it did not establish successful combined delivery. An overall “all green” interpretation was misleading and is superseded by this correction. The observed failure establishes a limitation of the tested composition on the recorded build, not technical impossibility across regular Oracle paths. No explicit Oracle documentation claim establishing that impossibility is supplied by the existing result.
+
+The Product Owner now requires [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app): successful independently staged Classic/APEXlang delivery in one native release for the same app, preserving both intended changes and existing data through deployment and safe repeat, with fresh combined-candidate validation and stale/conflict checks. Only regular, Oracle-documented paths are permitted. No bypasses, generated-payload patches, custom delivery substitutes or silent replacement with common-format staging, two apps or separate releases may satisfy it. The sole exception requires an explicit, cited claim in authoritative Oracle documentation applicable to the exact scenario and toolchain, supported by reproducible native evidence; failure or documentation silence alone cannot close it. Any accepted impossibility outcome must still label the capability unavailable.
+
+There is no universal industry standard defining this vendor-specific composition. Oracle's [PROJECT reference](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.3/sqcug/project.html) documents native lifecycle commands, and its [APEX export/import guide](https://docs.oracle.com/en/database/oracle/apex/26.2/apxdc/exporting-and-importing-applications.html) documents SQL/APEXlang capture, including dual-format export. Rechecked on 2026-12-03, these sources do not establish either successful separately staged same-app composition or its impossibility. The stricter acceptance and no-hacks constraints are explicit Product Owner decisions, not a claimed universal standard or vendor restriction.
+
+This is a documentation/backlog correction, not a fresh Oracle execution. Historical closure decisions, raw logs, source identities and receipts below remain unchanged; PBI-104 is Proposed and unscheduled. The [project orientation](../../README.md#combined-classicapexlang-delivery-correction--2026-12-03) links the corrected interpretation and follow-up.
+
+## Progress-board correction — 2026-12-03
+
+At the Product Owner's subsequent explicit direction, the [PBI-099/PBI-100 progress-board rows](../../PROGRESS_BOARD.md) now display **failed** for the unresolved combined-delivery outcome, with direct failure-evidence links and PBI-104 identified as the resolution item. This is an intentional Product Owner-directed post-closure reporting correction using the method's existing failed item status, not a new experiment, a claim of ten retries or a sprint restart. It supersedes the earlier decision to leave these two board item statuses Done. PBI-099/PBI-100's original limitation-allowing criteria and historical closure remain recorded in BACKLOG and this report; the current board makes the failed capability explicit. E.25's sprint-level Done value records its historical closure and does not mean combined delivery passed. PBI-104 remains Proposed and unscheduled, linked from the affected rows without an invented sprint assignment or standalone board row.
+
+## Historical completion report — 2026-12-02
+
 Sprint E.25, YOLO, implemented/tested and closed Done. The [closure](sprint_E.25_closure.md), [handover](sprint_E.25_handover.md) and [requirement-to-evidence checklist](requirements-evidence.md) govern exact scope and publication.
 
 ## Phases executed

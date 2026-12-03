@@ -1,0 +1,42 @@
+[
+  {
+    "file": "01-combined-apexlang-verification.png",
+    "title": "Combined verification in APEXlang mode",
+    "observed": "Fresh native output reports one error: ApexChangelogFilesValid, f812103/ missing. Source/staged APEXlang payloads match.",
+    "requirement": "R1/R2/R6",
+    "evidence": "../tests/combined-apexlang-verify.log",
+    "captureMethod": "Chrome native app screenshot, cropped to log viewport after command execution"
+  },
+  {
+    "file": "02-combined-classic-verification.png",
+    "title": "Combined verification in Classic mode",
+    "observed": "After the native mode change, verification still reports one error: missing e24-qualify.sql.",
+    "requirement": "R1/R2/R6",
+    "evidence": "../tests/combined-classic-verify.log",
+    "captureMethod": "Chrome native app screenshot, cropped to log viewport after command execution"
+  },
+  {
+    "file": "03-native-restage-warning.png",
+    "title": "Native restage warns to remove Classic content",
+    "observed": "Native stage completes with a legacy-source/stage removal warning, and subsequent verification still reports one error.",
+    "requirement": "R1/R2/R6",
+    "evidence": "../tests/restage-apexlang.log",
+    "captureMethod": "Chrome native app screenshot, cropped to log viewport after command execution"
+  },
+  {
+    "file": "04-powerpoint-slide-9.png",
+    "title": "Native PowerPoint diagnostic-slide review",
+    "observed": "The actual final deck opens in PowerPoint. Slide 9 retains a readable native-error detail and honest unresolved-result caption.",
+    "requirement": "P9/presentation review",
+    "evidence": "../tests/presentation-review.json",
+    "captureMethod": "PowerPoint native app screenshot, cropped to the actual slide content during presentation review"
+  },
+  {
+    "file": "05-powerpoint-slide-16.png",
+    "title": "Native PowerPoint closing-slide review",
+    "observed": "The final slide records the Product Owner decision to retain the exact criterion and states that the tested composition remains unaccepted.",
+    "requirement": "P9/presentation review",
+    "evidence": "../tests/presentation-review.json",
+    "captureMethod": "PowerPoint native app screenshot, cropped to the actual slide content during presentation review"
+  }
+]

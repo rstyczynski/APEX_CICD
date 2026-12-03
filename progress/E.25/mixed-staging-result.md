@@ -1,5 +1,13 @@
 # Native same-application mixed staging result
 
+## Interpretation correction — 2026-12-03
+
+**This experiment failed combined verification and did not deliver the requested mixed release.** Passing the experiment's evidence checks and closing PBI-099/PBI-100 under their original limitation alternatives does not qualify combined delivery. The evidence below shows failure of the tested composition on SQLcl 26.3.2.330.1443, not technical impossibility across regular Oracle paths. No explicit Oracle documentation claim establishing that impossibility is supplied here. The proposed alternatives below were not qualified or selected as replacements.
+
+The [corrected E.25 completion report](sprint_E.25_completion_report.md#reporting-correction--2026-12-03) owns the reporting correction. [PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) now requires successful combined deployment and safe repeat preserving both changes and data, or explicit applicable Oracle documentation substantiating impossibility with reproducible evidence. Only regular Oracle-documented paths are allowed; no bypasses, generated-payload patches or custom delivery substitutes. The following experiment and its raw evidence remain historical, without a fresh execution claim.
+
+## Historical E.25 experiment result
+
 The exact SQLcl 26.3.2.330.1443 build stages and verifies each representation independently but refuses their combined distribution under either global apex.apexlang mode. PBI-099 and PBI-100 therefore take their expressly permitted evidenced-limitation outcome. Coexistence and cross-format conflict protection remain unqualified. No mixed release/archive was accepted or deployed. [Checklist](requirements-evidence.md), [native receipt](tests/mixed-native-limitation.json) and [frozen Git bundle](tests/mixed-native-history.bundle) retain reproducible source identities.
 
 ## Experiment and observed boundary
@@ -14,9 +22,9 @@ With classic mode, native [combined verify](tests/mixed-combined-classic-mode-ve
 
 An additional overlapping page-title edit passes compiler validation, while [native verification](tests/mixed-overlap-verify.log) adds an APEXlang source/staged payload-hash error. That establishes native same-format stale payload detection only. It does not establish semantic cross-format conflict protection, a corrected mixed deployment, or preservation of both intentions after two installs. Existing ownership/current-candidate review requirements are retained; this isolated unaccepted native composition diagnostic grants no operational merge/release status and introduces no replacement reservation system.
 
-## Supported alternatives for Product Owner decision
+## Historical alternatives proposed for Product Owner decision
 
-Retain one agreed representation per accepted release, integrate both intentions into that source and freshly validate the assembled application through native PROJECT. This is a potential supported mixed-authoring alternative, not the requested separate mixed staging result, and has not been implemented as a substitute.
+Retain one agreed representation per accepted release, integrate both intentions into that source and freshly validate the assembled application through native PROJECT. This is a candidate mixed-authoring alternative requiring verification against Oracle documentation, not the requested separate mixed staging result, and has not been implemented as a substitute. It cannot satisfy PBI-104's independently staged mixed-format requirement.
 
 Alternatively keep classic and APEXlang delivery experiments separate until Oracle supports and documents per-application/per-stage representation composition and preservation under the exact qualified build. Seek vendor clarification/fix with the retained reproducer. Two applications or separate releases would change the accepted same-application/one-release goal and need Product Owner scope selection. A custom stage/deployment framework would replace native PROJECT and remains outside authorization under architecture policy.
 

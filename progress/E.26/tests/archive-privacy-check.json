@@ -1,0 +1,4 @@
+{
+  "findings": [],
+  "scope": "Credential-shaped tokens, unrelated authentication URLs and observed unrelated Office metadata; explicit redaction markers retained. No claim of exhaustive secret detection."
+}

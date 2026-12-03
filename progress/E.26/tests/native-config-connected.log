@@ -1,0 +1,10 @@
+SQLcl: Release 26.3.2.0 Production Build: 26.3.2.330.1443
+Input (saved profile outside checkout):
+project config -list -name apex.apexlang -verbose
+project config -list -name stage.softObjectIsolation -verbose
+project config -list -name export.apex -verbose
+
+Output:
+Unable to render the settings in a table format due to an error in the printing process
+Unable to render the settings in a table format due to an error in the printing process
+Unable to render the settings in a table format due to an error in the printing process
