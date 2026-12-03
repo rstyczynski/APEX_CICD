@@ -1,0 +1,12 @@
+{
+  "verifiedAtUTC": "2026-12-03T09:09:37.985744+00:00",
+  "observedRootCommit": "fd7618f854e591999ba4c61cd73367a0626880ef",
+  "originMainMatches": true,
+  "combinedSourceCommit": "7e2c40a8d1d5283c21b8ec91a165f503886fd583",
+  "sourceCheckoutClean": true,
+  "nativeDiagnosticHashesAndCountsChecked": 15,
+  "consolidatedNativeLogs": 23,
+  "newNativeExecution": false,
+  "reasonNotRepeated": "Candidate, native implementation, toolchain pins and accepted criterion unchanged; no fix/path supplied. Existing exact observed diagnostics retain applicability.",
+  "acceptance": "R1\u2013R5 unmet and R7 alternative unsubstantiated; no closure"
+}

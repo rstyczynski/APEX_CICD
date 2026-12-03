@@ -37,3 +37,31 @@ The [initial SQL-format attempt](tests/sql-format-apexlang.log) refuses the old 
 [Recovery actions](tests/sql-format-native-recovery.json) and [distribution inventories](tests/sql-format-distribution-inventory.json) establish exactly what moved/generated and that source definitions stayed unchanged. The missing-next scaffold on whole regeneration is recoverable in principle and is not asserted as the external blocker. Restoring scaffold alone cannot restore the independently staged contribution that native regeneration omitted. No release/package/deploy follows these failed candidates.
 
 The failed output is committed separately on diagnostic branch e26-sql-format in the sprint repository. The working checkout is clean on the original e26-combined branch. The [diagnostic index](tests/native-diagnostics-index.json) separately records these four new runs and hashes, preserving the original eleven observations. R1/R2 remain unmet and R7 remains unproven.
+
+## Artifacts
+
+Consolidated execution-log navigation required by the canonical manager Phase5 inline audit. These include native help, repaired setup failures and diagnostics as well as acceptance-related observations. A listed log is not a passing gate. The [diagnostic hash/count index](tests/native-diagnostics-index.json) separately identifies the fifteen qualification/rehearsal/overlap/SQL-format observations. No A3/B qualification log is invented.
+
+- [apexlang-verify.log](tests/apexlang-verify.log)
+- [classic-verify-corrected.log](tests/classic-verify-corrected.log)
+- [classic-verify-verbose.log](tests/classic-verify-verbose.log)
+- [classic-verify.log](tests/classic-verify.log)
+- [combined-apexlang-verify.log](tests/combined-apexlang-verify.log)
+- [combined-classic-verify.log](tests/combined-classic-verify.log)
+- [config-mode-help.log](tests/config-mode-help.log)
+- [config-tty.log](tests/config-tty.log)
+- [native-config-connected.log](tests/native-config-connected.log)
+- [native-config-plain.log](tests/native-config-plain.log)
+- [native-config.log](tests/native-config.log)
+- [native-inspect.log](tests/native-inspect.log)
+- [overlap-diagnostic.log](tests/overlap-diagnostic.log)
+- [overlap-return-to-combined.log](tests/overlap-return-to-combined.log)
+- [rehearsal-apexlang.log](tests/rehearsal-apexlang.log)
+- [rehearsal-classic.log](tests/rehearsal-classic.log)
+- [rehearsal-combined.log](tests/rehearsal-combined.log)
+- [restage-apexlang.log](tests/restage-apexlang.log)
+- [restage-classic.log](tests/restage-classic.log)
+- [sql-format-apexlang.log](tests/sql-format-apexlang.log)
+- [sql-format-classic.log](tests/sql-format-classic.log)
+- [sql-format-install-only-recovery.log](tests/sql-format-install-only-recovery.log)
+- [sql-format-regenerate.log](tests/sql-format-regenerate.log)
