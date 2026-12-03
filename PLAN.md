@@ -663,3 +663,20 @@ Backlog Items:
 * PBI-103. Compare APEXlang replay with historical classic evidence
 
 Closure: all four assigned criteria (including the expressly permitted mixed native limitation), BUG-1, fresh integrated-source native behavior, ordered A3/B1/B2/B3 gates and autonomous documentation/demonstration review pass. [Closure](progress/E.25/sprint_E.25_closure.md), [handover](progress/E.25/sprint_E.25_handover.md) and [quality receipt](progress/E.25/tests/quality-gates.json) retain exact evidence and limits. Origin publication is recorded by the finalization receipt.
+
+## Sprint E.26 - Resolve combined Classic/APEXlang delivery for the same app
+
+Status: Progress
+Mode: YOLO
+Test: integration
+Regression: smoke, unit, integration
+
+By Product Owner direction on 2026-12-03, assign [PBI-104](BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) to this Elaboration sprint in YOLO mode. The [combined-delivery follow-up](docs/apexlang-investigation.md#combined-delivery-resolution--2026-12-03) provides context; BACKLOG owns the unchanged acceptance criteria. Activated on 2026-12-03 by explicit Product Owner end-to-end execution authorization, superseding the earlier planning-only restriction. PBI-104 remains Proposed, and no production-readiness or Lifecycle Architecture acceptance is implied.
+
+New integration validation must cover one native release for the same application containing independently staged Classic and APEXlang contributions, combined deployment and safe repeat, preservation of both intended changes and existing data, and stale/conflicting-input rejection followed by corrected revalidation. Only regular Oracle-documented paths on a compatible pinned toolchain are allowed. The sole technical-impossibility outcome requires an explicit applicable Oracle documentation claim plus reproducible native evidence and must report the capability as unavailable. Failed local verification or documentation silence alone does not satisfy acceptance.
+
+The initial regression levels protect source/toolchain readiness, affected shared test/evidence contracts and native delivery/data-preservation behavior. Before execution, apply the P15 dependency, coverage and cost audit to select the affected checks, partition new and existing assertions and reconcile these levels and executable scope with the test design; do not inherit the entire historical aggregate. Add new unit coverage if supporting logic changes. Reuse historical E.24/E.25 evidence only with stated applicability; it cannot attest a new combined candidate.
+
+Backlog Items:
+
+* PBI-104. Resolve combined Classic/APEXlang delivery for the same app

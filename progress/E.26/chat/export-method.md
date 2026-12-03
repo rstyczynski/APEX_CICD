@@ -1,0 +1,3 @@
+# E.26 accessible history
+
+Snapshots use supported Codex app-server stdio thread/read with includeTurns=true, supplemented by persisted current-thread records for exact tool details. The first sandbox attempt failed local state initialization; the escalated retry succeeded. Each timestamped snapshot includes paired conversation Markdown/HTML and separate tool activity and structured sources. Coverage, truncation and unavailable buffered/later turns are recorded per snapshot. No reconstruction or completeness claim. Internal reasoning/instructions/accounting are excluded; credential-shaped tokens and unrelated private metadata are redacted explicitly. [Reader](../read_history_api.py), [renderer](../archive_chat.py), [index](index.md).

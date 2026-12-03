@@ -1,0 +1,15 @@
+# E.26 requirement-to-evidence checklist
+
+[Backlog PBI-104](../../BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) owns R1–R7. [PLAN E.26](../../PLAN.md#sprint-e26---resolve-combined-classicapexlang-delivery-for-the-same-app) owns levels/assignment. [Setup](sprint_E.26_setup.md) records authority. All outcomes below are pending until linked to actual execution.
+
+- [ ] R1: one application, two independently staged Classic/APEXlang contributions, one native release.
+- [ ] R2: successful native verification and packaging, compatible pinned release/build.
+- [ ] R3: combined deployment and safe repeat.
+- [ ] R4: independent source/target and behavioral evidence preserving both intentions and existing data, fresh combined-candidate tests.
+- [ ] R5: stale/conflicting-input rejection, corrected revalidation.
+- [ ] R6: regular Oracle-documented path; no generated payload edits, bypass or custom replacement; no common-format staging, separate apps or separate releases.
+- [ ] R7 alternative to R1–R5: explicit applicable Oracle documentation passage plus reproducible native evidence; report capability unavailable. Silence/local failure is insufficient.
+- [ ] P15: affected coverage/cost/dependency audit and exact disjoint validation scope before construction; ordered Test integration then Regression smoke/unit/integration (new unit if support logic changes).
+- [ ] P8/P9 and user execution instructions: actual demonstration, readable PPTX/walkthrough, manual, evidence index/gallery, archive, audited local commits and final origin publication. Closure only after every required outcome passes.
+
+Investigation choices, not extra acceptance requirements: reuse frozen E.25 branches for reproduction, test global modes and native restage, investigate component scope and documented representation settings. These do not weaken the criterion or predetermine a limitation outcome.

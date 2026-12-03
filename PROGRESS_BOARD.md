@@ -98,7 +98,8 @@
 | Sprint E.24 | Done | PBI-097.2 | Done |
 | Sprint E.24 | Done | PBI-101.1 | Done |
 | Sprint E.24 | Done | PBI-101.2 | Done |
-| Sprint E.25 | Done | PBI-099 | Done |
-| Sprint E.25 | Done | PBI-100 | Done |
+| Sprint E.25 | Done | [PBI-099](BACKLOG.md#pbi-099-assemble-classic-and-apexlang-staging-in-one-native-release) | **failed** — combined verification failed; no combined deployment preserving both changes. [Failure evidence](progress/E.25/mixed-staging-result.md). Resolution: [PBI-104](BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) (Proposed, unscheduled). |
+| Sprint E.25 | Done | [PBI-100](BACKLOG.md#pbi-100-verify-conflicts-and-stale-state-handling-in-mixed-staging) | **failed** — combined delivery rejected; cross-format preservation/protection unqualified. [Failure evidence](progress/E.25/mixed-staging-result.md). Resolution: [PBI-104](BACKLOG.md#pbi-104-resolve-combined-classicapexlang-delivery-for-the-same-app) (Proposed, unscheduled). |
 | Sprint E.25 | Done | PBI-102 | Done |
 | Sprint E.25 | Done | PBI-103 | Done |
+| Sprint E.26 | designed | PBI-104 | designed |
