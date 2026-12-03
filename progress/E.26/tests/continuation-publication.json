@@ -1,0 +1,9 @@
+{
+  "verifiedAtUTC": "2026-12-03T09:07:47.645948+00:00",
+  "publishedMain": "070171ab2f690d85a1feb5d9bbdcbdc3ec42e620",
+  "remoteMain": "070171ab2f690d85a1feb5d9bbdcbdc3ec42e620",
+  "matches": true,
+  "sprintDiagnosticBranch": "27f4c6ebb5a3999df38038274d294f353e4dc384",
+  "lifecycle": "Progress, exact PBI-104 criterion unmet, closure not recorded",
+  "scope": "Observed continuation publication. Final receipt/history supplement follows this commit; its own publication and final reply require next continuation capture."
+}
