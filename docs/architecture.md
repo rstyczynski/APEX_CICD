@@ -458,6 +458,8 @@ The [E.20 accepted design](../progress/E.20/sprint_E.20_design.md) tests three i
 
 ## E.21 apxTest elaboration
 
+The [apxTest SRS](apx_test_SRS.md) serves as its development contract and links the planned input/evidence, native-interface, module and gate capabilities to their backlog acceptance. It preserves the native responsibilities defined here; exact new interfaces and gate precedence belong to the assigned design, not the historical prototype.
+
 The [E.21 design](../progress/E.21/sprint_E.21_design.md) adds narrow JavaScript selection/evidence glue around native Git, utPLSQL, SQLcl PROJECT and visible Actions steps. The [implementation record](../progress/E.21/sprint_E.21_implementation.md) records verified Oracle/hosted behavior and native release qualification, with handover/lifecycle disposition tracked separately.
 
 The [E.21 correction design](../progress/E.21/sprint_E.21_corrections.md) strengthens committed-input comparison through native Git object/index reads and uses Oracle DBMS_METADATA for logical definitions and dependent grants. Independent committed-source authoring baselines are frozen before native target deployment. Manifests consume the frozen baseline; target before/after/cleanup comparisons establish stability separately. Native SQLcl PROJECT continues to own the complete delivery lifecycle. Supported/excluded definition scopes and the qualification limits are documented in the [utility operating reference](../sprint-work/E.21/README.md#committed-inputs-and-independent-native-definitions). Physical storage and runtime identity counters remain separate environment concerns.

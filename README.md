@@ -32,6 +32,12 @@ An executable delivery example for Oracle APEX and Oracle Database. A small Foun
 
 The prototype runs on one Podman host using supported Oracle automation interfaces and small Bash/Python scripts. The source is public at [rstyczynski/APEX_CICD](https://github.com/rstyczynski/APEX_CICD). E.15 adds a bounded hosted GitHub/Oracle experiment; its assigned hosted experiment is verified; production qualification remains future work.
 
+## apxTest SRS
+
+The [apxTest SRS](docs/apx_test_SRS.md) is the development contract for mandatory product capabilities, including CLI/PLSQL/JavaScript access, the reusable GitHub Action, shared local/CI verification and the agreed native testing, evidence, file/module policy and reporting features. Its roadmap orders unfinished PBI-093–095, PBI-105–116 and PBI-118 work while preserving mandatory baseline behavior; agent-assisted authoring and the separate adoption checkpoint are distinguished explicitly. The [SRS review](docs/apx_test_SRS_review.md) records corrected gaps and remaining design decisions. BACKLOG owns individual acceptance criteria; sprint assignment and execution remain in PLAN and PROGRESS_BOARD.
+
+The [implemented capability audit](docs/apxtest-capability-audit.md) maps code, original backlog requirements and delivery evidence, separating implemented obligations from the proposed roadmap.
+
 ## Sprint E.22 — traceable, shorter validation
 
 Sprint E.22 is complete. All selected gates, native qualification, demonstration, presentation and final offline gallery navigation pass. The [closure](progress/E.22/sprint_E.22_closure.md) records acceptance and scope limits; the [gallery verification](progress/E.22/tests/gallery-verification.md) resolves the earlier access blocker.
@@ -48,7 +54,7 @@ Start with the [complete walkthrough](progress/E.21/sprint_E.21_increment_demo.m
 
 The [manual native utPLSQL walkthrough](progress/E.21/user_manual.md#manual-utplsql-execution-behind-apxtest) explains direct SQL calls, output capture and evidence limits. [PBI-094](BACKLOG.md#pbi-094-record-manual-utplsql-runs-as-verifiable-apxtest-evidence) proposes supported recording tools for this flow; it is unscheduled and does not change current pipeline acceptance.
 
-[PBI-095](BACKLOG.md#pbi-095-reuse-verified-apxtest-evidence-before-rerunning-tests) proposes optional verified-evidence reuse before developer test execution, with explicit reuse/rerun reasons and mandatory fresh integration/release PR gates preserved. It is Proposed and unscheduled; current run behavior is unchanged.
+[PBI-095](BACKLOG.md#pbi-095-reuse-verified-apxtest-evidence-before-rerunning-tests) makes verified-evidence reuse a mandatory delivery capability with optional developer invocation, explicit reuse/rerun reasons and mandatory fresh integration/release PR gates preserved. PBI-094's native-run recording is also mandatory. Both are Proposed and unscheduled; current run behavior is unchanged.
 
 ## E.25 APEXlang replay and native mixed-staging result
 

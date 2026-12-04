@@ -680,6 +680,8 @@ Test: Demonstrate E.5 and E.6 single-change and bulk CLI and real PR-workflow ex
 
 Status: Proposed
 
+The retained E.21 criteria below qualify the original full hosted execution path. For current product requirements, PBI-095 and PBI-123 also require a CI path that independently verifies and reuses committed developer evidence. The full hosted path remains available for forced fresh execution and policy-required runs.
+
 #### Agreed acceptance criteria and command contract
 
 The Product Owner explicitly requested retention of all agreed acceptance criteria and both bulk commands with this item on 2026-12-01; this item therefore includes more detail than the usual concise backlog format. These are requirements for future delivery, not implemented commands, recorded test results or authorization to begin implementation. By the Product Owner's subsequent clarification on the same date, this item remains Proposed and is assigned to [Sprint E.21](PLAN.md#sprint-e21---deliver-apxtest-cli-and-pr-evidence-validation), which is Planned in YOLO mode; the earlier unscheduled state is superseded. No sprint is activated by this planning/publication change, and no existing item is reprioritized.
@@ -779,7 +781,7 @@ Status: Proposed
 
 ### PBI-094. Record manual utPLSQL runs as verifiable apxTest evidence
 
-Provide supported apxTest tooling that prepares test metadata, captures developer-authored native utPLSQL executions and generates evidence without developers constructing evidence manifests themselves. Support single-test, suite and bulk recording from the developer CLI and approved developer-triggered and PR workflows, preserving native utPLSQL discovery, hooks, options and reporting and using the existing shared CLI and GitHub Actions verifier. Bind observed results to the committed application, dependencies, tests, manual SQL and effective options, independently validated database definitions, execution environment and cleanup; retain unrelated-file reuse while rejecting relevant drift, incomplete coverage, failures and tampering. Distinguish local diagnostic evidence from authenticated pipeline acceptance: workstation output alone must not satisfy the existing publisher and candidate trust policy, and partial runs must not authorize complete integration or release gates.
+As a mandatory apxTest capability, provide supported tooling that prepares test metadata, captures developer-authored native utPLSQL executions and generates evidence without developers constructing evidence manifests themselves. Support single-test, suite and bulk recording from the developer CLI and approved developer-triggered and PR workflows, preserving native utPLSQL discovery, hooks, options and reporting and using the existing shared CLI and GitHub Actions verifier. Bind observed results to the committed application, dependencies, tests, manual SQL and effective options, independently validated database definitions, execution environment and cleanup; retain unrelated-file reuse while rejecting relevant drift, incomplete coverage, failures and tampering. Distinguish local diagnostic evidence from authenticated pipeline acceptance: workstation output alone must not satisfy the existing publisher and candidate trust policy, and partial runs must not authorize complete integration or release gates.
 
 Test: Demonstrate real E.5 and E.6 single-test, suite and bulk native calls recorded without hand-written evidence through CLI and approved workflows, equivalent shared-verifier decisions, unchanged-scope reuse and enforced rejection of stale source or database definitions, altered scripts/options/reports, failed or missing tests, incomplete coverage, failed cleanup and unauthenticated workstation evidence, followed by accepted fresh complete hosted evidence.
 
@@ -787,9 +789,9 @@ Status: Proposed
 
 ### PBI-095. Reuse verified apxTest evidence before rerunning tests
 
-Provide an optional developer execution mode that first verifies supplied prior evidence and skips only the required tests fully covered by evidence still valid under the shared verifier, reducing repeated Oracle execution. Permit reuse after unrelated file changes, but require fresh execution for missing, stale, failed, incomplete, tampered or insufficiently trusted evidence and after relevant source, dependency, test, runner, policy, option or environment changes. Explain each reuse or rerun decision, retain attribution to the original execution without presenting reuse as a new test run, and let developers explicitly request fresh execution. Support selective and bulk developer use without weakening native utPLSQL suite lifecycle, required coverage or authenticated acceptance, and preserve mandatory fresh complete validation for current integration and release PR candidates.
+As a mandatory apxTest capability, provide an optional developer mode for selective and bulk execution that reuses evidence only for required tests it fully covers, preserving the native utPLSQL suite lifecycle and required coverage. Unrelated edits and an apxTest upgrade alone permit reuse when the current verifier supports the evidence format and verifies the original execution against current policy. Explain each decision, retain original execution and runner attribution, and rerun affected tests for unsupported formats, missing, stale, failed, incomplete, altered or insufficiently trusted evidence, or invalidating changes to source, dependencies, tests, runner, policy, options or environment. Honor explicit fresh requests and require CI to verify committed developer evidence against the current proposed merge and approved trust policy, reuse qualifying results and execute the remaining required scope.
 
-Test: Demonstrate with real E.5 and E.6 selective and bulk cases that valid unchanged-scope evidence avoids native test execution, unrelated edits permit reuse, invalid or insufficient evidence triggers the required fresh execution, explicit fresh requests always execute, decisions retain original provenance, and current integration and release PR gates cannot be skipped through reuse.
+Test: Using real E.5 and E.6 selective and bulk cases, show that unchanged scope, unrelated edits and a verifier upgrade with compatible valid evidence avoid native reruns and preserve original provenance, that an unsupported format or evidence insufficient under current policy produces a specific reason and fresh execution, that explicit fresh requests always execute, and that CI reuses fully verified committed developer evidence without native reruns while a target-branch change invalidating only one suite causes that suite to run again.
 
 Status: Proposed
 
@@ -866,3 +868,155 @@ Test: Demonstrate successful native verification, packaging, combined deployment
 Status: Done
 
 Product Owner disposition — 2026-12-03: accepted as completed with the answer that this request is not supported by Oracle. This later explicit decision closes the investigation; the original Test criterion above is retained and is not reported as passed.
+
+### PBI-105. Test dirty files or named commits with content-bound evidence
+
+Allow apxTest to test current working-tree files, including uncommitted and untracked relevant files, or an explicitly named Git revision, including an older commit, so developers can validate unfinished or historical work. For every local or CI test run, retain a machine-readable evidence file recording Git’s pre-execution blob ID, path and mode for every present file in scope, including unchanged dependencies, record absent paths, and reject reuse if inputs change during execution. Associate evidence with a commit only when its complete relevant paths, modes and contents match the tested fingerprints, allowing unrelated differences while preserving the original execution identity and results. Establish database correspondence to the selected source without overwriting current work, and preserve native tool responsibilities, version compatibility and existing authenticated fresh integration and release candidate requirements.
+
+Test: Inspect the retained evidence files for passing and failing runs to verify every covered file’s Git blob ID, including an unchanged dependency, and demonstrate real dirty-worktree, named-current-commit and older-commit test runs with matching database definitions and compatible tools, accepted commit association only for matching relevant inputs, distinct Git blob IDs for partially staged versions before any candidate commit exists, rejection of staged-content mismatches and input changes during execution, permitted unrelated differences, preserved working files and original evidence provenance, and unchanged authenticated fresh integration and release gates.
+
+Status: Proposed
+
+### PBI-106. Configure apxTest project policy
+
+Let projects declare apxTest policy in .asptest/config.yaml, including the selected mode, protection file patterns and conditional exclusion rules. Make the effective policy visible and validate it consistently for developer and pipeline use so configuration errors cannot silently weaken required checks. Preserve independent approval and evidence freshness requirements for policy changes.
+
+Test: Demonstrate valid project configuration is interpreted consistently locally and in CI, protection patterns and exclusion conditions are attributable to configured rules, invalid settings are rejected, and unapproved or relevant changed policy cannot authorize existing evidence.
+
+Status: Proposed
+
+### PBI-107. Support permanent apxTest file exclusions
+
+Let projects declare permanent test-selection exclusions in .asptestignore so intentionally untested files need no conditional exception. Apply these exclusions in both restricted and relaxed modes and identify excluded files and their matching rules without presenting them as tested. Reconcile exclusions with configured protection rules and existing approved-policy and dependency safeguards so conflicts cannot silently remove required test inputs.
+
+Test: Demonstrate permanent exclusions apply in both active modes with visible matching rules, nonexcluded files retain their applicable obligations, and conflicting protection or required-dependency exclusions are reported rather than silently accepted.
+
+Status: Proposed
+
+### PBI-108. Enforce restricted, relaxed and unrestricted apxTest modes
+
+Let projects choose how strictly apxTest requires files to belong to tests. Restricted mode requires every file outside permanent exclusions to belong to one or more tests; relaxed mode permits configured conditional exclusions and requires pipeline warnings naming those files and the exclusion reasons. Unrestricted mode disables apxTest at the commit hook while leaving required CI acceptance checks in force. In either active mode verify offered evidence against the complete relevant staged paths, modes and Git object IDs, permitting mapped work to remain pending when association fails and execution is deferred.
+
+Test: Demonstrate restricted-mode rejection of an unmapped nonexcluded file, relaxed-mode acceptance of permitted conditional exclusions with pipeline warnings and rejection when their conditions are unmet, and unrestricted commit-hook bypass without claiming tests ran or disabling required CI checks.
+
+Status: Proposed
+
+### PBI-109. Defer defined tests to pipeline execution
+
+Allow developers to define tests and their file mappings while deferring execution to the pipeline, so local test execution is not required merely to commit. A defined, mapped test may satisfy restricted-mode file-assignment requirements while remaining visibly pending execution, distinct from a passing test or an excluded file. Require the pipeline to execute all deferred required tests for the actual candidate and produce matching evidence before integration or release acceptance, preserving existing authentication, freshness and completeness requirements.
+
+Test: Demonstrate a commit with defined, mapped but locally unexecuted tests is allowed and reported as pending, an unmapped file still fails restricted mode, and actual pipeline execution produces candidate-bound results while failed, missing or skipped required tests block acceptance.
+
+Status: Proposed
+
+### PBI-110. Verify native utPLSQL results and configurable coverage thresholds
+
+Verify native utPLSQL unit-test results and coverage reports against approved project policy, including configurable thresholds for coverage metrics supplied by the qualified utPLSQL toolchain. Require complete passing results for the required tests and coverage of the declared source scope, retaining the native counts, coverage denominator, exclusions and measurement limitations so missing or unavailable measurements cannot appear to satisfy a threshold. Keep scenario design and assertions with test authors and execution, measurement and reporting with utPLSQL; apxTest verifies native reports and their source-bound evidence without inventing metrics or inferring behavioral adequacy from coverage percentages. Preserve permitted pipeline deferral and existing freshness and authenticity checks, with broader test levels left to future scope.
+
+Test: Demonstrate actual native utPLSQL reports are accepted when required tests pass and configured coverage thresholds are met for the declared source scope, while failing or missing required tests, below-threshold coverage, missing or unsupported required metrics, narrowed coverage scope and altered or stale reports are rejected, with native measurement details preserved and deferred execution remaining pending until qualifying results arrive.
+
+Status: Proposed
+
+### PBI-111. Override test-level gates for a pipeline run
+
+Allow approved pipeline-run gate settings to override corresponding test-level gate settings, including coverage thresholds, so a pipeline can apply its intended acceptance requirements. Keep test-level settings for gates without a pipeline override and report each effective setting with its value, source and overridden value where applicable. Bind the effective settings and verification decision to the run evidence, preserving native utPLSQL measurements and existing source, freshness and authenticity checks rather than changing test results to satisfy an override.
+
+Test: Demonstrate a pipeline run overrides selected test-level gates with both higher and lower configured thresholds, retains settings without overrides, records effective values and their origins, evaluates unchanged native reports against the effective gates, and rejects unauthorized overrides or evidence presented under different effective settings.
+
+Status: Proposed
+
+### PBI-112. Qualify direct database-object tests through apxTest
+
+Support native utPLSQL tests that exercise tables, constraints, views and triggers directly through DML, queries and assertions without requiring an application API wrapper. Reuse existing apxTest execution and verification wherever sufficient, extending only demonstrated gaps in source-to-suite mappings, declared object dependencies, isolated preparation or cleanup. Verify native results and apply PBI-110 coverage gates only to executable PL/SQL objects supported by the qualified utPLSQL toolchain, distinguishing test assignment and passing behavioral assertions from measured code coverage. Report coverage as not applicable for objects without native executable-code coverage rather than inventing table, constraint or view coverage percentages, while retaining source/database matching, evidence integrity and cleanup guarantees.
+
+Test: Demonstrate direct table DML and constraint rejection, view-result comparison and trigger effects through apxTest locally and in CI, with controlled defects causing native failures, relevant object-definition changes invalidating evidence, native trigger coverage where supported, explicit coverage nonapplicability for tables, constraints and views, and preserved unrelated data after cleanup.
+
+Status: Proposed
+
+### PBI-113. Define APEX application modules by source files
+
+Group application source files into named modules so each module has a defined scope for its gates. Select tests from reviewed file-to-test mappings and explain which files belong to each module. Preserve native source layout, expose unassigned or ambiguously assigned files and bind module membership to the evidence used for its gates.
+
+Test: Group exported files into two modules, show each gate’s file scope and any ownership gaps, select each mapped test once for a shared file change, and detect when a membership change invalidates prior module gate evidence.
+
+Status: Proposed
+
+### PBI-114. Apply module-level gates to native utPLSQL results and coverage
+
+Let projects configure separate quality gates for declared modules using required native utPLSQL test results and supported coverage metrics, building on PBI-110 and the file-based module definitions. Verify each module against its declared source and test scope, retaining native counts, coverage denominators, exclusions and limitations so an application-wide average cannot hide a failing module. Evaluate test and module gates independently over their declared scopes and require every applicable gate to pass, binding module definitions, effective settings and the target of each approved pipeline override to the evidence. Treat objects without native executable-code coverage as not applicable for coverage percentages while still requiring their mapped tests, leaving measurement to utPLSQL and scenario design to test authors.
+
+Test: Demonstrate different gates for two business modules and a shared module using actual native reports, reject both a failing test gate within a passing module and a failing module gate with passing test gates despite an acceptable application total, reject incomplete modules or missing expected coverage objects, report nonapplicable metrics, and verify that an approved override changes only its targeted gate while evidence records effective settings and decisions after overrides and relevant source or module-definition changes.
+
+Status: Proposed
+
+### PBI-115. Provide native utPLSQL HTML coverage reports
+
+Let developers and pipeline users request and retrieve native utPLSQL HTML coverage reports with navigable summaries and source-level detail alongside the run's machine-readable results. Retain the report and required supporting assets as attributable run artifacts, with integrity references and effective nonsecret coverage options, source mappings, scope and exclusions recorded in evidence. Preserve native measurements and required test and coverage gates; an HTML report must not substitute for missing machine-readable evidence or turn a failing run into an accepted result.
+
+Test: Demonstrate actual local and pipeline runs produce retrievable, browser-readable native HTML coverage with working detail navigation and matching machine-readable measurements, recorded effective options and artifact integrity checks, while failing tests, unmet coverage gates and missing or altered required reports prevent acceptance.
+
+Status: Proposed
+
+### PBI-116. Pass native utPLSQL-cli options through apxTest
+
+Let advanced users supply native utPLSQL-cli options through apxTest while retaining ordinary apxTest selection, evidence and gate behavior. Forward supported options with their native meaning on a pinned, qualified client and framework combination, and explain unsupported options or conflicts instead of silently ignoring them. Record effective nonsecret native options, relevant configuration and file mappings in evidence, binding behavior-affecting inputs to freshness and preserving secret redaction. Verify actual executed test and coverage scope against the approved effective gates so narrowed selectors, filters, exclusions or reporter choices cannot silently satisfy broader requirements.
+
+Test: Demonstrate native selector, execution, reporter and coverage options produce equivalent native behavior directly and through apxTest, retain attributable effective options and reports without secrets, reject unsupported or conflicting options explicitly, and prevent reduced test scope, omitted coverage objects, absent required reports or changed relevant options from authorizing broader required gates.
+
+Status: Proposed
+
+### PBI-117. Assist authors in generating native utPLSQL tests with an agent
+
+Help test authors generate reviewable native utPLSQL test packages and synthetic fixtures from selected application source, database definitions and declared behavioral requirements. Support existing API calls and direct database-object tests using native assertions, annotations and setup/cleanup patterns, identifying assumptions and missing expected behavior rather than treating the implementation as proof of correctness. Preserve existing tests and application code, keep scenario and assertion ownership with test authors, and use ordinary apxTest execution and native utPLSQL reports to assess the generated tests. Keep agent assistance optional for authoring so running tests, measuring coverage and verifying evidence never requires AI or a parallel testing framework.
+
+Test: Demonstrate actual agent-assisted generation of reviewable native tests for an existing API and direct database objects, trace assertions to supplied requirements, expose missing behavioral assumptions, execute the tests through apxTest without AI, detect a controlled defect, and retain native results and applicable coverage with isolated fixture cleanup and existing source preserved.
+
+Status: Proposed
+
+### PBI-118. Expose shared apxTest capabilities through a JavaScript API
+
+As a mandatory apxTest interface, provide a documented callable JavaScript API for the supported selection, native execution or recording, report retrieval and evidence verification capabilities. Reuse the same implementation and effective native options, module policy and gate decisions as the CLI and GitHub Action where applicable, without duplicating utPLSQL execution or measurement logic. Expose attributable results, pending work and actionable failures to callers while preserving source identity, complete required scope, freshness, cleanup and authenticated pipeline acceptance boundaries.
+
+Test: Demonstrate a JavaScript caller selects and executes real native tests, retrieves native reports and verifies evidence with decisions equivalent to the corresponding CLI and Action paths, including native failure, relevant input or option drift, incomplete scope and unauthorized evidence rejection, using documented API contracts without AI.
+
+Status: Proposed
+
+### PBI-119. Investigate optional database inputs for apxTest retesting
+
+Investigate whether test authors can declare database inputs alongside Git file fingerprints so apxTest can identify tests affected by database changes alone. Assess object definitions, grants, selected rows and session settings for reliable change detection without exposing sensitive values.
+
+Test: With Git inputs fixed, document which declared changes require retesting, which unrelated changes permit reuse and which inputs cannot be verified, using observed Oracle cases that include row insertion, update and deletion.
+
+Status: Proposed
+
+### PBI-120. Pilot apxTest with an outside developer on their own application
+
+Validate that a developer outside the apxTest team can use the published instructions to diagnose and correct a defect in their own APEX application. Record any assistance the developer needs from the apxTest team so gaps in the instructions can be addressed.
+
+Test: Using the published instructions independently, the developer introduces a controlled defect in an exported package, explains why apxTest selects its mapped native test, observes the expected Oracle failure, fixes the package and obtains a fresh authenticated passing test run for the corrected PR candidate.
+
+Status: Proposed
+
+### PBI-121. Analyze native APEX references to explain test impact
+
+Trace references recorded by APEX to identify affected application files and explain their reviewed file-to-test mappings. Distinguish shared component usage, group membership and database object references, identify unresolved references and keep the analysis attributable to the source under test.
+
+Test: Change only the shared Countries list of values, trace its exported references to pages 10, 20 and 30, run country_choices once for pages 10 and 20 and edit_request once for page 20, and report page 30’s missing mapping even if both tests pass.
+
+Status: Proposed
+
+### PBI-122. Inspect test mappings and result freshness across a complete SQLcl export
+
+As a developer, I want to inspect every file in a SQLcl project export so I can find gaps in test assignments and evidence, including for unchanged files. Show each file’s mapped tests and, for each test, its recorded outcome and whether the result is current for the inspected source and policy, stale, or missing. Identify unmapped files and report excluded files with their applicable exclusion rules.
+
+Test: With all tests selected by the latest change passing, inspect the entire export and verify that an unchanged nonexcluded file with no mapped test is listed as unmapped, excluded files remain visible with their rules, and every mapped test shows its own result and freshness, including stale or missing results.
+
+Status: Proposed
+
+### PBI-123. Run PR tests and evaluate gates locally before opening a PR
+
+As a developer on a shared branch, I want my local pre-PR run to check mappings and execute the tests required by my own commits plus staged, unstaged and relevant untracked work by default, with the option to include named additional committers or all committers. Report the selected Git committer identities, uncovered changes, approved exclusions, pending tests, failed assertions and effective test and module gate decisions for that scope. Prepare and execute the chosen working-tree or staged snapshot with its complete dependencies, record Git file object IDs before commit, and let CI reuse verified committed evidence while checking the entire proposed merge.
+
+Test: On a shared branch with three committers, demonstrate distinct own-only, own-plus-one and all-committer selections, detect an unmapped change from an earlier selected commit, show a failing local coverage gate despite passing assertions, then test a partially staged correction alongside the developer’s commits, refuse evidence association while staged and tested snapshots differ, stage the tested contents and verify CI reuses qualifying evidence without duplicate execution while accounting for the whole PR.
+
+Status: Proposed

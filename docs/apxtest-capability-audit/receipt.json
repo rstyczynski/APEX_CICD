@@ -1,0 +1,94 @@
+{
+  "auditedAt": "2026-12-03T16:02:57.290855+00:00",
+  "rootHead": "308e9bac28b7ba0093d2873a67eec1f02373df0c",
+  "sourceRepository": "rstyczynski/APEX_CICD_E.25-verifier",
+  "sourceHead": "56a1a8911d783c196a12b2e4be0e45a13d5612f7",
+  "sourceTrackedClean": true,
+  "version": "0.3.0",
+  "files": [
+    {
+      "path": "bin/apxTest.cjs",
+      "sha256": "0c18c49769629b35e29caaa685d6265bbabfe2ac22a3b88d52c662d2d5242fda"
+    },
+    {
+      "path": "lib/core.cjs",
+      "sha256": "0f19c78ae04acd19a2a4b891ac5407aa0a054fe002014f13b90a73323397eb7b"
+    },
+    {
+      "path": "lib/oracle.cjs",
+      "sha256": "27003195e83a4b352e6735de538d368f4396883b41bb3cefd79bf8330a0221cf"
+    },
+    {
+      "path": "lib/prepared.cjs",
+      "sha256": "863d5fcc9e3d7366d0fa7d600a652311be8e00e190084655639a827ad6ac4ba4"
+    },
+    {
+      "path": "lib/definitions.cjs",
+      "sha256": "3faef7062179cc51d059ba615c99586c76342092908b09a91af94004c0969696"
+    },
+    {
+      "path": "lib/auth.cjs",
+      "sha256": "7ac0afb77af0fee868812b575a362d238f93a1755057ade96540804c7d1ba261"
+    },
+    {
+      "path": "lib/version.cjs",
+      "sha256": "8c2b8a2b86e824424af49300f169bee65c8b7c96b940a2bca386d8f265dacaaa"
+    },
+    {
+      "path": "action/action.yml",
+      "sha256": "a52b2ee5d97a5b6e1e1fdb32ee6d40b30abd6f6aaf52b65b106f48150c9b5c6f"
+    },
+    {
+      "path": "action/index.cjs",
+      "sha256": "76a976db83e6cae993b1d1ab41f133a7421a1e876d94684daf61b8dd20c5c955"
+    },
+    {
+      "path": "platform/bind.cjs",
+      "sha256": "340de1befcec2ba3d78e9614e4fc1cec25f6fec74a41e89b8dfc6126db8f1199"
+    },
+    {
+      "path": "policy/apxtest.json",
+      "sha256": "73edbc376926e7e427f30327ea3bd853ccc8a068769b355574dfe6e988d109e8"
+    },
+    {
+      "path": ".github/workflows/testing.yml",
+      "sha256": "e284e4bc0bedf9cbe3b5d2a05614130b42b65a3193529bbad556ba45bb012839"
+    },
+    {
+      "path": "package.json",
+      "sha256": "0213900c0ae715d5b393f548c60154c8c016be6e2cf88499d58f2e66db7b9061"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "576dbd71b9c53c8a4bd6f557e68e1059fa002affbc2de576afb27d6692e05d10"
+    }
+  ],
+  "chronology": [
+    {
+      "pbi": "PBI-089",
+      "requirementCommit": "a2d3f10f11174fae42d5d9ccd149a7f822bc903f",
+      "implementationCommit": "c3757035e2275bfb43abd9a54fa7e10a6db0154c",
+      "requirementPrecedesImplementation": true
+    },
+    {
+      "pbi": "PBI-090",
+      "requirementCommit": "3cf3742bac8298dc25773fccd2aa5dfd37257ff3",
+      "implementationCommit": "41b4d587f3ff0fe34cc9a416ceeb09b35388b7c8",
+      "requirementPrecedesImplementation": true
+    }
+  ],
+  "freshCheck": {
+    "command": "node --test --test-reporter=tap test/*.test.cjs",
+    "cwd": "sprint-work/E.25-verifier",
+    "node": "v26.4.0",
+    "report": "contract-tests.tap",
+    "reportSha256": "dd74a29110afe44e3189edfbc05eb0a7ae74293ec9377c6563898bbcd8434d58",
+    "tests": 52,
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "scope": "Local JavaScript contracts; provider calls mocked where declared; no fresh Oracle or hosted qualification"
+  },
+  "conclusion": "No missing pre-existing parent requirement found for implemented user capabilities; no retrospective PBI or identifier renumbering needed."
+}
