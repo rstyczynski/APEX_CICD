@@ -49,7 +49,7 @@ class ManifestBoundary(unittest.TestCase):
    for level in {s.split(':')[0] for s in p.read_text().splitlines() if s and not s.startswith('#')}:
     self.assertTrue(validate(p,level),str(p))
  def test_local_policy_adapters_and_scope(self):
-  policy=(ROOT/'RUPStrikesBack.patch/RUP_patch.md').read_text();self.assertIn('P15. Design validation for coverage and feedback cost',policy)
+  policy=(ROOT/'RUP_patch.md').read_text();self.assertIn('P15. Design validation for coverage and feedback cost',policy)
   for name in ['design-and-test','quality-and-wrap-up']:
    self.assertIn('validation-design.md',(ROOT/f'.agents/skills/rup-strikes-back/references/{name}.md').read_text())
   adapter=(ROOT/'.agents/skills/rup-strikes-back/references/validation-design.md').read_text()

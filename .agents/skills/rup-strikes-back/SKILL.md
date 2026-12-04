@@ -29,7 +29,7 @@ pinned method revision.
 - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
 - `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/` are the canonical RUP Strikes Back agentic method.
 - `RUPStrikesBack/rules/generic/codex_adoption.md` supplies the shared Codex iteration profile, sprint evidence and handover rules.
-- Read project policy in the root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` when present. Apply the project's explicit refinements and preferences where relevant.
+- Read the root [APEX policy](../../../RUP_patch.md) and apply its explicit refinements. Read the root [Product Owner preferences](../../../USER_PREFERENCES.md) when P7 applies.
 
 Read the applicable adapter reference and the canonical procedure it identifies before acting.
 

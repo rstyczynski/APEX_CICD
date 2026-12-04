@@ -9,9 +9,8 @@ Use this skill for every mutation of `PLAN.md` or a sprint's lifecycle status.
 
 ## Mandatory procedure
 
-1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and any project
-   policy in the root `RUP_patch.md` or `RUPStrikesBack.patch/RUP_patch.md`.
-   Treat absent local files as optional.
+1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and the project
+   policy in the root `RUP_patch.md`.
 2. Read `RUPStrikesBack/.claude/commands/sprint.md` and
    `RUPStrikesBack/rules/generic/sprint_definition.md`.
 3. Read `PLAN.md`, `BACKLOG.md`, and `PROGRESS_BOARD.md` before deciding the

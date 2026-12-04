@@ -130,7 +130,7 @@ Project scripts must supply scope checks, sequencing, retries/recovery policy, r
 ## Native technology responsibilities
 
 The [project rule](../AGENTS.md#use-core-technologies-for-their-native-responsibilities)
-and [method policy](../RUPStrikesBack.patch/RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
+and [method policy](../RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
 apply to every sprint, including E.16. GitHub Actions owns job and step
 sequencing, dependencies, conditions, failure propagation and the visible
 execution timeline. SQLcl PROJECT owns native source export, staging,

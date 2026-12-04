@@ -439,7 +439,7 @@ The [E.21 recovery record](../progress/E.21/sprint_E.21_corrections.md#bounded-l
 ## Deliberate validation design
 
 [PBI-092](../BACKLOG.md#pbi-092-shorten-sprint-validation-while-preserving-required-coverage)
-and [local P15](../RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost)
+and [local P15](../RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost)
 require each sprint to audit groups, requirements/risks, source/shared-tool
 dependencies, prerequisites, costs and overlap before construction. The design
 justifies Test/Regression/scope and exact checks, then reconciles PLAN through

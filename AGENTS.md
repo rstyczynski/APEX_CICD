@@ -9,7 +9,7 @@ Apply the [shared Codex adoption rules](RUPStrikesBack/rules/generic/codex_adopt
 with the explicit project refinements in the local patch. Use
 [RUP upgrade](.agents/skills/rup-upgrade/SKILL.md) for a requested method upgrade.
 
-The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. When present, `RUPStrikesBack.patch/` is an optional local wrapper; its root `RUP_patch.md` is the compatibility entry point for the full local policy at `RUPStrikesBack.patch/RUP_patch.md`.
+The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. The root [RUP policy](RUP_patch.md) defines APEX-specific refinements. Read [Product Owner preferences](USER_PREFERENCES.md) when preparing project artifacts, as specified by P7.
 
 For an explicit request to start, plan, inspect, or manage a RUP Strikes Back sprint in Codex, read and use `.agents/skills/rup-strikes-back/SKILL.md`. Do not load that workflow for ordinary product, documentation, or implementation requests.
 
@@ -43,10 +43,10 @@ Do not start a RUP cycle automatically. Start one only when the Product Owner ex
 
 Before executing the cycle:
 
-1. When the optional wrapper is present, read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+1. Read the root `RUP_patch.md` and the applicable preferences in `USER_PREFERENCES.md`.
 2. Read the Codex skill's manager adapter and only the phase adapters selected by the iteration profile.
 3. Read the canonical submodule procedures identified by those adapters.
-4. Apply the local wrapper only where it conflicts with or refines the generic method.
+4. Apply the explicit local policy refinements alongside the generic method.
 
 Codex does not natively register the submodule's Claude slash commands. An explicit request to use the `rup-strikes-back` skill for the active sprint is the Codex invocation.
 
@@ -124,6 +124,6 @@ mismatch, observed evidence and alternatives to the Product Owner. Obtain the
 Product Owner's decision before replacing that technology or implementing a
 custom substitute. YOLO mode does not waive this requirement. Apply this check
 during design, implementation review and the pre-commit audit. The local
-[method rule](RUPStrikesBack.patch/RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
+[method rule](RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
 and [architecture responsibilities](docs/architecture.md#native-technology-responsibilities)
 provide the related process and design guidance.

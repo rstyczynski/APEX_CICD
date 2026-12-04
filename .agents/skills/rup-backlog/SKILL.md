@@ -15,9 +15,8 @@ Keep the downstream backlog unchanged during intake.
 
 ## Mandatory procedure
 
-1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and any project
-   policy in the root `RUP_patch.md` or `RUPStrikesBack.patch/RUP_patch.md`.
-   Treat absent local files as optional.
+1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and the project
+   policy in the root `RUP_patch.md`.
 2. Read `RUPStrikesBack/.claude/commands/backlog.md` and
    `RUPStrikesBack/rules/generic/backlog_item_definition.md`.
 3. Read the current `BACKLOG.md` and the proposal or evidence being promoted.

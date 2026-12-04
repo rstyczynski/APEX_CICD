@@ -1,6 +1,6 @@
 # Bug register
 
-Defects found after sprint closure are registered here under [local RUP policy P16](RUPStrikesBack.patch/RUP_patch.md#p16-register-defects-discovered-after-sprint-closure). Each entry links to its sprint and evidence.
+Defects found after sprint closure are registered here under [local RUP policy P16](RUP_patch.md#p16-register-defects-discovered-after-sprint-closure). Each entry links to its sprint and evidence.
 
 ## BUG-1 — Platform cleanup failure can leave PR Testing green
 

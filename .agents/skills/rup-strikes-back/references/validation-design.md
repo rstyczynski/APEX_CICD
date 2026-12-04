@@ -1,6 +1,6 @@
 # Deliberate validation design
 
-Apply [local P15](../../../../RUPStrikesBack.patch/RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost) and the [test profile](../../../../docs/test-profile.md#deliberate-validation-design).
+Apply [local P15](../../../../RUP_patch.md#p15-design-validation-for-coverage-and-feedback-cost) and the [test profile](../../../../docs/test-profile.md#deliberate-validation-design).
 
 Before construction, audit requirements/risks, source and shared-tool dependencies, prerequisites, cost and overlap. Explain every affected group inclusion/exclusion. Require early source identity and trust boundary refusal before costly setup. Choose focused development checks and complete final qualification. Justify Test, Regression and executable component scope, reconcile PLAN through rup-sprint, and trace the preserved coverage union. Do not select all levels/history by habit.
 
