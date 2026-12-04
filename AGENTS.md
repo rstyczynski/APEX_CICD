@@ -5,6 +5,9 @@ This project uses the `RUPStrikesBack` submodule as its agentic delivery method.
 ## Process entry point
 
 The Codex method entry point is `.agents/skills/rup-strikes-back/SKILL.md`. Its references map Codex invocation to the canonical manager, agent-role, and rule procedures in `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/`.
+Apply the [shared Codex adoption rules](RUPStrikesBack/rules/generic/codex_adoption.md)
+with the explicit project refinements in the local patch. Use
+[RUP upgrade](.agents/skills/rup-upgrade/SKILL.md) for a requested method upgrade.
 
 The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. When present, `RUPStrikesBack.patch/` is an optional local wrapper; its root `RUP_patch.md` is the compatibility entry point for the full local policy at `RUPStrikesBack.patch/RUP_patch.md`.
 

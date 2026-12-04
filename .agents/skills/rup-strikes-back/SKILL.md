@@ -1,20 +1,37 @@
 ---
 name: rup-strikes-back
-description: Run the RUP Strikes Back planning or sprint workflow in Codex when the Product Owner explicitly requests it.
+description: Run the RUP Strikes Back planning or sprint workflow, or handle maintainer review and releases of the shared method, on explicit request.
 ---
 
 # RUP Strikes Back for Codex
 
-Use this skill only for an explicit request to plan, start, inspect, or manage a RUP Strikes Back sprint.
+Use this skill for an explicit RUP planning or sprint request, or a request to propose or release changes to the shared method.
+
+## Upstream method contributions
+
+Use [rup-register-patch](../rup-register-patch/SKILL.md) for proposal intake
+and [rup-upgrade](../rup-upgrade/SKILL.md) for downstream method adoption.
+For maintainer review, implementation, or release, follow the upstream
+`CONTRIBUTING.md` from the designated methodology branch in a separate method
+checkout or worktree.
+
+Record the RUPStrikesBack maintainer's approval of the scope, version, and
+branch point before creating a release branch or applying any proposal.
+Obtain the maintainer's approval of the verified final commit before tagging
+it. Intake or submission alone leaves the release pending.
 
 ## Sources of truth
+
+Use these sources for downstream planning and sprint work at the project's
+pinned method revision.
 
 - `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
 - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
 - `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/` are the canonical RUP Strikes Back agentic method.
-- When present, `RUPStrikesBack.patch/` is an optional local wrapper over that method. Its root `RUP_patch.md` is the compatibility entry point for `RUPStrikesBack.patch/RUP_patch.md`, which supplies local policies and overrides.
+- `RUPStrikesBack/rules/generic/codex_adoption.md` supplies the shared Codex iteration profile, sprint evidence and handover rules.
+- Read project policy in the root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` when present. Apply the project's explicit refinements and preferences where relevant.
 
-Read the applicable adapter reference and the canonical RUP Strikes Back procedure it identifies before acting. When the optional wrapper is present, read its root `RUP_patch.md` and `RUPStrikesBack.patch/RUP_patch.md` first, then apply the local patch where it refines or overrides the source procedure.
+Read the applicable adapter reference and the canonical procedure it identifies before acting.
 
 ## Codex wrapper behavior
 
@@ -31,7 +48,7 @@ artifact in addition to this routing skill:
 
 For a request that changes more than one of these artifacts, read every
 applicable specialized skill before editing. These skills are thin adapters to
-the canonical procedures; they do not replace the local patch or the RUP
+the canonical procedures; they do not replace applicable project policy or the RUP
 method.
 
 Start a cycle only when the user explicitly requests it and exactly one sprint is marked `Status: Progress`. If no sprint is active, report the condition and ask the Product Owner to select one. Do not change a sprint’s status merely because it is discussed.

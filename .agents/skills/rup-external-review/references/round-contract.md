@@ -2,8 +2,9 @@
 
 ## File convention
 
-Use the current sprint's evidence directory and identify the reviewed document
-or stage in every round filename. Choose `<base>` from the document's filename
+Resolve the current sprint and its evidence directory under the local P0.3
+convention. Use the same sprint ID in the record and identify the reviewed
+document or stage in every round filename. Choose `<base>` from the document's filename
 without its extension, or from the established stage name. For example,
 `sprint_E.2_analysis.md` gives `sprint_E.2_analysis`; a review of
 `project-fit-assessment.md` gives `project-fit-assessment`. Append the following
