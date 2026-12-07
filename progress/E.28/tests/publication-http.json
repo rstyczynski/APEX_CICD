@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/?mode=cli",
+    "status": 200,
+    "checkpointLabel": true,
+    "modeControlPresent": true,
+    "browserObservation": "CLI and VS Code at shared Prepare section, captures 10/11"
+  },
+  {
+    "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/?mode=vscode",
+    "status": 200,
+    "checkpointLabel": true,
+    "modeControlPresent": true,
+    "browserObservation": "CLI and VS Code at shared Prepare section, captures 10/11"
+  }
+]

@@ -55,3 +55,39 @@ Thumbnail selection, Next and Previous return to the expected capture. The actua
 [Capture](09-mode-switch-shared-section-restored.png) · Requirements R4, R7 · [Execution evidence](../sprint_E.28_documentation_audit.md)
 
 After the repair, selecting VS Code shows its instructions at the same Prepare section. Switching back to CLI also preserves this section.
+
+## 10. Published CLI mode
+
+[Capture](10-published-cli-mode.png) · Requirements R4, R5 · [Execution evidence](../sprint_E.28_publication.md)
+
+The deployed checkpoint page renders CLI instructions at the shared Prepare section. Reframed after display-size review so the shared heading remains fully visible.
+
+## 11. Published VS Code mode
+
+[Capture](11-published-vscode-mode.png) · Requirements R4, R5 · [Execution evidence](../sprint_E.28_publication.md)
+
+Switching the deployed page to VS Code preserves the same shared section and URL anchor.
+
+## 12. Graphical receiving branch dialog
+
+[Capture](12-vscode-branch-from-receiver-main.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
+
+Git Graph opens Create Branch at the exact receiver main base 82b4c07. The rehearsal branch preserves the actual PR and published main.
+
+## 13. Graphical branch before selection
+
+[Capture](13-vscode-receiver-branch-before-pick.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
+
+The newly checked-out rehearsal branch and receiver main share 82b4c07 before cherry-pick. Source 1c12d62 is visible in partner history.
+
+## 14. Graphical one-commit selection
+
+[Capture](14-vscode-cherry-pick-record-origin.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
+
+The actual Cherry Pick dialog identifies only source 1c12d62, Record Origin enabled and No Commit disabled.
+
+## 15. Graphical receiving commit outcome
+
+[Capture](15-vscode-one-pick-main-preserved.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
+
+One new attributed rehearsal commit appears above preserved receiving main. Independent Git checks verify source bytes, exact count and trailer. No second PR or merge is claimed.

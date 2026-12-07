@@ -84,13 +84,15 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 
 In Git Graph, add the 1.x repository as remote **partner**, enable fetching, and fetch its main. At the prepared 2.x receiving main baseline, choose **Create Branch**, name it `receive/trim-name`, and check it out. Select source `1c12d62`, choose **Cherry Pick**, enable **Record Origin**, leave **No Commit** unchecked and confirm. Inspect the receiving commit's message and file diff. Publish the branch through Source Control when performing a fresh exercise. Open the [actual sprint PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) in GitHub and inspect **Files changed**.
 
-These E.28 graphical branch-selection steps still need direct replay and capture. The actual forward PR diff has been inspected in the browser.
+The forward branch-creation/checkout and one selected cherry-pick were replayed in the actual Git Graph UI using local branch `rehearsal/trim-name-vscode`, preserving the existing PR branch. The partner remote/history was prepared by the CLI lesson. [Rehearsal receipt](tests/vscode-forward-rehearsal.json) verifies one commit, original-source trailer, exact formatter equality and unchanged receiver main. The actual PR diff and native check were inspected in the browser.
 
 :::
 
 **Checkpoint:** the actual sprint PR contains exactly one receiving commit, `83ae48a`, and only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
 
 ![Actual forward PR diff. Exactly one formatter return expression changes. Evidence: initial forward PR record and capture 02.](screenshots/02-forward-pr-exact-diff.png)
+
+![Actual Git Graph selection of the one source commit with Record Origin enabled and No Commit disabled. Capture 14 and the rehearsal receipt preserve the operation.](screenshots/14-vscode-cherry-pick-record-origin.png)
 
 ## 3. Test, review, block and recover on the same PR
 

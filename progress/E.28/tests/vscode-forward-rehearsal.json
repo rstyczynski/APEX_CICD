@@ -1,0 +1,15 @@
+{
+  "action": "Native VS Code Git Graph graphical rehearsal, not a second remote PR",
+  "branch": "rehearsal/trim-name-vscode",
+  "head": "d25a7591a3b82c5ac904cfa76e03584ef053794d",
+  "baseAndPreservedMain": "82b4c07f08d938fb9c82f1ddb188bc8494e83d85",
+  "source": "1c12d620f2263e3962493669cd31bd6c1ff5e966",
+  "commitCount": 1,
+  "paths": [
+    "sql/format_message.sql"
+  ],
+  "sourceTrailer": true,
+  "exactFormatterEquality": true,
+  "remotePush": false,
+  "boundary": "Partner remote and fetched history were prepared by the verified CLI lesson. Branch creation, checkout, one selected cherry-pick with Record Origin, and outcome were performed graphically."
+}

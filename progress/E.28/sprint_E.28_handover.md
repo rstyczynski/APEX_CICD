@@ -15,3 +15,9 @@ Actual forward PR diff and native check were opened in the isolated browser and 
 ## Resume
 
 Resolve the single capability decision in the [blocker audit](sprint_E.28_blockers.md), configure strict required checks with administrator enforcement, demonstrate a refused candidate and recovery on the existing PR, refresh its review and merge. Continue the accepted reverse selection, exact Oracle/PR qualification and remaining mandatory gates. Replace pending manual sections with observed identities and results, refresh publication/gallery/deck/archive and complete P8/P9 before closure.
+
+## Verified follow-up
+
+The forward graphical path was replayed through actual Git Graph branch creation/checkout and one cherry-pick with Record Origin on `rehearsal/trim-name-vscode`. [Exact Git receipt](tests/vscode-forward-rehearsal.json) proves the resulting source trailer, one-commit count, formatter equality and preserved main. This local rehearsal supplements the actual remote PR and does not invent a second merged transfer. The [checkpoint Pages edition](sprint_E.28_publication.md) is deployed and both mode URLs return HTTP 200; browser switching preserves the shared section. The gallery now indexes 15 actual app captures. The initial CLI publication capture was reframed after display-size review so the section heading is readable.
+
+Local commits include setup `3eeeaa86`, test specification `24a8ab63` and implementation/evidence checkpoint `988d36e4`. The initial root push was rejected because origin contained newer user-authored training/plan commits. Publication integration uses an isolated worktree and a normal merge, preserving those commits and the original dirty checkout. No force push is authorized or used. The final publication receipt records the resulting merge/push.

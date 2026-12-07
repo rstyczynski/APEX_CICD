@@ -22,7 +22,7 @@ gh pr diff 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 gh api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1/commits --jq '.[] | {sha,message:.commit.message}'
 ```
 
-Expected: one formatter return change and the source trailer naming 1c12d620f2263e3962493669cd31bd6c1ff5e966. These inspection commands have been used on the actual PR; graphical branch-creation replay remains pending.
+Expected: one formatter return change and the source trailer naming 1c12d620f2263e3962493669cd31bd6c1ff5e966. These inspection commands have been used on the actual PR; graphical branch-creation/checkout and one cherry-pick were independently replayed on `rehearsal/trim-name-vscode`, with exact Git checks in [the receipt](tests/vscode-forward-rehearsal.json).
 
 ## 3. Inspect executed tests and receiving review
 

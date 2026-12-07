@@ -47,3 +47,7 @@ A2 repeat: [timestamped pass](test_run_A2_unit_20261207_214404.log), one shell t
 - [test_run_A2_unit_20261207_215335.log](test_run_A2_unit_20261207_215335.log).
 
 The last listed A2 run is the current pinned-selection implementation. Earlier A2 passes retain their original code scope.
+
+## Later independent evidence
+
+[Graphical forward receipt](tests/vscode-forward-rehearsal.json) verifies actual Git Graph branch creation, checkout and the single attributed cherry-pick on a local rehearsal branch, preserving actual PR/main state. [Published mode HTTP checks](tests/publication-http.json) return 200 for both URLs, supplementing actual browser observations. [Presentation finalizer](tests/deck-validation-checkpoint-2.json) and [notes inspection](tests/notes-review.json) support the 15-slide checkpoint review. The [local links receipt](tests/local-links.json) records the current checked target/anchor count. These checks do not replace A3 or either receiving merge.
