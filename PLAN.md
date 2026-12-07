@@ -717,7 +717,7 @@ Backlog Items:
 
 ## Sprint E.28 - Review partner SQL transfers through receiving pull requests
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: unit, integration
 Regression: unit, integration
