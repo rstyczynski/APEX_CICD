@@ -737,6 +737,8 @@ Mode: managed
 Test: unit, integration
 Regression: unit, integration
 
+Use the public [Foundation 1.x repository](https://github.com/rstyczynski/APEX_CICD_E.29) and [Foundation 2.x repository](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x) for this sprint.
+
 Extend the E.28 guide using the project’s actual [Hello/World APEX application](apex/f810001/install.sql). Transfer a visible Home page change from 2.x through a receiving PR into 1.x main, deploy the receiving release and demonstrate the page before and after the update. Submit a greeting with the updated control and refresh Greeting history to verify its exact text.
 
 Replay the [E.14 migration](progress/E.14/sprint_E.14_increment_demo.md) with the independently produced releases. Demonstrate separate Hello and World maintenance windows, unaffected consumer reads and writes, mixed-version operation and interrupted-migration recovery. Present the running app, installed component versions, preserved configuration and original history, and verify that each successful new greeting appears exactly once.
@@ -753,6 +755,8 @@ Status: Planned
 Mode: YOLO
 Test: unit, integration
 Regression: unit, integration
+
+Use the public [Foundation 1.x repository](https://github.com/rstyczynski/APEX_CICD_E.30) and [Foundation 2.x repository](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x) for this sprint.
 
 Extend the E.29 guide with the branch workflow in each version repository. Start a feature branch from `develop`, integrate through a validated pull request, promote the tested revision via `release` to a tag on `main`, and bring `develop` forward. Use the Product Owner's branching model to demonstrate a `v1.0.0` baseline on `main`, a `v1.0.1` patch promotion, and a `v1.1.0` minor promotion. Show the original and linked receiving pull requests for transfers in both directions and trace the running application to the released revision.
 
