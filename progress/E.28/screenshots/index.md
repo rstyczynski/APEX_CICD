@@ -91,3 +91,87 @@ The actual Cherry Pick dialog identifies only source 1c12d62, Record Origin enab
 [Capture](15-vscode-one-pick-main-preserved.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
 
 One new attributed rehearsal commit appears above preserved receiving main. Independent Git checks verify source bytes, exact count and trailer. No second PR or merge is claimed.
+
+## 16. Native required check blocks pending candidate
+
+[Capture](16-native-required-check-pending.png) · Requirements R3, R7 · [Execution evidence](../tests/forward-recovery-identities.json)
+
+After strict protection was enabled, GitHub shows one required check pending and disables Merge pull request for the changed candidate on the same PR. This is a pending-state capture; the failing result is recorded separately.
+
+## 17. Failed Oracle check prevents merge
+
+[Capture](17-native-failed-check-merge-disabled.png) · Requirements R3, R7 · [Execution evidence](../tests/forward-blocked-merge.log)
+
+The same forward PR now shows Required checks failing and disables Merge. The real merge request was refused with HTTP 405 because receiving-fixture is failing.
+
+## 18. Forward recovery passes required checks
+
+[Capture](18-forward-recovered-ready-to-merge.png) · Requirements R1, R3 · [Execution evidence](../tests/forward-pr-recovered-before-merge.json)
+
+The same forward PR offers native merge after exact patch restoration, fresh Oracle checks and renewed receiving review.
+
+## 19. Forward merge completes
+
+[Capture](19-forward-native-merge-completed.png) · Requirements R1, R3 · [Execution evidence](../tests/forward-pr-merged.json)
+
+Native GitHub reports the merged forward PR and resulting receiving main revision.
+
+## 20. Reverse PR excludes diagnostics
+
+[Capture](20-reverse-pr-three-files.png) · Requirements R2, R3 · [Execution evidence](../tests/reverse-pr-before-merge.json)
+
+Three receiving commits change exactly three SQL files. The formatter uses the shared greeting limit.
+
+## 21. Reverse candidate ready to merge
+
+[Capture](21-reverse-reviewed-ready-to-merge.png) · Requirements R2, R3 · [Execution evidence](../tests/reverse-hosted.log)
+
+Native GitHub reports a successful check and offers merge after receiving review.
+
+## 22. Reverse receiving merge completes
+
+[Capture](22-reverse-native-merge-completed.png) · Requirements R2, R3 · [Execution evidence](../tests/reverse-pr-merged.json)
+
+Native GitHub visibly reports merged revision 0dc0cac after the checked receiving review.
+
+## 23. Reverse graphical branch creation
+
+[Capture](23-vscode-reverse-branch-dialog.png) · Requirements R2, R4 · [Execution evidence](../tests/vscode-reverse-rehearsal.json)
+
+Create Branch targets historical receiver main 42cf951. Checkout was then performed explicitly through the branch context menu.
+
+## 24. Reverse prerequisite selection
+
+[Capture](24-vscode-reverse-prerequisite-pick.png) · Requirements R2, R4 · [Execution evidence](../tests/vscode-reverse-rehearsal.json)
+
+Cherry Pick selects 764d39bc with Record Origin on and No Commit off.
+
+## 25. Reverse graphical outcome
+
+[Capture](25-vscode-reverse-three-picks.png) · Requirements R2, R4 · [Execution evidence](../tests/vscode-reverse-rehearsal.json)
+
+Three actual graphical picks in dependency order exclude diagnostics. Git verifies exact tree equality with the real receiving PR and preserved local main.
+
+## 26. Final reverse chapter in CLI mode
+
+[Capture](26-final-reverse-cli-mode.png) · Requirements R4, R7 · [Execution evidence](../sprint_E.28_documentation_audit.md)
+
+The repaired offline mode switch preserves shared chapter 4 in CLI mode. Smooth scrolling was removed to prevent an in-flight anchor transition selecting the preceding chapter.
+
+## 27. Final reverse chapter in VS Code mode
+
+[Capture](27-final-reverse-vscode-mode.png) · Requirements R4, R7 · [Execution evidence](../sprint_E.28_documentation_audit.md)
+
+The repaired offline mode switch preserves shared chapter 4 in VS Code mode. Smooth scrolling was removed to prevent an in-flight anchor transition selecting the preceding chapter.
+
+## 28. Published completed CLI lesson
+
+[Capture](28-published-completed-cli.png) · Requirements R4, R5, R7 · [Execution evidence](../sprint_E.28_publication.md)
+
+The deployed completed lesson renders in CLI mode at shared chapter 4. The CLI capture was reframed after checking heading readability.
+
+## 29. Published completed VS Code lesson
+
+[Capture](29-published-completed-vscode.png) · Requirements R4, R5, R7 · [Execution evidence](../sprint_E.28_publication.md)
+
+The deployed completed lesson renders in VS Code mode at shared chapter 4. The CLI capture was reframed after checking heading readability.

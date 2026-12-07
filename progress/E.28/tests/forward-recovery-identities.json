@@ -1,0 +1,7 @@
+{
+  "initial": "83ae48aaca339735f0372ca14b95424ac56d591d",
+  "bad": "4d4d2caed71dd6b0424abda014efd6c4292c0d6b",
+  "defect": "rtrim leaves the leading space; actual Oracle whitespace assertion must fail",
+  "method": "amend the sole receiving commit; restore exact original patch before final merge",
+  "recovered": "05f4d9e2343efb290bf13677d745874e462dc120"
+}

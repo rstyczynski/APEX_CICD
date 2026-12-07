@@ -1,20 +1,22 @@
-# E.28 receiving-PR demonstration
+# E.28 receiving PR demonstration
 
-## Goal and starting state
+## Goal and preparation
 
-Continue the Foundation lesson with reviewable receiving branches and Oracle evidence before integration into main. [PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests) promises one SQL fix forward and an ordered dependent selection back with diagnostics excluded. This checkpoint demonstrates the verified forward PR and the actual account limitation. The complete end-to-end demonstration remains pending and is not accepted.
+[PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests) delivers review of one whitespace correction from 1.x to 2.x and three dependent changes back, excluding diagnostics. The [plan](../../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) additionally requires the developer/maintainer test-and-review loop and an enforced refused merge with recovery on the same PR. The matching [15-slide deck](sprint_E.28_increment_demo.pptx) supports this live journey. [Manual](sprint_E.28_user_manual.html?mode=cli), [gallery](screenshots/index.html), [tests](sprint_E.28_tests.md) and [handover](sprint_E.28_handover.md) own operating steps, observations and limits.
 
-Prerequisites: authenticated access to the private sprint labs, the prepared Oracle container for independent reruns, Git/GitHub CLI, and an isolated browser/editor window. Use the complete [switchable manual](sprint_E.28_user_manual.html?mode=cli) for acquisition, selection, review, recovery and pending reverse instructions. [Handover](sprint_E.28_handover.md) records observations and limits. [Gallery](screenshots/index.html) links actual interactions; [chat](chat/index.html) preserves accessible conversation.
+Use authenticated GitHub CLI, Git, an isolated Chrome/VS Code training window and the code command on PATH. Local Oracle reruns require the prepared named Podman connection apex-cicd. Replaying a historical selection uses a new disposable clone and its exact pre-transfer base, preserving published main. The complete SQL source and script explanations precede use in the manual and test record. No production application or SQLcl PROJECT processing occurs here.
 
-## 1. Explain scope and native responsibilities
+## 1. Scope and native tools, slides 1–4
 
-Slides 1–4 introduce scope and architecture. Git owns source selection/history, GitHub owns PR diffs, Actions checks and native merge enforcement, and Oracle executes the fixture contracts. This is the existing SQL training simulation. E.29 owns the APEX deployment. State the actual baseline: 1.x main 42cf951, 2.x main 82b4c07, forward PR head 83ae48a, initial merge candidate 2b49ed7. Main has not received the fix yet.
+Show the single manual and its shared chapter/mode selector. Explain the boundary: Git owns history and patch selection, GitHub owns PR review and visible Actions checks with native required-check enforcement, Oracle executes SQL assertions. E.29 owns the APEX transfer/deployment; E.30 owns the broader branch and release workflow. The SRS and production SQLcl compatibility requirements remain intact.
 
-## 2. Inspect the selected correction
+## 2. Forward receiving PR, slides 5–9
 
-Slides 5–7. Open [forward Files changed](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1/changes). Show target main, branch receive/trim-name, one commit and one SQL file. Read the actual return expression before/after. Open **Commits** and the source attribution. Open the receiving clone's sql/format_message.sql in the isolated VS Code window and show the receiving branch. Shared checkpoint: selection does not change receiver main until merge.
+Open [forward Files changed](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1/changes). Inspect main as target, one commit and one SQL-file change. Read the actual return expression before/after. Input ` World ` becomes `Hello World`. Open Commits and show the original 1c12d62 source trailer. Captures 02 and 12–15 preserve the actual diff and separate graphical branch/checkout/cherry-pick rehearsal.
 
-For CLI inspection, GitHub CLI reads the actual PR and does not create another one:
+### Explain native read commands
+
+These commands inspect the actual PR and its commits without creating a duplicate. Run at the checkout root. Expected: one formatter return change and a source trailer naming the full original whitespace fix. They were executed during the sprint and final manual rehearsal.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
@@ -22,31 +24,22 @@ gh pr diff 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 gh api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1/commits --jq '.[] | {sha,message:.commit.message}'
 ```
 
-Expected: one formatter return change and the source trailer naming 1c12d620f2263e3962493669cd31bd6c1ff5e966. These inspection commands have been used on the actual PR; graphical branch-creation/checkout and one cherry-pick were independently replayed on `rehearsal/trim-name-vscode`, with exact Git checks in [the receipt](tests/vscode-forward-rehearsal.json).
+Open Checks and the recorded developer/receiving review. Distinguish PR head 05f4d9e from tested temporary merge candidate 010e0c9. The successful recovered native run is 47932644630. Oracle checks cover valid objects, ordinary and whitespace formatting, rollback after injected failure, retained configuration/data, 2.x history/detail creation and invalid-template refusal. Local and hosted fixtures supply separate execution evidence. Same-account delegated roles do not imply independent-person approval.
 
-## 3. Inspect executed tests and receiving review
+## 3. Native merge enforcement, slides 10–11
 
-Slides 8–9. Open **Checks**, select receiving-fixture and inspect the successful result. Show the recorded TESTED_CANDIDATE in the hosted log, then the developer/maintainer evidence comment in Overview. Explain scenarios: ordinary/trimmed greeting, atomic failure, retained greeting/configuration, 2.x history/detail and invalid-template behavior. Local Oracle runs use fresh owned schemas and cleanup. The actual workflow uses a fresh hosted Oracle Free service. GitHub attaches the check to head while testing the temporary merge commit.
+Show [failed run 47932151921](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/actions/runs/47932151921), [HTTP 405 refusal](tests/forward-blocked-merge.log), capture 17 and the same PR's recovery and merged state, captures 18–19. The deliberate rtrim candidate left leading whitespace and failed Oracle with ORA-20210. Main did not advance. The contributor restored the exact original patch, reran relevant checks and the maintainer refreshed review before native merge at 6e5e7df.
 
-The `code` command must be on PATH to view retained output:
+The failure and recovery were actually exercised earlier on this same PR and preserved at execution time. Showing those records now is a retrospective of the actual live exercise; it does not pretend a merged PR can fail merging again. Both labs became public through an external change, resolving the earlier private-plan restriction. Native strict required checks include administrators; no bypass or replacement scheduler was used.
 
-```bash
-code progress/E.28/tests/forward-developer.log
-code progress/E.28/tests/forward-hosted-initial.log
-```
+## 4. Reverse transfer and handoff, slides 12–14
 
-Expected local markers: COMMON_PASS, LINE_2_PASS, TRANSFER_PASS, E28_COMPLETE. These log views support earlier execution; they do not themselves rerun Oracle. Full executable SQL and independent rerun instructions are in the test/implementation records, with pending qualifications explicitly identified.
+Open [reverse PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1). Show three ordered commits, three SQL files and absence of diagnostics. Select source 764d39b to define greeting_limit, 3c5a591 to call it and ad8c8f8 to install the prerequisite first. Leave d362f84 on 2.x. Source preparation enters 2.x protected main through checked PR #2 at 9971d53. Captures 20–22 show the receiving diff, checked state and native merged outcome at 0dc0cac. Captures 23–25 show the complete separate graphical replay, independently tree-equal to the real PR.
 
-## 4. Show the actual limitation
+Inspect reverse developer and maintainer evidence, passing native run 47933490524 and tested candidate b6f68d1. Verify 80 characters pass, 81 fail with -20106 and the 1.x API remains compatible. [Transfer receipt](tests/transfers.json) records full identities. All final gates pass in order: A2 1/0, A3 1/0, B2 4/0, B3 2/0 tests/failed. Real Oracle bridge and window regressions remain distinct from synthetic assertion checks.
 
-Slides 10–11. Open the native [protection creation page](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/settings/branch_protection_rules/new). Read GitHub's warning that rules will not be enforced on this private repository. Show the retained API failure in the [blocker audit](sprint_E.28_blockers.md). Explain that green checks do not prove native merge enforcement. The required same-PR refusal/recovery remains pending the account-owner decision. Do not click merge or create an unenforced rule as a substitute.
+## 5. Inspect delivered materials and invite questions, slide 15
 
-## 5. Continue the reverse and final handoff after capability is available
+Show both offline/published manual modes, the shared reverse chapter, actual gallery thumbnail/previous/next/full-resolution navigation and readable archive conversation/tool separation. E.29 handoff: 1.x receiving merge 0dc0cacedfc8e866f3137202046385497d8f244b; 2.x receiving merge 6e5e7df1081daec31c39366f269b23051a4ab051; subsequent source main 9971d53829dc527239db8087344ea24dde02a0cc. The reader chooses the revision appropriate to the next scenario explicitly.
 
-Slides 12–14. The manual's reverse section preserves the exact original selection and exclusion. After the forward merge, develop 2.x source main and record its actual replayed SHAs. Receive the three prerequisites in order onto a new 1.x branch, omit diagnostics, create/review/check/merge its PR and record the actual resulting main revisions for E.29. Qualify 80/81-character boundaries and the preserved 1.x API. Demonstrate refusal/recovery on the same PR with fresh current-candidate checks and refreshed review.
-
-Run the ordered A2/A3/B2/B3 gates, verify both manual modes locally and on Pages, inspect every final slide and perform the complete live journey before closing. No reverse merge or final handoff is available in this checkpoint.
-
-## 6. Invite inspection
-
-Slide 15 closes with Questions. The actual Product Owner response must be recorded verbatim or faithfully attributed when supplied. No satisfaction or acceptance is inferred from silence. The [requirement audit](sprint_E.28_blockers.md) identifies every incomplete group and the exact external decision needed next.
+The user may ask for a repeat or inspect any result. Record actual feedback when supplied. YOLO execution permits delegated technical/documentation approval; it does not supply an observed human reaction. [Chat index](chat/index.html) records accessible chronological coverage and limitations.

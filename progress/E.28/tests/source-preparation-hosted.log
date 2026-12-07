@@ -1,0 +1,447 @@
+receiving-fixture	Set up job	﻿2026-12-07T22:23:03.3318751Z Current runner version: '2.338.2'
+receiving-fixture	Set up job	2026-12-07T22:23:03.3337582Z ##[group]Runner Image Provisioner
+receiving-fixture	Set up job	2026-12-07T22:23:03.3338197Z Hosted Compute Agent
+receiving-fixture	Set up job	2026-12-07T22:23:03.3338559Z Version: 20261111.635
+receiving-fixture	Set up job	2026-12-07T22:23:03.3338935Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+receiving-fixture	Set up job	2026-12-07T22:23:03.3339400Z Build Date: 2026-11-11T01:49:01Z
+receiving-fixture	Set up job	2026-12-07T22:23:03.3339815Z Worker ID: {b6e4c87f-fd3d-4c06-a70a-71f6bfaa1f88}
+receiving-fixture	Set up job	2026-12-07T22:23:03.3340258Z Region: centralus
+receiving-fixture	Set up job	2026-12-07T22:23:03.3340666Z Cloud: Azure
+receiving-fixture	Set up job	2026-12-07T22:23:03.3340989Z ##[endgroup]
+receiving-fixture	Set up job	2026-12-07T22:23:03.3342023Z ##[group]Operating System
+receiving-fixture	Set up job	2026-12-07T22:23:03.3342598Z Ubuntu
+receiving-fixture	Set up job	2026-12-07T22:23:03.3342904Z 26.04.1
+receiving-fixture	Set up job	2026-12-07T22:23:03.3343257Z LTS
+receiving-fixture	Set up job	2026-12-07T22:23:03.3343568Z ##[endgroup]
+receiving-fixture	Set up job	2026-12-07T22:23:03.3343916Z ##[group]Runner Image
+receiving-fixture	Set up job	2026-12-07T22:23:03.3344312Z Image: ubuntu-26.04
+receiving-fixture	Set up job	2026-12-07T22:23:03.3344653Z Version: 20261129.15.1
+receiving-fixture	Set up job	2026-12-07T22:23:03.3345319Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+receiving-fixture	Set up job	2026-12-07T22:23:03.3346312Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+receiving-fixture	Set up job	2026-12-07T22:23:03.3346897Z ##[endgroup]
+receiving-fixture	Set up job	2026-12-07T22:23:03.3347584Z ##[group]GITHUB_TOKEN Permissions
+receiving-fixture	Set up job	2026-12-07T22:23:03.3348790Z Contents: read
+receiving-fixture	Set up job	2026-12-07T22:23:03.3349121Z Metadata: read
+receiving-fixture	Set up job	2026-12-07T22:23:03.3349544Z ##[endgroup]
+receiving-fixture	Set up job	2026-12-07T22:23:03.3350844Z Secret source: Actions
+receiving-fixture	Set up job	2026-12-07T22:23:03.3351419Z Cache mode: write
+receiving-fixture	Set up job	2026-12-07T22:23:03.3351875Z Prepare workflow directory
+receiving-fixture	Set up job	2026-12-07T22:23:03.3682000Z Prepare all required actions
+receiving-fixture	Set up job	2026-12-07T22:23:03.3720517Z Getting action download info
+receiving-fixture	Set up job	2026-12-07T22:23:03.5899119Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+receiving-fixture	Set up job	2026-12-07T22:23:03.7341950Z Complete job name: receiving-fixture
+receiving-fixture	Initialize containers	﻿2026-12-07T22:23:03.7725202Z ##[group]Checking docker version
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.7733378Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8723536Z '1.54'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8738620Z Docker daemon API version: '1.54'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8739130Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8933076Z '1.54'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8961231Z Docker client API version: '1.54'
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8966208Z ##[endgroup]
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8967613Z ##[group]Clean up resources from previous jobs
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.8971609Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=be4d9f"
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9103279Z ##[command]/usr/bin/docker network prune --force --filter "label=be4d9f"
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9357842Z ##[endgroup]
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9358218Z ##[group]Create local container network
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9365569Z ##[command]/usr/bin/docker network create --label be4d9f github_network_92640414b30a49aeb806e196b979c2ff
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9738779Z 2ffb4bddd795e1cb199d65e2ec1fa8cad5b7f97d4328302305efb3f0a51cfc4a
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9759726Z ##[endgroup]
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9778003Z ##[group]Starting oracle service container
+receiving-fixture	Initialize containers	2026-12-07T22:23:03.9793124Z ##[command]/usr/bin/docker pull gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.4883992Z 23.26.3-slim-faststart: Pulling from gvenzl/oracle-free
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7289838Z aded2e633dcb: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7290772Z 4938d42ac84e: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7291534Z c98b5ccaeeef: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7292385Z 3326d8a3199c: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7292973Z d1739759989e: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7293653Z ff02e3672d6f: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7294265Z 5906d8b208ed: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7294830Z 08cfdc1896da: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:04.7295570Z e73e62da10c4: Pulling fs layer
+receiving-fixture	Initialize containers	2026-12-07T22:23:05.7950836Z d1739759989e: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:06.3952628Z 08cfdc1896da: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:06.3959765Z 3326d8a3199c: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:06.3970238Z c98b5ccaeeef: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:08.2945729Z 3326d8a3199c: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:09.9936190Z 4938d42ac84e: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:11.3927468Z d1739759989e: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:11.7933561Z 5906d8b208ed: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:11.7934117Z e73e62da10c4: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:11.7934430Z ff02e3672d6f: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:11.7934706Z aded2e633dcb: Download complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:13.5977010Z aded2e633dcb: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:15.2963005Z 5906d8b208ed: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:16.0934215Z 08cfdc1896da: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:16.6963266Z e73e62da10c4: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:19.9936108Z 4938d42ac84e: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:21.7931830Z c98b5ccaeeef: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:26.7934792Z ff02e3672d6f: Pull complete
+receiving-fixture	Initialize containers	2026-12-07T22:23:27.6057317Z Digest: sha256:31aa4d1623c302e495e90a35b5ef809c8e51ba800e5a64dd4c2dd6e346ec6831
+receiving-fixture	Initialize containers	2026-12-07T22:23:27.6058122Z Status: Downloaded newer image for gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-fixture	Initialize containers	2026-12-07T22:23:27.7193709Z docker.io/gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-fixture	Initialize containers	2026-12-07T22:23:27.7248310Z ##[command]/usr/bin/docker create --name 9c8d2cbcc87b4e9ebd915a460faec863_gvenzloraclefree23263slimfaststart_5ed584 --label be4d9f --network github_network_92640414b30a49aeb806e196b979c2ff --network-alias oracle --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 60 -e "ORACLE_RANDOM_PASSWORD=yes" -e GITHUB_ACTIONS=true -e CI=true gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.8113492Z 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.8128718Z ##[command]/usr/bin/docker start 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.9667594Z 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.9690449Z ##[command]/usr/bin/docker ps --all --filter id=856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.9861252Z 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737 Up Less than a second (health: starting)
+receiving-fixture	Initialize containers	2026-12-07T22:23:40.9870996Z ##[command]/usr/bin/docker port 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:41.0014723Z ##[endgroup]
+receiving-fixture	Initialize containers	2026-12-07T22:23:41.0020971Z ##[group]Waiting for all services to be ready
+receiving-fixture	Initialize containers	2026-12-07T22:23:41.0032535Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:41.0144946Z starting
+receiving-fixture	Initialize containers	2026-12-07T22:23:41.0166010Z oracle service is starting, waiting 2 seconds before checking again.
+receiving-fixture	Initialize containers	2026-12-07T22:23:43.0170786Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:43.0296979Z starting
+receiving-fixture	Initialize containers	2026-12-07T22:23:43.0324728Z oracle service is starting, waiting 4 seconds before checking again.
+receiving-fixture	Initialize containers	2026-12-07T22:23:47.3846757Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:47.3956085Z starting
+receiving-fixture	Initialize containers	2026-12-07T22:23:47.3970139Z oracle service is starting, waiting 7 seconds before checking again.
+receiving-fixture	Initialize containers	2026-12-07T22:23:54.5567944Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:23:54.5689916Z starting
+receiving-fixture	Initialize containers	2026-12-07T22:23:54.5707542Z oracle service is starting, waiting 16 seconds before checking again.
+receiving-fixture	Initialize containers	2026-12-07T22:24:11.2146222Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Initialize containers	2026-12-07T22:24:11.2251315Z healthy
+receiving-fixture	Initialize containers	2026-12-07T22:24:11.2268852Z oracle service is healthy.
+receiving-fixture	Initialize containers	2026-12-07T22:24:11.2269429Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	﻿2026-12-07T22:24:11.2451739Z ##[group]Run actions/checkout@v4
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2452038Z with:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2452155Z   fetch-depth: 0
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2452513Z   repository: rstyczynski/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2453964Z   token: ***
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454085Z   ssh-strict: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454204Z   ssh-user: git
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454332Z   persist-credentials: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454473Z   clean: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454606Z   sparse-checkout-cone-mode: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454761Z   fetch-tags: false
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2454885Z   show-progress: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2455007Z   lfs: false
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2455121Z   submodules: false
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2455248Z   set-safe-directory: true
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2455394Z   allow-unsafe-pr-checkout: false
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.2455637Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4265793Z Syncing repository: rstyczynski/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4266985Z ##[group]Getting Git version info
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4267339Z Working directory is '/home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x'
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4267787Z [command]/usr/bin/git version
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4267986Z git version 2.56.1
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4268624Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4278032Z Temporarily overriding HOME='/home/runner/work/_temp/59134da5-767a-459f-a756-1605739b5b67' before making global git config changes
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4278884Z Adding repository directory to the temporary git global config as a safe directory
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4282575Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4333213Z Deleting the contents of '/home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x'
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4335279Z ##[group]Initializing the repository
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4338525Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4415827Z hint: Using 'master' as the name for the initial branch. This default branch name
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4416453Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4417543Z hint: to use in all of your new repositories, which will suppress this warning,
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4418027Z hint: call:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4418418Z hint:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4418671Z hint: 	git config --global init.defaultBranch <name>
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4418857Z hint:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4419031Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4419326Z hint: 'development'. The just-created branch can be renamed via this command:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4419535Z hint:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4419655Z hint: 	git branch -m <name>
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4419794Z hint:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4425987Z hint: Disable this message with "git config set advice.defaultBranchName false"
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4426597Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x/.git/
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4434552Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4475243Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4475622Z ##[group]Disabling automatic garbage collection
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4478503Z [command]/usr/bin/git config --local gc.auto 0
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4505097Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4505741Z ##[group]Setting up auth
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4509747Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4539643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4906062Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.4935111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5150510Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5177261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5386162Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5418234Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5418607Z ##[group]Fetching the repository
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.5424790Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +bab4d0f4990a81d68ef7441aaaac13e1b4d74099:refs/remotes/pull/2/merge
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.8997776Z From https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.8998290Z  * [new branch]      main                                     -> origin/main
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.8998606Z  * [new branch]      receive/trim-name                        -> origin/receive/trim-name
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.8998916Z  * [new branch]      source/name-limit                        -> origin/source/name-limit
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.8999193Z  * [new ref]         bab4d0f4990a81d68ef7441aaaac13e1b4d74099 -> pull/2/merge
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9004251Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9004592Z ##[group]Determining the checkout info
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9004980Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9009282Z [command]/usr/bin/git sparse-checkout disable
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9055419Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9079429Z ##[group]Checking out the ref
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9081832Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9123730Z Note: switching to 'refs/remotes/pull/2/merge'.
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9123956Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9124145Z You are in 'detached HEAD' state. You can look around, make experimental
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9124548Z changes and commit them, and you can discard any commits you make in this
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9124869Z state without impacting any branches by switching back to a branch.
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125024Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125126Z If you want to create a new branch to retain commits you create, you may
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125405Z do so (now or later) by using -c with the switch command. Example:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125549Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125618Z   git switch -c <new-branch-name>
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125782Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125852Z Or undo this operation with:
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125944Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9125998Z   git switch -
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9126066Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9126186Z Turn off this advice by setting config variable advice.detachedHead to false
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9126360Z 
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9126550Z HEAD is now at bab4d0f Merge ad8c8f85eb05813613a82d453bae71dc3816e1bb into 6e5e7df1081daec31c39366f269b23051a4ab051
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9131971Z ##[endgroup]
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9165502Z [command]/usr/bin/git log -1 --format=%H
+receiving-fixture	Run actions/checkout@v4	2026-12-07T22:24:11.9185826Z bab4d0f4990a81d68ef7441aaaac13e1b4d74099
+receiving-fixture	Record reviewed source and diff	﻿2026-12-07T22:24:11.9361429Z ##[group]Run echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9361733Z ^[[36;1mecho "TESTED_CANDIDATE=$(git rev-parse HEAD)"^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9361967Z ^[[36;1mgit merge-base --is-ancestor "$HEAD_SHA" HEAD^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9362167Z ^[[36;1mgit merge-base --is-ancestor "$BASE_SHA" HEAD^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9362582Z ^[[36;1mgit diff --check "$BASE_SHA" HEAD^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9362778Z ^[[36;1mgit log --reverse --format='%H %s%n%b' "$BASE_SHA..HEAD"^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9362977Z ^[[36;1mgit diff "$BASE_SHA" HEAD -- sql^[[0m
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9392101Z shell: /usr/bin/bash -e {0}
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9392582Z env:
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9392727Z   BASE_SHA: 6e5e7df1081daec31c39366f269b23051a4ab051
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9392920Z   HEAD_SHA: ad8c8f85eb05813613a82d453bae71dc3816e1bb
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9393086Z ##[endgroup]
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9458353Z TESTED_CANDIDATE=bab4d0f4990a81d68ef7441aaaac13e1b4d74099
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9515446Z 764d39bc413dd901f955ef066b2868b3822c132b feat: add shared greeting length limit prerequisite
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9515963Z (cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9516115Z 
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9516238Z d362f84f6eb89232fb70494b8b992c128ccedcb6 feat: add unrelated 2x diagnostic
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9516498Z (cherry picked from commit 874ab1719dfc288a5440eedb8edf1b6d6786f972)
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9516648Z 
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9516782Z 3c5a59155577d977d88b34c79af979eb3bef5ae9 feat: enforce shared greeting length limit
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9517204Z (cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9517451Z 
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9517700Z ad8c8f85eb05813613a82d453bae71dc3816e1bb fix: install greeting limit before dependent formatter
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9518182Z (cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9518355Z 
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9518584Z bab4d0f4990a81d68ef7441aaaac13e1b4d74099 Merge ad8c8f85eb05813613a82d453bae71dc3816e1bb into 6e5e7df1081daec31c39366f269b23051a4ab051
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9518853Z 
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9535432Z diff --git a/sql/diagnostics.sql b/sql/diagnostics.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9535705Z new file mode 100644
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9535920Z index 0000000..96edf09
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536110Z --- /dev/null
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536270Z +++ b/sql/diagnostics.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536413Z @@ -0,0 +1,5 @@
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536574Z +create or replace function line_diagnostic return varchar2 is
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536754Z +begin
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9536875Z +return '2x-only diagnostic';
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9537007Z +end;
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9537111Z +/
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9537335Z diff --git a/sql/format_message.sql b/sql/format_message.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9537614Z index 80a67fa..a28c5ca 100644
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9537829Z --- a/sql/format_message.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9538046Z +++ b/sql/format_message.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9538244Z @@ -1,5 +1,6 @@
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9538527Z  create or replace function format_message(p_name varchar2) return varchar2 is
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9538878Z  begin
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9539217Z +if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9539723Z  return 'Hello '||trim(p_name);
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9539922Z  end;
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540077Z  /
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540231Z diff --git a/sql/greeting_limit.sql b/sql/greeting_limit.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540421Z new file mode 100644
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540550Z index 0000000..49e60ad
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540670Z --- /dev/null
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540786Z +++ b/sql/greeting_limit.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9540919Z @@ -0,0 +1,5 @@
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541072Z +create or replace function greeting_limit return number is
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541249Z +begin
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541352Z +return 80;
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541461Z +end;
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541563Z +/
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541687Z diff --git a/sql/install.sql b/sql/install.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9541861Z index 90a1fd2..35ff7b7 100644
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542194Z --- a/sql/install.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542446Z +++ b/sql/install.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542563Z @@ -1,4 +1,5 @@
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542675Z  @@tables.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542786Z +@@greeting_limit.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9542906Z  @@format_message.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9543024Z  @@save_message.sql
+receiving-fixture	Record reviewed source and diff	2026-12-07T22:24:11.9543142Z  @@api.sql
+receiving-fixture	Execute receiving contracts in Oracle	﻿2026-12-07T22:24:11.9564339Z ##[group]Run docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9564605Z ^[[36;1mdocker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9564815Z ^[[36;1mdocker cp sql "$ORACLE_CONTAINER:/tmp/e28/sql"^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9565123Z ^[[36;1mdocker cp tests "$ORACLE_CONTAINER:/tmp/e28/tests"^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9565435Z ^[[36;1mdocker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e28 && sqlplus -s / as sysdba @tests/ci.sql'^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9588348Z shell: /usr/bin/bash -e {0}
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9588485Z env:
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9588689Z   ORACLE_CONTAINER: 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:11.9588922Z ##[endgroup]
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1006673Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1007122Z Session altered.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1007283Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1297190Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1297562Z User created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1297730Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1308651Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1308838Z Session altered.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1309182Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1479311Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1479438Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1479528Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1523205Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1534931Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1541802Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1542721Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1542867Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.1543009Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3023829Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3024475Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3024689Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3042218Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3043752Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3043916Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3064039Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3064357Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3064487Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3068784Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3068929Z Commit complete.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3069053Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3190930Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3191053Z Function created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3191169Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3229413Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3229545Z Function created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3229671Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3307822Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3307996Z Procedure created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3308170Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3344042Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3344415Z Package created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3344574Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3380834Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3381068Z Package body created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.3381416Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4136680Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4137281Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4137544Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4157897Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4158191Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4158341Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4185989Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4186221Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4186342Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4199074Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4199422Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4199620Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4210057Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4210242Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4210459Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4546187Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4546617Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4546885Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-07T22:24:12.4546970Z E28_COMPLETE
+receiving-fixture	Post Run actions/checkout@v4	﻿2026-12-07T22:24:12.4718339Z Post job cleanup.
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5336139Z [command]/usr/bin/git version
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5371090Z git version 2.56.1
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5396662Z Temporarily overriding HOME='/home/runner/work/_temp/c153c130-b2ce-4d30-9a44-280371d60e6c' before making global git config changes
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5397202Z Adding repository directory to the temporary git global config as a safe directory
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5400337Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.28_Foundation_2x/APEX_CICD_E.28_Foundation_2x
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5438646Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5467932Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5729172Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5755811Z http.https://github.com/.extraheader
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5770580Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.5819620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.6072965Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiving-fixture	Post Run actions/checkout@v4	2026-12-07T22:24:12.6107677Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiving-fixture	Stop containers	﻿2026-12-07T22:24:12.6448508Z Print service container logs: 9c8d2cbcc87b4e9ebd915a460faec863_gvenzloraclefree23263slimfaststart_5ed584
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6451145Z ##[command]/usr/bin/docker logs --details 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6557318Z  CONTAINER: starting up...
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6557899Z  CONTAINER: first database startup, initializing...
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6558479Z  CONTAINER: starting up Oracle Database...
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6558876Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6559316Z  LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 07-DEC-2026 22:23:41
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6559752Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6560143Z  Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6560433Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6560850Z  Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6561061Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6561185Z  TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6561439Z  System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6561797Z  Log messages written to /opt/oracle/diag/tnslsnr/856030efa006/listener/alert/log.xml
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6562082Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6562514Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=856030efa006)(PORT=1521)))
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6562729Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6562900Z  Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563140Z  STATUS of the LISTENER
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563273Z  ------------------------
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563411Z  Alias                     LISTENER
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563598Z  Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563803Z  Start Date                07-DEC-2026 22:23:41
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6563985Z  Uptime                    0 days 0 hr. 0 min. 0 sec
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6564148Z  Trace Level               off
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6564308Z  Security                  ON: Local OS Authentication
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6564476Z  SNMP                      OFF
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6564612Z  Default Service           FREE
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6564851Z  Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6565152Z  Listener Log File         /opt/oracle/diag/tnslsnr/856030efa006/listener/alert/log.xml
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6565377Z  Listening Endpoints Summary...
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6565557Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6565790Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=856030efa006)(PORT=1521)))
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6565996Z  The listener supports no services
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566151Z  The command completed successfully
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566305Z  ORACLE instance started.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566430Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566544Z  Total System Global Area 1603398928 bytes
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566718Z  Fixed Size		    5033232 bytes
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6566861Z  Variable Size		  620756992 bytes
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567004Z  Database Buffers	  973078528 bytes
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567148Z  Redo Buffers		    4530176 bytes
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567287Z  Database mounted.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567403Z  Database opened.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567517Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567624Z  ORACLE DATABASE VERSION
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6567802Z  ------------------------------------------------------------------------------------
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568285Z  Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568510Z  Version 23.26.3.0.0
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568624Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568718Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568810Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6568934Z  CONTAINER: Resetting SYS and SYSTEM passwords.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569091Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569187Z  User altered.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569301Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569395Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569492Z  User altered.
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569881Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6569988Z  ############################################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570157Z  ORACLE PASSWORD FOR SYS AND SYSTEM: NTQ5ZmE0
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570322Z  ############################################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570465Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570566Z  #########################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570699Z  DATABASE IS READY TO USE!
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570828Z  #########################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6570948Z  
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6571067Z  ####################################################################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6571284Z  CONTAINER: The following output is now from the alert_FREE.log file:
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6571494Z  ####################################################################
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6571670Z  ===========================================================
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6571873Z  Unable to obtain current patch information due to error: 20013
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6572071Z  ===========================================================
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6572266Z  2026-12-07T22:23:55.567919+00:00
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6572667Z  PDB$SEED(2):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6573007Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6573277Z  2026-12-07T22:23:59.500509+00:00
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6573553Z  FREEPDB1(3):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6592226Z  Completed: Pluggable database FREEPDB1 opened read write 
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6592729Z  Completed: ALTER DATABASE OPEN
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6592928Z  2026-12-07T22:24:00.490909+00:00
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6593133Z  Thread 1 advanced to log sequence 13 (LGWR switch),  current SCN: 2303330
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6593401Z    Current log# 1 seq# 13 mem# 0: /opt/oracle/oradata/FREE/redo01.log
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6597991Z Stop and remove container: 9c8d2cbcc87b4e9ebd915a460faec863_gvenzloraclefree23263slimfaststart_5ed584
+receiving-fixture	Stop containers	2026-12-07T22:24:12.6601214Z ##[command]/usr/bin/docker rm --force 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Stop containers	2026-12-07T22:24:13.0789375Z 856030efa0061d7485d373a6e86a5af7ceb31d4fc798670a631fa86707246737
+receiving-fixture	Stop containers	2026-12-07T22:24:13.0817676Z Remove container network: github_network_92640414b30a49aeb806e196b979c2ff
+receiving-fixture	Stop containers	2026-12-07T22:24:13.0820329Z ##[command]/usr/bin/docker network rm github_network_92640414b30a49aeb806e196b979c2ff
+receiving-fixture	Stop containers	2026-12-07T22:24:13.1684791Z github_network_92640414b30a49aeb806e196b979c2ff
+receiving-fixture	Complete job	﻿2026-12-07T22:24:13.1752683Z Cleaning up orphan processes
+receiving-fixture	Complete job	2026-12-07T22:24:13.2039757Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,63 @@
+
+Session altered.
+
+
+User created.
+
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Function created.
+
+
+Procedure created.
+
+
+Package created.
+
+
+Package body created.
+
+COMMON_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+LINE_2_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+begin
+*
+ERROR at line 1:
+ORA-20210: whitespace regression
+ORA-06512: at line 2
+
+

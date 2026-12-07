@@ -1,4 +1,4 @@
-"""Prepare only the public checkpoint lesson and reviewed images in a Pages clone."""
+"""Prepare only the completed public lesson and reviewed images in a Pages clone."""
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import html,re,shutil
@@ -24,4 +24,4 @@ manual=sprint/'sprint_E.28_user_manual.html';(pages/'index.html').write_text(rew
 images=pages/'screenshots';images.mkdir(exist_ok=True)
 for path in (sprint/'screenshots').glob('*.png'):shutil.copy2(path,images/path.name)
 gallery=sprint/'screenshots/index.html';(images/'index.html').write_text(rewrite(gallery.read_text(),gallery,True))
-print('Prepared checkpoint edition only:',pages.relative_to(root))
+print('Prepared completed lesson:',pages.relative_to(root))

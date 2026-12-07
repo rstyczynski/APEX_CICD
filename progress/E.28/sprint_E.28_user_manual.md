@@ -2,7 +2,7 @@
 
 This lesson continues the [E.27 and E.27.1 partner transfers](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). You will review the same whitespace correction and ordered name-length changes through receiving PRs into `main`. [PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests) and the [E.28 plan](../../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) own the requirements. The [design](sprint_E.28_design.md) owns the implementation choices.
 
-**Current execution checkpoint:** the forward PR and Oracle checks exist. Native required-check enforcement is awaiting an account-plan or repository-visibility decision. Both receiving merges, reverse execution, blocked-merge recovery and final handoff remain pending. Instructions for those stages describe the intended continuation and do not claim execution.
+**Verified receiving workflow:** forward PR #1 merged after a real failed Oracle check, native merge refusal and recovery on the same PR. The reverse PR selects the three dependent changes and excludes diagnostics. Exact current identities and final qualification are recorded in the [transfer receipt](tests/transfers.json). The historical private-repository restriction was resolved externally when both synthetic labs became public; native strict checks now include administrators.
 
 Use the mode selector to switch between CLI and VS Code at shared checkpoints. Start at [CLI mode](sprint_E.28_user_manual.html?mode=cli) or [VS Code mode](sprint_E.28_user_manual.html?mode=vscode). The [presentation walkthrough](sprint_E.28_increment_demo.md), [gallery](screenshots/index.html), [acceptance checklist](sprint_E.28_requirements_evidence.md), [test record](sprint_E.28_tests.md) and [handover](sprint_E.28_handover.md) distinguish observed results from remaining work.
 
@@ -88,7 +88,7 @@ The forward branch-creation/checkout and one selected cherry-pick were replayed 
 
 :::
 
-**Checkpoint:** the actual sprint PR contains exactly one receiving commit, `83ae48a`, and only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
+**Checkpoint:** the initial sprint PR contained receiving commit `83ae48a`. The deliberate failure and recovery replaced that candidate with one final receiving commit, `05f4d9e`, and only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
 
 ![Actual forward PR diff. Exactly one formatter return expression changes. Evidence: initial forward PR record and capture 02.](screenshots/02-forward-pr-exact-diff.png)
 
@@ -119,35 +119,91 @@ From the receiving PR open **Checks**, select **receiving-fixture**, and inspect
 
 :::
 
-**Checkpoint:** initial hosted receiving-fixture passed on candidate `2b49ed74ba3894aa7b224fe1638673ea589854bf`. Required-check protection and the alternative ruleset both returned HTTP 403 on the private repository. Enabling GitHub Pro or approved public visibility is required before the native blocked-merge/recovery demonstration can continue. Keep the same PR open. After the head or base changes, run the relevant checks again and refresh review against the new identities. Do not merge using an administrator bypass or a scripted replacement for the native gate.
+**Checkpoint:** initial candidate `2b49ed7` passed, but the private account could not enforce checks. After both labs became public through an external change, strict native protection enabled. On this same PR, head `4d4d2ca` deliberately used `rtrim`, leaving leading whitespace. Local and hosted run `47932151921` failed with ORA-20210. An actual native merge request returned HTTP 405, “Required status check receiving-fixture is failing.” Main remained unchanged. [Refusal record](tests/forward-blocked-merge.log) and [failed UI](screenshots/17-native-failed-check-merge-disabled.png) preserve both boundaries.
+
+The contributor restored the exact original patch as head `05f4d9e2343efb290bf13677d745874e462dc120`. Local checks passed again. Native run `47932644630` passed on candidate `010e0c988b085c7ca82f67fa8d3d7dae8682d133`. The maintainer refreshed review of those identities, source attribution and exact one-file scope before native merge. Resulting 2.x main: `6e5e7df1081daec31c39366f269b23051a4ab051`. No bypass occurred. [Recovered developer results](tests/forward-recovered-developer.log), [hosted results](tests/forward-recovered-hosted.log) and [merged PR](tests/forward-pr-merged.json) preserve the result.
+
+![A real failing required check disables merge on the same forward PR. Capture 17 and the HTTP 405 record establish failure behavior.](screenshots/17-native-failed-check-merge-disabled.png)
+
+![The restored candidate passes and native GitHub offers merge. Capture 18 precedes the merge outcome in capture 19.](screenshots/18-forward-recovered-ready-to-merge.png)
 
 ## 4. Receive the ordered dependent changes back
 
-**Pending execution:** after the forward receiving merge, the 2.x source development replays the original three name-length commits with the unrelated diagnostic change between the first and second. The receiving 1.x branch must cherry-pick only the three selected source commits, preserving prerequisite order. New source SHAs will be recorded from actual development before this section becomes executable.
+The 2.x source development replays the original three name-length commits with diagnostics between the first and second. Its protected main receives this preparation through [source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The [source map](tests/reverse-source-map.json) preserves full original and replayed identities.
 
-The original selections are `fee54cf54c91240186d4ca5923de02922ad5246c` (define greeting limit), `83c6bfbaa1bebf6943be953df62397d5910aa17c` (use greeting limit), and `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` (install prerequisite first). Exclude original diagnostic `874ab1719dfc288a5440eedb8edf1b6d6786f972` and its replayed counterpart. The [E.27 lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/) explains the complete SQL source and dependency.
+1. Original `fee54cf54c91240186d4ca5923de02922ad5246c` becomes `764d39bc413dd901f955ef066b2868b3822c132b`: define the shared limit.
+2. Original `83c6bfbaa1bebf6943be953df62397d5910aa17c` becomes `3c5a59155577d977d88b34c79af979eb3bef5ae9`: call the limit from the formatter.
+3. Original `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` becomes `ad8c8f85eb05813613a82d453bae71dc3816e1bb`: install the prerequisite first.
+
+Exclude `d362f84f6eb89232fb70494b8b992c128ccedcb6`, the replay of original diagnostic `874ab1719dfc288a5440eedb8edf1b6d6786f972`.
+
+### Explain the SQL dependency
+
+The new function supplies the 80-character limit. The formatter checks the trimmed name before returning its greeting. The installer must compile the new function before compiling its caller. These changes do not alter the 1.x API or install diagnostics. Complete affected SQL follows.
+
+```sql
+create or replace function greeting_limit return number is
+begin
+return 80;
+end;
+/
+```
+
+```sql
+create or replace function format_message(p_name varchar2) return varchar2 is
+begin
+if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
+return 'Hello '||trim(p_name);
+end;
+/
+```
+
+```sql
+@@tables.sql
+@@greeting_limit.sql
+@@format_message.sql
+@@save_message.sql
+@@api.sql
+```
 
 ::: {.cli}
 
-### Intended continuation
+### Select the actual partner commits in order
 
-Fetch the completed 2.x source main into the 1.x clone as partner. Create `receive/name-limit` from the 1.x receiving main. Use `git cherry-pick -x` with the three *actual replayed source SHAs* in prerequisite order. Inspect the complete diff, create a PR targeting main, run the developer's Oracle scenarios and review the current candidate's required check. These steps remain pending and no placeholder hashes are presented as executable commands.
+Run in the 1.x exercise clone from section 1. This starts at the pre-transfer receiver main, fetches partner main and selects exactly the three mapped commits with source trailers. For historical replay the fixed base avoids applying changes a second time to current main.
+
+```bash
+cd "$E28_ROOT/.local-apex/E.28/lesson/1x"
+git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git
+git fetch partner main
+git switch -c receive/name-limit 42cf951
+git cherry-pick -x 764d39bc413dd901f955ef066b2868b3822c132b 3c5a59155577d977d88b34c79af979eb3bef5ae9 ad8c8f85eb05813613a82d453bae71dc3816e1bb
+git log --reverse --format=full 42cf951..HEAD
+git diff 42cf951 HEAD -- sql
+gh pr view 1 --repo rstyczynski/APEX_CICD_E.28
+gh pr diff 1 --repo rstyczynski/APEX_CICD_E.28
+gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28
+```
 
 :::
 
 ::: {.vscode}
 
-### Intended graphical continuation
+### Select the dependent commits in Git Graph
 
-In 1.x Git Graph add/fetch 2.x as partner and create `receive/name-limit` at receiving main. Cherry-pick each actual selected source commit in order with **Record Origin**. Skip diagnostics. Inspect the branch diff and the PR **Files changed** view. Review Oracle checks before merge. Direct graphical replay remains pending.
+Open the 1.x exercise folder. Add and fetch 2.x as **partner** through Git Graph. At `42cf951` choose **Create Branch**, name a new exercise branch and check it out. Select `764d39b`, choose **Cherry Pick**, enable **Record Origin** and confirm. Repeat for `3c5a591`, then `ad8c8f8`. Skip `d362f84`. Inspect all three receiving commits and their trailers. Confirm that install.sql includes greeting_limit.sql before format_message.sql. Open the [actual reverse PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1), inspect **Commits**, **Files changed**, **Checks** and the receiving review. Use the same Git Graph controls illustrated in forward captures 12–15. The receiving PR diff and native merge were directly inspected and captured. The complete three-pick graphical replay on `rehearsal/name-limit-vscode` produced the same tree as the actual PR while preserving local main. The [independent rehearsal receipt](tests/vscode-reverse-rehearsal.json) and captures 23–25 record that separate replay.
 
 :::
 
-**Checkpoint:** require exactly three receiving commits, all source trailers, dependency-correct installer order, preserved 1.x API, no diagnostic file and passing receiver contracts. Check 80-character acceptance and 81-character rejection as well as common/line/whitespace behavior. No reverse result is claimed yet.
+**Checkpoint:** the reverse receiving commits are `4a8412f`, `d63c768`, `f9a68cb`, in that order. Exactly three SQL files change. No diagnostics enter 1.x. The [developer log](tests/reverse-developer.log) passes common, 1.x and transfer contracts, including 80-character acceptance and 81-character refusal, in an isolated Oracle schema with cleanup. Check the [final transfer receipt](tests/transfers.json) and [test record](sprint_E.28_tests.md) for merged identities and independent qualification.
+
+![Actual reverse PR shows three commits and three SQL files. Diagnostics are absent. Capture 20 supports the diff review.](screenshots/20-reverse-pr-three-files.png)
+
+![Three graphical receiving picks preserve dependency order and leave diagnostics on partner history. Capture 25 and the rehearsal receipt establish the resulting tree.](screenshots/25-vscode-reverse-three-picks.png)
 
 ## 5. Handoff and recovery
 
-For each completed PR, record receiver base, source order, receiving head, tested merge candidate, successful check/run, reviewed revision and resulting main merge SHA. E.29 must use these actual main revisions. This checkpoint has no merge handoff yet.
+For each completed PR, record receiver base, source order, receiving head, tested merge candidate, successful check/run, reviewed revision and resulting main merge SHA. E.29 must use these actual main revisions. The [transfer receipt](tests/transfers.json) is the authoritative execution handoff: it preserves both exact receiving merges, reviewed heads and tested candidates. The 2.x source-development merge is a subsequent main descendant and must be distinguished from the forward receiving merge. E.29 must select the revision appropriate to its scenario explicitly.
 
 If a cherry-pick conflicts, inspect the conflicting file and use **Abort Cherry Pick** in Git Graph or `git cherry-pick --abort` to restore the branch's preceding state. A dependent-first selection is refused by the real-Git test. If a fixture fails, keep main unchanged, repair the candidate or its prerequisite, rerun the affected tests on the same PR and refresh review. A failed gate does not justify removing its assertion. Disposable local clones may be recreated in a new directory without changing the published history.
 

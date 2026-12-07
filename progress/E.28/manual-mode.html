@@ -19,6 +19,13 @@ document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
 document.documentElement.dataset.mode = initialMode;
+// The toolbar is inserted after native fragment positioning. Re-align the
+// named shared heading after embedded images finish loading.
+if (location.hash) window.addEventListener('load', () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const heading = target?.matches('h2,h3') ? target : target?.querySelector('h2,h3');
+  heading?.scrollIntoView({behavior: 'instant', block: 'start'});
+}, {once: true});
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);

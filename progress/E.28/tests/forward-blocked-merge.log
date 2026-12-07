@@ -1,0 +1,3 @@
+Command: gh api --method PUT repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1/merge -f merge_method=merge -f sha=4d4d2caed71dd6b0424abda014efd6c4292c0d6b
+Exit: 1
+{"message":"Required status check \"receiving-fixture\" is failing.","documentation_url":"https://docs.github.com/articles/about-protected-branches","status":"405"}gh: Required status check "receiving-fixture" is failing. (HTTP 405)

@@ -1,0 +1,18 @@
+{
+  "branch": "rehearsal/name-limit-vscode",
+  "base": "42cf9514cb495ba44f4d3cac8881fdabe00d76b1",
+  "head": "f5aa0806d67a6c07e120625cc510c1e3cbd05579",
+  "receiving": [
+    "b6d43b2280c7740cd0e13a0ba035968c0bfa866c",
+    "95b91c1c8f475171d9d141c8e9c3285ef0f74637",
+    "f5aa0806d67a6c07e120625cc510c1e3cbd05579"
+  ],
+  "sources": [
+    "764d39bc413dd901f955ef066b2868b3822c132b",
+    "3c5a59155577d977d88b34c79af979eb3bef5ae9",
+    "ad8c8f85eb05813613a82d453bae71dc3816e1bb"
+  ],
+  "main_preserved": true,
+  "tree_equals_actual_pr": true,
+  "diagnostics_absent": true
+}
