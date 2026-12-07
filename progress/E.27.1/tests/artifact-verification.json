@@ -1,10 +1,10 @@
 {
-  "checkedLocalLinks": 3449,
+  "checkedLocalLinks": 4147,
   "errors": [],
   "actualWindowCaptures": 42,
-  "readableSnapshotPairs": 7,
-  "messageInstancesAcrossSnapshots": 157,
-  "toolRecordsAcrossSnapshots": 2837,
+  "readableSnapshotPairs": 8,
+  "messageInstancesAcrossSnapshots": 195,
+  "toolRecordsAcrossSnapshots": 3494,
   "slidesWithSourceNotes": 20,
   "claimBoundary": "Artifact integrity only; neither product test gates nor fresh Oracle acceptance."
 }

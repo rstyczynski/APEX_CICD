@@ -19,3 +19,7 @@ Repeating the already verified clean training journey would produce later eviden
 ## Specific decision needed
 
 A narrowly scoped question has been submitted in this same chat after the complete reviewable result and local delivery commit existed: accept the documented deviation and remediation and authorize closure, or identify another required remedy. Silence is not approval. R10’s final acceptance/closure portion depends on that R5 disposition. PLAN remains Progress and the board remains implemented_partially / under_construction until the decision permits a truthful transition. No other unfinished implementation, failed check or known useful independent verification is being represented as an external blocker.
+
+## Retry after the incomplete final response
+
+The immediately saved eighth snapshot includes the preceding final response and the new retry request. That request repeats the original criteria and expressly forbids bypassing an external blocker or mandatory approval. It does not answer the pending disposition question. The first seven snapshots and published commits are preserved without overwriting them. All current artifact checks pass; the exact next action remains an explicit Product Owner response accepting the recorded R5 deviation/remediation and authorizing closure, or identifying a required remedy.
