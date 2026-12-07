@@ -1,0 +1,27 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+DEFINE DEFAULTS_FILE   = "/Users/rstyczynski/projects/APEX_CICD/progress/E.29/tests/target-mapping.properties" (CHAR)
+[0;37mCheck database connection...[0m
+[0;37mExtract the file name: e29-1.1.1[0m
+[0;37mArtifact decompression in progress...[0m
+[0;37mArtifact decompressed: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/f3bbf4d4-dcc1-490a-a9a0-dce579666a502102329602187825247[0m
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-07T23:57:40.547319 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Database is up to date, no changesets to execute
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              31
+Filtered out:                 0
+-------------------------------
+Total change sets:           31
+
+
+Produced logfile: sqlcl-lb-1796684260487.log
+
+Operation completed successfully.
+
+
+[0;37mLog file(s) location: /Users/rstyczynski/projects/APEX_CICD/.local-apex/e29/foundation-1x[0m
+[0;37mRemoving the decompressed artifact: /var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/f3bbf4d4-dcc1-490a-a9a0-dce579666a502102329602187825247...[0m
+E29_NATIVE_COMPLETE

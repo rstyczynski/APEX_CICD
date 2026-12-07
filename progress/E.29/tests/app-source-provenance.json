@@ -1,0 +1,9 @@
+{
+  "source": "apex/f810001",
+  "isolation_changes": [
+    "New task-owned schema/application identity",
+    "Available in isolated workspace; no original E1 release-authority initialization hook or VERIFIER-only restriction"
+  ],
+  "original_create_application_sha256": "3629235d5961464293e4839c87220a7fe49b49e3110980b44bcbae6adfdaca02",
+  "isolated_create_application_sha256": "3c29af06d32482cc6a704ce93f0473fda8cf0bf87b98839952ac13154c428a5f"
+}

@@ -1,0 +1,7 @@
+Transfer the actual Hello/World Home page from Foundation 2.x main to this receiving main. The visible title becomes `Hello/World - partner update` and `Create greeting` becomes `Save partner greeting`; the actual Save greeting snapshot process and Greeting history remain intact.
+
+Source: rstyczynski/APEX_CICD_E.29_Foundation_2x@87fca0f. Receiving attributed pick: 268088c. Native staging: 738b5bb. The two source files and native APEX distribution reflect the same selected page change; no unrelated SQL consumer migration is included.
+
+Contributor validation: qualified SQLcl 25.4.1.0 / build 25.4.1.022.0618 native PROJECT stage and verify against receiving main pass, including source/dist APEX equivalence and zero verification errors. The isolated Oracle 23.26.3/APEX 24.2 baseline installs Foundation/Hello/World contract 1.1.0 and both real consumer writes read back exact `Hello World`. The first invalid version-guard candidate was rejected and corrected; its logs remain in the progress repository. Native target APEX mapping and actual browser after-update readback are still pending and are not represented by these baseline checks.
+
+Review: inspect source attribution, Home-only intended behavior, unchanged persistence process, native generated distribution, current proposed-merge check and subsequent deployed artifact evidence before accepting the end-to-end sprint result. Progress: APEX_CICD/progress/E.29.

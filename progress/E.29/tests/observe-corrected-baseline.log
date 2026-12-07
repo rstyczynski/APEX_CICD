@@ -1,0 +1,29 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m     [1mVERSION[m    
+_____________ __________ 
+Foundation    1.1.0      
+Hello         1.1.0      
+World         1.1.0      
+
+
+   [1mAPPLICATION_ID[m [1mAPPLICATION_NAME[m            [1mOWNER[m         
+_________________ ___________________________ _____________ 
+           829001 APEX Delivery Laboratory    E29_AUTHOR    
+
+
+   [1mGREETING_ID[m [1mGREETING_TEXT[m    
+______________ ________________ 
+             1 Hello World      
+
+
+[1mOBJECT_NAME[m                  [1mOBJECT_TYPE[m    [1mSTATUS[m     
+____________________________ ______________ __________ 
+DATABASECHANGELOG_DETAILS    VIEW           INVALID    
+
+E29_BASELINE_NATIVE_APP_AND_CONSUMERS_PASS
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

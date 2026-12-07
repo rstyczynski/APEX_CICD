@@ -1,0 +1,41 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Table E29_CONSUMERS created.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+Table E29_REQUESTS created.
+
+
+Table E29_MIGRATIONS created.
+
+
+Package E29_BRIDGE compiled
+
+
+Package Body E29_BRIDGE compiled
+
+
+Procedure HELLO_CONSUMER compiled
+
+
+Procedure WORLD_CONSUMER compiled
+
+
+Commit complete.
+
+
+Package Body LAB_RUNTIME compiled
+
+
+3 rows updated.
+
+
+Commit complete.
+
+E29_NATIVE_COMPLETE

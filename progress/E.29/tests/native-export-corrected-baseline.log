@@ -1,0 +1,24 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+[0;32mProcess completed successfully[0m
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** TABLES ***
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+*** TRIGGERS ***
+*** PROCEDURES ***
+*** REF_CONSTRAINTS ***
+*** APEX_APPLICATIONS ***
+Exporting Workspace E1_DEV_C - application 829001:APEX Delivery Laboratory
+[0;32m--------------------------------
+APEX_APPLICATION               1
+PACKAGE_BODY                   2
+PACKAGE_SPEC                   2
+PROCEDURE                      2
+REF_CONSTRAINT                 3
+TABLE                         10
+TRIGGER                       10
+--------------------------------[0m
+Exported 30 objects
+Elapsed 4 sec
+E29_NATIVE_COMPLETE

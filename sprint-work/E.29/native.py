@@ -1,0 +1,32 @@
+"""One visible SQLcl invocation with transient credentials, version preflight and logs.
+
+This does not sequence a release or deploy pipeline. Each invocation gets its SQL
+from the caller; native PROJECT owns all source/distribution/deployment behavior.
+"""
+import argparse,json,os,re,subprocess,tempfile
+from pathlib import Path
+from assert_native import check
+ROOT=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())
+TOOL=ROOT/'.local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql'
+ENV=os.environ.copy();ENV['JAVA_HOME']=str(ROOT/'.local-apex/tools/jdk-21.0.12.1+1/Contents/Home');ENV.pop('JAVA_TOOL_OPTIONS',None)
+def invoke(directory,sql,log,role='author'):
+ cfg=Path(directory)/'.dbtools/project.config.json'
+ version=subprocess.run([str(TOOL),'-version'],env=ENV,text=True,capture_output=True,check=True).stdout
+ if '25.4.1.0' not in version or '25.4.1.022.0618' not in version:raise RuntimeError('Unqualified client identity: '+version)
+ if cfg.exists() and json.loads(cfg.read_text())['sqlcl']['version']!='25.4.1.0':raise RuntimeError('SQLcl metadata mismatch before operation')
+ private=json.loads(Path(os.environ['E29_TRANSIENT_INPUT']).read_text())
+ account=private.get(role,{})
+ with tempfile.TemporaryDirectory(prefix='e29-native-') as home:
+  script=Path(home)/'invoke.sql'
+  connect=f'connect {account["user"]}/"{account["password"]}"@//127.0.0.1:1521/FREEPDB1\n' if role!='none' else ''
+  script.write_text('set echo off verify off define off\nwhenever sqlerror exit failure rollback\nwhenever oserror exit failure rollback\n'+connect+sql+'\nprompt E29_NATIVE_COMPLETE\nexit success\n');script.chmod(0o600)
+  r=subprocess.run([str(TOOL),'-nohistory','-noupdates','-home',home,'-S','-L','/nolog','@'+str(script)],cwd=directory,env=ENV,text=True,capture_output=True,timeout=300)
+ out=version+r.stdout+r.stderr
+ for v in private.values():
+  if isinstance(v,dict) and v.get('password'):out=out.replace(v['password'],'[REDACTED transient credential]')
+ Path(log).write_text(out)
+ check(out)
+ if r.returncode or 'E29_NATIVE_COMPLETE' not in out:raise RuntimeError('SQLcl refusal; inspect '+str(log))
+ print(out[-6000:])
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('sql',type=Path);p.add_argument('log',type=Path);p.add_argument('--role',default='author');a=p.parse_args();invoke(a.directory.resolve(),a.sql.read_text(),a.log.resolve(),a.role)

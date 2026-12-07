@@ -1,0 +1,28 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+no rows selected
+
+   [1mAPPLICATION_ID[m [1mAPPLICATION_NAME[m            [1mOWNER[m         
+_________________ ___________________________ _____________ 
+           829001 APEX Delivery Laboratory    E29_AUTHOR    
+
+
+no rows selected
+
+[1mOBJECT_NAME[m                  [1mOBJECT_TYPE[m    [1mSTATUS[m     
+____________________________ ______________ __________ 
+DATABASECHANGELOG_DETAILS    VIEW           INVALID    
+
+Rollback
+declare n number; begin
+*
+ERROR at line 1:
+ORA-20211: compiled errors
+ORA-06512: at line 3
+
+https://docs.oracle.com/error-help/db/ora-20211/
+
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-20211/
+https://docs.oracle.com/error-help/db/ora-06512/

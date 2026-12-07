@@ -1,0 +1,11 @@
+# E.29 documentation and pre-commit audit
+
+## Implementation checkpoint — 2026-12-08
+
+This is a resumable implementation checkpoint, not PBI acceptance or sprint closure. The Product Owner explicitly requested commits after each bunch of work. [Setup](sprint_E.29_setup.md), [design](sprint_E.29_design.md), [implementation](sprint_E.29_implementation.md) and [checklist](sprint_E.29_requirements_evidence.md) distinguish mandatory live outcomes from chosen mechanisms and incomplete observations.
+
+Reviewed root [SRS](../../docs/srs.md), [architecture](../../docs/architecture.md#native-technology-responsibilities), [test profile](../../docs/test-profile.md), current PLAN/board and prior E.28/E.14 evidence against this experiment. Root production source has not changed. SQLcl PROJECT still owns native delivery, GitHub owns checks/PRs/merge and Git owns histories. Qualified 25.4.1 metadata/build agree. The canonical method submodule is unchanged. Current source/helper work remains an isolated Elaboration experiment, not evidence of production NFR completion.
+
+Functional failures remain visible: protected/slash-branch native stage/verify refusal; first bad version-guard deployment; missing target mapping despite a successful database deployment; hosted verify without its required database connection. Corrected slashless baseline verify passes with all source differences covered; real Oracle writes/readbacks pass after guard correction. These do not yet establish target app or browser acceptance. Hosted receiving PR #1 failed and its native merge was refused; the connection fix is undergoing fresh validation. No failed result is relabeled pass. No completion commit is claimed.
+
+Reviewed capture/history requirements: application UI is inaccessible through available CUA routes; no mock or desktop capture substitutes were produced. Native conversation history succeeds outside sandbox; paired readable views and separate tools are retained with coverage limits. Links to the future handover/presentation/gallery remain pending implementation and are not represented as a passing link audit. Source helper refusal contracts pass (two unittest methods, six actual diagnostic subcases). Final P8 reconciliation, exact runnable manual commands, affected regressions, live UI/demonstration, publication and closure remain required.
