@@ -1,0 +1,3 @@
+Read-only native Git recheck at 2026-12-07T19:46:48.463847+00:00
+Matches final-git-observation.json exactly: branch heads; one forward receiving commit; three ordered reverse receivers/source trailers; byte equality of three selected SQL files; diagnostics excluded; line APIs preserved; both working trees clean.
+No test/regression gate or Oracle execution.
