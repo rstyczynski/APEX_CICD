@@ -47,7 +47,7 @@
     "sprint-work/E.27/foundation-1x/sql/format_message.sql": "7d828212fc775d0b9dc733e3ebb9073b035729fe92ed0190fb9a32253b6cf44c",
     "sprint-work/E.27/foundation-1x/.github/workflows/release.yml": "7af73b2906e88f0ef2b21203f886c20c93a7c043c32fc0f38eb1a75b0559e78d"
   },
-  "link_targets_checked": 746,
+  "link_targets_checked": 747,
   "markdown_anchors_checked": 140,
   "traceability_links": 30,
   "bash_syntax": "pass",
@@ -62,7 +62,5 @@
   "guide_Bash_blocks_executed": 8,
   "Git_bundles": "verified",
   "lifecycle": "Done/managed; PBI-127 and PBI-128 Done; handover and user manual explicitly accepted",
-  "limitations": "External URLs and non-Markdown fragments not checked by the local link check. GitHub evidence accessed through authenticated CLI. Runtime hashes are a post-gate snapshot, not a signed build attestation.",
-  "index_whitespace": "pass",
-  "staged_backlog_scope": "PBI-127\u2013131 roadmap context; PBI-124\u2013126 excluded"
+  "limitations": "External URLs and non-Markdown fragments not checked by the local link check. GitHub evidence accessed through authenticated CLI. Runtime hashes are a post-gate snapshot, not a signed build attestation."
 }
