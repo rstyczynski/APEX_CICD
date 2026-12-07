@@ -1,0 +1,5 @@
+RUN unit:test_foundation.sh:test_partner_pr_unit
+PASS real named-remote Git comparison, prerequisite refusal, ordered selective application, attribution and exclusion
+PASS UT-131 branch ancestry, main preservation, selection and candidate/check identity refusal
+PASS test_partner_pr_unit
+Tests: 1; failed: 0

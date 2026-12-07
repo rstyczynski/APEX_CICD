@@ -1,0 +1,51 @@
+[
+  [
+    "03-forward-native-check-passed.png",
+    "Forward native check succeeds",
+    "The actual receiving-fixture check passed on the first forward candidate. No merge or enforced required-check claim follows from this screenshot.",
+    "R3",
+    "../tests/forward-hosted-initial.log"
+  ],
+  [
+    "04-private-protection-unenforced.png",
+    "Native protection is unavailable",
+    "GitHub explicitly warns that protection rules will not be enforced on this private repository. Both API alternatives also returned HTTP 403.",
+    "R3",
+    "../sprint_E.28_blockers.md"
+  ],
+  [
+    "05-vscode-receiving-branch-formatter.png",
+    "Actual receiving source in VS Code",
+    "The isolated training profile displays the saved formatter on receive/trim-name. This records source inspection, not a graphical cherry-pick or merge.",
+    "R1, R4",
+    "../sprint_E.28_implementation.md"
+  ],
+  [
+    "06-offline-cli-mode.png",
+    "Offline manual in CLI mode",
+    "The CLI acquisition instructions render readably in the actual local browser.",
+    "R4, R7",
+    "../tests/manual-cli-rehearsal.log"
+  ],
+  [
+    "07-mode-switch-jump-before-repair.png",
+    "Mode switch jumps before repair",
+    "The inherited selector used hidden headings and jumped to a later chapter. This actual failure capture is preserved. The E.28 copy was repaired and rechecked.",
+    "R4, R7",
+    "../sprint_E.28_documentation_audit.md"
+  ],
+  [
+    "08-gallery-navigation.png",
+    "Offline gallery navigation",
+    "Thumbnail selection, Next and Previous return to the expected capture. The actual image is readable and opens at full resolution.",
+    "R7",
+    "../sprint_E.28_documentation_audit.md"
+  ],
+  [
+    "09-mode-switch-shared-section-restored.png",
+    "Mode switch preserves the shared section",
+    "After the repair, selecting VS Code shows its instructions at the same Prepare section. Switching back to CLI also preserves this section.",
+    "R4, R7",
+    "../sprint_E.28_documentation_audit.md"
+  ]
+]

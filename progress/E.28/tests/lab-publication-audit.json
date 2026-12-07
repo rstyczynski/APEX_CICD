@@ -1,0 +1,23 @@
+[
+  {
+    "repo": "rstyczynski/APEX_CICD_E.28",
+    "scope": [
+      "origin/main"
+    ],
+    "blobCount": 15,
+    "credentialPatternFindings": [],
+    "review": "Only synthetic Foundation SQL, line-specific APIs/contracts, README and native workflows. Historical disposable CI password example exists; no host settings, credential stores or app data copied. Original Git author metadata remains in history, so public visibility still requires the pending explicit decision.",
+    "visibilityChanged": false
+  },
+  {
+    "repo": "rstyczynski/APEX_CICD_E.28_Foundation_2x",
+    "scope": [
+      "origin/main",
+      "origin/receive/trim-name"
+    ],
+    "blobCount": 15,
+    "credentialPatternFindings": [],
+    "review": "Only synthetic Foundation SQL, line-specific APIs/contracts, README and native workflows. Historical disposable CI password example exists; no host settings, credential stores or app data copied. Original Git author metadata remains in history, so public visibility still requires the pending explicit decision.",
+    "visibilityChanged": false
+  }
+]

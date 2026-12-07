@@ -1,0 +1,4 @@
+RUN unit:test_foundation.sh:test_partner_pr_unit
+PASS UT-131 actual pinned Foundation selections, source order, main preservation, diagnostics exclusion and candidate/check identity refusal
+PASS test_partner_pr_unit
+Tests: 1; failed: 0

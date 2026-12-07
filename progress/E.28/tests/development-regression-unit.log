@@ -1,0 +1,13 @@
+RUN unit:test_foundation.sh:test_partner_transfer_unit
+PASS real named-remote Git comparison, prerequisite refusal, ordered selective application, attribution and exclusion
+PASS test_partner_transfer_unit
+RUN unit:test_foundation.sh:test_foundation_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_foundation_unit
+RUN unit:test_foundation.sh:test_bridge_unit
+PASS equality rejects stale, missing and duplicate rows; synthetic assertion checks only
+PASS test_bridge_unit
+RUN unit:test_foundation.sh:test_windows_unit
+PASS synthetic route validation only
+PASS test_windows_unit
+Tests: 4; failed: 0

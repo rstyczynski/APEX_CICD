@@ -2,7 +2,7 @@
 
 ## Authority and current state
 
-The [E.28 plan](../../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) assigns [PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests). The Product Owner's execution request authorizes activation, YOLO execution, sprint repositories, commits and final publication. This is a preparatory checklist, not evidence of sprint activation or delivery. See [activation conflict](sprint_E.28_activation.md) and [accessible conversation](chat/index.md).
+The [E.28 plan](../../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) assigns [PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests). The Product Owner's execution request authorizes activation, YOLO execution, sprint repositories, commits and final publication. E.28 is Progress/YOLO and PBI-131 is under construction. No delivery or closure is claimed. See [activation history](sprint_E.28_activation.md) and [accessible conversation](chat/index.md).
 
 ## Mandatory acceptance
 
@@ -26,3 +26,13 @@ Use sprint-owned companion repositories to preserve E.27's accepted histories. E
 Retained E.27 Git bundles clone successfully into disposable `.local-apex/E.28/preflight/`. Forward source is `1c12d620f2263e3962493669cd31bd6c1ff5e966`. Reverse sources are `fee54cf54c91240186d4ca5923de02922ad5246c`, `83c6bfbaa1bebf6943be953df62397d5910aa17c`, and `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6`; excluded diagnostic source is `874ab1719dfc288a5440eedb8edf1b6d6786f972`. These values were inspected in actual bundle history, cross-checked against the [historical transfer map](../E.27/tests/transfer-map.json). Remote main currently resolves to `303ab08f0ffe2b8447e635673191507d7befa430` for 1.x and `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` for 2.x. This is baseline discovery only, not a fresh transfer. Exact corrected baseline probes and container observations are retained in [preflight output](tests/preflight.log).
 
 The named Podman connection `apex-cicd` reports `apex-db` running. The default Podman connection refuses its socket; the named project connection is the supported alternative and succeeds. No database state has been changed. The authorized private [E.28 repository](https://github.com/rstyczynski/APEX_CICD_E.28) has been created; it remains empty pending activation/design. Incorrect unprefixed tag probes returned 404; the recorded baseline tag names are `v1.1.0` and `v2.0.0`.
+
+## Current verified checkpoint
+
+R1/R3 partially verified: [forward PR #1](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) contains exactly one original patch, one attributed receiving commit and one SQL-file change. Local Oracle and hosted pull_request/dispatch checks pass. No merge is claimed. [Tests](sprint_E.28_tests.md) separate the A2 pass and independent regression feedback from the pending full gate sequence.
+
+R4/R7 partially verified: the single offline [manual](sprint_E.28_user_manual.html?mode=cli) switches both modes at a shared section after a browser-observed navigation defect was repaired. Four CLI command blocks were replayed successfully in a disposable documentation clone. Actual GitHub and VS Code source views were inspected, but graphical cherry-pick replay and the reverse receiving path remain pending. [Gallery](screenshots/index.html) has actual window captures, thumbnail navigation, previous/next and full-resolution links.
+
+R8 has a locally rendered, inspected checkpoint [deck](sprint_E.28_increment_demo.pptx) and [walkthrough](sprint_E.28_increment_demo.md). These do not replace the unfinished full live handover. R9 has fresh accessible native snapshots with coverage limits. R10 has scoped setup/design commits and further resumable work; PLAN remains Progress.
+
+The [remaining-requirement audit](sprint_E.28_blockers.md) traces every open group to its authority, observed failure, supported alternatives and exact external change. GitHub refuses private required-check enforcement on this account plan. The decision to authorize public lab visibility or enable an eligible plan remains pending. No acceptance box is marked complete while a constituent required outcome is missing.

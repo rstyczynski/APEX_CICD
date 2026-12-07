@@ -1,0 +1,43 @@
+name: Receiving fixture checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receiving-fixture:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.3-slim-faststart
+        env:
+          ORACLE_RANDOM_PASSWORD: "yes"
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Record reviewed source and diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
+          git merge-base --is-ancestor "$HEAD_SHA" HEAD
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          git diff --check "$BASE_SHA" HEAD
+          git log --reverse --format='%H %s%n%b' "$BASE_SHA..HEAD"
+          git diff "$BASE_SHA" HEAD -- sql
+      - name: Execute receiving contracts in Oracle
+        env:
+          ORACLE_CONTAINER: ${{ job.services.oracle.id }}
+        run: |
+          docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28
+          docker cp sql "$ORACLE_CONTAINER:/tmp/e28/sql"
+          docker cp tests "$ORACLE_CONTAINER:/tmp/e28/tests"
+          docker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e28 && sqlplus -s / as sysdba @tests/ci.sql'

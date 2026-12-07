@@ -1,0 +1,2 @@
+# Preserve native execution output, including SQLPlus blank lines and GitHub log spacing.
+*.log -whitespace

@@ -1,0 +1,124 @@
+{
+  "images": [
+    {
+      "sha256": "77675d987c32aefa02155cc5339d9f1228ec77742132942eef4de541d9b96e0b",
+      "pixelIdentity": "(2562, 1898)a436d7afcadebfaf8e587aa91302c897bbada4788ca6e359d116806f8aac1422",
+      "reviewedSource": "progress/E.28/screenshots/06-offline-cli-mode.png"
+    },
+    {
+      "sha256": "15013bea8a55f8bb5c2701036dde0f5ed23a3b5d96bbb9c75884bd42e16b3c96",
+      "pixelIdentity": "(2562, 1898)a2c3b247eb0ba1a1612e3ae180020cf7ccebde3de0f42bcaf8eebd2af3acc32d",
+      "reviewedSource": "progress/E.28/screenshots/04-private-protection-unenforced.png"
+    },
+    {
+      "sha256": "86e69e7b201427796bdff778cbe4b4cc1420f27d81bcb4d66b635899477de90c",
+      "pixelIdentity": "(2562, 1898)d3e57efec529d34b9c8dbafd8fd07e904be65335dd8cb54fde835c52d36fb0ec",
+      "reviewedSource": "progress/E.28/screenshots/01-receiver-empty-start.png"
+    },
+    {
+      "sha256": "ad55265be0bed35dda975a235ea3a34c7b41c884ff8f5834541ce545a4622f5f",
+      "pixelIdentity": "(2562, 1898)951a9085f025ba38ef0be63b18fd3ff6a3979226b9010fbc48c481535a907e9b",
+      "reviewedSource": "progress/E.28/screenshots/09-mode-switch-shared-section-restored.png"
+    },
+    {
+      "sha256": "59f3e209302a567b1c99da83dd8f511137f6fadf3ff1249a84b9f5f5cafe426d",
+      "pixelIdentity": "(2562, 1898)15faa5142e49fc50f448e2f31633fbaa8e64cc74acb5f889cb3b3aa9917d2699",
+      "reviewedSource": "progress/E.28/screenshots/07-mode-switch-jump-before-repair.png"
+    },
+    {
+      "sha256": "91cf192f5581a7d5abad6d73e4834a05bf51fe536c146e956700985bfa9520af",
+      "pixelIdentity": "(2562, 1898)29ee8d731deb4a2c0ed6527d018dc5f009256d134866713a2caaebb38417df8f",
+      "reviewedSource": "progress/E.28/screenshots/08-gallery-navigation.png"
+    },
+    {
+      "sha256": "ac6edf002dcb6ab98b97bfb617d57337d7f103b0cc4365c152eaa939024f8bf1",
+      "pixelIdentity": "(2400, 1600)76d90528a5eda3ff302de529dcdae59761d0df82b7275c425c87ad12d47eea59",
+      "reviewedSource": "progress/E.28/screenshots/05-vscode-receiving-branch-formatter.png"
+    },
+    {
+      "sha256": "a0ab7265af122cfecc000d87435d963bc0fef2921119c3a4ac617c12cc1fdaa2",
+      "pixelIdentity": "(2562, 1898)7c30cfb51481857577e4bd19c1ff880d80f90650d9e80f2713ca80309f460930",
+      "reviewedSource": "progress/E.28/screenshots/02-forward-pr-exact-diff.png"
+    },
+    {
+      "sha256": "503f6ba07d5c54125673a228cb23df1094c00dc274b5793ea127820adfeac0e6",
+      "pixelIdentity": "(2562, 1898)da58e5ebdf59aec182d88a779f03d205ac3828b3f7e79d370a64c46013e9dfef",
+      "reviewedSource": "progress/E.28/screenshots/03-forward-native-check-passed.png"
+    },
+    {
+      "sha256": "960dc2080d284a63e51be534cbeb74ed999f13128b69e8ec4bf075f5c97b71a9",
+      "pixelIdentity": "(1280, 720)b0354b9aef49a8c1725cb48bacdc4039ee09a32c37d706e3fcd253d17e31345f",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-09.png"
+    },
+    {
+      "sha256": "2cc9a7c8f47c87fc5451fae02e3a3878630a1f0454f5af37adab13c9f523c183",
+      "pixelIdentity": "(1280, 720)cd33430cfafed7ca44e6a29bd5087d0f49c6f918960ebb70d947398582171af3",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-08.png"
+    },
+    {
+      "sha256": "d0caf6542fdcb342a2695c3b6905d7c1b8e922dc7a7170c46731f1f133ad2f41",
+      "pixelIdentity": "(1280, 720)2ac8eadad082a492c60ba273759c34832bb09a4a6181c98508531705528533e4",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-03.png"
+    },
+    {
+      "sha256": "cfd8ecd668d2a579bce0e112beea958217103648efc6e1b1c4d793155013dc36",
+      "pixelIdentity": "(1280, 720)96526561876e9831812d33cf65812ebd1e98879607d7b6a9e9921489f581ee80",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-02.png"
+    },
+    {
+      "sha256": "899a4f9051e68f558b1530312315e55d28de80405468d048952e4bcae77d64a4",
+      "pixelIdentity": "(1280, 720)0d614898c0c20399d9776d8889928f944eb08f5c0fb38fee254b1594ec99f282",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-14.png"
+    },
+    {
+      "sha256": "85e03b348521b8633f98d07fccbf263dfb9a52b0ed9eac59963426f8f52aba93",
+      "pixelIdentity": "(1280, 720)fbe01636c8c375e360bb9aadeef716298327c9e66794d595a7150b274c2f8af4",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-15.png"
+    },
+    {
+      "sha256": "16649b611d5f4d0d136bb5d096275410517dbc062561c1ff31c9d3534debe623",
+      "pixelIdentity": "(1280, 720)81cd20a22a12dd90fbd6ccfb142d8bfb9627fcdfdff99878c43033699213bd43",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-01.png"
+    },
+    {
+      "sha256": "541cdcbee8ad5723bb0ff84bf21df237e2fe2ec506d00e02006de5b6fdaf0cb8",
+      "pixelIdentity": "(1280, 720)0671f347f188b4da4479ab39184ec64021b0a0d00320b676a343c395690e1a9e",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-05.png"
+    },
+    {
+      "sha256": "ec32ae5f4c13beb9431cc3baa641bdedfcb07e6d5510fff316dbee1d1e2624bd",
+      "pixelIdentity": "(1280, 720)1348b458149be2bc19dd39ea4d8539d93f378b02f441661799cb5803728d88c8",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-11.png"
+    },
+    {
+      "sha256": "a6db7bed2336e9d58e8737f76fa102f34f7491af00d4db650e0f3d87b14c92c8",
+      "pixelIdentity": "(1280, 720)9bad5307cf158ece3a30fe4e5ba35570a7825ed778cc1cb9e77ff827152bac21",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-10.png"
+    },
+    {
+      "sha256": "787855225d385d11d3220a4509a7af3537d522286e9ee66944949378e1768bf9",
+      "pixelIdentity": "(1280, 720)0d72356a2567fdfd1d7067b1dc40460a1569bfb0915436294d8839e32227ea49",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-04.png"
+    },
+    {
+      "sha256": "844d815802e858e407b1480f57fe1f778ac48c900857ddbd1bdbc09d8cbafc23",
+      "pixelIdentity": "(1280, 720)aa5bfcada96ea39c86ab5ebc46aebb9442cf06f7cc67efb4afb925f9e05e1749",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-12.png"
+    },
+    {
+      "sha256": "10f24396b83ec9aca4f894b041cc26c4660f346faef387e786b11315d218ccb1",
+      "pixelIdentity": "(1280, 720)322665a620a91fba3bdd522f196a4f128afca51538b9503e9dee59a5632063f3",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-06.png"
+    },
+    {
+      "sha256": "0c4fda26b853353d85983b21d47cfe5e97aeb2787f8466ce3fa7fae19646ac62",
+      "pixelIdentity": "(1280, 720)2c4c8d7e0621ead36f38cf9c2620a8553aa2364601312445eed7621b6ba69c8b",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-07.png"
+    },
+    {
+      "sha256": "f3222d4bd8956bcd203d4d6d73b95d4e9bcd4ed965fb73df75313139f4880ca5",
+      "pixelIdentity": "(1280, 720)c9987533e56c4cded18934e9daf284023cfd5c5ffead141c8a632cd970f72dc0",
+      "reviewedSource": ".local-apex/E.28/presentation/slide-13.png"
+    }
+  ]
+}
