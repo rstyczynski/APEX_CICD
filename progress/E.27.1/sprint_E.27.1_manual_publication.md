@@ -1,6 +1,6 @@
 # Publish a sprint training manual on GitHub Pages
 
-Use this procedure to take a sprint lesson from its maintained source to a verified public URL that a trainer can paste into Slack. The Foundation lesson is live at the [project site](https://rstyczynski.github.io/APEX_CICD/). Its first [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/47908832938) published commit `9c7c7eca10dcd269078577fb731cd09f1d7a7d96` on 7 December 2026.
+Use this procedure to take a sprint lesson from its maintained source to a verified public URL that a trainer can paste into Slack. The Foundation lesson is live at the [repo_interchange page](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). Its first [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/47908832938) published commit `9c7c7eca10dcd269078577fb731cd09f1d7a7d96` on 7 December 2026.
 
 ## 1. Prepare the sprint product
 
@@ -8,7 +8,7 @@ Write the walkthrough alongside its sprint evidence. Start with the problem a de
 
 The published Foundation page was reproduced byte for byte with Pandoc 3.9.0.2. Use that version to reproduce this edition.
 
-Use Bash with Git, authenticated GitHub CLI, Python 3, Pandoc and curl. Start inside the project checkout. Keep the same shell through publication. These settings reproduce the Foundation update. For a new sprint, change the sprint, manual and builder paths to its actual products and give it a stable directory such as `training/e28/index.html`. The root `index.html` already serves Foundation, including existing Slack links.
+Use Bash with Git, authenticated GitHub CLI, Python 3, Pandoc and curl. Start inside the project checkout. Keep the same shell through publication. These settings reproduce the Foundation update. For a new sprint, change the sprint, manual and builder paths to its actual products and give it a stable directory such as `training/e28/index.html`. The project root forwards existing Slack links to `repo_interchange/`, preserving the selected mode and section. Keep this redirect when updating the lesson.
 
 ```bash
 set -euo pipefail
@@ -17,7 +17,7 @@ repo=rstyczynski/APEX_CICD
 sprint=E.27.1
 manual="progress/$sprint/sprint_${sprint}_user_manual.html"
 builder="progress/$sprint/build_user_manual.py"
-destination=index.html
+destination=repo_interchange/index.html
 ```
 
 ## 2. Render and rehearse locally
@@ -108,6 +108,6 @@ cmp "$stage/site/$destination" "$stage/live.html"
 printf 'CLI: %s?mode=cli\nVS Code: %s?mode=vscode\n' "$url" "$url"
 ```
 
-Open both printed links in a signed-out browser. Check the initial mode, switch at a checkpoint, copy an input and follow a repository evidence link. Private partner repository links require the learner's own access. Record the page URL, gh-pages commit and successful deployment run with the sprint documentation. Share the verified mode link in Slack. For Foundation, use [CLI](https://rstyczynski.github.io/APEX_CICD/?mode=cli) or [VS Code](https://rstyczynski.github.io/APEX_CICD/?mode=vscode).
+Open both printed links in a signed-out browser. Check the initial mode, switch at a checkpoint, copy an input and follow a repository evidence link. Private partner repository links require the learner's own access. Record the page URL, gh-pages commit and successful deployment run with the sprint documentation. Share the verified mode link in Slack. For Foundation, use [CLI](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=cli) or [VS Code](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=vscode).
 
 To undo a faulty publication, revert its commit on the current publication branch, review the affected path, push the revert and repeat deployment and live verification. The temporary directory printed by `echo "$stage"` contains only the publication clone and downloaded verification copy and can be discarded after verification.
