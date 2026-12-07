@@ -20,7 +20,14 @@ You will practice in local training copies. The commands below do not push your 
 
 ## The few Git terms you need
 
-A **repository** stores files and their recorded changes. A **clone** is your local copy of that repository. We use a different local folder for 1.x and 2.x.
+A **repository** stores the history of a project. The **working tree** is the set of checked-out files you can open and edit. This exercise gives 1.x and 2.x separate working trees.
+
+A **remote** is a named address for a repository. It can point to GitHub or to another folder on your machine, as `partner` does here.
+
+- **Clone** creates a local repository from an existing one. It downloads history, names the source remote `origin` by default, and checks out a starting version into a new folder. Use it once for each training copy.
+- **Fetch** brings history into a repository you already have. After you add the other training copy as a remote named `partner`, fetching it updates the **remote-tracking branch** `partner/main`, your local record of the partner's `main`. You can inspect the downloaded revisions while your checked-out files and local `main` stay where they were.
+
+Git stores the fetched history, including versioned file contents, in its internal repository storage. A **submodule** records a separate repository at a specific commit and can have its own checked-out files in a subdirectory.
 
 A **commit** records a snapshot of your files, with a message describing the change. For example, after fixing the greeting, you create a commit to record that fix.
 
@@ -31,12 +38,6 @@ A **tag** gives a commit a readable name that you choose, such as `e27-whitespac
 A **branch**, such as **main**, tracks the current commit in a line of work and advances as you add commits. A tag stays at its selected commit.
 
 A **release** is a version published for others to use. In these repositories, each GitHub release is associated with a version tag, such as `v2.0.0`, and provides release notes and a downloadable SQL archive. The tag selects the source commit; the release makes that version available to users.
-
-A **remote** is a named address for another repository. **origin** names the repository you cloned. We add **partner** for the other team's repository.
-
-**fetch** downloads the partner's commits and the file versions they contain into your clone's hidden **`.git` directory**, where Git stores repository history and bookkeeping. It also updates your local record of the partner's branch, such as `partner/main`. Your checked-out files and your local `main` stay unchanged: the downloaded changes are available to inspect, but have not been applied to your work. Later, `cherry-pick` applies the commits you select. You do not need to open or edit `.git` yourself.
-
-**Fetched history versus a submodule.** The **working tree** is the set of checked-out files you can open and edit. Fetching the partner repository adds history and branch information to Git's internal storage; it does not create a partner directory in your working tree. This storage contains the actual versioned file contents as well as metadata, so it is more than just information about the files. A **submodule**, by comparison, records another repository at a specific commit inside a parent repository. Once initialized and checked out, it has its own working tree in a subdirectory, with files you can open and edit. This exercise uses a partner remote and `fetch` to select changes for transfer; it does not embed the partner repository as a submodule.
 
 A **diff** shows which lines differ. **cherry-pick** applies only the commit IDs you choose to your local main. Its **-x** option records each source ID in the new receiving commit. Receiving commit IDs can differ even when the SQL change is the same.
 
@@ -50,14 +51,14 @@ In the graphical workflow, Git Graph's **Record Origin** checkbox provides the `
 
 ::: {.cli}
 
-You need Git and GitHub CLI installed and authenticated access to both private repositories. Start a terminal anywhere. You do not need to be inside APEX_CICD for the Git lesson. Keep this terminal open for both exercises so the E27_TRAINING variable continues to name your training folder.
+Use Bash on macOS, Linux or Git Bash on Windows, with Git and GitHub CLI installed. Both GitHub CLI and Git over HTTPS need authenticated read access to the two private repositories. If GitHub CLI is your HTTPS credential helper, `gh auth setup-git` configures Git to use your current GitHub CLI authentication. Start a terminal anywhere and keep it open for both exercises so `E27_TRAINING` continues to name your training folder.
 
 The first commands only check your installed Git and active GitHub account, then create an empty temporary folder. If either check fails, stop and ask the repository owner for setup/access help. This guide does not copy credentials. The last line prints where your two local copies will live.
 
 ```bash
 git --version
 gh api user --jq .login
-E27_TRAINING=$(mktemp -d /tmp/e27-training.XXXXXX)
+E27_TRAINING=$(mktemp -d "${TMPDIR:-/tmp}/e27-training.XXXXXX")
 printf 'Training folder: %s\n' "$E27_TRAINING"
 ```
 
@@ -71,7 +72,7 @@ Install Git Graph by mhutchie from the Extensions marketplace, using search [`@i
 
 ![Install Git Graph by mhutchie in the isolated profile](../E.27.1/screenshots/06-git-graph-marketplace.png)
 
-Create a new empty training directory through the operating system's folder picker. Use this same directory for both clones. Git must be installed and your GitHub authentication must allow read access to both private repositories; resolve missing Git or access before continuing. No Oracle service or APEX_CICD checkout is needed for the Git exercises.
+Create one empty parent directory for both clones and note its full path. The Git process launched by VS Code needs authenticated HTTPS read access to both private repositories. No Oracle service or APEX_CICD checkout is needed for the Git exercises.
 
 Hide the Chat side panel. Enable Git Graph → Dialog: Cherry Pick → Record Origin, and leave No Commit unchecked. Use only the isolated training window for screenshots; unrelated folders, notifications, account details and private author information must not be visible. The previously recorded capture/privacy limitations remain documented in the handover.
 
@@ -117,10 +118,10 @@ git -C "$E27_TRAINING/foundation-1x" diff -- sql/format_message.sql
 
 Use Command Palette → Git: Clone with [`https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git`]{.field-input} and select the training directory as the destination. Open the clone in the isolated profile. Its folder is the `foundation-1x` role from E.27; retained captures show the longer repository folder name.
 
-Select Git: Checkout to... → v1.1.0. In this fresh clone only, remove its existing local main pointer with Git: Delete Branch while at the tag, then Git: Create Branch... → HEAD → main. Do not select or delete a remote branch. This reproduces the release-based local main created by E.27's clone/switch commands.
+Run **Git: Checkout to...** and select the tag [`v1.1.0`]{.field-input}. The status bar shows the tag or an abbreviated commit hash while the checkout is detached. While there, run **Git: Delete Branch...** and select the original local [`main`]{.field-input} in this fresh training clone. Then run **Git: Create Branch...**, enter [`main`]{.field-input}, and confirm that the status bar shows `main`. VS Code creates and checks out the branch at the commit currently open, so the new `main` starts at the tag.
 
 
-![Select the 1.x baseline release before creating training main](../E.27.1/screenshots/02-select-1x-baseline-tag.png)
+![Enter main in the Create Branch prompt while 1.x is at v1.1.0](../E.27.1/screenshots/manual/branch-from-tag.jpg)
 
 Set the local identity through Git Graph → gear → Repository Settings → User Details → Edit: [`Foundation training`]{.field-input} and [`foundation-training@example.invalid`]{.field-input}. Git needs these labels to create commits, even without a configured global identity. They require no account registration, apply only to this clone and do not prevent pushes: GitHub authenticates using credentials and repository permissions. You can use your own identity for personal practice, but screenshot evidence must use synthetic display data. Hide imported author details before observing or capturing them.
 
@@ -159,10 +160,10 @@ git -C "$E27_TRAINING/foundation-1x" status --short --branch
 
 ::: {.vscode}
 
-Stage only that file with its + control, enter [`Fix greeting whitespace`]{.field-input}, and Commit. Run Git: Create Tag..., enter [`e27-whitespace-fix`]{.field-input}, and leave the annotation message empty. Git Graph should show that tag and main on the new commit. Your hash can differ from the captured run.
+Stage only that file with its **+** control, enter [`Fix greeting whitespace`]{.field-input}, and choose **Commit**. Run **Git: Create Tag...**, enter [`e27-whitespace-fix`]{.field-input}, and press Enter again at the empty annotation prompt. Git Graph should show that tag and `main` on the new commit. Your hash can differ from the captured run.
 
 
-![The source fix has a readable tag](../E.27.1/screenshots/07-tagged-source-history.png)
+![Press Enter at the empty tag annotation prompt](../E.27.1/screenshots/manual/empty-tag-annotation.jpg)
 
 :::
 
@@ -188,10 +189,10 @@ git -C "$E27_TRAINING/foundation-2x" status --short --branch
 
 ::: {.vscode}
 
-Use Git: Clone with [`https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git`]{.field-input} into the same training directory. Open it in the isolated profile. Select Git: Checkout to... → v2.0.0, recreate local main at the tag using the same fresh-clone procedure, and set its local training identity through Git Graph Repository Settings.
+Use **Git: Clone** with [`https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git`]{.field-input} into the same training directory. Choose **Open in New Window** to keep the 1.x window available. Check out the tag [`v2.0.0`]{.field-input}, delete the original local `main`, and create and check out the new `main` using the same fresh-clone procedure. Set this clone's local training identity through Git Graph Repository Settings.
 
 
-![Select the receiving 2.x baseline](../E.27.1/screenshots/08-select-2x-baseline-tag.png)
+![Enter main in the receiving 2.x clone after checking out its release tag](../E.27.1/screenshots/manual/2x-branch-from-tag.jpg)
 
 :::
 
@@ -217,7 +218,9 @@ diff -u "$E27_TRAINING/foundation-1x/sql/format_message.sql" "$E27_TRAINING/foun
 
 ::: {.vscode}
 
-Open both training folders through File → Add Folder to Workspace. In Explorer, right-click the source 1.x sql/format_message.sql → Select for Compare, then right-click target 2.x sql/format_message.sql → Compare with Selected. This is the graphical equivalent of E.27's `code --diff`, with source first and target second. Inspect the diff before proceeding; after transfer the same comparison should be empty.
+In the 2.x window, use **File → Add Folder to Workspace…** to add the 1.x clone. In Explorer, right-click the source 1.x `sql/format_message.sql` and choose **Select for Compare**. Then right-click the target 2.x `sql/format_message.sql` and choose **Compare with Selected**. Check the folder labels and inspect the diff. Repeat the comparison after the transfer to verify the two files match.
+
+![Explorer comparison of the fixed 1.x formatter on the left and the 2.x baseline on the right](../E.27.1/screenshots/manual/forward-explorer-compare.jpg)
 
 :::
 
@@ -252,9 +255,17 @@ git -C "$E27_TRAINING/foundation-2x" diff HEAD e27-whitespace-fix -- sql/format_
 Select the 2.x repository in Git Graph. Open gear → Add Remote, enter Name [`partner`]{.field-input}, Fetch URL equal to the full local 1.x clone path, leave Push URL blank, and select Fetch Immediately. This reads the local sender without pushing to GitHub. Close Repository Settings after inspecting the new remote.
 
 
-![Add local 1.x as the receiving 2.x partner remote](../E.27.1/screenshots/09-add-forward-partner-remote.png)
+![Add local 1.x as the receiving 2.x partner remote with Fetch Immediately checked](../E.27.1/screenshots/manual/forward-add-partner.jpg)
 
-Confirm partner/main and e27-whitespace-fix appear while receiving main stays at v2.0.0. If the tag is absent, use Fetch from the partner remote with tag fetching enabled before proceeding. Inspect the tagged source commit and its changed-file list. For a revision comparison, select the source row and Command-click (macOS) or Ctrl-click (Windows) the receiving baseline, then open format_message.sql.
+Confirm `partner/main` and `e27-whitespace-fix` appear while receiving `main` stays at `v2.0.0`. Git normally follows tags that point into the fetched history. If the labels are missing, check **Show Remote Branches** in the Git Graph toolbar and **Show Tags** in Repository Settings, then refresh. If the tag is still missing, use **Open in Integrated Terminal** on the receiving 2.x folder in Explorer, run the command below, then refresh Git Graph again.
+
+```bash
+git fetch partner tag e27-whitespace-fix
+```
+
+![After fetch, partner/main carries the whitespace fix and receiving main remains at v2.0.0](../E.27.1/screenshots/manual/forward-fetched.jpg)
+
+Inspect the tagged source commit and its changed-file list. For a revision comparison, select the source row and Command-click (macOS) or Ctrl-click (Windows/Linux) the receiving baseline, then open `sql/format_message.sql`.
 
 
 ![Before transfer: the source formatter contains the trim fix](../E.27.1/screenshots/11-forward-before-source-target-comparison.png)
@@ -378,7 +389,7 @@ git -C "$E27_TRAINING/foundation-2x" status --short --branch
 
 ::: {.vscode}
 
-In updated 2.x, create the following four changes in the same order as E.27. Use Explorer's sql folder → New File for new files. Save, inspect, stage only the intended file, Commit, and Git: Create Tag... for each change. These actions change local source and Git history only.
+Select the updated 2.x repository. For each of the four changes below, save the file, inspect it, and stage only that file in the 2.x Source Control section. Commit it and run **Git: Create Tag...** for 2.x. Press Enter at the empty annotation prompt each time. Create new files from the **New File** action on the 2.x `sql` folder in Explorer.
 
 First create sql/greeting_limit.sql. It returns the maximum accepted name length, 80 characters.
 
@@ -439,7 +450,7 @@ Review its diff, commit [`Install limit before formatter`]{.field-input}, and ta
 ![The installer loads the prerequisite before the formatter](../E.27.1/screenshots/22-installer-ordering-diff.png)
 
 
-![The four new source commits have their readable tags](../E.27.1/screenshots/23-reverse-four-source-tags.png)
+![Git Graph shows the four separately tagged source commits in 2.x](../E.27.1/screenshots/manual/2x-source-tags.jpg)
 
 :::
 
@@ -510,7 +521,7 @@ code "$E27_TRAINING/foundation-2x/sql/greeting_limit.sql"
 code "$E27_TRAINING/foundation-2x/sql/diagnostics.sql"
 ```
 
-Inspect these views before continuing. The final comparison in step 4 will show that the three selected files match after the transfer, while diagnostics remains source-only.
+With a terminal only, use `git show e27-define-limit` and `git show e27-diagnostics-only` from the 2.x clone to inspect the new files. The final comparison in step 4 will show that the three selected files match after the transfer, while diagnostics remains source-only.
 
 :::
 
@@ -534,10 +545,19 @@ git -C "$E27_TRAINING/foundation-1x" show e27-diagnostics-only -- sql/diagnostic
 
 ::: {.vscode}
 
-In 1.x Git Graph → Repository Settings, add local 2.x as partner and select Fetch Immediately. Confirm partner/main and all four e27-* source tags are available; enable tag fetching if needed. Receiving main must stay unchanged. Compare receiving main and partner/main and inspect each selected commit's diff.
+Select 1.x in Git Graph. In **Repository Settings → Add Remote**, enter [`partner`]{.field-input}, use the full local 2.x clone path as the Fetch URL, and select **Fetch Immediately**.
 
+![Add local 2.x as the reverse partner remote with Fetch Immediately checked](../E.27.1/screenshots/manual/reverse-add-partner.jpg)
 
-![Add local 2.x as the reverse partner remote](../E.27.1/screenshots/25-add-reverse-partner-remote.png)
+Confirm that `partner/main` and all four source tags appear and that receiving `main` still points to `e27-whitespace-fix`. If tags are missing after checking visibility and refreshing, open an integrated terminal in the receiving 1.x folder and fetch the tags explicitly. Refresh Git Graph afterward.
+
+```bash
+git fetch partner tag e27-define-limit tag e27-diagnostics-only tag e27-use-limit tag e27-install-limit
+```
+
+![After fetch, the four source tags are visible and 1.x main still points to its whitespace fix](../E.27.1/screenshots/manual/reverse-fetched.jpg)
+
+Compare receiving `main` and `partner/main` and inspect each selected commit's diff.
 
 
 ![Before transfer: inspect the formatter length-check difference](../E.27.1/screenshots/30-reverse-before-formatter-visible-diff.png)
@@ -661,11 +681,11 @@ If cherry-pick reports a conflict, stop rather than guessing which SQL to keep. 
 
 ::: {.vscode}
 
-You have transferred one fix forward and three dependent changes back. These Git checks do not execute Oracle. The shared reference below preserves E.27's SQL qualification instructions and historical evidence; E.27.1 adds no fresh Oracle or APEX claim and runs no new tests or regression gates.
-
 Do not use Publish Branch, Sync or Push on these historical clones. A real transfer starts from current receiving main, fetches current partner history, selects the needed commits and validates before publication. E.28 adds receiving pull requests.
 
-If a cherry-pick conflicts, stop before guessing a SQL resolution. Use Abort Cherry Pick in Source Control if offered; when unavailable, the E.27 recovery alternative is `git cherry-pick --abort` in the affected clone. A maintainer can resolve and continue deliberately. No actual conflict recovery is claimed by the retained replay. UI interruptions, folder-rename recovery and unsaved-buffer correction are historical execution notes in the [implementation record](../E.27.1/sprint_E.27.1_implementation.md), rather than extra steps in the shared story.
+If a cherry-pick conflicts, stop and run **Git: Abort Cherry Pick** for the affected receiving repository. The terminal equivalent is `git cherry-pick --abort` from that clone. In the reverse exercise, the three graphical picks are separate operations. Aborting the current pick leaves any earlier successful picks in place. Check the receiving history before retrying.
+
+![The Command Palette shows Git: Abort Cherry Pick during a deliberately induced training conflict](../E.27.1/screenshots/manual/abort-cherry-pick.jpg)
 
 :::
 
@@ -673,7 +693,7 @@ If a cherry-pick conflicts, stop before guessing a SQL resolution. Use Abort Che
 
 This section is for repeating the Oracle checks with the prepared lab operator. You can finish the local Git lesson above without a database. Full SQL qualification requires the existing APEX_CICD checkout containing this guide's verifier, authenticated GitHub CLI and the prepared apex-cicd/apex-db Podman service. GitHub Actions also validated the releases in its own disposable Oracle service. No APEX page or migration runs in E.27.
 
-Open the existing APEX_CICD folder in VS Code, then open a terminal for that folder. Verify the starting point before any SQL command: the folder must contain tests/foundation_partners.py and progress/E.27/new_tests.manifest. An ordinary terminal elsewhere is not made into the project directory by git rev-parse. The final validation command below includes explicit checks for both files.
+Open a terminal at the root of the existing APEX_CICD checkout. In VS Code, you can open the project folder and choose **Terminal → New Terminal**. The validation command below checks for `tests/foundation_partners.py` and `progress/E.27/new_tests.manifest` before it starts.
 
 ### Complete baseline SQL
 

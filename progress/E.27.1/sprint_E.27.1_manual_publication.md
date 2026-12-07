@@ -2,6 +2,8 @@
 
 Use this procedure to take a sprint lesson from its maintained source to a verified public URL that a trainer can paste into Slack. The Foundation lesson is live at the [repo_interchange page](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). Its first [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/47908832938) published commit `9c7c7eca10dcd269078577fb731cd09f1d7a7d96` on 7 December 2026.
 
+The corrected walkthrough and ten refreshed VS Code screenshots went live on 7 December 2026 at commit `15ea1de08f8086831e3c9588a83f1c6d7f742b8a`. Both public links opened in their requested mode and showed the revised clone and fetch definitions. All ten screenshots loaded in VS Code mode, and the recovery screenshot opened in the full-size viewer. [CLI](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=cli) · [VS Code](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=vscode) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/47916486599)
+
 ## 1. Prepare the sprint product
 
 Write the walkthrough alongside its sprint evidence. Start with the problem a developer will solve, then take them from a known starting state through the actions to an observable result. Use one shared source for the story, headings, checkpoints, recovery and evidence. Put CLI and VS Code actions inside the matching mode sections. Collect the approved screenshots and their captions. The [format design](sprint_E.27.1_design.md) gives the Markdown conventions, and the [Foundation source](foundation-transfer-lesson.md) is a worked example.
