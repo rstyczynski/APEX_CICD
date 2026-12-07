@@ -1,0 +1,317 @@
+<!doctype html><meta charset="utf-8"><title>E.28 conversation</title><style>body{max-width:1100px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui;color:#17233a;background:#fafbfe}article{border-top:2px solid #d5deef;margin-top:2em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f8;padding:1em}nav{position:sticky;top:0;background:#fff;padding:.7em}h2{color:#164d8f}</style><nav><a href="index.html">Snapshot index</a> · <a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html">Tool activity</a> · <a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8.md">Markdown</a> · <a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8.jsonl">Structured source</a> · <a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-api.json">Native history API source</a></nav><h1>E.28 conversation</h1><p>Thread 01a25265-778c-7e61-81b0-e39ae91e85d8. Exported 20261207T212609549492Z. 6 chronological User/Assistant messages. Tool activity is separate. This archive is not claimed complete; writer buffers, later messages and unavailable media are excluded. Explicit redactions and full coverage are recorded in the snapshot index.</p><article id="r8"><h2>User · 2026-12-07T21:25:15.006Z</h2><div style="white-space:pre-wrap"># AGENTS.md instructions for /Users/rstyczynski/projects/APEX_CICD
+
+&lt;INSTRUCTIONS&gt;
+# RUP Strikes Back Process
+
+This project uses the `RUPStrikesBack` submodule as its agentic delivery method.
+
+## Process entry point
+
+The Codex method entry point is `.agents/skills/rup-strikes-back/SKILL.md`. Its references map Codex invocation to the canonical manager, agent-role, and rule procedures in `RUPStrikesBack/.claude/commands/` and `RUPStrikesBack/rules/`.
+Apply the [shared Codex adoption rules](RUPStrikesBack/rules/generic/codex_adoption.md)
+with the explicit project refinements in the local patch. Use
+[RUP upgrade](.agents/skills/rup-upgrade/SKILL.md) for a requested method upgrade.
+
+The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PLAN.md` is the sprint plan and identifies the active sprint. The root [RUP policy](RUP_patch.md) defines APEX-specific refinements. Read [Product Owner preferences](USER_PREFERENCES.md) when preparing project artifacts, as specified by P7.
+
+For an explicit request to start, plan, inspect, or manage a RUP Strikes Back sprint in Codex, read and use `.agents/skills/rup-strikes-back/SKILL.md`. Do not load that workflow for ordinary product, documentation, or implementation requests.
+
+## External expert review
+
+For a request to start or continue an external expert review, use
+`.agents/skills/rup-external-review/SKILL.md`. Codex coordinates the round,
+prepares prompts for the Product Owner to relay, reads expert replies from
+files and writes engineering responses and decisions. The skill owns the
+external-review procedure; review alone does not start or close a sprint.
+
+## Mandatory RUP artifact routing
+
+RUP Strikes Back procedures are mandatory for every change to its managed
+artifacts. Before changing `BACKLOG.md`, use
+`.agents/skills/rup-backlog/SKILL.md`; before changing `PLAN.md` or a sprint
+status, use `.agents/skills/rup-sprint/SKILL.md`; and before changing
+`PROGRESS_BOARD.md`, use `.agents/skills/rup-progress/SKILL.md`. For an active
+sprint cycle, use `.agents/skills/rup-strikes-back/SKILL.md` and the phase
+adapters it selects.
+
+When a request affects more than one managed artifact, read and follow every
+applicable skill before editing. Do not infer a procedure from prior turns or
+conversation context. If the canonical method and local patch do not state how
+to proceed, stop and request a Product Owner decision; do not invent a state,
+transition, or artifact format.
+
+## Starting a sprint
+
+Do not start a RUP cycle automatically. Start one only when the Product Owner explicitly requests it and the selected sprint has `Status: Progress` in the root `PLAN.md`.
+
+Before executing the cycle:
+
+1. Read the root `RUP_patch.md` and the applicable preferences in `USER_PREFERENCES.md`.
+2. Read the Codex skill&#x27;s manager adapter and only the phase adapters selected by the iteration profile.
+3. Read the canonical submodule procedures identified by those adapters.
+4. Apply the explicit local policy refinements alongside the generic method.
+
+Codex does not natively register the submodule&#x27;s Claude slash commands. An explicit request to use the `rup-strikes-back` skill for the active sprint is the Codex invocation.
+
+## Scope
+
+The submodule’s instructions describe the adopted delivery method. They do not authorize unrelated actions such as remote pushes, copying submodule policies wholesale, or changing project scope without a Product Owner request.
+
+## Environment configuration and temporary files
+
+By explicit Product Owner instruction, `.local-apex/` is disposable scratch only:
+download caches, temporary checkouts, build outputs and diagnostic evidence. Never
+use it as the authoritative store for environment settings, credentials, saved
+connections, runner registration or executable-path environment files.
+
+GitHub Actions must declare tool setup and configuration explicitly. Use GitHub
+environment/repository variables for nonsecret settings and GitHub secrets for
+credentials. Generate required private connection files and mappings in
+`RUNNER_TEMP`, clean them on success or failure, and use `GITHUB_PATH`,
+`GITHUB_ENV` or step outputs for generated job paths. Persistent runner
+registration belongs in the runner&#x27;s managed host directory outside the
+checkout. Preserve historical evidence without presenting its retired local
+configuration instructions as the current setup.
+
+### Temporary prepared-host credential accommodation — 2026-11-04
+
+The Product Owner explicitly approved retaining read-only lookup of the existing
+E.1/E.2 `.local-apex/e1-secrets.json` record on the already prepared E.3 host.
+This narrow R1-L1 deferral preserves requested Builder, author-schema and LAB_USER
+password retrieval; it does not authorize creating new settings/credentials in
+scratch, copying the record to another host, or using it in GitHub jobs. The
+record is a retained dependency while this exception applies and must not be
+discarded as disposable scratch. Do not move/delete it or introduce a new store.
+GitHub environment secrets remain the job authority and native author profiles
+remain outside checkout scratch. End the accommodation when a compliant source
+remedy is selected; reconsider before new-host reproduction, scratch cleanup or
+expanding this exception. See the [review decision](progress/E.3/sprint_E.3_handover_review-1-decisions.md#r1-l1--product-owner-policy-choice-required).
+This is a temporary prepared-host exception, not production NFR-4 compliance.
+
+## SQLcl PROJECT toolchain compatibility
+
+Treat [SRS NFR-5](docs/srs.md#quality-requirements-and-initial-release) as a
+production requirement. For every accepted Git state, the running SQLcl release
+must match `.sqlcl.version` in `.dbtools/project.config.json`; developer and
+pipeline processing must use the same approved release and qualified build.
+Discovering an executable or installing a newer SQLcl does not satisfy this rule.
+Check compatibility before export, stage, verify, package or deployment and
+stop on a mismatch before changing source/distribution files or target state.
+Record the actual release/build; pin automated downloads and their checksums.
+
+Do not silently edit the project version to bypass SQLcl&#x27;s native check. An
+upgrade is a reviewed change to project metadata, tool setup and version pins,
+followed by native pipeline and data-preservation validation. Multiple tool
+versions may coexist; select the version required by the Git state being
+processed, including a previously released tag. See the
+[architecture policy](docs/architecture.md#sqlcl-project-toolchain-compatibility).
+
+## Use core technologies for their native responsibilities
+
+This rule applies to all work, including Sprint E.16 and every future sprint.
+Use each selected technology in its core area. Do not replace its native
+capabilities with a custom solution, parallel framework or second control
+plane. Supporting scripts and external code may provide small checks,
+adapters or glue; they must support the core technology rather than take over
+its responsibilities. Do not overengineer or reinvent existing capabilities.
+
+For this project, GitHub Actions owns workflow sequencing, dependencies,
+conditions and execution visibility; SQLcl PROJECT owns native export, stage,
+verification, release, packaging and deployment. Git owns version history.
+Keep these operations visible in their native tools. A script that conceals
+an entire pipeline is not a small supporting helper.
+
+If evidence shows that a selected core technology cannot meet an accepted
+requirement, stop implementation and report the technology/requirement
+mismatch, observed evidence and alternatives to the Product Owner. Obtain the
+Product Owner&#x27;s decision before replacing that technology or implementing a
+custom substitute. YOLO mode does not waive this requirement. Apply this check
+during design, implementation review and the pre-commit audit. The local
+[method rule](RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
+and [architecture responsibilities](docs/architecture.md#native-technology-responsibilities)
+provide the related process and design guidance.
+
+&lt;/INSTRUCTIONS&gt;
+
+&lt;environment_context&gt;
+  &lt;cwd&gt;/Users/rstyczynski/projects/APEX_CICD&lt;/cwd&gt;
+  &lt;shell&gt;bash&lt;/shell&gt;
+  &lt;current_date&gt;2026-12-07&lt;/current_date&gt;
+  &lt;timezone&gt;Europe/Warsaw&lt;/timezone&gt;
+  &lt;filesystem&gt;&lt;workspace_roots&gt;&lt;root&gt;/Users/rstyczynski/projects/APEX_CICD&lt;/root&gt;&lt;/workspace_roots&gt;&lt;permission_profile type=&quot;managed&quot;&gt;&lt;file_system type=&quot;restricted&quot;&gt;&lt;entry access=&quot;read&quot;&gt;&lt;special&gt;:root&lt;/special&gt;&lt;/entry&gt;&lt;entry access=&quot;write&quot;&gt;&lt;path&gt;/Users/rstyczynski/projects/APEX_CICD&lt;/path&gt;&lt;/entry&gt;&lt;entry access=&quot;write&quot;&gt;&lt;special&gt;:slash_tmp&lt;/special&gt;&lt;/entry&gt;&lt;entry access=&quot;write&quot;&gt;&lt;special&gt;:tmpdir&lt;/special&gt;&lt;/entry&gt;&lt;entry access=&quot;read&quot;&gt;&lt;path&gt;/Users/rstyczynski/projects/APEX_CICD/.git&lt;/path&gt;&lt;/entry&gt;&lt;entry access=&quot;read&quot;&gt;&lt;path&gt;/Users/rstyczynski/projects/APEX_CICD/.agents&lt;/path&gt;&lt;/entry&gt;&lt;entry access=&quot;read&quot;&gt;&lt;path&gt;/Users/rstyczynski/projects/APEX_CICD/.codex&lt;/path&gt;&lt;/entry&gt;&lt;entry access=&quot;read&quot;&gt;&lt;path&gt;/Users/rstyczynski/projects/APEX_CICD/.aws&lt;/path&gt;&lt;/entry&gt;&lt;/file_system&gt;&lt;/permission_profile&gt;&lt;/filesystem&gt;
+&lt;/environment_context&gt;</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r8">Tool timeline near source record 8</a></article><article id="r12"><h2>User · 2026-12-07T21:25:15.017Z</h2><div style="white-space:pre-wrap"># Sprint E.28 execution instructions
+
+## Authorization and workflow
+
+Sprint E.28. As Product Owner, I authorize you to resume Sprint E.28 and
+complete it end to end in YOLO mode. If activation is still required, apply the required
+sprint-start procedure and change its PLAN.md status from Planned to Progress and Mode
+to YOLO. This overrides any local requirement that I personally edit those fields.
+Inspect existing work and continue from the verified state; do not restart unnecessarily
+or treat prior completion claims as evidence.
+
+Execute the required RUP workflow through implementation, every acceptance criterion,
+tests and regression checks, documentation, demonstration, presentation, audit, local
+commits and recorded sprint closure. Make reasonable decisions autonomously and record
+material decisions.
+
+## Sprint repositories
+
+For any remote work github operations create repository to this sprint
+APEX_CICD_E.28 and use it. If anything is needed from former sprints look for its
+repository. You are authorized to create additional companion repositories whenever it’s
+need to execute teh sprint.
+
+## Requirements and verification evidence
+
+Maintain a requirement-to-evidence checklist derived from the assigned backlog items,
+sprint plan and applicable procedures. Distinguish mandatory acceptance requirements
+from your implementation choices. Trace every claimed requirement or blocker to its
+authoritative source. Do not invent stricter requirements, weaken existing criteria or
+substitute simulation for required real behavior. Clearly identify what each test proves
+and what remains unverified.
+
+## Application screenshots and handover slides
+
+Capture screenshots during major UI interactions as they occur, including key starting
+states, significant user actions and their visible outcomes, and relevant error or
+recovery states. Capture the target application window or browser viewport directly,
+rather than the entire monitor or desktop. Frame the relevant application content so
+text, controls and results remain readable in the HTML gallery and handover slides.
+When only monitor capture is available, crop to the application window before using
+the image as evidence; preserve the context needed to understand the interaction.
+Inspect each capture at its intended display size and recapture or reframe it if the
+content is unreadable. Save legible screenshots in progress/E.28/screenshots/ with
+descriptive filenames. Keep an evidence index linking each screenshot to the
+interaction, applicable requirement or acceptance criterion, observed result and
+relevant test or execution record. Exclude credentials, tokens and sensitive data from
+captures. Preserve the screenshots for reuse in the handover slide deck, and use
+representative captures with captions and evidence references in the demonstration and
+handover slides. Screenshots support the recorded observations; they do not replace
+required functional checks. If a required capture is unavailable, record the gap and its
+cause without inventing or presenting mock UI as execution evidence.
+
+## Screenshot gallery
+
+Create and maintain progress/E.28/screenshots/index.html as a convenient HTML
+gallery for navigating the captured screenshots. Group captures by interaction or
+scenario in execution order, provide a thumbnail overview and previous/next navigation,
+and let users open each full-resolution image. Include descriptive captions, observed
+outcomes and links to the associated requirements and evidence records. Use relative
+links and local assets so the gallery opens directly from the checkout without a server
+or external dependencies. Link the gallery from the sprint handover and demonstration
+documentation. Verify that the page renders, navigation works and all image and evidence
+links resolve before handover.
+
+## Chat history archive
+
+Save the chat session history under progress/E.28/chat/ using the supported
+session-history export or read interface. Immediately after each automatic retry or
+restart through --continue, archive the history available so far, including the
+preceding attempt and interruption. Refresh the archive before handover or a final
+response, and capture later messages on the next retry or continuation. Preserve the
+full accessible conversation in chronological order, including user instructions,
+assistant messages, tool calls and returned results; a summary or the latest answer
+alone is not a full transcript. Do not reconstruct missing turns from memory or infer
+unavailable content from a compacted conversation.
+
+Use timestamped snapshots with the thread ID in their filenames so repeated exports,
+retries and restarts retain earlier history without overwriting it. Match extensions
+to actual content: .json for a native JSON export, .jsonl for one JSON record per line,
+.md for a readable Markdown transcript, .html for a readable HTML transcript, and
+.log for plain execution output. Every snapshot must provide matching readable .md
+and .html views with the same timestamp/thread basename. Preserve structured exports
+separately as .json or .jsonl when available. Plain terminal logs supplement the chat
+archive; they do not establish that all chat messages or tool results were captured.
+
+Format the main Markdown and HTML views as a conversation: clearly labeled User and
+Assistant sections containing the actual requests and responses in chronological
+order, with timestamps and progress/final labels when available. Do not paraphrase
+messages or serialize message objects into the readable views. Keep tool calls and
+returned results separate from the main conversation, in linked tool-activity files
+or clearly labeled collapsed sections. Preserve their chronological association with
+the conversation, tool names, commands/arguments and results. Render structured tool
+results as readable labels and text; do not dump JSON objects or JSONL records into
+Markdown or HTML. Raw structured data belongs only in the separate structured files.
+
+Make HTML usable directly from the checkout without a server or external dependencies:
+use readable typography, distinct role headings, navigation to conversation/tool
+activity, and relative links. Escape transcript text so recorded HTML, scripts and
+commands display as content rather than execute. Verify both readable formats,
+navigation and local links before handover. A JSON dump inside Markdown headings,
+code fences or an HTML preformatted block does not satisfy the readable-export rule.
+
+Prefer a supported native export when it is actually available in the current
+interface. Otherwise use a supported session-history read interface and render the
+same readable conversation format. Do not claim that typing /export chat.md into an
+ordinary chat message executed a native command, or repeatedly ask the Product Owner
+to do so after the interface has shown it is ordinary text. Record the actual method
+and coverage. Internal reasoning/instructions and duplicated state/accounting records
+are not User/Assistant messages; exclude them from the readable conversation rather
+than presenting them as chat turns.
+
+Maintain progress/E.28/chat/index.md and index.html with links to each snapshot&#x27;s
+Markdown, HTML, separate tool activity and available structured source, its thread ID,
+export time, retry or continuation context, covered message range and any missing or
+truncated content. Link this index from the handover documentation. Exclude secrets
+and sensitive data from versioned archives, marking any redactions explicitly. If a
+complete export is unavailable, preserve everything accessible, document the exact
+coverage and export limitation, and do not claim that the archive is complete.
+
+## Persistence and blocker handling
+
+Missing implementation, failed tests, incomplete documentation, unavailable convenience
+tools and recoverable environment problems are work to resolve. Diagnose failures,
+implement fixes and retry appropriately. Use supported alternatives when the preferred
+approach is unavailable. If one activity is blocked, continue every independent
+activity. Passing a subset of tests, producing a checkpoint commit or writing a progress
+report is not permission to stop.
+
+Before deciding that you are blocked, audit every unfinished requirement. Record: the
+exact unmet criterion; the attempted solution and observed failure; supported
+alternatives considered or tried; why each cannot satisfy the criterion within the
+authorized scope; and the specific unavailable access, mandatory approval or external
+change needed. Preserve exact commands, errors and relevant evidence without exposing
+secrets. An unimplemented alternative, unfamiliar tool, inconvenient approach or
+untested assumption is not an established blocker.
+
+If an actual authorization conflict prevents a required action, ask one narrowly scoped
+clarification explaining the precise conflict and continue independent work while
+awaiting an answer. Never infer permission from silence. Do not introduce routine
+confirmation gates. Do not stop merely because the workflow reaches a phase boundary,
+checkpoint, estimated time limit or convenient reporting point.
+
+## Commits and publication
+
+Commit after each bunch of work. On finalisation push to origin APEX_CICD repo. Note
+that progress repo is APEX_CICD what is not the repo dedicated to sprint work
+APEX_CICD_E.28.
+
+## Completion criteria
+
+Continue until either: (1) all required outcomes are verified, audits pass, local
+commits exist and sprint closure is recorded; or (2) every remaining useful activity
+depends on an evidenced external blocker that cannot be resolved within the authorized
+scope. In the second case, leave truthful lifecycle states, preserve resumable work and
+identify exactly what must happen next. Never declare unfinished work complete.
+
+## Communication and final answer
+
+Communicate progress and questions normally in plain text. Do not output JSON in chat
+responses; structured chat-history archive files may use the formats specified above.
+
+Begin your final answer with this exact standalone line:
+Sprint result:
+
+Then summarize the outcome, verification, and any remaining requirements or blockers.
+
+End your final answer with exactly one of these standalone lines:
+Sprint status: COMPLETE
+Sprint status: INCOMPLETE
+
+Use COMPLETE only after all required outcomes are verified, audits pass, local commits
+exist, and sprint closure is recorded. Otherwise use INCOMPLETE. Do not print either
+status line in interim progress messages.</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r12">Tool timeline near source record 12</a></article><article id="r15"><h2>Assistant · 2026-12-07T21:25:17.119Z · commentary</h2><div style="white-space:pre-wrap">I’ll inspect the E.28 work and required RUP procedures, verify the existing evidence, then continue from the last confirmed state. I’ll track acceptance requirements and evidence gaps through handover and closure.
+</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r15">Tool timeline near source record 15</a></article><article id="r30"><h2>Assistant · 2026-12-07T21:25:25.160Z · commentary</h2><div style="white-space:pre-wrap">I’m applying the RUP sprint, backlog and progress skills. The checkout has substantial uncommitted changes from other work; I’ll preserve those and keep E.28 changes scoped separately.
+</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r30">Tool timeline near source record 30</a></article><article id="r47.25"><h2>Assistant · Timestamp unavailable in native API UI card; associated tool call 2026-12-07T21:25:34.546Z · native UI question card</h2><div style="white-space:pre-wrap">E.27.1 is still marked Progress, while the RUP entry rule permits exactly one active sprint. May I record E.27.1 as paused for E.28 execution without marking it Done, or would you prefer to finish/close E.27.1 first? Your E.28 authorization overrides personal editing but does not specify how to resolve this existing active sprint.</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r47.25">Tool timeline near source record 47.25</a></article><article id="r63"><h2>Assistant · 2026-12-07T21:25:44.085Z · commentary</h2><div style="white-space:pre-wrap">E.28’s evidence directory is empty. E.27.1 remains marked Progress, which conflicts with the RUP rule requiring exactly one active sprint. I’ve asked for a narrow decision on that conflict; meanwhile, I’ll verify the prior transfer baselines and prepare E.28’s requirement checklist.
+</div><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-tools.html#r63">Tool timeline near source record 63</a></article><p><a href="20261207T212609549492Z_01a25265-778c-7e61-81b0-e39ae91e85d8-api-tools.html">Supplemental native API tool activity</a></p>

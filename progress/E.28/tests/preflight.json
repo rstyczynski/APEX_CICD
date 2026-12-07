@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-07T21:27:37.160199+00:00",
+  "checks": [
+    {
+      "command": [
+        "git",
+        "-C",
+        ".local-apex/E.28/preflight/foundation-1x",
+        "rev-parse",
+        "v1.1.0^{commit}"
+      ],
+      "exit": 0,
+      "stdout": "f9ee14a6fb2988832142378f15c9da94e137d0cf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        ".local-apex/E.28/preflight/foundation-2x",
+        "rev-parse",
+        "v2.0.0^{commit}"
+      ],
+      "exit": 0,
+      "stdout": "c590048f59519821a6e6a8ab02b3b39677b60840\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/rstyczynski/APEX_CICD_E.27_Foundation_1x/git/ref/tags/v1.1.0",
+        "--jq",
+        ".object.sha"
+      ],
+      "exit": 0,
+      "stdout": "f9ee14a6fb2988832142378f15c9da94e137d0cf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/rstyczynski/APEX_CICD_E.27_Foundation_2x/git/ref/tags/v2.0.0",
+        "--jq",
+        ".object.sha"
+      ],
+      "exit": 0,
+      "stdout": "c590048f59519821a6e6a8ab02b3b39677b60840\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "podman",
+        "--connection",
+        "apex-cicd",
+        "ps",
+        "--format",
+        "{{.Names}} {{.Status}}"
+      ],
+      "exit": 0,
+      "stdout": "apex-db Up 5 days\napex-ords Up 5 days\ne12-regression-db Up 5 days\ne24-ords Up 5 days\ne25-ords Up 5 days\n",
+      "stderr": ""
+    }
+  ]
+}

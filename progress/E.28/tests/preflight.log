@@ -1,0 +1,23 @@
+Command: ['git', '-C', '.local-apex/E.28/preflight/foundation-1x', 'rev-parse', 'v1.1.0^{commit}']
+Exit: 0
+f9ee14a6fb2988832142378f15c9da94e137d0cf
+
+Command: ['git', '-C', '.local-apex/E.28/preflight/foundation-2x', 'rev-parse', 'v2.0.0^{commit}']
+Exit: 0
+c590048f59519821a6e6a8ab02b3b39677b60840
+
+Command: ['gh', 'api', 'repos/rstyczynski/APEX_CICD_E.27_Foundation_1x/git/ref/tags/v1.1.0', '--jq', '.object.sha']
+Exit: 0
+f9ee14a6fb2988832142378f15c9da94e137d0cf
+
+Command: ['gh', 'api', 'repos/rstyczynski/APEX_CICD_E.27_Foundation_2x/git/ref/tags/v2.0.0', '--jq', '.object.sha']
+Exit: 0
+c590048f59519821a6e6a8ab02b3b39677b60840
+
+Command: ['podman', '--connection', 'apex-cicd', 'ps', '--format', '{{.Names}} {{.Status}}']
+Exit: 0
+apex-db Up 5 days
+apex-ords Up 5 days
+e12-regression-db Up 5 days
+e24-ords Up 5 days
+e25-ords Up 5 days
