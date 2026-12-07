@@ -72,6 +72,7 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ s=re.sub(r'(?im)(ORACLE PASSWORD FOR SYS, SYSTEM AND PDBADMIN:)\s*[^\r\n]+',r'\1 [REDACTED transient service credential]',s)
  s=re.sub(r"https?://login\.microsoftonline\.com/[^\s<>\"\']+", "[REDACTED unrelated authentication URL]",s)
  s=re.sub(r'(?i)([?&](?:cs|dialogCs)=)[A-Za-z0-9_%+/.=-]+',r'\1[REDACTED APEX checksum token]',s)
  s=re.sub(r'Aa1_[a-fA-F0-9]{24,64}', '[REDACTED transient generated secret]', s)
@@ -84,6 +85,12 @@ def redact(s):
  s=re.sub(r'([?&]sig=)[A-Za-z0-9%_+/.=-]+',r'\1[REDACTED signed artifact signature]',s)
  s=re.sub(r'(?i)[A-Z0-9._%+-]+@(?!example\.invalid)[A-Z0-9.-]+\.[A-Z]{2,}', '[REDACTED personal email]', s)
  return re.sub(r'(?i)gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}', '[REDACTED credential]',s)
+
+def redact_tree(value):
+ if isinstance(value,str):return redact(value)
+ if isinstance(value,list):return [redact_tree(x) for x in value]
+ if isinstance(value,dict):return {k:redact_tree(v) for k,v in value.items()}
+ return value
 
 def message_markdown(value):
  """Resolve existing workspace-relative links without changing message wording."""
@@ -192,7 +199,7 @@ def main():
     if isinstance(v,list):return [private_scrub(x) for x in v]
     return v
    item=private_scrub(item)
-   item=json.loads(redact(json.dumps(item,ensure_ascii=False)));retained.append(item)
+   item=redact_tree(item);retained.append(item)
    body=item['content'] if label=='call' and kind=='custom_tool_call' and isinstance(item['content'],str) else pretty(item['content'])
    tools.append((n,stamp,name,label,body))
  if api is not None:(ROOT/(BASE+'-api.json')).write_text(json.dumps(api,ensure_ascii=False,indent=2)+'\n')

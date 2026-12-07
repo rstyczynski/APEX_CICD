@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-07T22:41:42.884882+00:00",
+  "origin": "rstyczynski/APEX_CICD",
+  "branch": "main",
+  "publishedClosureCommit": "20fbdf80f065b35355f8ae8cd0bae49b8d1bc757",
+  "localClosureCommit": "71480ae1",
+  "method": "normal merge and push from isolated publication worktree; origin main verified with git ls-remote; original dirty checkout preserved",
+  "pagesCommit": "cc0d5a8d8412862b99eb3ddd5fc51bff998162c6",
+  "receivingMerges": {
+    "forward": "6e5e7df1081daec31c39366f269b23051a4ab051",
+    "reverse": "0dc0cacedfc8e866f3137202046385497d8f244b"
+  }
+}

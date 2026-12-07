@@ -13,3 +13,7 @@ Implementation/qualification commit fc609cbe and handover/shared-reference commi
 ## Limits and next scope
 
 This completes E.28's selected Foundation SQL teaching simulation. E.29 owns APEX page transfer/deployment and E.30 the wider branch/release workflow. No production qualification or human reaction is invented. Archive coverage and redactions are explicit, with no complete-history claim. No new PBI was created and no required E.28 outcome was silently deferred.
+
+## Verified origin publication
+
+Closing commit 71480ae1 is included in normal integration merge 20fbdf80f065b35355f8ae8cd0bae49b8d1bc757, pushed to origin APEX_CICD main. git ls-remote returned that exact SHA. [Closure publication receipt](tests/closure-publication.json) records identities and method. The integration retains newer origin commit 50de1b20 and all existing archive snapshots. No force push or discard of unrelated working-tree changes occurred. A final archive/receipt follow-up preserves the accessible closing conversation and audit. All required outcomes are verified and recorded.
