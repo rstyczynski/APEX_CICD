@@ -1,0 +1,376 @@
+{
+  "checkedAt": "2026-12-07T22:38:35.894443+00:00",
+  "pagesCommit": "cc0d5a8",
+  "resources": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "8ad4ed969fd6741fdf3f11976081d9daf14de9d27903df767cc7d151f091cc98"
+    },
+    {
+      "path": "screenshots/29-published-completed-vscode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c75b3a2bda5788a024d7c87328c36443a76197933b4ddee22a1048feadee4ae5"
+    },
+    {
+      "path": "screenshots/14-vscode-cherry-pick-record-origin.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "c89baf45f1014e46a3ad6cbf0f0da692c6c2f5153a37922d52be883337029b14"
+    },
+    {
+      "path": "screenshots/06-offline-cli-mode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "77675d987c32aefa02155cc5339d9f1228ec77742132942eef4de541d9b96e0b"
+    },
+    {
+      "path": "screenshots/24-vscode-reverse-prerequisite-pick.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "0164ff2978c72804e04f62e877dcc1de7a8e35a338aaeb973213b07857cec12b"
+    },
+    {
+      "path": "screenshots/17-native-failed-check-merge-disabled-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5a1749fd84b8f59fa7f731d449e283ccaa20e62956764c4f96fae41c5b63f5d9"
+    },
+    {
+      "path": "screenshots/07-mode-switch-jump-before-repair-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "3df779d66b9f31481109a21118a00d84d4b01e9c694b1302c287133fd858f2cc"
+    },
+    {
+      "path": "screenshots/08-gallery-navigation-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "210c45909d7244901b1306791676ab2a48f4ef09219bac2c5ce356ca31fd400d"
+    },
+    {
+      "path": "screenshots/17-native-failed-check-merge-disabled.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "1d8b8988709e861b4c695394f2187cadc3f63d74aaec9a49a390675d5b891841"
+    },
+    {
+      "path": "screenshots/index.html",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f02665484af7e13f76cd1af9efabb7bf5f816cc4a79f0d517785661ca97d35a7"
+    },
+    {
+      "path": "screenshots/05-vscode-receiving-branch-formatter-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "50c9c29c56e9974202c6f24cceed53d6116c137b2db0ef7e85f3c2b295c98147"
+    },
+    {
+      "path": "screenshots/04-private-protection-unenforced.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "15013bea8a55f8bb5c2701036dde0f5ed23a3b5d96bbb9c75884bd42e16b3c96"
+    },
+    {
+      "path": "screenshots/23-vscode-reverse-branch-dialog.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "98c570e363e26e46cb0baeaf2acf0776d9128c23c1c0315ccea80c675471cd12"
+    },
+    {
+      "path": "screenshots/29-published-completed-vscode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "04693fdeb1077effbbb1fdb1b1b1147af33b9290489ec3f3225a2c071c3f13bb"
+    },
+    {
+      "path": "screenshots/01-receiver-empty-start.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "86e69e7b201427796bdff778cbe4b4cc1420f27d81bcb4d66b635899477de90c"
+    },
+    {
+      "path": "screenshots/22-reverse-native-merge-completed-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "2d5c955d60ac70b395c59eb98239d256f6f2e72fd2a1976f91afba8e21798608"
+    },
+    {
+      "path": "screenshots/25-vscode-reverse-three-picks.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "06d5a5d7d760d008d912f3ffb5de2aa9478757d486c076b57465834d780f39d1"
+    },
+    {
+      "path": "screenshots/26-final-reverse-cli-mode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b13feda2677a69c0d6187f60df8979a68728e98871a4c3bf4d6aaa814fe9d38e"
+    },
+    {
+      "path": "screenshots/28-published-completed-cli-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "291bf4bfb83dccef826545e421b7904447bab5a3132df4de0093864e40e51ddf"
+    },
+    {
+      "path": "screenshots/10-published-cli-mode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d5b6b97b45b1f0fd68fa237e5a930cc724d3806554845ff8abbdba59111cbde0"
+    },
+    {
+      "path": "screenshots/15-vscode-one-pick-main-preserved-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b0272a18c6309e94973778a3446d2c4f418a726437423978b1e3b32da6189df9"
+    },
+    {
+      "path": "screenshots/23-vscode-reverse-branch-dialog-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b92831d0d2172ef65463fe0be5a023a36bb9aeacb00f284884637dc53250f5e3"
+    },
+    {
+      "path": "screenshots/26-final-reverse-cli-mode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e957464049a7099841a6b6ba12432858758aeff09667a5ac67de676206f499e5"
+    },
+    {
+      "path": "screenshots/10-published-cli-mode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "2e103ded33a3e7fd86ae1428178c1bd577d95f8c3fc6b97a162387c7d0a62259"
+    },
+    {
+      "path": "screenshots/14-vscode-cherry-pick-record-origin-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "aa3a8872351b90ec9dbfa034e0872339b2c49426f77f9552eab5978df66b3711"
+    },
+    {
+      "path": "screenshots/27-final-reverse-vscode-mode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "cd673994b48abfad1b7e3ab27962869fc8c1c0a4f2d37e7e48786e6fa81836c8"
+    },
+    {
+      "path": "screenshots/18-forward-recovered-ready-to-merge.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e27a9bdf386dc594a4a14c68607498562da99f2eb797dec1a12b2d8981cc7d4b"
+    },
+    {
+      "path": "screenshots/12-vscode-branch-from-receiver-main.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "5d989d11a22727d2cf680ec05d95643e7501124348058f09136ae63fb06b7a46"
+    },
+    {
+      "path": "screenshots/13-vscode-receiver-branch-before-pick.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d4fd5e1348baa478918aded5ba5fcadceff40309a2a5e33f4b805e5d8d3af655"
+    },
+    {
+      "path": "screenshots/20-reverse-pr-three-files-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "597185e65bb8aea1f85a5ef75245d03f0bda043c06c8a3afbcca45e01bb33dc2"
+    },
+    {
+      "path": "screenshots/22-reverse-native-merge-completed.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "754326dca2a94c9038b9fa8a1cd94c34b112aaf378512f68c2214b7b0650231b"
+    },
+    {
+      "path": "screenshots/03-forward-native-check-passed-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "fc19adb076d68dfce297515c9401d774c2983de1409a95732386a51fec203701"
+    },
+    {
+      "path": "screenshots/19-forward-native-merge-completed.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d1581dbf89a7efc20a747d76f6a31df6866d4bb6e6f398e7ec4aeaa5ca6673ac"
+    },
+    {
+      "path": "screenshots/16-native-required-check-pending-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f012779e465449b7a43cd78f6d75b0486955e8a9d6b2eea473a52c10a8f0c888"
+    },
+    {
+      "path": "screenshots/11-published-vscode-mode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e4f15dca057303deb89dda4e257a3df9d2510a5746a6e474f113af974a00d72f"
+    },
+    {
+      "path": "screenshots/20-reverse-pr-three-files.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b83be905125f569f9a397a55c87e951a5c225e24b01ef02eb522cbffd82dc938"
+    },
+    {
+      "path": "screenshots/09-mode-switch-shared-section-restored.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ad55265be0bed35dda975a235ea3a34c7b41c884ff8f5834541ce545a4622f5f"
+    },
+    {
+      "path": "screenshots/09-mode-switch-shared-section-restored-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ddae5183068ea72e77781d726eb52e41c62c766ebdbefc8641da167c015cc363"
+    },
+    {
+      "path": "screenshots/25-vscode-reverse-three-picks-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "516a0b27c73de69d64507155e0bc622b9acc30afcbe2afd2c4f7471baaf468a4"
+    },
+    {
+      "path": "screenshots/28-published-completed-cli.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "02281d18a5d22d6d850463e036295558be55daa9b42fcd5ed58f41051b6d6793"
+    },
+    {
+      "path": "screenshots/15-vscode-one-pick-main-preserved.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "a9b3f1a68e261ebc075dbbc31713e66b3f9e9834268939fc2adb41d2588b95ed"
+    },
+    {
+      "path": "screenshots/02-forward-pr-exact-diff-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "9654730994d72223bf7d48f2c3e990638e8f61cbc0bca4037f174d8e88a0a655"
+    },
+    {
+      "path": "screenshots/04-private-protection-unenforced-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "d3e6c7ced0338b09f4b5d163422243fadbe4a1cbc0b1a8feebdc87bc935784f1"
+    },
+    {
+      "path": "screenshots/13-vscode-receiver-branch-before-pick-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "e9117ff4af6c30c22668f308fbf82602a68dc194e54a96c6938a0526e64ed7e7"
+    },
+    {
+      "path": "screenshots/24-vscode-reverse-prerequisite-pick-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "bf8bc885dd2a5956bb925ffc376bb5fe7a46895550bdf24c4b8d89c31f3647c3"
+    },
+    {
+      "path": "screenshots/21-reverse-reviewed-ready-to-merge.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "bd3ca6e6bef9e7f18aaf12eb95c06dbd77a4f2e6fafd33fa127d5166bc44a035"
+    },
+    {
+      "path": "screenshots/07-mode-switch-jump-before-repair.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "59f3e209302a567b1c99da83dd8f511137f6fadf3ff1249a84b9f5f5cafe426d"
+    },
+    {
+      "path": "screenshots/08-gallery-navigation.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "91cf192f5581a7d5abad6d73e4834a05bf51fe536c146e956700985bfa9520af"
+    },
+    {
+      "path": "screenshots/18-forward-recovered-ready-to-merge-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "b3efd47d4a0ce5c3e93e5ff08450a94b75b7738f8a3e68cc6c9fb573a79a7fb7"
+    },
+    {
+      "path": "screenshots/21-reverse-reviewed-ready-to-merge-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ef42b25522b6af21b34cc366df88821a04385b3ab6fa8adbafba44ff137df611"
+    },
+    {
+      "path": "screenshots/05-vscode-receiving-branch-formatter.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ac6edf002dcb6ab98b97bfb617d57337d7f103b0cc4365c152eaa939024f8bf1"
+    },
+    {
+      "path": "screenshots/19-forward-native-merge-completed-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "1614068b5a35e1a442dd525108839efa7fe01ceea7952197eebd3bb727d630f9"
+    },
+    {
+      "path": "screenshots/16-native-required-check-pending.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "18219ffbebe5f24e6b74b317f0eed053bea201fd159b3638a702f0404c2e362e"
+    },
+    {
+      "path": "screenshots/12-vscode-branch-from-receiver-main-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "f8a50972163fa3be9aea75dbd83b7a5384298b3f0c9629d5f45fea103d98ccac"
+    },
+    {
+      "path": "screenshots/02-forward-pr-exact-diff.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "a0ab7265af122cfecc000d87435d963bc0fef2921119c3a4ac617c12cc1fdaa2"
+    },
+    {
+      "path": "screenshots/06-offline-cli-mode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "82fafe23041024ee15f71da96104577f81580b3c4cc76cc7db0470e6df129061"
+    },
+    {
+      "path": "screenshots/03-forward-native-check-passed.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "503f6ba07d5c54125673a228cb23df1094c00dc274b5793ea127820adfeac0e6"
+    },
+    {
+      "path": "screenshots/01-receiver-empty-start-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ea133577126ad024a58d8cee72afbb565ca4a31817e7a74d7fa671bcc6bb23db"
+    },
+    {
+      "path": "screenshots/11-published-vscode-mode.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ed4f0d3b3a6ae16e3e0fcaaa77984f2152100be2891ec365a844209c5e06f264"
+    },
+    {
+      "path": "screenshots/27-final-reverse-vscode-mode-thumb.png",
+      "status": 200,
+      "matches_source": true,
+      "sha256": "ed56d3f81dfd4fefed07c70d5682bd7e8da8c6642de943ca8c6b51f5c47f54da"
+    },
+    {
+      "mode": "cli",
+      "status": 200,
+      "matches_source": true
+    },
+    {
+      "mode": "vscode",
+      "status": 200,
+      "matches_source": true
+    }
+  ]
+}

@@ -106,6 +106,6 @@
 | Sprint E.27 | Done | PBI-127 | Done |
 | Sprint E.27 | Done | PBI-128 | Done |
 | Sprint E.27.1 | implemented_partially | PBI-132 | under_construction |
-| Sprint E.28 | implemented | PBI-131 | tested |
+| Sprint E.28 | Done | PBI-131 | Done |
 | Sprint E.29 | Planned | PBI-129 | Planned |
 | Sprint E.30 | Planned | PBI-130 | Planned |
