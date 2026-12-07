@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sweden branch and release workflow · Sprint E.30</title>
+  <title>Partner branch and release workflow · Sprint E.30</title>
   <script>
     document.documentElement.dataset.mode =
       new URLSearchParams(location.search).get('mode') === 'vscode' ? 'vscode' : 'cli';
@@ -35,8 +35,8 @@
 <body>
   <header>
     <p>Sprint E.30 · PBI-130 · Preparation guide</p>
-    <h1>Sweden branch and release workflow</h1>
-    <p>Rehearse how a change moves from <code>develop</code> through <code>release/sweden</code> to a tag on <code>main</code>. Then use that same path to trace a selectively transferred partner change through review, release and deployment.</p>
+    <h1>Partner branch and release workflow</h1>
+    <p>Rehearse how a change moves from <code>develop</code> through <code>release</code> to a tag on <code>main</code>. Then use that same path to trace a selectively transferred partner change through review, release and deployment.</p>
   </header>
   <div class="toolbar">
     <div class="toolbar-inner" aria-label="Walkthrough mode">
@@ -51,7 +51,7 @@
       <strong>Walkthrough</strong>
       <ol>
         <li><a href="#model">Read the branching model</a></li>
-        <li><a href="#baseline">Fetch the v1.0.0 baseline</a></li>
+        <li><a href="#baseline">Start from the v1.0.0 baseline</a></li>
         <li><a href="#patch">Promote the v1.0.1 patch</a></li>
         <li><a href="#minor">Promote the v1.1.0 minor release</a></li>
         <li><a href="#partner">Link both partner transfers</a></li>
@@ -62,44 +62,34 @@
     <section id="model">
       <h2>Read the branching model</h2>
       <figure>
-        <a href="sweden-branching-model.png"><img src="sweden-branching-model.png" width="3128" height="2816"
-          alt="Sweden advances from shared baseline A to B, tagged v1.0.0. On main, S1 is v1.0.0, S2 is v1.0.1, and S3 is v1.1.0. S1 starts D/S1, then D/S2 goes through R/S1 and R/S2 to S2. S2 feeds D/S3, then D/S4 goes through R/S3 and R/S4 to S3."></a>
+        <a href="branching-model.png"><img src="branching-model.png" width="1476" height="812"
+          alt="On main, S1 is v1.0.0, S2 is v1.0.1, and S3 is v1.1.0. S1 starts D/S1, then D/S2 goes through R/S1 and R/S2 to S2. S2 feeds D/S3, then D/S4 goes through R/S3 and R/S4 to S3."></a>
         <figcaption>The Product Owner’s model. Select the diagram to open it at full size.</figcaption>
       </figure>
-      <p>Read the blue lane as a fetch from a separate repository. In this rehearsal the fetched commit B also seeds S1, so the two <code>v1.0.0</code> tags identify the same Git commit in their respective repositories. D/S2 and D/S4 contain development changes. R/S2 and R/S4 add release-specific changes before promotion to S2 and S3. The second development increment starts with S2’s released history.</p>
+      <p>S1 is the v1.0.0 baseline on main. D/S2 and D/S4 contain development changes. R/S2 and R/S4 add release-specific changes before promotion to S2 and S3. The second development increment starts with S2’s released history.</p>
       <p>The local rehearsal uses synthetic text in disposable repositories. The hosted PRs, Oracle deployment and running application checkpoints are E.30 execution work. The sample tags belong to this lab. Use the approved release versions for the real Foundation partner lines.</p>
     </section>
 
     <section id="baseline">
-      <h2>Fetch the v1.0.0 baseline</h2>
-      <p>Use a Bash shell with Git 2.28 or later. Run the runnable blocks in order in the same shell and stop if a command fails. Setup creates a fresh temporary directory, configures a synthetic identity per repository, and creates the upstream A and B commits. The named remote fetches its branch and imports the upstream tag into a dedicated ref to avoid a collision with the receiving tag.</p>
+      <h2>Start from the v1.0.0 baseline</h2>
+      <p>Use a Bash shell with Git 2.28 or later. Run the runnable blocks in order in the same shell and stop if a command fails. Setup creates a fresh temporary repository, configures a synthetic identity, tags S1 on <code>main</code> and starts <code>develop</code> at that baseline.</p>
       <div class="cli"><p>Run the setup in your terminal.</p></div>
-      <div class="vscode"><p>Run the setup in VS Code’s integrated terminal. Switch the terminal profile to Bash if needed. Then open the new project with <code>code "$lab/receiver"</code> from that shell, with <code>code</code> on PATH. Use a separate VS Code window for the disposable lab. In Source Control Graph, inspect the B commit and check the <code>develop</code> branch indicator. If you use a new terminal, continue in the receiver folder.</p></div>
+      <div class="vscode"><p>Run the setup in VS Code’s integrated terminal. Switch the terminal profile to Bash if needed. Then open the new project with <code>code "$lab/receiver"</code> from that shell, with <code>code</code> on PATH. Use a separate VS Code window for the disposable lab. In Source Control Graph, inspect the S1 commit and check the <code>develop</code> branch indicator. If you use a new terminal, continue in the receiver folder.</p></div>
       <div class="snippet"><pre><code data-run>set -e
 lab=$(mktemp -d)
-git init -b main "$lab/sweden"
-git -C "$lab/sweden" config user.name "Sweden Training"
-git -C "$lab/sweden" config user.email "sweden@example.invalid"
-printf 'Shared baseline\n' &gt; "$lab/sweden/feature.txt"
-git -C "$lab/sweden" add feature.txt
-git -C "$lab/sweden" commit -m "A: shared baseline"
-printf 'Sweden baseline\n' &gt;&gt; "$lab/sweden/feature.txt"
-git -C "$lab/sweden" commit -am "B: Sweden baseline"
-git -C "$lab/sweden" tag -a v1.0.0 -m "Sweden v1.0.0"
-
 git init -b main "$lab/receiver"
 cd "$lab/receiver"
 git config user.name "Receiving Training"
 git config user.email "receiver@example.invalid"
-git remote add sweden ../sweden
-git fetch --no-tags sweden main refs/tags/v1.0.0:refs/training/sweden/v1.0.0
-test "$(git rev-parse 'refs/training/sweden/v1.0.0^{commit}')" = "$(git rev-parse sweden/main)"
-git switch -C main sweden/main
-git branch --unset-upstream main
-git tag -a v1.0.0 -m "S1: receiving baseline"
+git config commit.gpgSign false
+git config tag.gpgSign false
+printf 'Shared baseline\n' &gt; feature.txt
+git add feature.txt
+git commit -m "S1: shared baseline"
+git tag -a v1.0.0 -m "S1: baseline"
 git switch -c develop
-git log -2 --oneline --decorate</code></pre></div>
-      <p class="checkpoint"><strong>Checkpoint.</strong> <code>main</code>, <code>develop</code>, and the receiving <code>v1.0.0</code> tag point to B. The local <code>main</code> has independent tracking configuration.</p>
+git log -1 --oneline --decorate</code></pre></div>
+      <p class="checkpoint"><strong>Checkpoint.</strong> <code>main</code>, <code>develop</code>, and the <code>v1.0.0</code> tag identify S1.</p>
     </section>
 
     <section id="patch">
@@ -116,7 +106,7 @@ git commit -am "Patch development increment"</code></pre></div>
       <p>In CLI, use your shell. In VS Code, use the integrated terminal for the explicit merge strategy, annotated tag and identity checks. D/S2 seeds R/S1. The release change at R/S2 records the patch version. Confirm the candidate contains both changes before merging to <code>main</code>.</p>
       <div class="snippet"><pre><code data-run>git switch develop
 git merge --no-ff feature/patch -m "D/S2: integrate patch"
-git switch -c release/sweden
+git switch -c release
 printf 'v1.0.1\n' &gt; release.txt
 git add release.txt
 git commit -m "R/S2: prepare patch release"
@@ -124,8 +114,8 @@ grep -Fx 'Patch development increment' feature.txt
 test "$(cat release.txt)" = v1.0.1
 
 git switch main
-git merge --no-ff release/sweden -m "S2: promote patch"
-git diff --exit-code release/sweden HEAD
+git merge --no-ff release -m "S2: promote patch"
+git diff --exit-code release HEAD
 git tag -a v1.0.1 -m "S2: validated patch"
 git switch develop
 git merge --ff-only main
@@ -146,7 +136,7 @@ git commit -am "Minor development increment"</code></pre></div>
       </div>
       <div class="snippet"><pre><code data-run>git switch develop
 git merge --no-ff feature/minor -m "D/S4: integrate minor change"
-git switch release/sweden
+git switch release
 git merge --ff-only develop
 printf 'v1.1.0\n' &gt; release.txt
 git commit -am "R/S4: prepare minor release"
@@ -155,8 +145,8 @@ grep -Fx 'Minor development increment' feature.txt
 test "$(cat release.txt)" = v1.1.0
 
 git switch main
-git merge --no-ff release/sweden -m "S3: promote minor release"
-git diff --exit-code release/sweden HEAD
+git merge --no-ff release -m "S3: promote minor release"
+git diff --exit-code release HEAD
 git tag -a v1.1.0 -m "S3: validated minor release"
 git switch develop
 git merge --ff-only main
@@ -180,7 +170,7 @@ git log --graph --oneline --decorate --all</code></pre></div>
       <div class="vscode">
         <p>Create the receiving feature branch from <code>develop</code> using the status-bar branch selector. Use the integrated terminal to fetch explicitly with <code>--no-tags</code> and run <code>git cherry-pick -x</code> with the ordered source SHAs. Inspect Source Control Graph for the receiving history and use VS Code’s Merge Editor for conflicts. Publish the feature branch to the receiver and use the GitHub Pull Requests extension to create the PR. Select the receiving repository and <code>develop</code> as the base, then review the changed files and check results. <a href="https://code.visualstudio.com/docs/sourcecontrol/github">VS Code GitHub pull request guide</a></p>
       </div>
-      <p>Put the source PR URL, ordered source and receiving SHA pairs, changes carried or excluded, and receiving check results in the receiving PR. After review and required checks pass, record the integrated <code>develop</code> SHA. Promote through <code>release/sweden</code> and record the promotion PR, validated candidate, <code>main</code> commit and final tag. Repeat for the reverse direction.</p>
+      <p>Put the source PR URL, ordered source and receiving SHA pairs, changes carried or excluded, and receiving check results in the receiving PR. After review and required checks pass, record the integrated <code>develop</code> SHA. Promote through <code>release</code> and record the promotion PR, validated candidate, <code>main</code> commit and final tag. Repeat for the reverse direction.</p>
       <p class="checkpoint"><strong>Checkpoint.</strong> Each receiving PR links to its source PR and identifies exactly what crossed. Its reviewed diff and receiving check results support the mapped commits, and the receiving release contains the selected changes.</p>
     </section>
 
