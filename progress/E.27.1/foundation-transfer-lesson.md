@@ -166,7 +166,7 @@ Stage only that file with its + control, enter [`Fix greeting whitespace`]{.fiel
 
 :::
 
-**Checkpoint:** The local 1.x main is clean. Its newest commit carries the tag `e27-whitespace-fix`.
+**Checkpoint:** Before the commit, the formatter appeared as a changed file. After the commit, the changes list is empty. In history, both `main` and `e27-whitespace-fix` now label the fix commit one step above `v1.1.0`.
 
 ### Open the receiving copy
 
@@ -227,7 +227,7 @@ In the retained Git Graph comparison, read the revision labels. That capture dis
 
 :::
 
-**Checkpoint:** Source 1.x trims the name. Target 2.x still uses `p_name` directly. After transfer, the two formatters should match.
+**Checkpoint:** Read the revision or folder labels first. The **1.x source** line contains `trim(p_name)`. The **2.x receiver** line at `v2.0.0` contains bare `p_name`. A terminal diff with the source first marks the fixed line with a minus because it describes how to turn the first file into the second. The transfer will bring the fixed line into 2.x.
 
 ### Read the sender's history and compare the fix
 
@@ -285,16 +285,16 @@ In the receiving 2.x Git Graph, right-click the e27-whitespace-fix commit → Ch
 
 ![Cherry-pick the one selected fix with Record Origin enabled](../E.27.1/screenshots/12-forward-cherry-pick-record-origin.png)
 
-Inspect the new receiving main commit and its details.
+Inspect the new receiving main commit and its details. Select the commit to see its diff against its parent. A clean Source Control list is expected because the cherry-pick already committed the edit.
 
 
 ![The receiving commit records its source origin](../E.27.1/screenshots/13-forward-receiver-origin-attribution.png)
 
 :::
 
-**Checkpoint:** Exactly one receiving commit sits above `v2.0.0`. It contains the trim fix and a `cherry picked from commit` trailer naming the source commit tagged `e27-whitespace-fix`.
+**Checkpoint:** After the fetch, 2.x main was still at `v2.0.0`, zero commits ahead. After the cherry-pick, main is one commit ahead and its formatter contains `trim(p_name)`. Compare the two current formatter files again: both now contain that line. Compare 2.x main with its **own baseline** to see the edit. In the recorded run, the new 2.x commit was `3b14831` and its `cherry picked from commit` trailer identifies the 1.x source `1c12d62`. In your run, match the trailer to your source tag.
 
-Your new receiving ID may differ from the original exercise's `3b14831`. [Actual failing assertion before the fix](../E.27/tests/forward-before-red.log) and [passing assertion afterward](../E.27/tests/forward-after-green.log) show what Oracle observed. The complete SQL validation section below explains how to rerun those receiving checks in the prepared lab.
+The recorded Oracle check changed from `ORA-20210: whitespace regression` to `TRIM_PASS` on the same padded input. [Actual failing assertion before the fix](../E.27/tests/forward-before-red.log) and [passing assertion afterward](../E.27/tests/forward-after-green.log) show what Oracle observed. The complete SQL validation section below explains how to rerun those receiving checks in the prepared lab.
 
 ## 3. Receive the related changes in 1.x
 
@@ -497,7 +497,9 @@ In Explorer, use Select for Compare on source 2.x format_message.sql and Compare
 
 :::
 
-**Checkpoint:** Only source 2.x checks the name length and installs `greeting_limit.sql` before the formatter. Both formatters already contain the whitespace fix.
+**Checkpoint:** Both formatters already contain `trim(p_name)`. Look just above the return statement. Only source 2.x checks `length(trim(p_name))>greeting_limit`. In its installer, `@@greeting_limit.sql` now sits between `@@tables.sql` and `@@format_message.sql`. The 1.x installer still goes directly from tables to formatter.
+
+An 80-character name gives a greeting in both versions. Use **81 copies of x** to see the behavioral difference: the current 1.x formatter returns a greeting containing all 81 characters. The updated 2.x formatter raises `ORA-20106: name too long`. After the three selected changes reach 1.x, its formatter should raise the same error. The SQL reference below shows the 81-character assertion.
 
 ::: {.cli}
 
@@ -578,7 +580,13 @@ In receiving 1.x Git Graph, right-click each source-tagged commit → Cherry Pic
 
 :::
 
-**Checkpoint:** Exactly three commits were added to 1.x. Each records its selected source hash. The changed files are `greeting_limit.sql`, `format_message.sql` and `install.sql`. Verify that `diagnostics.sql` is absent before continuing.
+**Checkpoint:** Count from the 1.x whitespace-fix tag. The count was zero before the picks and is three afterward. Read the receiving commits oldest first:
+
+1. **Define** adds the previously absent `sql/greeting_limit.sql`, which returns 80.
+2. **Use** adds the length check to the existing `sql/format_message.sql`.
+3. **Install** adds the include for the new function to `sql/install.sql` before the formatter.
+
+Each receiving commit records its own source hash. The sender also has `sql/diagnostics.sql`. It was absent on 1.x before the picks and must still be absent afterward.
 
 
 
@@ -605,12 +613,13 @@ code --diff "$E27_TRAINING/foundation-2x/sql/format_message.sql" "$E27_TRAINING/
 code --diff "$E27_TRAINING/foundation-2x/sql/install.sql" "$E27_TRAINING/foundation-1x/sql/install.sql"
 ```
 
-Alternatively, use the terminal to compare the same files (source first, target second). `diff -u` prints differences and returns status 1 when files differ, 0 when they match, and a value greater than 1 on error. No output means the files match.
+Alternatively, compare the selected files in the terminal. Each matching pair prints its filename. A mismatch prints its diff, and a missing file produces an error. Expect three MATCH lines.
 
 ```bash
-diff -u "$E27_TRAINING/foundation-2x/sql/greeting_limit.sql" "$E27_TRAINING/foundation-1x/sql/greeting_limit.sql"
-diff -u "$E27_TRAINING/foundation-2x/sql/format_message.sql" "$E27_TRAINING/foundation-1x/sql/format_message.sql"
-diff -u "$E27_TRAINING/foundation-2x/sql/install.sql" "$E27_TRAINING/foundation-1x/sql/install.sql"
+for file in greeting_limit.sql format_message.sql install.sql; do
+  diff -u "$E27_TRAINING/foundation-2x/sql/$file" "$E27_TRAINING/foundation-1x/sql/$file" &&
+    printf 'MATCH %s\n' "$file"
+done
 ```
 
 :::
@@ -627,7 +636,7 @@ Keep both folders open in the workspace: **source = 2.x, target = 1.x**. For eac
 
 :::
 
-**Checkpoint:** All three comparisons show identical content. In the folder views, `diagnostics.sql` exists only in source 2.x. The two `api.sql` files retain their different 1.x and 2.x interfaces; transferring the selected changes does not make the entire repositories identical.
+**Checkpoint:** All three comparisons show identical content. In the folder views, `diagnostics.sql` exists only in source 2.x. Open `sql/api.sql` on each side as a cross-check. The 1.x package still declares `legacy_write` and 2.x still declares `template_write`. These different procedure names distinguish a selective transfer from copying the sender's entire SQL directory.
 
 ::: {.cli}
 
@@ -754,6 +763,8 @@ end;
 
 ### 1.x baseline: tests/contract.sql
 
+Both line contracts expect history row 1 to contain `Hello World`. Follow the input to see what each proves. Here 1.x receives the complete literal `Hello World` in `legacy_write`. In the 2.x contract below, the caller supplies the template `greeting` and the single name `World`; `template_write` calls the formatter to produce the stored message. Neither clean-input example exercises the whitespace defect.
+
 ```sql
 begin foundation.legacy_write(1,'Hello World'); commit; end;
 /
@@ -864,7 +875,7 @@ prompt E27_COMPLETE
 exit
 ```
 
-The transferred formatter also receives these assertions. The first runs when trimming is present; the second runs only when the length prerequisite is present.
+The transferred formatter also receives these assertions. In the first SQL literal, there is one space on each side of World. The expected result has one separator and no trailing space. The second assertion constructs 81 characters with `rpad`. It passes only when the formatter raises `-20106`. An accepted long name triggers the test failure `-20211`. The first assertion runs on releases with the trim fix and the second on releases with the length limit.
 
 ```sql
 begin
