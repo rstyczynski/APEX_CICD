@@ -1,0 +1,40 @@
+{
+  "observed_at": "20261207T221441Z",
+  "records": [
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/rstyczynski/APEX_CICD_E.28/branches/main/protection"
+      ],
+      "exit": 1,
+      "stdout": "{\"message\":\"Branch not protected\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"404\"}",
+      "stderr": "gh: Branch not protected (HTTP 404)\n"
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/branches/main/protection"
+      ],
+      "exit": 1,
+      "stdout": "{\"message\":\"Branch not protected\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"404\"}",
+      "stderr": "gh: Branch not protected (HTTP 404)\n"
+    },
+    {
+      "command": [
+        "gh",
+        "pr",
+        "view",
+        "1",
+        "--repo",
+        "rstyczynski/APEX_CICD_E.28_Foundation_2x",
+        "--json",
+        "state,mergedAt,headRefOid,baseRefOid,mergeCommit,url"
+      ],
+      "exit": 0,
+      "stdout": "{\"baseRefOid\":\"82b4c07f08d938fb9c82f1ddb188bc8494e83d85\",\"headRefOid\":\"83ae48aaca339735f0372ca14b95424ac56d591d\",\"mergeCommit\":null,\"mergedAt\":null,\"state\":\"OPEN\",\"url\":\"https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1\"}\n",
+      "stderr": ""
+    }
+  ]
+}

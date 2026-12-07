@@ -89,5 +89,19 @@
     "One new attributed rehearsal commit appears above preserved receiving main. Independent Git checks verify source bytes, exact count and trailer. No second PR or merge is claimed.",
     "R1, R4",
     "../tests/vscode-forward-rehearsal.json"
+  ],
+  [
+    "16-native-required-check-pending.png",
+    "Native required check blocks pending candidate",
+    "After strict protection was enabled, GitHub shows one required check pending and disables Merge pull request for the changed candidate on the same PR. This is a pending-state capture; the failing result is recorded separately.",
+    "R3, R7",
+    "../tests/forward-recovery-identities.json"
+  ],
+  [
+    "17-native-failed-check-merge-disabled.png",
+    "Failed Oracle check prevents merge",
+    "The same forward PR now shows Required checks failing and disables Merge. The real merge request was refused with HTTP 405 because receiving-fixture is failing.",
+    "R3, R7",
+    "../tests/forward-blocked-merge.log"
   ]
 ]

@@ -1,0 +1,16 @@
+Command: gh api repos/rstyczynski/APEX_CICD_E.28
+Exit: 0
+{"full_name": "rstyczynski/APEX_CICD_E.28", "private": true, "visibility": "private", "default_branch": "main"}
+
+Command: gh api repos/rstyczynski/APEX_CICD_E.28/branches/main/protection
+Exit: 1
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/branches/branch-protection#get-branch-protection","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+
+
+Command: gh api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x
+Exit: 0
+{"full_name": "rstyczynski/APEX_CICD_E.28_Foundation_2x", "private": true, "visibility": "private", "default_branch": "main"}
+
+Command: gh api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/branches/main/protection
+Exit: 1
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/branches/branch-protection#get-branch-protection","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)

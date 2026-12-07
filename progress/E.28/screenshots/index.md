@@ -91,3 +91,15 @@ The actual Cherry Pick dialog identifies only source 1c12d62, Record Origin enab
 [Capture](15-vscode-one-pick-main-preserved.png) · Requirements R1, R4 · [Execution evidence](../tests/vscode-forward-rehearsal.json)
 
 One new attributed rehearsal commit appears above preserved receiving main. Independent Git checks verify source bytes, exact count and trailer. No second PR or merge is claimed.
+
+## 16. Native required check blocks pending candidate
+
+[Capture](16-native-required-check-pending.png) · Requirements R3, R7 · [Execution evidence](../tests/forward-recovery-identities.json)
+
+After strict protection was enabled, GitHub shows one required check pending and disables Merge pull request for the changed candidate on the same PR. This is a pending-state capture; the failing result is recorded separately.
+
+## 17. Failed Oracle check prevents merge
+
+[Capture](17-native-failed-check-merge-disabled.png) · Requirements R3, R7 · [Execution evidence](../tests/forward-blocked-merge.log)
+
+The same forward PR now shows Required checks failing and disables Merge. The real merge request was refused with HTTP 405 because receiving-fixture is failing.
