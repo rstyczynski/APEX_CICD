@@ -1,0 +1,40 @@
+<style>
+html[data-mode="cli"] .vscode, html[data-mode="vscode"] .cli { display: none }
+.training-mode { position: sticky; top: 0; z-index: 3; background: #f1f6fa; color: #173e5a; border-bottom: 1px solid #91adc2; padding: .5em 1em; }
+.training-mode select { margin-left: .5em; font: inherit }
+h2,h3 { scroll-margin-top: 4rem }
+div.sourceCode:has(.editor-input)::before { content: 'Editor · SQL' }
+@media print { .training-mode {position:static} }
+</style>
+<dialog id="image-view"><button type="button">Close image</button><img alt=""></dialog>
+<script>
+const pageUrl = new URL(location.href);
+const modeParam = pageUrl.searchParams.get('mode');
+const initialMode = ['cli','vscode'].includes(modeParam) ? modeParam :
+  (location.pathname.endsWith('E.27.1_user_manual.html') ? 'vscode' : 'cli');
+const toolbar = document.createElement('div');
+toolbar.className = 'training-mode';
+toolbar.innerHTML = '<label>Follow this lesson in <select><option value="cli">CLI</option><option value="vscode">VS Code</option></select></label>';
+document.body.prepend(toolbar);
+const select = toolbar.querySelector('select');
+select.value = initialMode;
+document.documentElement.dataset.mode = initialMode;
+select.addEventListener('change', () => {
+  const firstHeading = document.querySelector('h2');
+  const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
+  const heading = [...document.querySelectorAll('h2,h3')].filter(h => h.getBoundingClientRect().top <= edge + 1).pop();
+  document.documentElement.dataset.mode = select.value;
+  pageUrl.hash = location.hash;
+  pageUrl.searchParams.set('mode', select.value);
+  try { history.replaceState(null, '', pageUrl); } catch { /* Local file readers can restrict history updates. */ }
+  if (heading) heading.scrollIntoView({behavior: 'instant', block: 'start'});
+});
+const viewer = document.getElementById('image-view');
+document.querySelectorAll('figure img').forEach(img => img.addEventListener('click', () => {
+  viewer.querySelector('img').src = img.src;
+  viewer.querySelector('img').alt = img.alt;
+  viewer.showModal();
+}));
+viewer.querySelector('button').onclick = () => viewer.close();
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+</script>
