@@ -485,3 +485,7 @@ The root runner executes A3 with progress/E.25/new_tests.manifest, then B1/B2/B3
 ## E.27 partner transfer validation
 
 The [E.27 team guide](foundation-partner-transfer-guide.md) documents independent SQL fixture baselines/releases and native Git transfers on main. The [accepted design](../progress/E.27/sprint_E.27_design.md) owns scope and the disjoint foundation_partner gate selection; [verification](../progress/E.27/sprint_E.27_tests.md) owns actual source-bound GitHub/Oracle evidence. This retains native technology responsibilities and laboratory proof boundaries. APEX migration and branch/PR promotion are later sprint work. E.27 handover/manual acceptance and [closure](../progress/E.27/sprint_E.27_closure.md) were explicitly authorized on 2026-12-07.
+
+## E.28 receiving PR qualification
+
+The [E.28 accepted design](../progress/E.28/sprint_E.28_design.md#testing-strategy) partitions component foundation_partner_pr into disjoint new and existing selectors. The [test record](../progress/E.28/sprint_E.28_tests.md) supplies executed A2/A3/B2/B3 commands, current candidate identities, Oracle cleanup and explicit synthetic-versus-live scope. Its [requirements checklist](../progress/E.28/sprint_E.28_requirements_evidence.md) keeps GUI, publication, gallery/archive and slide inspection separate from shell gate passes. No broader production deployment qualification follows from this SQL fixture experiment.

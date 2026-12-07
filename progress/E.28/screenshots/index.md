@@ -163,3 +163,15 @@ The repaired offline mode switch preserves shared chapter 4 in CLI mode. Smooth 
 [Capture](27-final-reverse-vscode-mode.png) · Requirements R4, R7 · [Execution evidence](../sprint_E.28_documentation_audit.md)
 
 The repaired offline mode switch preserves shared chapter 4 in VS Code mode. Smooth scrolling was removed to prevent an in-flight anchor transition selecting the preceding chapter.
+
+## 28. Published completed CLI lesson
+
+[Capture](28-published-completed-cli.png) · Requirements R4, R5, R7 · [Execution evidence](../sprint_E.28_publication.md)
+
+The deployed completed lesson renders in CLI mode at shared chapter 4. The CLI capture was reframed after checking heading readability.
+
+## 29. Published completed VS Code lesson
+
+[Capture](29-published-completed-vscode.png) · Requirements R4, R5, R7 · [Execution evidence](../sprint_E.28_publication.md)
+
+The deployed completed lesson renders in VS Code mode at shared chapter 4. The CLI capture was reframed after checking heading readability.

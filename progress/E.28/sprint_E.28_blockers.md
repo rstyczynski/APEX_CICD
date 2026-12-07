@@ -1,5 +1,9 @@
 # E.28 remaining-requirement audit
 
+## Current disposition
+
+The account restriction is resolved. Both receiving PRs merged with strict native checks, including administrator enforcement. Same-PR refused merge/recovery, refreshed review, ordered reverse selection and independent merged-revision Oracle qualification all passed. A2/A3/B2/B3 pass. The following restriction and per-requirement analysis are historical records of the earlier interruption, not current blockers. Final publication, archive and lifecycle receipts are tracked in the [requirements checklist](sprint_E.28_requirements_evidence.md) and [documentation audit](sprint_E.28_documentation_audit.md). No external blocker remains.
+
 ## Resolved account capability restriction — continuation at 22:14 UTC
 
 Fresh [capability probes](tests/resume-capability-20261207T221441Z.log) changed from HTTP 403 to HTTP 404 “Branch not protected.” Both lab repository metadata now reports public; Codex did not change visibility. Native strict required-check protection with administrator enforcement was then successfully configured on [1.x](tests/APEX_CICD_E.28-protection-enabled.json) and [2.x](tests/APEX_CICD_E.28_Foundation_2x-protection-enabled.json). The earlier visibility question is superseded by observed external state. Execution resumes on the existing forward PR. The historical audit below explains the prior interruption and is not a current blocker.
@@ -14,7 +18,7 @@ Fresh [capability probes](tests/resume-capability-20261207T221441Z.log) changed 
 
 **Required external change:** explicitly authorize public visibility for only the two audited synthetic E.28 repositories, or enable the necessary private-repository capability on the current account and tell Codex to retry. The native gate must then be configured and verified before demonstrating refusal/recovery and merging. The current [forward PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) remains open, with actual passing local and hosted evidence.
 
-## Every remaining acceptance group
+## Historical remaining-requirement audit before capability recovery
 
 **R1:** actual forward selection, PR diff, ancestry and receiving tests exist. The final receiving merge/main revision remains pending native enforcement. Merging now would bypass the accepted loop. Keep the existing PR and candidate.
 

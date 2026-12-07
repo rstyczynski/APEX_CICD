@@ -1,0 +1,36 @@
+[
+  {
+    "path": "index.html",
+    "status": 200,
+    "sha256": "b924be2e2abd57cdaec633f950287ecff331f651f401f9a3a9ff57a96e3f5b2f",
+    "matches_source": true
+  },
+  {
+    "path": "screenshots/index.html",
+    "status": 200,
+    "sha256": "1fbb30efdab56e45e597bbe1520fa96c05bb52db3b809b2018722debf8c9ff62",
+    "matches_source": true
+  },
+  {
+    "path": "screenshots/22-reverse-native-merge-completed.png",
+    "status": 200,
+    "sha256": "754326dca2a94c9038b9fa8a1cd94c34b112aaf378512f68c2214b7b0650231b",
+    "matches_source": true
+  },
+  {
+    "path": "screenshots/27-final-reverse-vscode-mode.png",
+    "status": 200,
+    "sha256": "cd673994b48abfad1b7e3ab27962869fc8c1c0a4f2d37e7e48786e6fa81836c8",
+    "matches_source": true
+  },
+  {
+    "mode": "cli",
+    "status": 200,
+    "matches_source": true
+  },
+  {
+    "mode": "vscode",
+    "status": 200,
+    "matches_source": true
+  }
+]
