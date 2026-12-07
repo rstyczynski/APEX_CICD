@@ -13,3 +13,7 @@ test_windows_unit() (
 test_partner_transfer_unit() (
  python3 tests/foundation_partners.py unit
 )
+
+test_partner_pr_unit() (
+ python3 tests/foundation_prs.py unit
+)

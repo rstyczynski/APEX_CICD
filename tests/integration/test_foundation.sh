@@ -13,3 +13,7 @@ test_windows_integration() (
 test_partner_transfer_live() (
  python3 tests/foundation_partners.py integration
 )
+
+test_partner_pr_live() (
+ python3 tests/foundation_prs.py integration
+)
