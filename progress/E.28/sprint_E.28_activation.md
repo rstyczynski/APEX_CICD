@@ -1,3 +1,7 @@
+# Current disposition — 2026-12-07
+
+The current working PLAN records E.27.1 Done. The former single-active conflict below is resolved by that verified state, not by a waiver. E.28 has been activated Progress/YOLO under the current explicit Product Owner instruction. See [setup](sprint_E.28_setup.md). Earlier observations below are retained as history.
+
 # E.28 activation review
 
 ## Verified state
