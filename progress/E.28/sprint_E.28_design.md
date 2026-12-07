@@ -34,3 +34,7 @@ Classic protection, an active ruleset and the native UI confirm the current acco
 
 
 Continuation at 22:14 UTC: both labs now report public without a Codex visibility mutation. Native strict receiving-fixture protection, including administrators, is configured successfully on both mains. The prior account blocker is resolved. Demonstrate an actual rtrim defect on the same forward PR, retain the native failing check and refused merge, then amend back to the exact selected patch, repeat relevant checks and refresh review. The final receiving diff remains exactly one original fix; discarded test candidates are preserved in evidence.
+
+## Final continuation decisions
+
+The earlier browser and private-plan restrictions above are historical. Native app control successfully demonstrated both directions. External visibility change resolved protection capability; Codex did not mutate visibility. Strict checks include administrators. Preparing the four partner development commits on source/name-limit required a native checked source PR #2 before its protected main could advance. The reverse receiving branch originally fetched that source branch; after source preparation merged, it fetched partner main and independently verified the same selected commits reachable there. A separate complete graphical replay then selected those main-reachable commits in order. This preserves the accepted source-main journey without bypassing protection or adding a custom control plane. Both receiving merges and qualification are in the [transfer receipt](tests/transfers.json).

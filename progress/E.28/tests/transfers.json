@@ -1,0 +1,56 @@
+[
+  {
+    "direction": "forward",
+    "repo": "rstyczynski/APEX_CICD_E.28_Foundation_2x",
+    "source_repo": "rstyczynski/APEX_CICD_E.28",
+    "pr": 1,
+    "run": 47932644630,
+    "base": "82b4c07f08d938fb9c82f1ddb188bc8494e83d85",
+    "head": "05f4d9e2343efb290bf13677d745874e462dc120",
+    "merge": "6e5e7df1081daec31c39366f269b23051a4ab051",
+    "candidate": "010e0c988b085c7ca82f67fa8d3d7dae8682d133",
+    "receiving": [
+      "05f4d9e2343efb290bf13677d745874e462dc120"
+    ],
+    "originals": [
+      "1c12d620f2263e3962493669cd31bd6c1ff5e966"
+    ],
+    "sources": [
+      "1c12d620f2263e3962493669cd31bd6c1ff5e966"
+    ],
+    "paths": [
+      "sql/format_message.sql"
+    ]
+  },
+  {
+    "direction": "reverse",
+    "repo": "rstyczynski/APEX_CICD_E.28",
+    "source_repo": "rstyczynski/APEX_CICD_E.28_Foundation_2x",
+    "pr": 1,
+    "run": 47933490524,
+    "base": "42cf9514cb495ba44f4d3cac8881fdabe00d76b1",
+    "head": "f9a68cbfea7dc7398ba82c86519051dc729a0518",
+    "merge": "0dc0cacedfc8e866f3137202046385497d8f244b",
+    "candidate": "b6f68d119d5132c9384e4000ecb9e49374500502",
+    "receiving": [
+      "4a8412f75cdf153498245357de2a909c0ed62ab6",
+      "d63c768061e9fd3e0641b776a8ee7b2928692b34",
+      "f9a68cbfea7dc7398ba82c86519051dc729a0518"
+    ],
+    "originals": [
+      "fee54cf54c91240186d4ca5923de02922ad5246c",
+      "83c6bfbaa1bebf6943be953df62397d5910aa17c",
+      "a2df0c83fd6cee92fa245895c0a7aedb0d9175f6"
+    ],
+    "sources": [
+      "764d39bc413dd901f955ef066b2868b3822c132b",
+      "3c5a59155577d977d88b34c79af979eb3bef5ae9",
+      "ad8c8f85eb05813613a82d453bae71dc3816e1bb"
+    ],
+    "paths": [
+      "sql/greeting_limit.sql",
+      "sql/format_message.sql",
+      "sql/install.sql"
+    ]
+  }
+]

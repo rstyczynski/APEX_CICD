@@ -1,0 +1,26 @@
+{
+  "base": "6e5e7df1081daec31c39366f269b23051a4ab051",
+  "changes": [
+    {
+      "original": "fee54cf54c91240186d4ca5923de02922ad5246c",
+      "source": "764d39bc413dd901f955ef066b2868b3822c132b",
+      "subject": "feat: add shared greeting length limit prerequisite"
+    },
+    {
+      "original": "874ab1719dfc288a5440eedb8edf1b6d6786f972",
+      "source": "d362f84f6eb89232fb70494b8b992c128ccedcb6",
+      "subject": "feat: add unrelated 2x diagnostic"
+    },
+    {
+      "original": "83c6bfbaa1bebf6943be953df62397d5910aa17c",
+      "source": "3c5a59155577d977d88b34c79af979eb3bef5ae9",
+      "subject": "feat: enforce shared greeting length limit"
+    },
+    {
+      "original": "a2df0c83fd6cee92fa245895c0a7aedb0d9175f6",
+      "source": "ad8c8f85eb05813613a82d453bae71dc3816e1bb",
+      "subject": "fix: install greeting limit before dependent formatter"
+    }
+  ],
+  "source_head": "ad8c8f85eb05813613a82d453bae71dc3816e1bb"
+}

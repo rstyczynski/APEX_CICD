@@ -103,5 +103,75 @@
     "The same forward PR now shows Required checks failing and disables Merge. The real merge request was refused with HTTP 405 because receiving-fixture is failing.",
     "R3, R7",
     "../tests/forward-blocked-merge.log"
+  ],
+  [
+    "18-forward-recovered-ready-to-merge.png",
+    "Forward recovery passes required checks",
+    "The same forward PR offers native merge after exact patch restoration, fresh Oracle checks and renewed receiving review.",
+    "R1, R3",
+    "../tests/forward-pr-recovered-before-merge.json"
+  ],
+  [
+    "19-forward-native-merge-completed.png",
+    "Forward merge completes",
+    "Native GitHub reports the merged forward PR and resulting receiving main revision.",
+    "R1, R3",
+    "../tests/forward-pr-merged.json"
+  ],
+  [
+    "20-reverse-pr-three-files.png",
+    "Reverse PR excludes diagnostics",
+    "Three receiving commits change exactly three SQL files. The formatter uses the shared greeting limit.",
+    "R2, R3",
+    "../tests/reverse-pr-before-merge.json"
+  ],
+  [
+    "21-reverse-reviewed-ready-to-merge.png",
+    "Reverse candidate ready to merge",
+    "Native GitHub reports a successful check and offers merge after receiving review.",
+    "R2, R3",
+    "../tests/reverse-hosted.log"
+  ],
+  [
+    "22-reverse-native-merge-completed.png",
+    "Reverse receiving merge completes",
+    "Native GitHub visibly reports merged revision 0dc0cac after the checked receiving review.",
+    "R2, R3",
+    "../tests/reverse-pr-merged.json"
+  ],
+  [
+    "23-vscode-reverse-branch-dialog.png",
+    "Reverse graphical branch creation",
+    "Create Branch targets historical receiver main 42cf951. Checkout was then performed explicitly through the branch context menu.",
+    "R2, R4",
+    "../tests/vscode-reverse-rehearsal.json"
+  ],
+  [
+    "24-vscode-reverse-prerequisite-pick.png",
+    "Reverse prerequisite selection",
+    "Cherry Pick selects 764d39bc with Record Origin on and No Commit off.",
+    "R2, R4",
+    "../tests/vscode-reverse-rehearsal.json"
+  ],
+  [
+    "25-vscode-reverse-three-picks.png",
+    "Reverse graphical outcome",
+    "Three actual graphical picks in dependency order exclude diagnostics. Git verifies exact tree equality with the real receiving PR and preserved local main.",
+    "R2, R4",
+    "../tests/vscode-reverse-rehearsal.json"
+  ],
+  [
+    "26-final-reverse-cli-mode.png",
+    "Final reverse chapter in CLI mode",
+    "The repaired offline mode switch preserves shared chapter 4 in CLI mode. Smooth scrolling was removed to prevent an in-flight anchor transition selecting the preceding chapter.",
+    "R4, R7",
+    "../sprint_E.28_documentation_audit.md"
+  ],
+  [
+    "27-final-reverse-vscode-mode.png",
+    "Final reverse chapter in VS Code mode",
+    "The repaired offline mode switch preserves shared chapter 4 in VS Code mode. Smooth scrolling was removed to prevent an in-flight anchor transition selecting the preceding chapter.",
+    "R4, R7",
+    "../sprint_E.28_documentation_audit.md"
   ]
 ]
