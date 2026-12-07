@@ -186,11 +186,18 @@ setup. When comparing modes, keep working in the same two training
 clones.</p>
 <section id="start-with-the-problem" class="level2">
 <h2>Start with the problem</h2>
-<p>The 1.x team has fixed a greeting that contains extra spaces. Given
-the name <code>World</code>, the old SQL returns
-<code>Hello  World</code>; the fix returns <code>Hello World</code>. We
-want that one fix in 2.x without copying every other change from
-1.x.</p>
+<p>A user enters <code>World</code> with a space on each side. The old
+formatter adds <code>Hello</code> and a separator space, then appends
+the name exactly as entered. Each <code>␠</code> below represents one
+space.</p>
+<ul>
+<li>Input name: <code>␠World␠</code></li>
+<li>Old greeting: <code>Hello␠␠World␠</code></li>
+<li>Fixed greeting: <code>Hello␠World</code></li>
+</ul>
+<p>The 1.x fix calls <code>trim(p_name)</code> before appending the
+name. A clean input of <code>World</code> gives the same greeting in
+both versions. Your task is to transfer just this fix to 2.x.</p>
 <p>Next we work in the other direction. The 2.x team adds a length
 limit, makes the formatter use that limit, and installs the pieces in
 the right order. Those three changes belong together. Its separate
