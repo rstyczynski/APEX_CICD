@@ -149,6 +149,31 @@
       "sha256": "ed4f0d3b3a6ae16e3e0fcaaa77984f2152100be2891ec365a844209c5e06f264",
       "pixelIdentity": "(2562, 1898)7a0951b92cacdfa9f25c6d228671ec6717a0715dfe995367a0bdaa8674ee9990",
       "reviewedSource": "progress/E.28/screenshots/11-published-vscode-mode.png"
+    },
+    {
+      "sha256": "53b24c4c9644bac8acf020117c26dd966756aa74295c78ac3b4dbf85162b5b21",
+      "pixelIdentity": "(1280, 720)b433431b4c01859458cbc3cf5ba4b10a154d20b9a5d12bacce663423f51f9037",
+      "reviewedSource": "Reviewed actual returned capture/render, current thread source record 646"
+    },
+    {
+      "sha256": "f00125752774dcdb55370f14f8a0f590ccfde77d9ffa957fcf08fc1877d53fdc",
+      "pixelIdentity": "(1280, 720)5644530f836f8b43d31eea5b6244546f23c88f7a637bd8c11a2c5a4644ddbc31",
+      "reviewedSource": "Reviewed actual returned capture/render, current thread source record 646"
+    },
+    {
+      "sha256": "1725e29a9f6a3cbce1549c88ba805189462de29cb89146b331a6ca66d0aec274",
+      "pixelIdentity": "(1280, 720)f531d870c7f81540bf61d0bf3b9ee545565226fcd1b17a9d9703d52a113e9886",
+      "reviewedSource": "Reviewed actual returned capture/render, current thread source record 646"
+    },
+    {
+      "sha256": "1893e3defc9dfbc21bf8affecebba78bd8280e62228588972b4d3348222a0cec",
+      "pixelIdentity": "(2562, 1898)521a902d4da89c5b587831f02272861383127b219d0648986a0aac16aade7f46",
+      "reviewedSource": "Reviewed actual returned capture/render, current thread source record 855"
+    },
+    {
+      "sha256": "2e103ded33a3e7fd86ae1428178c1bd577d95f8c3fc6b97a162387c7d0a62259",
+      "pixelIdentity": "(2562, 1898)22dae105795b5e0c2ac4c7c55f633de6e5e4e4908d55e1d0b917ba9b25fdb31b",
+      "reviewedSource": "Reviewed actual returned capture/render, current thread source record 1089"
     }
   ]
 }

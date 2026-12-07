@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/",
+    "status": 200,
+    "sha256": "6f3de32843ac273ca798e4e6acc5beb12ccd85ff5118e58f181123e1bab9e076",
+    "matchesPublishedSource": true
+  },
+  {
+    "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/index.html",
+    "status": 200,
+    "sha256": "31cb2b9bb258f1d59b4dc67afb59658640dfe9120d309eefd9517928e38792eb",
+    "matchesPublishedSource": true
+  },
+  {
+    "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/10-published-cli-mode.png",
+    "status": 200,
+    "sha256": "2e103ded33a3e7fd86ae1428178c1bd577d95f8c3fc6b97a162387c7d0a62259",
+    "matchesPublishedSource": true
+  }
+]
