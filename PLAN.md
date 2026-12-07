@@ -724,6 +724,8 @@ Regression: unit, integration
 
 Extend the E.27 guide with a receiving pull request for each SQL transfer. Start a short-lived branch from the receiver’s main, fetch the partner’s main and cherry-pick the selected commits onto that branch. Open a PR targeting the receiver’s main and identify the source SHAs and their corresponding changes. Demonstrate exactly one fix commit forward and multiple dependent commits in order back, leaving the unrelated change behind. Show the PR diff, receiving fixture checks and resulting merge on main.
 
+For the E.28 handover, continue the [E.27 and E.27.1 Foundation walkthrough](https://rstyczynski.github.io/APEX_CICD/repo_interchange/) with the same whitespace fix, three dependent name-length changes and excluded diagnostics. Produce one HTML manual with switchable CLI and VS Code instructions, shared checkpoints and evidence from the receiving PRs. Record the reviewed commits and resulting `main` revisions as the handoff to E.29. When the sprint’s walkthrough is ready, publish its own page on the existing GitHub Pages site and verify both mode links and any illustrated steps.
+
 Backlog Items:
 
 * PBI-131. Validate partner SQL transfers through receiving pull requests
@@ -739,6 +741,8 @@ Extend the E.28 guide using the project’s actual [Hello/World APEX application
 
 Replay the [E.14 migration](progress/E.14/sprint_E.14_increment_demo.md) with the independently produced releases. Demonstrate separate Hello and World maintenance windows, unaffected consumer reads and writes, mixed-version operation and interrupted-migration recovery. Present the running app, installed component versions, preserved configuration and original history, and verify that each successful new greeting appears exactly once.
 
+For the E.29 handover, carry the [E.28 receiving PR review](#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) into the Hello/World page transfer. Follow the E.27/E.27.1 manual format with one switchable CLI and VS Code HTML walkthrough and shared checkpoints for the deployed change, persisted greeting and migration. Link back to E.28, and record the receiving PR, deployed tag and artifact, and observed app and migration results for E.30. When the sprint’s walkthrough is ready, publish its own page on the existing GitHub Pages site and verify both mode links and any illustrated steps.
+
 Backlog Items:
 
 * PBI-129. Replay the Foundation migration across partner repositories
@@ -746,11 +750,17 @@ Backlog Items:
 ## Sprint E.30 - Introduce branches for partner transfers and releases
 
 Status: Planned
-Mode: managed
+Mode: YOLO
 Test: unit, integration
 Regression: unit, integration
 
-Extend the E.29 guide with the branch workflow in each version repository. Start a feature branch from develop, integrate through a validated pull request, promote the tested revision via release to a tag on main, and bring develop forward. Show the original and linked receiving pull requests for transfers in both directions and trace the running application to the released revision.
+Extend the E.29 guide with the branch workflow in each version repository. Start a feature branch from `develop`, integrate through a validated pull request, promote the tested revision via `release` to a tag on `main`, and bring `develop` forward. Use the Product Owner's branching model to demonstrate a `v1.0.0` baseline on `main`, a `v1.0.1` patch promotion, and a `v1.1.0` minor promotion. Show the original and linked receiving pull requests for transfers in both directions and trace the running application to the released revision.
+
+Validate selective commit order, receiving fixture results, candidate-to-release identity and subsequent development ancestry. Regress the E.28 receiving PR path and E.29 application and migration journey once their baselines are available. Git owns history, GitHub owns PR review and checks, and SQLcl PROJECT owns native release and deployment on the approved toolchain.
+
+The [CLI and VS Code preparation guide on GitHub Pages](https://rstyczynski.github.io/APEX_CICD/training/e30/) includes a synthetic Git rehearsal and the evidence to collect in the sprint.
+
+For the E.30 handover, complete the manual in the E.27/E.27.1 format with one switchable CLI and VS Code HTML walkthrough and shared checkpoints. Use the E.28 SQL selections and E.29 Hello/World deployment story to show how the linked source and receiving PRs lead through `develop` and `release` to tagged `main` and the running app. Link E.28, E.29 and E.30 in reading order so readers can follow the same story across the three manuals. When the sprint’s walkthrough is ready, update the existing GitHub Pages edition and verify both mode links and any illustrated steps.
 
 Backlog Items:
 

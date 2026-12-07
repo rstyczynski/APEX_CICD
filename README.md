@@ -1,5 +1,9 @@
 # Oracle APEX CI/CD Laboratory
 
+## Hands-on Git training: transfer changes between repositories
+
+Practice cherry-picking one SQL fix from Foundation 1.x into 2.x, then transferring three dependent commits back in order while leaving diagnostics in 2.x. Follow the [CLI walkthrough](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=cli) or the [illustrated VS Code walkthrough](https://rstyczynski.github.io/APEX_CICD/repo_interchange/?mode=vscode).
+
 ## Combined Classic/APEXlang delivery correction — 2026-12-03
 
 **E.24's APEXlang-only qualification and E.25's APEXlang-only replay passed; combined Classic/APEXlang delivery for the same application failed native verification and was not delivered.** The historical sprint Done states and passing evidence checks do not mean this capability is green. No mixed deployment preserving both changes was demonstrated, and the failed experiment does not establish technical impossibility. The [corrected E.24 report](progress/E.24/sprint_E.24_closure.md#reporting-correction--2026-12-03) and [corrected E.25 report](progress/E.25/sprint_E.25_completion_report.md#reporting-correction--2026-12-03) distinguish historical completion from capability outcomes.
