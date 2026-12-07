@@ -103,3 +103,8 @@
 | Sprint E.25 | Done | PBI-102 | Done |
 | Sprint E.25 | Done | PBI-103 | Done |
 | Sprint E.26 | Done | PBI-104 | Done |
+| Sprint E.27 | Done | PBI-127 | Done |
+| Sprint E.27 | Done | PBI-128 | Done |
+| Sprint E.28 | Planned | PBI-131 | Planned |
+| Sprint E.29 | Planned | PBI-129 | Planned |
+| Sprint E.30 | Planned | PBI-130 | Planned |

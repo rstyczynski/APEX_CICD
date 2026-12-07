@@ -1,0 +1,4 @@
+RUN unit:test_foundation.sh:test_partner_transfer_unit
+E27 test implementation pending
+FAIL test_partner_transfer_unit
+Tests: 1; failed: 1

@@ -1,0 +1,34 @@
+[
+  {
+    "repo": "rstyczynski/APEX_CICD_E.27_Foundation_1x",
+    "tag": "v1.1.0",
+    "source": "f9ee14a6fb2988832142378f15c9da94e137d0cf",
+    "sha256": "8f8d50011c0db89eff2be9b607640828c82b34f9e849a3d586efa7009a9b6a58",
+    "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.0",
+    "published": "2026-12-07T14:34:15Z"
+  },
+  {
+    "repo": "rstyczynski/APEX_CICD_E.27_Foundation_1x",
+    "tag": "v1.1.1",
+    "source": "303ab08f0ffe2b8447e635673191507d7befa430",
+    "sha256": "6287130ae10e42667245e32c3696e916d8c654a8bc82320c5f2b8da7515aa5c8",
+    "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.1",
+    "published": "2026-12-07T14:40:13Z"
+  },
+  {
+    "repo": "rstyczynski/APEX_CICD_E.27_Foundation_2x",
+    "tag": "v2.0.0",
+    "source": "c590048f59519821a6e6a8ab02b3b39677b60840",
+    "sha256": "741710475f87985cf8ab940753814d5ef871f055de33390e4d1db00b0e5591c8",
+    "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.0",
+    "published": "2026-12-07T14:37:29Z"
+  },
+  {
+    "repo": "rstyczynski/APEX_CICD_E.27_Foundation_2x",
+    "tag": "v2.0.1",
+    "source": "3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5",
+    "sha256": "63d3a623153a3a2e8439665ce0df7587f7981b674e106acfb839b65e4cc81e67",
+    "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.1",
+    "published": "2026-12-07T14:39:40Z"
+  }
+]

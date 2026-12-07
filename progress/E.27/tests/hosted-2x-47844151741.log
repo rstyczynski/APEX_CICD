@@ -1,0 +1,519 @@
+validate	Set up job	﻿2026-12-07T14:37:43.6515283Z Current runner version: '2.338.2'
+validate	Set up job	2026-12-07T14:37:43.6557035Z ##[group]Runner Image Provisioner
+validate	Set up job	2026-12-07T14:37:43.6558922Z Hosted Compute Agent
+validate	Set up job	2026-12-07T14:37:43.6559964Z Version: 20261111.635
+validate	Set up job	2026-12-07T14:37:43.6561984Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+validate	Set up job	2026-12-07T14:37:43.6563368Z Build Date: 2026-11-11T01:49:01Z
+validate	Set up job	2026-12-07T14:37:43.6564684Z Worker ID: {24efc3e5-6dea-4308-96d4-bd9632ca69ae}
+validate	Set up job	2026-12-07T14:37:43.6565996Z Region: eastus
+validate	Set up job	2026-12-07T14:37:43.6566941Z Cloud: Azure
+validate	Set up job	2026-12-07T14:37:43.6568029Z ##[endgroup]
+validate	Set up job	2026-12-07T14:37:43.6571186Z ##[group]Operating System
+validate	Set up job	2026-12-07T14:37:43.6572464Z Ubuntu
+validate	Set up job	2026-12-07T14:37:43.6573364Z 26.04.1
+validate	Set up job	2026-12-07T14:37:43.6574399Z LTS
+validate	Set up job	2026-12-07T14:37:43.6575333Z ##[endgroup]
+validate	Set up job	2026-12-07T14:37:43.6576378Z ##[group]Runner Image
+validate	Set up job	2026-12-07T14:37:43.6577461Z Image: ubuntu-26.04
+validate	Set up job	2026-12-07T14:37:43.6579033Z Version: 20261129.15.1
+validate	Set up job	2026-12-07T14:37:43.6581308Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+validate	Set up job	2026-12-07T14:37:43.6584786Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+validate	Set up job	2026-12-07T14:37:43.6586534Z ##[endgroup]
+validate	Set up job	2026-12-07T14:37:43.6588599Z ##[group]GITHUB_TOKEN Permissions
+validate	Set up job	2026-12-07T14:37:43.6592547Z Contents: read
+validate	Set up job	2026-12-07T14:37:43.6593878Z Metadata: read
+validate	Set up job	2026-12-07T14:37:43.6594875Z ##[endgroup]
+validate	Set up job	2026-12-07T14:37:43.6598451Z Secret source: Actions
+validate	Set up job	2026-12-07T14:37:43.6600017Z Cache mode: write
+validate	Set up job	2026-12-07T14:37:43.6601860Z Prepare workflow directory
+validate	Set up job	2026-12-07T14:37:43.7278074Z Prepare all required actions
+validate	Set up job	2026-12-07T14:37:43.7361771Z Getting action download info
+validate	Set up job	2026-12-07T14:37:43.9712860Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+validate	Set up job	2026-12-07T14:37:44.2108583Z Complete job name: validate
+validate	Initialize containers	﻿2026-12-07T14:37:44.2868804Z ##[group]Checking docker version
+validate	Initialize containers	2026-12-07T14:37:44.2882435Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+validate	Initialize containers	2026-12-07T14:37:44.4210379Z '1.54'
+validate	Initialize containers	2026-12-07T14:37:44.4224805Z Docker daemon API version: '1.54'
+validate	Initialize containers	2026-12-07T14:37:44.4225721Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+validate	Initialize containers	2026-12-07T14:37:44.4481636Z '1.54'
+validate	Initialize containers	2026-12-07T14:37:44.4492000Z Docker client API version: '1.54'
+validate	Initialize containers	2026-12-07T14:37:44.4498552Z ##[endgroup]
+validate	Initialize containers	2026-12-07T14:37:44.4503231Z ##[group]Clean up resources from previous jobs
+validate	Initialize containers	2026-12-07T14:37:44.4509282Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=ddf851"
+validate	Initialize containers	2026-12-07T14:37:44.4701751Z ##[command]/usr/bin/docker network prune --force --filter "label=ddf851"
+validate	Initialize containers	2026-12-07T14:37:44.4877500Z ##[endgroup]
+validate	Initialize containers	2026-12-07T14:37:44.4878307Z ##[group]Create local container network
+validate	Initialize containers	2026-12-07T14:37:44.4890286Z ##[command]/usr/bin/docker network create --label ddf851 github_network_2fdc9e44a2984499828f73aa6192ac0e
+validate	Initialize containers	2026-12-07T14:37:44.5558149Z 95b65c2a4d0aded3347b559bc44f08cf20f12aa251614c2f9dc155a464004739
+validate	Initialize containers	2026-12-07T14:37:44.5571400Z ##[endgroup]
+validate	Initialize containers	2026-12-07T14:37:44.5610378Z ##[group]Starting oracle service container
+validate	Initialize containers	2026-12-07T14:37:44.5641976Z ##[command]/usr/bin/docker pull gvenzl/oracle-free:23.26.3-slim-faststart
+validate	Initialize containers	2026-12-07T14:37:44.8252317Z 23.26.3-slim-faststart: Pulling from gvenzl/oracle-free
+validate	Initialize containers	2026-12-07T14:37:44.9928684Z ff02e3672d6f: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9938152Z 3326d8a3199c: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9944869Z d1739759989e: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9951950Z aded2e633dcb: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9953848Z 5906d8b208ed: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9958749Z 08cfdc1896da: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9964108Z e73e62da10c4: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9967189Z 4938d42ac84e: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:44.9969397Z c98b5ccaeeef: Pulling fs layer
+validate	Initialize containers	2026-12-07T14:37:46.5003039Z c98b5ccaeeef: Download complete
+validate	Initialize containers	2026-12-07T14:37:47.0917079Z d1739759989e: Download complete
+validate	Initialize containers	2026-12-07T14:37:47.6962503Z 3326d8a3199c: Download complete
+validate	Initialize containers	2026-12-07T14:37:47.7048430Z 08cfdc1896da: Download complete
+validate	Initialize containers	2026-12-07T14:37:52.4648364Z 4938d42ac84e: Download complete
+validate	Initialize containers	2026-12-07T14:37:53.5849954Z aded2e633dcb: Download complete
+validate	Initialize containers	2026-12-07T14:37:53.8862507Z 5906d8b208ed: Download complete
+validate	Initialize containers	2026-12-07T14:37:54.0836935Z ff02e3672d6f: Download complete
+validate	Initialize containers	2026-12-07T14:37:54.0883408Z 3326d8a3199c: Pull complete
+validate	Initialize containers	2026-12-07T14:37:54.1847689Z e73e62da10c4: Download complete
+validate	Initialize containers	2026-12-07T14:37:55.4867145Z d1739759989e: Pull complete
+validate	Initialize containers	2026-12-07T14:37:58.7924382Z aded2e633dcb: Pull complete
+validate	Initialize containers	2026-12-07T14:38:02.2894770Z 5906d8b208ed: Pull complete
+validate	Initialize containers	2026-12-07T14:38:03.7964362Z 08cfdc1896da: Pull complete
+validate	Initialize containers	2026-12-07T14:38:04.6924117Z e73e62da10c4: Pull complete
+validate	Initialize containers	2026-12-07T14:38:12.2862020Z 4938d42ac84e: Pull complete
+validate	Initialize containers	2026-12-07T14:38:15.3845909Z c98b5ccaeeef: Pull complete
+validate	Initialize containers	2026-12-07T14:38:20.3421464Z ff02e3672d6f: Pull complete
+validate	Initialize containers	2026-12-07T14:38:20.3429113Z Digest: sha256:31aa4d1623c302e495e90a35b5ef809c8e51ba800e5a64dd4c2dd6e346ec6831
+validate	Initialize containers	2026-12-07T14:38:20.3431029Z Status: Downloaded newer image for gvenzl/oracle-free:23.26.3-slim-faststart
+validate	Initialize containers	2026-12-07T14:38:20.3461607Z docker.io/gvenzl/oracle-free:23.26.3-slim-faststart
+validate	Initialize containers	2026-12-07T14:38:20.3603445Z ##[command]/usr/bin/docker create --name 89f44c584bc54d9e85fe069a45ffc206_gvenzloraclefree23263slimfaststart_ea75b9 --label ddf851 --network github_network_2fdc9e44a2984499828f73aa6192ac0e --network-alias oracle --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 60 -e "ORACLE_PASSWORD=E27DisposableOnly42" -e GITHUB_ACTIONS=true -e CI=true gvenzl/oracle-free:23.26.3-slim-faststart
+validate	Initialize containers	2026-12-07T14:38:23.4492910Z c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:23.4525250Z ##[command]/usr/bin/docker start c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:24.3151815Z c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:24.3184158Z ##[command]/usr/bin/docker ps --all --filter id=c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+validate	Initialize containers	2026-12-07T14:38:24.3617558Z c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a Up Less than a second (health: starting)
+validate	Initialize containers	2026-12-07T14:38:24.3672331Z ##[command]/usr/bin/docker port c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:24.3946738Z ##[endgroup]
+validate	Initialize containers	2026-12-07T14:38:24.3960757Z ##[group]Waiting for all services to be ready
+validate	Initialize containers	2026-12-07T14:38:24.3979966Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:24.4230942Z starting
+validate	Initialize containers	2026-12-07T14:38:24.4274094Z oracle service is starting, waiting 2 seconds before checking again.
+validate	Initialize containers	2026-12-07T14:38:26.4284038Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:26.4747830Z starting
+validate	Initialize containers	2026-12-07T14:38:26.4923381Z oracle service is starting, waiting 3 seconds before checking again.
+validate	Initialize containers	2026-12-07T14:38:30.2053890Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:30.2213479Z starting
+validate	Initialize containers	2026-12-07T14:38:30.2231236Z oracle service is starting, waiting 7 seconds before checking again.
+validate	Initialize containers	2026-12-07T14:38:37.9662492Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:38.0111755Z starting
+validate	Initialize containers	2026-12-07T14:38:38.0155707Z oracle service is starting, waiting 13 seconds before checking again.
+validate	Initialize containers	2026-12-07T14:38:51.2857994Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:38:51.3343139Z starting
+validate	Initialize containers	2026-12-07T14:38:51.3421898Z oracle service is starting, waiting 32 seconds before checking again.
+validate	Initialize containers	2026-12-07T14:39:23.3433593Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Initialize containers	2026-12-07T14:39:23.3632123Z healthy
+validate	Initialize containers	2026-12-07T14:39:23.3645990Z oracle service is healthy.
+validate	Initialize containers	2026-12-07T14:39:23.3646819Z ##[endgroup]
+validate	Run actions/checkout@v4	﻿2026-12-07T14:39:23.4046210Z ##[group]Run actions/checkout@v4
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4046846Z with:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4047370Z   repository: rstyczynski/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4051060Z   token: ***
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4051308Z   ssh-strict: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4051544Z   ssh-user: git
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4051792Z   persist-credentials: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4052056Z   clean: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4052293Z   sparse-checkout-cone-mode: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4052580Z   fetch-depth: 1
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4052806Z   fetch-tags: false
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4053039Z   show-progress: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4053294Z   lfs: false
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4053516Z   submodules: false
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4053759Z   set-safe-directory: true
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4054035Z   allow-unsafe-pr-checkout: false
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.4054632Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7544797Z Syncing repository: rstyczynski/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7559637Z ##[group]Getting Git version info
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7583539Z Working directory is '/home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x'
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7631073Z [command]/usr/bin/git version
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7651084Z git version 2.56.1
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7674347Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7736877Z Temporarily overriding HOME='/home/runner/work/_temp/fb5298d6-9e50-4a08-b495-2bf2da656fcb' before making global git config changes
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7771396Z Adding repository directory to the temporary git global config as a safe directory
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7779782Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7897728Z Deleting the contents of '/home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x'
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7898978Z ##[group]Initializing the repository
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.7899783Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8097962Z hint: Using 'master' as the name for the initial branch. This default branch name
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8099255Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8100919Z hint: to use in all of your new repositories, which will suppress this warning,
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8101923Z hint: call:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8102749Z hint:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8103438Z hint: 	git config --global init.defaultBranch <name>
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8104455Z hint:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8105246Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8248947Z hint: 'development'. The just-created branch can be renamed via this command:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8252083Z hint:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8441976Z hint: 	git branch -m <name>
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8443376Z hint:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8504811Z hint: Disable this message with "git config set advice.defaultBranchName false"
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8515224Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x/.git/
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8568015Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8570269Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8571917Z ##[group]Disabling automatic garbage collection
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8579468Z [command]/usr/bin/git config --local gc.auto 0
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8582401Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8593497Z ##[group]Setting up auth
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8601418Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.8623420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.9561857Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.9565538Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.9684347Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	Run actions/checkout@v4	2026-12-07T14:39:23.9721197Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.0038409Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.0090251Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.0092541Z ##[group]Fetching the repository
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.0103872Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5:refs/tags/v2.0.1
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3507486Z From https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3521696Z  * [new ref]         3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5 -> v2.0.1
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3545500Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3546894Z ##[group]Determining the checkout info
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3548725Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3549868Z [command]/usr/bin/git sparse-checkout disable
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3589585Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3698507Z ##[group]Checking out the ref
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3699642Z [command]/usr/bin/git checkout --progress --force refs/tags/v2.0.1
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3779816Z Note: switching to 'refs/tags/v2.0.1'.
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3782593Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3783829Z You are in 'detached HEAD' state. You can look around, make experimental
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3785276Z changes and commit them, and you can discard any commits you make in this
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3829980Z state without impacting any branches by switching back to a branch.
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3831282Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3832375Z If you want to create a new branch to retain commits you create, you may
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3834444Z do so (now or later) by using -c with the switch command. Example:
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3835671Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3836283Z   git switch -c <new-branch-name>
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3838152Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3838677Z Or undo this operation with:
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3839727Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3840232Z   git switch -
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3871278Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3883037Z Turn off this advice by setting config variable advice.detachedHead to false
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3926172Z 
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3926956Z HEAD is now at 3b14831 fix: trim greeting name whitespace
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3935236Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3936308Z [command]/usr/bin/git log -1 --format=%H
+validate	Run actions/checkout@v4	2026-12-07T14:39:24.3936861Z 3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5
+validate	Check source whitespace	﻿2026-12-07T14:39:24.4172655Z ##[group]Run git diff-tree --check HEAD
+validate	Check source whitespace	2026-12-07T14:39:24.4173073Z ^[[36;1mgit diff-tree --check HEAD^[[0m
+validate	Check source whitespace	2026-12-07T14:39:24.4212175Z shell: /usr/bin/bash -e {0}
+validate	Check source whitespace	2026-12-07T14:39:24.4212472Z ##[endgroup]
+validate	Run actual Oracle fixture assertions	﻿2026-12-07T14:39:24.4392406Z ##[group]Run docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e27
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4392982Z ^[[36;1mdocker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e27^[[0m
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4393391Z ^[[36;1mdocker cp sql "$ORACLE_CONTAINER:/tmp/e27/sql"^[[0m
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4393801Z ^[[36;1mdocker cp tests "$ORACLE_CONTAINER:/tmp/e27/tests"^[[0m
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4394537Z ^[[36;1mdocker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e27 && sqlplus -s / as sysdba @tests/ci.sql'^[[0m
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4429304Z shell: /usr/bin/bash -e {0}
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4429757Z env:
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4430119Z   ORACLE_CONTAINER: c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.4430861Z ##[endgroup]
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7253007Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7254438Z Session altered.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7422600Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7696252Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7755604Z User created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7929198Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.7960967Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8151884Z Session altered.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8163176Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8563060Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8563739Z Table created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8568330Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8568754Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8569187Z Table created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8569667Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8569866Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8570231Z Table created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:24.8590864Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0411452Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0412887Z 1 row created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0413944Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0446073Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0446486Z 1 row created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0446750Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0478654Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0479074Z 1 row created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0479279Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0490090Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0490922Z Commit complete.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0491640Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0663698Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0666300Z Function created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0666960Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0812877Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0813750Z Procedure created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0815467Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0907720Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0908495Z Package created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0908803Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0987292Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0993735Z Package body created.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.0994416Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2257771Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2258965Z PL/SQL procedure successfully completed.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2259555Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2289044Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2290264Z PL/SQL procedure successfully completed.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2290942Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2332472Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2333330Z PL/SQL procedure successfully completed.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2333899Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2354782Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2355444Z PL/SQL procedure successfully completed.
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2355889Z 
+validate	Run actual Oracle fixture assertions	2026-12-07T14:39:25.2356050Z E27_COMPLETE
+validate	Post Run actions/checkout@v4	﻿2026-12-07T14:39:25.2610224Z Post job cleanup.
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3661345Z [command]/usr/bin/git version
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3732675Z git version 2.56.1
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3801494Z Temporarily overriding HOME='/home/runner/work/_temp/05ac7042-33f4-4ca1-b705-ab9848299591' before making global git config changes
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3818273Z Adding repository directory to the temporary git global config as a safe directory
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3820125Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3879641Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.3961880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.4534676Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.4536169Z http.https://github.com/.extraheader
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.4553562Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.4676139Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.5323342Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	Post Run actions/checkout@v4	2026-12-07T14:39:25.5328872Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validate	Stop containers	﻿2026-12-07T14:39:25.5722254Z Print service container logs: 89f44c584bc54d9e85fe069a45ffc206_gvenzloraclefree23263slimfaststart_ea75b9
+validate	Stop containers	2026-12-07T14:39:25.5727319Z ##[command]/usr/bin/docker logs --details c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Stop containers	2026-12-07T14:39:25.5911279Z  CONTAINER: starting up...
+validate	Stop containers	2026-12-07T14:39:25.5912091Z  CONTAINER: first database startup, initializing...
+validate	Stop containers	2026-12-07T14:39:25.5912809Z  CONTAINER: starting up Oracle Database...
+validate	Stop containers	2026-12-07T14:39:25.5913344Z  
+validate	Stop containers	2026-12-07T14:39:25.5913961Z  LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 07-DEC-2026 14:38:24
+validate	Stop containers	2026-12-07T14:39:25.5914702Z  
+validate	Stop containers	2026-12-07T14:39:25.5915179Z  Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+validate	Stop containers	2026-12-07T14:39:25.5915777Z  
+validate	Stop containers	2026-12-07T14:39:25.5916356Z  Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+validate	Stop containers	2026-12-07T14:39:25.5917081Z  
+validate	Stop containers	2026-12-07T14:39:25.5917526Z  TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+validate	Stop containers	2026-12-07T14:39:25.5918384Z  System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+validate	Stop containers	2026-12-07T14:39:25.5919479Z  Log messages written to /opt/oracle/diag/tnslsnr/c555f0453e2b/listener/alert/log.xml
+validate	Stop containers	2026-12-07T14:39:25.5920579Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+validate	Stop containers	2026-12-07T14:39:25.5921508Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=c555f0453e2b)(PORT=1521)))
+validate	Stop containers	2026-12-07T14:39:25.5922890Z  
+validate	Stop containers	2026-12-07T14:39:25.5923594Z  Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+validate	Stop containers	2026-12-07T14:39:25.5924872Z  STATUS of the LISTENER
+validate	Stop containers	2026-12-07T14:39:25.5925482Z  ------------------------
+validate	Stop containers	2026-12-07T14:39:25.5926387Z  Alias                     LISTENER
+validate	Stop containers	2026-12-07T14:39:25.5927217Z  Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+validate	Stop containers	2026-12-07T14:39:25.5928401Z  Start Date                07-DEC-2026 14:38:24
+validate	Stop containers	2026-12-07T14:39:25.5929218Z  Uptime                    0 days 0 hr. 0 min. 0 sec
+validate	Stop containers	2026-12-07T14:39:25.5930208Z  Trace Level               off
+validate	Stop containers	2026-12-07T14:39:25.5932019Z  Security                  ON: Local OS Authentication
+validate	Stop containers	2026-12-07T14:39:25.5933154Z  SNMP                      OFF
+validate	Stop containers	2026-12-07T14:39:25.5934419Z  Default Service           FREE
+validate	Stop containers	2026-12-07T14:39:25.5935248Z  Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+validate	Stop containers	2026-12-07T14:39:25.5936404Z  Listener Log File         /opt/oracle/diag/tnslsnr/c555f0453e2b/listener/alert/log.xml
+validate	Stop containers	2026-12-07T14:39:25.5937516Z  Listening Endpoints Summary...
+validate	Stop containers	2026-12-07T14:39:25.5938064Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+validate	Stop containers	2026-12-07T14:39:25.5938803Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=c555f0453e2b)(PORT=1521)))
+validate	Stop containers	2026-12-07T14:39:25.5939435Z  The listener supports no services
+validate	Stop containers	2026-12-07T14:39:25.5939902Z  The command completed successfully
+validate	Stop containers	2026-12-07T14:39:25.5940338Z  ORACLE instance started.
+validate	Stop containers	2026-12-07T14:39:25.5940919Z  
+validate	Stop containers	2026-12-07T14:39:25.5941188Z  Total System Global Area 1603398928 bytes
+validate	Stop containers	2026-12-07T14:39:25.5941468Z  Fixed Size		    5033232 bytes
+validate	Stop containers	2026-12-07T14:39:25.5941713Z  Variable Size		  620756992 bytes
+validate	Stop containers	2026-12-07T14:39:25.5941977Z  Database Buffers	  973078528 bytes
+validate	Stop containers	2026-12-07T14:39:25.5942231Z  Redo Buffers		    4530176 bytes
+validate	Stop containers	2026-12-07T14:39:25.5942494Z  Database mounted.
+validate	Stop containers	2026-12-07T14:39:25.5942699Z  Database opened.
+validate	Stop containers	2026-12-07T14:39:25.5942898Z  
+validate	Stop containers	2026-12-07T14:39:25.5943090Z  ORACLE DATABASE VERSION
+validate	Stop containers	2026-12-07T14:39:25.5943406Z  ------------------------------------------------------------------------------------
+validate	Stop containers	2026-12-07T14:39:25.5943920Z  Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+validate	Stop containers	2026-12-07T14:39:25.5944324Z  Version 23.26.3.0.0
+validate	Stop containers	2026-12-07T14:39:25.5944524Z  
+validate	Stop containers	2026-12-07T14:39:25.5944687Z  
+validate	Stop containers	2026-12-07T14:39:25.5944853Z  
+validate	Stop containers	2026-12-07T14:39:25.5945085Z  CONTAINER: Resetting SYS and SYSTEM passwords.
+validate	Stop containers	2026-12-07T14:39:25.5945380Z  
+validate	Stop containers	2026-12-07T14:39:25.5945555Z  User altered.
+validate	Stop containers	2026-12-07T14:39:25.5945747Z  
+validate	Stop containers	2026-12-07T14:39:25.5945918Z  
+validate	Stop containers	2026-12-07T14:39:25.5946086Z  User altered.
+validate	Stop containers	2026-12-07T14:39:25.5946888Z  
+validate	Stop containers	2026-12-07T14:39:25.5947078Z  
+validate	Stop containers	2026-12-07T14:39:25.5947253Z  #########################
+validate	Stop containers	2026-12-07T14:39:25.5947647Z  DATABASE IS READY TO USE!
+validate	Stop containers	2026-12-07T14:39:25.5947862Z  #########################
+validate	Stop containers	2026-12-07T14:39:25.5948064Z  
+validate	Stop containers	2026-12-07T14:39:25.5948273Z  ####################################################################
+validate	Stop containers	2026-12-07T14:39:25.5948661Z  CONTAINER: The following output is now from the alert_FREE.log file:
+validate	Stop containers	2026-12-07T14:39:25.5949038Z  ####################################################################
+validate	Stop containers	2026-12-07T14:39:25.5949320Z  2026-12-07T14:38:39.979226+00:00
+validate	Stop containers	2026-12-07T14:39:25.5949557Z  --ATTENTION--
+validate	Stop containers	2026-12-07T14:39:25.5950104Z  The system is observing online redo log writes that are taking longer than expected to complete. This can lead to system performance instability.
+validate	Stop containers	2026-12-07T14:39:25.5951020Z  2026-12-07T14:38:42.360125+00:00
+validate	Stop containers	2026-12-07T14:39:25.5951368Z  PDB$SEED(2):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+validate	Stop containers	2026-12-07T14:39:25.5951794Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+validate	Stop containers	2026-12-07T14:39:25.5952120Z  2026-12-07T14:38:49.628216+00:00
+validate	Stop containers	2026-12-07T14:39:25.5952443Z  FREEPDB1(3):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+validate	Stop containers	2026-12-07T14:39:25.5952882Z  Completed: Pluggable database FREEPDB1 opened read write 
+validate	Stop containers	2026-12-07T14:39:25.5953235Z  Completed: ALTER DATABASE OPEN
+validate	Stop containers	2026-12-07T14:39:25.5953483Z  2026-12-07T14:38:52.577785+00:00
+validate	Stop containers	2026-12-07T14:39:25.5953825Z  Thread 1 advanced to log sequence 13 (LGWR switch),  current SCN: 2303213
+validate	Stop containers	2026-12-07T14:39:25.5954275Z    Current log# 1 seq# 13 mem# 0: /opt/oracle/oradata/FREE/redo01.log
+validate	Stop containers	2026-12-07T14:39:25.5961047Z Stop and remove container: 89f44c584bc54d9e85fe069a45ffc206_gvenzloraclefree23263slimfaststart_ea75b9
+validate	Stop containers	2026-12-07T14:39:25.5966484Z ##[command]/usr/bin/docker rm --force c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Stop containers	2026-12-07T14:39:26.4614335Z c555f0453e2b4fe6d2d379dc069b8a99f82f43b229a1dd5519a845ea938a4f3a
+validate	Stop containers	2026-12-07T14:39:26.4646738Z Remove container network: github_network_2fdc9e44a2984499828f73aa6192ac0e
+validate	Stop containers	2026-12-07T14:39:26.4651517Z ##[command]/usr/bin/docker network rm github_network_2fdc9e44a2984499828f73aa6192ac0e
+validate	Stop containers	2026-12-07T14:39:26.5231770Z github_network_2fdc9e44a2984499828f73aa6192ac0e
+validate	Complete job	﻿2026-12-07T14:39:26.5302809Z Cleaning up orphan processes
+validate	Complete job	2026-12-07T14:39:26.5799813Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+release	Set up job	﻿2026-12-07T14:39:33.0238753Z Current runner version: '2.338.2'
+release	Set up job	2026-12-07T14:39:33.0264665Z ##[group]Runner Image Provisioner
+release	Set up job	2026-12-07T14:39:33.0265513Z Hosted Compute Agent
+release	Set up job	2026-12-07T14:39:33.0266121Z Version: 20261111.635
+release	Set up job	2026-12-07T14:39:33.0266684Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+release	Set up job	2026-12-07T14:39:33.0267289Z Build Date: 2026-11-11T01:49:01Z
+release	Set up job	2026-12-07T14:39:33.0267896Z Worker ID: {7c7711c0-dc2f-4205-83f2-aca058a78cd3}
+release	Set up job	2026-12-07T14:39:33.0268475Z Region: westus2
+release	Set up job	2026-12-07T14:39:33.0268953Z Cloud: Azure
+release	Set up job	2026-12-07T14:39:33.0269480Z ##[endgroup]
+release	Set up job	2026-12-07T14:39:33.0270713Z ##[group]Operating System
+release	Set up job	2026-12-07T14:39:33.0271479Z Ubuntu
+release	Set up job	2026-12-07T14:39:33.0271924Z 26.04.1
+release	Set up job	2026-12-07T14:39:33.0272377Z LTS
+release	Set up job	2026-12-07T14:39:33.0272866Z ##[endgroup]
+release	Set up job	2026-12-07T14:39:33.0273330Z ##[group]Runner Image
+release	Set up job	2026-12-07T14:39:33.0273858Z Image: ubuntu-26.04
+release	Set up job	2026-12-07T14:39:33.0274341Z Version: 20261129.15.1
+release	Set up job	2026-12-07T14:39:33.0275225Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+release	Set up job	2026-12-07T14:39:33.0276746Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+release	Set up job	2026-12-07T14:39:33.0277528Z ##[endgroup]
+release	Set up job	2026-12-07T14:39:33.0278522Z ##[group]GITHUB_TOKEN Permissions
+release	Set up job	2026-12-07T14:39:33.0280342Z Contents: write
+release	Set up job	2026-12-07T14:39:33.0281184Z Metadata: read
+release	Set up job	2026-12-07T14:39:33.0281731Z ##[endgroup]
+release	Set up job	2026-12-07T14:39:33.0283821Z Secret source: Actions
+release	Set up job	2026-12-07T14:39:33.0284675Z Cache mode: write
+release	Set up job	2026-12-07T14:39:33.0285340Z Prepare workflow directory
+release	Set up job	2026-12-07T14:39:33.0643984Z Prepare all required actions
+release	Set up job	2026-12-07T14:39:33.0705484Z Getting action download info
+release	Set up job	2026-12-07T14:39:33.4188689Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+release	Set up job	2026-12-07T14:39:33.7501450Z Complete job name: release
+release	Run actions/checkout@v4	﻿2026-12-07T14:39:33.8416963Z ##[group]Run actions/checkout@v4
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8417845Z with:
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8418346Z   repository: rstyczynski/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8422255Z   token: ***
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8422675Z   ssh-strict: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8423089Z   ssh-user: git
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8423503Z   persist-credentials: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8423956Z   clean: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8424374Z   sparse-checkout-cone-mode: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8424847Z   fetch-depth: 1
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8425243Z   fetch-tags: false
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8425659Z   show-progress: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8426081Z   lfs: false
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8426502Z   submodules: false
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8426916Z   set-safe-directory: true
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8427383Z   allow-unsafe-pr-checkout: false
+release	Run actions/checkout@v4	2026-12-07T14:39:33.8428128Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:35.4908837Z Syncing repository: rstyczynski/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:35.4916263Z ##[group]Getting Git version info
+release	Run actions/checkout@v4	2026-12-07T14:39:35.4926336Z Working directory is '/home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x'
+release	Run actions/checkout@v4	2026-12-07T14:39:35.4929521Z [command]/usr/bin/git version
+release	Run actions/checkout@v4	2026-12-07T14:39:35.4968162Z git version 2.56.1
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5004453Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5022215Z Temporarily overriding HOME='/home/runner/work/_temp/483a4620-78e4-4162-ab7f-4053f6220e65' before making global git config changes
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5044769Z Adding repository directory to the temporary git global config as a safe directory
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5048322Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5566174Z Deleting the contents of '/home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x'
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5570988Z ##[group]Initializing the repository
+release	Run actions/checkout@v4	2026-12-07T14:39:35.5573660Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0773844Z hint: Using 'master' as the name for the initial branch. This default branch name
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0776551Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0782582Z hint: to use in all of your new repositories, which will suppress this warning,
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0783433Z hint: call:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0783867Z hint:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0784337Z hint: 	git config --global init.defaultBranch <name>
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0784816Z hint:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0785179Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0785758Z hint: 'development'. The just-created branch can be renamed via this command:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0786222Z hint:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0786612Z hint: 	git branch -m <name>
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0786923Z hint:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0787337Z hint: Disable this message with "git config set advice.defaultBranchName false"
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0800211Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x/.git/
+release	Run actions/checkout@v4	2026-12-07T14:39:36.0816800Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1088160Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1089454Z ##[group]Disabling automatic garbage collection
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1093743Z [command]/usr/bin/git config --local gc.auto 0
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1429121Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1430168Z ##[group]Setting up auth
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1438042Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1483439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1926122Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+release	Run actions/checkout@v4	2026-12-07T14:39:36.1972486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+release	Run actions/checkout@v4	2026-12-07T14:39:36.2314473Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+release	Run actions/checkout@v4	2026-12-07T14:39:36.2357391Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+release	Run actions/checkout@v4	2026-12-07T14:39:36.2650759Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+release	Run actions/checkout@v4	2026-12-07T14:39:36.3372212Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:36.3373772Z ##[group]Fetching the repository
+release	Run actions/checkout@v4	2026-12-07T14:39:36.3408116Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5:refs/tags/v2.0.1
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8858783Z From https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8859896Z  * [new ref]         3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5 -> v2.0.1
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8863178Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8863957Z ##[group]Determining the checkout info
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8865893Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:36.8872418Z [command]/usr/bin/git sparse-checkout disable
+release	Run actions/checkout@v4	2026-12-07T14:39:36.9746315Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0447836Z ##[group]Checking out the ref
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0462650Z [command]/usr/bin/git checkout --progress --force refs/tags/v2.0.1
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0915751Z Note: switching to 'refs/tags/v2.0.1'.
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0924039Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0925725Z You are in 'detached HEAD' state. You can look around, make experimental
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0926418Z changes and commit them, and you can discard any commits you make in this
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0927131Z state without impacting any branches by switching back to a branch.
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0927552Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0927893Z If you want to create a new branch to retain commits you create, you may
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0928401Z do so (now or later) by using -c with the switch command. Example:
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0928965Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0929194Z   git switch -c <new-branch-name>
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0929421Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0930067Z Or undo this operation with:
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0930516Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0937012Z   git switch -
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0941493Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0942550Z Turn off this advice by setting config variable advice.detachedHead to false
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0943134Z 
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0944858Z HEAD is now at 3b14831 fix: trim greeting name whitespace
+release	Run actions/checkout@v4	2026-12-07T14:39:37.0945844Z ##[endgroup]
+release	Run actions/checkout@v4	2026-12-07T14:39:37.2377900Z [command]/usr/bin/git log -1 --format=%H
+release	Run actions/checkout@v4	2026-12-07T14:39:37.2405721Z 3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5
+release	Package exact checked source and publish simulation	﻿2026-12-07T14:39:37.3565811Z ##[group]Run [[ "$VERSION" =~ ^[12]\.[0-9]+\.[0-9]+$ ]]
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3566229Z ^[[36;1m[[ "$VERSION" =~ ^[12]\.[0-9]+\.[0-9]+$ ]]^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3566613Z ^[[36;1mtest "${VERSION%%.*}" = "$(cat LINE)"^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3567033Z ^[[36;1mgit archive --format=tar.gz --output=foundation-sql.tar.gz HEAD sql tests LINE README.md^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3567537Z ^[[36;1msha256sum foundation-sql.tar.gz > SHA256SUMS^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3567830Z ^[[36;1mgit rev-parse HEAD > SOURCE_SHA^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3568513Z ^[[36;1mgh release create "v$VERSION" foundation-sql.tar.gz SHA256SUMS SOURCE_SHA --target "$GITHUB_SHA" --title "Foundation $VERSION simulation" --notes 'SQL fixture simulation only; not a native SQLcl PROJECT release.'^[[0m
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3604257Z shell: /usr/bin/bash -e {0}
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3604518Z env:
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3604700Z   VERSION: 2.0.1
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3607198Z   GH_TOKEN: ***
+release	Package exact checked source and publish simulation	2026-12-07T14:39:37.3607397Z ##[endgroup]
+release	Package exact checked source and publish simulation	2026-12-07T14:39:40.8369646Z https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.1
+release	Post Run actions/checkout@v4	﻿2026-12-07T14:39:40.8503452Z Post job cleanup.
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9372384Z [command]/usr/bin/git version
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9444458Z git version 2.56.1
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9505865Z Temporarily overriding HOME='/home/runner/work/_temp/19cf9d2c-33b0-4cca-a9d3-b7d3efc1690d' before making global git config changes
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9507387Z Adding repository directory to the temporary git global config as a safe directory
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9515369Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.27_Foundation_2x/APEX_CICD_E.27_Foundation_2x
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9609586Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+release	Post Run actions/checkout@v4	2026-12-07T14:39:40.9663732Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0132009Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0182032Z http.https://github.com/.extraheader
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0212588Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0276291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0670500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+release	Post Run actions/checkout@v4	2026-12-07T14:39:41.0709480Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+release	Complete job	﻿2026-12-07T14:39:41.1164914Z Cleaning up orphan processes
+release	Complete job	2026-12-07T14:39:41.1587707Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

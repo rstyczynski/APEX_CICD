@@ -81,3 +81,6 @@ progress/E.24/validation-source/qualification/selection-inputs/*.apx whitespace=
 # Utility source and maintained narrative retain strict whitespace checks.
 progress/E.26/tests/*.log whitespace=-blank-at-eol,-blank-at-eof
 progress/E.26/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# E.27 retains verbatim Oracle, Git diffs and isolated regression evidence.
+progress/E.27/tests/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

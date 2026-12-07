@@ -1,0 +1,7 @@
+unit:test_foundation.sh:test_partner_transfer_unit
+integration:test_foundation.sh:test_partner_transfer_live
+unit:test_foundation.sh:test_foundation_unit
+unit:test_foundation.sh:test_bridge_unit
+unit:test_foundation.sh:test_windows_unit
+integration:test_foundation.sh:test_bridge_live
+integration:test_foundation.sh:test_windows_integration

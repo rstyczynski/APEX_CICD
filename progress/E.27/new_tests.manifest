@@ -1,0 +1,2 @@
+unit:test_foundation.sh:test_partner_transfer_unit
+integration:test_foundation.sh:test_partner_transfer_live

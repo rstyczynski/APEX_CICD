@@ -1,0 +1,35 @@
+[
+  {
+    "case": "wrong-directory",
+    "exit": 1,
+    "runner_called": false,
+    "directory_message": true,
+    "shell": "bash -c without errexit",
+    "stdout": "",
+    "stderr": "Open a terminal in the APEX_CICD folder\n"
+  },
+  {
+    "case": "missing-manifest",
+    "exit": 1,
+    "runner_called": false,
+    "directory_message": true,
+    "shell": "bash -c without errexit",
+    "stdout": "",
+    "stderr": "Open a terminal in the APEX_CICD folder\n"
+  },
+  {
+    "case": "runner-failure",
+    "exit": 9,
+    "runner_called": true,
+    "directory_message": false,
+    "shell": "bash -c without errexit",
+    "stdout": "RUNNER_CALLED\n",
+    "stderr": ""
+  },
+  {
+    "case": "prepared-project-real-Oracle",
+    "exit": 0,
+    "result": "1 registered integration entry passed against four published archives",
+    "log": "review-1-feedback-oracle.log"
+  }
+]

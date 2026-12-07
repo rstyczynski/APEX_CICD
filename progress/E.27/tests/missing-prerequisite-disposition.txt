@@ -1,0 +1,1 @@
+Expected missing prerequisite is rejected by SQLPlus WHENEVER OSERROR. Initial matcher looked for ORA/SP2/Warning and failed to recognize the O/S Message; fixture execution itself refused as intended. No runtime failure was waived.

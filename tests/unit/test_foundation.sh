@@ -9,3 +9,7 @@ test_bridge_unit() (
 test_windows_unit() (
  python3 tests/foundation_windows.py unit
 )
+
+test_partner_transfer_unit() (
+ python3 tests/foundation_partners.py unit
+)

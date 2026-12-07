@@ -1,0 +1,56 @@
+name: Validate and release SQL simulation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Simulation release version
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.3-slim-faststart
+        env:
+          ORACLE_PASSWORD: E27DisposableOnly42
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source whitespace
+        run: git diff-tree --check HEAD
+      - name: Run actual Oracle fixture assertions
+        env:
+          ORACLE_CONTAINER: ${{ job.services.oracle.id }}
+        run: |
+          docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e27
+          docker cp sql "$ORACLE_CONTAINER:/tmp/e27/sql"
+          docker cp tests "$ORACLE_CONTAINER:/tmp/e27/tests"
+          docker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e27 && sqlplus -s / as sysdba @tests/ci.sql'
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package exact checked source and publish simulation
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[12]\.[0-9]+\.[0-9]+$ ]]
+          test "${VERSION%%.*}" = "$(cat LINE)"
+          git archive --format=tar.gz --output=foundation-sql.tar.gz HEAD sql tests LINE README.md
+          sha256sum foundation-sql.tar.gz > SHA256SUMS
+          git rev-parse HEAD > SOURCE_SHA
+          gh release create "v$VERSION" foundation-sql.tar.gz SHA256SUMS SOURCE_SHA --target "$GITHUB_SHA" --title "Foundation $VERSION simulation" --notes 'SQL fixture simulation only; not a native SQLcl PROJECT release.'

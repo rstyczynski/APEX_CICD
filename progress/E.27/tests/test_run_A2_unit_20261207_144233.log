@@ -1,0 +1,4 @@
+RUN unit:test_foundation.sh:test_partner_transfer_unit
+PASS real named-remote Git comparison, prerequisite refusal, ordered selective application, attribution and exclusion
+PASS test_partner_transfer_unit
+Tests: 1; failed: 0

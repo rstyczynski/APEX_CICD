@@ -1,0 +1,13 @@
+
+Session altered.
+
+
+Session altered.
+
+begin if format_message(' World ')<>'Hello World' then raise_application_error(-20210,'whitespace regression'); end if; end;
+*
+ERROR at line 1:
+ORA-20210: whitespace regression
+ORA-06512: at line 1
+
+

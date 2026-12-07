@@ -1020,3 +1020,43 @@ As a developer on a shared branch, I want my local pre-PR run to check mappings 
 Test: On a shared branch with three committers, demonstrate distinct own-only, own-plus-one and all-committer selections, detect an unmapped change from an earlier selected commit, show a failing local coverage gate despite passing assertions, then test a partially staged correction alongside the developer’s commits, refuse evidence association while staged and tested snapshots differ, stage the tested contents and verify CI reuses qualifying evidence without duplicate execution while accounting for the whole PR.
 
 Status: Proposed
+
+### PBI-127. Establish separate Foundation 1.x and 2.x simulation repositories
+
+Prepare two partner repositories from the proven Foundation migration baselines, one maintaining the 1.x line and one maintaining the 2.x line. Give each line its own validation and release lifecycle so either partner can continue maintenance and publish a release independently.
+
+Test: Reproduce the 1.1.0 and 2.0.0 baselines from their respective repositories and demonstrate that each repository can validate and publish a simulation release while the other remains at its baseline.
+
+Status: Done
+
+### PBI-128. Exercise selective change transfers between Foundation partners
+
+Transfer selected SQL fixture changes in both directions between the partner repositories using only main on each version line. Fetch the sender's main through a named partner remote, compare the affected area at both revisions, and cherry-pick the selected commits and prerequisites in order onto the receiver's main. Record the source and receiving commits and validate the result against the receiving contract.
+
+Test: Transfer exactly one SQL fix commit from 1.x main to 2.x main, then transfer at least two dependent SQL commits from 2.x main to 1.x main in prerequisite order, leaving an unrelated 2.x commit behind. Verify the fetched revisions, SQL comparison, source-to-receiver commit mapping, absence of the unrelated change on 1.x and passing receiving checks for both transfers without introducing a partner submodule.
+
+Status: Done
+
+### PBI-129. Replay the Foundation migration across partner repositories
+
+Repeat the Foundation migration from PBI-050 using releases produced independently by the partner repositories. Transfer a visible page update through a receiving pull request into main and demonstrate it in the running project APEX application. Verify that Hello and World can move from 1.1.0 to 2.0.0 in separate maintenance windows while preserving greeting history and configuration.
+
+Test: Show the deployed page before and after the transfer, submit a greeting and verify its persisted text in the browser, then demonstrate active consumer reads and writes during each window, mixed-version operation and recovery with history and configuration intact.
+
+Status: Proposed
+
+### PBI-130. Demonstrate the partner repository branch and release workflow
+
+Extend the team guide to show how maintainers develop, selectively transfer and release a change using feature, develop, release and main branches. Link each receiving pull request to the original so a teammate can trace the selected change from its source to the receiving release.
+
+Test: Demonstrate linked source and receiving pull requests for both transfer directions, trace a feature from develop through integration and release to a validated tag on main, and show how develop incorporates the released state for subsequent work.
+
+Status: Proposed
+
+### PBI-131. Validate partner SQL transfers through receiving pull requests
+
+As a receiving maintainer, I want to review selected partner SQL changes in a pull request before they enter main. The review must identify the source commits, their order, the proposed diff and the receiving fixture results.
+
+Test: Demonstrate one SQL fix from 1.x to 2.x and an ordered dependent selection from 2.x to 1.x through receiving pull requests targeting main, verify the unrelated change is excluded, and trace each merge to its passing receiving checks.
+
+Status: Proposed

@@ -1,0 +1,6 @@
+c590048 feat: establish Foundation 2.0.0 SQL simulation baseline
+3b14831 fix: trim greeting name whitespace
+fee54cf feat: add shared greeting length limit prerequisite
+874ab17 feat: add unrelated 2x diagnostic
+83c6bfb feat: enforce shared greeting length limit
+a2df0c8 fix: install greeting limit before dependent formatter

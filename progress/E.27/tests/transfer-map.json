@@ -1,0 +1,22 @@
+{
+  "forward": {
+    "source": "1c12d620f2263e3962493669cd31bd6c1ff5e966",
+    "receiver": "3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5",
+    "count": 1
+  },
+  "reverse": {
+    "sources": [
+      "fee54cf54c91240186d4ca5923de02922ad5246c",
+      "83c6bfbaa1bebf6943be953df62397d5910aa17c",
+      "a2df0c83fd6cee92fa245895c0a7aedb0d9175f6"
+    ],
+    "receivers": [
+      "fbab5633f15a1c0850f0109b958ef4b366f61288",
+      "4bd2f89174e6758690d35548b489e18e6699bb74",
+      "303ab08f0ffe2b8447e635673191507d7befa430"
+    ],
+    "excluded": "874ab1719dfc288a5440eedb8edf1b6d6786f972",
+    "count": 3
+  },
+  "no_partner_submodule": true
+}

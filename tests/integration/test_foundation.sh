@@ -9,3 +9,7 @@ test_bridge_live() (
 test_windows_integration() (
  python3 tests/foundation_windows.py integration
 )
+
+test_partner_transfer_live() (
+ python3 tests/foundation_partners.py integration
+)

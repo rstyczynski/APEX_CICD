@@ -1,0 +1,15 @@
+{
+  "thread": "codex://threads/01a250d5-10e9-7bd0-9d0f-28c7f29b1c5d",
+  "method": "supported local app-server thread/read includeTurns=true; final assistant review only; reasoning and unrelated turns not exported",
+  "reviewer": "Codex assistant; model unknown",
+  "reviewed_sha": "not specified by reviewer",
+  "current_baseline_sha": "ec020c36a65a0a882b61faf73d2ff8c1ef89706c",
+  "scope": "E.27 uncommitted handover guide/manual/walkthrough/deck; supplied review concerns novice Git audience",
+  "snapshot_hashes": {
+    "foundation-partner-transfer-guide.md": "0df3ceb28a977bb8f186189a60cb509d844a3eb01a01e0b6f7fd56059a39b115",
+    "sprint_E.27_increment_demo.pptx": "1f021897d992ab6baf5691ebb825716eb963f439815d03637d3cdd6a515fd2d4",
+    "sprint_E.27_handover.md": "426cc7736e171ab547ee408cd6ef8b5879f447f3c765bddf34a22d07b3d6a743",
+    "user_manual.md": "877e49dc566d706ff6de05b5508fecbb19dad9d81915992b54065ceace437164",
+    "sprint_E.27_increment_demo.md": "9de80825657c639cabe7e12f65ea8ae8b9e059e0feb1b7ceb324ced517ae6afa"
+  }
+}

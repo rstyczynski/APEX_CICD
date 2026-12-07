@@ -1,0 +1,94 @@
+{
+  "conclusion": "success",
+  "databaseId": 47844246714,
+  "headSha": "303ab08f0ffe2b8447e635673191507d7befa430",
+  "jobs": [
+    {
+      "completedAt": "2026-12-07T14:40:28Z",
+      "conclusion": "success",
+      "databaseId": 146715658710,
+      "name": "validate",
+      "startedAt": "2026-12-07T14:38:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T14:38:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T14:38:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:22Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "startedAt": "2026-12-07T14:38:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 3,
+          "startedAt": "2026-12-07T14:40:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:23Z",
+          "conclusion": "success",
+          "name": "Check source whitespace",
+          "number": 4,
+          "startedAt": "2026-12-07T14:40:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:24Z",
+          "conclusion": "success",
+          "name": "Run actual Oracle fixture assertions",
+          "number": 5,
+          "startedAt": "2026-12-07T14:40:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:24Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 9,
+          "startedAt": "2026-12-07T14:40:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:25Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 10,
+          "startedAt": "2026-12-07T14:40:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:40:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-12-07T14:40:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47844246714/job/146715658710"
+    },
+    {
+      "completedAt": "2026-12-07T14:40:28Z",
+      "conclusion": "skipped",
+      "databaseId": 146717256429,
+      "name": "release",
+      "startedAt": "2026-12-07T14:40:29Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47844246714/job/146717256429"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47844246714"
+}

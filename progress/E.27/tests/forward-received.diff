@@ -1,0 +1,11 @@
+diff --git a/sql/format_message.sql b/sql/format_message.sql
+index 98e5e7b..80a67fa 100644
+--- a/sql/format_message.sql
++++ b/sql/format_message.sql
+@@ -1,5 +1,5 @@
+ create or replace function format_message(p_name varchar2) return varchar2 is
+ begin
+-return 'Hello '||p_name;
++return 'Hello '||trim(p_name);
+ end;
+ /

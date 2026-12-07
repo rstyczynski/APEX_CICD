@@ -1,0 +1,135 @@
+{
+  "conclusion": "success",
+  "databaseId": 47843171943,
+  "headSha": "f9ee14a6fb2988832142378f15c9da94e137d0cf",
+  "jobs": [
+    {
+      "completedAt": "2026-12-07T14:34:08Z",
+      "conclusion": "success",
+      "databaseId": 146711907574,
+      "name": "validate",
+      "startedAt": "2026-12-07T14:32:49Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T14:32:51Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T14:32:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:02Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "startedAt": "2026-12-07T14:32:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:03Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 3,
+          "startedAt": "2026-12-07T14:34:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:03Z",
+          "conclusion": "success",
+          "name": "Check source whitespace",
+          "number": 4,
+          "startedAt": "2026-12-07T14:34:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:03Z",
+          "conclusion": "success",
+          "name": "Run actual Oracle fixture assertions",
+          "number": 5,
+          "startedAt": "2026-12-07T14:34:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 9,
+          "startedAt": "2026-12-07T14:34:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:04Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 10,
+          "startedAt": "2026-12-07T14:34:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-12-07T14:34:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47843171943/job/146711907574"
+    },
+    {
+      "completedAt": "2026-12-07T14:34:18Z",
+      "conclusion": "success",
+      "databaseId": 146712851556,
+      "name": "release",
+      "startedAt": "2026-12-07T14:34:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-07T14:34:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-07T14:34:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-07T14:34:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:16Z",
+          "conclusion": "success",
+          "name": "Package exact checked source and publish simulation",
+          "number": 3,
+          "startedAt": "2026-12-07T14:34:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 6,
+          "startedAt": "2026-12-07T14:34:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-07T14:34:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-12-07T14:34:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47843171943/job/146712851556"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/actions/runs/47843171943"
+}

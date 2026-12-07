@@ -1,0 +1,37 @@
+{
+  "review_thread": "codex://threads/01a250d5-10e9-7bd0-9d0f-28c7f29b1c5d",
+  "original_review_text_preserved": true,
+  "mapped_findings": [
+    "R1-M1",
+    "R1-M2",
+    "R1-M3",
+    "R1-M4"
+  ],
+  "corrections": "applied in working tree; not committed",
+  "standalone_Git_lesson": "seven Bash groups pass from non-repository directory",
+  "prepared_Oracle_block": "passes against four published archives",
+  "visible_checkpoints": [
+    "forward count 1",
+    "reverse count 3",
+    "PASS: diagnostics.sql was left behind"
+  ],
+  "runtime_source_hashes_unchanged": true,
+  "functional_gates": "original ordered A2/A3/B2/B3 remain applicable; no full regression rerun claimed",
+  "sprint_sequence": "E.28 receiving PRs; E.29 APEX; E.30 branch workflow",
+  "presentation_slides": 12,
+  "presentation_sha256": "c532a5ed5ab01a01aa48aebf495a3a8118d6ff276d7b2bfec6ea88dd84d9fbe4",
+  "all_revised_slides_individually_inspected": true,
+  "presentation_package_layout_import": "pass",
+  "native_PowerPoint": "not performed",
+  "first_time_teammate_usability": "not performed",
+  "independent_expert_recheck": "Continuation reviewer reports independent local Git replay from archived histories; private authentication and Oracle excluded. Final guard correction has engineering checks only.",
+  "handover_acceptance": "Product Owner explicitly accepted E.27 handover and user manual and requested closure on 2026-12-07",
+  "evidence": [
+    "review-1-novice-rehearsal-final.log",
+    "review-1-oracle-rehearsal.log",
+    "presentation-finalization.json",
+    "final-verification.json"
+  ],
+  "continuation_guard_checks": "review-1-feedback-guard-checks.json",
+  "current_Oracle_block": "explicitly guarded; wrong-directory cases refuse without errexit and real prepared-project Oracle pass recorded"
+}

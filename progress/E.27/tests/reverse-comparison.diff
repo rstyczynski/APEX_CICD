@@ -1,0 +1,61 @@
+diff --git a/sql/api.sql b/sql/api.sql
+index 3f9d328..9cd08be 100644
+--- a/sql/api.sql
++++ b/sql/api.sql
+@@ -1,8 +1,11 @@
+ create or replace package foundation as
+-procedure legacy_write(i number,msg varchar2);
++procedure template_write(i number,t varchar2,names sys.odcivarchar2list);
+ end;
+ /
+ create or replace package body foundation as
+-procedure legacy_write(i number,msg varchar2) is begin save_message(i,msg,'literal',msg); end;
++procedure template_write(i number,t varchar2,names sys.odcivarchar2list) is begin
++if t is null or t<>'greeting' or names.count<>1 or names(1) is null then raise_application_error(-20103,'template and one name required'); end if;
++save_message(i,format_message(names(1)),t,names(1));
++end;
+ end;
+ /
+diff --git a/sql/diagnostics.sql b/sql/diagnostics.sql
+new file mode 100644
+index 0000000..96edf09
+--- /dev/null
++++ b/sql/diagnostics.sql
+@@ -0,0 +1,5 @@
++create or replace function line_diagnostic return varchar2 is
++begin
++return '2x-only diagnostic';
++end;
++/
+diff --git a/sql/format_message.sql b/sql/format_message.sql
+index 80a67fa..a28c5ca 100644
+--- a/sql/format_message.sql
++++ b/sql/format_message.sql
+@@ -1,5 +1,6 @@
+ create or replace function format_message(p_name varchar2) return varchar2 is
+ begin
++if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
+ return 'Hello '||trim(p_name);
+ end;
+ /
+diff --git a/sql/greeting_limit.sql b/sql/greeting_limit.sql
+new file mode 100644
+index 0000000..49e60ad
+--- /dev/null
++++ b/sql/greeting_limit.sql
+@@ -0,0 +1,5 @@
++create or replace function greeting_limit return number is
++begin
++return 80;
++end;
++/
+diff --git a/sql/install.sql b/sql/install.sql
+index 90a1fd2..35ff7b7 100644
+--- a/sql/install.sql
++++ b/sql/install.sql
+@@ -1,4 +1,5 @@
+ @@tables.sql
++@@greeting_limit.sql
+ @@format_message.sql
+ @@save_message.sql
+ @@api.sql

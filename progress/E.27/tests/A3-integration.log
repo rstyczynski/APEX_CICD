@@ -1,0 +1,242 @@
+RUN integration:test_foundation.sh:test_partner_transfer_live
+
+Session altered.
+
+
+User created.
+
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Function created.
+
+
+Procedure created.
+
+
+Package created.
+
+
+Package body created.
+
+COMMON_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+LINE_1_PASS
+
+PL/SQL procedure successfully completed.
+
+E27_COMPLETE
+
+
+Session altered.
+
+
+User created.
+
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Function created.
+
+
+Function created.
+
+
+Procedure created.
+
+
+Package created.
+
+
+Package body created.
+
+COMMON_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+LINE_1_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+E27_COMPLETE
+
+
+Session altered.
+
+
+User created.
+
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Function created.
+
+
+Procedure created.
+
+
+Package created.
+
+
+Package body created.
+
+COMMON_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+LINE_2_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+E27_COMPLETE
+
+
+Session altered.
+
+
+User created.
+
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Function created.
+
+
+Procedure created.
+
+
+Package created.
+
+
+Package body created.
+
+COMMON_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+LINE_2_PASS
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+E27_COMPLETE
+
+PASS published asset hashes, source identity and fresh Oracle fixture contracts
+PASS test_partner_transfer_live
+Tests: 1; failed: 0

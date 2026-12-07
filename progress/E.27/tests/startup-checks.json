@@ -1,0 +1,19 @@
+{
+  "sprint": "E.27",
+  "status": "Progress",
+  "mode": "managed",
+  "board": "under_design",
+  "assigned_items": [
+    127,
+    128,
+    129
+  ],
+  "sequence": "pass",
+  "sole_active_sprint": true,
+  "backlog_sha256_preserved_at_startup": "1c1deb0d246db6af89f042ebe261560d1aae3e8a7752aebfe1e9fc0ed7dd2672",
+  "relative_file_links_checked": 23,
+  "whitespace": "pass",
+  "runtime_gates": "not run; no implementation",
+  "remote_mutations": "none",
+  "approval": "design and external actions pending"
+}

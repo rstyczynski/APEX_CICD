@@ -684,3 +684,61 @@ Backlog Items:
 Closed on 2026-12-03 by explicit Product Owner decision: PBI-104 is completed with the answer that the request is not supported by Oracle. The [closure record](progress/E.26/sprint_E.26_closure.md) and [accepted handover](progress/E.26/sprint_E.26_handover.md) own the current disposition. The paragraphs above retain the original investigation criterion. The later decision accepts the unsupported outcome without claiming successful delivery or a newly found explicit Oracle impossibility passage.
 
 Originally Test was integration and Regression was smoke, unit, integration. Their functional success remains unqualified in the [native record](progress/E.26/sprint_E.26_tests.md). Current none/none fields apply to the accepted non-code decision outcome, validated through evidence, documentation, archive/gallery and presentation review under local P1. No failing native gate is relabeled pass, no production readiness is inferred and no subsequent sprint is activated.
+
+## Sprint E.27 - Produce the Foundation partner transfer guide
+
+Status: Done
+Mode: managed
+Test: unit, integration
+Regression: unit, integration
+Regression scope: foundation_partner
+
+Produce a team guide showing how to transfer selected SQL fixture changes directly between the main branches of the Foundation 1.x and 2.x simulation repositories. Reproduce each fixture baseline and validate independent releases. First transfer exactly one SQL fix commit from 1.x main to 2.x main. Then transfer at least two dependent SQL commits from 2.x main to 1.x main in prerequisite order, leaving an unrelated 2.x commit behind. Show the commit selection and passing receiving fixture checks for each case.
+
+Backlog Items:
+
+* PBI-127. Establish separate Foundation 1.x and 2.x simulation repositories
+* PBI-128. Exercise selective change transfers between Foundation partners
+
+Closed on 2026-12-07 after explicit Product Owner acceptance of the E.27 handover and user manual. The [closure record](progress/E.27/sprint_E.27_closure.md) records accepted scope, passing evidence and the remaining laboratory boundaries.
+
+## Sprint E.28 - Review partner SQL transfers through receiving pull requests
+
+Status: Planned
+Mode: managed
+Test: unit, integration
+Regression: unit, integration
+
+Extend the E.27 guide with a receiving pull request for each SQL transfer. Start a short-lived branch from the receiver’s main, fetch the partner’s main and cherry-pick the selected commits onto that branch. Open a PR targeting the receiver’s main and identify the source SHAs and their corresponding changes. Demonstrate exactly one fix commit forward and multiple dependent commits in order back, leaving the unrelated change behind. Show the PR diff, receiving fixture checks and resulting merge on main.
+
+Backlog Items:
+
+* PBI-131. Validate partner SQL transfers through receiving pull requests
+
+## Sprint E.29 - Transfer an APEX page update and demonstrate the running app
+
+Status: Planned
+Mode: managed
+Test: unit, integration
+Regression: unit, integration
+
+Extend the E.28 guide using the project’s actual [Hello/World APEX application](apex/f810001/install.sql). Transfer a visible Home page change from 2.x through a receiving PR into 1.x main, deploy the receiving release and demonstrate the page before and after the update. Submit a greeting with the updated control and refresh Greeting history to verify its exact text.
+
+Replay the [E.14 migration](progress/E.14/sprint_E.14_increment_demo.md) with the independently produced releases. Demonstrate separate Hello and World maintenance windows, unaffected consumer reads and writes, mixed-version operation and interrupted-migration recovery. Present the running app, installed component versions, preserved configuration and original history, and verify that each successful new greeting appears exactly once.
+
+Backlog Items:
+
+* PBI-129. Replay the Foundation migration across partner repositories
+
+## Sprint E.30 - Introduce branches for partner transfers and releases
+
+Status: Planned
+Mode: managed
+Test: unit, integration
+Regression: unit, integration
+
+Extend the E.29 guide with the branch workflow in each version repository. Start a feature branch from develop, integrate through a validated pull request, promote the tested revision via release to a tag on main, and bring develop forward. Show the original and linked receiving pull requests for transfers in both directions and trace the running application to the released revision.
+
+Backlog Items:
+
+* PBI-130. Demonstrate the partner repository branch and release workflow
