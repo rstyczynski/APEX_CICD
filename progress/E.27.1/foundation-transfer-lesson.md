@@ -6,7 +6,13 @@ Use the mode selector to read the same step in CLI or VS Code. For a first run, 
 
 ## Start with the problem
 
-The 1.x team has fixed a greeting that contains extra spaces. Given the name ` World `, the old SQL returns `Hello  World `; the fix returns `Hello World`. We want that one fix in 2.x without copying every other change from 1.x.
+A user enters `World` with a space on each side. The old formatter adds `Hello` and a separator space, then appends the name exactly as entered. Each `␠` below represents one space.
+
+- Input name: `␠World␠`
+- Old greeting: `Hello␠␠World␠`
+- Fixed greeting: `Hello␠World`
+
+The 1.x fix calls `trim(p_name)` before appending the name. A clean input of `World` gives the same greeting in both versions. Your task is to transfer just this fix to 2.x.
 
 Next we work in the other direction. The 2.x team adds a length limit, makes the formatter use that limit, and installs the pieces in the right order. Those three changes belong together. Its separate diagnostics change serves another purpose and stays on 2.x.
 
