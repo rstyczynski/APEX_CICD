@@ -84,3 +84,7 @@ progress/E.26/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 
 # E.27 retains verbatim Oracle, Git diffs and isolated regression evidence.
 progress/E.27/tests/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# E.27.1 preserves actual exported message/tool whitespace.
+# Executable helpers and maintained sprint prose retain strict checks.
+progress/E.27.1/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

@@ -1,0 +1,32 @@
+diff --git a/sql/format_message.sql b/sql/format_message.sql
+index 80a67fa..a28c5ca 100644
+--- a/sql/format_message.sql
++++ b/sql/format_message.sql
+@@ -1,5 +1,6 @@
+ create or replace function format_message(p_name varchar2) return varchar2 is
+ begin
++if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
+ return 'Hello '||trim(p_name);
+ end;
+ /
+diff --git a/sql/greeting_limit.sql b/sql/greeting_limit.sql
+new file mode 100644
+index 0000000..49e60ad
+--- /dev/null
++++ b/sql/greeting_limit.sql
+@@ -0,0 +1,5 @@
++create or replace function greeting_limit return number is
++begin
++return 80;
++end;
++/
+diff --git a/sql/install.sql b/sql/install.sql
+index 90a1fd2..35ff7b7 100644
+--- a/sql/install.sql
++++ b/sql/install.sql
+@@ -1,4 +1,5 @@
+ @@tables.sql
++@@greeting_limit.sql
+ @@format_message.sql
+ @@save_message.sql
+ @@api.sql

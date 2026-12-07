@@ -1060,3 +1060,11 @@ As a receiving maintainer, I want to review selected partner SQL changes in a pu
 Test: Demonstrate one SQL fix from 1.x to 2.x and an ordered dependent selection from 2.x to 1.x through receiving pull requests targeting main, verify the unrelated change is excluded, and trace each merge to its passing receiving checks.
 
 Status: Proposed
+
+### PBI-132. Replay E.27 graphically in VS Code with an illustrated walkthrough
+
+Provide a graphical walkthrough of the E.27 Foundation partner transfers in Microsoft Visual Studio Code so teammates can create and selectively transfer changes without relying on terminal instructions. Cover both directions, including actual source edits, commits, readable tags, partner remotes, fetching, comparisons and ordered cherry-picks while excluding the unrelated diagnostics change. Perform the walkthrough in the real application and capture screenshots of its meaningful actions and intermediate results, as in the APEX walkthroughs, documenting required extensions and any unavoidable terminal steps. Use only synthetic training data in an isolated VS Code window, capture that window alone after checking visible content, and keep sensitive information out of screenshots, chat/tool output and retained artifacts.
+
+Test: Follow the illustrated walkthrough in fresh training clones, demonstrate one fix transferred from 1.x to 2.x and three dependent changes transferred back with diagnostics excluded, verify source attribution and before/after comparisons, and confirm screenshots show the actual VS Code execution, match the written steps, contain only the intended application window and disclose no sensitive information in images, chat/tool output or retained artifacts.
+
+Status: Proposed

@@ -1,0 +1,39 @@
+{
+  "observedAt": "2026-12-07T19:27:26.363509+00:00",
+  "kind": "read-only Git verification after actual graphical replay",
+  "oneHead": "7f074e09b1dfb0489c1d447874136599d1805ac4",
+  "twoHead": "481e36350dc1866ba14176dd8951c87a6b3e9c3a",
+  "forwardSource": "f3f02446741b7b97e871f4ee381aef5ddc29744c",
+  "forwardReceiver": "736f47fc21af894efb274c1e3ae0acf5158d1ac9",
+  "forwardCount": 1,
+  "reverseCount": 3,
+  "reverseMapping": [
+    {
+      "tag": "e27-define-limit",
+      "source": "09d46586d57d1bcf145fba60e8f16204516cb9c9",
+      "receiver": "39964babc6fd66362392fff006fe645a2e40fd5d",
+      "message": "Define greeting name limit\n\n(cherry picked from commit 09d46586d57d1bcf145fba60e8f16204516cb9c9)"
+    },
+    {
+      "tag": "e27-use-limit",
+      "source": "f5e1a118d36735230f21e37908ebfc4d3ad92dfd",
+      "receiver": "5c5720f3b5a244e8fb0aa31e687e0c30a3c2bdbf",
+      "message": "Use greeting name limit\n\n(cherry picked from commit f5e1a118d36735230f21e37908ebfc4d3ad92dfd)"
+    },
+    {
+      "tag": "e27-install-limit",
+      "source": "481e36350dc1866ba14176dd8951c87a6b3e9c3a",
+      "receiver": "7f074e09b1dfb0489c1d447874136599d1805ac4",
+      "message": "Install limit before formatter\n\n(cherry picked from commit 481e36350dc1866ba14176dd8951c87a6b3e9c3a)"
+    }
+  ],
+  "selectedFileBytesMatch": {
+    "greeting_limit.sql": true,
+    "format_message.sql": true,
+    "install.sql": true
+  },
+  "diagnosticsOnlyInSource": true,
+  "distinctBaselineApisPreserved": true,
+  "bothWorkingTreesClean": true,
+  "limits": "No new automated test/regression gate and no Oracle execution. These are native Git file/history observations."
+}

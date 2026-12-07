@@ -1,0 +1,5 @@
+# E.27.1 accessible conversation archive
+
+The [reader](../read_history_api.py) uses native Codex app-server stdio thread/read with includeTurns=true. The [renderer](../archive_chat.py) supplements it with current-thread persisted records for exact tool arguments/results and user-supplied project instructions. The first sandbox attempt failed; the authorized unsandboxed retry succeeded. [Snapshot index](index.md) records exact coverage, timestamp, thread and limitations.
+
+Actual User/Assistant text appears chronologically in paired Markdown/HTML views. Tool calls and results have separate linked timelines. Internal reasoning, system/developer instructions and duplicate state/accounting records are excluded. Credential-shaped tokens, personal email addresses and unrelated application/folder metadata are explicitly redacted. Unreviewed media is omitted rather than copied blindly. Upstream truncation remains identified and missing turns are never reconstructed. The archive is not claimed complete, and buffered/later messages need another snapshot.

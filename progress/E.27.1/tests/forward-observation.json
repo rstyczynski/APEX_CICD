@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-12-07T19:08:51.043538+00:00",
+  "kind": "read-only Git observation after UI interruption",
+  "one": {
+    "baseline": "f9ee14a6fb2988832142378f15c9da94e137d0cf",
+    "head": "f3f02446741b7b97e871f4ee381aef5ddc29744c",
+    "tag": "f3f02446741b7b97e871f4ee381aef5ddc29744c",
+    "status": ""
+  },
+  "two": {
+    "baseline": "c590048f59519821a6e6a8ab02b3b39677b60840",
+    "head": "736f47fc21af894efb274c1e3ae0acf5158d1ac9",
+    "forwardCount": "1",
+    "forwardMessage": "Fix greeting whitespace\n\n(cherry picked from commit f3f02446741b7b97e871f4ee381aef5ddc29744c)",
+    "status": "A  sql/greeting_limit.sql"
+  },
+  "limits": "No Oracle execution, test gate or reverse success established."
+}

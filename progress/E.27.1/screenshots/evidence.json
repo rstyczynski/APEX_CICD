@@ -1,0 +1,380 @@
+[
+  {
+    "id": "shot-01",
+    "file": "01-fresh-1x-clone.png",
+    "group": "Starting state",
+    "title": "Fresh 1.x clone",
+    "outcome": "VS Code opened the freshly cloned synthetic 1.x repository. This initial main followed published history; release selection and local-main recreation follow.",
+    "requirements": "R1",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-02",
+    "file": "02-select-1x-baseline-tag.png",
+    "group": "Starting state",
+    "title": "Select the historical 1.x release",
+    "outcome": "The checkout picker selects v1.1.0 at f9ee14a. The local main pointer is subsequently recreated at that tag.",
+    "requirements": "R1",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-03",
+    "file": "03-original-formatter-on-main.png",
+    "group": "Forward edit",
+    "title": "Original formatter",
+    "outcome": "The real SQL formatter is open on training main before the whitespace change.",
+    "requirements": "R1 R2",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-04",
+    "file": "04-whitespace-fix-diff.png",
+    "group": "Forward edit",
+    "title": "Review the whitespace change",
+    "outcome": "Source Control shows the edit from p_name to trim(p_name) before staging.",
+    "requirements": "R2 R3",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-05",
+    "file": "05-source-fix-committed.png",
+    "group": "Forward edit",
+    "title": "Source commit recorded",
+    "outcome": "The graphical commit action completed. This early capture precedes the synthetic mailmap display refinement.",
+    "requirements": "R2",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-06",
+    "file": "06-git-graph-marketplace.png",
+    "group": "Tool preparation",
+    "title": "Git Graph marketplace",
+    "outcome": "The exact marketplace result is mhutchie.git-graph version 1.30.0.",
+    "requirements": "R6",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-07",
+    "file": "07-tagged-source-history.png",
+    "group": "Forward edit",
+    "title": "Tagged source history",
+    "outcome": "The source history shows training main and e27-whitespace-fix on the new fix. Historical imported commit author labels precede the mailmap display refinement.",
+    "requirements": "R2",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-08",
+    "file": "08-select-2x-baseline-tag.png",
+    "group": "Receiving baseline",
+    "title": "Select the historical 2.x release",
+    "outcome": "The checkout picker selects v2.0.0 at c590048. The new local main starts there.",
+    "requirements": "R1",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-09",
+    "file": "09-add-forward-partner-remote.png",
+    "group": "Forward fetch",
+    "title": "Add the local partner remote",
+    "outcome": "The remote form points to the fresh 1.x training clone. Fetch Immediately is selected.",
+    "requirements": "R2",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-10",
+    "file": "10-forward-partner-fetched-main-unchanged.png",
+    "group": "Forward fetch",
+    "title": "Fetched partner, unchanged receiving main",
+    "outcome": "Git Graph displays partner/main and the source tag while receiver main remains at v2.0.0. User Details shows only the synthetic training identity.",
+    "requirements": "R2 R3",
+    "evidence": "../tests/forward-observation.log"
+  },
+  {
+    "id": "shot-11",
+    "file": "11-forward-before-source-target-comparison.png",
+    "group": "Forward transfer",
+    "title": "Compare before transfer",
+    "outcome": "The real diff compares receiving c590048f on the left with source f3f02446 on the right. Only the formatter change is the selected fix.",
+    "requirements": "R3",
+    "evidence": "../tests/forward-observation.log"
+  },
+  {
+    "id": "shot-12",
+    "file": "12-forward-cherry-pick-record-origin.png",
+    "group": "Forward transfer",
+    "title": "Record Origin before applying",
+    "outcome": "The cherry-pick confirmation selects f3f02446, Record Origin checked and No Commit unchecked.",
+    "requirements": "R3",
+    "evidence": "../tests/forward-observation.log"
+  },
+  {
+    "id": "shot-13",
+    "file": "13-forward-receiver-origin-attribution.png",
+    "group": "Forward transfer",
+    "title": "Receiving commit records the source",
+    "outcome": "The new receiver 736f47fc has baseline parent c590048f and an origin trailer naming f3f02446.",
+    "requirements": "R3",
+    "evidence": "../tests/forward-observation.log"
+  },
+  {
+    "id": "shot-14",
+    "file": "14-forward-after-comparison-formatter-absent.png",
+    "group": "Forward transfer",
+    "title": "Compare after transfer",
+    "outcome": "The source-to-receiver comparison omits format_message.sql because those bytes now match. Other line-specific files still differ.",
+    "requirements": "R3",
+    "evidence": "../tests/forward-observation.log"
+  },
+  {
+    "id": "shot-15",
+    "file": "15-reverse-prerequisite-sql-edit.png",
+    "group": "Reverse construction",
+    "title": "Create the limit prerequisite",
+    "outcome": "The real greeting_limit.sql contains the function returning 80. The file was saved and staged before the temporary UI interruption; capture 16 records its later completed commit.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-16",
+    "file": "16-prerequisite-committed.png",
+    "group": "Reverse construction",
+    "title": "Prerequisite commit recorded",
+    "outcome": "The saved greeting_limit.sql was committed as Define greeting name limit and tagged e27-define-limit.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-17",
+    "file": "17-unrelated-diagnostics-sql.png",
+    "group": "Recovery observations",
+    "title": "Unsuccessful diagnostics creation attempt",
+    "outcome": "An intended New File action instead left the folder Rename input active. The native warning says leading or trailing whitespace was detected in the file or folder name. This unsuccessful attempt is retained as recovery context; captures 18\u201320 show detection, restoration and the actual diagnostics file.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-18",
+    "file": "18-detected-training-folder-rename.png",
+    "group": "Recovery observations",
+    "title": "Detect a misfocused folder rename",
+    "outcome": "Source Control shows SQL files as moved/deleted after a mistaken Explorer rename. No such change was committed.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-19",
+    "file": "19-training-folder-restored.png",
+    "group": "Recovery observations",
+    "title": "Restore the SQL folder",
+    "outcome": "Explorer again shows sql and the original source files after the native Rename recovery.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-20",
+    "file": "20-unrelated-diagnostics-saved.png",
+    "group": "Reverse construction",
+    "title": "Save the independent diagnostics function",
+    "outcome": "The actual sql/diagnostics.sql contains the source-only 2.x diagnostic. It is committed separately between prerequisite and use.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-21",
+    "file": "21-dependent-formatter-diff.png",
+    "group": "Reverse construction",
+    "title": "Review the formatter dependency",
+    "outcome": "Source Control shows the length check using greeting_limit while retaining trim(p_name).",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-22",
+    "file": "22-installer-ordering-diff.png",
+    "group": "Reverse construction",
+    "title": "Review installer dependency order",
+    "outcome": "The installer diff inserts @@greeting_limit.sql before @@format_message.sql.",
+    "requirements": "R2 R4",
+    "evidence": "../sprint_E.27.1_implementation.md"
+  },
+  {
+    "id": "shot-23",
+    "file": "23-reverse-four-source-tags.png",
+    "group": "Reverse construction",
+    "title": "Inspect all four tagged source commits",
+    "outcome": "Git Graph shows the exact four source commits and tags, including diagnostics between the selected dependent changes.",
+    "requirements": "R2 R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-24",
+    "file": "24-reverse-receiver-start-clean.png",
+    "group": "Reverse receiving baseline",
+    "title": "Revisit clean receiving 1.x main",
+    "outcome": "The later real capture shows 1.x main still at its whitespace fix, with synthetic author display. This is a later repeat of source-history inspection.",
+    "requirements": "R1 R4 R5",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-25",
+    "file": "25-add-reverse-partner-remote.png",
+    "group": "Reverse fetch",
+    "title": "Add local 2.x as partner",
+    "outcome": "Repository Settings specifies the other fresh clone as partner, with immediate fetch enabled.",
+    "requirements": "R2 R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-26",
+    "file": "26-reverse-fetched-before-main-change.png",
+    "group": "Reverse fetch",
+    "title": "Fetched reverse history before main changes",
+    "outcome": "The four source tags are available while receiving main remains at the whitespace fix.",
+    "requirements": "R2 R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-27",
+    "file": "27-reverse-before-selected-and-excluded-files.png",
+    "group": "Reverse comparison attempts",
+    "title": "Comparison partly obscured by settings",
+    "outcome": "The correct source/receiver revisions are selected, but the settings overlay obscures file names. Capture 29 supersedes this view for readability.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-28",
+    "file": "28-reverse-before-formatter-diff.png",
+    "group": "Reverse comparison attempts",
+    "title": "Unsuccessful diff opening while overlay remained",
+    "outcome": "This capture still shows the graph behind settings. It is not evidence that the formatter diff was opened; capture 30 records that action.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-29",
+    "file": "29-reverse-before-unobstructed-comparison.png",
+    "group": "Reverse before comparison",
+    "title": "Inspect all reverse file differences",
+    "outcome": "The unobstructed comparison lists diagnostics, the three selected SQL files and line-specific API/contract differences before transfer.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-30",
+    "file": "30-reverse-before-formatter-visible-diff.png",
+    "group": "Reverse before comparison",
+    "title": "Inspect formatter before transfer",
+    "outcome": "The real before-transfer SQL diff shows that receiving 1.x lacks the length check already present in sending 2.x.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-31",
+    "file": "31-reverse-before-installer-visible-diff.png",
+    "group": "Reverse before comparison",
+    "title": "Inspect installer before transfer",
+    "outcome": "The real installer diff shows greeting_limit.sql must precede the formatter.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-32",
+    "file": "32-inspect-excluded-diagnostics-source.png",
+    "group": "Reverse before comparison",
+    "title": "Inspect the excluded diagnostic",
+    "outcome": "The source commit adds the independent line_diagnostic function. This is the change left on 2.x.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-33",
+    "file": "33-reverse-pick-1-define-limit.png",
+    "group": "Ordered reverse reception",
+    "title": "Select prerequisite first",
+    "outcome": "Cherry-pick confirms source 09d46586 with Record Origin enabled.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-34",
+    "file": "34-reverse-pick-2-use-limit.png",
+    "group": "Ordered reverse reception",
+    "title": "Select dependent formatter second",
+    "outcome": "Cherry-pick confirms source f5e1a118 with Record Origin enabled, after the prerequisite.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-35",
+    "file": "35-reverse-pick-3-installer-order.png",
+    "group": "Ordered reverse reception",
+    "title": "Select installer ordering third",
+    "outcome": "Cherry-pick confirms source 481e3635 with Record Origin enabled. The diagnostics source is never selected.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-36",
+    "file": "36-reverse-three-selected-commits-applied.png",
+    "group": "Ordered reverse reception",
+    "title": "Receive all three selected changes",
+    "outcome": "Receiving main advances through the three selected native Git commits. The unrelated source diagnostics commit remains on the source line.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-37",
+    "file": "37-received-installer-origin.png",
+    "group": "Receiving source attribution",
+    "title": "Inspect received installer origin",
+    "outcome": "Receiving 7f074e09 records source 481e3635 and parent 5c5720f3.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-38",
+    "file": "38-received-formatter-origin.png",
+    "group": "Receiving source attribution",
+    "title": "Inspect received formatter origin",
+    "outcome": "Receiving 5c5720f3 records source f5e1a118 and parent 39964bab.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-39",
+    "file": "39-received-prerequisite-origin.png",
+    "group": "Receiving source attribution",
+    "title": "Inspect received prerequisite origin",
+    "outcome": "Receiving 39964bab records source 09d46586 and has the original receiving whitespace fix as parent.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-40",
+    "file": "40-reverse-final-source-receiver-comparison.png",
+    "group": "Final comparison",
+    "title": "Compare final source and receiver",
+    "outcome": "The complete source/receiver comparison shows no difference in greeting_limit.sql, format_message.sql or install.sql. Diagnostics remains different, along with line-specific API/contracts.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-41",
+    "file": "41-diagnostics-excluded-from-receiver.png",
+    "group": "Final comparison",
+    "title": "Show diagnostics exists only in source",
+    "outcome": "The real file comparison shows diagnostics.sql on sending 2.x and absent on receiving 1.x.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  },
+  {
+    "id": "shot-42",
+    "file": "42-final-receiver-formatter-and-file-tree.png",
+    "group": "Final comparison",
+    "title": "Inspect final receiving file tree",
+    "outcome": "Explorer lists the received prerequisite, formatter and installer under sql, with no diagnostics.sql.",
+    "requirements": "R4",
+    "evidence": "../tests/final-git-observation.log"
+  }
+]

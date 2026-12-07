@@ -1,0 +1,24 @@
+Read-only native Git verification after graphical replay
+Forward: one commit above 2.x v2.0.0
+Reverse: three commits above 1.x e27-whitespace-fix
+
+e27-define-limit: 09d46586d57d1bcf145fba60e8f16204516cb9c9 -> 39964babc6fd66362392fff006fe645a2e40fd5d
+Define greeting name limit
+
+(cherry picked from commit 09d46586d57d1bcf145fba60e8f16204516cb9c9)
+
+e27-use-limit: f5e1a118d36735230f21e37908ebfc4d3ad92dfd -> 5c5720f3b5a244e8fb0aa31e687e0c30a3c2bdbf
+Use greeting name limit
+
+(cherry picked from commit f5e1a118d36735230f21e37908ebfc4d3ad92dfd)
+
+e27-install-limit: 481e36350dc1866ba14176dd8951c87a6b3e9c3a -> 7f074e09b1dfb0489c1d447874136599d1805ac4
+Install limit before formatter
+
+(cherry picked from commit 481e36350dc1866ba14176dd8951c87a6b3e9c3a)
+
+Matching selected SQL: greeting_limit.sql, format_message.sql, install.sql
+diagnostics.sql exists only in sending 2.x
+Both APIs match their own original baseline and differ from one another
+Both local main working trees clean
+No Oracle or automated test/regression gate executed

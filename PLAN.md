@@ -702,6 +702,19 @@ Backlog Items:
 
 Closed on 2026-12-07 after explicit Product Owner acceptance of the E.27 handover and user manual. The [closure record](progress/E.27/sprint_E.27_closure.md) records accepted scope, passing evidence and the remaining laboratory boundaries.
 
+## Sprint E.27.1 - Replicate the E.27 walkthrough in VS Code
+
+Status: Progress
+Mode: YOLO
+Test: none
+Regression: none
+
+By explicit Product Owner direction, reproduce the maintained E.27 user manual as a companion graphical walkthrough with the same story, SQL content, sequence, commit/tag selections and outcomes in both transfer directions, using VS Code's graphical interface instead of CLI operations and real window-only screenshots containing synthetic training data only. The two documents must give developers equivalent workflow experiences; reuse E.27's accepted analysis and design without new analysis or design phases, and run no test or regression gates for this documentation replica as explicitly requested on 2026-12-07.
+
+Backlog Items:
+
+* PBI-132. Replay E.27 graphically in VS Code with an illustrated walkthrough
+
 ## Sprint E.28 - Review partner SQL transfers through receiving pull requests
 
 Status: Planned
