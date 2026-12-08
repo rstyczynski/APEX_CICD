@@ -382,3 +382,11 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 [deck-visual-review-v6.json](deck-visual-review-v6.json)
 
 [final-authenticated-privacy-check.json](final-authenticated-privacy-check.json)
+
+[native-ui-final39-review.json](native-ui-final39-review.json)
+
+[pages-final39-http.json](pages-final39-http.json)
+
+[final-closure-checks.json](final-closure-checks.json)
+
+[closure-staging-audit.json](closure-staging-audit.json)

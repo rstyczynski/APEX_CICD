@@ -1043,7 +1043,7 @@ Repeat the Foundation migration from PBI-050 using releases produced independent
 
 Test: Show the deployed page before and after the transfer, submit a greeting and verify its persisted text in the browser, then demonstrate active consumer reads and writes during each window, mixed-version operation and recovery with history and configuration intact.
 
-Status: Proposed
+Status: Done
 
 ### PBI-130. Demonstrate the partner repository branch and release workflow
 

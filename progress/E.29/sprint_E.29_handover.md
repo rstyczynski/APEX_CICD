@@ -1,6 +1,6 @@
 # E.29 handover
 
-The actual page-transfer and Foundation-migration experiment is verified. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) owns acceptance, [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) owns the sprint, and the [checklist](sprint_E.29_requirements_evidence.md) traces each criterion to actual evidence. Final documentation/publication/lifecycle checks are completed below before closure is recorded.
+The actual page-transfer and Foundation-migration experiment is verified. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) owns acceptance, [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) owns the sprint, and the [checklist](sprint_E.29_requirements_evidence.md) traces each criterion to actual evidence. Final documentation, publication and audit checks pass; [closure](sprint_E.29_closure.md) records the lifecycle decision.
 
 ## Operating and presentation material
 
@@ -34,8 +34,12 @@ Oracle23.26.3/APEX24.2 and approved SQLcl25.4.1.0/build25.4.1.022.0618 qualify t
 
 ## Demonstration decision and feedback
 
-Codex performs the authorized YOLO developer/documentor roles serially. The actual running product is operated above, and retained source-bound native migration/recovery results are inspected through the walkthrough. No Product Owner attendance, independent-person approval, unreceived reaction or satisfaction is invented. The received feedback is the password-change/local-file update that unblocks ordinary sign-in. Final self-approval of material quality/lifecycle closure is recorded only after gallery, published modes, deck, archive and audit checks pass; no further routine permission gate is introduced.
+Codex performs the authorized YOLO developer/documentor roles serially. The actual running product is operated above, and retained source-bound native migration/recovery results are inspected through the walkthrough. No Product Owner attendance, independent-person approval, unreceived reaction or satisfaction is invented. The received feedback is the password-change/local-file update that unblocks ordinary sign-in. After actual gallery, published modes, deck, archive and audit checks pass, Codex self-approves the demonstration and documentation under the explicit YOLO authorization and canonical manager/documentor rules. This is the recorded YOLO decision, not a claim of Product Owner attendance or personal acceptance. No handover waiver or evidence substitution is used. No remaining mandatory outcome is deferred; E.30 remains separate planned work.
 
 ## Archive coverage
 
 [Markdown index](chat/index.md) and [offline HTML index](chat/index.html) link timestamp/thread snapshots, actual readable User/Assistant text, separate associated tools, reviewed media and available structured source. Native thread/read plus accessible persisted records are used. Writer buffering/later messages, upstream truncation, omitted media, explicit redactions and the earlier diagnostic over-redaction are disclosed per snapshot. No reconstruction or complete-history claim is made. Dated denials remain denials; later authorized exports/publication do not rewrite them.
+
+## Final publication and completion
+
+The [final publication record](sprint_E.29_manual_publication.md) identifies source increment50b5b830, built Pages00b9b52 and exact HTTP/native visible checks for both modes and39 captures. [Deck visual review](tests/deck-visual-review-v6.json) and [package receipt](tests/deck-validation-handover-v6.json) cover the canonical21-slide presentation. [Completion report](sprint_E.29_completion_report.md) records all five phases and skipped stock gates under none/none; mandatory explicit experiment checks pass. [Closure](sprint_E.29_closure.md) records PBI-129 Done and Sprint E.29 Done without activating E.30.

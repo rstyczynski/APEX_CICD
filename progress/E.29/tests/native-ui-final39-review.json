@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-08T08:27:14.218426+00:00",
+  "pages_commit": "00b9b52d25534cfb4125cb8b7b42d8d78c67a589",
+  "cli": "Verified execution / completed chapter9",
+  "native_mode_menu": "VS Code selected; chapter9 retained in query/viewport",
+  "gallery": {
+    "start": "30/39 original Home",
+    "next": "31/39 original history",
+    "full_resolution": "original-history.png 2132x515",
+    "last": "39/39 Next disabled",
+    "previous": "38/39 World configuration"
+  },
+  "scope": "Actual native Chrome controls and screenshot inspection; HTTP identity separately recorded"
+}

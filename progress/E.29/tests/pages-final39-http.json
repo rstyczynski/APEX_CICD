@@ -1,0 +1,260 @@
+{
+  "utc": "2026-12-08T08:25:04.879904+00:00",
+  "pages_commit": "00b9b52d25534cfb4125cb8b7b42d8d78c67a589",
+  "build_status": "built",
+  "checks": [
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/?mode=cli&verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "23a586b26ae26e3c0949c3d6fd6170d64a781be55618d073a77deb3753ca366e"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/?mode=vscode&verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "23a586b26ae26e3c0949c3d6fd6170d64a781be55618d073a77deb3753ca366e"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/index.html?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "5a9cb3f27607a42388e7d5ab44da2eb6f0ad4a8da4f971a24f2ed0b526923d15"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/00-login-start.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "3dc37e184b0ee606ff2db338ec5826c4ce85e6725e6405b41fd80a092052de84"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/01-password-change-required.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "63088e127bf1924baa8a302fa3f9977326e148983ec8b14676d720cab9258946"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/manual-cli-anchor-before-fix.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "49b19f8521687645334537a0797871c45e2f0734140bea8f96adaed41108e7c8"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/manual-vscode-initial.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "c54221ace18e26b5aa078ffb8018f248c96456b40b8afb936dafc2f4f044cc08"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/gallery-initial-overview.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "47c8a2cb99ba9848299d6baa80fea32b49dc28e220bd9efa7050a284e1ef38c5"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/gallery-initial-next.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "44334b46bf21d5c6324cfa32f36a162d04cd138fa62d5e5e656f3dcb10fc4c39"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-pr-overview.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "5b151c4eca0330bd77aa655081e02d952c4de1fa89bdc84e7f4b777ed2178ff6"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-pr-page-diff.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "2c7e76af07234a58bc481eb472ed907686619c2147349d791aedfc872b379820"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-pr-source-origin.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "1385654b39770d4414f44201806477bf2f48ddc21f082ec53e55af31db5b9f65"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-pr-checks.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "e78eea7842d150523450a346e931dc2ed6d09ec28a6b940b800e3250ce244566"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-native-success.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "aecca78ef7b7e0abe041479a039770a4745cc3f726385bd4aa9fa5ee4fd2ea8a"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-native-historical-failure.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "3308283c17df0090d81b22805f9a3579d893a84775966b52b480c10ce5d094a9"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/receiving-native-connection-error.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "b0b8606bce531be4d4d40caf0520d6913eb0e2fc0b20bb35740491e9bf26b24e"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-clone-url.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "e8b7db2986064c3837d30d583f3a96f99fb263ef8c54b1330de501566fd0ed73"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-clone-completed.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "da8880da3fce2eb46fc9da88455bb02907a843a8d33d44ac5b4b10d45aee682e"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-rehearsal-branch.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "9b75e42cb2b1f575b7894e133792a1e180d37798cbbd666f5076d645cca9690a"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/13-vscode-source-trailer.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "155033876eef88009782ead238719908378db98d357f1e8e25135e76177734a2"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-attributed-replay-lineage.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "b90adb1b30512ad525083313aff4b328bf46dd762b0667b528f0cbe6732e3cc3"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-release-tag.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "0848c1ee8a142568490431f87ed0e0e98da822d351f4c58231feba5da7d3cdc2"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-release-metadata.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "2ba9b4a054e607dbc51189ac354de3400513009630084db32854e9dd605dfa7d"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/vscode-replay-page-diff.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "67bded9eee40847b0e51e629a916b901791b0c2c43dbc3a54c96c5eba87d4c94"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/manual-cli-repaired.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "db57d45f2b10a5e47bf1f3fc2331aa1c9a24a339afb4a6c699ce7df00462148b"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/manual-vscode-revised.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "17aff3b715ab33a31777653d0d5c3edb295d954b5eb7f408a481b0a9c5567a8b"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/gallery-current.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "b09f6bd863738ded5d1753cb0bb838f5676508d765f8c8af51ed0c1ce1446414"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/gallery-last.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "7e17823cfd6fafa640178ea884cc399e53257c4b6d9f23aba41b707bea9d83e4"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/published-cli.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "66095d4e07444ad3fadac374fc6bba7eff740a1cbce261aebdc3170284d20b0f"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/published-vscode.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "17aff3b715ab33a31777653d0d5c3edb295d954b5eb7f408a481b0a9c5567a8b"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/published-gallery-error.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "05457f668b56761cdf9ed8c3e375e7b0ab0f4151f6b22903bbe08cc05ae06161"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/published-gallery-recovered.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "6969b8cdcfac98ed2a3dc406f71723091fc98b8282c2f75ea553abdd7eac02a0"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/original-home.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "89cca302a24b2603e54be2ebfec18f8910a457e4b659e6d0bef706e3a174d673"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/original-history.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "99d4d2916eabff811028afe26387948f5932e499ea0a447edc92dc3737a5830d"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/updated-home.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "cc04393aedd9eae52ab38ebd0bc2a92bca3dbbfc06d9e13eea0ef6b4440ae413"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/greeting-inputs.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "a55b1a5c0ade3d7fb8319caa2efb9a81460bf2d2a54e02a00623e283ffbcc2fb"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/greeting-submitted.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "929319b8c879a8a3777cac5a6bb91ba50a4325c4cde38acfa73dce9d623f2cd4"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/greeting-history-refreshed.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "4fbd818319707a8f73264e49864f080138410a04bea16de56798800462db0a1e"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/qualified-components.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "b66c5949e335c3c92d274aad94a3bc1fcf9c815f8e6b6fd8e4bc5f2fecf0dec0"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/qualified-hello-config.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "9533c6ea46b5e779120fd6466df1ed7662bee39ee3363f313e4991d80f37d69d"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/qualified-world-config.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "649b4190971be74e8ce02abbaf88dc141e8d64bece941da0a20d7c7c774bb95b"
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/repo_interchange_e29/screenshots/qualified-original-history.png?verification=00b9b52-final",
+      "status": 200,
+      "matches_prepared": true,
+      "sha256": "ee5ac486fe6b3cfc99e617492c2dc6b8634839b7863fd92e66dda801e884d0ba"
+    }
+  ],
+  "scope": "HTTP identity only; actual visible controls separately checked"
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-08T08:30:45.870648+00:00",
+  "scope": "E.29 paths and only its root PLAN/PBI-129/board/README sections",
+  "staged_scope": "PASS",
+  "unrelated_root_sections": "Byte-identical to HEAD in staged candidate",
+  "authored_whitespace": "PASS git diff --cached --check excluding verbatim .log files",
+  "raw_log_scope": "Original native/terminal whitespace retained; historical receipt separate",
+  "lifecycle": "E.29 Done / PBI-129 Done / E.30 Planned"
+}

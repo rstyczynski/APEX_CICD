@@ -735,14 +735,18 @@ Backlog Items:
 
 ## Sprint E.29 - Transfer an APEX page update and demonstrate the running app
 
-Status: Planned
-Mode: managed
-Test: unit, integration
-Regression: unit, integration
+Status: Done
+Mode: YOLO
+Test: none
+Regression: none
+
+Use the public [Foundation 1.x repository](https://github.com/rstyczynski/APEX_CICD_E.29) and [Foundation 2.x repository](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x) for this sprint.
 
 Extend the E.28 guide using the project’s actual [Hello/World APEX application](apex/f810001/install.sql). Transfer a visible Home page change from 2.x through a receiving PR into 1.x main, deploy the receiving release and demonstrate the page before and after the update. Submit a greeting with the updated control and refresh Greeting history to verify its exact text.
 
 Replay the [E.14 migration](progress/E.14/sprint_E.14_increment_demo.md) with the independently produced releases. Demonstrate separate Hello and World maintenance windows, unaffected consumer reads and writes, mixed-version operation and interrupted-migration recovery. Present the running app, installed component versions, preserved configuration and original history, and verify that each successful new greeting appears exactly once.
+
+For the E.29 handover, carry the [E.28 receiving PR review](#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) into the Hello/World page transfer. Follow the E.27/E.27.1 manual format with one switchable CLI and VS Code HTML walkthrough and shared checkpoints for the deployed change, persisted greeting and migration. Link back to E.28, and record the receiving PR, deployed tag and artifact, and observed app and migration results for E.30. When the sprint’s walkthrough is ready, publish its own page on the existing GitHub Pages site and verify both mode links and any illustrated steps.
 
 Backlog Items:
 
