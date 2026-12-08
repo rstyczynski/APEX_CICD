@@ -6,9 +6,16 @@ PBI-130 and PLAN E.30 select an operational experiment. Stock Test:none / Regres
 
 ## Receiving and integration — PASS
 
-Primary feature PR1 first fails with ORA-20210; ordinary merge is policy-refused. Correction4f0e91c passes on the same PR, then integrated develop run48046396963 passes. [Original failure](tests/feature-first-failure.log), [refusal](tests/feature-refused-merge.log), [current complete PR/check/ordered-commit receipt](tests/hosted-evidence.json).
+Primary feature PR1 first fails with ORA-20210; ordinary merge is policy-refused. Correction `4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844` passes on [the same PR](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1), then integrated develop run48046396963 passes. [Original failure](tests/feature-first-failure.log), [refusal](tests/feature-refused-merge.log), [current complete PR/check/ordered-commit receipt](tests/hosted-evidence.json).
 
 Forward primaryPR1 to companionPR1 and reverse companionPR2 to primaryPR3 retain original/receiving links and source attribution. Reverse order preserves the shared limit, dependent formatter and installation correction, excluding partner_diagnostic.sql. The companion was initially seeded with the wrong 1.x fixture. Its old line1 success is invalid as 2.x acceptance; companionPR3 restores the genuine E.28 template_write API and invalid-template refusal. Current [line1](tests/local-line1-receiving.log) and [line2](tests/local-line2-receiving.log) execute actual Oracle assertions with PASS markers and owned-schema cleanup. Hosted current companion checks also pass.
+
+### Repository baseline verification
+
+- The [primary `v1.0.0`](https://github.com/rstyczynski/APEX_CICD_E.30/tree/v1.0.0) resolves to `6e57279d2f3f490e4f36bea559bea121b32ca14f`.
+- The [partner `v1.0.0`](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/tree/v1.0.0) resolves to `6b8dd686c64cee412cb93c2b439a8ae1297172b4`.
+
+The [baseline receipt](tests/hosted-baseline.json) records each repository's initial tag and branch refs.
 
 ### Receiving base verification
 
@@ -24,11 +31,11 @@ tagged_base=$(git rev-parse 'training/e30/receive-name-limit-base^{commit}')
 test -n "$audit_base" && test "$audit_base" = "$tagged_base" && git show -s --format='%H %s' "$tagged_base"
 ```
 
-The check passed. Both refs resolved to `dd631b0e87c5937c72ab489c7a7647e11dee6a4f`, the merge of [feature PR #1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1). The walkthrough's tag-based range returned these receiving SQL commits in order:
+The check passed. Both refs resolved to `dd631b0e87c5937c72ab489c7a7647e11dee6a4f`, the merge of [feature PR #1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1). The walkthrough's tag-based range returned the three selected SQL changes in order. The [partner source PR #2](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2) and [primary receiving PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3) provide the source-to-receiving mapping:
 
-1. `5036466` adds the shared greeting-length prerequisite.
-2. `94a2ffe` enforces the shared greeting-length limit.
-3. `d8e0245` installs the greeting limit before the dependent formatter.
+1. Shared greeting-length prerequisite. Source `4439bd5dc68e95e3ebd69f8a52e2514367b2e591` → receiving `5036466b2e4fd19517621360ab0b13a9f03e6588`.
+2. Enforce the shared greeting-length limit. Source `8452a8e3dde8ba36f30d6c4586ade8bcd28326b0` → receiving `94a2ffefe128f9f190afa5c533957ef19e4f2bce`.
+3. Install the greeting limit before the dependent formatter. Source `1ebd702acb0933f1c40b11b3468c28dc25c70bcf` → receiving `d8e0245bd3389be18554c4a864adbdf5387aa68f`.
 
 ## Native promotion and identity — PASS
 
