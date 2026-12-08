@@ -2,9 +2,19 @@
 
 Execution edition for Sprint E.30. The final acceptance state is recorded in the [handover](sprint_E.30_handover.md), with the [requirement checklist](sprint_E.30_requirements_evidence.md) and [test record](sprint_E.30_tests.md). Read [E.28 receiving review](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli), then [E.29 application and migration](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli), then this lesson. Return to the [Foundation training index](../../docs/training/index.html).
 
-## Understand the Git and GitHub features in this lesson
+::: {.cli}
 
-<div id="model" class="chapter-anchor-alias" aria-hidden="true"></div>
+[Previous lesson · E.29 APEX page transfer and migration (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli)
+
+:::
+
+::: {.vscode}
+
+[Previous lesson · E.29 APEX page transfer and migration (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode)
+
+:::
+
+## Understand the Git and GitHub features in this lesson
 
 A branch names a Git commit. A feature branch gives a selected change its own history while `develop` collects tested changes. `release` holds the candidate being qualified for delivery. `main` records the delivered history. Here both `develop` and `release` originally point at the same `v1.0.0` baseline as `main`. The complete branch relationships appear in the [branching overview](branching-model.png).
 
@@ -47,8 +57,6 @@ Open a Bash terminal in a new empty training directory. Keep this as **Terminal 
 :::
 
 ## Acquire the actual repositories and inspect the baseline
-
-<div id="baseline" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 ### Explain acquisition before running it
 
@@ -127,8 +135,6 @@ The last command lists both local names. Git can also follow other tags on fetch
 
 ## Follow both linked transfers and their selected order
 
-<div id="partner" class="chapter-anchor-alias" aria-hidden="true"></div>
-
 ### Explain fetching and attribution
 
 Complete [Map partner tags to avoid name collisions](#map-partner-tags) in the primary clone before inspecting the transfers.
@@ -142,7 +148,7 @@ merge_commit=$(gh pr view 3 -R rstyczynski/APEX_CICD_E.30 --json mergeCommit --j
 git show -s --oneline "${merge_commit}^1"
 ```
 
-The audit prints `dd631b0 Merge pull request #1 from rstyczynski/feature-trim-name`. The log command below uses the tag to refer to that commit.
+The audit prints the merge commit for feature PR #1. The log command below uses the tag to refer to that commit.
 
 The log pins that historical base so it can still show the three receiving SQL commits after PR #3 has merged. Using today's `origin/develop` as the base would exclude those commits because they are already in its history. For a live comparison before a branch is merged, comparing against the current target branch is usually enough. Pin the old base when you want to inspect what was added from that specific point in history.
 
@@ -158,7 +164,7 @@ git ls-tree -r --name-only origin/develop -- sql
 
 Run the receiving-history and file-list commands in the same integrated terminal. Read the prerequisite before its dependent formatter. The source-attribution lines retain the upstream E.28 and E.30 chain.
 
-![The ordered attributed selection and receiving SQL inventory exclude the partner diagnostic.](screenshots/vscode-selected-sql-and-exclusion.png)
+![The VS Code terminal shows the tagged base, all three ordered picks and a receiving SQL inventory without diagnostics.](screenshots/vscode-tagged-selected-sql.png)
 
 :::
 
@@ -169,8 +175,6 @@ The initial companion seed accidentally used the 1.x fixture API. Its early line
 **Checkpoint:** the receiver's own correct contract, selected diff, prerequisite order and passing checks are all present. A source-repository success cannot stand in for the receiving check.
 
 ## Promote a patch through release to tagged main
-
-<div id="patch" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The primary path uses separately checked PRs: feature **1**, `develop` to `release` **2**, original `release` to `main` **4**, native release preparation **5**, and checked native `release` to `main` **6**. The native preparation exports the selected trim function, stages it, verifies it and freezes package `1.2.1`. Both required Actions jobs pass before the resulting main commit receives tag `v1.0.1`.
 
@@ -201,8 +205,6 @@ Run the tag and checks inspection commands in the integrated terminal. The captu
 Native CI restages a frozen candidate through SQLcl PROJECT before its stage-diff verification. It requires the source and tool metadata to remain unchanged by qualification. The original frozen distribution supplies the artifact; regenerated CI qualification files are discarded. Native staging uses an unprotected temporary branch name because SQLcl correctly refuses staging on its protected `main` name. GitHub branch protection and SQLcl metadata protections remain enabled.
 
 ## Observe the actual application and saved greeting
-
-<div id="deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The prepared E.30 application is [830001, E30-PATCH](http://127.0.0.1:8080/ords/f?p=830001:1). It is reachable only on the prepared local host. Sign in with the retained laboratory account through ordinary APEX authentication. Do not capture the password or session-bearing browser address bar. This guide's application images retain only the application viewport.
 
@@ -252,8 +254,6 @@ Run the ancestry and history commands in the integrated terminal. Inspect the re
 
 ## Validate the native minor candidate
 
-<div id="minor" class="chapter-anchor-alias" aria-hidden="true"></div>
-
 The next actual branch **feature-native-name-limit** starts after PR8. SQLcl exports `GREETING_LIMIT` and the dependent `FORMAT_MESSAGE`, stages against current `develop`, verifies the source/distribution and freezes native package **1.3.0**. Its [feature PR9](https://github.com/rstyczynski/APEX_CICD_E.30/pull/9) passes separate fixture and native checks. A fresh integrated `develop` run precedes the checked release and main promotion chain in the [hosted receipt](tests/hosted-evidence.json).
 
 The actual native candidate deployment applies the prerequisite before the formatter. [Native boundary assertions](tests/minor-readback.log) require **80 characters accepted**, **81 rejected with -20106**, the trim result and unchanged original/browser histories and configurations. These are native deployed functions, separate from the receiving fixture's assertions. The checked chain is PR9 (feature), PR10 (develop to release), PR11 (release to main) and PR12 (released main to develop). Published [v1.1.0](https://github.com/rstyczynski/APEX_CICD_E.30/releases/tag/v1.1.0) is main commit `9d034a2a4acca86844089ad7b9add51773cd8047`. The independently downloaded [published ZIP receipt](tests/published-minor-artifact.json) proves all 51 files match that tag, with SHA-256 `e07a1c831d37abd8003815306d5dfd0446781c83cf9cfdf052500523b6f4b549`.
@@ -285,6 +285,8 @@ Enter the final inspection commands in the same terminal. Both ancestry commands
 
 This separate prepared target is [830002, E30-MIGRATION](http://127.0.0.1:8080/ords/f?p=830002:1). It begins from the byte-verified E.29 legacy `v1.1.3` package with Foundation/Hello/World1.1.0, four original rows including arbitrary legacy text, both configurations preserved, and the new schema/API absent. It does not reuse the completed E.29 target or replay its fixed request IDs there.
 
+The preserved screenshots and counts below describe the original regression. For a fresh run, the maintainer setup downloads its BUG-69 successor packages. The new legacy archive retains arbitrary-text writes, and the corrected Foundation and consumer packages associate each successful request with its own generated greeting ID. The component contract versions and migration-window checks are the same.
+
 SQLcl deploys the original independently produced Foundation2.0.1, Hello2.0.0 and World2.0.0 native packages, each checked against its own source tag. Foundation expansion runs with80 successful legacy operations and yields84 matching history/representation rows while both callers remain old. The structured-parameter probe renders **Hola Mundo**, preserves its typed representation and rejects an unknown template without a write.
 
 Hello and World use separate maintenance windows. Each affected caller refuses requests during its window. An interrupted child transaction rolls back its partial version/journal, then native deployment recovers it. The unaffected caller completes100 writes/readbacks per window plus40 writes overlapping native deployment. In each overlap, six observations occur during maintenance and34 after recovery. Hello2/World1 mixed operation passes between windows. These are finite workloads with timestamps, not an unlimited availability guarantee.
@@ -313,8 +315,6 @@ The `help project` convenience call opened SQLcl's help pager and reached its bo
 
 ## Cleanup and the retained handover
 
-<div id="cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
-
 Close browser report tabs without another form submission. In VS Code, close the integrated terminal with its trash control, then open the Command Palette and choose **Workspaces: Close Workspace** (the observed label in this VS Code build). Close its Welcome tab if it opens. Preserve the owned Oracle/APEX targets and their test records for inspection. Do not drop shared schemas, remove the retained credential record, delete the existing private transient input or clean another sprint's artifacts. The clone is disposable only after you confirm it has no unpushed work; deleting it is unnecessary for this lesson.
 
 ::: {.vscode}
@@ -342,26 +342,77 @@ The one-invocation helper verifies SQLcl's actual release/build and `.dbtools` m
 
 ## Prepare the recorded native inputs on this prepared host
 
-The primary and companion repositories already contain immutable source tags. The following acquisition is for a new empty scratch checkout; existing completed checkouts use `git fetch` and inspection instead. It stages original release ZIPs, not an invented source distribution. Keep the approved Java21 and SQLcl download cache described above. The existing private input supplies already prepared roles; new-host credential sourcing remains outside this prepared-host experiment.
+Prepare Terminal B in an APEX_CICD checkout independently of the inspection clone in Terminal A. Use the [fresh lab setup in E.29](../E.29/sprint_E.29_user_manual.html?mode=cli#prepare-a-fresh-oracle-and-apex-training-target) with profile `e30-patch` or `e30-migration` and a separate private input file for each. The native author/export subsections preserve the original sprint procedure and require its author schema. Use the verified replay packages below for a new deployment.
+
+The acquisition block creates the scratch checkout used in the original authoring examples and separate checkouts at the corrected patch, minor, baseline and migration tags. GitHub release downloads contain the native ZIP, checksum and source marker. The verifier checks the complete ZIP inventory and bytes against the tag. Run this in a fresh progress checkout, with project setup and no existing scratch clones or downloaded copies at these paths.
 
 ```bash
 E30_ROOT="$(git rev-parse --show-toplevel)"
-mkdir -p .local-apex/e30/downloaded/baseline .local-apex/e30/downloaded/foundation .local-apex/e30/downloaded/hello .local-apex/e30/downloaded/world
-git clone https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git .local-apex/e30/partner-baseline
-git clone https://github.com/rstyczynski/APEX_CICD_E.29.git .local-apex/e30/baseline
-git -C .local-apex/e30/partner-baseline worktree add --detach ../native-baseline v1.1.3
-git -C .local-apex/e30/partner-baseline worktree add --detach ../regression-foundation v2.0.1
-git -C .local-apex/e30/partner-baseline worktree add --detach ../regression-world v2.0.0
-git -C .local-apex/e30/baseline worktree add --detach ../regression-hello v2.0.0
-gh release download v1.1.3 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-1.1.3.zip -D .local-apex/e30/downloaded/baseline
-gh release download v2.0.1 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-foundation-2.0.1.zip -D .local-apex/e30/downloaded/foundation
-gh release download v2.0.0 -R rstyczynski/APEX_CICD_E.29 -p e29-hello-2.0.0.zip -D .local-apex/e30/downloaded/hello
-gh release download v2.0.0 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-world-2.0.0.zip -D .local-apex/e30/downloaded/world
+cd "$E30_ROOT"
+mkdir -p .local-apex/e30/downloaded
+git clone https://github.com/rstyczynski/APEX_CICD_E.30.git .local-apex/e30/foundation1
+git clone https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x.git .local-apex/e30/foundation2
+
+git clone --branch training-bug69-patch --single-branch "https://github.com/rstyczynski/APEX_CICD_E.30.git" ".local-apex/e30/patch-release"
+gh release download training-bug69-patch -R rstyczynski/APEX_CICD_E.30 -D ".local-apex/e30/downloaded/patch"
+test "$(cat ".local-apex/e30/downloaded/patch/SOURCE_SHA")" = "$(git -C ".local-apex/e30/patch-release" rev-parse 'training-bug69-patch^{commit}')"
+(cd ".local-apex/e30/downloaded/patch" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/patch-release" training-bug69-patch ".local-apex/e30/downloaded/patch/e30-patch-bug69-1.2.2.zip" ".local-apex/e30/downloaded/patch/verified.json"
+
+git clone --branch training-bug69-minor --single-branch "https://github.com/rstyczynski/APEX_CICD_E.30.git" ".local-apex/e30/minor-release"
+gh release download training-bug69-minor -R rstyczynski/APEX_CICD_E.30 -D ".local-apex/e30/downloaded/minor"
+test "$(cat ".local-apex/e30/downloaded/minor/SOURCE_SHA")" = "$(git -C ".local-apex/e30/minor-release" rev-parse 'training-bug69-minor^{commit}')"
+(cd ".local-apex/e30/downloaded/minor" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/minor-release" training-bug69-minor ".local-apex/e30/downloaded/minor/e30-minor-bug69-1.3.1.zip" ".local-apex/e30/downloaded/minor/verified.json"
+
+git clone --branch training-bug69-legacy --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/native-baseline"
+gh release download training-bug69-legacy -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/baseline"
+test "$(cat ".local-apex/e30/downloaded/baseline/SOURCE_SHA")" = "$(git -C ".local-apex/e30/native-baseline" rev-parse 'training-bug69-legacy^{commit}')"
+(cd ".local-apex/e30/downloaded/baseline" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/native-baseline" training-bug69-legacy ".local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip" ".local-apex/e30/downloaded/baseline/verified.json"
+
+git clone --branch training-bug69-foundation --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/regression-foundation"
+gh release download training-bug69-foundation -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/foundation"
+test "$(cat ".local-apex/e30/downloaded/foundation/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-foundation" rev-parse 'training-bug69-foundation^{commit}')"
+(cd ".local-apex/e30/downloaded/foundation" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-foundation" training-bug69-foundation ".local-apex/e30/downloaded/foundation/e29-foundation-bug69-2.0.2.zip" ".local-apex/e30/downloaded/foundation/verified.json"
+
+git clone --branch training-bug69-hello --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29.git" ".local-apex/e30/regression-hello"
+gh release download training-bug69-hello -R rstyczynski/APEX_CICD_E.29 -D ".local-apex/e30/downloaded/hello"
+test "$(cat ".local-apex/e30/downloaded/hello/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-hello" rev-parse 'training-bug69-hello^{commit}')"
+(cd ".local-apex/e30/downloaded/hello" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-hello" training-bug69-hello ".local-apex/e30/downloaded/hello/e29-hello-bug69-2.0.1.zip" ".local-apex/e30/downloaded/hello/verified.json"
+
+git clone --branch training-bug69-world --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/regression-world"
+gh release download training-bug69-world -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/world"
+test "$(cat ".local-apex/e30/downloaded/world/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-world" rev-parse 'training-bug69-world^{commit}')"
+(cd ".local-apex/e30/downloaded/world" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-world" training-bug69-world ".local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip" ".local-apex/e30/downloaded/world/verified.json"
 ```
 
 ### Explain target preparation and baseline deployment
 
-The preparation helper's SQL checks `DBA_USERS` and APEX application IDs before creating only absent E30_PATCH/830001 and E30_MIGRATION/830002. It grants the limited laboratory object privileges, DBMS_LOCK for traffic timing and 200m quota, and maps the schemas into the existing workspace. The generated passwords go only into the already selected private input outside checkout, mode0600. It never replaces existing roles or targets. This is authorized platform provisioning through the prepared container's local SYSDBA interface; routine native deploys use their dedicated schema roles. [Complete provisioning source](../../sprint-work/E.30/prepare_targets.py) records the generated SQL template; its credential expression must not be copied into a published literal SQL script. Completed targets need no preparation or baseline deployment.
+The E.29 preparation helper checks for an unused schema and application ID before creating a dedicated role in the training workspace. Its default `e30-patch` and `e30-migration` profiles match the two mappings printed below. For a fresh replay choose only the target for the selected route. The baseline invocation uses native PROJECT with the checksum-verified E.29 legacy ZIP and its matching tag checkout. Keep the two targets and private input paths separate.
+
+For the patch route, use the `e30-patch` private role input and run:
+
+```bash
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/deploy.sql   .local-apex/e30/patch-baseline.log --role e30_patch   --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties"   --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip"
+```
+
+For the migration route, use the `e30-migration` private role input and run:
+
+```bash
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/deploy.sql   .local-apex/e30/migration-baseline.log --role e30_migration   --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties"   --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip"
+```
+
+The generic source that reads the mapping and deploys the ZIP is:
+
+```sql
+set define on
+define DEFAULTS_FILE = '&1'
+project deploy -file &2
+```
 
 For this completed run, preparation receipts are `prepare-e30_patch.log` and `prepare-e30_migration.log`. The complete deploy SQL and both credential-free mappings appear below before their deployment invocation. The original verified legacy archive initializes each fresh owned target. Immediately after that baseline, take the patch snapshot before native update, or run migration-prepare before Foundation expansion. Each snapshot/seed is one-time. The recorded sequence is:
 
@@ -369,6 +420,8 @@ For this completed run, preparation receipts are `prepare-e30_patch.log` and `pr
 2. Verify legacy v1.1.3 and deploy it using deploy.sql, the proper mapping and dedicated target role.
 3. For E30_PATCH, run patch-preserve.sql, then install patch1.2.1, prepare choices, perform one browser save and assert readback. Install minor1.3.0 and assert its boundaries/preservation.
 4. For E30_MIGRATION, run migration-prepare.sql and follow the Foundation, Hello and World source sequence below, including independent concurrent sessions, rollback assertions and the final no-op repeat.
+
+The independent replay uses the corrected package tags. For the retained sprint receipts, v1.0.1 and v1.1.0 remain the original E.30 branch-workflow release tags.
 
 The source appendix is grouped by responsibility, so its patch-preserve reference must be executed at step3 before the update even though the deployment reference precedes it on the page. It is not a single script to run from top to bottom. Original acquisition, source identity and fresh target operations were executed during E.30; re-acquisition commands require empty destinations. Inspection on the retained targets is safe and preferred for handover.
 
@@ -486,8 +539,8 @@ Start this shell in the progress checkout root. Repository discovery supplies ab
 ```bash
 export E29_TRANSIENT_INPUT
 E30_ROOT="$(git rev-parse --show-toplevel)"
-python3 sprint-work/E.30/verify_artifact.py .local-apex/e30/foundation1 v1.0.1 .local-apex/e30/foundation1/artifact/e30-patch-1.2.1.zip progress/E.30/tests/patch-artifact.json
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/deploy.sql progress/E.30/tests/native-patch-candidate-deploy.log --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/foundation1/artifact/e30-patch-1.2.1.zip"
+python3 sprint-work/E.30/verify_artifact.py .local-apex/e30/patch-release training-bug69-patch .local-apex/e30/downloaded/patch/e30-patch-bug69-1.2.2.zip .local-apex/e30/downloaded/patch/verified.json
+python3 sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/deploy.sql progress/E.30/tests/native-patch-candidate-deploy.log --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/patch/e30-patch-bug69-1.2.2.zip"
 ```
 
 ### Source: patch-preserve.sql
@@ -576,7 +629,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tes
 ```
 ## Native minor source and boundaries
 
-The source below exports the selected prerequisite and dependent function, uses native staging order and freezes package1.3.0. The archive is generated by PROJECT; use the same deployment SQL/mapping above with `e30-minor-1.3.0.zip` after verifying its final tag receipt. No custom release archive replaces the native ZIP.
+The source below exports the selected prerequisite and dependent function, uses native staging order and freezes package1.3.0. The archive is generated by PROJECT; use the same deployment SQL/mapping above with `e30-minor-bug69-1.3.1.zip` and the `minor-release` checkout at `training-bug69-minor` after verifying the final tag receipt. No custom release archive replaces the native ZIP.
 
 ### Source: author-minor-export.sql
 
@@ -701,7 +754,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tes
 ```
 ## Fresh migration regression SQL in execution order
 
-Acquire the named E.29 release ZIPs from their original repositories and verify each against its immutable source tag before deployment. The staged worktrees are `.local-apex/e30/native-baseline` at partner v1.1.3, `regression-foundation` at partner v2.0.1, `regression-hello` at primary v2.0.0, and `regression-world` at partner v2.0.0. The artifact receipts record exact SHAs/hashes. Cache directories are disposable inputs, not environment/credential authorities.
+Acquire the named E.29 release ZIPs from their original repositories and verify each against its immutable source tag before deployment. The staged worktrees are `.local-apex/e30/native-baseline` at partner training-bug69-legacy, `regression-foundation` at partner v2.0.1, `regression-hello` at primary v2.0.0, and `regression-world` at partner v2.0.0. The artifact receipts record exact SHAs/hashes. Cache directories are disposable inputs, not environment/credential authorities.
 
 Install the verified legacy baseline on the fresh migration target with the displayed deploy SQL and migration mapping. Then run the following sources once in order. Foundation traffic runs in another SQLcl session while PROJECT deploys the Foundation package. After each interruption, require the rollback assertion before native retry. During each child deployment, run both unaffected-traffic sources in separate sessions and retain all their readbacks. The two maintenance windows remain sequential.
 
@@ -790,7 +843,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.29
 While the independent traffic session runs, PROJECT deploys the byte-verified foundation artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.30/tests/deploy.sql progress/E.30/tests/migration-foundation-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/foundation/e29-foundation-2.0.1.zip"
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.30/tests/deploy.sql progress/E.30/tests/migration-foundation-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/foundation/e29-foundation-bug69-2.0.2.zip"
 ```
 
 ### Source: qualified-foundation-observe.sql
@@ -990,7 +1043,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progres
 While the independent traffic session runs, PROJECT deploys the byte-verified hello artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/deploy.sql progress/E.30/tests/migration-hello-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/hello/e29-hello-2.0.0.zip"
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/deploy.sql progress/E.30/tests/migration-hello-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/hello/e29-hello-bug69-2.0.1.zip"
 ```
 
 ### Source: migration-mixed-world-window.sql
@@ -1134,7 +1187,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.2
 While the independent traffic session runs, PROJECT deploys the byte-verified world artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-2.0.0.zip"
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip"
 ```
 
 ### Source: qualified-final-preservation.sql
@@ -1195,7 +1248,7 @@ python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.2
 Repeat only the already installed World native package on this completed target. PROJECT should report zero changesets. Then run the final repeat observation below. The package and mapping are unchanged.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-repeat-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-2.0.0.zip"
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-repeat-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip"
 ```
 
 ### Source: qualified-repeat-observe.sql

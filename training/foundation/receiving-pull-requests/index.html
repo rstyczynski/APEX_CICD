@@ -92,11 +92,11 @@ p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5e
 </head>
 <body>
 <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
-<p><a href="../">Foundation training manuals</a></p>
 
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#review-foundation-transfers-through-receiving-prs" id="toc-review-foundation-transfers-through-receiving-prs">E.28 · Review partner changes with pull requests</a>
+<li><a href="#review-foundation-transfers-through-receiving-prs" id="toc-review-foundation-transfers-through-receiving-prs">E.28 · Review
+partner changes with pull requests</a>
 <ul>
 <li><a href="#receiving-pr-introduction" id="toc-receiving-pr-introduction">How a receiving pull request
 works</a></li>
@@ -115,8 +115,7 @@ Handoff and recovery</a></li>
 </nav>
 <section id="review-foundation-transfers-through-receiving-prs" class="level1">
 <h1>E.28 · Review partner changes with pull requests</h1>
-<p><a href="sprint_E.28_increment_demo.pptx">Download the E.28 companion deck (PowerPoint)</a></p>
-<p>This lesson continues the <a href="../selective-sql-transfers/">E.27
+<p>This lesson continues the <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange/">E.27
 and E.27.1 partner transfers</a>. You will review the same whitespace
 correction and ordered name-length changes through receiving PRs into
 <code>main</code>. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests">PBI-131</a>
@@ -132,7 +131,7 @@ The historical private-repository restriction was resolved externally
 when both synthetic labs became public; native strict checks now include
 administrators.</p>
 <p>Use the mode selector to switch between CLI and VS Code at shared
-checkpoints. Start at <a href="./?mode=cli">CLI mode</a> or <a href="./?mode=vscode">VS Code mode</a>. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_increment_demo.md">presentation walkthrough</a>, <a href="../../../repo_interchange_e28/screenshots/index.html">gallery</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_requirements_evidence.md">acceptance checklist</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_tests.md">test record</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_handover.md">handover</a> distinguish observed results
+checkpoints. Start at <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli">CLI mode</a> or <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode">VS Code mode</a>. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_increment_demo.md">presentation walkthrough</a>, <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/index.html">gallery</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_requirements_evidence.md">acceptance checklist</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_tests.md">test record</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_handover.md">handover</a> distinguish observed results
 from remaining work.</p>
 <section id="receiving-pr-introduction" class="level2">
 <h2>How a receiving pull request works</h2>
@@ -176,6 +175,20 @@ separate training profile and installs Git Graph. The existing Oracle
 container is needed only for local qualification. GitHub Actions starts
 its own Oracle service. No APEX deployment or SQLcl PROJECT release
 occurs here.</p>
+<p>Start in an APEX_CICD checkout. If you finished E.27 using only its
+two disposable receiver clones, open Bash in a new training directory
+and run
+<code>git clone https://github.com/rstyczynski/APEX_CICD.git</code>
+followed by <code>cd APEX_CICD</code>. Keep that project checkout for
+both directions.</p>
+<p>Each cherry-pick creates a commit and needs a committer identity. Set
+a synthetic identity inside each disposable E.28 receiver after cloning
+and before the first pick. Use an external Bash terminal in either mode
+and change to the receiver directory you opened. These local Git
+settings apply only to that clone.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT</span></code></pre></div>
 <p>Each transfer is a standalone exercise. Clone the receiver at the
 start of its workflow, fetch the sender’s <code>main</code> directly
 from GitHub as <code>partner</code>, and delete the disposable receiver
@@ -280,18 +293,19 @@ documentation</a></p>
 <h2>2. Receive the single whitespace fix</h2>
 <p>In the <strong>1.x → 2.x</strong> workflow, <a href="https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x">2.x</a>
 is the local receiver and <a href="https://github.com/rstyczynski/APEX_CICD_E.28">1.x</a> stays on
-GitHub. Begin with a fresh 2.x exercise clone and use <code>training/e28/trim-base</code> as the receiving branch baseline (recorded commit <code>82b4c07</code>).</p>
+GitHub. Begin with a fresh 2.x exercise clone and use
+<code>training/e28/trim-base</code> as the receiving branch baseline
+(recorded commit <code>82b4c07</code>).</p>
 <section id="clone-the-2.x-receiver" class="level3 cli">
 <h3>Clone the 2.x receiver</h3>
 <p>Run in the project checkout. These commands create the forward
 exercise clone and inspect the recorded receiver base.</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward&quot;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/trim-base</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/trim-base</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
 </section>
 <section id="clone-the-2.x-receiver-in-vs-code" class="level3 vscode">
 <h3>Clone the 2.x receiver in VS Code</h3>
@@ -371,11 +385,11 @@ receiving branch from the intended receiving main baseline.</p>
 change replaces the return expression with
 <code>return &#39;Hello &#39;||trim(p_name);</code>. The complete resulting
 formatter is:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> format_message(p_name <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span> <span class="kw">is</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="st">&#39;Hello &#39;</span><span class="op">||</span><span class="fu">trim</span>(p_name);</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> format_message(p_name <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span> <span class="kw">is</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="st">&#39;Hello &#39;</span><span class="op">||</span><span class="fu">trim</span>(p_name);</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
 <p>This function formats a value without inserting rows. It is installed
 only by the explicit fixture installer in a fresh test schema.</p>
 <section id="select-the-source-commit-with-native-git" class="level3 cli">
@@ -384,19 +398,18 @@ only by the explicit fixture installer in a fresh test schema.</p>
 main, start the receiving branch at its baseline and cherry-pick only
 the whitespace correction. The <code>-x</code> option records the source
 commit in the receiving commit message.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/trim</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/trim-name training/e28/trim-base</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/trim</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/trim-base HEAD <span class="at">--</span> sql</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--format</span><span class="op">=</span>full training/e28/trim-base..HEAD</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/trim</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/trim-name training/e28/trim-base</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/trim</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/trim-base HEAD <span class="at">--</span> sql</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--format</span><span class="op">=</span>full training/e28/trim-base..HEAD</span></code></pre></div>
 <p>To inspect the already-open sprint PR without creating a
 duplicate:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span></code></pre></div>
 </section>
 <section id="select-the-source-commit-in-git-graph" class="level3 vscode">
 <h3>Select the source commit in Git Graph</h3>
@@ -507,7 +520,7 @@ receiving commit <code>83ae48a</code>. The deliberate failure and
 recovery replaced that candidate with one final receiving commit,
 <code>05f4d9e</code>, and only <code>sql/format_message.sql</code>
 changes. Its <code>-x</code> trailer names the source fix. Receiver main
-remains unchanged until the PR merge. <a href="../../../repo_interchange_e28/screenshots/02-forward-pr-exact-diff.png">Actual diff capture</a>
+remains unchanged until the PR merge. <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/02-forward-pr-exact-diff.png">Actual diff capture</a>
 and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/tests/forward-pr-initial.json">PR record</a> support that
 observation.</p>
 <figure>
@@ -536,8 +549,8 @@ uses Codex&#39;s delegated developer and maintainer responsibilities on one
 account, with no claim of independent-person approval.</p>
 <section id="inspect-native-check-evidence" class="level3 cli">
 <h3>Inspect native check evidence</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> run view 47925296012 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x <span class="at">--log</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1 <span class="at">--jq</span> <span class="st">&#39;{base:.base.sha,head:.head.sha,candidate:.merge_commit_sha,mergeable_state}&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> run view 47925296012 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x <span class="at">--log</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1 <span class="at">--jq</span> <span class="st">&#39;{base:.base.sha,head:.head.sha,candidate:.merge_commit_sha,mergeable_state}&#39;</span></span></code></pre></div>
 </section>
 <section id="inspect-the-receiving-review-in-github" class="level3 vscode">
 <h3>Inspect the receiving review in GitHub</h3>
@@ -559,7 +572,7 @@ enabled. On this same PR, head <code>4d4d2ca</code> deliberately used
 <code>rtrim</code>, leaving leading whitespace. Local and hosted run
 <code>47932151921</code> failed with ORA-20210. An actual native merge
 request returned HTTP 405, “Required status check receiving-fixture is
-failing.” Main remained unchanged. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/tests/forward-blocked-merge.log">Refusal record</a> and <a href="../../../repo_interchange_e28/screenshots/17-native-failed-check-merge-disabled.png">failed
+failing.” Main remained unchanged. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/tests/forward-blocked-merge.log">Refusal record</a> and <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/17-native-failed-check-merge-disabled.png">failed
 UI</a> preserve both boundaries.</p>
 <p>The contributor restored the exact original patch as head
 <code>05f4d9e2343efb290bf13677d745874e462dc120</code>. Local checks
@@ -607,18 +620,19 @@ training profile with a fresh 1.x receiver.</p>
 <h2>4. Receive the ordered dependent changes back</h2>
 <p>In the <strong>2.x → 1.x</strong> workflow, <a href="https://github.com/rstyczynski/APEX_CICD_E.28">1.x</a> is the
 local receiver and <a href="https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x">2.x</a>
-stays on GitHub. Begin with a fresh 1.x exercise clone and use <code>training/e28/limit-base</code> as the receiving branch baseline (recorded commit <code>42cf951</code>).</p>
+stays on GitHub. Begin with a fresh 1.x exercise clone and use
+<code>training/e28/limit-base</code> as the receiving branch baseline
+(recorded commit <code>42cf951</code>).</p>
 <section id="clone-the-1.x-receiver" class="level3 cli">
 <h3>Clone the 1.x receiver</h3>
 <p>Run in the project checkout. These commands create the reverse
 exercise clone and inspect the recorded receiver base.</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse&quot;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/limit-base</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/limit-base</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/limit-base</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/limit-base</span></code></pre></div>
 </section>
 <section id="clone-the-1.x-receiver-in-vs-code" class="level3 vscode">
 <h3>Clone the 1.x receiver in VS Code</h3>
@@ -716,22 +730,22 @@ checks the trimmed name before returning its greeting. The installer
 must compile the new function before compiling its caller. These changes
 do not alter the 1.x API or install diagnostics. Complete affected SQL
 follows.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> greeting_limit <span class="kw">return</span> <span class="dt">number</span> <span class="kw">is</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="dv">80</span>;</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> format_message(p_name <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span> <span class="kw">is</span></span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> greeting_limit <span class="kw">return</span> <span class="dt">number</span> <span class="kw">is</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="fu">length</span>(<span class="fu">trim</span>(p_name))<span class="op">&gt;</span>greeting_limit <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20106</span>,<span class="st">&#39;name too long&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="st">&#39;Hello &#39;</span><span class="op">||</span><span class="fu">trim</span>(p_name);</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ot">@@tables.sql</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ot">@@greeting_limit.sql</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ot">@@format_message.sql</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ot">@@save_message.sql</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ot">@@api.sql</span></span></code></pre></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="dv">80</span>;</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">function</span> format_message(p_name <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span> <span class="kw">is</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="fu">length</span>(<span class="fu">trim</span>(p_name))<span class="op">&gt;</span>greeting_limit <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20106</span>,<span class="st">&#39;name too long&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">return</span> <span class="st">&#39;Hello &#39;</span><span class="op">||</span><span class="fu">trim</span>(p_name);</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ot">@@tables.sql</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ot">@@greeting_limit.sql</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ot">@@format_message.sql</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ot">@@save_message.sql</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ot">@@api.sql</span></span></code></pre></div>
 </section>
 <section id="select-the-actual-partner-commits-in-order" class="level3 cli">
 <h3>Select the actual partner commits in order</h3>
@@ -739,17 +753,16 @@ follows.</p>
 sender’s <code>main</code> from GitHub, create the receiving branch at
 its recorded baseline and cherry-pick the three mapped commits with
 source trailers.</p>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/limit tag training/e28/formatter tag training/e28/install</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/name-limit training/e28/limit-base</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>full training/e28/limit-base..HEAD</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/limit-base HEAD <span class="at">--</span> sql</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/limit tag training/e28/formatter tag training/e28/install</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/name-limit training/e28/limit-base</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>full training/e28/limit-base..HEAD</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/limit-base HEAD <span class="at">--</span> sql</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span></code></pre></div>
 </section>
 <section id="select-the-dependent-commits-in-git-graph" class="level3 vscode">
 <h3>Select the dependent commits in Git Graph</h3>
@@ -928,7 +941,7 @@ review. A failed gate does not justify removing its assertion.
 Disposable local clones may be recreated in a new directory without
 changing the published history.</p>
 <p>The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_requirements_evidence.md">acceptance
-checklist</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_handover.md">handover</a>, <a href="../../../repo_interchange_e28/screenshots/index.html">gallery</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/chat/index.md">chat archive</a> preserve the state needed to
+checklist</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/sprint_E.28_handover.md">handover</a>, <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/screenshots/index.html">gallery</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.28/chat/index.md">chat archive</a> preserve the state needed to
 resume.</p>
 <p>Continue to E.29 to see a reviewed page change deployed and verify
 the resulting greeting in the running app.</p>
@@ -948,35 +961,35 @@ lesson · E.29 APEX page transfer and migration (VS Code)</a></p>
 div.sourceCode.manual-code-copy-host::before { padding-inline-start: 2.5rem; }
 .manual-code-copy-host:not(.sourceCode) > pre { padding-block-start: 2.25rem; }
 .manual-code-copy {
-  position: absolute;
-  inset: .15rem auto auto .35rem;
-  display: grid;
-  place-items: center;
-  inline-size: 1.65rem;
-  block-size: 1.65rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: .25rem;
-  background: #1a3b50;
-  color: #e4f0f8;
+position: absolute;
+inset: .15rem auto auto .35rem;
+display: grid;
+place-items: center;
+inline-size: 1.65rem;
+block-size: 1.65rem;
+margin: 0;
+padding: 0;
+border: 0;
+border-radius: .25rem;
+background: #1a3b50;
+color: #e4f0f8;
 }
 .manual-code-copy:hover, .manual-code-copy:focus-visible { background: #285671; }
 .manual-code-copy[data-feedback]::after {
-  content: attr(data-feedback);
-  position: absolute;
-  inset-inline-start: calc(100% + .25rem);
-  white-space: nowrap;
-  padding: 0 .35rem;
-  border-radius: .2rem;
-  background: #1a3b50;
-  font-size: .75rem;
-  pointer-events: none;
+content: attr(data-feedback);
+position: absolute;
+inset-inline-start: calc(100% + .25rem);
+white-space: nowrap;
+padding: 0 .35rem;
+border-radius: .2rem;
+background: #1a3b50;
+font-size: .75rem;
+pointer-events: none;
 }
 @media print {
-  .manual-copy { display: none; }
-  div.sourceCode.manual-code-copy-host::before { padding-inline-start: 20px; }
-  .manual-code-copy-host:not(.sourceCode) > pre { padding-block-start: revert; }
+.manual-copy { display: none; }
+div.sourceCode.manual-code-copy-host::before { padding-inline-start: 20px; }
+.manual-code-copy-host:not(.sourceCode) > pre { padding-block-start: revert; }
 }
 </style>
 <script>
@@ -1079,26 +1092,26 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
 <style>
 .chapter-with-copy-link { position: relative; }
 .chapter-copy-link {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
-  margin-inline-end: .25rem;
-  padding: 0;
-  border: 0;
-  border-radius: .25rem;
-  color: inherit;
-  background: transparent;
-  vertical-align: middle;
-  cursor: pointer;
+display: inline-grid;
+place-items: center;
+inline-size: 1.75rem;
+block-size: 1.75rem;
+margin-inline-end: .25rem;
+padding: 0;
+border: 0;
+border-radius: .25rem;
+color: inherit;
+background: transparent;
+vertical-align: middle;
+cursor: pointer;
 }
 .chapter-copy-link:hover, .chapter-copy-link:focus-visible { background: #e5eef5; }
 @media (min-width: 701px) {
-  .chapter-copy-link {
-    position: absolute;
-    inset-inline-start: -2.25rem;
-    inset-block-start: 1.2rem;
-  }
+.chapter-copy-link {
+position: absolute;
+inset-inline-start: -2.25rem;
+inset-block-start: 1.2rem;
+}
 }
 @media print { .chapter-copy-link { display: none } }
 </style>
