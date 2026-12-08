@@ -193,8 +193,7 @@ GitHub Actions starts Oracle for the receiving check.</p>
 <p>Use the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">shared
 GitHub CLI sign-in and Git credential setup</a>. Use a GitHub account
 with write access to the prepared public receivers so you can push and
-merge your own PR. The trainer configures branch protection once for
-<code>main-*</code> in each receiver. Every run creates a fresh base and
+merge your own PR. Both training repositories are already prepared. Their <code>main-*</code> branches require the <code>receiving-fixture</code> check. Every run creates a fresh base and
 receiving branch in both repositories, so trainees can work in parallel.
 <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub
 branch protection availability</a></p>
@@ -415,8 +414,7 @@ later in the exercise.</p>
 <section id="e28-forward-s2" class="level3">
 <h3>Publish your run’s base at S2</h3>
 <p>Run this in Bash to rename your local branch to your run’s base,
-fast-forward it to the <code>S2-parallel</code> tag and publish it. The
-trainer’s <code>main-*</code> rule applies to your base as soon as
+fast-forward it to the <code>S2-parallel</code> tag and publish it. The existing <code>main-*</code> rule applies to your base as soon as
 GitHub creates it. The final line prints the base and head names to use
 in VS Code.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2-parallel <span class="kw">&amp;&amp;</span></span>
@@ -783,8 +781,7 @@ later in the exercise.</p>
 <section id="e28-reverse-s2" class="level3">
 <h3>Publish your run’s base at S2</h3>
 <p>Run this in Bash to rename your local branch to your run’s base,
-fast-forward it to the <code>S2-parallel</code> tag and publish it. The
-trainer’s <code>main-*</code> rule applies to your base as soon as
+fast-forward it to the <code>S2-parallel</code> tag and publish it. The existing <code>main-*</code> rule applies to your base as soon as
 GitHub creates it. The final line prints the base and head names to use
 in VS Code.</p>
 <div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2-parallel <span class="kw">&amp;&amp;</span></span>
@@ -1139,9 +1136,7 @@ lesson · E.29 APEX page transfer and migration (VS Code)</a></p>
 <p>After reviewing the local practice commits, close the training
 workspaces and any extra terminals using their clones. In the original
 Bash session, remove only the temporary directory created for this run.
-The guard checks the expected directory name before deleting it. Your
-hosted base branch and PR remain available for review. A new run starts
-on fresh branches. For optional Oracle qualification, check that the
+The guard checks the expected directory name before deleting it. Your hosted branches and PR remain available for review. Cleanup of completed run branches is optional. A new run starts on fresh branches. For optional Oracle qualification, check that the
 receiving fixture verifier dropped its temporary schema.</p>
 <div class="sourceCode" id="cb51"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:-</span><span class="va">}</span><span class="st">&quot;</span> <span class="kw">in</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="ss">/e28-training.</span><span class="pp">??????</span><span class="kw">)</span></span>
