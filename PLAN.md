@@ -767,13 +767,13 @@ Demonstrate the E.28 test-and-review loop on a feature PR into `develop`, includ
 
 Validate selective commit order, receiving fixture results, candidate-to-release identity and subsequent development ancestry. Regress the E.28 receiving PR path and E.29 application and migration journey once their baselines are available. Git owns history, GitHub owns PR review and checks, and SQLcl PROJECT owns native release and deployment on the approved toolchain.
 
-The [CLI and VS Code preparation guide on GitHub Pages](https://rstyczynski.github.io/APEX_CICD/training/e30/) includes a synthetic Git rehearsal and the evidence to collect in the sprint.
+The completed [Partner branches and releases](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/) manual is available on GitHub Pages in CLI and VS Code modes.
 
 For the E.30 handover, complete the manual in the E.27/E.27.1 format with one switchable CLI and VS Code HTML walkthrough and shared checkpoints. Use the E.28 SQL selections and E.29 Hello/World deployment story to show how the linked source and receiving PRs lead through `develop` and `release` to tagged `main` and the running app. Link E.28, E.29 and E.30 in reading order so readers can follow the same story across the three manuals. When the sprint’s walkthrough is ready, update the existing GitHub Pages edition and verify both mode links and any illustrated steps.
 
 The PBI-130 walkthrough must satisfy [FR-14](docs/srs.md#fr-14--beginner-vs-code-partner-walkthroughs) at handover. [E.30 documentation](progress/E.30/sprint_E.30_documentation.md#beginner-vs-code-walkthrough-requirement).
 
-[FR-15](docs/srs.md#fr-15--publish-foundation-manuals-to-github-pages) applies to the completed E.30 manual at handover. [FR-16](docs/srs.md#fr-16--foundation-training-table-of-contents) requires an entry for the branch and release workflow, labeled as preparation until the completed manual is published.
+[FR-15](docs/srs.md#fr-15--publish-foundation-manuals-to-github-pages) applies to the completed E.30 manual at handover. [FR-16](docs/srs.md#fr-16--foundation-training-table-of-contents) requires a training index entry for **Partner branches and releases**.
 
 [FR-17](docs/srs.md#fr-17--introduce-git-and-github-concepts-in-foundation-manuals) applies to the branch and release walkthrough at handover. [BUG-75](BUGS.md#bug-75--e30-preparation-guide-only-partly-introduces-the-branching-workflow) tracks the gap in the current preparation guide.
 

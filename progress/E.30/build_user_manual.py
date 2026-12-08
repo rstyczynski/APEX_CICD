@@ -50,6 +50,6 @@ for line in [1,2]:
 m.write_text('\n'.join(x.rstrip() for x in s.splitlines())+'\n')
 # E.30 owns its reviewed local assets; rebuilding must not consume modified prior-sprint files.
 css=r/'sprint_E.30_user_manual.css';assert css.exists()
-subprocess.run(['pandoc',str(m),'--from=markdown-smart','--to=html5','--standalone','--section-divs','--toc','--toc-depth=2','--syntax-highlighting=zenburn','--css=sprint_E.30_user_manual.css','--include-after-body='+str(r/'manual-copy.html'),'--include-after-body='+str(r/'manual-mode.html'),'--metadata=title=Partner branches and native releases','--output='+str(r/'sprint_E.30_user_manual.html')],check=True)
+subprocess.run(['pandoc',str(m),'--from=markdown-smart','--to=html5','--standalone','--section-divs','--toc','--toc-depth=2','--syntax-highlighting=zenburn','--css=sprint_E.30_user_manual.css','--include-after-body='+str(r/'manual-copy.html'),'--include-after-body='+str(r/'manual-mode.html'),'--metadata=title=Partner branches and releases','--output='+str(r/'sprint_E.30_user_manual.html')],check=True)
 p=r/'sprint_E.30_user_manual.html';p.write_text(re.sub(r'<header id="title-block-header">.*?</header>','',p.read_text(),flags=re.S))
 print('Built synchronized E.30 Markdown and switchable offline HTML')

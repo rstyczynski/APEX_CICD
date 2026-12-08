@@ -4,6 +4,8 @@
 
 The completed guide is available in [CLI mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli) and [VS Code mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode). The existing [E.30 alias](https://rstyczynski.github.io/APEX_CICD/training/e30/) remains supported. The [series index](https://rstyczynski.github.io/APEX_CICD/training/foundation/) lists the four manuals in order, labels E.30 Execution and handover edition, and links both modes. Existing source-repository README links to /training/ are supported by a small static redirect to this canonical index.
 
+The [title update](https://github.com/rstyczynski/APEX_CICD/actions/runs/48074460935) published **Partner branches and releases** in the index, manual heading and browser tab at commit `c068fd775788c22c8a70a6488598c1a5e56f9996`. The updated HTML preserves all chapter anchors, and Chrome verified all seven legacy chapter links in both modes on both E.30 addresses.
+
 ## Verification and revisions
 
 Revisionce094bc4f80c2f043c5be962a11ea8697dfb2d92 passed97 live resource byte comparisons and native Chrome inspection of all eight series mode links and their backlinks. The completed manual supersedes preparation, while historical synthetic rehearsal receipts remain explicitly historical. The initial push was safely refused because gh-pages advanced; newer shared index/manual history was merged without force or overwriting prior manuals.
