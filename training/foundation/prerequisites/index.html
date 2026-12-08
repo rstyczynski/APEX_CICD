@@ -21,6 +21,13 @@
     <h1>Foundation training prerequisites</h1>
     <p>Set up your terminal and check access to both Foundation repositories before starting Selective SQL transfers in CLI mode.</p>
 
+    <h2 id="database-requirements">Which tutorials need a database?</h2>
+    <ul>
+      <li><strong>E.27 / E.27.1 and E.28.</strong> You can complete the Git transfer and pull request exercises without a local database. GitHub Actions starts its own temporary Oracle service. For optional local SQL validation, work with the lab operator. You need Python 3, the APEX_CICD checkout with the fixture verifier and test manifest, and an existing <code>apex-cicd</code> Podman connection with the <code>apex-db</code> container, Oracle <code>FREEPDB1</code> and SQL*Plus. See the <a href="../selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">E.27 Oracle validation instructions</a>.</li>
+      <li><strong>E.29 and E.30.</strong> You can complete the Git and release ZIP inspection steps without a database. Live deployment and migration use an already prepared Podman lab with Oracle, APEX and ORDS. The lab operator provides the running <code>apex-db</code> container on the <code>apex-cicd</code> connection, the <code>FREEPDB1</code> database service and the <code>E1_DEV_C</code> APEX workspace. Browser exercises also require an APEX workspace login.</li>
+    </ul>
+    <p>Follow the <a href="../apex-page-transfer-and-migration/?mode=cli#prepare-a-fresh-oracle-and-apex-training-target">Oracle and APEX training target setup</a> for E.29 and E.30. It shows how to create a disposable schema and generate its credentials for SQLcl. For E.30, select the <code>e30-patch</code> or <code>e30-migration</code> profile for the route you plan to run, with a separate private credential file for each target.</p>
+
     <h2>1. Install the tools</h2>
     <ul>
       <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>.</li>
@@ -54,9 +61,6 @@ git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundati
 git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git refs/heads/main</code></pre>
     <p>If the login is wrong, check the selected GitHub CLI account and whether a token is overriding it. If Git reports “repository not found” or an authentication error, confirm you accepted both invitations and that your HTTPS credential helper is using the invited account. Ask the repository owner to verify access if either remote still fails.</p>
     <p><a href="../selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
-
-    <h2>Optional Oracle validation</h2>
-    <p>The Git transfer exercises run locally with the tools above. To repeat the SQL fixture checks, work with the lab operator. You need Python 3, the APEX_CICD checkout containing the E.27 verifier and test manifest, and the prepared <code>apex-cicd</code> Podman connection and <code>apex-db</code> container with Oracle <code>FREEPDB1</code> and SQL*Plus. See the lesson’s <a href="../selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">Oracle validation instructions</a>.</p>
   </main>
 </body>
 </html>
