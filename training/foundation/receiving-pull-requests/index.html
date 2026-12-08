@@ -159,10 +159,10 @@ the partner’s main on GitHub. Cherry-pick creates U2 on the receiving
 branch from a selected source commit. A failed check blocks the PR until
 a correction is pushed and the checks are rerun.</figcaption>
 </figure>
-<p>Follow the diagram on your own receiving repository. The training
-repositories provide the <code>S1</code> and <code>S2</code> tags. You
-create <code>U1</code>, <code>U2</code>, <code>U3</code> and
-<code>S3</code> as you reach those commits.</p>
+<p>Follow the diagram in the prepared receiving repositories. Each one
+starts with <code>main</code> at <code>S1</code> and already has the
+<code>S2</code> tag. You create <code>U1</code>, <code>U2</code>,
+<code>U3</code> and <code>S3</code> as you reach those commits.</p>
 <ol type="1">
 <li><strong>S1</strong> is the receiver’s <code>main</code> when you
 clone it. <strong>S2</strong> is the next recorded commit. Advance
@@ -188,12 +188,13 @@ The original sprint PRs are linked in <a href="#handoff-and-recovery">Handoff an
 training profile below with Git Graph and the GitHub Pull Requests
 extension. GitHub Actions starts Oracle for the receiving check.</p>
 <p>Use the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">shared
-GitHub CLI sign-in and Git credential setup</a>. You need permission to
-create and administer a GitHub exercise repository and run GitHub
-Actions. The tutorial creates two public repositories using the
-already-public training history. This lets you exercise required checks
-and merge blocking on GitHub Free. Use only the sample files and commits
-in this exercise. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub
+GitHub CLI sign-in and Git credential setup</a>. Use a GitHub account
+with administrator access to the prepared public receivers. The
+repositories are already hosted on GitHub and support the required check
+on GitHub Free. Each receiver is ready while its hosted
+<code>main</code> is at <code>S1</code>. After a completed run, a
+trainer must prepare the receiver again before another learner can
+replay it on <code>main</code>. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub
 branch protection availability</a></p>
 <section id="authorize-github-cli" class="level3">
 <h3>Authorize GitHub CLI in the browser</h3>
@@ -327,23 +328,18 @@ receiver at S1</a>.</p>
 <h2>2. Receive the single whitespace fix</h2>
 <section id="clone-the-2.x-receiver" class="level3">
 <h3>Prepare and clone the 2.x receiver at S1</h3>
-<p>Clone the receiver at tag <strong>S1</strong> and start your local
-<code>main</code> there.</p>
+<p>Clone the <a href="https://github.com/rstyczynski/APEX_CICD_E.28_Training_2x">prepared
+2.x receiver</a> at <strong>S1</strong> and open its local
+<code>main</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run Prerequisites first<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 <span class="at">--single-branch</span> https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git receiver-2x <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 <span class="at">--single-branch</span> https://github.com/rstyczynski/APEX_CICD_E.28_Training_2x.git receiver-2x <span class="kw">&amp;&amp;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> receiver-2x <span class="kw">&amp;&amp;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> main S1</span></code></pre></div>
-<p>Set the identity used for the exercise commits. Push
-<code>main</code> at S1 to a new public exercise repository under your
-account. From here on, <code>origin</code> is your exercise receiver and
-<code>lesson-source</code> is the published training history.</p>
+<p>Set the identity and branch name used for the exercise commits.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/trim-name&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> api user <span class="at">--jq</span> .login<span class="va">)</span><span class="st">/e28-receiver-2x-</span><span class="va">${E28_TRAINING</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin lesson-source <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REMOTE</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span></span></code></pre></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&#39;rstyczynski/APEX_CICD_E.28_Training_2x&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/trim-name&#39;</span></span></code></pre></div>
 <div class="vscode">
 <p>In the training window, choose <strong>File: Open Folder</strong> and
 open the <code>receiver-2x</code> folder inside the temporary exercise
@@ -355,11 +351,14 @@ using the same Bash session for the copyable commands.</p>
 <h3>Advance main to S2 and protect it</h3>
 <p>Fast-forward your exercise <code>main</code> from S1 to
 <strong>S2</strong>. This commit adds the <code>receiving-fixture</code>
-workflow. Fetch the <code>S2</code> tag and push the fast-forward to
-your receiver.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch lesson-source tag S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
+workflow. The block checks that the hosted <code>main</code> is still at
+<code>S1</code>, then fetches <code>S2</code> from the receiver and
+pushes the fast-forward. If GitHub’s <code>main</code> has already
+moved, the block stops before pushing.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S1<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
 <p>Use GitHub’s <a href="https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection">branch-protection
 API</a> through GitHub CLI. This one command makes
 <code>receiving-fixture</code> required on <code>main</code>, requires
@@ -477,7 +476,7 @@ space survives. Amend the last local cherry-pick before publishing. The
 cherry-pick’s source trailer stays on the commit. This is the first
 published tip, <strong>U2</strong>.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_PR_REMOTE</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
@@ -613,23 +612,18 @@ final cleanup removes this run’s local clones.</p>
 <h2>4. Receive the ordered dependent changes back</h2>
 <section id="clone-the-1.x-receiver" class="level3">
 <h3>Prepare and clone the 1.x receiver at S1</h3>
-<p>Clone the receiver at tag <strong>S1</strong> and start your local
-<code>main</code> there.</p>
+<p>Clone the <a href="https://github.com/rstyczynski/APEX_CICD_E.28_Training_1x">prepared
+1.x receiver</a> at <strong>S1</strong> and open its local
+<code>main</code>.</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run Prerequisites first<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 <span class="at">--single-branch</span> https://github.com/rstyczynski/APEX_CICD_E.28.git receiver-1x <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 <span class="at">--single-branch</span> https://github.com/rstyczynski/APEX_CICD_E.28_Training_1x.git receiver-1x <span class="kw">&amp;&amp;</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> receiver-1x <span class="kw">&amp;&amp;</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> main S1</span></code></pre></div>
-<p>Set the identity used for the exercise commits. Push
-<code>main</code> at S1 to a new public exercise repository under your
-account. From here on, <code>origin</code> is your exercise receiver and
-<code>lesson-source</code> is the published training history.</p>
+<p>Set the identity and branch name used for the exercise commits.</p>
 <div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/name-limit&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> api user <span class="at">--jq</span> .login<span class="va">)</span><span class="st">/e28-receiver-1x-</span><span class="va">${E28_TRAINING</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin lesson-source <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REMOTE</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span></span></code></pre></div>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&#39;rstyczynski/APEX_CICD_E.28_Training_1x&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/name-limit&#39;</span></span></code></pre></div>
 <div class="vscode">
 <p>In the training window, choose <strong>File: Open Folder</strong> and
 open the <code>receiver-1x</code> folder inside the temporary exercise
@@ -641,11 +635,14 @@ using the same Bash session for the copyable commands.</p>
 <h3>Advance main to S2 and protect it</h3>
 <p>Fast-forward your exercise <code>main</code> from S1 to
 <strong>S2</strong>. This commit adds the <code>receiving-fixture</code>
-workflow. Fetch the <code>S2</code> tag and push the fast-forward to
-your receiver.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch lesson-source tag S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
+workflow. The block checks that the hosted <code>main</code> is still at
+<code>S1</code>, then fetches <code>S2</code> from the receiver and
+pushes the fast-forward. If GitHub’s <code>main</code> has already
+moved, the block stops before pushing.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S1<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
 <p>Use GitHub’s <a href="https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection">branch-protection
 API</a> through GitHub CLI. This one command makes
 <code>receiving-fixture</code> required on <code>main</code>, requires
@@ -794,7 +791,7 @@ space survives. Amend the last local cherry-pick before publishing. The
 cherry-pick’s source trailer stays on the commit. This is the first
 published tip, <strong>U2</strong>.</p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_PR_REMOTE</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
@@ -968,8 +965,8 @@ lesson · E.29 APEX page transfer and migration (VS Code)</a></p>
 <p>After reviewing the local practice commits, close the training
 workspaces and any extra terminals using their clones. In the original
 Bash session, remove only the temporary directory created for this run.
-The guard checks the expected directory name before deleting it. Your
-GitHub exercise repositories and PRs remain available for review. For
+The guard checks the expected directory name before deleting it. The
+prepared GitHub receivers and their PRs remain available for review. For
 optional Oracle qualification, check that the receiving fixture verifier
 dropped its temporary schema.</p>
 <div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:-</span><span class="va">}</span><span class="st">&quot;</span> <span class="kw">in</span></span>
