@@ -667,19 +667,16 @@ starts at <code>v2.0.0</code>.</p>
 <section id="fetch-1.x-and-inspect-the-fix" class="level3">
 <h3>Fetch 1.x and inspect the fix</h3>
 <div class="cli">
-<p>Run this block in <code>foundation-2x</code> to inspect the patch
-before applying it. The apply block below can also fetch the tag
-directly when you run it on a fresh receiver.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="ot">! </span><span class="fu">git</span> remote get-url partner <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> fetch partner main</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> fetch partner tag training/e27/trim</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> show training/e27/trim <span class="at">--</span> sql/format_message.sql</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> diff HEAD training/e27/trim <span class="at">--</span> sql/format_message.sql</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<p>This block enters the 2.x clone, fetches the 1.x tag, and shows the
+patch before you apply it.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ot">! </span><span class="fu">git</span> remote get-url partner <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e27/trim <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show training/e27/trim <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff HEAD training/e27/trim <span class="at">--</span> sql/format_message.sql</span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-forward-remote"></span></p>
@@ -732,20 +729,17 @@ expression from <code>return &#39;Hello &#39;||p_name;</code> to
 <section id="apply-and-verify-the-fix" class="level3">
 <h3>Apply and verify the fix</h3>
 <div class="cli">
-<p>Run this block in the <code>foundation-2x</code> receiver on local
-<code>main</code> at <code>v2.0.0</code>. It fetches the tag from the
-1.x repository if you have not fetched it yet, then cherry-picks the fix
-and verifies the result.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="ot">! </span><span class="fu">git</span> show-ref <span class="at">--verify</span> <span class="at">--quiet</span> refs/tags/training/e27/trim<span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">git</span> fetch https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git tag training/e27/trim</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> cherry-pick <span class="at">-x</span> refs/tags/training/e27/trim</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> rev-list <span class="at">--count</span> v2.0.0..HEAD</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> diff v2.0.0 HEAD <span class="at">--</span> sql</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<p>This block enters the 2.x clone you prepared at <code>v2.0.0</code>,
+fetches the 1.x tag if needed, then cherry-picks the fix and verifies
+the result.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ot">! </span><span class="fu">git</span> show-ref <span class="at">--verify</span> <span class="at">--quiet</span> refs/tags/training/e27/trim<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> fetch https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git tag training/e27/trim</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> refs/tags/training/e27/trim <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-list <span class="at">--count</span> v2.0.0..HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff v2.0.0 HEAD <span class="at">--</span> sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-forward-pick-1"></span></p>
