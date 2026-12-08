@@ -704,7 +704,7 @@ Closed on 2026-12-07 after explicit Product Owner acceptance of the E.27 handove
 
 ## Sprint E.27.1 - Replicate the E.27 walkthrough in VS Code
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: none
 Regression: none
@@ -714,6 +714,9 @@ By explicit Product Owner direction, reproduce the maintained E.27 user manual a
 Backlog Items:
 
 * PBI-132. Replay E.27 graphically in VS Code with an illustrated walkthrough
+
+Closed on 2026-12-07 by explicit Product Owner instruction. The [closure record](progress/E.27.1/sprint_E.27.1_closure.md) records accepted scope and the historical privacy deviation.
+
 
 ## Sprint E.28 - Review partner SQL transfers through receiving pull requests
 

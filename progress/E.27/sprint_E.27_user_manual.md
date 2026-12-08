@@ -1,10 +1,10 @@
-# Foundation partner transfer guide
+# E.27 / E.27.1 · Selective SQL transfers {#foundation-partner-transfers}
 
 [Open the interactive manual](sprint_E.27_user_manual.html).
 
-The [E.27 closure](../E.27/sprint_E.27_closure.md) records acceptance of the CLI exercise. The [E.27.1 handover](../E.27.1/sprint_E.27.1_handover.md) records the graphical replay and its outstanding privacy disposition.
+The [E.27 closure](../E.27/sprint_E.27_closure.md) records acceptance of the original CLI exercise. The [E.27.1 handover](../E.27.1/sprint_E.27.1_handover.md) and [capture gallery](../E.27.1/screenshots/index.html) preserve the earlier graphical rehearsal.
 
-Use the mode selector to read the same step in CLI or VS Code. For a first run, follow one mode from setup through validation. The CLI examples use the folder names and shell variable created during CLI setup. When comparing modes, keep working in the same two training clones.
+Use the mode selector to read the same step in CLI or VS Code. Each direction is a standalone exercise. Clone the receiver at the start of its section, fetch the sender from GitHub as `partner`, then clean up the receiving clone before starting the other direction.
 
 ## Start with the problem
 
@@ -22,20 +22,20 @@ You will practice in local training copies. The commands below do not push your 
 
 ## The few Git terms you need
 
-A **repository** stores the history of a project. The **working tree** is the set of checked-out files you can open and edit. This exercise gives 1.x and 2.x separate working trees.
+A **repository** stores the history of a project. The **working tree** is the set of checked-out files you can open and edit. Each exercise opens one receiving working tree.
 
-A **remote** is a named address for a repository. It can point to GitHub or to another folder on your machine, as `partner` does here.
+A **remote** is a named address for a repository. In this lesson, `origin` points to the receiving repository on GitHub and `partner` points to the sending repository on GitHub.
 
-- **Clone** creates a local repository from an existing one. It downloads history, names the source remote `origin` by default, and checks out a starting version into a new folder. Use it once for each training copy.
-- **Fetch** brings history into a repository you already have. After you add the other training copy as a remote named `partner`, fetching it updates the **remote-tracking branch** `partner/main`, your local record of the partner's `main`. You can inspect the downloaded revisions while your checked-out files and local `main` stay where they were.
+- **Clone** creates a local repository from an existing one. It downloads history, names the source remote `origin` by default, and checks out a starting version into a new folder. Use it to create the receiver for the direction you are practicing.
+- **Fetch** brings history into a repository you already have. After you add the sending GitHub repository as a remote named `partner`, fetching it updates the **remote-tracking branch** `partner/main`, your local record of the partner's `main`. You can inspect the downloaded revisions while your checked-out files and local `main` stay where they were.
 
 Git stores the fetched history, including versioned file contents, in its internal repository storage. A **submodule** records a separate repository at a specific commit and can have its own checked-out files in a subdirectory.
 
-A **commit** records a snapshot of your files, with a message describing the change. For example, after fixing the greeting, you create a commit to record that fix.
+A **commit** records a snapshot of your files, with a message describing the change. The original whitespace fix is one commit. Cherry-picking creates a receiving commit with the same change.
 
-Each commit has a **hash**, an identifier calculated by Git, often displayed in shortened form such as `1c12d62`. You do not choose this value; your training commit's hash may differ from the examples.
+Each commit has a **hash**, an identifier calculated by Git, often displayed in shortened form such as `1c12d62`. Git calculates this value. Your receiving commit hashes can differ from the recorded results.
 
-A **tag** gives a commit a readable name that you choose, such as `e27-whitespace-fix`. In `git show`, `git diff`, and `git cherry-pick`, you can use this tag instead of the hash to select the same commit. The commit is the recorded snapshot, the hash identifies it, and the tag is a convenient name pointing to it.
+A **tag** gives a commit a readable name. For example, `v2.0.0` selects the exact 2.x release from which the forward exercise starts.
 
 A **branch**, such as **main**, tracks the current commit in a line of work and advances as you add commits. A tag stays at its selected commit.
 
@@ -43,11 +43,13 @@ A **release** is a version published for others to use. In these repositories, e
 
 A **diff** shows which lines differ. **cherry-pick** applies only the commit IDs you choose to your local main. Its **-x** option records each source ID in the new receiving commit. Receiving commit IDs can differ even when the SQL change is the same.
 
+![In the forward exercise, fetch updates the receiver’s local partner/main from the partner’s main on GitHub. Cherry-picking the whitespace fix creates S2 on the receiver’s local main, which started at S1.](../E.27/selective-transfer-workflow.png)
+
 ## 1. Prepare a training area
 
 Use Bash on macOS, Linux or Git Bash on Windows, with Git and GitHub CLI installed. Both GitHub CLI and Git over HTTPS need authenticated read access to the two private repositories. If GitHub CLI is your HTTPS credential helper, `gh auth setup-git` configures Git to use your current GitHub CLI authentication. Start a terminal anywhere and keep it open for both exercises so `E27_TRAINING` continues to name your training folder.
 
-The first commands only check your installed Git and active GitHub account, then create an empty temporary folder. If either check fails, stop and ask the repository owner for setup/access help. This guide does not copy credentials. The last line prints where your two local copies will live.
+The first commands only check your installed Git and active GitHub account, then create an empty temporary folder. If either check fails, stop and ask the repository owner for setup/access help. This guide does not copy credentials. The last line prints where each disposable receiver will be created.
 
 ```bash
 git --version
@@ -60,308 +62,125 @@ printf 'Training folder: %s\n' "$E27_TRAINING"
 
 ## 2. Receive the single fix in 2.x
 
-### Make the fix in the sending 1.x copy
+For **1.x → 2.x**, the receiver is 2.x at `v2.0.0`. The whitespace fix is already on 1.x GitHub main as `1c12d620f2263e3962493669cd31bd6c1ff5e966`.
 
-First act as the 1.x developer. Clone release `v1.1.0`, create local `main`, and set the identity for this training clone.
+### Clone the 2.x receiver
 
-Git requires an author name and email to create commits. The example identity, `Foundation training <foundation-training@example.invalid>`, lets the exercise work even if you have no Git identity configured and labels the commits as practice. It is not a GitHub account and needs no registration. These settings apply only to this clone; they do not change your global Git identity. You can use your own name and email instead.
-
-**This identity does not block pushes.** Git records it in commits, but GitHub uses your authentication credentials and repository permissions to authorize a push. You could still push commits bearing the training identity. Keep these exercises local as instructed.
+Use the terminal where you set `E27_TRAINING`. Clone 2.x at the release tag, create local `main` there and set a training identity for the receiving commit.
 
 ```bash
-git clone --quiet --branch v1.1.0 https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git "$E27_TRAINING/foundation-1x"
-git -C "$E27_TRAINING/foundation-1x" switch -c main
-git -C "$E27_TRAINING/foundation-1x" config user.name 'Foundation training'
-git -C "$E27_TRAINING/foundation-1x" config user.email 'foundation-training@example.invalid'
+git clone --branch v2.0.0 https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git "$E27_TRAINING/foundation-2x"
+cd "$E27_TRAINING/foundation-2x"
+git switch -c main
+git config user.name 'Foundation training'
+git config user.email 'foundation-training@example.invalid'
+git status --short --branch
 ```
 
-Update `sql/format_message.sql` in that clone. The function adds `Hello ` to the supplied name; `trim(p_name)` removes leading and trailing spaces from that name. This writes the SQL source file only; it does not execute SQL or connect to a database.
+**Checkpoint:** Local `main` is clean and starts at `v2.0.0`.
+
+### Fetch 1.x and inspect the fix
 
 ```bash
-cat > "$E27_TRAINING/foundation-1x/sql/format_message.sql" <<'SQL'
-create or replace function format_message(p_name varchar2) return varchar2 is
-begin
-return 'Hello '||trim(p_name);
-end;
-/
-SQL
-git -C "$E27_TRAINING/foundation-1x" diff -- sql/format_message.sql
+git remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git
+git fetch --no-tags partner main
+git fetch --no-tags partner tag training/e27/trim
+git show training/e27/trim -- sql/format_message.sql
+git diff HEAD training/e27/trim -- sql/format_message.sql
 ```
 
-**Checkpoint:** The diff changes only `return 'Hello '||p_name;` to `return 'Hello '||trim(p_name);`. Stop if it shows other changes.
+**Checkpoint:** The source patch changes the return expression from `return 'Hello '||p_name;` to `return 'Hello '||trim(p_name);`. The receiver is still at `v2.0.0`.
 
-Record the fix as a commit, then give it the human-readable Git tag `e27-whitespace-fix`. A tag names a specific commit and stays there when `main` advances. Later commands use this tag to select your fix. Note that the underlying commit is identified by a hash e.g. `1c12d62`, we do use tags to make human life easier.
+### Apply and verify the fix
 
 ```bash
-git -C "$E27_TRAINING/foundation-1x" add sql/format_message.sql
-git -C "$E27_TRAINING/foundation-1x" commit -m 'Fix greeting whitespace'
-git -C "$E27_TRAINING/foundation-1x" tag e27-whitespace-fix
-git -C "$E27_TRAINING/foundation-1x" log -1 --oneline --decorate e27-whitespace-fix
-git -C "$E27_TRAINING/foundation-1x" status --short --branch
+git cherry-pick -x training/e27/trim
+git rev-list --count v2.0.0..HEAD
+git diff v2.0.0 HEAD -- sql
+git log -1 --format=%B
 ```
 
-**Checkpoint:** Before the commit, the formatter appeared as a changed file. After the commit, the changes list is empty. In history, both `main` and `e27-whitespace-fix` now label the fix commit one step above `v1.1.0`.
+**Checkpoint:** Local `main` is one commit ahead of `v2.0.0`. Only `sql/format_message.sql` changed. The new commit records source `1c12d62`. The [recorded failing assertion](../E.27/tests/forward-before-red.log) and [passing assertion](../E.27/tests/forward-after-green.log) show `ORA-20210: whitespace regression` before the fix and `TRIM_PASS` afterward.
 
-### Open the receiving copy
+### Clean up the forward workflow
 
-**Sender: 1.x. Receiver: 2.x.** These commands read GitHub and create only the local 2.x training copy. We start at the recorded 2.0.0 release so the original defect is still present. Git may briefly mention a detached HEAD while opening a release tag. The next command creates local main at that snapshot.
-
-The local training identity lets someone without a configured Git identity create rehearsal commits. It applies only to this disposable clone and is not your publishing identity.
-
-```bash
-git clone --quiet --branch v2.0.0 https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git "$E27_TRAINING/foundation-2x"
-git -C "$E27_TRAINING/foundation-2x" switch -c main
-git -C "$E27_TRAINING/foundation-2x" config user.name 'Foundation training'
-git -C "$E27_TRAINING/foundation-2x" config user.email 'foundation-training@example.invalid'
-git -C "$E27_TRAINING/foundation-2x" status --short --branch
-```
-
-**Checkpoint:** The 2.x receiver is on clean local main at `v2.0.0`. Stop if it has pending changes.
-
-### Compare source and target before the transfer
-
-Open the formatter in VS Code's comparison view: **source 1.x on the left, target 2.x on the right**. The `code` command must be available on PATH. This opens a view without changing either file.
-
-```bash
-code --diff "$E27_TRAINING/foundation-1x/sql/format_message.sql" "$E27_TRAINING/foundation-2x/sql/format_message.sql"
-```
-
-Alternatively, use the terminal to compare the same files (source first, target second). `diff -u` prints differences and returns status 1 when files differ, 0 when they match, and a value greater than 1 on error. No output means the files match.
-
-```bash
-diff -u "$E27_TRAINING/foundation-1x/sql/format_message.sql" "$E27_TRAINING/foundation-2x/sql/format_message.sql"
-```
-
-**Checkpoint:** Read the revision or folder labels first. The **1.x source** line contains `trim(p_name)`. The **2.x receiver** line at `v2.0.0` contains bare `p_name`. A terminal diff with the source first marks the fixed line with a minus because it describes how to turn the first file into the second. The transfer will bring the fixed line into 2.x.
-
-### Read the sender's history and compare the fix
-
-Now act as the 2.x developer. Add your local 1.x clone as `partner` and fetch its `main` and the `e27-whitespace-fix` tag. A Git remote can point to a local repository as well as a GitHub URL. Using the local clone makes your newly created commit available without pushing it. In team work, the sender would push the commit and the receiver would fetch the shared repository's URL.
-
-`log` lists the sender's history, `show` displays your fix's summary, and `diff` compares its file with the receiving copy. `HEAD` means your currently checked-out commit. These commands leave the receiving working files unchanged.
-
-```bash
-git -C "$E27_TRAINING/foundation-2x" remote add partner "$E27_TRAINING/foundation-1x"
-git -C "$E27_TRAINING/foundation-2x" fetch partner main tag e27-whitespace-fix
-git -C "$E27_TRAINING/foundation-2x" log --oneline partner/main -- sql/format_message.sql
-git -C "$E27_TRAINING/foundation-2x" show --stat e27-whitespace-fix
-git -C "$E27_TRAINING/foundation-2x" diff HEAD e27-whitespace-fix -- sql/format_message.sql
-```
-
-**Checkpoint:** The selected commit changes only sql/format_message.sql. The diff removes `return 'Hello '||p_name;` and adds `return 'Hello '||trim(p_name);`. The trim function removes the extra spaces. Other differences between the two repositories are not part of this fix.
-
-### Apply that one recorded change
-
-This command changes the receiving local SQL file and adds one local commit. It does not publish to GitHub.
-
-```bash
-git -C "$E27_TRAINING/foundation-2x" cherry-pick -x e27-whitespace-fix
-git -C "$E27_TRAINING/foundation-2x" rev-list --count v2.0.0..HEAD
-git -C "$E27_TRAINING/foundation-2x" diff v2.0.0..HEAD -- sql/format_message.sql
-git -C "$E27_TRAINING/foundation-2x" log -1 --format=%B
-```
-
-**Checkpoint:** After the fetch, 2.x main was still at `v2.0.0`, zero commits ahead. After the cherry-pick, main is one commit ahead and its formatter contains `trim(p_name)`. Compare the two current formatter files again: both now contain that line. Compare 2.x main with its **own baseline** to see the edit. In the recorded run, the new 2.x commit was `3b14831` and its `cherry picked from commit` trailer identifies the 1.x source `1c12d62`. In your run, match the trailer to your source tag.
-
-The recorded Oracle check changed from `ORA-20210: whitespace regression` to `TRIM_PASS` on the same padded input. [Actual failing assertion before the fix](../E.27/tests/forward-before-red.log) and [passing assertion afterward](../E.27/tests/forward-after-green.log) show what Oracle observed. The complete SQL validation section below explains how to rerun those receiving checks in the prepared lab.
+Preserve any results you need and close any outside terminal using the clone. In CLI mode, run `cd "$E27_TRAINING"`. Use your file manager to delete only the 2.x disposable clone. Its folder is `foundation-2x` in CLI mode and `APEX_CICD_E.27_Foundation_2x` in VS Code mode. Keep the parent training directory for the reverse exercise.
 
 ## 3. Receive the related changes in 1.x
 
-### Make the changes in the sending 2.x copy
+For **2.x → 1.x**, start with a fresh 1.x receiver at `training/e27/trim` (recorded commit `1c12d620f2263e3962493669cd31bd6c1ff5e966`). That published commit already contains the 1.x whitespace fix and is the recorded parent of the three receiving changes.
 
-Act as the 2.x developer in the clone updated in exercise 2. Create each change as a separate commit and tag it immediately. These commands write SQL files and Git history locally; they do not execute SQL or push to GitHub.
+### Clone the 1.x receiver
 
-First add `greeting_limit`, a function that returns the maximum name length, 80 characters.
-
-```bash
-cat > "$E27_TRAINING/foundation-2x/sql/greeting_limit.sql" <<'SQL'
-create or replace function greeting_limit return number is
-begin
-return 80;
-end;
-/
-SQL
-```
-
-Record this new function and tag its commit.
+Use the terminal where you set `E27_TRAINING`. Clone 1.x, then set the local main of this fresh training copy to the recorded baseline. Set the training identity before creating the receiving commits.
 
 ```bash
-git -C "$E27_TRAINING/foundation-2x" add sql/greeting_limit.sql
-git -C "$E27_TRAINING/foundation-2x" commit -m 'Define greeting name limit'
-git -C "$E27_TRAINING/foundation-2x" tag e27-define-limit
+git clone https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git "$E27_TRAINING/foundation-1x"
+cd "$E27_TRAINING/foundation-1x"
+git fetch --no-tags origin tag training/e27/trim
+git switch --detach training/e27/trim
+git switch -C main
+git config user.name 'Foundation training'
+git config user.email 'foundation-training@example.invalid'
+git status --short --branch
 ```
 
-Next add an independent diagnostics function. It returns a 2.x-only label and will be excluded from the transfer. Commit it between the related changes so the receiving team must select commits individually.
+**Checkpoint:** Local `main` is clean at `1c12d62`.
+
+### Fetch 2.x and select the dependent commits
+
+Pick these source commits in order:
+
+1. `fee54cf54c91240186d4ca5923de02922ad5246c` adds `sql/greeting_limit.sql`, which returns 80.
+2. `83c6bfbaa1bebf6943be953df62397d5910aa17c` makes `sql/format_message.sql` call the limit.
+3. `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` updates `sql/install.sql` to compile the limit before the formatter.
+
+Skip `874ab1719dfc288a5440eedb8edf1b6d6786f972`, which adds the separate 2.x diagnostics file. The [complete reverse SQL](#complete-sql-added-by-the-reverse-transfer) shows how the selected files fit together.
+
+Fetch 2.x main and inspect the changed files in all four source commits.
 
 ```bash
-cat > "$E27_TRAINING/foundation-2x/sql/diagnostics.sql" <<'SQL'
-create or replace function line_diagnostic return varchar2 is
-begin
-return '2x-only diagnostic';
-end;
-/
-SQL
-git -C "$E27_TRAINING/foundation-2x" add sql/diagnostics.sql
-git -C "$E27_TRAINING/foundation-2x" commit -m 'Add 2.x diagnostics'
-git -C "$E27_TRAINING/foundation-2x" tag e27-diagnostics-only
+git remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git
+git fetch --no-tags partner main
+git fetch --no-tags partner tag training/e27/limit tag training/e27/diagnostics tag training/e27/formatter tag training/e27/install
+git show --format=oneline --name-only \
+  training/e27/limit \
+  training/e27/diagnostics \
+  training/e27/formatter \
+  training/e27/install
+git diff HEAD partner/main -- sql
 ```
 
-Update the formatter to call `greeting_limit`. Names longer than 80 characters after trimming raise error `-20106`; accepted names keep the whitespace fix. This function now depends on the limit function.
+### Apply and verify the three changes
+
+Cherry-pick the three training tags in order and inspect the resulting commits, changed files and source trailers. The source-to-receiver diff for the three transferred files should be empty.
 
 ```bash
-cat > "$E27_TRAINING/foundation-2x/sql/format_message.sql" <<'SQL'
-create or replace function format_message(p_name varchar2) return varchar2 is
-begin
-if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
-return 'Hello '||trim(p_name);
-end;
-/
-SQL
-git -C "$E27_TRAINING/foundation-2x" diff -- sql/format_message.sql
-git -C "$E27_TRAINING/foundation-2x" add sql/format_message.sql
-git -C "$E27_TRAINING/foundation-2x" commit -m 'Use greeting name limit'
-git -C "$E27_TRAINING/foundation-2x" tag e27-use-limit
+git cherry-pick -x training/e27/limit training/e27/formatter training/e27/install
+git rev-list --count training/e27/trim..HEAD
+git diff --name-only training/e27/trim HEAD -- sql
+git log --reverse --format=%B training/e27/trim..HEAD
+git diff --exit-code training/e27/install HEAD -- sql/greeting_limit.sql sql/format_message.sql sql/install.sql
+test ! -e sql/diagnostics.sql && printf 'PASS: diagnostics.sql was left behind\n'
 ```
 
-Finally update the SQLPlus installer. Its `@@` commands load files relative to the installer; the limit must be installed before the formatter. Diagnostics is not part of this installation.
+**Checkpoint:** Local `main` is three commits ahead of `1c12d62`. The changed files are `sql/greeting_limit.sql`, `sql/format_message.sql` and `sql/install.sql`. The 1.x API still declares `legacy_write`. Diagnostics stays on 2.x. The [transfer map](../E.27/tests/transfer-map.json) and [receiving diff](../E.27/tests/reverse-received.diff) preserve the original result.
 
-```bash
-cat > "$E27_TRAINING/foundation-2x/sql/install.sql" <<'SQL'
-@@tables.sql
-@@greeting_limit.sql
-@@format_message.sql
-@@save_message.sql
-@@api.sql
-SQL
-git -C "$E27_TRAINING/foundation-2x" diff -- sql/install.sql
-git -C "$E27_TRAINING/foundation-2x" add sql/install.sql
-git -C "$E27_TRAINING/foundation-2x" commit -m 'Install limit before formatter'
-git -C "$E27_TRAINING/foundation-2x" tag e27-install-limit
-git -C "$E27_TRAINING/foundation-2x" log -4 --oneline --decorate
-git -C "$E27_TRAINING/foundation-2x" status --short --branch
-```
+### Clean up the reverse workflow
 
-**Checkpoint:** Four new commits have the four tags shown above, and the working tree is clean. Three commits implement the limit; the separate diagnostics commit sits between them.
-
-### Open the receiving copy
-
-**Sender: 2.x. Receiver: 1.x.** Use the same terminal and the 1.x clone where you committed the whitespace fix. It now becomes the receiver. Confirm it still has a clean working tree before continuing.
-
-```bash
-git -C "$E27_TRAINING/foundation-1x" status --short --branch
-```
-
-**Checkpoint:** The 1.x receiver has a clean working tree. Its local main still points to its own `e27-whitespace-fix` commit.
-
-### Compare source and target before the transfer
-
-Now **source 2.x is on the left, target 1.x on the right**. Compare the existing files before applying the changes.
-
-```bash
-code --diff "$E27_TRAINING/foundation-2x/sql/format_message.sql" "$E27_TRAINING/foundation-1x/sql/format_message.sql"
-code --diff "$E27_TRAINING/foundation-2x/sql/install.sql" "$E27_TRAINING/foundation-1x/sql/install.sql"
-```
-
-Alternatively, use the terminal to compare the same files (source first, target second). `diff -u` prints differences and returns status 1 when files differ, 0 when they match, and a value greater than 1 on error. No output means the files match.
-
-```bash
-diff -u "$E27_TRAINING/foundation-2x/sql/format_message.sql" "$E27_TRAINING/foundation-1x/sql/format_message.sql"
-diff -u "$E27_TRAINING/foundation-2x/sql/install.sql" "$E27_TRAINING/foundation-1x/sql/install.sql"
-```
-
-**Checkpoint:** Both formatters already contain `trim(p_name)`. Look just above the return statement. Only source 2.x checks `length(trim(p_name))>greeting_limit`. In its installer, `@@greeting_limit.sql` now sits between `@@tables.sql` and `@@format_message.sql`. The 1.x installer still goes directly from tables to formatter.
-
-An 80-character name gives a greeting in both versions. Use **81 copies of x** to see the behavioral difference: the current 1.x formatter returns a greeting containing all 81 characters. The updated 2.x formatter raises `ORA-20106: name too long`. After the three selected changes reach 1.x, its formatter should raise the same error. The SQL reference below shows the 81-character assertion.
-
-The new files have no target counterparts yet. Open them in the source and inspect their complete contents: the limit function is needed; diagnostics will be excluded.
-
-```bash
-code "$E27_TRAINING/foundation-2x/sql/greeting_limit.sql"
-code "$E27_TRAINING/foundation-2x/sql/diagnostics.sql"
-```
-
-With a terminal only, use `git show e27-define-limit` and `git show e27-diagnostics-only` from the 2.x clone to inspect the new files. The final comparison in step 4 will show that the three selected files match after the transfer, while diagnostics remains source-only.
-
-### Inspect what belongs together
-
-Add the local 2.x clone as `partner`, then fetch its history and the four tags you just created. Inspect each tagged change before selecting the three needed by 1.x.
-
-```bash
-git -C "$E27_TRAINING/foundation-1x" remote add partner "$E27_TRAINING/foundation-2x"
-git -C "$E27_TRAINING/foundation-1x" fetch partner main tag e27-define-limit tag e27-diagnostics-only tag e27-use-limit tag e27-install-limit
-git -C "$E27_TRAINING/foundation-1x" diff HEAD partner/main -- sql
-git -C "$E27_TRAINING/foundation-1x" show e27-define-limit -- sql/greeting_limit.sql
-git -C "$E27_TRAINING/foundation-1x" show e27-use-limit -- sql/format_message.sql
-git -C "$E27_TRAINING/foundation-1x" show e27-install-limit -- sql/install.sql
-git -C "$E27_TRAINING/foundation-1x" show e27-diagnostics-only -- sql/diagnostics.sql
-```
-
-**Checkpoint:** `e27-define-limit` defines the limit. `e27-use-limit` makes the formatter use it. `e27-install-limit` installs the limit before the formatter. All three are needed for a working installation. `e27-diagnostics-only` adds a 2.x diagnostic, which serves a different purpose. We will not copy it or replace 1.x's line-specific API.
-
-### Apply the prerequisites in order
-
-This changes local 1.x SQL and adds three local commits. Each source tag is listed explicitly; `e27-diagnostics-only` is deliberately omitted.
-
-```bash
-git -C "$E27_TRAINING/foundation-1x" cherry-pick -x e27-define-limit e27-use-limit e27-install-limit
-git -C "$E27_TRAINING/foundation-1x" rev-list --count e27-whitespace-fix..HEAD
-git -C "$E27_TRAINING/foundation-1x" diff --stat e27-whitespace-fix..HEAD
-git -C "$E27_TRAINING/foundation-1x" log --reverse --format=%B e27-whitespace-fix..HEAD
-test ! -f "$E27_TRAINING/foundation-1x/sql/diagnostics.sql" && printf 'PASS: diagnostics.sql was left behind\n'
-```
-
-**Checkpoint:** Count from the 1.x whitespace-fix tag. The count was zero before the picks and is three afterward. Read the receiving commits oldest first:
-
-1. **Define** adds the previously absent `sql/greeting_limit.sql`, which returns 80.
-2. **Use** adds the length check to the existing `sql/format_message.sql`.
-3. **Install** adds the include for the new function to `sql/install.sql` before the formatter.
-
-Each receiving commit records its own source hash. The sender also has `sql/diagnostics.sql`. It was absent on 1.x before the picks and must still be absent afterward.
-
-The original receiving commits were `fbab563`, `4bd2f89` and `303ab08`. Your rehearsal IDs can differ. The [exact transfer map](../E.27/tests/transfer-map.json) and [receiving diff](../E.27/tests/reverse-received.diff) preserve the published exercise. Omitting the prerequisite correctly stops the SQL installation. The SQL checks below verify the complete receiving contract.
+Preserve any results you need and close any outside terminal using the clone. In CLI mode, run `cd "$E27_TRAINING"`. Use your file manager to delete only the 1.x disposable clone. Its folder is `foundation-1x` in CLI mode and `APEX_CICD_E.27_Foundation_1x` in VS Code mode.
 
 ## 4. Recognize success and recover safely
-
-### View the source and target
-
-At the end of the reverse transfer, **source = foundation-2x** and **target = foundation-1x**. Open both folders in VS Code. The `code` command must be available on PATH.
-
-```bash
-code --new-window "$E27_TRAINING/foundation-2x"
-code --new-window "$E27_TRAINING/foundation-1x"
-```
-
-Compare the three transferred files side by side: source on the left, target on the right. These commands only open comparison views.
-
-```bash
-code --diff "$E27_TRAINING/foundation-2x/sql/greeting_limit.sql" "$E27_TRAINING/foundation-1x/sql/greeting_limit.sql"
-code --diff "$E27_TRAINING/foundation-2x/sql/format_message.sql" "$E27_TRAINING/foundation-1x/sql/format_message.sql"
-code --diff "$E27_TRAINING/foundation-2x/sql/install.sql" "$E27_TRAINING/foundation-1x/sql/install.sql"
-```
-
-Alternatively, compare the selected files in the terminal. Each matching pair prints its filename. A mismatch prints its diff, and a missing file produces an error. Expect three MATCH lines.
-
-```bash
-for file in greeting_limit.sql format_message.sql install.sql; do
-  diff -u "$E27_TRAINING/foundation-2x/sql/$file" "$E27_TRAINING/foundation-1x/sql/$file" &&
-    printf 'MATCH %s\n' "$file"
-done
-```
-
-**Checkpoint:** All three comparisons show identical content. In the folder views, `diagnostics.sql` exists only in source 2.x. Open `sql/api.sql` on each side as a cross-check. The 1.x package still declares `legacy_write` and 2.x still declares `template_write`. These different procedure names distinguish a selective transfer from copying the sender's entire SQL directory.
-
-To inspect the source and receiving commits in the terminal, display each history. The target's last three commit messages include the source hashes recorded by `cherry-pick -x`.
-
-```bash
-git -C "$E27_TRAINING/foundation-2x" log -4 --oneline --decorate
-git -C "$E27_TRAINING/foundation-1x" log -3 --format=full
-```
 
 ### Completion and recovery
 
 You have completed the Git lesson when you can identify the sender and receiver in each exercise, show why one commit went forward and three came back, and show that diagnostics stayed on 2.x. These local history checks do not execute Oracle. The published exercise additionally passed real receiving SQL checks and independent release validation.
 
 If cherry-pick reports a conflict, stop rather than guessing which SQL to keep. In the affected local clone, `git cherry-pick --abort` returns to the pre-transfer state. A maintainer can deliberately resolve a conflict with `git cherry-pick --continue`, then rerun the receiving checks. Do not push these historical training copies over the newer published main. For future real work, start from current receiving main, fetch again if it advances, compare and select afresh, validate, then publish normally. E.28 adds the receiving PR review step.
+
+Continue with E.28 to review these same SQL selections in the receiving repositories before merging.
+
+[Next lesson · E.28 receiving pull requests (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli)
 
 ## Reference: receiving SQL and real validation
 

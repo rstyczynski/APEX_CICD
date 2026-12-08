@@ -1,4 +1,4 @@
-# Review Foundation transfers through receiving PRs
+# E.28 · Review partner changes with pull requests {#review-foundation-transfers-through-receiving-prs}
 
 This lesson continues the [E.27 and E.27.1 partner transfers](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). You will review the same whitespace correction and ordered name-length changes through receiving PRs into `main`. [PBI-131](../../BACKLOG.md#pbi-131-validate-partner-sql-transfers-through-receiving-pull-requests) and the [E.28 plan](../../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests) own the requirements. The [design](sprint_E.28_design.md) owns the implementation choices.
 
@@ -6,41 +6,172 @@ This lesson continues the [E.27 and E.27.1 partner transfers](https://rstyczynsk
 
 Use the mode selector to switch between CLI and VS Code at shared checkpoints. Start at [CLI mode](sprint_E.28_user_manual.html?mode=cli) or [VS Code mode](sprint_E.28_user_manual.html?mode=vscode). The [presentation walkthrough](sprint_E.28_increment_demo.md), [gallery](screenshots/index.html), [acceptance checklist](sprint_E.28_requirements_evidence.md), [test record](sprint_E.28_tests.md) and [handover](sprint_E.28_handover.md) distinguish observed results from remaining work.
 
-## 1. Prepare the receiving repositories
+## How a receiving pull request works {#receiving-pr-introduction}
 
-Use Git, authenticated GitHub CLI and VS Code with the `code` command and Git Graph extension available. Use a separate training window with only these synthetic SQL fixtures. The existing Oracle container is needed only for local qualification. GitHub Actions starts its own Oracle service. No APEX deployment or SQLcl PROJECT release occurs here.
+In E.27, you carried selected SQL changes into the other Foundation version. In this lesson, you give the receiving team a chance to check those changes before they land on its `main`. A **pull request (PR)** is a GitHub proposal to merge a **head branch** into a **base branch**. Here both are in the receiving repository. The short-lived receiving branch is the head, and the receiver’s `main` is the base.
 
-The 1.x repository is [APEX_CICD_E.28](https://github.com/rstyczynski/APEX_CICD_E.28). The 2.x repository is [APEX_CICD_E.28_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x). Prepared receiver bases are `42cf951` and `82b4c07`, respectively. These include the native receiving workflow and assertions. Avoid already-transferred E.27 tips when replaying the lesson.
+Start the receiving branch from the receiver’s `main`. Fetch the partner’s `main` from GitHub to update your local view of that branch, `partner/main`, in the receiver clone’s `.git`. Fetch leaves the receiving branch at its starting point. For the forward transfer, **cherry-pick** the whitespace-fix commit from the fetched history. Git applies its change as a new commit on the receiving branch.
+
+![Fetch updates the local partner/main from the partner’s main on GitHub. Cherry-pick creates U2 on the receiving branch from a selected source commit. A failed check blocks the PR until a correction is pushed and the checks are rerun.](receiving-pr-workflow.png)
+
+Push the receiving branch and open the PR. **Files changed** shows the proposed SQL diff. The receiving maintainer reviews the diff and the contributor’s test evidence, and GitHub runs the required **receiving-fixture** check against the proposed merge. If the check fails, GitHub blocks the merge and `main` stays at its previous revision. Push the correction to the same head branch to update the same PR, rerun the checks, and refresh the review before merging. The diagram uses PR #123 as an example. The forward whitespace-fix exercise uses [PR #1](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1).
+
+## 1. Prerequisites
+
+Use Git, authenticated GitHub CLI and VS Code with the `code` command available. The VS Code setup below creates a separate training profile and installs Git Graph. The existing Oracle container is needed only for local qualification. GitHub Actions starts its own Oracle service. No APEX deployment or SQLcl PROJECT release occurs here.
+
+Start in an APEX_CICD checkout. If you finished E.27 using only its two disposable receiver clones, open Bash in a new training directory and run `git clone https://github.com/rstyczynski/APEX_CICD.git` followed by `cd APEX_CICD`. Keep that project checkout for both directions.
+
+Each cherry-pick creates a commit and needs a committer identity. Set a synthetic identity inside each disposable E.28 receiver after cloning and before the first pick. Use an external Bash terminal in either mode and change to the receiver directory you opened. These local Git settings apply only to that clone.
+
+```bash
+git config --local user.name 'Foundation training'
+git config --local user.email 'foundation-training@example.invalid'
+git var GIT_COMMITTER_IDENT
+```
+
+Each transfer is a standalone exercise. Clone the receiver at the start of its workflow, fetch the sender’s `main` directly from GitHub as `partner`, and delete the disposable receiver clone when that workflow is complete.
+
+:::: {.vscode}
+
+### Prepare VS Code for the exercises
+
+::: {#vscode-profile-command .vscode-operation}
+
+**1. Open the Command Palette.** Press **Cmd+Shift+P** on macOS or **Ctrl+Shift+P** on Windows and Linux. Search for and select **Profiles: New Profile...**.
+
+![The Command Palette offers Profiles: New Profile.](screenshots/bug59-setup-create-profile-command.png)
+
+:::
+
+::: {#vscode-profile-form .vscode-operation}
+
+**2. Create an empty profile.** Enter `Foundation Transfer Training` as the name. Set **Copy from** to **None**, keep each content source at **None**, then click **Create**.
+
+![The new profile form shows the training profile name, Copy from None and the Create button.](screenshots/bug59-setup-profile-form.png)
+
+:::
+
+::: {#vscode-profile-window .vscode-operation}
+
+**3. Open an isolated window.** In the Command Palette choose **Profiles: New Window with Profile...**. Select **Foundation Transfer Training**. Keep the training window confined to the exercise repositories.
+
+![The Profiles: New Window with Profile command opens the profile picker.](screenshots/bug59-setup-window-command.png)
+
+![The picker shows Foundation Transfer Training as the selected profile.](screenshots/bug59-setup-select-profile.png)
+
+:::
+
+::: {#vscode-dark-theme .vscode-operation}
+
+**4. Match the walkthrough theme.** In the Command Palette choose **Preferences: Color Theme**, then select **Dark Modern**.
+
+![The Command Palette lists Preferences: Color Theme.](screenshots/bug59-setup-theme-command.png)
+
+![The installed theme picker filters to Dark Modern.](screenshots/bug59-setup-dark-theme.png)
+
+:::
+
+::: {#vscode-extensions .vscode-operation}
+
+**5. Open Extensions.** Choose **View: Show Extensions** in the Command Palette. In the Marketplace search box enter `@id:mhutchie.git-graph` and check that the result is **Git Graph** by **mhutchie**.
+
+![The Command Palette offers View: Show Extensions.](screenshots/bug59-setup-extensions-command.png)
+
+![The Marketplace shows the exact extension ID, publisher and Install button.](screenshots/bug59-setup-marketplace-install.png)
+
+:::
+
+::: {#vscode-install-extension .vscode-operation}
+
+**6. Install Git Graph.** Click **Install**. If VS Code asks about the publisher, check that the prompt names **mhutchie** and select **Trust Publisher & Install** if you trust this publisher. When installation finishes, the Git Graph details show **Disable** and **Uninstall**.
+
+![VS Code displays the Git Graph publisher confirmation.](screenshots/bug59-setup-trust-publisher.png)
+
+![Git Graph is installed in the isolated profile.](screenshots/bug59-setup-extension-installed.png)
+
+:::
+
+Git Graph supplies **Record Origin**, the option that adds a source commit trailer. The captures use an isolated training profile, synthetic fixtures and the Dark Modern theme. [VS Code profile documentation](https://code.visualstudio.com/docs/configure/profiles) · [Extensions documentation](https://code.visualstudio.com/docs/configure/extensions/extensions)
+
+::::
+
+## 2. Receive the single whitespace fix
+
+In the **1.x → 2.x** workflow, [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) is the local receiver and [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) stays on GitHub. Begin with a fresh 2.x exercise clone and use `training/e28/trim-base` as the receiving branch baseline (recorded commit `82b4c07`).
 
 ::: {.cli}
 
-### Acquire the exact starting state
+### Clone the 2.x receiver
 
-Run in the project checkout. These commands create disposable clones for this exercise, then inspect the recorded receiver base. Choose a new empty directory for a fresh repeat.
+Run in the project checkout. These commands create the forward exercise clone and inspect the recorded receiver base.
 
 ```bash
 E28_ROOT=$(git rev-parse --show-toplevel)
-mkdir -p "$E28_ROOT/.local-apex/E.28/lesson"
-git clone https://github.com/rstyczynski/APEX_CICD_E.28.git "$E28_ROOT/.local-apex/E.28/lesson/1x"
-git clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git "$E28_ROOT/.local-apex/E.28/lesson/2x"
-cd "$E28_ROOT/.local-apex/E.28/lesson/2x"
+mkdir -p "$E28_ROOT/.local-apex/E.28/lesson/forward"
+git clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git "$E28_ROOT/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x"
+cd "$E28_ROOT/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x"
 git fetch --no-tags origin tag training/e28/trim-base
 git show --stat training/e28/trim-base
 ```
 
 :::
 
-::: {.vscode}
+:::: {.vscode}
 
-### Open the isolated training folder
+### Clone the 2.x receiver in VS Code
 
-Open a new VS Code window. Use **Git: Clone** from the Command Palette for each repository URL above and choose a disposable exercise folder. Open the 2.x clone in the isolated window. Close unrelated tabs and inspect the window before taking a capture. In Git Graph inspect commit `82b4c07`, the receiving main baseline. For a replay after the actual merge, create an exercise branch at that exact baseline, without resetting the published main branch.
+::: {#vscode-forward-clone-command .vscode-operation}
+
+**Start the clone.** In the training window, open the Command Palette and choose **Git: Clone**.
+
+![The Git: Clone command is selected.](screenshots/bug59-clone-command.png)
 
 :::
 
-**Checkpoint:** fetching and browsing a partner history do not apply it to the receiving main. Each transfer must start a receiving branch from the intended receiving main baseline.
+::: {#vscode-forward-clone-url .vscode-operation}
 
-## 2. Receive the single whitespace fix
+**Choose the receiver URL.** Enter `https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git` and choose **Clone from URL**.
+
+![The clone picker shows the APEX_CICD_E.28_Foundation_2x receiver URL.](screenshots/bug59-forward-clone-url.png)
+
+:::
+
+::: {#vscode-forward-clone-destination .vscode-operation}
+
+**Choose a parent folder.** In your file manager, prepare an empty `.local-apex/E.28/lesson/forward` directory under the project checkout. In the clone dialog select it as **Repository Destination**. The screenshot uses a temporary exercise directory with the same role.
+
+![The destination picker points to the disposable forward exercise directory.](screenshots/bug59-forward-clone-destination.png)
+
+:::
+
+::: {#vscode-forward-open-receiver .vscode-operation}
+
+**Open the receiver.** If the clone is already open, check the Explorer root. Otherwise choose **File: Open Folder...** in the Command Palette and select the new `APEX_CICD_E.28_Foundation_2x` folder.
+
+![The Command Palette offers File: Open Folder.](screenshots/bug59-open-folder-command.png)
+
+![The folder picker identifies the APEX_CICD_E.28_Foundation_2x clone.](screenshots/bug59-forward-open-folder.png)
+
+![Explorer shows the opened APEX_CICD_E.28_Foundation_2x clone.](screenshots/bug59-forward-open-result.png)
+
+:::
+
+::: {#vscode-forward-open-graph .vscode-operation}
+
+**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate commit `82b4c07` in the Commit column.
+
+![The Command Palette offers the Git Graph view.](screenshots/bug59-open-git-graph.png)
+
+![Git Graph shows the receiver baseline 82b4c07.](screenshots/bug59-forward-baseline.png)
+
+:::
+
+
+
+::::
+
+**Checkpoint:** fetching and browsing a partner history do not apply it to the receiving main. Each transfer must start a receiving branch from the intended receiving main baseline.
 
 The source commit is `1c12d620f2263e3962493669cd31bd6c1ff5e966`. Its entire SQL change replaces the return expression with `return 'Hello '||trim(p_name);`. The complete resulting formatter is:
 
@@ -80,21 +211,71 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 
 :::
 
-::: {.vscode}
+:::: {.vscode}
 
 ### Select the source commit in Git Graph
 
-In Git Graph, add the 1.x repository as remote **partner**, enable fetching, and fetch its main. At the prepared 2.x receiving main baseline, choose **Create Branch**, name it `receive/trim-name`, and check it out. Select source `1c12d62`, choose **Cherry Pick**, enable **Record Origin**, leave **No Commit** unchecked and confirm. Inspect the receiving commit's message and file diff. Publish the branch through Source Control when performing a fresh exercise. Open the [actual sprint PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) in GitHub and inspect **Files changed**.
+::: {#vscode-forward-remote .vscode-operation}
 
-The forward branch-creation/checkout and one selected cherry-pick were replayed in the actual Git Graph UI using local branch `rehearsal/trim-name-vscode`, preserving the existing PR branch. The partner remote/history was prepared by the CLI lesson. [Rehearsal receipt](tests/vscode-forward-rehearsal.json) verifies one commit, original-source trailer, exact formatter equality and unchanged receiver main. The actual PR diff and native check were inspected in the browser.
+**Add and fetch the partner.** In Git Graph, click the gear for **Repository Settings**, then **Add Remote**. Enter `partner` as the name and `https://github.com/rstyczynski/APEX_CICD_E.28.git` as the fetch URL. Leave **Fetch Immediately** checked and click **Add Remote**. Close Repository Settings after the fetch and find **partner/main** in the graph.
+
+![Repository Settings contains the Add Remote control.](screenshots/bug59-forward-remote-settings.png)
+
+![The Add Remote dialog shows the partner fetch URL and Fetch Immediately checked.](screenshots/bug59-forward-add-remote.png)
+
+![The Git Graph shows the fetched partner/main ref.](screenshots/bug59-forward-fetch-result.png)
 
 :::
+
+::: {#vscode-forward-branch .vscode-operation}
+
+**Create and check out the receiving branch.** Right-click `82b4c07`, choose **Create Branch...**, enter `receive/trim-name` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
+
+![The Create Branch dialog targets 82b4c07 and has Check out enabled.](screenshots/bug59-forward-create-branch.png)
+
+![The checked-out receiving branch receive/trim-name points to its baseline.](screenshots/bug59-forward-checkout.png)
+
+:::
+
+::: {#vscode-forward-pick .vscode-operation}
+
+**Cherry-pick the whitespace fix.** Right-click commit `1c12d62` and choose **Cherry Pick...**. Check **Record Origin**, leave **No Commit** unchecked, and click **Yes, cherry pick**. Find the single new commit on your receiving branch.
+
+![The commit context menu offers Cherry Pick for the selected source.](screenshots/bug59-forward-cherry-pick-menu.png)
+
+![The dialog identifies 1c12d620, with Record Origin on and No Commit off.](screenshots/bug59-forward-cherry-pick-confirm.png)
+
+![One new commit appears above the receiving baseline.](screenshots/bug59-forward-pick-result.png)
+
+:::
+
+::: {#vscode-forward-inspect .vscode-operation}
+
+**Inspect the receiving change.** Click the new commit and scroll its details to the source trailer, then click `format_message.sql` in the changed files to view the diff.
+
+![The receiving commit details show the 1c12d62 source trailer and the changed SQL file.](screenshots/bug59-forward-inspect-commit.png)
+
+![The actual editor diff shows the added trim call.](screenshots/bug59-forward-inspect-diff.png)
+
+:::
+
+::: {#vscode-forward-publish .vscode-operation}
+
+**Publish only for a new exercise PR on your own receiving remote.** From the Command Palette choose **Git: Publish Branch...** and select **origin** when prompted. To review the sprint PR, continue directly to the GitHub checkpoint.
+
+![The Command Palette shows the Git: Publish Branch command.](screenshots/bug59-forward-publish-branch.png)
+
+![The publish picker distinguishes the receiver origin from the sender partner.](screenshots/bug59-forward-publish-remote.png)
+
+:::
+
+The [forward rehearsal receipt](tests/vscode-forward-rehearsal.json) records the historical exercise. The fresh screenshot rehearsal uses a disposable branch at the same baseline. The [actual sprint PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) shows the receiving change under **Files changed**.
+
+::::
 
 **Checkpoint:** the initial sprint PR contained receiving commit `83ae48a`. The deliberate failure and recovery replaced that candidate with one final receiving commit, `05f4d9e`, and only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
 
 ![Actual forward PR diff. Exactly one formatter return expression changes. Evidence: initial forward PR record and capture 02.](screenshots/02-forward-pr-exact-diff.png)
-
-![Actual Git Graph selection of the one source commit with Record Origin enabled and No Commit disabled. Capture 14 and the rehearsal receipt preserve the operation.](screenshots/14-vscode-cherry-pick-record-origin.png)
 
 ## 3. Test, review, block and recover on the same PR
 
@@ -113,13 +294,15 @@ gh api repos/rstyczynski/APEX_CICD_E.28_Foundation_2x/pulls/1 --jq '{base:.base.
 
 :::
 
-::: {.vscode}
+:::: {.vscode}
 
 ### Inspect the receiving review in GitHub
 
-From the receiving PR open **Checks**, select **receiving-fixture**, and inspect the recorded candidate and Oracle execution. Return to **Overview** and read the developer scenarios and maintainer review. Inspect the merge section to determine whether GitHub permits the current candidate. A green check alone does not establish that the account enforces it.
+In your browser, open **Checks** on the receiving PR and select **receiving-fixture** to inspect the candidate and Oracle execution. Return to the PR conversation and read the developer scenarios and maintainer review. Inspect whether GitHub permits the current candidate.
 
-:::
+![The real receiving-fixture check succeeded on the original forward candidate.](screenshots/03-forward-native-check-passed.png)
+
+::::
 
 **Checkpoint:** initial candidate `2b49ed7` passed, but the private account could not enforce checks. After both labs became public through an external change, strict native protection enabled. On this same PR, head `4d4d2ca` deliberately used `rtrim`, leaving leading whitespace. Local and hosted run `47932151921` failed with ORA-20210. An actual native merge request returned HTTP 405, “Required status check receiving-fixture is failing.” Main remained unchanged. [Refusal record](tests/forward-blocked-merge.log) and [failed UI](screenshots/17-native-failed-check-merge-disabled.png) preserve both boundaries.
 
@@ -129,7 +312,96 @@ The contributor restored the exact original patch as head `05f4d9e2343efb290bf13
 
 ![The restored candidate passes and native GitHub offers merge. Capture 18 precedes the merge outcome in capture 19.](screenshots/18-forward-recovered-ready-to-merge.png)
 
+### Clean up the forward workflow
+
+:::: {.vscode}
+
+::: {#vscode-forward-close-workspace .vscode-operation}
+
+**Close the disposable workspace.** In the Command Palette choose **Workspaces: Close Workspace**.
+
+![The Command Palette shows Workspaces: Close Workspace.](screenshots/bug59-forward-close-folder.png)
+
+:::
+
+::::
+
+After preserving any work you need and returning any open terminals to the project checkout, delete only the disposable `.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x` folder in your file manager. Start the reverse workflow in the same training profile with a fresh 1.x receiver.
+
 ## 4. Receive the ordered dependent changes back
+
+In the **2.x → 1.x** workflow, [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) is the local receiver and [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) stays on GitHub. Begin with a fresh 1.x exercise clone and use `training/e28/limit-base` as the receiving branch baseline (recorded commit `42cf951`).
+
+::: {.cli}
+
+### Clone the 1.x receiver
+
+Run in the project checkout. These commands create the reverse exercise clone and inspect the recorded receiver base.
+
+```bash
+E28_ROOT=$(git rev-parse --show-toplevel)
+mkdir -p "$E28_ROOT/.local-apex/E.28/lesson/reverse"
+git clone https://github.com/rstyczynski/APEX_CICD_E.28.git "$E28_ROOT/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28"
+cd "$E28_ROOT/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28"
+git fetch --no-tags origin tag training/e28/limit-base
+git show --stat training/e28/limit-base
+```
+
+:::
+
+:::: {.vscode}
+
+### Clone the 1.x receiver in VS Code
+
+::: {#vscode-reverse-clone-command .vscode-operation}
+
+**Start the clone.** In the training window, open the Command Palette and choose **Git: Clone**.
+
+![The Git: Clone command is selected.](screenshots/bug59-clone-command.png)
+
+:::
+
+::: {#vscode-reverse-clone-url .vscode-operation}
+
+**Choose the receiver URL.** Enter `https://github.com/rstyczynski/APEX_CICD_E.28.git` and choose **Clone from URL**.
+
+![The clone picker shows the APEX_CICD_E.28 receiver URL.](screenshots/bug59-reverse-clone-url.png)
+
+:::
+
+::: {#vscode-reverse-clone-destination .vscode-operation}
+
+**Choose a parent folder.** In your file manager, prepare an empty `.local-apex/E.28/lesson/reverse` directory under the project checkout. In the clone dialog select it as **Repository Destination**. The screenshot uses a temporary exercise directory with the same role.
+
+![The destination picker points to the disposable reverse exercise directory.](screenshots/bug59-reverse-clone-destination.png)
+
+:::
+
+::: {#vscode-reverse-open-receiver .vscode-operation}
+
+**Open the receiver.** If the clone is already open, check the Explorer root. Otherwise choose **File: Open Folder...** in the Command Palette and select the new `APEX_CICD_E.28` folder.
+
+![The Command Palette offers File: Open Folder.](screenshots/bug59-open-folder-command.png)
+
+![The folder picker identifies the APEX_CICD_E.28 clone.](screenshots/bug59-reverse-open-folder.png)
+
+![Explorer shows the opened APEX_CICD_E.28 clone.](screenshots/bug59-reverse-open-result.png)
+
+:::
+
+::: {#vscode-reverse-open-graph .vscode-operation}
+
+**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate commit `42cf951` in the Commit column.
+
+![The Command Palette offers the Git Graph view.](screenshots/bug59-open-git-graph.png)
+
+![Git Graph shows the receiver baseline 42cf951.](screenshots/bug59-reverse-baseline.png)
+
+:::
+
+
+
+::::
 
 The 2.x source development replays the original three name-length commits with diagnostics between the first and second. Its protected main receives this preparation through [source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The [source map](tests/reverse-source-map.json) preserves full original and replayed identities.
 
@@ -172,10 +444,9 @@ end;
 
 ### Select the actual partner commits in order
 
-Run in the 1.x exercise clone from section 1. This starts at the pre-transfer receiver main, fetches partner main and selects exactly the three mapped commits with source trailers. For historical replay the fixed base avoids applying changes a second time to current main.
+Run in the 1.x exercise clone you just created. Fetch the 2.x sender’s `main` from GitHub, create the receiving branch at its recorded baseline and cherry-pick the three mapped commits with source trailers.
 
 ```bash
-cd "$E28_ROOT/.local-apex/E.28/lesson/1x"
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git
 git fetch --no-tags partner main
 git fetch --no-tags partner tag training/e28/limit tag training/e28/formatter tag training/e28/install
@@ -190,19 +461,103 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28
 
 :::
 
-::: {.vscode}
+:::: {.vscode}
 
 ### Select the dependent commits in Git Graph
 
-Open the 1.x exercise folder. Add and fetch 2.x as **partner** through Git Graph. At `42cf951` choose **Create Branch**, name a new exercise branch and check it out. Select `764d39b`, choose **Cherry Pick**, enable **Record Origin** and confirm. Repeat for `3c5a591`, then `ad8c8f8`. Skip `d362f84`. Inspect all three receiving commits and their trailers. Confirm that install.sql includes greeting_limit.sql before format_message.sql. Open the [actual reverse PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1), inspect **Commits**, **Files changed**, **Checks** and the receiving review. Use the same Git Graph controls illustrated in forward captures 12–15. The receiving PR diff and native merge were directly inspected and captured. The complete three-pick graphical replay on `rehearsal/name-limit-vscode` produced the same tree as the actual PR while preserving local main. The [independent rehearsal receipt](tests/vscode-reverse-rehearsal.json) and captures 23–25 record that separate replay.
+::: {#vscode-reverse-remote .vscode-operation}
+
+**Add and fetch the partner.** In Git Graph, click the gear for **Repository Settings**, then **Add Remote**. Enter `partner` as the name and `https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git` as the fetch URL. Leave **Fetch Immediately** checked and click **Add Remote**. Close Repository Settings after the fetch and find **partner/main** in the graph.
+
+![Repository Settings contains the Add Remote control.](screenshots/bug59-reverse-remote-settings.png)
+
+![The Add Remote dialog shows the partner fetch URL and Fetch Immediately checked.](screenshots/bug59-reverse-add-remote.png)
+
+![The Git Graph shows the fetched partner/main ref.](screenshots/bug59-reverse-fetch-result.png)
 
 :::
+
+::: {#vscode-reverse-branch .vscode-operation}
+
+**Create and check out the receiving branch.** Right-click `42cf951`, choose **Create Branch...**, enter `receive/name-limit` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
+
+![The Create Branch dialog targets 42cf951 and has Check out enabled.](screenshots/bug59-reverse-create-branch.png)
+
+![The checked-out receiving branch receive/name-limit points to its baseline.](screenshots/bug59-reverse-checkout.png)
+
+:::
+
+::: {#vscode-reverse-pick-1 .vscode-operation}
+
+**Pick the shared limit first.** Right-click `764d39b`, choose **Cherry Pick...**, enable **Record Origin**, leave **No Commit** unchecked and click **Yes, cherry pick**.
+
+![The source prerequisite commit is selected in the Git Graph context menu.](screenshots/bug59-reverse-cherry-pick-menu.png)
+
+![Git Graph confirms the first pick, 764d39bc.](screenshots/bug59-reverse-cherry-pick-1.png)
+
+:::
+
+::: {#vscode-reverse-pick-2 .vscode-operation}
+
+**Pick the formatter change second.** Apply `3c5a591` with the same options. Skip the diagnostic `d362f84`.
+
+![Git Graph confirms the second pick, 3c5a5915.](screenshots/bug59-reverse-cherry-pick-2.png)
+
+:::
+
+::: {#vscode-reverse-pick-3 .vscode-operation}
+
+**Pick the installer change third.** Apply `ad8c8f8` with the same options. Check that the receiving branch shows exactly three new commits.
+
+![Git Graph confirms the third pick, ad8c8f85.](screenshots/bug59-reverse-cherry-pick-3.png)
+
+![The receiving branch contains the three selected changes.](screenshots/bug59-reverse-pick-result.png)
+
+:::
+
+::: {#vscode-reverse-inspect .vscode-operation}
+
+**Inspect the three source trailers in order.** Click each new receiving commit in Git Graph and scroll its details to the corresponding source SHA.
+
+![The first receiving commit preserves the 764d39b source trailer.](screenshots/bug59-reverse-inspect-1.png)
+
+![The second receiving commit preserves the 3c5a591 source trailer.](screenshots/bug59-reverse-inspect-2.png)
+
+![The third receiving commit preserves the ad8c8f8 source trailer.](screenshots/bug59-reverse-inspect-3.png)
+
+:::
+
+::: {#vscode-reverse-installer .vscode-operation}
+
+**Check the installer.** In the third commit, select `install.sql` in the changed files. Confirm that it includes `greeting_limit.sql` before `format_message.sql`.
+
+![The installer diff adds the greeting limit before the formatter.](screenshots/bug59-reverse-inspect-installer.png)
+
+:::
+
+In your browser, open the [actual reverse PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1). Inspect **Commits**, **Files changed**, **Checks** and the receiving review. The [reverse rehearsal receipt](tests/vscode-reverse-rehearsal.json) documents the historical graphical replay.
+
+::::
 
 **Checkpoint:** the reverse receiving commits are `4a8412f`, `d63c768`, `f9a68cb`, in that order. Exactly three SQL files change. No diagnostics enter 1.x. The [developer log](tests/reverse-developer.log) passes common, 1.x and transfer contracts, including 80-character acceptance and 81-character refusal, in an isolated Oracle schema with cleanup. Check the [final transfer receipt](tests/transfers.json) and [test record](sprint_E.28_tests.md) for merged identities and independent qualification.
 
 ![Actual reverse PR shows three commits and three SQL files. Diagnostics are absent. Capture 20 supports the diff review.](screenshots/20-reverse-pr-three-files.png)
 
-![Three graphical receiving picks preserve dependency order and leave diagnostics on partner history. Capture 25 and the rehearsal receipt establish the resulting tree.](screenshots/25-vscode-reverse-three-picks.png)
+### Clean up the reverse workflow
+
+:::: {.vscode}
+
+::: {#vscode-reverse-close-workspace .vscode-operation}
+
+**Close the disposable workspace.** In the Command Palette choose **Workspaces: Close Workspace**.
+
+![The Command Palette shows Workspaces: Close Workspace.](screenshots/bug59-reverse-close-folder.png)
+
+:::
+
+::::
+
+After preserving any work you need and returning any open terminals to the project checkout, delete only the disposable `.local-apex/E.28/lesson/reverse/APEX_CICD_E.28` folder in your file manager.
 
 ## 5. Handoff and recovery
 
@@ -210,4 +565,14 @@ For each completed PR, record receiver base, source order, receiving head, teste
 
 If a cherry-pick conflicts, inspect the conflicting file and use **Abort Cherry Pick** in Git Graph or `git cherry-pick --abort` to restore the branch's preceding state. A dependent-first selection is refused by the real-Git test. If a fixture fails, keep main unchanged, repair the candidate or its prerequisite, rerun the affected tests on the same PR and refresh review. A failed gate does not justify removing its assertion. Disposable local clones may be recreated in a new directory without changing the published history.
 
-The [acceptance checklist](sprint_E.28_requirements_evidence.md), [handover](sprint_E.28_handover.md), [gallery](screenshots/index.html) and [chat archive](chat/index.html) preserve the state needed to resume. Exact release/deployment behavior belongs to E.29 and E.30.
+The [acceptance checklist](sprint_E.28_requirements_evidence.md), [handover](sprint_E.28_handover.md), [gallery](screenshots/index.html) and [chat archive](chat/index.html) preserve the state needed to resume.
+
+Continue to E.29 to see a reviewed page change deployed and verify the resulting greeting in the running app.
+
+::: {.cli}
+[Next lesson · E.29 APEX page transfer and migration (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli)
+:::
+
+::: {.vscode}
+[Next lesson · E.29 APEX page transfer and migration (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode)
+:::

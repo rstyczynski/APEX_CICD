@@ -40,6 +40,17 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Root cause.** The model text follows the diagram's revision labels. The feature work, partner receiving PRs and promotion steps are explained later in the rehearsal. [Local preparation guide](progress/E.30/sprint_E.30_user_manual.html#model)
 - **Fix and verification.** The completed manual opens before setup with branch roles, receiving checks and candidate correction, selected prerequisites, distinct tag/package/API versions and released-history return. Both local/live modes pass their introduction and exact-resource review. [Current introduction](progress/E.30/sprint_E.30_user_manual.html#understand-the-git-and-github-features-in-this-lesson) · [Publication](progress/E.30/sprint_E.30_manual_publication.md).
 
+## BUG-69 — Concurrent greeting writers can associate another session’s row
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** Source inspection found that the legacy, bridge and Foundation writers select the table-wide maximum greeting ID after insert. A concurrent commit can change the selected row. The original finite replay passed. [Legacy writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/legacy-baseline.sql#L30) · [Bridge writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/bridge.sql#L25) · [Foundation writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/foundation-v2.sql#L41)
+- **Fix.** Return the generated greeting ID directly from the insert. The E.29 bridge and Foundation writers use that ID, and the APEX-facing function retains its text-only return. [Runtime package](sprint-work/E.29/greeting-runtime.sql)
+- **Verification.** The original bridge associated a request with an unrelated higher ID. The corrected writer paths passed, including the two-session lock and retry test. SQLcl PROJECT froze seven additive successor releases for the E.29 and E.30 replay routes. Fresh deployment verified the exact E.29 and E.30 browser greetings, both migration windows and interruptions, and the zero-changeset repeat with history and configuration preserved. [Oracle verification](progress/E.29/sprint_E.29_tests.md#bug-69-greeting-identity-verification) · [Native release receipts](progress/E.29/tests/bug69-release-verification.json)
+
 ## Sprint bug logs
 
 [E.1](progress/E.1/sprint_E.1_bugs.md) · [E.3](progress/E.3/sprint_E.3_bugs.md) · [E.6](progress/E.6/sprint_E.6_bugs.md) · [E.12](progress/E.12/sprint_E.12_bugs.md) · [E.13](progress/E.13/sprint_E.13_bugs.md) · [E.14](progress/E.14/sprint_E.14_bugs.md) · [E.15](progress/E.15/sprint_E.15_bugs.md) · [E.16](progress/E.16/sprint_E.16_bugs.md) · [E.17](progress/E.17/sprint_E.17_bugs.md) · [E.18](progress/E.18/sprint_E.18_bugs.md) · [E.19](progress/E.19/sprint_E.19_bugs.md) · [E.20](progress/E.20/sprint_E.20_bugs.md) · [E.21](progress/E.21/sprint_E.21_bugs.md) · [E.22](progress/E.22/sprint_E.22_bugs.md) · [E.24](progress/E.24/sprint_E.24_bugs.md)

@@ -19,10 +19,7 @@ create or replace package body e29_bridge as
   if m<>0 then raise_application_error(-20201,'component maintenance'); end if;
   select count(*) into n from e29_requests where request_id=r;
   if n<>0 then raise_application_error(-20202,'duplicate request'); end if;
-  -- The actual application API serializes this history insert with its existing
-  -- readiness lock. The new row is identified within that same transaction.
-  v:=lab_runtime.record_greeting;
-  select max(greeting_id) into gid from greeting_history;
+  lab_runtime.record_greeting_with_id(v,gid);
   insert into e29_requests values(r,c,contract_name,gid,v);
  exception when others then rollback to e29_request; raise;
  end;

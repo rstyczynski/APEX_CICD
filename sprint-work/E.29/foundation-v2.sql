@@ -37,8 +37,7 @@ create or replace package body e29_foundation_v2 as
    hi:=to_number(p_parameters(1));wi:=to_number(p_parameters(2));
   else raise_application_error(-20272,'structured entry parameters required');
   end if;
-  v:=lab_runtime.record_greeting(hi,wi);
-  select max(greeting_id) into gid from greeting_history;
+  lab_runtime.record_greeting_with_id(v,gid,hi,wi);
   insert into e29_requests values(p_request,p_component,'template',gid,v);
   update e29_greeting_details set template_name=p_template,
    parameters_json=json_array(hi,wi returning clob),greeting_text=v where greeting_id=gid;

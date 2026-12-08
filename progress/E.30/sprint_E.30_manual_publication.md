@@ -6,6 +6,14 @@ The completed guide is available in [CLI mode](https://rstyczynski.github.io/APE
 
 The [title update](https://github.com/rstyczynski/APEX_CICD/actions/runs/48074460935) published **Partner branches and releases** in the index, manual heading and browser tab at commit `c068fd775788c22c8a70a6488598c1a5e56f9996`. The updated HTML preserves all chapter anchors, and Chrome verified all seven legacy chapter links in both modes on both E.30 addresses.
 
+## Preparation guide chapter links
+
+The [anchor compatibility deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48073483909) published commit `9908b7ac962b08b0d094547cd7fefcf93d89c220` with all seven preparation guide anchors mapped to the corresponding completed chapters. Chrome opened each old URL in CLI and VS Code mode on both Pages entry points and confirmed the expected heading and mode. The completed chapter anchors remain available.
+
+## Copy icons
+
+The [copy icon deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48073950477) published the shared command and chapter icons at commit `1d941695181869a811e71caba493b8e4f09275cf`. Chrome checked all 19 chapter icons in CLI and VS Code modes on both Pages entry points. Opening the old `#patch` URL and clicking its chain icon copied the current patch chapter anchor in the selected mode. A fresh tab opened each copied patch link at the correct heading. The command icon copied the code block text on both entry points.
+
 ## Verification and revisions
 
 Revisionce094bc4f80c2f043c5be962a11ea8697dfb2d92 passed97 live resource byte comparisons and native Chrome inspection of all eight series mode links and their backlinks. The completed manual supersedes preparation, while historical synthetic rehearsal receipts remain explicitly historical. The initial push was safely refused because gh-pages advanced; newer shared index/manual history was merged without force or overwriting prior manuals.
@@ -19,3 +27,8 @@ The [current byte receipt](tests/publication-resources.json) records the verifie
 Pages revision46630dad0c6a4183c213a17525ca9edb47584aa6 is deployed by successful run48070582566. The final live check passes124 exact resource comparisons, including both31-slide deck downloads and all53 gallery captures. Existing prior manuals and concurrent shared index improvements are preserved. The legacy `/training/` route now redirects to the canonical Foundation index so both source README links resolve. [Current exact-byte receipt](tests/publication-resources.json). Later evidence-only bookkeeping can advance Pages without changing the qualified lesson or deck.
 
 The closure-bookkeeping publication is `9b6aa49f2f0d5699f2967b632e017bcdba1d0ebe`, deployed successfully by GitHub Pages run48071483847. The final live check passes132 resources, adding the published requirement checklist, closure, completion report and audit in both aliases. The actual native Chrome redirect from `/training/` reaches the Foundation index and its eight mode links. The lesson/deck bytes are unchanged by this evidence update.
+
+
+## BUG-69 replay releases
+
+The [seven release receipts](../E.29/tests/bug69-release-verification.json) identify the native ZIPs, immutable tags, source commits and SHA-256 digests for corrected E.29 and E.30 replays. SQLcl PROJECT staged, verified, froze and packaged the additive correction with build 25.4.1.022.0618. Fresh isolated lab targets preserved the original greeting and configuration through both browser journeys. The migration rerun passed separate Hello and World windows, resumption after both interruptions, mixed contracts, unique request-to-history equality and the zero-changeset repeat. The E.30 minor accepted 80 characters and rejected 81. Older sprint release tags and their original evidence identify the historical exercises.

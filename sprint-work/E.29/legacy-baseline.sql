@@ -17,7 +17,7 @@ create or replace package body e29_bridge as
   select count(*) into n from e29_requests where request_id=r;
   if n<>0 then raise_application_error(-20202,'duplicate request'); end if;
   if explicit_message is null then
-   v:=lab_runtime.record_greeting;
+   lab_runtime.record_greeting_with_id(v,gid);
   else
    lab_runtime.assert_ready;
    if length(explicit_message)>261 or trim(explicit_message) is null then raise_application_error(-20204,'invalid legacy text'); end if;
@@ -25,9 +25,9 @@ create or replace package body e29_bridge as
    select e.entry_id,e.entry_text,c.prefix into wi,wt,wp from world_entries e join world_config c on c.default_entry_id=e.entry_id where c.config_id=1 and e.active='Y';
    v:=explicit_message;
    insert into greeting_history(hello_entry_id,world_entry_id,hello_text,world_text,hello_prefix,world_prefix,greeting_text,actor)
-    values(hi,wi,ht,wt,hp,wp,v,actor_name);
+    values(hi,wi,ht,wt,hp,wp,v,actor_name)
+    returning greeting_id into gid;
   end if;
-  select max(greeting_id) into gid from greeting_history;
   insert into e29_requests values(r,c,'legacy',gid,v);
  exception when others then rollback to e29_request; raise;
  end;

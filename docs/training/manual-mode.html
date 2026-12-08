@@ -2,7 +2,7 @@
 html[data-mode="cli"] .vscode, html[data-mode="vscode"] .cli { display: none }
 .training-mode { position: sticky; top: 0; z-index: 3; background: #f1f6fa; color: #173e5a; border-bottom: 1px solid #91adc2; padding: .5em 1em; }
 .training-mode select { margin-left: .5em; font: inherit }
-h2,h3 { scroll-margin-top: 4rem }
+section[id], h2, h3 { scroll-margin-top: 4rem }
 div.sourceCode:has(.editor-input)::before { content: 'Editor · SQL' }
 @media print { .training-mode {position:static} }
 </style>
@@ -19,10 +19,21 @@ document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
 document.documentElement.dataset.mode = initialMode;
+function headingForFragment() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target || !target.getClientRects().length) return null;
+  return target.matches('section') ? target.querySelector('h2,h3') : target;
+}
+function alignChapter() {
+  headingForFragment()?.scrollIntoView({behavior: 'instant', block: 'start'});
+}
+if (location.hash) window.addEventListener('load', alignChapter, {once: true});
+window.addEventListener('hashchange', alignChapter);
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const heading = [...document.querySelectorAll('h2,h3')].filter(h => h.getBoundingClientRect().top <= edge + 1).pop();
+  const heading = headingForFragment() || [...document.querySelectorAll('h2,h3')]
+    .filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
   document.documentElement.dataset.mode = select.value;
   pageUrl.hash = location.hash;
   pageUrl.searchParams.set('mode', select.value);

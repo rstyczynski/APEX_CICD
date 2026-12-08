@@ -2,21 +2,37 @@
 
 **Verified execution: native delivery, separate migration windows and exact browser greeting.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
 
-Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery contains39 actual captures, including the original/updated Home, one submit/success, exact refreshed greeting and migrated versions/configuration/original history. The [authenticated execution record](tests/browser-acceptance.md) and independent SQL logs qualify the application behavior. The user completed the earlier password change and updated the existing local record; no agent credential change or authentication bypass occurred. The receiving graphical replay is [executed and independently verified](tests/vscode-graphical-replay.md).
+Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The original gallery contains 39 captures, including the original/updated Home, one submit/success, exact refreshed greeting and migrated versions/configuration/original history. The [authenticated execution record](tests/browser-acceptance.md) and independent SQL logs qualify the application behavior. The user completed the earlier password change and updated the existing local record; no agent credential change or authentication bypass occurred. The original [graphical execution record](tests/vscode-graphical-replay.md) documents the receiving pick. The illustrated steps below follow the fresh post-closure replay.
 
-The already-qualified829003 migration must remain preserved. Chapters1–8 document its complete original procedure; do not rerun their write-bearing commands on that completed target. The separate real baseline829004 retains the completed controlled browser case.
+**Choose your route.** Chapters 1–3 replay the transfer locally. Chapters 4–7 identify and verify five native release packages. Database-changing blocks in chapters 4–8 are for a separate, freshly provisioned lab with the sprint’s roles, IDs and mappings. The retained migration app 829003 and browser app 829004 already contain the results. For those apps, start with the read-only inspection in chapter 9.
 
 ::: {.cli}
 
-**Current continuation:** use [chapter9 in CLI mode](sprint_E.29_user_manual.html?mode=cli#resume-the-prepared-before-and-after-browser-case).
+[Go to the retained-app inspection in CLI mode](sprint_E.29_user_manual.html?mode=cli#resume-the-prepared-before-and-after-browser-case).
 
 :::
 
 ::: {.vscode}
 
-**Current continuation:** use [chapter9 in VS Code mode](sprint_E.29_user_manual.html?mode=vscode#resume-the-prepared-before-and-after-browser-case).
+[Go to the retained-app inspection in VS Code mode](sprint_E.29_user_manual.html?mode=vscode#resume-the-prepared-before-and-after-browser-case).
 
 :::
+
+## From partner pull request to running app {#reviewed-release-path}
+
+In E.28, the receiving team reviewed a SQL change before merging it into its own `main`. Here you use the same process for the Hello/World Home page. Cherry-pick the 2.x page change onto a branch in the 1.x repository and open a **receiving pull request** into 1.x `main`. The diff shows the proposed page change, and the required **receiving-native** check verifies the current merge candidate with SQLcl PROJECT. After the check passes and the maintainer reviews the candidate, the merge puts the approved change on the receiver’s `main`. [E.28 introduction to receiving pull requests](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/#receiving-pr-introduction)
+
+A **Git tag** gives a specific commit a release name. Here `v1.2.0` identifies the receiving release commit on 1.x `main` that contains the reviewed Home-page change. A **GitHub release** publishes downloadable assets for that tag, including the native SQLcl PROJECT package `e29-1.2.0.zip`. You verify that the downloaded package comes from the tagged revision, deploy it through SQLcl, then use **Save partner greeting** and refresh Greeting history to confirm the exact text. That completes the path from the proposed change to the running app.
+
+Use the BUG-69 replay releases below for any new deployment. They descend from the original sprint releases and add native changesets that use the ID returned by the history insert. Existing release tags and original browser screenshots identify the sprint run. The new packages have their own Git tags and verification receipts.
+
+- Unchanged Home and legacy contract: [`training-bug69-legacy`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy), native version 1.1.4.
+- Reviewed Home update: [`training-bug69-page`](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-page), native version 1.2.1.
+- Foundation expansion: [`training-bug69-foundation`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-foundation), native version 2.0.2.
+- Hello cutover: [`training-bug69-hello`](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-hello), native version 2.0.1.
+- World cutover: [`training-bug69-world`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-world), native version 2.0.3.
+
+[BUG-69 verification](sprint_E.29_tests.md#bug-69-greeting-identity-verification) records qualification. The Foundation, Hello and World contract versions remain 1.1.0 or 2.0.0 as shown in the individual migration checkpoints.
 
 ## 1. Prepare the exact application and toolchain
 
@@ -28,37 +44,113 @@ The original app's E1 release-authority initialization hook and VERIFIER-only re
 
 ### Explain the single-invocation helper
 
-`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It verifies the pinned executable and native metadata, reads transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout, creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. The prepared host's transient file is not a new-host provisioning guide or production credential store. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
+`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It requires compatible `.dbtools/project.config.json` in the selected checkout and verifies the pinned executable before reading transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout. It creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. The prepared host's transient file is not a new-host provisioning guide or production credential store. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
 
-Set `E29_TRANSIENT_INPUT` to the operator-provided private task input, and `E29_MAPPING` to the nonsecret native mapping file for the isolated target. Do not copy passwords into commands, screenshots, logs or this repository. A fresh migration replay requires a fresh owned baseline target; the state checks intentionally reject rerunning a completed cutover on the existing migrated target. Preserve the current target for inspection.
+### Get the progress checkout
+
+Use a Bash shell with Git, GitHub CLI, Python 3 and a Git committer identity. The optional prepared-host SQL checks also require the qualified Java and SQLcl installations. Keep this Bash session open through chapter 8. The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The sparse checkout below retrieves the operating files without the archived chat. Choose a new exercise folder for each replay.
+
+```bash
+set -e
+E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX")
+git clone --depth 1 --filter=blob:none --sparse --branch main \
+  https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress"
+cd "$E29_WORK/progress"
+git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/'
+E29_PROGRESS=$(git rev-parse --show-toplevel)
+printf 'Exercise folder: %s\n' "$E29_WORK"
+```
+
+::: {.vscode}
+
+### Set up the training window
+
+Open the Command Palette with **⇧⌘P** on macOS or **Ctrl+Shift+P** on Windows/Linux. Select **Profiles: New Profile…**.
+
+![Select New Profile.](screenshots/steps/setup-create-profile-command.png)
+
+Name the profile **Foundation Transfer Training**, set **Copy from** and its content sources to **None**, and choose **Create**.
+
+![Empty training profile and Create button.](screenshots/steps/setup-profile-form.png)
+
+Choose **Profiles: New Window with Profile…** and select **Foundation Transfer Training**.
+
+![Open the profile window.](screenshots/steps/setup-window-command.png)
+
+![Choose the training profile.](screenshots/steps/setup-select-profile.png)
+
+Choose **Preferences: Color Theme**, then **Dark Modern**.
+
+![Color Theme command.](screenshots/steps/theme-command.png){style="--preview-width: 55.74%"}
+
+![Dark Modern theme in the picker.](screenshots/steps/theme-picker.png){style="--preview-width: 55.74%"}
+
+Choose **View: Show Extensions**, search for `@builtin git` and check for **Git — Git SCM Integration**. E.29 uses the built-in Source Control Graph. The [shared beginner setup](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/?mode=vscode#prepare-vs-code-for-the-exercises) also covers the extensions used in the other Foundation lessons.
+
+![Show Extensions.](screenshots/steps/extensions-command.png){style="--preview-width: 55.74%"}
+
+![Built-in Git and Git Base in the training window.](screenshots/steps/builtin-git.png){style="--preview-width: 27.78%"}
+
+Keep the original Bash session open to run the shared commands. If you prefer an integrated terminal, open the progress checkout from that Bash session using `code --new-window --profile "Foundation Transfer Training" "$E29_PROGRESS"`. Keep that window for the terminal while the other training window displays the application repositories.
+
+![The scoped E.29 progress checkout is open in the isolated training window.](screenshots/steps/e29-progress-workspace.png)
+
+In the progress window, open the Command Palette, choose **Create New Terminal (With Profile)**, and select a Bash profile. The terminal starts in the progress checkout.
+
+![The Command Palette offers Create New Terminal with Profile.](screenshots/steps/e29-bash-command.png)
+
+![The terminal profile picker shows the selected Bash profile.](screenshots/steps/e29-bash-profile.png)
+
+Run the following setup in that terminal. Use the printed path to confirm that the terminal is at the progress checkout.
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+test -f sprint-work/E.29/native.py
+E29_PROGRESS=$PWD
+E29_WORK=$(dirname "$E29_PROGRESS")
+set -e
+printf '%s\n' "$E29_PROGRESS"
+```
+
+![The actual integrated Bash terminal shows the progress-root check and resulting checkout path.](screenshots/steps/e29-bash-ready.png)
+
+:::
 
 ::: {.cli}
 
-### Acquire disposable review clones
-
-Run in the APEX_CICD progress checkout. These commands create new scratch clones without resetting a public main or an existing working tree.
+### Clone the 1.x receiver
 
 ```bash
-E29_PROGRESS=$(git rev-parse --show-toplevel)
-E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX")
-git clone https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_WORK/1x"
-git clone https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git "$E29_WORK/2x"
-code "$E29_WORK/1x"
+git clone https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_WORK/APEX_CICD_E.29"
 ```
-
-The native invocations below assume you remain at `E29_PROGRESS`; `E29_WORK/1x` and `2x` select the reviewed application checkout. The `code` command and GitHub CLI must be available. Existing task execution used the same repositories in disposable local clones; fresh local review clones do not reproduce database provisioning.
 
 :::
 
 ::: {.vscode}
 
-### Open isolated training windows
+### Clone the 1.x receiver
 
-Use **Git: Clone**, enter the receiving URL, choose a new exercise folder and select **Open in New Window**. Keep the synthetic training repository visible and navigate directly to its folder when a native destination picker opens. The verified receiving replay uses VS Code's built-in **Source Control → Graph**; no extension installation or new sign-in is required. The `code` command is the documented file/folder viewer. The [native execution record](tests/vscode-graphical-replay.md) separates graphical operations from independent read-only Git verification.
+In the Command Palette select **Git: Clone**.
 
-![Actual Git Clone URL input; the separate training clone preserves main.](screenshots/vscode-clone-url.png)
+![Git: Clone in the Command Palette.](screenshots/steps/clone-command.png){style="--preview-width: 55.74%"}
 
-![Actual clone completion offers Open in New Window.](screenshots/vscode-clone-completed.png)
+Enter the receiver URL `https://github.com/rstyczynski/APEX_CICD_E.29.git` and confirm **Clone from URL**.
+
+![The 1.x receiver URL.](screenshots/steps/receiver-url.png){style="--preview-width: 55.74%"}
+
+Choose the exercise folder printed by Bash as the parent. VS Code appends the repository name.
+
+![Select the parent directory for the receiver.](screenshots/steps/receiver-destination.png){style="--preview-width: 55.74%"}
+
+If the clone does not open automatically, choose **File: Open Folder...** in the isolated training window and select the new **APEX_CICD_E.29** folder.
+
+![Open Folder in the Command Palette.](screenshots/steps/e29-open-receiver-command.png)
+
+![The folder picker is at the disposable E.29 receiver clone.](screenshots/steps/e29-open-receiver-folder.png)
+
+Check that Explorer shows **APEX_CICD_E.29**.
+
+![The freshly cloned 1.x receiver in Explorer.](screenshots/steps/receiver-open.png){style="--preview-width: 27.78%"}
 
 :::
 
@@ -75,14 +167,14 @@ Source 2.x commit `87fca0f` changes the Home title to **Hello/World - partner up
 The sprint PR has already merged. This local replay starts at the historical receiving main baseline `263e004` and creates a separate exercise branch. It does not reset or republish main.
 
 ```bash
-git -C "$E29_WORK/1x" remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
-git -C "$E29_WORK/1x" fetch --no-tags origin tag training/e29/page-base
-git -C "$E29_WORK/1x" fetch --no-tags partner main
-git -C "$E29_WORK/1x" fetch --no-tags partner tag training/e29/page
-git -C "$E29_WORK/1x" switch -c rehearse-page training/e29/page-base
-git -C "$E29_WORK/1x" cherry-pick -x training/e29/page
-git -C "$E29_WORK/1x" diff training/e29/page-base HEAD -- src
-git -C "$E29_WORK/1x" log -1 --format=full
+git -C "$E29_WORK/APEX_CICD_E.29" remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
+git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags origin tag training/e29/page-base
+git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags partner main
+git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags partner tag training/e29/page
+git -C "$E29_WORK/APEX_CICD_E.29" switch -c rehearse-page training/e29/page-base
+git -C "$E29_WORK/APEX_CICD_E.29" cherry-pick -x training/e29/page
+git -C "$E29_WORK/APEX_CICD_E.29" diff training/e29/page-base HEAD -- src
+git -C "$E29_WORK/APEX_CICD_E.29" log -1 --format=full
 ```
 
 :::
@@ -91,9 +183,51 @@ git -C "$E29_WORK/1x" log -1 --format=full
 
 ### Select and attribute the same source in Source Control Graph
 
-Run **Git: Add Remote**, enter the partner URL and name it **partner**, then run **Git: Fetch From All Remotes**. In Source Control Graph locate historical receiving main `263e004`; use its context menu **Copy Commit Hash** to verify the identity, then **Create Branch** named **rehearse-page-gui**. Filter Graph to partner/main, locate source `87fca0f`, verify its full hash and choose **Cherry Pick**.
+In the receiver window, select **Git: Add Remote** from the Command Palette.
 
-The observed native cherry-pick did not add an origin trailer. Run **Git: Commit Staged (Amend)**. In the native COMMIT_EDITMSG editor enter the complete message below, then choose its visible **Commit** control. This amends only the new local rehearsal pick. It is the tested attribution step, rather than an unobserved Record Origin option.
+![Add Remote in the receiver.](screenshots/steps/remote-command.png){style="--preview-width: 55.74%"}
+
+Enter `https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git` as the remote URL.
+
+![The 2.x sender URL entered as a remote.](screenshots/steps/remote-url.png){style="--preview-width: 55.74%"}
+
+Name the remote **partner** and press Enter.
+
+![The remote name partner.](screenshots/steps/remote-name.png){style="--preview-width: 55.74%"}
+
+Choose **Git: Fetch From All Remotes**. Git downloads partner history into the receiver.
+
+![The fetch command in VS Code.](screenshots/steps/fetch-command.png){style="--preview-width: 55.74%"}
+
+Select **Source Control: Focus on Graph View**. Locate the receiving baseline row, **ci: verify receiving candidates with the qualified native PROJECT toolchain**.
+
+![The built-in Source Control Graph command.](screenshots/steps/graph-command.png){style="--preview-width: 55.74%"}
+
+Select the baseline row and open its context menu (Shift+F10 or right-click). **Copy Commit Hash** identifies `263e00439a251d8d18b0a191ba3120b57440d634`. On that same row select **Create Branch…**.
+
+![Commit-specific Graph menu with Copy Commit Hash and Create Branch.](screenshots/steps/baseline-actions.png){style="--preview-width: 25.09%"}
+
+Name the branch **receive-partner-page** and press Enter.
+
+![The new receiving branch name.](screenshots/steps/branch-name.png){style="--preview-width: 55.74%"}
+
+Check the branch label on the baseline before picking.
+
+![The receiving branch at the historical baseline.](screenshots/steps/receiving-branch.png)
+
+Use the Graph reference picker next to **Graph**, filter for **partner/main**, select it and confirm **OK**.
+
+![The partner/main remote branch in the graph filter.](screenshots/steps/partner-filter.png){style="--preview-width: 55.74%"}
+
+Find **feat: show the partner Home update and Save partner greeting control** in that history. Confirm the full source hash `87fca0fc9af49cdb1b736f529183117b80a00724` with its row menu, then choose **Cherry Pick**.
+
+![Source commit menu with Cherry Pick and Copy Commit Hash.](screenshots/steps/pick-menu.png){style="--preview-width: 25.09%"}
+
+The native pick needs its source trailer. Select **Git: Commit Staged (Amend)**.
+
+![Amend the new local pick.](screenshots/steps/amend-command.png){style="--preview-width: 55.74%"}
+
+Replace the commit message with the following text. Choose **Commit** at the bottom of the editor.
 
 ```text
 feat: show the partner Home update and Save partner greeting control
@@ -101,15 +235,42 @@ feat: show the partner Home update and Save partner greeting control
 (cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)
 ```
 
-![Actual native amendment records the complete source trailer before Commit.](screenshots/13-vscode-source-trailer.png)
+![Commit message with the full source trailer.](screenshots/13-vscode-source-trailer.png){style="--preview-width: 41.67%"}
 
-Filter Graph explicitly to **rehearse-page-gui**; Auto can include incoming origin/main history as well. Expand the new pick and inspect both changed files. Open the readable page comparison against its parent; collapse unchanged regions to see both title and submit-label changes together. Expand the persistence process when reviewing its unchanged behavior. The [independent receipt](tests/vscode-replay-verified.json) verifies the resulting `b2cad6b` source tree equals accepted receiving pick `268088c`, its parent is `263e004`, its full source trailer is present, main is preserved and the working tree is clean. The local branch is retained without publication.
+![Commit the edited message.](screenshots/steps/amend-button.png){style="--preview-width: 25.79%"}
 
-![Actual native Graph shows the rehearsal pick, its two files and receiving baseline lineage.](screenshots/vscode-attributed-replay-lineage.png)
+Choose **Save** if VS Code asks to save COMMIT_EDITMSG.
 
-![Actual read-only comparison shows the two Home changes at readable zoom.](screenshots/vscode-replay-page-diff.png)
+![Save the amended message.](screenshots/steps/save-message.png){style="--preview-width: 41.67%"}
+
+In the Graph reference picker select **receive-partner-page** and confirm.
+
+![Select the receiving rehearsal branch.](screenshots/steps/receiver-filter.png){style="--preview-width: 55.74%"}
+
+Expand the commit carrying the receiving branch label. Inspect its two files.
+
+![The receiving pick and changed files.](screenshots/steps/picked-files.png)
+
+Select **p00001.yaml** to inspect the Home title and submit control against the parent.
+
+![The actual receiving YAML comparison.](screenshots/steps/picked-diff.png){style="--preview-width: 61.30%"}
+
+The [earlier replay](tests/vscode-graphical-replay.md) also records the readable full comparison.
+
+![The title and control changes together.](screenshots/vscode-replay-page-diff.png)
 
 :::
+
+In the progress shell, fetch the two training tags from the receiver and run these checks for either mode. The expected parent is the full historical baseline, the source trailer matches the sender, and the source tree matches the reviewed pick.
+
+```bash
+receiver="$E29_WORK/APEX_CICD_E.29"
+git -C "$receiver" fetch --no-tags origin tag training/e29/page-base tag training/e29/page-pick
+test "$(git -C "$receiver" rev-parse HEAD^)" = "$(git -C "$receiver" rev-parse training/e29/page-base)"
+git -C "$receiver" log -1 --format=%B | grep -Fx '(cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)'
+git -C "$receiver" diff --exit-code training/e29/page-pick HEAD -- src
+git -C "$receiver" diff --name-only HEAD^ HEAD
+```
 
 **Checkpoint:** the real attributed receiving pick is `268088c`. [Receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) contains the selected Home change and native receiving delivery corrections. The source trailer and [review receipt](tests/page-pr-reviewed.json) identify the source, base, head and tested candidate. A local replay establishes selection only.
 
@@ -136,6 +297,12 @@ gh run view 47939948631 --repo rstyczynski/APEX_CICD_E.29 --log
 
 Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) directly in Chrome, as in the actual native browser review. Inspect **Commits**, **Files changed**, the developer scenarios and refreshed maintainer review. In **Checks**, inspect the native log's tested candidate and client/build. Return to the merge area and compare the retained failed and recovered states. Current green checks cannot reconstruct the missing graphical capture of the earlier refusal. The [native browser review](tests/github-native-review.md) records inspection of the actual merged PR, source trailer, diff and historical failed/passing jobs.
 
+![Files changed shows the Home title and submit control.](screenshots/receiving-pr-page-diff.png)
+
+![Commits shows the chosen source and the receiving attribution.](screenshots/receiving-pr-source-origin.png){style="--preview-width: 44.24%"}
+
+![Checks shows the required receiving-native job.](screenshots/receiving-pr-checks.png)
+
 ![Actual merged receiving PR preserves the source and receiving pick identities.](screenshots/receiving-pr-overview.png)
 
 ![Actual failed native run shows the missing active connection.](screenshots/receiving-native-connection-error.png)
@@ -148,35 +315,115 @@ Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) directly in C
 
 ## 4. Deploy the reviewed page and verify its greeting
 
-The unchanged-page baseline is partner release **v1.1.3**, artifact **e29-1.1.3.zip**. The receiving page is main tag **v1.2.0**, artifact **e29-1.2.0.zip**. [Before artifact](tests/qualified-baseline-artifact.json) and [page artifact](tests/page-artifact.json) verify their complete native dist inventories/bytes against their immutable source commits. The package versions differ from component contracts. Both initial component contracts are 1.1.0.
+For a fresh deployment, use `training-bug69-legacy` for the unchanged Home and `training-bug69-page` for the reviewed update. The original qualification used partner `v1.1.3` and receiver `v1.2.0`. [Original baseline receipt](tests/qualified-baseline-artifact.json) · [Original page receipt](tests/page-artifact.json). Both early consumer contracts are 1.1.0.
 
 ::: {.cli}
 
-### Acquire the frozen artifacts
+### Acquire the partner checkout for the baseline release
 
 ```bash
-git -C "$E29_WORK/1x" switch --detach v1.2.0
-git -C "$E29_WORK/2x" switch --detach v1.1.3
-mkdir -p "$E29_WORK/1x/artifact" "$E29_WORK/2x/artifact"
-gh release download v1.2.0 --repo rstyczynski/APEX_CICD_E.29 --dir "$E29_WORK/1x/artifact"
-gh release download v1.1.3 --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$E29_WORK/2x/artifact"
+git clone https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git "$E29_WORK/APEX_CICD_E.29_Foundation_2x"
+git -C "$E29_WORK/APEX_CICD_E.29" switch --detach training-bug69-page
+git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-legacy
 ```
-
-Read SOURCE_SHA and verify SHA256SUMS in each artifact folder. Native packaging stays in PROJECT, rather than rebuilding an archive with a shell tar/zip command.
 
 :::
 
 ::: {.vscode}
 
-### Inspect the exact tag and artifact
+### Inspect the original release tags in VS Code
 
-Use the status-bar **Checkout Branch/Tag** picker to select **v1.2.0** in 1.x; the actual receiving tag resolves to `d3fd318`. Select **v1.1.3** in the partner clone for the original baseline. The separate Git: Checkout to (Detached) branch picker did not expose tags in this session. Follow the repository's **Releases** link, download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder, and compare the source SHA with the tag's commit. Use VS Code's Explorer to inspect the recorded artifact receipt. Native SQLcl operations below still require SQLcl; VS Code does not replace that tool. Its integrated terminal is an explicit CLI boundary, and any claimed graphical-only replay must disclose it.
+The following screenshots show the original sprint tags. Use the corrected tags in the shared download and deployment commands that follow this inspection.
 
-![Actual receiving release tag resolves to d3fd318.](screenshots/vscode-release-tag.png)
+In the receiver status bar click the branch name. Type **v1.2.0** and select the tag at **d3fd318**.
 
-![Actual tagged PROJECT metadata pins SQLcl25.4.1.0 and native release1.2.0.](screenshots/vscode-release-metadata.png)
+![Receiving page release v1.2.0.](screenshots/steps/receiver-tag.png){style="--preview-width: 55.74%"}
+
+Open Quick Open (⌘P or Ctrl+P), enter **.dbtools/project.config.json**, and select the file.
+
+![The selected project configuration file.](screenshots/steps/metadata-picker.png){style="--preview-width: 55.74%"}
+
+![The tagged receiver project metadata.](screenshots/steps/receiver-metadata.png){style="--preview-width: 61.30%"}
+
+Use **Git: Clone** again, now for the partner release checkout.
+
+![Clone the release repository at its first use.](screenshots/steps/partner-clone-command.png){style="--preview-width: 55.74%"}
+
+Enter `https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git`.
+
+![Partner repository to clone for the baseline release.](screenshots/steps/partner-clone-url.png){style="--preview-width: 55.74%"}
+
+Select the same exercise parent so both release checkouts sit beside progress.
+
+![Destination for the partner release checkout.](screenshots/steps/partner-destination.png){style="--preview-width: 55.74%"}
+
+Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
+
+![Explorer shows the partner release checkout.](screenshots/steps/partner-open.png){style="--preview-width: 27.78%"}
+
+Click the branch name in its status bar and choose **v1.1.3**.
+
+![Original partner baseline release v1.1.3.](screenshots/steps/baseline-tag.png){style="--preview-width: 55.74%"}
 
 :::
+### Verify and download the page releases
+
+In either mode, run the shared Bash commands from the progress checkout. Git fetches the named training tag explicitly so even a checkout that predates the corrected edition can verify it. The byte comparator inventories the ZIP and compares each native distribution file with the selected Git tag. A different inventory, digest, source commit or file content fails this step. Start with an empty artifact directory.
+
+```bash
+repo="$E29_WORK/APEX_CICD_E.29"
+out="$repo/artifact"
+mkdir -p "$out"
+git -C "$repo" fetch --no-tags origin tag training-bug69-page
+gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$out"
+test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-page^{commit}')"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-page "$out/e29-page-bug69-1.2.1.zip" "$out/verified.json"
+```
+
+```bash
+repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
+out="$repo/artifact"
+mkdir -p "$out"
+git -C "$repo" fetch --no-tags origin tag training-bug69-legacy
+gh release download training-bug69-legacy --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
+test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-legacy^{commit}')"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-legacy "$out/e29-baseline-bug69-1.1.4.zip" "$out/verified.json"
+```
+
+### Prepare a fresh Oracle and APEX training target
+
+The Git exercises require no database. For native replay, bring a dedicated Oracle Free 23.26.3/APEX 24.2 laboratory with a `FREEPDB1` PDB, its `E1_DEV_C` training workspace, an authorized ordinary APEX workspace login, and loopback Oracle and ORDS listeners. The supported lab topology uses a Podman connection named `apex-cicd` with an Oracle container named `apex-db`. Supply those platform prerequisites through the lab operator. Use an empty target belonging to the training run.
+
+The preparation helper checks that the target schema and application ID are unused and that the workspace exists. It uses the container’s local SYSDBA interface for platform provisioning only, grants the new schema the limited object privileges for the exercise and adds that schema to the workspace. It generates a password for the new role and writes it to a new mode-0600 file outside the checkout. Native operations then connect as that role. The helper exits on an existing target or input file. Provision from the progress checkout root after obtaining the operating files in chapter 1.
+
+```bash
+mkdir -p "$E29_WORK/private"
+chmod 700 "$E29_WORK/private"
+export E29_TRANSIENT_INPUT="$E29_WORK/private/replay-role.json"
+python3 sprint-work/E.29/prepare_replay.py e29-migration
+```
+
+For the separate browser route, use `e29-browser` with its own new private input file. E.30 uses `e30-patch` or `e30-migration` with one new private input per target. The defaults match the mappings printed in the relevant chapters. The optional schema and application-ID flags are for separately qualified mappings and assertions. After a provisioning interruption, have the lab operator inspect the named schema and app ID before retrying.
+
+### Prepare the native toolchain for database checks
+
+Install Java 21 and unpack the [qualified SQLcl ZIP](https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip) to your own tools directory. Check the ZIP SHA-256 `b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9` before unpacking. Set `E29_PREPARED_TOOLS` to that directory. The qualified macOS layout is `jdk-21.0.12.1+1/Contents/Home/bin/java` and `sqlcl-25.4.1.022.0618/sqlcl/bin/sql` under that directory. The helper checks both the selected checkout's SQLcl metadata and the client release and build before reading the private role input.
+
+```bash
+: "${E29_PREPARED_TOOLS:?Set the absolute path to the qualified tool caches}"
+: "${E29_TRANSIENT_INPUT:?Set the private task input path}"
+export E29_TRANSIENT_INPUT
+test -x "$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin/sql"
+test -x "$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home/bin/java"
+mkdir -p .local-apex/tools
+for tool in sqlcl-25.4.1.022.0618 jdk-21.0.12.1+1; do
+  if ! test -e ".local-apex/tools/$tool"; then
+    ln -s "$E29_PREPARED_TOOLS/$tool" ".local-apex/tools/$tool"
+  fi
+done
+```
 
 ### Explain native deployment before invoking it
 
@@ -189,31 +436,50 @@ define DEFAULTS_FILE = '&1'
 project deploy -file &2
 ```
 
-::: {.cli}
-
 ### Deploy the baseline only on the prepared replay target
 
-The operator supplies E29_MAPPING and transient connection inputs. A new-host or fresh-target setup is outside the already prepared host's demonstrated coverage. These are native operations with real effects; inspect state before replaying them on an already migrated installation.
+**Fresh migration target only.** Continue with database-changing commands only on a separately provisioned lab with a clean E29_QUALIFIED schema and app ID 829003 available. On the retained host use the package inspection steps through chapter 7 and the read-only route in chapter 9. The mapping below is the nonsecret 829003 mapping supplied with this exercise. All native blocks run from the progress shell in both modes.
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/before-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/e29-1.1.3.zip
+E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"
+```
+
+The following read-only guard checks the session user, application ID and existing application tables. It refuses the retained migration database before any installation. The setup engineer must supply a separate clean lab for this optional replay.
+
+```sql
+set serveroutput on
+declare
+  existing_objects number;
+  existing_apps number;
+begin
+  if sys_context('USERENV', 'SESSION_USER') <> 'E29_QUALIFIED' then
+    raise_application_error(-20410, 'Expected the isolated E29_QUALIFIED migration user');
+  end if;
+  select count(*) into existing_objects from user_objects
+   where object_name in ('GREETING_HISTORY', 'E29_REQUESTS', 'LAB_COMPONENTS');
+  select count(*) into existing_apps from apex_applications where application_id = 829003;
+  if existing_objects > 0 or existing_apps > 0 then
+    raise_application_error(-20411, 'Migration target is already installed. Use chapter 9 for retained apps.');
+  end if;
+  dbms_output.put_line('E29_EMPTY_MIGRATION_TARGET');
+end;
+/
+```
+
+```bash
+(
+  set -eu
+  test -f "$E29_WORK/APEX_CICD_E.29_Foundation_2x/.dbtools/project.config.json"
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/manual-empty-migration-target.sql "$E29_WORK/empty-migration-target.log" --role target
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/before-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/e29-baseline-bug69-1.1.4.zip
+)
 ```
 
 Open the target before updating it. Then deploy the selected receiving page:
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/native-deploy.sql "$E29_WORK/page-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/e29-1.2.0.zip
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/native-deploy.sql "$E29_WORK/page-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/e29-page-bug69-1.2.1.zip
 ```
-
-:::
-
-::: {.vscode}
-
-### Run native deployment without concealing its boundary
-
-Inspect the complete SQL above in VS Code. In the isolated integrated terminal, run the same single-invocation native command with the selected tag, mapping and ZIP. Keep credentials outside the checkout and never display the private input file. Inspect the native log in an editor, then open the actual target application in a dedicated browser window. This terminal step remains a SQLcl operation.
-
-:::
 
 ### Prepare distinct browser input without changing defaults
 
@@ -230,7 +496,7 @@ select count(*) existing_matching_greetings from greeting_history where greeting
 ```
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/prepare-browser-choices.sql "$E29_WORK/browser-choices.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/prepare-browser-choices.sql "$E29_WORK/browser-choices.log" --role target
 ```
 
 ### Shared browser checkpoint — verified controlled replay
@@ -245,7 +511,156 @@ The [E.14 journey](../E.14/sprint_E.14_increment_demo.md) supplied the separate-
 
 ### Establish the actual 1.1 contract boundary
 
-The accepted baseline is the corrected partner **v1.1.3**. The first 1.1.2/target-829002 migration attempt only characterized caller switches and did not perform the inherited Foundation schema/API transition. It cannot qualify R29-3/4. The corrected target 829003 starts with a real arbitrary-text legacy overload and no Foundation 2 schema/template implementation. The complete baseline bridge is:
+The accepted baseline is the corrected partner **training-bug69-legacy** (superseding v1.1.3 for new replay). The first 1.1.2/target-829002 migration attempt only characterized caller switches and did not perform the inherited Foundation schema/API transition. It cannot qualify R29-3/4. The corrected target 829003 starts with a real arbitrary-text legacy overload and no Foundation 2 schema/template implementation. The complete baseline bridge is:
+
+The runtime package preserves the APEX-facing text function and exposes the inserted history ID to the legacy and typed writers.
+
+```sql
+-- E.29 runtime package. Keep the text-only function for the APEX page
+-- and callers that do not need the generated history key.
+create or replace package lab_runtime authid definer as
+    procedure assert_ready;
+
+    function record_greeting (
+        p_hello_id number default null,
+        p_world_id number default null
+    ) return varchar2;
+
+    procedure record_greeting_with_id (
+        p_greeting out varchar2,
+        p_greeting_id out number,
+        p_hello_id number default null,
+        p_world_id number default null
+    );
+
+end;
+/
+
+create or replace package body lab_runtime as
+
+    procedure assert_ready is
+        v_state varchar2(20);
+        n       number;
+    begin
+    -- Serializes admitted mutations with the transition into maintenance.
+        select
+            state
+        into v_state
+        from
+            lab_state
+        where
+            state_key = 'Application'
+        for update nowait;
+
+        if v_state <> 'ready'
+        or v_state is null then
+            raise_application_error(-20300, 'Application is unavailable: assembly or maintenance');
+        end if;
+
+        select
+            count(*)
+        into n
+        from
+            lab_state
+        where
+            state_key in ( 'Foundation', 'Hello', 'World' )
+            and state = 'ready';
+
+        if n <> 3 then
+            raise_application_error(-20301, 'A required component is unavailable');
+        end if;
+        select
+            count(*)
+        into n
+        from
+            lab_components
+        where
+                installed = 1
+            and component in ( 'Foundation', 'Hello', 'World' )
+            and version in ( '1.1.0', '2.0.0' );
+
+        if n <> 3 then
+            raise_application_error(-20302, 'Unsupported installed component versions');
+        end if;
+    end;
+
+    procedure record_greeting_with_id (
+        p_greeting out varchar2,
+        p_greeting_id out number,
+        p_hello_id number default null,
+        p_world_id number default null
+    ) is
+
+        h_id     number;
+        w_id     number;
+        h_text   varchar2(100 char);
+        w_text   varchar2(100 char);
+        h_prefix varchar2(30 char);
+        w_prefix varchar2(30 char);
+        who      varchar2(255 char) := coalesce(apex_application.g_user,
+                                           sys_context('USERENV', 'SESSION_USER'));
+    begin
+        assert_ready;
+        if who is null
+           or upper(who) in ( 'NOBODY', 'APEX_PUBLIC_USER', 'ANONYMOUS' ) then
+            raise_application_error(-20303, 'An authenticated user is required');
+        end if;
+
+        execute immediate 'select e.entry_id,e.entry_text,c.prefix from hello_entries e cross join hello_config c where c.config_id=1 and e.entry_id=coalesce(:id,c.default_entry_id) and e.active=''Y'''
+        into
+            h_id,
+            h_text,
+            h_prefix
+            using p_hello_id;
+        execute immediate 'select e.entry_id,e.entry_text,c.prefix from world_entries e cross join world_config c where c.config_id=1 and e.entry_id=coalesce(:id,c.default_entry_id) and e.active=''Y'''
+        into
+            w_id,
+            w_text,
+            w_prefix
+            using p_world_id;
+        p_greeting := h_prefix
+                    || trim(h_text)
+                    || ' '
+                    || w_prefix
+                    || trim(w_text);
+
+        insert into greeting_history (
+            hello_entry_id,
+            world_entry_id,
+            hello_text,
+            world_text,
+            hello_prefix,
+            world_prefix,
+            greeting_text,
+            actor
+        ) values ( h_id,
+                   w_id,
+                   trim(h_text),
+                   trim(w_text),
+                   h_prefix,
+                   w_prefix,
+                   p_greeting,
+                   who )
+        returning greeting_id into p_greeting_id;
+    exception
+        when no_data_found then
+            raise_application_error(-20304, 'Select active Hello and World entries or configure active defaults');
+    end;
+
+    function record_greeting (
+        p_hello_id number default null,
+        p_world_id number default null
+    ) return varchar2 is
+        greeting varchar2(261 char);
+        greeting_id number;
+    begin
+        record_greeting_with_id(greeting, greeting_id, p_hello_id, p_world_id);
+        return greeting;
+    end;
+
+end;
+/
+```
 
 ```sql
 create or replace package e29_bridge authid definer as
@@ -267,7 +682,7 @@ create or replace package body e29_bridge as
   select count(*) into n from e29_requests where request_id=r;
   if n<>0 then raise_application_error(-20202,'duplicate request'); end if;
   if explicit_message is null then
-   v:=lab_runtime.record_greeting;
+   lab_runtime.record_greeting_with_id(v,gid);
   else
    lab_runtime.assert_ready;
    if length(explicit_message)>261 or trim(explicit_message) is null then raise_application_error(-20204,'invalid legacy text'); end if;
@@ -275,9 +690,9 @@ create or replace package body e29_bridge as
    select e.entry_id,e.entry_text,c.prefix into wi,wt,wp from world_entries e join world_config c on c.default_entry_id=e.entry_id where c.config_id=1 and e.active='Y';
    v:=explicit_message;
    insert into greeting_history(hello_entry_id,world_entry_id,hello_text,world_text,hello_prefix,world_prefix,greeting_text,actor)
-    values(hi,wi,ht,wt,hp,wp,v,actor_name);
+    values(hi,wi,ht,wt,hp,wp,v,actor_name)
+    returning greeting_id into gid;
   end if;
-  select max(greeting_id) into gid from greeting_history;
   insert into e29_requests values(r,c,'legacy',gid,v);
  exception when others then rollback to e29_request; raise;
  end;
@@ -339,8 +754,8 @@ commit;
 ```
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-baseline-observe.sql "$E29_WORK/legacy-boundary.log" --role target
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-api-absence.sql "$E29_WORK/new-contract-absence.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/qualified-baseline-observe.sql "$E29_WORK/legacy-boundary.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/qualified-api-absence.sql "$E29_WORK/new-contract-absence.log" --role target
 ```
 
 ### Explain the preservation capture
@@ -360,14 +775,14 @@ select * from e29_preserved_world_config;
 Run once before the windows on the prepared baseline:
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/preserve-before-migration.sql "$E29_WORK/preserved-baseline.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/preserve-before-migration.sql "$E29_WORK/preserved-baseline.log" --role target
 ```
 
 The actual capture retained four original rows and both default configurations: [execution record](tests/qualified-preserve-before.log). Source and target application IDs, installed contracts and native ZIP identities must agree with the selected experiment before continuing.
 
 ### Explain the native Foundation 2 expansion
 
-Partner tag **v2.0.1**, **e29-foundation-2.0.1.zip**, supplies the actual Foundation 2 schema and API. Its [artifact receipt](tests/foundation-artifact.json) matches every native dist file and byte to the tag. Full changed-source verification precedes freezing against the previous baseline; frozen structure/snapshot validation uses the recorded accepted-source branch. These corrective experimental tags live on disclosed branches of the same named partner repository. The page receiving PR still targets main, and the independent Hello/World releases retain their reviewed main lineage.
+Partner tag **training-bug69-foundation**, **e29-foundation-bug69-2.0.2.zip**, supplies the actual Foundation 2 schema and API. Its [original artifact receipt](tests/foundation-artifact.json) records the original v2.0.1 release. Full changed-source verification precedes freezing against the previous baseline; frozen structure/snapshot validation uses the recorded accepted-source branch. These corrective experimental tags live on disclosed branches of the same named partner repository. The page receiving PR still targets main, and the independent Hello/World releases retain their reviewed main lineage.
 
 Native PROJECT installs a new JSON-backed representation, a native insert trigger and the real template/structured-entry-parameter writer. Legacy callers remain unchanged. The backfill fills only missing representation rows, then activates Foundation 2.0.0. It preserves the transferred Home page rather than reimporting an older page. The complete domain SQL and backfill are:
 
@@ -411,8 +826,7 @@ create or replace package body e29_foundation_v2 as
    hi:=to_number(p_parameters(1));wi:=to_number(p_parameters(2));
   else raise_application_error(-20272,'structured entry parameters required');
   end if;
-  v:=lab_runtime.record_greeting(hi,wi);
-  select max(greeting_id) into gid from greeting_history;
+  lab_runtime.record_greeting_with_id(v,gid,hi,wi);
   insert into e29_requests values(p_request,p_component,'template',gid,v);
   update e29_greeting_details set template_name=p_template,
    parameters_json=json_array(hi,wi returning clob),greeting_text=v where greeting_id=gid;
@@ -474,36 +888,61 @@ end;
 /
 ```
 
-::: {.cli}
-
 ### Deliver the schema/API transition through PROJECT
 
+::: {.cli}
+
 ```bash
-git -C "$E29_WORK/2x" switch --detach v2.0.1
-mkdir -p "$E29_WORK/2x/artifact/foundation"
-gh release download v2.0.1 --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$E29_WORK/2x/artifact/foundation"
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-foundation-traffic.sql "$E29_WORK/foundation-legacy-traffic.log" --role target &
-E29_TRAFFIC_PID=$!
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/foundation-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/foundation/e29-foundation-2.0.1.zip
-wait "$E29_TRAFFIC_PID"
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-foundation-observe.sql "$E29_WORK/foundation-observe.log" --role target
+git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-foundation
 ```
 
 :::
 
 ::: {.vscode}
 
-### Inspect the real schema and contract change
+To inspect the original Foundation release shown here, click the branch or tag in the partner status bar and choose **v2.0.1**. The Bash replay below downloads `training-bug69-foundation`.
 
-Inspect partner tag **v2.0.1** in Source Control Graph and open its native table, trigger, package and custom-backfill files in Explorer. Compare the new JSON representation and typed API to the earlier 1.1.3 source. Download/verify the selected artifact, then execute the same explicit native SQLcl operations in the isolated integrated terminal. Read the actual legacy traffic and equality observation. The graphical view still requires execution and application-window captures.
+![The foundation release tag in its own repository.](screenshots/steps/foundation-tag.png){style="--preview-width: 55.74%"}
+
+Use Quick Open (⌘P or Ctrl+P) and select **package_bodies/e29_foundation_v2.sql**.
+
+![Open the tagged foundation source.](screenshots/steps/foundation-picker.png){style="--preview-width: 55.74%"}
+
+![The foundation SQL from the selected release.](screenshots/steps/foundation-source.png)
 
 :::
+
+In either mode, run the shared Bash commands from the progress checkout. Git fetches the named training tag explicitly so even a checkout that predates the corrected edition can verify it. The byte comparator inventories the ZIP and compares each native distribution file with the selected Git tag. A different inventory, digest, source commit or file content fails this step. Start with an empty artifact directory.
+
+```bash
+repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
+out="$repo/artifact/foundation"
+mkdir -p "$out"
+git -C "$repo" fetch --no-tags origin tag training-bug69-foundation
+gh release download training-bug69-foundation --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
+test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-foundation^{commit}')"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-foundation "$out/e29-foundation-bug69-2.0.2.zip" "$out/verified.json"
+```
+
+**Fresh migration target only.** Run the database steps below only during the corresponding migration window.
+
+```bash
+(
+  set -eu
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/qualified-foundation-traffic.sql "$E29_WORK/foundation-legacy-traffic.log" --role target &
+  E29_TRAFFIC_PID=$!
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/foundation-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/foundation/e29-foundation-bug69-2.0.2.zip
+  wait "$E29_TRAFFIC_PID"
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/qualified-foundation-observe.sql "$E29_WORK/foundation-observe.log" --role target
+)
+```
 
 **Checkpoint:** [actual qualification](tests/qualified-foundation-observe.log) shows Foundation 2.0.0, both consumers still 1.1.0, 84 matching greeting/representation rows and all 80 legacy requests. The native update summary describes only the selected artifact's changelog inventory. It is not a complete count of the compound target's already applied inputs. No direct SQL substitutes for PROJECT deployment, and no new technology or custom deployment control plane is used.
 
 ## 6. Migrate Hello while World remains active
 
-The 1.x native **v2.0.0** release supplies Hello's template-API procedure and guarded cutover DML. Its source first enters main through [PR #3](https://github.com/rstyczynski/APEX_CICD_E.29/pull/3), then [PR #4](https://github.com/rstyczynski/APEX_CICD_E.29/pull/4) records the native release. A premature branch-only release failed final source-diff verification and was rejected. Removing one generated terminal blank line fixed a separate whitespace check, followed by fresh local/hosted native verification. Neither failure is counted as a pass.
+The 1.x native **training-bug69-hello** release supplies Hello's template-API procedure and guarded cutover DML. Its source first enters main through [PR #3](https://github.com/rstyczynski/APEX_CICD_E.29/pull/3), then [PR #4](https://github.com/rstyczynski/APEX_CICD_E.29/pull/4) records the native release. A premature branch-only release failed final source-diff verification and was rejected. Removing one generated terminal blank line fixed a separate whitespace check, followed by fresh local/hosted native verification. Neither failure is counted as a pass.
 
 ### Explain the Hello window
 
@@ -592,50 +1031,76 @@ end;
 commit;
 ```
 
-::: {.cli}
-
 ### Execute the Hello sequence visibly
 
-Download the native 1.x v2.0.0 release into its own folder so its SOURCE_SHA/SHA256SUMS do not overwrite the page release's records. Inspect both before continuing. The exact native deployment SQL is in chapter 4. Use a fresh baseline target, not the already completed target.
+Download the native 1.x `training-bug69-hello` release into its own folder so its SOURCE_SHA/SHA256SUMS do not overwrite the page release's records. Inspect both before continuing. The exact native deployment SQL is in chapter 4. Use a fresh baseline target, not the already completed target.
+
+::: {.cli}
 
 ```bash
-git -C "$E29_WORK/1x" switch --detach v2.0.0
-mkdir -p "$E29_WORK/1x/artifact/hello"
-gh release download v2.0.0 --repo rstyczynski/APEX_CICD_E.29 --dir "$E29_WORK/1x/artifact/hello"
-```
-
-```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/hello-window-start.sql "$E29_WORK/hello-start.log" --role target
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/traffic-during-hello.sql "$E29_WORK/world-traffic.log" --role target &
-E29_TRAFFIC_PID=$!
-```
-
-Run the interruption in its separate child invocation, require its expected marker, then run recovery verification:
-
-```bash
-if python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/hello-interrupt.sql "$E29_WORK/hello-interruption.log" --role target; then
-  printf 'Unexpected successful interruption command\n'
-  false
-else
-  rg --fixed-strings E29_EXPECTED_HELLO_INTERRUPTION "$E29_WORK/hello-interruption.log"
-fi
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/hello-recovery.sql "$E29_WORK/hello-recovery.log" --role target
-wait "$E29_TRAFFIC_PID"
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/traffic-native-hello.sql "$E29_WORK/world-native-traffic.log" --role target &
-E29_TRAFFIC_PID=$!
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/native-deploy.sql "$E29_WORK/hello-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/hello/e29-hello-2.0.0.zip
-wait "$E29_TRAFFIC_PID"
+git -C "$E29_WORK/APEX_CICD_E.29" switch --detach training-bug69-hello
 ```
 
 :::
 
 ::: {.vscode}
 
-### Follow the same window and native operations
+Choose **File: Open Folder** from the Command Palette to return to the receiver checkout.
 
-Open each SQL file in the isolated editor before running it. Use the integrated terminal for the explicit native start, separate traffic connection, interrupted child, recovery check and PROJECT deploy above. Inspect the version/journal results and time-stamped World readbacks in separate editor tabs. Keep the actual application visible in its dedicated browser window for the shared checkpoint. Do not describe a CLI terminal invocation as an unperformed graphical SQLcl control.
+![Open a different local checkout.](screenshots/steps/folder-command.png){style="--preview-width: 55.74%"}
+
+Select **APEX_CICD_E.29** under the exercise folder.
+
+![Select the receiver checkout.](screenshots/steps/hello-folder.png){style="--preview-width: 55.74%"}
+
+To inspect the original Hello release shown here, click the branch or tag in the receiver status bar and choose **v2.0.0**. The Bash replay below downloads `training-bug69-hello`.
+
+![The hello release tag in its own repository.](screenshots/steps/hello-tag.png){style="--preview-width: 55.74%"}
+
+Use Quick Open (⌘P or Ctrl+P) and select **procedures/hello_consumer.sql**.
+
+![Open the tagged hello source.](screenshots/steps/hello-picker.png){style="--preview-width: 55.74%"}
+
+![The hello SQL from the selected release.](screenshots/steps/hello-source.png)
 
 :::
+
+In either mode, run the shared Bash commands from the progress checkout. Git fetches the named training tag explicitly so even a checkout that predates the corrected edition can verify it. The byte comparator inventories the ZIP and compares each native distribution file with the selected Git tag. A different inventory, digest, source commit or file content fails this step. Start with an empty artifact directory.
+
+```bash
+repo="$E29_WORK/APEX_CICD_E.29"
+out="$repo/artifact/hello"
+mkdir -p "$out"
+git -C "$repo" fetch --no-tags origin tag training-bug69-hello
+gh release download training-bug69-hello --repo rstyczynski/APEX_CICD_E.29 --dir "$out"
+test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-hello^{commit}')"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-hello "$out/e29-hello-bug69-2.0.1.zip" "$out/verified.json"
+```
+
+**Fresh migration target only.** Run the database steps below only during the corresponding migration window.
+
+```bash
+(
+  set -eu
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/hello-window-start.sql "$E29_WORK/hello-start.log" --role target
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/traffic-during-hello.sql "$E29_WORK/world-traffic.log" --role target &
+  E29_TRAFFIC_PID=$!
+  # Verify the interruption marker before recovery.
+  if python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/hello-interrupt.sql "$E29_WORK/hello-interruption.log" --role target; then
+    printf 'Unexpected successful interruption command\n'
+    exit 1
+  else
+    grep -Fx E29_EXPECTED_HELLO_INTERRUPTION "$E29_WORK/hello-interruption.log"
+  fi
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/hello-recovery.sql "$E29_WORK/hello-recovery.log" --role target
+  wait "$E29_TRAFFIC_PID"
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/traffic-native-hello.sql "$E29_WORK/world-native-traffic.log" --role target &
+  E29_TRAFFIC_PID=$!
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/native-deploy.sql "$E29_WORK/hello-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/hello/e29-hello-bug69-2.0.1.zip
+  wait "$E29_TRAFFIC_PID"
+)
+```
 
 ### Shared mixed-version checkpoint
 
@@ -659,7 +1124,7 @@ end;
 Run the mixed-version check before opening the World window:
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/mixed-version.sql "$E29_WORK/mixed-version.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/mixed-version.sql "$E29_WORK/mixed-version.log" --role target
 ```
 
 [Functional test record](sprint_E.29_tests.md) owns the actual results and overlap evidence. Update the gallery with real readable captures when window access returns.
@@ -692,12 +1157,12 @@ end;
 ```
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-typed-params.sql "$E29_WORK/structured-parameters.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/tests/qualified-typed-params.sql "$E29_WORK/structured-parameters.log" --role target
 ```
 
 ## 7. Migrate World while Hello remains active
 
-The partner's independently produced **v2.0.0** supplies **e29-world-2.0.0.zip**, with its own immutable [artifact receipt](tests/world-artifact.json). It shares the accepted baseline history, so native changesets do not recreate or overwrite existing data. World changes to the template API while Hello's earlier installed release remains in place. Record both input repositories and hashes; identical version strings do not mean identical archives.
+The partner's independently produced **training-bug69-world** supplies **e29-world-bug69-2.0.3.zip**, with its own immutable [original artifact receipt](tests/world-artifact.json). It shares the accepted baseline history, so native changesets do not recreate or overwrite existing data. World changes to the template API while Hello's earlier installed release remains in place. Record both input repositories and hashes; identical version strings do not mean identical archives.
 
 ### Explain the second window and recovery
 
@@ -782,42 +1247,75 @@ end;
 commit;
 ```
 
-::: {.cli}
-
 ### Execute the second native window
 
-Select/download the independently produced World input, then run its displayed SQL in the same order. Keep the traffic in its own connection. Both tags say v2.0.0, so verify the repository, archive name and SOURCE_SHA before invoking PROJECT.
+Select/download the independently produced World input, then run its displayed SQL in the same order. Keep the traffic in its own connection. Verify the repository, archive name and SOURCE_SHA before invoking PROJECT.
+
+::: {.cli}
 
 ```bash
-git -C "$E29_WORK/2x" switch --detach v2.0.0
-mkdir -p "$E29_WORK/2x/artifact/world"
-gh release download v2.0.0 --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$E29_WORK/2x/artifact/world"
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/world-window-start.sql "$E29_WORK/world-start.log" --role target
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/traffic-during-world.sql "$E29_WORK/hello-traffic.log" --role target &
-E29_TRAFFIC_PID=$!
-if python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/world-interrupt.sql "$E29_WORK/world-interruption.log" --role target; then
-  printf 'Unexpected successful interruption command\n'
-  false
-else
-  rg --fixed-strings E29_EXPECTED_WORLD_INTERRUPTION "$E29_WORK/world-interruption.log"
-fi
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/world-recovery.sql "$E29_WORK/world-recovery.log" --role target
-wait "$E29_TRAFFIC_PID"
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/traffic-native-world.sql "$E29_WORK/hello-native-traffic.log" --role target &
-E29_TRAFFIC_PID=$!
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/world-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/world/e29-world-2.0.0.zip
-wait "$E29_TRAFFIC_PID"
+git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-world
 ```
 
 :::
 
 ::: {.vscode}
 
-### Inspect independent World delivery
+Choose **File: Open Folder** from the Command Palette to return to the partner checkout.
 
-Open the partner v2.0.0 tag and its native distribution in the second training window. Inspect the actual World procedure and cutover SQL. Execute the explicit SQLcl operations through the same terminal boundary. Compare the installed Hello source/state before and after World's deployment, then inspect the actual app's component versions and retained history. Preserve captures of the actual intermediate and recovered states, rather than substituting an empty editor or terminal for application evidence.
+![Open a different local checkout.](screenshots/steps/folder-command.png){style="--preview-width: 55.74%"}
+
+Select **APEX_CICD_E.29_Foundation_2x** under the exercise folder.
+
+![Select the partner checkout.](screenshots/steps/world-folder.png){style="--preview-width: 55.74%"}
+
+To inspect the original World release shown here, click the branch or tag in the partner status bar and choose **v2.0.0**. The Bash replay below downloads `training-bug69-world`.
+
+![The world release tag in its own repository.](screenshots/steps/world-tag.png){style="--preview-width: 55.74%"}
+
+Use Quick Open (⌘P or Ctrl+P) and select **procedures/world_consumer.sql**.
+
+![Open the tagged world source.](screenshots/steps/world-picker.png){style="--preview-width: 55.74%"}
+
+![The world SQL from the selected release.](screenshots/steps/world-source.png)
 
 :::
+
+In either mode, run the shared Bash commands from the progress checkout. Git fetches the named training tag explicitly so even a checkout that predates the corrected edition can verify it. The byte comparator inventories the ZIP and compares each native distribution file with the selected Git tag. A different inventory, digest, source commit or file content fails this step. Start with an empty artifact directory.
+
+```bash
+repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
+out="$repo/artifact/world"
+mkdir -p "$out"
+git -C "$repo" fetch --no-tags origin tag training-bug69-world
+gh release download training-bug69-world --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
+test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-world^{commit}')"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-world "$out/e29-world-bug69-2.0.3.zip" "$out/verified.json"
+```
+
+**Fresh migration target only.** Run the database steps below only during the corresponding migration window.
+
+```bash
+(
+  set -eu
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/world-window-start.sql "$E29_WORK/world-start.log" --role target
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/traffic-during-world.sql "$E29_WORK/hello-traffic.log" --role target &
+  E29_TRAFFIC_PID=$!
+  if python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/world-interrupt.sql "$E29_WORK/world-interruption.log" --role target; then
+    printf 'Unexpected successful interruption command\n'
+    exit 1
+  else
+    grep -Fx E29_EXPECTED_WORLD_INTERRUPTION "$E29_WORK/world-interruption.log"
+  fi
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/world-recovery.sql "$E29_WORK/world-recovery.log" --role target
+  wait "$E29_TRAFFIC_PID"
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/traffic-native-world.sql "$E29_WORK/hello-native-traffic.log" --role target &
+  E29_TRAFFIC_PID=$!
+  python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/native-deploy.sql "$E29_WORK/world-deploy.log" --role target --sql-argument "$E29_MAPPING" --sql-argument artifact/world/e29-world-bug69-2.0.3.zip
+  wait "$E29_TRAFFIC_PID"
+)
+```
 
 **Checkpoint:** both consumers must end at 2.0.0 with maintenance off. The final state is the union of the two independently installed native inputs, not evidence that one old repository tree describes every subsequently installed component.
 
@@ -869,24 +1367,113 @@ select count(*) successful_request_ids from e29_requests;
 ```
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/qualified-final-preservation.sql "$E29_WORK/final-preservation.log" --role target
+python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29_Foundation_2x" progress/E.29/tests/qualified-final-preservation.sql "$E29_WORK/final-preservation.log" --role target
 ```
 
 Require E29_EXACTLY_ONCE_PRESERVED_HISTORY_CONFIGURATION_PASS. Stop and diagnose any missing marker or mismatch before claiming the migration succeeded.
 
 The [test record](sprint_E.29_tests.md), [requirement checklist](sprint_E.29_requirements_evidence.md), [handover](sprint_E.29_handover.md) and [archive](chat/index.html) retain actual observations and gaps. Native/SQL evidence is supported by the later actual [authenticated browser execution](tests/browser-acceptance.md) and [graphical source replay](tests/vscode-graphical-replay.md). The gallery retains actual interactions, dated failures and recovery without substituting screenshots for functional checks.
 
-Continue to the [E.30 preparation lesson](https://rstyczynski.github.io/APEX_CICD/training/e30/) with the receiving main/tag/artifact and both independent component releases recorded in the handover. E.30 owns its branch/promotion workflow; this lesson does not activate that sprint or qualify production readiness.
+After chapter 9, carry the receiving tag, artifact and independent component releases into the completed E.30 branch and promotion lesson.
 
-## 9. Resume the prepared before and after browser case
+## 9. Inspect the completed browser case {#resume-the-prepared-before-and-after-browser-case}
 
-This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the controlled original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. The controlled replay is now executed: original Home/history were captured before native v1.2.0 deployment; one browser submission produced greeting21 and exact refreshed text. Do not deploy or resubmit solely to repeat these completed observations. The [acceptance record](tests/browser-acceptance.md) and [final audit](sprint_E.29_remaining_requirements.md) own observed scope.
+### Retained apps — read-only inspection
 
-The prepared operator input outside checkout now includes **visual_target**, bound to E29_VISUAL. Keep E29_TRANSIENT_INPUT operator-provided and private. The nonsecret `progress/E.29/tests/visual-mapping.properties` maps source829001 to target829004 in E1_DEV_C. Use that role/mapping together; the qualified target's existing `target` role is a different connection. Do not create another account, reset a schema or rerun the qualifying migration merely to continue the UI case. The new baseline and receiving cache checkouts are disposable; their immutable source/tag/archive receipts are authoritative.
+App **829004 / E29_VISUAL** already contains the submitted greeting. For the completed case, open [the retained app](http://127.0.0.1:8080/ords/f?p=829004:1) using the prepared lab login and choose **Greeting history** in the application menu. Refresh the report. Compare ID 21, **Hello E29 World review**, with original ID 1, **Hello World**. Keep the saved action count at one. The captures follow the order of the original execution.
 
-### Explain the prepared-state and preservation checks
+![Original Home with Create greeting.](screenshots/original-home.png)
 
-The following read-only SQL verifies app identity, original button, contract versions, one seeded greeting and absence of the new Foundation schema. It refuses a mismatched/currently upgraded target. It is the actual executed input for [final baseline observation](tests/visual-baseline-final-observe.log).
+![Original Greeting history with ID 1.](screenshots/original-history.png)
+
+![Home after receiving v1.2.0 with Save partner greeting.](screenshots/updated-home.png)
+
+![The two selected entries before the recorded submission.](screenshots/greeting-inputs.png)
+
+![Success after the single submission.](screenshots/greeting-submitted.png)
+
+![Refreshed history showing ID 21 and original ID 1.](screenshots/greeting-history-refreshed.png)
+
+On the separate migration app **829003**, inspect Installed components, Hello configuration, World configuration and Greeting history. The original four rows and both default entries are the comparison points.
+
+![Installed Foundation, Hello and World at 2.0.0.](screenshots/qualified-components.png)
+
+![Hello configuration.](screenshots/qualified-hello-config.png)
+
+![World configuration.](screenshots/qualified-world-config.png)
+
+![Original four rows on the migration target.](screenshots/qualified-original-history.png)
+
+### Run the read-only assertions independently
+
+From a new Bash session, acquire the evidence checkout and tagged receiver using the following block. The variables are local to this chapter. The verified release contains the SQLcl project metadata needed for both read-only checks. Run the [native toolchain setup](#prepare-the-native-toolchain-for-database-checks) in this shell after cloning. The operator supplies the existing private connection file. Role **visual_target** reads 829004 and role **target** reads 829003.
+
+```bash
+set -e
+E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX")
+git clone --depth 1 --filter=blob:none --sparse --branch main \
+  https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress"
+cd "$E29_WORK/progress"
+git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/'
+E29_PROGRESS=$(git rev-parse --show-toplevel)
+printf 'Exercise folder: %s\n' "$E29_WORK"
+E29_UI_WORK=$E29_WORK
+git clone --branch training-bug69-page --single-branch https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_UI_WORK/receiver"
+```
+
+The first assertion tests the exact submitted text, count of two rows, original greeting and both complete configuration snapshots.
+
+```sql
+-- Prepared assertion: run only after one actual browser submission and history refresh.
+set serveroutput on
+select greeting_id,greeting_text from greeting_history order by greeting_id;
+declare n number;begin
+ select count(*) into n from greeting_history where greeting_text='Hello E29 World review';
+ if n<>1 then raise_application_error(-20392,'expected one exact browser greeting');end if;
+ select count(*) into n from greeting_history;
+ if n<>2 then raise_application_error(-20393,'visual browser history count mismatch');end if;
+ select count(*) into n from (select * from e29_visual_preserved_history minus select * from greeting_history);
+ if n<>0 then raise_application_error(-20394,'visual original history changed');end if;
+ select count(*) into n from ((select * from e29_visual_preserved_hello_cfg minus select * from hello_config) union all(select * from hello_config minus select * from e29_visual_preserved_hello_cfg));
+ if n<>0 then raise_application_error(-20395,'visual Hello configuration changed');end if;
+ select count(*) into n from ((select * from e29_visual_preserved_world_cfg minus select * from world_config) union all(select * from world_config minus select * from e29_visual_preserved_world_cfg));
+ if n<>0 then raise_application_error(-20396,'visual World configuration changed');end if;
+ dbms_output.put_line('E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS');
+end;
+/
+```
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/receiver" progress/E.29/tests/visual-browser-readback.sql "$E29_UI_WORK/visual-readback.log" --role visual_target
+```
+
+Expect **E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS**. The second assertion compares the installed configuration with its saved values on the migrated target.
+
+```sql
+set serveroutput on
+select component,version from lab_components order by component;
+select component,version,maintenance from e29_consumers order by component;
+select * from hello_config;
+select * from world_config;
+declare n number;begin
+ select count(*) into n from ((select * from e29_preserved_hello_config minus select * from hello_config) union all (select * from hello_config minus select * from e29_preserved_hello_config));
+ if n<>0 then raise_application_error(-20401,'Hello configuration changed');end if;
+ select count(*) into n from ((select * from e29_preserved_world_config minus select * from world_config) union all (select * from world_config minus select * from e29_preserved_world_config));
+ if n<>0 then raise_application_error(-20402,'World configuration changed');end if;
+ dbms_output.put_line('E29_FINAL_CONFIG_EQUALITY_READONLY_PASS');
+end;
+/
+```
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/receiver" progress/E.29/tests/final-qualified-config-readonly.sql "$E29_UI_WORK/qualified-config.log" --role target
+```
+
+Expect **E29_FINAL_CONFIG_EQUALITY_READONLY_PASS**. This completes the retained workflow. [Observed browser result](tests/browser-acceptance.md) · [Migration results](tests/qualified-results.json)
+
+### Separate fresh-target browser replay
+
+Use this route only on a separately prepared visual lab with the corrected partner `training-bug69-legacy` installed under E29_VISUAL, app ID 829004, the original one-row history and the optional entries created with the chapter 4 preparation SQL. Its role and mapping must point to that fresh lab. Start with the chapter 9 checkout and toolchain setup above. Before any write, the following observation must confirm the original control, all three 1.1.0 contracts and a single seed row.
 
 ```sql
 set serveroutput on
@@ -917,7 +1504,7 @@ end;
 /
 ```
 
-The original visual history/configuration copies already exist. The complete executed snapshot SQL is shown for inspection; **do not run it again** on this prepared target. These are test baselines for equality checks, not replacement application history or delivery objects.
+Capture Home and the original history. Preserve the baseline once on the fresh target with the snapshot SQL below. It creates three comparison tables and fails if the tables already exist.
 
 ```sql
 set serveroutput on
@@ -929,51 +1516,7 @@ begin dbms_output.put_line('E29_VISUAL_PAGE_BASELINE_PRESERVED');end;
 /
 ```
 
-Optional Hello E29 / World review entries already exist as IDs2/2 on829004, with defaults unchanged and zero matching greetings. [Actual preparation](tests/visual-browser-choices.log) used the complete source displayed in chapter4. Do not insert them again. Qualified829003 instead uses IDs21/21; do not mix the targets.
-
-::: {.cli}
-
-### Acquire the exact receiving input in a new review folder
-
-The byte comparator inventories every native dist file and compares its bytes to the immutable tag; it does not repackage or deploy anything. The actual prepared receiver has the same v1.2.0 source/artifact in [its receipt](tests/visual-page-artifact.json). These commands establish a fresh named shell session for the conditional operation below. GitHub CLI, the code command and the qualified native toolchain from chapter1 must be available.
-
-```bash
-E29_PROGRESS=$(git rev-parse --show-toplevel)
-E29_UI_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-ui.XXXXXX")
-git clone --branch v1.2.0 --single-branch https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_UI_WORK/1x"
-mkdir -p "$E29_UI_WORK/1x/artifact"
-gh release download v1.2.0 --repo rstyczynski/APEX_CICD_E.29 --dir "$E29_UI_WORK/1x/artifact"
-python3 sprint-work/E.29/verify_artifact.py "$E29_UI_WORK/1x" v1.2.0 "$E29_UI_WORK/1x/artifact/e29-1.2.0.zip" "$E29_UI_WORK/page-artifact.json"
-code "$E29_UI_WORK/1x"
-```
-
-Expect a complete inventory/byte-match PASS for main tag d3fd318357f26f078c11818c3c9d1e81889a68aa. Acquisition changes no target. Keep this shell's E29_UI_WORK for the later native invocation; remain in E29_PROGRESS.
-
-:::
-
-::: {.vscode}
-
-### Inspect the receiving tag in the isolated training window
-
-Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** through the status-bar Checkout Branch/Tag picker. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. The receiving graphical selection/tag route is verified in the native execution record; the authenticated application steps below were subsequently executed on829004 and are recorded with actual captures and exact readback.
-
-:::
-
-### Shared checkpoint: capture the real original page first
-
-Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. The earlier mandatory password-change gate was resolved directly by the user. Ordinary sign-in then succeeded. Actual before-state captures now exist; the retained target is already updated and contains the one submitted browser greeting.
-
-### Actual login and recovery checkpoint
-
-The [actual authentication record](tests/native-browser-authentication.md) records the sixteenth-continuation native Chrome sign-in attempts. The existing LAB_USER and authorized Builder DEV_C initially reached the required password-change gate. These dated captures record that starting/recovery state; later authenticated captures below record Home and the actual greeting. A password change requires the user's direct operation. Keep new credentials out of chat and captures, and resume the original-page capture only after that step succeeds. No account flag, authentication scheme or credential is changed by the agent.
-
-![Actual app829004 login before credential entry. Evidence: native-browser-authentication.md; R29-2/R29-5 starting state only.](screenshots/00-login-start.png)
-
-![Actual LAB_USER sign-in reaches mandatory password change. Empty fields and exact warning are preserved; no new credential is entered. Evidence: native-browser-authentication.md.](screenshots/01-password-change-required.png)
-
-### Explain the conditional native page update
-
-**Executed controlled replay:** after the actual before-state capture, SQLcl PROJECT alone deploys the independently released receiving ZIP. The complete small SQL below uses native positional arguments for the declared mapping and ZIP; its installer remaps the actual APEX application. The single-invocation helper verifies selected metadata/release/build and supplies the private **visual_target** connection. Stop on any refusal and inspect the actual target rather than continuing on process exit alone.
+Verify the ZIP against the tag using the comparator described in chapter 4. Native PROJECT then applies that ZIP under the 829004 mapping. The independent metadata check requires the correct owner, title and updated button.
 
 ```sql
 set define on
@@ -981,8 +1524,6 @@ set define on
 define DEFAULTS_FILE = '&1'
 project deploy -file &2
 ```
-
-The post-deployment assertion reads the real app owner, page title and button label, refusing a wrong mapping or missing update. It passed after the controlled native deployment; the original before-state is retained in snapshots and screenshots.
 
 ```sql
 -- Prepared assertion: run only after the actual before-state capture and page deployment.
@@ -1002,113 +1543,56 @@ end;
 /
 ```
 
-::: {.cli}
-
-### Apply only after the actual before-state capture
-
-In the named shell above, with operator-provided E29_TRANSIENT_INPUT still set, run the exact native delivery then its independent metadata observation. The source SQL is fully displayed above; the first command changes only the prepared visual target under its explicit connection/mapping.
-
 ```bash
-python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/native-deploy.sql "$E29_UI_WORK/visual-page-deploy.log" --role visual_target --sql-argument "$E29_PROGRESS/progress/E.29/tests/visual-mapping.properties" --sql-argument artifact/e29-1.2.0.zip
-python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/visual-page-after.sql "$E29_UI_WORK/visual-page-after.log" --role visual_target
+(
+  set -eu
+  repo="$E29_UI_WORK/receiver"
+  test -f "$repo/.dbtools/project.config.json"
+  python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-baseline-observe.sql "$E29_UI_WORK/before.log" --role visual_target
+  mkdir -p "$repo/artifact"
+  git -C "$repo" fetch --no-tags origin tag training-bug69-page
+  gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$repo/artifact"
+  python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-page "$repo/artifact/e29-page-bug69-1.2.1.zip" "$E29_UI_WORK/page-receipt.json"
+  python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-preserve-before.sql "$E29_UI_WORK/snapshot.log" --role visual_target
+  python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/native-deploy.sql "$E29_UI_WORK/deploy.log" --role visual_target --sql-argument "$E29_PROGRESS/progress/E.29/tests/visual-mapping.properties" --sql-argument artifact/e29-page-bug69-1.2.1.zip
+  python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-page-after.sql "$E29_UI_WORK/after.log" --role visual_target
+)
 ```
 
-Expect the native deployment success and E29_VISUAL_AFTER_PAGE_NATIVE_METADATA_PASS, then confirm the visible controls in the actual browser. These actual results passed in the controlled replay; retain them rather than redeploying for a timestamp.
+After the metadata check passes, refresh Home, select **Hello E29** and **World review**, and press **Save partner greeting** once. Refresh the Greeting history report and run the visual readback above. Compare the exact text and one new row. The sequence-generated ID on a fresh lab can differ from 21.
+
+### Finish the exercise
+
+::: {.cli}
+
+[Next lesson · E.30 Partner branches and releases (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli)
 
 :::
 
 ::: {.vscode}
 
-### Run the visible native operation through its stated boundary
-
-After the same real before-state capture, inspect the displayed complete native/observation SQL in the isolated editor. Use the integrated terminal for the exact visual_target/mapping/ZIP invocations above. Open the redacted outputs in the editor, then refresh the real browser page. Keep target829004 distinct from the qualified829003; native metadata does not replace the required visible after-state.
-
-:::
-
-### Shared checkpoint: submit once and refresh exact persisted history
-
-Refresh Home829004. Verify **Hello/World - partner update** and **Save partner greeting**, select **Hello E29 / World review** (IDs2/2), and submit exactly once. Capture the action's visible outcome. Open Greeting history and refresh it without resubmitting. Verify exact **Hello E29 World review**, the new greeting ID and one new matching row. Capture the readable result. A failed/missing/doubled action must be recorded truthfully and investigated, not deleted or presented as a passing case.
-
-The following complete read-only SQL independently checks exactly one matching greeting, two total history rows and full preservation of the original row/configuration copies. It passed after the actual single browser submission/refresh. SQL supports the browser observation; it cannot substitute for it.
-
-```sql
--- Prepared assertion: run only after one actual browser submission and history refresh.
-set serveroutput on
-select greeting_id,greeting_text from greeting_history order by greeting_id;
-declare n number;begin
- select count(*) into n from greeting_history where greeting_text='Hello E29 World review';
- if n<>1 then raise_application_error(-20392,'expected one exact browser greeting');end if;
- select count(*) into n from greeting_history;
- if n<>2 then raise_application_error(-20393,'visual browser history count mismatch');end if;
- select count(*) into n from (select * from e29_visual_preserved_history minus select * from greeting_history);
- if n<>0 then raise_application_error(-20394,'visual original history changed');end if;
- select count(*) into n from ((select * from e29_visual_preserved_hello_cfg minus select * from hello_config) union all(select * from hello_config minus select * from e29_visual_preserved_hello_cfg));
- if n<>0 then raise_application_error(-20395,'visual Hello configuration changed');end if;
- select count(*) into n from ((select * from e29_visual_preserved_world_cfg minus select * from world_config) union all(select * from world_config minus select * from e29_visual_preserved_world_cfg));
- if n<>0 then raise_application_error(-20396,'visual World configuration changed');end if;
- dbms_output.put_line('E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS');
-end;
-/
-```
-
-::: {.cli}
-
-### Verify the browser's persisted result independently
-
-After the actual browser step, use the same named shell and prepared visual connection. The assertion displays greeting IDs/text and refuses duplication or lost originals.
-
-```bash
-python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/visual-browser-readback.sql "$E29_UI_WORK/visual-browser-readback.log" --role visual_target
-```
-
-Expect E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS only after the real action.
+[Next lesson · E.30 Partner branches and releases (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode)
 
 :::
 
 ::: {.vscode}
 
-### Read the independent persisted-result assertion
+Save any notes you want to keep. In each exercise window open the Command Palette and choose **Workspaces: Close Workspace**. The shared terminal below can run in the original shell.
 
-Inspect the full SQL above and its precise count/equality conditions, then run that single native assertion in the isolated integrated terminal. Compare its new greeting ID/text to the refreshed browser report. Preserve captures of actual application content rather than replacing them with a terminal screenshot.
+![Close the exercise folder in VS Code.](screenshots/steps/close-folder.png){style="--preview-width: 55.74%"}
 
 :::
 
-Finally inspect migrated829003's actual installed versions and retained original history without rerunning its completed write-bearing SQL. Register the real captures and evidence in the gallery, test visible navigation and both manual modes, update/inspect the presentation and deliver the live demonstration. The new visual baseline does not replay or replace the already qualified component windows. [Handover](sprint_E.29_handover.md) and [checklist](sprint_E.29_requirements_evidence.md) own acceptance and closure.
-
-### Actual controlled-replay results
-
-[Original Home](screenshots/original-home.png) and [original history](screenshots/original-history.png) precede native receiving deployment. The browser page title becomes Hello/World - partner update and the actual control becomes Save partner greeting; the breadcrumb H1 remains APEX Delivery Laboratory.
-
-![Actual updated control and distinct inputs before the single submit.](screenshots/greeting-inputs.png)
-
-![Actual single-submit success message.](screenshots/greeting-submitted.png)
-
-![Actual refreshed browser history: new ID21 exact text once and retained original ID1.](screenshots/greeting-history-refreshed.png)
-
-[Independent readback](tests/visual-browser-readback.log) confirms two total rows, exactly one Hello E29 World review and full original row/configuration preservation. The generated ID21 is observed, not an expectation that it must be2. [Migrated contracts](screenshots/qualified-components.png), [Hello settings](screenshots/qualified-hello-config.png), [World settings](screenshots/qualified-world-config.png) and [original IDs1–4](screenshots/qualified-original-history.png) are actual authenticated829003 views.
-
-### Explain the final read-only configuration equality check
-
-This read-only script displays installed versions, maintenance flags and both configurations, then compares each complete configuration in both directions against its preserved original. It creates no greeting, changes no contract and stops on a mismatch. Existing native/Oracle qualification logs retain the actual window/coexistence/interruption/no-op behavior; no successful request IDs are repeated.
-
-```sql
-set serveroutput on
-select component,version from lab_components order by component;
-select component,version,maintenance from e29_consumers order by component;
-select * from hello_config;
-select * from world_config;
-declare n number;begin
- select count(*) into n from ((select * from e29_preserved_hello_config minus select * from hello_config) union all (select * from hello_config minus select * from e29_preserved_hello_config));
- if n<>0 then raise_application_error(-20401,'Hello configuration changed');end if;
- select count(*) into n from ((select * from e29_preserved_world_config minus select * from world_config) union all (select * from world_config minus select * from e29_preserved_world_config));
- if n<>0 then raise_application_error(-20402,'World configuration changed');end if;
- dbms_output.put_line('E29_FINAL_CONFIG_EQUALITY_READONLY_PASS');
-end;
-/
-```
+To discard a completed exercise, copy out the logs you intend to retain, then run this block in the Bash session that created its temporary directory. It checks the generated directory name and the progress repository origin before requesting removal. The clone and downloaded artifacts belong to this exercise. Repeat in the separate inspection shell if you also followed chapter 9 independently.
 
 ```bash
-python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/final-qualified-config-readonly.sql "$E29_WORK/final-qualified-config-readonly.log" --role target
+(
+  set -eu
+  case "$(basename "$E29_WORK")" in e29-lesson.??????|e29-inspect.??????) ;; *) exit 1 ;; esac
+  test "$(git -C "$E29_WORK/progress" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git
+  cd "$(dirname "$E29_WORK")"
+  printf 'Remove the disposable exercise directory %s? [y/N] ' "$E29_WORK"
+  read -r answer
+  if [ "$answer" = y ]; then rm -rf -- "$E29_WORK"; fi
+)
 ```
-
-Require E29_FINAL_CONFIG_EQUALITY_READONLY_PASS. The [actual result](tests/final-qualified-config-readonly.log) passes. An initial read-only display query used consumer instead of the real component column; the diagnostic guard refused it, its source/log remain retained, and the corrected script passes. No data-bearing operation was involved in that correction.
