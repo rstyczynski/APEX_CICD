@@ -1,6 +1,6 @@
 # Partner branches, receiving reviews and native releases
 
-Execution edition for Sprint E.30. The final acceptance state is recorded in the [handover](sprint_E.30_handover.md), with the [requirement checklist](sprint_E.30_requirements_evidence.md) and [test record](sprint_E.30_tests.md). Read [E.28 receiving review](../E.28/sprint_E.28_user_manual.html?mode=cli), then [E.29 application and migration](../E.29/sprint_E.29_user_manual.html?mode=cli), then this lesson. Return to the [Foundation training index](../../docs/training/index.html).
+Execution edition for Sprint E.30. The final acceptance state is recorded in the [handover](sprint_E.30_handover.md), with the [requirement checklist](sprint_E.30_requirements_evidence.md) and [test record](sprint_E.30_tests.md). Read [E.28 receiving review](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli), then [E.29 application and migration](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli), then this lesson. Return to the [Foundation training index](../../docs/training/index.html).
 
 ## Understand the Git and GitHub features in this lesson
 
@@ -8,7 +8,7 @@ A branch names a Git commit. A feature branch gives a selected change its own hi
 
 A pull request asks the receiving maintainer to compare and integrate two branches. GitHub Actions runs visible checks on its proposed merge. A failed required check disables normal merging. Correcting the source branch updates that same PR and schedules fresh checks. This lesson first exposes a missing whitespace correction, observes a real Oracle failure and refused merge, then corrects and revalidates the original feature PR. See the [PR workflow](pr-workflow.png).
 
-Cherry-picking selects commits without taking every change from the partner branch. The `-x` attribution records the source commit. A prerequisite must precede its dependent formatter. Our reverse transfer selects the shared limit, the formatter that calls it and the installation-order correction. The partner diagnostic remains excluded. Each receiving PR links its original so the reviewer can compare intent, selected order, the actual receiving diff and its own fixture results. [E.28](../E.28/sprint_E.28_user_manual.html#receiving-pr-introduction) introduces receiving reviews in more detail.
+Cherry-picking selects commits without taking every change from the partner branch. The `-x` attribution records the source commit. A prerequisite must precede its dependent formatter. Our reverse transfer selects the shared limit, the formatter that calls it and the installation-order correction. The partner diagnostic remains excluded. Each receiving PR links its original so the reviewer can compare intent, selected order, the actual receiving diff and its own fixture results. [E.28](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/#receiving-pr-introduction) introduces receiving reviews in more detail.
 
 A tag identifies the delivered commit after validation on `main`. Git history proves ancestry and source identity. The package checksum identifies actual ZIP bytes. SQLcl PROJECT exports database source, stages and verifies it, freezes the native release, generates its ZIP and deploys it. Those responsibilities remain in their native tools. A passing SQL fixture proves its Oracle assertions; the native package, running app and preservation checks provide separate evidence.
 
@@ -20,7 +20,7 @@ Prerequisites are Git, authenticated GitHub CLI access to the named training rep
 
 ::: {.vscode}
 
-Follow the [shared illustrated empty-profile setup](../E.28/sprint_E.28_user_manual.html?mode=vscode#prepare-vs-code-for-the-exercises). Create an empty profile named **E30 Training**, then open an empty temporary training folder outside any existing repository. This lesson uses VS Code's built-in terminal, so it requires no additional extension. Keep unrelated windows, settings and accounts out of captures.
+Follow the [shared illustrated empty-profile setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises). Create an empty profile named **E30 Training**, then open an empty temporary training folder outside any existing repository. This lesson uses VS Code's built-in terminal, so it requires no additional extension. Keep unrelated windows, settings and accounts out of captures.
 
 Open the Command Palette with **Cmd+Shift+P** on macOS, or **Ctrl+Shift+P** on Windows/Linux. Select **Preferences: Color Theme**, type **Dark Modern** and confirm that entry.
 
