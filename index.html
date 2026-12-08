@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Foundation partner transfers</title>
-<link rel="canonical" href="https://rstyczynski.github.io/APEX_CICD/repo_interchange/">
-<script>location.replace('repo_interchange/' + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0;url=repo_interchange/"></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundation training manuals</title>
+  <link rel="canonical" href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">
+  <noscript><meta http-equiv="refresh" content="0;url=training/foundation/"></noscript>
 </head>
-<body><p><a href="repo_interchange/">Open the Foundation partner transfer manual</a></p></body>
+<body>
+  <p><a id="training-index" href="training/foundation/">Open the Foundation training table of contents</a></p>
+  <script>
+    const mode = new URLSearchParams(location.search).get('mode');
+    // Bookmarks to the former landing page used the E.27 manual's mode and anchors.
+    if (mode === 'cli' || mode === 'vscode' || location.hash) {
+      location.replace('training/foundation/selective-sql-transfers/' + location.search + location.hash);
+    } else {
+      location.replace(document.getElementById('training-index').href + location.search);
+    }
+  </script>
+</body>
 </html>
