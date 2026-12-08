@@ -7,3 +7,11 @@ Paired Markdown and HTML separate labeled actual User/Assistant text from associ
 ## Later-corrected observations
 
 Conversation and tool views preserve actual historical statements, including the later-withdrawn zero-window inference. They are not a validation of every historical claim. The [window-inventory correction](../tests/window-inventory-correction.md) distinguishes missing optional data from observed zero counts; raw accessible messages/results remain unchanged and later correction messages retain their actual chronological position.
+
+## Eleventh continuation final-refresh limitation
+
+The immediate snapshot `20261208T063711785672Z_01a252ae-5cc7-71b1-922a-af3427f0b73f` was exported successfully, including the preceding final response and current retry request. A later final refresh through the same supported history reader did not execute: the tool returned `CreateProcess ... Rejected("rejected by user")`. The denied command was not rerun or bypassed. The immediate snapshot covers messages1–110 and908 tool records through its disclosed cutoff; later eleventh-continuation browser failures, audit edits, this denial and following messages are not claimed captured by that snapshot. No substitute transcript is reconstructed. Preserve these later turns on a future authorized continuation.
+
+## Coverage resumed on the twelfth continuation
+
+The Product Owner explicitly renewed the history archive request after interrupting the prior turn and reporting Chrome available. The supported immediate export succeeded as `20261208T063816491442Z_01a252ae-5cc7-71b1-922a-af3427f0b73f`. Its separate tool activity retains the earlier `rejected by user` denial and preceding access/audit records; its conversation includes the actual interruption/retry instructions. This later authorized snapshot covers the preceding final-refresh gap within its own disclosed cutoff (messages1–115,920 tool records). The earlier denial was not retried during the denied turn or rewritten as success. Buffered/later turns and upstream truncations remain excluded as stated per snapshot.
