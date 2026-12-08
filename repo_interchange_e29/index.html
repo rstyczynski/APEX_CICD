@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Transfer and run the Hello/World partner update</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ color: #cccccc; background-color: #303030; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ffcfaf; }
+code span.an { color: #7f9f7f; font-weight: bold; }
+code span.at { }
+code span.bn { color: #dca3a3; }
+code span.bu { }
+code span.cf { color: #f0dfaf; }
+code span.ch { color: #dca3a3; }
+code span.cn { color: #dca3a3; font-weight: bold; }
+code span.co { color: #7f9f7f; }
+code span.cv { color: #7f9f7f; font-weight: bold; }
+code span.do { color: #7f9f7f; }
+code span.dt { color: #dfdfbf; }
+code span.dv { color: #dcdccc; }
+code span.er { color: #c3bf9f; }
+code span.ex { }
+code span.fl { color: #c0bed1; }
+code span.fu { color: #efef8f; }
+code span.im { }
+code span.in { color: #7f9f7f; font-weight: bold; }
+code span.kw { color: #f0dfaf; }
+code span.op { color: #f0efd0; }
+code span.ot { color: #efef8f; }
+code span.pp { color: #ffcfaf; font-weight: bold; }
+code span.sc { color: #dca3a3; }
+code span.ss { color: #cc9393; }
+code span.st { color: #cc9393; }
+code span.va { }
+code span.vs { color: #cc9393; }
+code span.wa { color: #7f9f7f; font-weight: bold; }
+</style>
+  <style type="text/css">:root{color-scheme:light}html{scroll-behavior:auto}body{max-width:1120px;margin:auto;padding:36px 48px;background:#fff;color:#19283b;font:18px/1.65 system-ui,-apple-system,sans-serif}h1{font-size:2.5rem;line-height:1.15;color:#133b5e}h2{margin-top:3rem;padding-top:1rem;border-top:2px solid #d5e4ef;color:#154d70}h3{margin-top:2rem;color:#175d7c}a{color:#086898;text-underline-offset:3px}code{font:0.88em ui-monospace,Menlo,monospace;background:#edf3f7;padding:.12em .3em;border-radius:4px}pre{padding:18px 22px;background:#102739;color:#eef6fb;border-radius:8px;overflow:auto;line-height:1.5}pre code{background:none;padding:0;color:inherit}figure{margin:28px 0;padding:12px;background:#f1f5f8;border:1px solid #d9e3eb;border-radius:9px}figure img{display:block;width:100%;height:auto;cursor:zoom-in}figcaption{font-size:.92em;color:#43556a;margin-top:10px}#TOC{background:#f1f6fa;padding:20px 28px;border-radius:9px;margin:32px 0}#TOC ul{list-style:none;padding-left:22px}#TOC>ul{padding-left:0}#TOC a{text-decoration:none}strong{color:#173e5a}dialog{border:0;padding:12px;max-width:96vw;max-height:96vh;background:#142332}dialog::backdrop{background:#000c}dialog img{max-width:92vw;max-height:88vh;object-fit:contain}dialog button{display:block;margin-left:auto;padding:8px 18px;font:inherit;cursor:pointer}@media(max-width:700px){body{padding:20px;font-size:16px}h1{font-size:2rem}}@media print{body{max-width:none;padding:0;font-size:10pt}#TOC{break-after:page}h2,h3{break-after:avoid}figure,pre{break-inside:avoid}a{color:inherit}figure img{max-height:180mm;object-fit:contain}dialog{display:none}}
+
+p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5em 0;padding:4px 20px;border-left:4px solid #6c94b2;background:#f1f6fa}p.checkpoint{padding:16px 20px;border-left:4px solid #278166;background:#eef8f3;border-radius:0 6px 6px 0}p.alternative{padding:12px 18px;border-left:4px solid #467ea5;background:#edf5fb}div.sourceCode{margin:1.5em 0;border-radius:8px;overflow:hidden;background:#102739}div.sourceCode::before{display:block;padding:7px 20px;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#1a3b50;color:#d9ecf7}div.sourceCode:has(code.bash)::before{content:'Terminal · Bash'}div.sourceCode:has(code.sql)::before{content:'SQL · Reference source'}div.sourceCode pre{margin:0;border-radius:0}pre code{white-space:pre;overflow-wrap:normal}section#reference-receiving-sql-and-real-validation{margin-top:4rem;border-top:4px solid #91adc2}section#published-source-identities p{font-size:.92em;overflow-wrap:anywhere}@media print{div.sourceCode{break-inside:avoid}pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere}p.checkpoint{break-inside:avoid}div.sourceCode::before{color:#172b3b;background:#e4edf3}}
+</style>
+</head>
+<body>
+
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#transfer-and-run-the-helloworld-partner-update" id="toc-transfer-and-run-the-helloworld-partner-update">Transfer and run
+the Hello/World partner update</a>
+<ul>
+<li><a href="#prepare-the-exact-application-and-toolchain" id="toc-prepare-the-exact-application-and-toolchain">1. Prepare the
+exact application and toolchain</a></li>
+<li><a href="#select-the-actual-home-page-change" id="toc-select-the-actual-home-page-change">2. Select the actual
+Home-page change</a></li>
+<li><a href="#review-the-current-candidate-and-native-refusalrecovery" id="toc-review-the-current-candidate-and-native-refusalrecovery">3.
+Review the current candidate and native refusal/recovery</a></li>
+<li><a href="#deploy-the-reviewed-page-and-verify-its-greeting" id="toc-deploy-the-reviewed-page-and-verify-its-greeting">4. Deploy the
+reviewed page and verify its greeting</a></li>
+<li><a href="#preserve-the-baseline-and-upgrade-the-real-foundation" id="toc-preserve-the-baseline-and-upgrade-the-real-foundation">5.
+Preserve the baseline and upgrade the real Foundation</a></li>
+<li><a href="#migrate-hello-while-world-remains-active" id="toc-migrate-hello-while-world-remains-active">6. Migrate Hello while
+World remains active</a></li>
+<li><a href="#migrate-world-while-hello-remains-active" id="toc-migrate-world-while-hello-remains-active">7. Migrate World while
+Hello remains active</a></li>
+<li><a href="#verify-preservation-exact-requests-and-handoff" id="toc-verify-preservation-exact-requests-and-handoff">8. Verify
+preservation, exact requests and handoff</a></li>
+</ul></li>
+</ul>
+</nav>
+<section id="transfer-and-run-the-helloworld-partner-update" class="level1">
+<h1>Transfer and run the Hello/World partner update</h1>
+<p><strong>Execution draft: browser and graphical walkthrough evidence
+remains pending.</strong> This lesson continues the <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/">E.28
+receiving-PR manual</a> and the <a href="https://rstyczynski.github.io/APEX_CICD/repo_interchange/">E.27/E.27.1
+transfer lesson</a>. It carries the real project <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/apex/f810001/install.sql">Hello/World application</a>
+through a partner page transfer, native receiving release and separate
+Hello/World migration windows. <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories">PBI-129</a>
+and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app">PLAN
+E.29</a> own acceptance. <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_design.md">Design</a> owns
+implementation choices. <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_tests.md">Tests</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_requirements_evidence.md">requirements</a> distinguish
+real observations from pending work.</p>
+<p>Switch between <a href="./?mode=cli">CLI</a> and <a href="./?mode=vscode">VS Code</a> at shared
+checkpoints. Use the <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_increment_demo.md">demonstration</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_handover.md">handover</a>, <a href="screenshots/index.html">screenshot gallery</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/chat/index.md">chat archive</a>. The gallery currently records
+capture gaps. No mock application image or earlier sprint screenshot
+qualifies an E.29 action. VS Code instructions below describe the
+intended graphical route; this session has not executed them while
+window access is unavailable.</p>
+<section id="prepare-the-exact-application-and-toolchain" class="level2">
+<h2>1. Prepare the exact application and toolchain</h2>
+<p>The receiver is <a href="https://github.com/rstyczynski/APEX_CICD_E.29">APEX_CICD_E.29</a>;
+the partner is <a href="https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x">APEX_CICD_E.29_Foundation_2x</a>.
+Both are public synthetic training repositories. Progress stays in
+APEX_CICD. The E.28 handoff was 1.x main
+<code>0dc0cacedfc8e866f3137202046385497d8f244b</code> and 2.x main
+<code>9971d53829dc527239db8087344ea24dde02a0cc</code>. The new native
+source derives from the actual root app/schema, rather than relabeling
+E.28&#39;s plain SQL fixture as a deployed APEX app.</p>
+<p>This replay uses the prepared Oracle 23.26.3/APEX 24.2 host, Java 21
+and qualified SQLcl <strong>25.4.1.0, build 25.4.1.022.0618</strong>.
+The selected Git state&#39;s <code>.dbtools/project.config.json</code> must
+agree with the executing release. Read the actual release/build before
+every native operation. A newer executable or manually edited version
+field does not qualify it. <a href="https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html">Oracle
+PROJECT documentation</a> defines native export, stage, verify, release,
+packaging and deployment. Use slashless staging branches because this
+pinned client has an observed slash-path verification defect.</p>
+<p>The original app&#39;s E1 release-authority initialization hook and
+VERIFIER-only restriction were removed only in the isolated copy. The
+task owns E29_AUTHOR, target E29_QUALIFIED and app 829003 in the
+existing E1_DEV_C workspace. Earlier installations remain intact. The
+original app&#39;s displayed build label, whole PROJECT artifact version and
+independently installed component contract versions are separate
+identities. Inspect the component registry for Hello/World 1.1.0 or
+2.0.0.</p>
+<section id="explain-the-single-invocation-helper" class="level3">
+<h3>Explain the single-invocation helper</h3>
+<p><code>sprint-work/E.29/native.py</code> performs one visible SQLcl
+invocation. It verifies the pinned executable and native metadata, reads
+transient role credentials from the operator-supplied
+<code>E29_TRANSIENT_INPUT</code> outside the checkout, creates a private
+temporary script/home, connects the selected role, runs the displayed
+SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero
+summaries and timeouts refuse acceptance even when SQLcl itself exits
+zero. It removes its temporary files. It does not sequence a release or
+replace SQLcl PROJECT. Positional <code>--sql-argument</code> values go
+to SQLcl&#39;s native script parameters. The prepared host&#39;s transient file
+is not a new-host provisioning guide or production credential store.
+GitHub jobs use declared repository secrets and RUNNER_TEMP instead.</p>
+<p>Set <code>E29_TRANSIENT_INPUT</code> to the operator-provided private
+task input, and <code>E29_MAPPING</code> to the nonsecret native mapping
+file for the isolated target. Do not copy passwords into commands,
+screenshots, logs or this repository. A fresh migration replay requires
+a fresh owned baseline target; the state checks intentionally reject
+rerunning a completed cutover on the existing migrated target. Preserve
+the current target for inspection.</p>
+</section>
+<section id="acquire-disposable-review-clones" class="level3 cli">
+<h3>Acquire disposable review clones</h3>
+<p>Run in the APEX_CICD progress checkout. These commands create new
+scratch clones without resetting a public main or an existing working
+tree.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_PROGRESS</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e29-lesson.XXXXXX&quot;</span><span class="va">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.29.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span></span></code></pre></div>
+<p>The native invocations below assume you remain at
+<code>E29_PROGRESS</code>; <code>E29_WORK/1x</code> and <code>2x</code>
+select the reviewed application checkout. The <code>code</code> command
+and GitHub CLI must be available. Existing task execution used the same
+repositories in disposable local clones; fresh local review clones do
+not reproduce database provisioning.</p>
+</section>
+<section id="open-isolated-training-windows" class="level3 vscode">
+<h3>Open isolated training windows</h3>
+<p>Use <strong>Git: Clone</strong> for each URL above and a new exercise
+folder. Open the receiving clone in a new VS Code window. Install/use
+Git Graph and the GitHub Pull Requests extension where required. Keep
+only the synthetic training repository visible, close unrelated editors
+and inspect the window before capture. The <code>code</code> command is
+the documented file/folder viewer. This graphical route still needs
+actual execution and captures in E.29.</p>
+</section>
+<p><strong>Checkpoint:</strong> source capture and delivery use the
+selected state&#39;s qualified native client. Fetching a partner history
+changes no target application.</p>
+</section>
+<section id="select-the-actual-home-page-change" class="level2">
+<h2>2. Select the actual Home-page change</h2>
+<p>Source 2.x commit <code>87fca0f</code> changes the Home title to
+<strong>Hello/World - partner update</strong> and the submit control
+from <strong>Create greeting</strong> to <strong>Save partner
+greeting</strong>. The classic source and readable YAML change together.
+The underlying Save greeting snapshot PL/SQL process still calls
+<code>lab_runtime.record_greeting</code> and writes the actual immutable
+Greeting history. Review that process, rather than assuming a
+button-label change proves persistence.</p>
+<section id="replay-selection-from-the-recorded-receiving-main" class="level3 cli">
+<h3>Replay selection from the recorded receiving main</h3>
+<p>The sprint PR has already merged. This local replay starts at the
+historical receiving main baseline <code>263e004</code> and creates a
+separate exercise branch. It does not reset or republish main.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> fetch partner main</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> switch <span class="at">-c</span> rehearse-page 263e004</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> cherry-pick <span class="at">-x</span> 87fca0f</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> diff 263e004 HEAD <span class="at">--</span> src</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>full</span></code></pre></div>
+</section>
+<section id="select-the-same-source-in-git-graph" class="level3 vscode">
+<h3>Select the same source in Git Graph</h3>
+<p>Add the 2.x repository as remote <strong>partner</strong> and fetch
+its main. Locate the historical receiving main <code>263e004</code>,
+create/check out a new <strong>rehearse-page</strong> branch, then
+select partner commit <strong>87fca0f</strong>. Choose <strong>Cherry
+Pick</strong>, enable <strong>Record Origin</strong>, leave <strong>No
+Commit</strong> unchecked and confirm. Inspect both changed source
+files, including the unchanged persistence process around the changed
+button. Do not publish a second copy of the already merged sprint
+PR.</p>
+</section>
+<p><strong>Checkpoint:</strong> the real attributed receiving pick is
+<code>268088c</code>. <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/1">Receiving PR
+#1</a> contains the selected Home change and native receiving delivery
+corrections. The source trailer and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/page-pr-reviewed.json">review receipt</a> identify the
+source, base, head and tested candidate. A local replay establishes
+selection only.</p>
+</section>
+<section id="review-the-current-candidate-and-native-refusalrecovery" class="level2">
+<h2>3. Review the current candidate and native refusal/recovery</h2>
+<p>GitHub Actions checks the temporary proposed merge with a fresh
+Oracle service, pinned SQLcl download/checksum and a real connection for
+native filter validation. The check tests native source/distribution
+correspondence and snapshots. Actual APEX deployment, persisted greeting
+behavior and maintenance traffic have separate local Oracle/browser
+evidence. Native branch protection requires
+<strong>receiving-native</strong>, including administrators and an
+up-to-date candidate. Developer and receiving-maintainer
+responsibilities run serially under delegated YOLO authority; no
+independent-person approval is claimed.</p>
+<section id="inspect-the-actual-pr-and-check-records" class="level3 cli">
+<h3>Inspect the actual PR and check records</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> run view 47939948631 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--log</span></span></code></pre></div>
+</section>
+<section id="inspect-review-and-enforcement-in-github" class="level3 vscode">
+<h3>Inspect review and enforcement in GitHub</h3>
+<p>Open <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/1">PR #1</a>
+from the GitHub Pull Requests view. Inspect <strong>Commits</strong>,
+<strong>Files changed</strong>, the developer scenarios and refreshed
+maintainer review. In <strong>Checks</strong>, inspect the native log&#39;s
+tested candidate and client/build. Return to the merge area and compare
+the retained failed and recovered states. Current green checks cannot
+reconstruct the missing graphical capture of the earlier refusal.</p>
+</section>
+<p><strong>Checkpoint:</strong> run <strong>47939735172</strong> failed
+because native filter verification had no database connection. GitHub
+refused the merge on this same PR. The corrected connection and native
+mapping candidate passed <strong>47939948631</strong>, then review
+refreshed before merge. <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/blocked-merge.log">Refused
+merge</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/page-review.md">review</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/hosted-47939735172.log">failed run</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/hosted-47939948631.log">corrected run</a> preserve the
+observations. The mapping fix makes the modifiable native installer
+consume DEFAULTS_FILE, following <a href="https://www.oracle.com/a/tech/docs/apex-lifecycle-management-v3.pdf">Oracle&#39;s
+target-mapping procedure</a>. The source merged first; <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/2">PR #2</a>
+then froze native release metadata on main.</p>
+</section>
+<section id="deploy-the-reviewed-page-and-verify-its-greeting" class="level2">
+<h2>4. Deploy the reviewed page and verify its greeting</h2>
+<p>The unchanged-page baseline is partner release
+<strong>v1.1.3</strong>, artifact <strong>e29-1.1.3.zip</strong>. The
+receiving page is main tag <strong>v1.2.0</strong>, artifact
+<strong>e29-1.2.0.zip</strong>. <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/qualified-baseline-artifact.json">Before artifact</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/page-artifact.json">page artifact</a> verify their complete
+native dist inventories/bytes against their immutable source commits.
+The package versions differ from component contracts. Both initial
+component contracts are 1.1.0.</p>
+<section id="acquire-the-frozen-artifacts" class="level3 cli">
+<h3>Acquire the frozen artifacts</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> switch <span class="at">--detach</span> v1.2.0</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> switch <span class="at">--detach</span> v1.1.3</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x/artifact&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download v1.2.0 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x/artifact&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download v1.1.3 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact&quot;</span></span></code></pre></div>
+<p>Read SOURCE_SHA and verify SHA256SUMS in each artifact folder. Native
+packaging stays in PROJECT, rather than rebuilding an archive with a
+shell tar/zip command.</p>
+</section>
+<section id="inspect-the-exact-tag-and-artifact" class="level3 vscode">
+<h3>Inspect the exact tag and artifact</h3>
+<p>In Git Graph inspect/check out tag <strong>v1.2.0</strong> in 1.x and
+<strong>v1.1.3</strong> in 2.x. Follow the repository&#39;s
+<strong>Releases</strong> link, download its native ZIP, SOURCE_SHA and
+SHA256SUMS into that clone&#39;s artifact folder, and compare the source SHA
+with the tag&#39;s commit. Use VS Code&#39;s Explorer to inspect the recorded
+artifact receipt. Native SQLcl operations below still require SQLcl; VS
+Code does not replace that tool. Its integrated terminal is an explicit
+CLI boundary, and any claimed graphical-only replay must disclose
+it.</p>
+</section>
+<section id="explain-native-deployment-before-invoking-it" class="level3">
+<h3>Explain native deployment before invoking it</h3>
+<p>The complete generic deployment SQL is shown below. SQLcl substitutes
+its two native script arguments: the mapping path and native ZIP path.
+The native installer reads the mapping with its declared Liquibase
+defaults-file option; native APEX_APPLICATION_INSTALL performs
+workspace/schema/application/alias remapping. PROJECT owns extraction,
+changelog execution and packaging semantics. The script does not reset
+data or manually execute migration fragments. Stop on failure and
+inspect the native log and actual target. An apparently successful
+migration log did not qualify the first unmapped target, so the
+independent inventory is required.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> define <span class="kw">on</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- Positional parameters are supplied by the single SQLcl invocation.</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>define DEFAULTS_FILE <span class="op">=</span> <span class="st">&#39;</span><span class="ch">&amp;1</span><span class="st">&#39;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>project deploy <span class="op">-</span><span class="kw">file</span> <span class="ch">&amp;2</span></span></code></pre></div>
+</section>
+<section id="deploy-the-baseline-only-on-the-prepared-replay-target" class="level3 cli">
+<h3>Deploy the baseline only on the prepared replay target</h3>
+<p>The operator supplies E29_MAPPING and transient connection inputs. A
+new-host or fresh-target setup is outside the already prepared host&#39;s
+demonstrated coverage. These are native operations with real effects;
+inspect state before replaying them on an already migrated
+installation.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/native-deploy.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/before-deploy.log&quot;</span> <span class="at">--role</span> target <span class="at">--sql-argument</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="at">--sql-argument</span> artifact/e29-1.1.3.zip</span></code></pre></div>
+<p>Open the target before updating it. Then deploy the selected
+receiving page:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/native-deploy.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/page-deploy.log&quot;</span> <span class="at">--role</span> target <span class="at">--sql-argument</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="at">--sql-argument</span> artifact/e29-1.2.0.zip</span></code></pre></div>
+</section>
+<section id="run-native-deployment-without-concealing-its-boundary" class="level3 vscode">
+<h3>Run native deployment without concealing its boundary</h3>
+<p>Inspect the complete SQL above in VS Code. In the isolated integrated
+terminal, run the same single-invocation native command with the
+selected tag, mapping and ZIP. Keep credentials outside the checkout and
+never display the private input file. Inspect the native log in an
+editor, then open the actual target application in a dedicated browser
+window. This terminal step remains a SQLcl operation.</p>
+</section>
+<section id="prepare-distinct-browser-input-without-changing-defaults" class="level3">
+<h3>Prepare distinct browser input without changing defaults</h3>
+<p>The following real inserts prepare optional choices, not a greeting
+submission. Defaults stay unchanged. Run once on the owned replay target
+and retain its output; an existing choice means inspect the prior run
+rather than inserting another copy.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> hello_entries(entry_text) <span class="kw">values</span>(<span class="st">&#39;Hello E29&#39;</span>);</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> world_entries(entry_text) <span class="kw">values</span>(<span class="st">&#39;World review&#39;</span>);</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">commit</span>;</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> entry_id,entry_text <span class="kw">from</span> hello_entries <span class="kw">where</span> entry_text<span class="op">=</span><span class="st">&#39;Hello E29&#39;</span>;</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> entry_id,entry_text <span class="kw">from</span> world_entries <span class="kw">where</span> entry_text<span class="op">=</span><span class="st">&#39;World review&#39;</span>;</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) existing_matching_greetings <span class="kw">from</span> greeting_history <span class="kw">where</span> greeting_text<span class="op">=</span><span class="st">&#39;Hello E29 World review&#39;</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/prepare-browser-choices.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/browser-choices.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+</section>
+<section id="shared-browser-checkpoint-still-unverified-in-this-session" class="level3">
+<h3>Shared browser checkpoint — still unverified in this session</h3>
+<p>Open the target <a href="http://127.0.0.1:8080/ords/f?p=829003:1">Home page</a>,
+authenticate with the operator-provided existing workspace user, and
+capture the browser viewport alone. Before deployment the control is
+<strong>Create greeting</strong>. After deployment verify
+<strong>Hello/World - partner update</strong> and <strong>Save partner
+greeting</strong>. Select the synthetic choices <strong>Hello
+E29</strong> and <strong>World review</strong>, submit once, and inspect
+the success message. Open <strong>Greeting history</strong>, refresh it
+and verify exact text <strong>Hello E29 World review</strong>. Record
+the new greeting ID and compare the matching-row count before/after,
+expecting one new persisted row for that successful submission. Do not
+submit a second time merely to refresh history.</p>
+<p>The native <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/qualified-before.log">before inventory</a>
+and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/qualified-after.log">after inventory</a> establish
+installed metadata and retained history, not browser rendering or
+submission. HTTP reaches the real login page, but authenticated browser
+behavior remains unverified. Any later controlled before/after replay
+must be labeled with its actual execution time and state, rather than
+presented as a screenshot of the first deployment.</p>
+</section>
+</section>
+<section id="preserve-the-baseline-and-upgrade-the-real-foundation" class="level2">
+<h2>5. Preserve the baseline and upgrade the real Foundation</h2>
+<p>The <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.14/sprint_E.14_increment_demo.md">E.14 journey</a>
+supplied the separate-window/recovery scenario. E.29 uses the actual app
+schema and independently produced native releases. The bridge&#39;s legacy
+and template paths call the actual lab_runtime persistence API, retain
+configuration and identify successful consumer requests. Per-consumer
+maintenance rejects the migrating consumer while the other can write and
+read back committed greetings. The finite workload below is an
+experiment, not an unlimited availability guarantee or production
+fencing qualification.</p>
+<section id="establish-the-actual-1.1-contract-boundary" class="level3">
+<h3>Establish the actual 1.1 contract boundary</h3>
+<p>The accepted baseline is the corrected partner
+<strong>v1.1.3</strong>. The first 1.1.2/target-829002 migration attempt
+only characterized caller switches and did not perform the inherited
+Foundation schema/API transition. It cannot qualify R29-3/4. The
+corrected target 829003 starts with a real arbitrary-text legacy
+overload and no Foundation 2 schema/template implementation. The
+complete baseline bridge is:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">package</span> e29_bridge <span class="kw">authid</span> <span class="kw">definer</span> <span class="kw">as</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> legacy_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>);</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> legacy_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_message <span class="dt">varchar2</span>);</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> template_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_template <span class="dt">varchar2</span>,p_parameters sys.odcivarchar2list);</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">function</span> read_message(p_request <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span>;</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">package</span> <span class="kw">body</span> e29_bridge <span class="kw">as</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> save_message(c <span class="dt">varchar2</span>,r <span class="dt">varchar2</span>,explicit_message <span class="dt">varchar2</span> <span class="kw">default</span> <span class="kw">null</span>) <span class="kw">is</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  m <span class="dt">number</span>; v <span class="dt">varchar2</span>(<span class="dv">261</span>); n <span class="dt">number</span>; gid <span class="dt">number</span>;</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  hi <span class="dt">number</span>; wi <span class="dt">number</span>; ht <span class="dt">varchar2</span>(<span class="dv">100</span>); wt <span class="dt">varchar2</span>(<span class="dv">100</span>); hp <span class="dt">varchar2</span>(<span class="dv">30</span>); wp <span class="dt">varchar2</span>(<span class="dv">30</span>);</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  actor_name <span class="dt">varchar2</span>(<span class="dv">255</span>)<span class="op">:=</span><span class="fu">coalesce</span>(apex_application.g_user,<span class="fu">sys_context</span>(<span class="st">&#39;USERENV&#39;</span>,<span class="st">&#39;SESSION_USER&#39;</span>));</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a> <span class="cf">begin</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">savepoint</span> e29_request;</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> maintenance <span class="kw">into</span> m <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span>c;</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> m<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20201</span>,<span class="st">&#39;component maintenance&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> request_id<span class="op">=</span>r;</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20202</span>,<span class="st">&#39;duplicate request&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> explicit_message <span class="kw">is</span> <span class="kw">null</span> <span class="cf">then</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>   v<span class="op">:=</span>lab_runtime.record_greeting;</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>   lab_runtime.assert_ready;</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="fu">length</span>(explicit_message)<span class="op">&gt;</span><span class="dv">261</span> <span class="kw">or</span> <span class="fu">trim</span>(explicit_message) <span class="kw">is</span> <span class="kw">null</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20204</span>,<span class="st">&#39;invalid legacy text&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> e.entry_id,e.entry_text,c.prefix <span class="kw">into</span> hi,ht,hp <span class="kw">from</span> hello_entries e <span class="kw">join</span> hello_config c <span class="kw">on</span> c.default_entry_id<span class="op">=</span>e.entry_id <span class="kw">where</span> c.config_id<span class="op">=</span><span class="dv">1</span> <span class="kw">and</span> e.active<span class="op">=</span><span class="st">&#39;Y&#39;</span>;</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> e.entry_id,e.entry_text,c.prefix <span class="kw">into</span> wi,wt,wp <span class="kw">from</span> world_entries e <span class="kw">join</span> world_config c <span class="kw">on</span> c.default_entry_id<span class="op">=</span>e.entry_id <span class="kw">where</span> c.config_id<span class="op">=</span><span class="dv">1</span> <span class="kw">and</span> e.active<span class="op">=</span><span class="st">&#39;Y&#39;</span>;</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>   v<span class="op">:=</span>explicit_message;</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>   <span class="kw">insert</span> <span class="kw">into</span> greeting_history(hello_entry_id,world_entry_id,hello_text,world_text,hello_prefix,world_prefix,greeting_text,actor)</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">values</span>(hi,wi,ht,wt,hp,wp,v,actor_name);</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">max</span>(greeting_id) <span class="kw">into</span> gid <span class="kw">from</span> greeting_history;</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  <span class="kw">insert</span> <span class="kw">into</span> e29_requests <span class="kw">values</span>(r,c,<span class="st">&#39;legacy&#39;</span>,gid,v);</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a> <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="kw">rollback</span> <span class="kw">to</span> e29_request; raise;</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> legacy_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>) <span class="kw">is</span> <span class="cf">begin</span> save_message(p_component,p_request); <span class="cf">end</span>;</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> legacy_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_message <span class="dt">varchar2</span>) <span class="kw">is</span> <span class="cf">begin</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> p_message <span class="kw">is</span> <span class="kw">null</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20204</span>,<span class="st">&#39;legacy text required&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  save_message(p_component,p_request,p_message);</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> template_write(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_template <span class="dt">varchar2</span>,p_parameters sys.odcivarchar2list) <span class="kw">is</span> <span class="cf">begin</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Native deferred binding: the Foundation 2 package arrives only in its</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- separately staged schema/API expansion. Legacy 1.1 calls do not use it.</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  <span class="kw">execute</span> <span class="kw">immediate</span> <span class="st">&#39;begin e29_foundation_v2.write_greeting(:c,:r,:t,:p); end;&#39;</span></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>   <span class="kw">using</span> p_component,p_request,p_template,p_parameters;</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a> <span class="kw">function</span> read_message(p_request <span class="dt">varchar2</span>) <span class="kw">return</span> <span class="dt">varchar2</span> <span class="kw">is</span> v <span class="dt">varchar2</span>(<span class="dv">261</span>); <span class="cf">begin</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> h.greeting_text <span class="kw">into</span> v <span class="kw">from</span> e29_requests r <span class="kw">join</span> greeting_history h <span class="kw">on</span> h.greeting_id<span class="op">=</span>r.greeting_id <span class="kw">where</span> r.request_id<span class="op">=</span>p_request;</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">return</span> v;</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>The following observation and absence checks establish both legacy
+callers, exact arbitrary text and the missing new schema/API. They also
+prepare distinct Hola/Mundo entries for the later structured-parameter
+probe, without changing defaults.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version <span class="kw">from</span> lab_components <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> application_id,owner <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id<span class="op">=</span><span class="dv">829003</span>;</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a> hello_consumer(<span class="st">&#39;baseline-hello&#39;</span>);world_consumer(<span class="st">&#39;baseline-world&#39;</span>);</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a> e29_bridge.legacy_write(<span class="st">&#39;World&#39;</span>,<span class="st">&#39;legacy-text-proof&#39;</span>,<span class="st">&#39;Legacy E29 arbitrary text&#39;</span>);<span class="kw">commit</span>;</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;legacy-text-proof&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Legacy E29 arbitrary text&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20275</span>,<span class="st">&#39;legacy arbitrary-text behavior&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;QUALIFIED_LEGACY_1_1_ARBITRARY_TEXT_PASS&#39;</span>);</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> user_objects <span class="kw">where</span> object_name<span class="op">=</span><span class="st">&#39;E29_GREETING_DETAILS&#39;</span>;</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20276</span>,<span class="st">&#39;new schema already present at 1.1 baseline&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;FOUNDATION_2_SCHEMA_ABSENT_AT_BASELINE&#39;</span>);</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">begin</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  e29_bridge.template_write(<span class="st">&#39;Hello&#39;</span>,<span class="st">&#39;must-not-exist&#39;</span>,<span class="st">&#39;configured-greeting&#39;</span>,sys.odcivarchar2list(<span class="st">&#39;Hello&#39;</span>));</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  raise_application_error(<span class="op">-</span><span class="dv">20277</span>,<span class="st">&#39;new API unexpectedly available at old Foundation&#39;</span>);</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> sqlcode<span class="op">&lt;&gt;-</span><span class="dv">6550</span> <span class="kw">or</span> <span class="fu">instr</span>(<span class="fu">upper</span>(sqlerrm),<span class="st">&#39;E29_FOUNDATION_V2&#39;</span>)<span class="op">=</span><span class="dv">0</span> <span class="cf">then</span> raise; <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;TEMPLATE_IMPLEMENTATION_ABSENT_AT_FOUNDATION_1_1&#39;</span>);</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> hello_entries(entry_text) <span class="kw">values</span>(<span class="st">&#39;Hola&#39;</span>);</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> world_entries(entry_text) <span class="kw">values</span>(<span class="st">&#39;Mundo&#39;</span>);</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="kw">commit</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/qualified-baseline-observe.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/legacy-boundary.log&quot;</span> <span class="at">--role</span> target</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/qualified-api-absence.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/new-contract-absence.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+</section>
+<section id="explain-the-preservation-capture" class="level3">
+<h3>Explain the preservation capture</h3>
+<p>On the fresh isolated baseline, this SQL copies the complete existing
+history and both configuration rows for later equality checks. It does
+not reset or delete earlier data. Existing E29_PRESERVED tables mean the
+capture already ran; stop and inspect rather than overwriting them.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> e29_preserved_history <span class="kw">as</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> greeting_history;</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> e29_preserved_hello_config <span class="kw">as</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> hello_config;</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> e29_preserved_world_config <span class="kw">as</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> world_config;</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) original_history_rows <span class="kw">from</span> e29_preserved_history;</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_hello_config;</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_world_config;</span></code></pre></div>
+<p>Run once before the windows on the prepared baseline:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/preserve-before-migration.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/preserved-baseline.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+<p>The actual capture retained four original rows and both default
+configurations: <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/qualified-preserve-before.log">execution
+record</a>. Source and target application IDs, installed contracts and
+native ZIP identities must agree with the selected experiment before
+continuing.</p>
+</section>
+<section id="explain-the-native-foundation-2-expansion" class="level3">
+<h3>Explain the native Foundation 2 expansion</h3>
+<p>Partner tag <strong>v2.0.1</strong>,
+<strong>e29-foundation-2.0.1.zip</strong>, supplies the actual
+Foundation 2 schema and API. Its <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/foundation-artifact.json">artifact receipt</a> matches every
+native dist file and byte to the tag. Full changed-source verification
+precedes freezing against the previous baseline; frozen
+structure/snapshot validation uses the recorded accepted-source branch.
+These corrective experimental tags live on disclosed branches of the
+same named partner repository. The page receiving PR still targets main,
+and the independent Hello/World releases retain their reviewed main
+lineage.</p>
+<p>Native PROJECT installs a new JSON-backed representation, a native
+insert trigger and the real template/structured-entry-parameter writer.
+Legacy callers remain unchanged. The backfill fills only missing
+representation rows, then activates Foundation 2.0.0. It preserves the
+transferred Home page rather than reimporting an older page. The
+complete domain SQL and backfill are:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> e29_greeting_details(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> greeting_id <span class="dt">number</span> <span class="kw">primary</span> <span class="kw">key</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a> template_name <span class="dt">varchar2</span>(<span class="dv">30</span>) <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a> parameters_json <span class="dt">clob</span> <span class="kw">not</span> <span class="kw">null</span> <span class="kw">check</span>(parameters_json <span class="kw">is</span> json),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a> greeting_text <span class="dt">varchar2</span>(<span class="dv">261</span>) <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">constraint</span> e29_details_history_fk <span class="kw">foreign</span> <span class="kw">key</span>(greeting_id) <span class="kw">references</span> greeting_history(greeting_id)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">trigger</span> e29_details_capture <span class="kw">after</span> <span class="kw">insert</span> <span class="kw">on</span> greeting_history <span class="cf">for</span> <span class="kw">each</span> <span class="kw">row</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a> <span class="kw">insert</span> <span class="kw">into</span> e29_greeting_details(greeting_id,template_name,parameters_json,greeting_text)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a> <span class="kw">values</span>(<span class="ch">:new</span>.greeting_id,<span class="st">&#39;literal&#39;</span>,json_object(<span class="st">&#39;message&#39;</span> <span class="fu">value</span> <span class="ch">:new</span>.greeting_text <span class="kw">returning</span> <span class="dt">clob</span>),<span class="ch">:new</span>.greeting_text);</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">package</span> e29_foundation_v2 <span class="kw">authid</span> <span class="kw">definer</span> <span class="kw">as</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> write_greeting(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_template <span class="dt">varchar2</span>,p_parameters sys.odcivarchar2list);</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">or</span> <span class="kw">replace</span> <span class="kw">package</span> <span class="kw">body</span> e29_foundation_v2 <span class="kw">as</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a> <span class="kw">procedure</span> write_greeting(p_component <span class="dt">varchar2</span>,p_request <span class="dt">varchar2</span>,p_template <span class="dt">varchar2</span>,p_parameters sys.odcivarchar2list) <span class="kw">is</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>  m <span class="dt">number</span>; n <span class="dt">number</span>; hi <span class="dt">number</span>; wi <span class="dt">number</span>; gid <span class="dt">number</span>; v <span class="dt">varchar2</span>(<span class="dv">261</span>); fv <span class="dt">varchar2</span>(<span class="dv">30</span>);</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a> <span class="cf">begin</span></span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">savepoint</span> e29_v2_request;</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> version <span class="kw">into</span> fv <span class="kw">from</span> lab_components <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Foundation&#39;</span>;</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> fv<span class="op">&lt;&gt;</span><span class="st">&#39;2.0.0&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20270</span>,<span class="st">&#39;Foundation 2 not activated&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> maintenance <span class="kw">into</span> m <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span>p_component;</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> m<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20201</span>,<span class="st">&#39;component maintenance&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> request_id<span class="op">=</span>p_request;</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20202</span>,<span class="st">&#39;duplicate request&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> p_template<span class="op">&lt;&gt;</span><span class="st">&#39;configured-greeting&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20271</span>,<span class="st">&#39;unknown template&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>  n<span class="op">:=</span>p_parameters.<span class="fu">count</span>;</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">=</span><span class="dv">1</span> <span class="kw">and</span> p_parameters(<span class="dv">1</span>)<span class="op">=</span>p_component <span class="cf">then</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>   <span class="co">-- The existing component release selects its named configured defaults.</span></span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>   <span class="co">-- Store the resolved structured entry parameters, never an arbitrary message.</span></span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> default_entry_id <span class="kw">into</span> hi <span class="kw">from</span> hello_config <span class="kw">where</span> config_id<span class="op">=</span><span class="dv">1</span>;</span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> default_entry_id <span class="kw">into</span> wi <span class="kw">from</span> world_config <span class="kw">where</span> config_id<span class="op">=</span><span class="dv">1</span>;</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">elsif</span> n<span class="op">=</span><span class="dv">2</span> <span class="cf">then</span></span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a>   hi<span class="op">:=</span><span class="fu">to_number</span>(p_parameters(<span class="dv">1</span>));wi<span class="op">:=</span><span class="fu">to_number</span>(p_parameters(<span class="dv">2</span>));</span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> raise_application_error(<span class="op">-</span><span class="dv">20272</span>,<span class="st">&#39;structured entry parameters required&#39;</span>);</span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>  v<span class="op">:=</span>lab_runtime.record_greeting(hi,wi);</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">max</span>(greeting_id) <span class="kw">into</span> gid <span class="kw">from</span> greeting_history;</span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>  <span class="kw">insert</span> <span class="kw">into</span> e29_requests <span class="kw">values</span>(p_request,p_component,<span class="st">&#39;template&#39;</span>,gid,v);</span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">update</span> e29_greeting_details <span class="kw">set</span> template_name<span class="op">=</span>p_template,</span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>   parameters_json<span class="op">=</span>json_array(hi,wi <span class="kw">returning</span> <span class="dt">clob</span>),greeting_text<span class="op">=</span>v <span class="kw">where</span> greeting_id<span class="op">=</span>gid;</span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a> <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="kw">rollback</span> <span class="kw">to</span> e29_v2_request; raise;</span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span>;</span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">merge</span> <span class="kw">into</span> e29_greeting_details d <span class="kw">using</span> greeting_history h <span class="kw">on</span>(d.greeting_id<span class="op">=</span>h.greeting_id)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">when</span> <span class="kw">not</span> matched <span class="cf">then</span> <span class="kw">insert</span>(greeting_id,template_name,parameters_json,greeting_text)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">values</span>(h.greeting_id,<span class="st">&#39;literal&#39;</span>,json_object(<span class="st">&#39;message&#39;</span> <span class="fu">value</span> h.greeting_text <span class="kw">returning</span> <span class="dt">clob</span>),h.greeting_text);</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> greeting_history h <span class="kw">full</span> <span class="kw">outer</span> <span class="kw">join</span> e29_greeting_details d <span class="kw">on</span> d.greeting_id<span class="op">=</span>h.greeting_id <span class="kw">where</span> h.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> d.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> h.greeting_text<span class="op">&lt;&gt;</span>d.greeting_text;</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20273</span>,<span class="st">&#39;Foundation backfill mismatch&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> lab_components <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Foundation&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span>;</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> sql<span class="dt">%rowcount</span><span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20274</span>,<span class="st">&#39;unexpected Foundation starting version&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="kw">commit</span>;</span></code></pre></div>
+<p>This separate connection exercises both old callers during actual
+expansion. Each pair commits and reads back its exact text. The final
+observation checks original history and both representations, with both
+consumers still at 1.1.0.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> i <span class="kw">in</span> <span class="dv">1</span><span class="op">..</span><span class="dv">40</span> <span class="cf">loop</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  hello_consumer(<span class="st">&#39;foundation-hello-&#39;</span><span class="op">||</span>i);<span class="kw">commit</span>;</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  world_consumer(<span class="st">&#39;foundation-world-&#39;</span><span class="op">||</span>i);<span class="kw">commit</span>;</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;foundation-hello-&#39;</span><span class="op">||</span>i)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="kw">or</span> e29_bridge.read_message(<span class="st">&#39;foundation-world-&#39;</span><span class="op">||</span>i)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20280</span>,<span class="st">&#39;legacy traffic during Foundation expansion&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;FOUNDATION_LEGACY_PAIR:&#39;</span><span class="op">||</span>i<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span><span class="fu">to_char</span>(<span class="fu">systimestamp</span>,<span class="st">&#39;YYYY-MM-DD HH24:MI:SS.FF&#39;</span>));</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  dbms_session.sleep(.<span class="dv">5</span>);</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span> <span class="cf">loop</span>;</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version <span class="kw">from</span> lab_components <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version,maintenance <span class="kw">from</span> e29_consumers <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) greeting_rows <span class="kw">from</span> greeting_history;</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) representation_rows <span class="kw">from</span> e29_greeting_details;</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> lab_components <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Foundation&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span>;</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20281</span>,<span class="st">&#39;Foundation 2 not installed&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">0</span>;</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">2</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20282</span>,<span class="st">&#39;consumer moved before its window&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> greeting_history h <span class="kw">full</span> <span class="kw">outer</span> <span class="kw">join</span> e29_greeting_details d <span class="kw">on</span> d.greeting_id<span class="op">=</span>h.greeting_id <span class="kw">where</span> h.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> d.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> d.greeting_text<span class="op">&lt;&gt;</span>h.greeting_text;</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20283</span>,<span class="st">&#39;Foundation representations differ&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> (<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_history <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> greeting_history);</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20284</span>,<span class="st">&#39;Foundation changed original history&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> request_id <span class="kw">like</span> <span class="st">&#39;foundation-%&#39;</span> <span class="kw">and</span> contract<span class="op">=</span><span class="st">&#39;legacy&#39;</span>;</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">80</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20285</span>,<span class="st">&#39;legacy expansion workload incomplete&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;REAL_FOUNDATION_2_SCHEMA_API_EXPANSION_LEGACY_CONSUMERS_PASS&#39;</span>);</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+</section>
+<section id="deliver-the-schemaapi-transition-through-project" class="level3 cli">
+<h3>Deliver the schema/API transition through PROJECT</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> switch <span class="at">--detach</span> v2.0.1</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact/foundation&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download v2.0.1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact/foundation&quot;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/qualified-foundation-traffic.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/foundation-legacy-traffic.log&quot;</span> <span class="at">--role</span> target <span class="kw">&amp;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="va">E29_TRAFFIC_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/native-deploy.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/foundation-deploy.log&quot;</span> <span class="at">--role</span> target <span class="at">--sql-argument</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="at">--sql-argument</span> artifact/foundation/e29-foundation-2.0.1.zip</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span> <span class="st">&quot;</span><span class="va">$E29_TRAFFIC_PID</span><span class="st">&quot;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/qualified-foundation-observe.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/foundation-observe.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+</section>
+<section id="inspect-the-real-schema-and-contract-change" class="level3 vscode">
+<h3>Inspect the real schema and contract change</h3>
+<p>Inspect partner tag <strong>v2.0.1</strong> in Git Graph and open its
+native table, trigger, package and custom-backfill files in Explorer.
+Compare the new JSON representation and typed API to the earlier 1.1.3
+source. Download/verify the selected artifact, then execute the same
+explicit native SQLcl operations in the isolated integrated terminal.
+Read the actual legacy traffic and equality observation. The graphical
+view still requires execution and application-window captures.</p>
+</section>
+<p><strong>Checkpoint:</strong> <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/qualified-foundation-observe.log">actual qualification</a>
+shows Foundation 2.0.0, both consumers still 1.1.0, 84 matching
+greeting/representation rows and all 80 legacy requests. The native
+update summary describes only the selected artifact&#39;s changelog
+inventory. It is not a complete count of the compound target&#39;s already
+applied inputs. No direct SQL substitutes for PROJECT deployment, and no
+new technology or custom deployment control plane is used.</p>
+</section>
+<section id="migrate-hello-while-world-remains-active" class="level2">
+<h2>6. Migrate Hello while World remains active</h2>
+<p>The 1.x native <strong>v2.0.0</strong> release supplies Hello&#39;s
+template-API procedure and guarded cutover DML. Its source first enters
+main through <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/3">PR #3</a>,
+then <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/4">PR
+#4</a> records the native release. A premature branch-only release
+failed final source-diff verification and was rejected. Removing one
+generated terminal blank line fixed a separate whitespace check,
+followed by fresh local/hosted native verification. Neither failure is
+counted as a pass.</p>
+<section id="explain-the-hello-window" class="level3">
+<h3>Explain the Hello window</h3>
+<p>The start SQL requires Hello at 1.1.0 with maintenance off, commits
+only Hello&#39;s maintenance flag and proves the real Hello consumer rejects
+with -20201. The other consumer&#39;s traffic runs in a separate connection
+for 100 committed write/readback pairs, with timestamps and bounded
+pacing. This supports an observed overlap claim only when those
+timestamps intersect the recorded window/deployment.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> e29_consumers <span class="kw">set</span> maintenance<span class="op">=</span><span class="dv">1</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">0</span>;</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> sql<span class="dt">%rowcount</span><span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20229</span>,<span class="st">&#39;unexpected starting component state&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">commit</span>;</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version,maintenance,<span class="fu">systimestamp</span> observed_at <span class="kw">from</span> e29_consumers <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span> <span class="cf">begin</span> hello_consumer(<span class="st">&#39;must-be-rejected-hello&#39;</span>); raise_application_error(<span class="op">-</span><span class="dv">20230</span>,<span class="st">&#39;maintenance bypass&#39;</span>); <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="cf">if</span> sqlcode<span class="op">&lt;&gt;-</span><span class="dv">20201</span> <span class="cf">then</span> raise; <span class="cf">end</span> <span class="cf">if</span>; dbms_output.put_line(<span class="st">&#39;MIGRATING_Hello_REJECTED_AS_EXPECTED&#39;</span>); <span class="cf">end</span>; <span class="cf">end</span>;</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> i <span class="kw">in</span> <span class="dv">1</span><span class="op">..</span><span class="dv">100</span> <span class="cf">loop</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  world_consumer(<span class="st">&#39;during-hello-&#39;</span><span class="op">||</span><span class="fu">to_char</span>(i));</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;during-hello-&#39;</span><span class="op">||</span><span class="fu">to_char</span>(i))<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20233</span>,<span class="st">&#39;unaffected readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">commit</span>;</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;UNAFFECTED:World:&#39;</span><span class="op">||</span>i<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span><span class="fu">to_char</span>(<span class="fu">systimestamp</span>,<span class="st">&#39;YYYY-MM-DD HH24:MI:SS.FF&#39;</span>));</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  dbms_session.sleep(.<span class="dv">5</span>);</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span> <span class="cf">loop</span>;</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>The interrupted child session below changes version and writes a
+partial journal entry without committing, prints a known marker, then
+deliberately exits with rollback. Its exit belongs only to that child
+SQLcl invocation. Do not paste it into a working interactive session. An
+arbitrary failure does not qualify the recovery scenario; require its
+marker and the independent rollback assertions.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">update</span> e29_consumers <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span>;</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> e29_migrations <span class="kw">values</span>(<span class="st">&#39;Hello&#39;</span>,<span class="st">&#39;partial&#39;</span>);</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>prompt E29_EXPECTED_HELLO_INTERRUPTION</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>exit failure <span class="kw">rollback</span></span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">1</span>;</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20231</span>,<span class="st">&#39;interrupted route escaped rollback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_migrations <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span>;</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20232</span>,<span class="st">&#39;partial journal escaped rollback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;E29_HELLO_INTERRUPTION_ROLLBACK_PASS&#39;</span>);</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>After the first 100 pairs complete, a separate 40-call stream spans
+native package application. Each call records the migrating component&#39;s
+maintenance/version, allowing the evidence to distinguish samples before
+and after cutover.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> i <span class="kw">in</span> <span class="dv">1</span><span class="op">..</span><span class="dv">40</span> <span class="cf">loop</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">declare</span> m <span class="dt">number</span>; v <span class="dt">varchar2</span>(<span class="dv">20</span>); <span class="cf">begin</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> maintenance,version <span class="kw">into</span> m,v <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span>;</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>   world_consumer(<span class="st">&#39;native-hello-&#39;</span><span class="op">||</span>i);</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;native-hello-&#39;</span><span class="op">||</span>i)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20234</span>,<span class="st">&#39;native-deploy overlap readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>   <span class="kw">commit</span>;</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>   dbms_output.put_line(<span class="st">&#39;NATIVE_OVERLAP:World:&#39;</span><span class="op">||</span>i<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span>m<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span>v<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span><span class="fu">to_char</span>(<span class="fu">systimestamp</span>,<span class="st">&#39;YYYY-MM-DD HH24:MI:SS.FF&#39;</span>));</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span>;</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  dbms_session.sleep(.<span class="dv">5</span>);</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span> <span class="cf">loop</span>;</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+</section>
+<section id="explain-the-native-hello-cutover" class="level3">
+<h3>Explain the native Hello cutover</h3>
+<p>PROJECT deploys the complete independently released ZIP. Its new
+procedure calls the template API, and the complete cutover DML below
+requires the prepared maintenance state, records Hello 2.0.0 and clears
+only Hello maintenance. Native DDL commits implicitly. This experiment&#39;s
+interruption is deliberately in the preceding uncommitted
+version/journal transaction; it makes no claim that Oracle DDL or a full
+APEX import is atomic.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">1</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span>;</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20221</span>,<span class="st">&#39;Hello window not prepared&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> e29_consumers <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span>,maintenance<span class="op">=</span><span class="dv">0</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span>;</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> lab_components <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Hello&#39;</span>;</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">insert</span> <span class="kw">into</span> e29_migrations <span class="kw">values</span>(<span class="st">&#39;Hello&#39;</span>,<span class="st">&#39;2.0.0&#39;</span>);</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="kw">commit</span>;</span></code></pre></div>
+</section>
+<section id="execute-the-hello-sequence-visibly" class="level3 cli">
+<h3>Execute the Hello sequence visibly</h3>
+<p>Download the native 1.x v2.0.0 release into its own folder so its
+SOURCE_SHA/SHA256SUMS do not overwrite the page release&#39;s records.
+Inspect both before continuing. The exact native deployment SQL is in
+chapter 4. Use a fresh baseline target, not the already completed
+target.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> switch <span class="at">--detach</span> v2.0.0</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x/artifact/hello&quot;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download v2.0.0 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x/artifact/hello&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/hello-window-start.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-start.log&quot;</span> <span class="at">--role</span> target</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/traffic-during-hello.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-traffic.log&quot;</span> <span class="at">--role</span> target <span class="kw">&amp;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="va">E29_TRAFFIC_PID</span><span class="op">=</span><span class="va">$!</span></span></code></pre></div>
+<p>Run the interruption in its separate child invocation, require its
+expected marker, then run recovery verification:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/hello-interrupt.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-interruption.log&quot;</span> <span class="at">--role</span> target<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Unexpected successful interruption command\n&#39;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">false</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">rg</span> <span class="at">--fixed-strings</span> E29_EXPECTED_HELLO_INTERRUPTION <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-interruption.log&quot;</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/hello-recovery.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-recovery.log&quot;</span> <span class="at">--role</span> target</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span> <span class="st">&quot;</span><span class="va">$E29_TRAFFIC_PID</span><span class="st">&quot;</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/traffic-native-hello.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-native-traffic.log&quot;</span> <span class="at">--role</span> target <span class="kw">&amp;</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="va">E29_TRAFFIC_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/native-deploy.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-deploy.log&quot;</span> <span class="at">--role</span> target <span class="at">--sql-argument</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="at">--sql-argument</span> artifact/hello/e29-hello-2.0.0.zip</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span> <span class="st">&quot;</span><span class="va">$E29_TRAFFIC_PID</span><span class="st">&quot;</span></span></code></pre></div>
+</section>
+<section id="follow-the-same-window-and-native-operations" class="level3 vscode">
+<h3>Follow the same window and native operations</h3>
+<p>Open each SQL file in the isolated editor before running it. Use the
+integrated terminal for the explicit native start, separate traffic
+connection, interrupted child, recovery check and PROJECT deploy above.
+Inspect the version/journal results and time-stamped World readbacks in
+separate editor tabs. Keep the actual application visible in its
+dedicated browser window for the shared checkpoint. Do not describe a
+CLI terminal invocation as an unperformed graphical SQLcl control.</p>
+</section>
+<section id="shared-mixed-version-checkpoint" class="level3">
+<h3>Shared mixed-version checkpoint</h3>
+<p>After Hello deploys, verify Hello 2.0.0 and World 1.1.0 together,
+then invoke/read both actual consumers. Hello must record the template
+path and World the legacy path, with the same configured greeting.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version,maintenance,<span class="fu">systimestamp</span> observed_at <span class="kw">from</span> e29_consumers <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> maintenance<span class="op">=</span><span class="dv">0</span> <span class="kw">and</span> ((component<span class="op">=</span><span class="st">&#39;Hello&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span>) <span class="kw">or</span>(component<span class="op">=</span><span class="st">&#39;World&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span>));</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">2</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20240</span>,<span class="st">&#39;mixed installed versions missing&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a> hello_consumer(<span class="st">&#39;mixed-hello&#39;</span>);world_consumer(<span class="st">&#39;mixed-world&#39;</span>);<span class="kw">commit</span>;</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;mixed-hello&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="kw">or</span> e29_bridge.read_message(<span class="st">&#39;mixed-world&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20241</span>,<span class="st">&#39;mixed readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> (request_id<span class="op">=</span><span class="st">&#39;mixed-hello&#39;</span> <span class="kw">and</span> contract<span class="op">=</span><span class="st">&#39;template&#39;</span>) <span class="kw">or</span>(request_id<span class="op">=</span><span class="st">&#39;mixed-world&#39;</span> <span class="kw">and</span> contract<span class="op">=</span><span class="st">&#39;legacy&#39;</span>);</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">2</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20242</span>,<span class="st">&#39;mixed API paths not observed&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;E29_MIXED_2_AND_1_1_READ_WRITE_PASS&#39;</span>);</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>Run the mixed-version check before opening the World window:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/mixed-version.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/mixed-version.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+<p><a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_tests.md">Functional test record</a> owns the
+actual results and overlap evidence. Update the gallery with real
+readable captures when window access returns.</p>
+</section>
+<section id="verify-real-structured-parameters-after-hello-moves" class="level3">
+<h3>Verify real structured parameters after Hello moves</h3>
+<p>This probe uses the newly migrated Hello contract with distinct
+active entry IDs. It must persist <strong>Hola Mundo</strong> and the
+actual JSON entry parameters, while an unknown template must reject
+without inserting a greeting. World remains on its legacy implementation
+until chapter 7. A mere version-label switch cannot satisfy these
+assertions.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> hi <span class="dt">number</span>; wi <span class="dt">number</span>; n <span class="dt">number</span>; before_count <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> entry_id <span class="kw">into</span> hi <span class="kw">from</span> hello_entries <span class="kw">where</span> entry_text<span class="op">=</span><span class="st">&#39;Hola&#39;</span>;</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> entry_id <span class="kw">into</span> wi <span class="kw">from</span> world_entries <span class="kw">where</span> entry_text<span class="op">=</span><span class="st">&#39;Mundo&#39;</span>;</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> before_count <span class="kw">from</span> greeting_history;</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a> <span class="cf">begin</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  e29_bridge.template_write(<span class="st">&#39;Hello&#39;</span>,<span class="st">&#39;invalid-template-proof&#39;</span>,<span class="st">&#39;unknown&#39;</span>,sys.odcivarchar2list(<span class="fu">to_char</span>(hi),<span class="fu">to_char</span>(wi)));</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  raise_application_error(<span class="op">-</span><span class="dv">20286</span>,<span class="st">&#39;unknown template accepted&#39;</span>);</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a> <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="cf">if</span> sqlcode<span class="op">&lt;&gt;-</span><span class="dv">20271</span> <span class="cf">then</span> raise; <span class="cf">end</span> <span class="cf">if</span>; <span class="cf">end</span>;</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> greeting_history;</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span>before_count <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20287</span>,<span class="st">&#39;rejected template wrote history&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a> e29_bridge.template_write(<span class="st">&#39;Hello&#39;</span>,<span class="st">&#39;typed-parameter-proof&#39;</span>,<span class="st">&#39;configured-greeting&#39;</span>,sys.odcivarchar2list(<span class="fu">to_char</span>(hi),<span class="fu">to_char</span>(wi)));<span class="kw">commit</span>;</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;typed-parameter-proof&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Hola Mundo&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20288</span>,<span class="st">&#39;structured inputs ignored&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests r <span class="kw">join</span> e29_greeting_details d <span class="kw">on</span> r.greeting_id<span class="op">=</span>d.greeting_id</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a> <span class="kw">where</span> r.request_id<span class="op">=</span><span class="st">&#39;typed-parameter-proof&#39;</span> <span class="kw">and</span> r.contract<span class="op">=</span><span class="st">&#39;template&#39;</span> <span class="kw">and</span> d.template_name<span class="op">=</span><span class="st">&#39;configured-greeting&#39;</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a> <span class="kw">and</span> <span class="fu">to_number</span>(json_value(d.parameters_json,<span class="st">&#39;$[0]&#39;</span>))<span class="op">=</span>hi <span class="kw">and</span> <span class="fu">to_number</span>(json_value(d.parameters_json,<span class="st">&#39;$[1]&#39;</span>))<span class="op">=</span>wi;</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20289</span>,<span class="st">&#39;structured representation missing&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;ACTUAL_STRUCTURED_PARAMETERS_RENDER_HOLA_MUNDO_PASS&#39;</span>);</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/1x&quot;</span> progress/E.29/tests/qualified-typed-params.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/structured-parameters.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+</section>
+</section>
+<section id="migrate-world-while-hello-remains-active" class="level2">
+<h2>7. Migrate World while Hello remains active</h2>
+<p>The partner&#39;s independently produced <strong>v2.0.0</strong> supplies
+<strong>e29-world-2.0.0.zip</strong>, with its own immutable <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/tests/world-artifact.json">artifact receipt</a>. It shares the
+accepted baseline history, so native changesets do not recreate or
+overwrite existing data. World changes to the template API while Hello&#39;s
+earlier installed release remains in place. Record both input
+repositories and hashes; identical version strings do not mean identical
+archives.</p>
+<section id="explain-the-second-window-and-recovery" class="level3">
+<h3>Explain the second window and recovery</h3>
+<p>The following SQL repeats the same bounded scenario for World. The
+unaffected Hello consumer now uses its installed template implementation
+throughout its write/readback traffic. Recovery must preserve the
+already completed Hello 2.0.0 state as well as roll back World&#39;s partial
+route/journal transaction.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> e29_consumers <span class="kw">set</span> maintenance<span class="op">=</span><span class="dv">1</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">0</span>;</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> sql<span class="dt">%rowcount</span><span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20229</span>,<span class="st">&#39;unexpected starting component state&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">commit</span>;</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version,maintenance,<span class="fu">systimestamp</span> observed_at <span class="kw">from</span> e29_consumers <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span> <span class="cf">begin</span> world_consumer(<span class="st">&#39;must-be-rejected-world&#39;</span>); raise_application_error(<span class="op">-</span><span class="dv">20230</span>,<span class="st">&#39;maintenance bypass&#39;</span>); <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="cf">if</span> sqlcode<span class="op">&lt;&gt;-</span><span class="dv">20201</span> <span class="cf">then</span> raise; <span class="cf">end</span> <span class="cf">if</span>; dbms_output.put_line(<span class="st">&#39;MIGRATING_World_REJECTED_AS_EXPECTED&#39;</span>); <span class="cf">end</span>; <span class="cf">end</span>;</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> i <span class="kw">in</span> <span class="dv">1</span><span class="op">..</span><span class="dv">100</span> <span class="cf">loop</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  hello_consumer(<span class="st">&#39;during-world-&#39;</span><span class="op">||</span><span class="fu">to_char</span>(i));</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;during-world-&#39;</span><span class="op">||</span><span class="fu">to_char</span>(i))<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20233</span>,<span class="st">&#39;unaffected readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">commit</span>;</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;UNAFFECTED:Hello:&#39;</span><span class="op">||</span>i<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span><span class="fu">to_char</span>(<span class="fu">systimestamp</span>,<span class="st">&#39;YYYY-MM-DD HH24:MI:SS.FF&#39;</span>));</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  dbms_session.sleep(.<span class="dv">5</span>);</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span> <span class="cf">loop</span>;</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">update</span> e29_consumers <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span>;</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> e29_migrations <span class="kw">values</span>(<span class="st">&#39;World&#39;</span>,<span class="st">&#39;partial&#39;</span>);</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>prompt E29_EXPECTED_WORLD_INTERRUPTION</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>exit failure <span class="kw">rollback</span></span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">1</span>;</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20231</span>,<span class="st">&#39;interrupted route escaped rollback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_migrations <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span>;</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20232</span>,<span class="st">&#39;partial journal escaped rollback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;E29_WORLD_INTERRUPTION_ROLLBACK_PASS&#39;</span>);</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>The second native-application observation stream uses the same
+measurement with distinct request IDs:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> i <span class="kw">in</span> <span class="dv">1</span><span class="op">..</span><span class="dv">40</span> <span class="cf">loop</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">declare</span> m <span class="dt">number</span>; v <span class="dt">varchar2</span>(<span class="dv">20</span>); <span class="cf">begin</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>   <span class="kw">select</span> maintenance,version <span class="kw">into</span> m,v <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span>;</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>   hello_consumer(<span class="st">&#39;native-world-&#39;</span><span class="op">||</span>i);</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;native-world-&#39;</span><span class="op">||</span>i)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20234</span>,<span class="st">&#39;native-deploy overlap readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>   <span class="kw">commit</span>;</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>   dbms_output.put_line(<span class="st">&#39;NATIVE_OVERLAP:Hello:&#39;</span><span class="op">||</span>i<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span>m<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span>v<span class="op">||</span><span class="st">&#39;:&#39;</span><span class="op">||</span><span class="fu">to_char</span>(<span class="fu">systimestamp</span>,<span class="st">&#39;YYYY-MM-DD HH24:MI:SS.FF&#39;</span>));</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span>;</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  dbms_session.sleep(.<span class="dv">5</span>);</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a> <span class="cf">end</span> <span class="cf">loop</span>;</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span></code></pre></div>
+<p>The complete native World cutover is:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">1</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;1.1.0&#39;</span>;</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20220</span>,<span class="st">&#39;World window not prepared&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> e29_consumers <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span>,maintenance<span class="op">=</span><span class="dv">0</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span>;</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a> <span class="kw">update</span> lab_components <span class="kw">set</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;World&#39;</span>;</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">insert</span> <span class="kw">into</span> e29_migrations <span class="kw">values</span>(<span class="st">&#39;World&#39;</span>,<span class="st">&#39;2.0.0&#39;</span>);</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a><span class="kw">commit</span>;</span></code></pre></div>
+</section>
+<section id="execute-the-second-native-window" class="level3 cli">
+<h3>Execute the second native window</h3>
+<p>Select/download the independently produced World input, then run its
+displayed SQL in the same order. Keep the traffic in its own connection.
+Both tags say v2.0.0, so verify the repository, archive name and
+SOURCE_SHA before invoking PROJECT.</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> switch <span class="at">--detach</span> v2.0.0</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact/world&quot;</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download v2.0.0 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x/artifact/world&quot;</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/world-window-start.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-start.log&quot;</span> <span class="at">--role</span> target</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/traffic-during-world.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-traffic.log&quot;</span> <span class="at">--role</span> target <span class="kw">&amp;</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="va">E29_TRAFFIC_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/world-interrupt.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-interruption.log&quot;</span> <span class="at">--role</span> target<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Unexpected successful interruption command\n&#39;</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">false</span></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="ex">rg</span> <span class="at">--fixed-strings</span> E29_EXPECTED_WORLD_INTERRUPTION <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-interruption.log&quot;</span></span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/world-recovery.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-recovery.log&quot;</span> <span class="at">--role</span> target</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span> <span class="st">&quot;</span><span class="va">$E29_TRAFFIC_PID</span><span class="st">&quot;</span></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/traffic-native-world.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/hello-native-traffic.log&quot;</span> <span class="at">--role</span> target <span class="kw">&amp;</span></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="va">E29_TRAFFIC_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/native-deploy.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/world-deploy.log&quot;</span> <span class="at">--role</span> target <span class="at">--sql-argument</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="at">--sql-argument</span> artifact/world/e29-world-2.0.0.zip</span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span> <span class="st">&quot;</span><span class="va">$E29_TRAFFIC_PID</span><span class="st">&quot;</span></span></code></pre></div>
+</section>
+<section id="inspect-independent-world-delivery" class="level3 vscode">
+<h3>Inspect independent World delivery</h3>
+<p>Open the partner v2.0.0 tag and its native distribution in the second
+training window. Inspect the actual World procedure and cutover SQL.
+Execute the explicit SQLcl operations through the same terminal
+boundary. Compare the installed Hello source/state before and after
+World&#39;s deployment, then inspect the actual app&#39;s component versions and
+retained history. Preserve captures of the actual intermediate and
+recovered states, rather than substituting an empty editor or terminal
+for application evidence.</p>
+</section>
+<p><strong>Checkpoint:</strong> both consumers must end at 2.0.0 with
+maintenance off. The final state is the union of the two independently
+installed native inputs, not evidence that one old repository tree
+describes every subsequently installed component.</p>
+</section>
+<section id="verify-preservation-exact-requests-and-handoff" class="level2">
+<h2>8. Verify preservation, exact requests and handoff</h2>
+<section id="explain-the-final-assertions" class="level3">
+<h3>Explain the final assertions</h3>
+<p>This complete SQL checks both installed consumer versions, every
+retained original history row, both configurations in both directions,
+request-to-history text/identity and all 100 unaffected requests per
+window. It exercises both upgraded consumers and rejects a duplicate
+request without adding history. These checks cover successful consumer
+requests up to this execution boundary. A later browser greeting has its
+own before/after count and new ID evidence; it must not be retroactively
+treated as one of the consumer workload IDs.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version,maintenance <span class="kw">from</span> e29_consumers <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,installed,version <span class="kw">from</span> lab_components <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> component,version <span class="kw">from</span> e29_migrations <span class="kw">order</span> <span class="kw">by</span> component;</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span> n <span class="dt">number</span>; before_count <span class="dt">number</span>; after_count <span class="dt">number</span>; <span class="cf">begin</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> lab_components <span class="kw">where</span> component<span class="op">=</span><span class="st">&#39;Foundation&#39;</span> <span class="kw">and</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span>;</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20290</span>,<span class="st">&#39;Foundation version lost&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> greeting_history h <span class="kw">full</span> <span class="kw">outer</span> <span class="kw">join</span> e29_greeting_details d <span class="kw">on</span> d.greeting_id<span class="op">=</span>h.greeting_id <span class="kw">where</span> h.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> d.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> h.greeting_text<span class="op">&lt;&gt;</span>d.greeting_text;</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20291</span>,<span class="st">&#39;dual representation mismatch&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_consumers <span class="kw">where</span> version<span class="op">=</span><span class="st">&#39;2.0.0&#39;</span> <span class="kw">and</span> maintenance<span class="op">=</span><span class="dv">0</span>;</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">2</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20250</span>,<span class="st">&#39;final consumer versions&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> (<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_history <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> greeting_history);</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20251</span>,<span class="st">&#39;original history changed&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> ((<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_hello_config <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> hello_config) <span class="kw">union</span> <span class="kw">all</span>(<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> hello_config <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_hello_config));</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20252</span>,<span class="st">&#39;Hello configuration changed&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> ((<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_world_config <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> world_config) <span class="kw">union</span> <span class="kw">all</span>(<span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> world_config <span class="kw">minus</span> <span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> e29_preserved_world_config));</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20253</span>,<span class="st">&#39;World configuration changed&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests r <span class="kw">left</span> <span class="kw">join</span> greeting_history h <span class="kw">on</span> h.greeting_id<span class="op">=</span>r.greeting_id <span class="kw">where</span> h.greeting_id <span class="kw">is</span> <span class="kw">null</span> <span class="kw">or</span> h.greeting_text<span class="op">&lt;&gt;</span>r.greeting_text <span class="kw">or</span> (r.request_id<span class="op">=</span><span class="st">&#39;typed-parameter-proof&#39;</span> <span class="kw">and</span> h.greeting_text<span class="op">&lt;&gt;</span><span class="st">&#39;Hola Mundo&#39;</span>) <span class="kw">or</span> (r.request_id<span class="op">=</span><span class="st">&#39;legacy-text-proof&#39;</span> <span class="kw">and</span> h.greeting_text<span class="op">&lt;&gt;</span><span class="st">&#39;Legacy E29 arbitrary text&#39;</span>) <span class="kw">or</span> (r.request_id <span class="kw">not</span> <span class="kw">in</span> (<span class="st">&#39;typed-parameter-proof&#39;</span>,<span class="st">&#39;legacy-text-proof&#39;</span>) <span class="kw">and</span> h.greeting_text<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span>);</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20254</span>,<span class="st">&#39;successful request readback mismatch&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> (<span class="kw">select</span> greeting_id <span class="kw">from</span> e29_requests <span class="kw">group</span> <span class="kw">by</span> greeting_id <span class="kw">having</span> <span class="fu">count</span>(<span class="op">*</span>)<span class="op">&lt;&gt;</span><span class="dv">1</span>);</span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20255</span>,<span class="st">&#39;multiple requests share a greeting&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> greeting_history h <span class="kw">where</span> <span class="kw">not</span> <span class="kw">exists</span>(<span class="kw">select</span> <span class="dv">1</span> <span class="kw">from</span> e29_preserved_history p <span class="kw">where</span> p.greeting_id<span class="op">=</span>h.greeting_id) <span class="kw">and</span> <span class="kw">not</span> <span class="kw">exists</span>(<span class="kw">select</span> <span class="dv">1</span> <span class="kw">from</span> e29_requests r <span class="kw">where</span> r.greeting_id<span class="op">=</span>h.greeting_id);</span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20256</span>,<span class="st">&#39;unattributed new greeting&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> request_id <span class="kw">like</span> <span class="st">&#39;during-hello-%&#39;</span>;</span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">100</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20257</span>,<span class="st">&#39;World traffic lost&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-26"><a href="#cb41-26" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> e29_requests <span class="kw">where</span> request_id <span class="kw">like</span> <span class="st">&#39;during-world-%&#39;</span>;</span>
+<span id="cb41-27"><a href="#cb41-27" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">100</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20258</span>,<span class="st">&#39;Hello traffic lost&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-28"><a href="#cb41-28" aria-hidden="true" tabindex="-1"></a> hello_consumer(<span class="st">&#39;final-hello&#39;</span>);world_consumer(<span class="st">&#39;final-world&#39;</span>);<span class="kw">commit</span>;</span>
+<span id="cb41-29"><a href="#cb41-29" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> before_count <span class="kw">from</span> greeting_history;</span>
+<span id="cb41-30"><a href="#cb41-30" aria-hidden="true" tabindex="-1"></a> <span class="cf">begin</span> hello_consumer(<span class="st">&#39;final-hello&#39;</span>);raise_application_error(<span class="op">-</span><span class="dv">20259</span>,<span class="st">&#39;duplicate accepted&#39;</span>); <span class="kw">exception</span> <span class="cf">when</span> others <span class="cf">then</span> <span class="cf">if</span> sqlcode<span class="op">&lt;&gt;-</span><span class="dv">20202</span> <span class="cf">then</span> raise; <span class="cf">end</span> <span class="cf">if</span>; <span class="cf">end</span>;</span>
+<span id="cb41-31"><a href="#cb41-31" aria-hidden="true" tabindex="-1"></a> <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> after_count <span class="kw">from</span> greeting_history;</span>
+<span id="cb41-32"><a href="#cb41-32" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> before_count<span class="op">&lt;&gt;</span>after_count <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20260</span>,<span class="st">&#39;duplicate changed history&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-33"><a href="#cb41-33" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span> e29_bridge.read_message(<span class="st">&#39;final-hello&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="kw">or</span> e29_bridge.read_message(<span class="st">&#39;final-world&#39;</span>)<span class="op">&lt;&gt;</span><span class="st">&#39;Hello World&#39;</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20261</span>,<span class="st">&#39;final readback&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb41-34"><a href="#cb41-34" aria-hidden="true" tabindex="-1"></a> dbms_output.put_line(<span class="st">&#39;E29_EXACTLY_ONCE_PRESERVED_HISTORY_CONFIGURATION_PASS&#39;</span>);</span>
+<span id="cb41-35"><a href="#cb41-35" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb41-36"><a href="#cb41-36" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb41-37"><a href="#cb41-37" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) history_rows <span class="kw">from</span> greeting_history;</span>
+<span id="cb41-38"><a href="#cb41-38" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) successful_request_ids <span class="kw">from</span> e29_requests;</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.29/native.py <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/2x&quot;</span> progress/E.29/tests/qualified-final-preservation.sql <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/final-preservation.log&quot;</span> <span class="at">--role</span> target</span></code></pre></div>
+<p>Require E29_EXACTLY_ONCE_PRESERVED_HISTORY_CONFIGURATION_PASS. Stop
+and diagnose any missing marker or mismatch before claiming the
+migration succeeded.</p>
+<p>The <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_tests.md">test record</a>, <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_requirements_evidence.md">requirement checklist</a>,
+<a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/sprint_E.29_handover.md">handover</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/e29-execution-evidence/progress/E.29/chat/index.md">archive</a> retain actual observations and gaps.
+Native installed metadata and successful SQL consumers do not establish
+the missing browser submission or graphical instruction execution. <a href="screenshots/index.html">Gallery</a> preserves those gaps
+explicitly until real captures exist.</p>
+<p>Continue to the <a href="https://rstyczynski.github.io/APEX_CICD/training/e30/">E.30
+preparation lesson</a> with the receiving main/tag/artifact and both
+independent component releases recorded in the handover. E.30 owns its
+branch/promotion workflow; this lesson does not activate that sprint or
+qualify production readiness.</p>
+</section>
+</section>
+</section>
+<style>
+.manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }
+@media print { .manual-copy { display: none } }
+</style>
+<script>
+function addCopyControl(source, container, label) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'manual-copy';
+  button.textContent = label;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Selected — press Ctrl+C or ⌘C';
+    }
+  });
+  button.addEventListener('blur', () => { button.textContent = label; });
+  container.after(button);
+}
+document.querySelectorAll('pre.bash, pre.sql.editor-input').forEach(pre => {
+  addCopyControl(pre.querySelector('code'), pre.parentElement.matches('div.sourceCode') ?
+    pre.parentElement : pre, pre.matches('.bash') ? 'Copy commands' : 'Copy SQL');
+});
+document.querySelectorAll('.field-input').forEach(field => addCopyControl(field, field, 'Copy'));
+</script>
+<style>
+html[data-mode="cli"] .vscode, html[data-mode="vscode"] .cli { display: none }
+.training-mode { position: sticky; top: 0; z-index: 3; background: #f1f6fa; color: #173e5a; border-bottom: 1px solid #91adc2; padding: .5em 1em; }
+.training-mode select { margin-left: .5em; font: inherit }
+h2,h3 { scroll-margin-top: 4rem }
+div.sourceCode:has(.editor-input)::before { content: 'Editor · SQL' }
+@media print { .training-mode {position:static} }
+</style>
+<dialog id="image-view"><button type="button">Close image</button><img alt></dialog>
+<script>
+const pageUrl = new URL(location.href);
+const modeParam = pageUrl.searchParams.get('mode');
+const initialMode = ['cli','vscode'].includes(modeParam) ? modeParam :
+  (location.pathname.endsWith('E.27.1_user_manual.html') ? 'vscode' : 'cli');
+const toolbar = document.createElement('div');
+toolbar.className = 'training-mode';
+toolbar.innerHTML = '<label>Follow this lesson in <select><option value="cli">CLI</option><option value="vscode">VS Code</option></select></label>';
+document.body.prepend(toolbar);
+const select = toolbar.querySelector('select');
+select.value = initialMode;
+document.documentElement.dataset.mode = initialMode;
+// The toolbar is inserted after native fragment positioning. Re-align the
+// named shared heading after embedded images finish loading.
+if (location.hash) window.addEventListener('load', () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const heading = target?.matches('h2,h3') ? target : target?.querySelector('h2,h3');
+  heading?.scrollIntoView({behavior: 'instant', block: 'start'});
+}, {once: true});
+select.addEventListener('change', () => {
+  const firstHeading = document.querySelector('h2');
+  const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
+  const heading = [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
+  document.documentElement.dataset.mode = select.value;
+  pageUrl.hash = location.hash;
+  pageUrl.searchParams.set('mode', select.value);
+  try { history.replaceState(null, '', pageUrl); } catch { /* Local file readers can restrict history updates. */ }
+  if (heading) heading.scrollIntoView({behavior: 'instant', block: 'start'});
+});
+const viewer = document.getElementById('image-view');
+document.querySelectorAll('figure img').forEach(img => img.addEventListener('click', () => {
+  viewer.querySelector('img').src = img.src;
+  viewer.querySelector('img').alt = img.alt;
+  viewer.showModal();
+}));
+viewer.querySelector('button').onclick = () => viewer.close();
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+</script>
+</body>
+</html>
