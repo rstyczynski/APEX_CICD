@@ -15,3 +15,7 @@ The immediate snapshot `20261208T063711785672Z_01a252ae-5cc7-71b1-922a-af3427f0b
 ## Coverage resumed on the twelfth continuation
 
 The Product Owner explicitly renewed the history archive request after interrupting the prior turn and reporting Chrome available. The supported immediate export succeeded as `20261208T063816491442Z_01a252ae-5cc7-71b1-922a-af3427f0b73f`. Its separate tool activity retains the earlier `rejected by user` denial and preceding access/audit records; its conversation includes the actual interruption/retry instructions. This later authorized snapshot covers the preceding final-refresh gap within its own disclosed cutoff (messages1–115,920 tool records). The earlier denial was not retried during the denied turn or rewritten as success. Buffered/later turns and upstream truncations remain excluded as stated per snapshot.
+
+## Coverage resumed after the thirteenth final-refresh denial
+
+The thirteenth final reader invocation was denied with `rejected by user` before execution, and the turn was then interrupted. The Product Owner's new explicit archive request authorized the successful immediate fourteenth snapshot `20261208T064112264781Z_01a252ae-5cc7-71b1-922a-af3427f0b73f`. This later snapshot preserves that actual denial and the interruption/retry instructions within its stated cutoff. The denied invocation is never labeled an export, and no missing event is reconstructed.
