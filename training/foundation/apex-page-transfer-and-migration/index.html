@@ -107,6 +107,8 @@ p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5e
 <li><a href="#transfer-and-run-the-helloworld-partner-update" id="toc-transfer-and-run-the-helloworld-partner-update">Transfer and run
 the Hello/World partner update</a>
 <ul>
+<li><a href="#reviewed-release-path" id="toc-reviewed-release-path">From
+partner pull request to running app</a></li>
 <li><a href="#prepare-the-exact-application-and-toolchain" id="toc-prepare-the-exact-application-and-toolchain">1. Prepare the
 exact application and toolchain</a></li>
 <li><a href="#select-the-actual-home-page-change" id="toc-select-the-actual-home-page-change">2. Select the actual
@@ -166,6 +168,29 @@ to the retained-app inspection in CLI mode</a>.</p>
 <p><a href="./?mode=vscode#resume-the-prepared-before-and-after-browser-case">Go
 to the retained-app inspection in VS Code mode</a>.</p>
 </div>
+<section id="reviewed-release-path" class="level2">
+<h2>From partner pull request to running app</h2>
+<p>In E.28, the receiving team reviewed a SQL change before merging it
+into its own <code>main</code>. Here you use the same process for the
+Hello/World Home page. Cherry-pick the 2.x page change onto a branch in
+the 1.x repository and open a <strong>receiving pull request</strong>
+into 1.x <code>main</code>. The diff shows the proposed page change, and
+the required <strong>receiving-native</strong> check verifies the
+current merge candidate with SQLcl PROJECT. After the check passes and
+the maintainer reviews the candidate, the merge puts the approved change
+on the receiver’s <code>main</code>. <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/#receiving-pr-introduction">E.28
+introduction to receiving pull requests</a></p>
+<p>A <strong>Git tag</strong> gives a specific commit a release name.
+Here <code>v1.2.0</code> identifies the receiving release commit on 1.x
+<code>main</code> that contains the reviewed Home-page change. A
+<strong>GitHub release</strong> publishes downloadable assets for that
+tag, including the native SQLcl PROJECT package
+<code>e29-1.2.0.zip</code>. You verify that the downloaded package comes
+from the tagged revision, deploy it through SQLcl, then use <strong>Save
+partner greeting</strong> and refresh Greeting history to confirm the
+exact text. That completes the path from the proposed change to the
+running app.</p>
+</section>
 <section id="prepare-the-exact-application-and-toolchain" class="level2">
 <h2>1. Prepare the exact application and toolchain</h2>
 <p>The receiver is <a href="https://github.com/rstyczynski/APEX_CICD_E.29">APEX_CICD_E.29</a>;
@@ -196,17 +221,19 @@ identities. Inspect the component registry for Hello/World 1.1.0 or
 <section id="explain-the-single-invocation-helper" class="level3">
 <h3>Explain the single-invocation helper</h3>
 <p><code>sprint-work/E.29/native.py</code> performs one visible SQLcl
-invocation. It verifies the pinned executable and native metadata, reads
-transient role credentials from the operator-supplied
-<code>E29_TRANSIENT_INPUT</code> outside the checkout, creates a private
-temporary script/home, connects the selected role, runs the displayed
-SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero
-summaries and timeouts refuse acceptance even when SQLcl itself exits
-zero. It removes its temporary files. It does not sequence a release or
-replace SQLcl PROJECT. Positional <code>--sql-argument</code> values go
-to SQLcl&#39;s native script parameters. The prepared host&#39;s transient file
-is not a new-host provisioning guide or production credential store.
-GitHub jobs use declared repository secrets and RUNNER_TEMP instead.</p>
+invocation. It requires compatible
+<code>.dbtools/project.config.json</code> in the selected checkout and
+verifies the pinned executable before reading transient role credentials
+from the operator-supplied <code>E29_TRANSIENT_INPUT</code> outside the
+checkout. It creates a private temporary script/home, connects the
+selected role, runs the displayed SQL and saves redacted stdout/stderr.
+Native error diagnostics, nonzero summaries and timeouts refuse
+acceptance even when SQLcl itself exits zero. It removes its temporary
+files. It does not sequence a release or replace SQLcl PROJECT.
+Positional <code>--sql-argument</code> values go to SQLcl&#39;s native
+script parameters. The prepared host&#39;s transient file is not a new-host
+provisioning guide or production credential store. GitHub jobs use
+declared repository secrets and RUNNER_TEMP instead.</p>
 </section>
 <section id="get-the-progress-checkout" class="level3">
 <h3>Get the progress checkout</h3>
