@@ -6,7 +6,7 @@ def read_history():
  def send(x):p.stdin.write(json.dumps(x)+'\n');p.stdin.flush()
  s=selectors.DefaultSelector();s.register(p.stdout,selectors.EVENT_READ);s.register(p.stderr,selectors.EVENT_READ)
  try:
-  send({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'clientInfo':{'name':'e20-history-reader','version':'1.0'},'capabilities':{'experimentalApi':True}}})
+  send({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'clientInfo':{'name':'e29-history-reader','version':'1.0'},'capabilities':{'experimentalApi':True}}})
   end=time.monotonic()+25;diagnostics=[]
   while time.monotonic()<end:
    for key,_ in s.select(timeout=1):

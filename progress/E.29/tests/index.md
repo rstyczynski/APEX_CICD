@@ -259,3 +259,7 @@
 - [published-assets-verified.json](published-assets-verified.json)
 - [scoped-whitespace-check.json](scoped-whitespace-check.json)
 - [scoped-whitespace-raw.log](scoped-whitespace-raw.log)
+- [pages-http-verified.json](pages-http-verified.json)
+- [qualified-entry-preservation.log](qualified-entry-preservation.log)
+- [qualified-entry-preservation.sql](qualified-entry-preservation.sql)
+- [pages-build.json](pages-build.json)

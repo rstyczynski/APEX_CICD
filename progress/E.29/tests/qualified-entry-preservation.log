@@ -1,0 +1,21 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+   [1mENTRY_ID[m [1mENTRY_TEXT[m    
+___________ _____________ 
+          1 Hello         
+          2 Hola          
+         21 Hello E29     
+
+
+   [1mENTRY_ID[m [1mENTRY_TEXT[m      
+___________ _______________ 
+          1 World           
+          2 Mundo           
+         21 World review    
+
+SEEDED_AND_PRE_EXPANSION_ENTRY_TEXT_PRESERVATION_PASS
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE
