@@ -337,3 +337,8 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 [native-ui-final29-review.json](native-ui-final29-review.json)
 
 [pages-final29-http.json](pages-final29-http.json)
+
+
+[archive-inherited-redaction-correction.json](archive-inherited-redaction-correction.json)
+
+[final-scoped-privacy-check.json](final-scoped-privacy-check.json)

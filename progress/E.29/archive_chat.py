@@ -8,9 +8,16 @@ from urllib.parse import urlsplit,unquote
 private_labels=set(json.loads(os.environ['APEX_ARCHIVE_PRIVATE_LABELS']))
 for history_path in (Path.home()/'.codex/sessions').rglob('*'+os.environ['CODEX_THREAD_ID']+'*.jsonl'):
  for history_line in history_path.open():
-  for match in re.finditer(r"APEX_ARCHIVE_PRIVATE_LABELS='(\[[^']*\])'",history_line):
-   try: private_labels.update(json.loads(match.group(1).replace('\\"','"')))
-   except ValueError: pass
+  try: history_call=json.loads(history_line).get('payload',{})
+  except ValueError: continue
+  if history_call.get('type')!='custom_tool_call' or history_call.get('name')!='exec': continue
+  for command_match in re.finditer(r'(?:"cmd"|cmd)\s*:\s*("(?:\\.|[^"\\])*")',history_call.get('input','')):
+   try: previous_command=json.loads(command_match[1])
+   except ValueError: continue
+   match=re.match(r"APEX_ARCHIVE_PRIVATE_LABELS='(\[[^']*\])'",previous_command)
+   if match:
+    try: private_labels.update(json.loads(match[1]))
+    except ValueError: pass
 PRIVATE_LABELS=tuple(private_labels)
 if not PRIVATE_LABELS or not all(isinstance(x,str) and x for x in PRIVATE_LABELS):
  raise ValueError('APEX_ARCHIVE_PRIVATE_LABELS must be a nonempty JSON array of nonempty strings')

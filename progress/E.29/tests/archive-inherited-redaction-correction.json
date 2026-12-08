@@ -21,6 +21,7 @@
     "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.md",
     "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api.json"
   ],
-  "coverage": "Only explicit redactions added to actual snapshot text/structured source; no messages reconstructed",
-  "limitation": "Does not remove earlier native tool/service output or prior Git objects; no history rewrite performed"
+  "coverage": "Eighteen separate tool/structured files received explicit additional redactions; User/Assistant message text unchanged. Fresh snapshot supersedes this over-redacted source view.",
+  "limitation": "Does not remove earlier native tool/service output or prior Git objects; no history rewrite performed",
+  "diagnostic_correction": "Three raw-pattern candidates were not established private identifiers; original raw-record scan included source-code examples/duplicated state. Carry-forward selection corrected to actual standalone exporter call arguments."
 }
