@@ -33,8 +33,8 @@
   </style>
 </head>
 <body>
-  <header>
 <p><a href="../">Foundation training manuals</a></p>
+  <header>
     <p>Sprint E.30 · PBI-130 · Preparation guide</p>
     <h1>Partner branch and release workflow</h1>
     <p>Rehearse how a change moves from <code>develop</code> through <code>release</code> to a tag on <code>main</code>. Then use that same path to trace a selectively transferred partner change through review, release and deployment.</p>
@@ -75,12 +75,28 @@
       <h2>Start from the v1.0.0 baseline</h2>
       <p>Use a Bash shell with Git 2.28 or later. Run the runnable blocks in order in the same shell and stop if a command fails. Setup creates a fresh temporary repository, configures a synthetic identity, tags S1 on <code>main</code> and starts <code>develop</code> at that baseline.</p>
       <div class="cli"><p>Run the setup in your terminal.</p></div>
-      <div class="vscode"><p>Start with the <a href="../receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises">illustrated beginner VS Code setup</a> to create and open an empty training profile, select Dark Modern, and install an extension from the Marketplace.</p>
+      <div class="vscode">
+        <p>In VS Code, open the Command Palette with <strong>Cmd+Shift+P</strong> on macOS or <strong>Ctrl+Shift+P</strong> on Windows and Linux. Select <strong>Profiles: New Profile...</strong>.</p>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-create-profile-command.png" alt="The Profiles: New Profile command."><figcaption>The Profiles: New Profile command.</figcaption></figure>
+        <p>Name the profile <code>Foundation Transfer Training</code>, set <strong>Copy from</strong> to <strong>None</strong> and click <strong>Create</strong>.</p>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-profile-form.png" alt="The empty training profile and Create button."><figcaption>The empty training profile and Create button.</figcaption></figure>
+        <p>Choose <strong>Profiles: New Window with Profile...</strong> and select <strong>Foundation Transfer Training</strong>.</p>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-window-command.png" alt="The command to open a specific profile in a new window."><figcaption>The command to open a specific profile in a new window.</figcaption></figure>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-select-profile.png" alt="Foundation Transfer Training selected in the profile picker."><figcaption>Foundation Transfer Training selected in the profile picker.</figcaption></figure>
+        <p>Choose <strong>Preferences: Color Theme</strong> and select <strong>Dark Modern</strong>. Keep this window confined to the synthetic exercise.</p>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-theme-command.png" alt="The color theme command."><figcaption>The color theme command.</figcaption></figure>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-dark-theme.png" alt="Dark Modern in the theme picker."><figcaption>Dark Modern in the theme picker.</figcaption></figure>
+        <p>For more detail, see the <a href="../receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises">shared illustrated setup</a>.</p>
         <p>For the receiving PR steps, open <strong>View: Show Extensions</strong> in the Command Palette, and search the Marketplace for <code>@id:github.vscode-pull-request-github</code>. Confirm that <strong>GitHub</strong> publishes <strong>GitHub Pull Requests</strong> and click <strong>Install</strong>.</p>
+        <figure><img src="../../../repo_interchange_e28/screenshots/bug59-setup-extensions-command.png" alt="Show Extensions in the Command Palette."><figcaption>Show Extensions in the Command Palette.</figcaption></figure>
         <figure><img src="../../e30/screenshots/setup-github-install.png" alt="GitHub Pull Requests Marketplace result with the GitHub publisher and Install button"><figcaption>The exact Marketplace result for GitHub Pull Requests.</figcaption></figure>
         <p>Wait for GitHub Pull Requests to finish installing. Confirm that the extension details offer <strong>Disable</strong> and <strong>Uninstall</strong>.</p>
         <figure><img src="../../e30/screenshots/setup-github-installed.png" alt="GitHub Pull Requests extension details showing Disable and Uninstall"><figcaption>The training profile has GitHub Pull Requests installed.</figcaption></figure>
-        <p>The E.30 handover must include a screenshot beside every E.30 VS Code operation.</p><p>Run the setup in VS Code’s integrated terminal. Switch the terminal profile to Bash if needed. Then open the new project with <code>code "$lab/receiver"</code> from that shell, with <code>code</code> on PATH. Use a separate VS Code window for the disposable lab. In Source Control Graph, inspect the S1 commit and check the <code>develop</code> branch indicator. If you use a new terminal, continue in the receiver folder.</p></div>
+        <div data-fr14="terminal-profile"><p>In the training window, choose <strong>Create New Terminal (With Profile)</strong> from the Command Palette and select a Bash profile. Run the setup below in that terminal.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-terminal-command.png" alt="The VS Code terminal command."><figcaption>The VS Code terminal command.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-bash-profile.png" alt="Bash selected in the profile picker."><figcaption>Bash selected in the profile picker.</figcaption></figure>
+</div>
+</div>
       <div class="snippet"><pre><code data-run>set -e
 lab=$(mktemp -d)
 git init -b main "$lab/receiver"
@@ -95,6 +111,19 @@ git commit -m "S1: shared baseline"
 git tag -a v1.0.0 -m "S1: baseline"
 git switch -c develop
 git log -1 --oneline --decorate</code></pre></div>
+      <div class="vscode">
+<div data-fr14="terminal-baseline"><p>Check the terminal output for S1 and the <code>main</code>, <code>develop</code> and <code>v1.0.0</code> refs. Keep this Bash terminal open for both promotions.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-baseline-terminal.png" alt="The integrated Bash terminal shows all three refs at S1."><figcaption>The integrated Bash terminal shows all three refs at S1.</figcaption></figure>
+</div>
+<div data-fr14="open-receiver"><p>Open another window with the training profile as shown above. Choose <strong>File: Open Folder...</strong> from the Command Palette and select the new <code>receiver</code> folder under the temporary directory created by Bash.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-open-folder-command.png" alt="File: Open Folder in the Command Palette."><figcaption>File: Open Folder in the Command Palette.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-open-folder-picker.png" alt="The folder picker at the disposable receiver."><figcaption>The folder picker at the disposable receiver.</figcaption></figure>
+</div>
+<div data-fr14="baseline-graph"><p>Choose <strong>Source Control: Focus on Graph View</strong>. Verify the S1 commit and the checked-out <code>develop</code> branch.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-graph-command.png" alt="Source Control: Focus on Graph View in the palette."><figcaption>Source Control: Focus on Graph View in the palette.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-baseline-graph.png" alt="Source Control Graph shows S1 and develop."><figcaption>Source Control Graph shows S1 and develop.</figcaption></figure>
+</div>
+      </div>
       <p class="checkpoint"><strong>Checkpoint.</strong> <code>main</code>, <code>develop</code>, and the <code>v1.0.0</code> tag identify S1.</p>
     </section>
 
@@ -107,8 +136,27 @@ printf 'Patch development increment\n' &gt;&gt; feature.txt
 git commit -am "Patch development increment"</code></pre></div>
       </div>
       <div class="vscode">
-        <p>With <code>develop</code> checked out, open the status-bar branch selector and choose <strong>Create new branch</strong>. Enter <code>feature/patch</code>. Edit and save <code>feature.txt</code>, then select the file under Changes to inspect the diff. Stage it with <strong>+</strong>, enter <code>Patch development increment</code>, and commit.</p>
-      </div>
+<div data-fr14="patch-branch"><p>With <code>develop</code> checked out, open the Command Palette and choose <strong>Git: Create Branch...</strong>. Enter <code>feature/patch</code> and confirm.</p>
+<figure><img src="../../e30/screenshots/fr14-patch-branch-command.png" alt="The palette offers Git: Create Branch."><figcaption>The palette offers Git: Create Branch.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-patch-branch-name.png" alt="The new feature/patch branch name."><figcaption>The new feature/patch branch name.</figcaption></figure>
+</div>
+<div data-fr14="patch-edit"><p>Open <code>feature.txt</code> with Quick Open using <strong>Cmd+P</strong> on macOS or <strong>Ctrl+P</strong> on Windows and Linux. Append <code>Patch development increment</code> on its own line and save the file.</p>
+<figure><img src="../../e30/screenshots/fr14-patch-open-file.png" alt="Quick Open shows feature.txt."><figcaption>Quick Open shows feature.txt.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-patch-edit-file.png" alt="The editor shows the saved patch line."><figcaption>The editor shows the saved patch line.</figcaption></figure>
+</div>
+<div data-fr14="patch-inspect"><p>Choose <strong>Source Control: Focus on Changes View</strong>. If the file has not appeared, run <strong>Git: Refresh</strong>. Select <code>feature.txt</code> under Changes to inspect the diff.</p>
+<figure><img src="../../e30/screenshots/fr14-patch-source-control.png" alt="The command to focus the Changes view."><figcaption>The command to focus the Changes view.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-refresh.png" alt="Git: Refresh in the Command Palette."><figcaption>Git: Refresh in the Command Palette.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-patch-diff.png" alt="Source Control displays the actual feature.txt diff."><figcaption>Source Control displays the actual feature.txt diff.</figcaption></figure>
+</div>
+<div data-fr14="patch-stage"><p>Use the <strong>+</strong> next to <code>feature.txt</code> to stage the change.</p>
+<figure><img src="../../e30/screenshots/fr14-patch-stage.png" alt="The Stage Changes control next to feature.txt."><figcaption>The Stage Changes control next to feature.txt.</figcaption></figure>
+</div>
+<div data-fr14="patch-commit"><p>Under <strong>Staged Changes</strong>, confirm the file and type <code>Patch development increment</code> into the commit message. Commit with the <strong>Commit</strong> button or <strong>Cmd+Enter</strong> on macOS and <strong>Ctrl+Enter</strong> on Windows or Linux.</p>
+<figure><img src="../../e30/screenshots/fr14-patch-commit.png" alt="Staged Changes and the commit message in Source Control."><figcaption>Staged Changes and the commit message in Source Control.</figcaption></figure>
+</div>
+<p>Return to the original integrated Bash terminal, in the receiver folder, for the promotion block below.</p>
+</div>
       <p>In CLI, use your shell. In VS Code, use the integrated terminal for the explicit merge strategy, annotated tag and identity checks. D/S2 seeds R/S1. The release change at R/S2 records the patch version. Confirm the candidate contains both changes before merging to <code>main</code>.</p>
       <div class="snippet"><pre><code data-run>git switch develop
 git merge --no-ff feature/patch -m "D/S2: integrate patch"
@@ -126,7 +174,14 @@ git tag -a v1.0.1 -m "S2: validated patch"
 git switch develop
 git merge --ff-only main
 git log -8 --graph --oneline --decorate</code></pre></div>
-      <p class="checkpoint"><strong>Checkpoint.</strong> The tagged S2 tree matches R/S2. <code>develop</code> now points to S2. In VS Code, refresh the Source Control Graph and inspect the merge commit and its tag.</p>
+      <div class="vscode">
+<div data-fr14="patch-promotion"><p>Check the original integrated terminal for the successful promotion and the <code>v1.0.1</code> tag. In the receiver editor, run <strong>Git: Refresh</strong> and choose <strong>Source Control: Focus on Graph View</strong> to inspect the promotion commit.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-patch-terminal.png" alt="The integrated Bash terminal shows the actual v1.0.1 promotion."><figcaption>The integrated Bash terminal shows the actual v1.0.1 promotion.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-graph-command.png" alt="The Graph view command."><figcaption>The Graph view command.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-patch-graph.png" alt="The refreshed Source Control Graph shows the promoted commit."><figcaption>The refreshed Source Control Graph shows the promoted commit.</figcaption></figure>
+</div>
+      </div>
+      <p class="checkpoint"><strong>Checkpoint.</strong> The tagged S2 tree matches R/S2. <code>develop</code> now points to S2.</p>
     </section>
 
     <section id="minor">
@@ -138,8 +193,27 @@ printf 'Minor development increment\n' &gt;&gt; feature.txt
 git commit -am "Minor development increment"</code></pre></div>
       </div>
       <div class="vscode">
-        <p>Create <code>feature/minor</code> from the status-bar branch selector. Edit and save <code>feature.txt</code>. Review and stage the diff in Source Control and commit with <code>Minor development increment</code>. Use the integrated terminal for the promotion below. Inspect both annotated tags in Source Control Graph after the merge.</p>
-      </div>
+<div data-fr14="minor-branch"><p>With <code>develop</code> checked out, open the Command Palette and choose <strong>Git: Create Branch...</strong>. Enter <code>feature/minor</code> and confirm.</p>
+<figure><img src="../../e30/screenshots/fr14-minor-branch-command.png" alt="The palette offers Git: Create Branch."><figcaption>The palette offers Git: Create Branch.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-minor-branch-name.png" alt="The new feature/minor branch name."><figcaption>The new feature/minor branch name.</figcaption></figure>
+</div>
+<div data-fr14="minor-edit"><p>Open <code>feature.txt</code> with Quick Open using <strong>Cmd+P</strong> on macOS or <strong>Ctrl+P</strong> on Windows and Linux. Append <code>Minor development increment</code> on its own line and save the file.</p>
+<figure><img src="../../e30/screenshots/fr14-minor-open-file.png" alt="Quick Open shows feature.txt."><figcaption>Quick Open shows feature.txt.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-minor-edit-file.png" alt="The editor shows the saved minor line."><figcaption>The editor shows the saved minor line.</figcaption></figure>
+</div>
+<div data-fr14="minor-inspect"><p>Choose <strong>Source Control: Focus on Changes View</strong>. If the file has not appeared, run <strong>Git: Refresh</strong>. Select <code>feature.txt</code> under Changes to inspect the diff.</p>
+<figure><img src="../../e30/screenshots/fr14-minor-source-control.png" alt="The command to focus the Changes view."><figcaption>The command to focus the Changes view.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-refresh.png" alt="Git: Refresh in the Command Palette."><figcaption>Git: Refresh in the Command Palette.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-minor-diff.png" alt="Source Control displays the actual feature.txt diff."><figcaption>Source Control displays the actual feature.txt diff.</figcaption></figure>
+</div>
+<div data-fr14="minor-stage"><p>Use the <strong>+</strong> next to <code>feature.txt</code> to stage the change.</p>
+<figure><img src="../../e30/screenshots/fr14-minor-stage.png" alt="The Stage Changes control next to feature.txt."><figcaption>The Stage Changes control next to feature.txt.</figcaption></figure>
+</div>
+<div data-fr14="minor-commit"><p>Under <strong>Staged Changes</strong>, confirm the file and type <code>Minor development increment</code> into the commit message. Commit with the <strong>Commit</strong> button or <strong>Cmd+Enter</strong> on macOS and <strong>Ctrl+Enter</strong> on Windows or Linux.</p>
+<figure><img src="../../e30/screenshots/fr14-minor-commit.png" alt="Staged Changes and the commit message in Source Control."><figcaption>Staged Changes and the commit message in Source Control.</figcaption></figure>
+</div>
+<p>Return to the original integrated Bash terminal, in the receiver folder, for the promotion block below.</p>
+</div>
       <div class="snippet"><pre><code data-run>git switch develop
 git merge --no-ff feature/minor -m "D/S4: integrate minor change"
 git switch release
@@ -159,12 +233,20 @@ git merge --ff-only main
 git merge-base --is-ancestor v1.0.1 v1.1.0
 test "$(git rev-parse 'v1.1.0^{commit}')" = "$(git rev-parse develop)"
 git log --graph --oneline --decorate --all</code></pre></div>
+      <div class="vscode">
+<div data-fr14="minor-promotion"><p>Check the original integrated terminal for the successful promotion and the <code>v1.1.0</code> tag. In the receiver editor, run <strong>Git: Refresh</strong> and choose <strong>Source Control: Focus on Graph View</strong> to inspect the promotion commit.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-minor-terminal.png" alt="The integrated Bash terminal shows the actual v1.1.0 promotion."><figcaption>The integrated Bash terminal shows the actual v1.1.0 promotion.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-graph-command.png" alt="The Graph view command."><figcaption>The Graph view command.</figcaption></figure>
+<figure><img src="../../e30/screenshots/fr14-e30-minor-graph.png" alt="The refreshed Source Control Graph shows the promoted commit."><figcaption>The refreshed Source Control Graph shows the promoted commit.</figcaption></figure>
+</div>
+      </div>
       <p class="checkpoint"><strong>Checkpoint.</strong> S3 has the R/S4 tree, includes the patch history and is tagged <code>v1.1.0</code>. Subsequent features start from the synchronized <code>develop</code>.</p>
       <p>If a fast-forward fails, inspect the divergence with <code>git log --left-right --oneline develop...main</code>. In a shared repo, integrate the released state through a reviewed synchronization PR and recheck the ancestry. If a candidate differs from the proposed tag tree, validate the new candidate before tagging. Keep published tag names immutable.</p>
     </section>
 
     <section id="partner">
       <h2>Link both partner transfers</h2>
+      <p class="vscode">The hosted partner transfer and pull-request screens are pending E.30 execution. The illustrated local rehearsal above establishes the Git checkpoints.</p>
       <p>During E.30, practice on the two designated Foundation repositories. Review each source change in a PR from its source feature branch into source <code>develop</code>. Record the source PR URL and the exact reachable source commit IDs in dependency order. In the receiver, fetch the branch that contains those commits with tag following disabled, create a receiving feature branch from receiver <code>develop</code>, and cherry-pick only the selected commits. Preserve independently reviewed commits in the source history when the exercise requires an ordered transfer.</p>
       <ol>
         <li><strong>1.x → 2.x.</strong> Carry one selected fix. Record the original commit and its receiving commit.</li>
@@ -182,11 +264,17 @@ git log --graph --oneline --decorate --all</code></pre></div>
 
     <section id="deployment">
       <h2>Trace and validate the deployed revision</h2>
+      <p class="vscode">The actual hosted tagged release, check results, artifact and deployment screens are pending E.30 execution.</p>
       <p>During E.30, record the release PR, checked candidate commit and tree, final tag and its peeled <code>main</code> commit. Match the actual SQLcl release and qualified build to the tagged Git state’s <code>.sqlcl.version</code> before native SQLcl PROJECT processing. Record the qualified artifact checksum, deployment run and observed application result. Use the same tagged revision when checking the release tree, packaging, and confirming which application state was deployed.</p>
       <div class="cli"><p>Use <code>git rev-parse '&lt;tag&gt;^{commit}'</code> with the actual tag, inspect its tree and review the receiving and deployment runs in GitHub CLI. Open the deployed app in the browser to record the visible change and persisted greeting.</p></div>
       <div class="vscode"><p>Select the tagged commit in Source Control Graph or inspect the tag in the integrated terminal. Open the receiving PR and the deployment workflow in GitHub. Open the deployed app in the browser and record the same visible change and persisted greeting.</p></div>
       <p class="checkpoint"><strong>Checkpoint.</strong> A reviewer can follow both source-to-receiver PR chains, the deployed tag and artifact, and the observed application behavior. Collect the E.28 PR and E.29 application and migration regression evidence during execution. Rehearse the VS Code flow in an isolated window before retaining any screenshots.</p>
       <p><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/BACKLOG.md#pbi-130-demonstrate-the-partner-repository-branch-and-release-workflow">PBI-130 acceptance criteria</a> · <a href="../selective-sql-transfers/">E.27 and E.27.1 Foundation transfer guide</a></p>
+    </section>
+    <section class="vscode" id="cleanup"><h2>Close the local exercise</h2>
+<div data-fr14="clean-up"><p>At the end of the local rehearsal choose <strong>Workspaces: Close Workspace</strong> in the disposable receiver window. Keep any result you need before deleting the temporary exercise folder in your file manager.</p>
+<figure><img src="../../e30/screenshots/fr14-e30-close-workspace.png" alt="Workspaces: Close Workspace in the receiver window."><figcaption>Workspaces: Close Workspace in the receiver window.</figcaption></figure>
+</div>
     </section>
   </main>
   <script>
