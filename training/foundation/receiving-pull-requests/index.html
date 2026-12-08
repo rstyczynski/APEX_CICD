@@ -182,20 +182,25 @@ separate training profile and installs Git Graph. The existing Oracle
 container is needed only for local qualification. GitHub Actions starts
 its own Oracle service. No APEX deployment or SQLcl PROJECT release
 occurs here.</p>
-<p>Open Bash and create a fresh temporary training directory for this
-run. Keep this Bash session open through cleanup. Both CLI exercises
-clone into this directory. In VS Code mode, use the printed path as the
-parent folder in both clone dialogs.</p>
-<div class="sourceCode" id="e28-training-code-1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-training-code-1-1"><a href="#e28-training-code-1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_TRAINING</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e28-training.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="e28-training-code-1-2"><a href="#e28-training-code-1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Training folder: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span></span></code></pre></div>
-<p>Each cherry-pick creates a commit and needs a committer identity. Set
-a synthetic identity inside each disposable E.28 receiver after cloning
-and before the first pick. Use an external Bash terminal in either mode
-and change to the receiver directory you opened. These local Git
-settings apply only to that clone.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT</span></code></pre></div>
+<p>Open Bash and keep the same session through cleanup. Each receiver
+uses a local training identity for its cherry-picks.</p>
+<div class="cli">
+<p>Create the temporary directory, clone the 2.x receiver, and enter it
+before setting its local Git identity. Paste this entire block.</p>
+<div class="sourceCode" id="e28-order-0-cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-0-cb1-1"><a href="#e28-order-0-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_TRAINING</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e28-training.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb1-2"><a href="#e28-order-0-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb1-3"><a href="#e28-order-0-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb1-4"><a href="#e28-order-0-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb1-5"><a href="#e28-order-0-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb1-6"><a href="#e28-order-0-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT</span></code></pre></div>
+</div>
+<div class="vscode">
+<p>Create the temporary directory in Bash. In each clone dialog, use the
+printed path as the parent folder. The walkthrough provides a Bash block
+after each clone to enter it and set its local Git identity.</p>
+<div class="sourceCode" id="e28-order-0-cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-0-cb2-1"><a href="#e28-order-0-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_TRAINING</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e28-training.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-0-cb2-2"><a href="#e28-order-0-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Training folder: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span></span></code></pre></div>
+</div>
 <p>Each transfer is a standalone exercise. Clone the receiver at the
 start of its workflow, fetch the sender’s <code>main</code> directly
 from GitHub as <code>partner</code>, and delete the disposable receiver
@@ -304,13 +309,12 @@ GitHub. Begin with a fresh 2.x exercise clone and use
 <code>training/e28/trim-base</code> as the receiving branch
 baseline.</p>
 <section id="clone-the-2.x-receiver" class="level3 cli">
-<h3>Clone the 2.x receiver</h3>
-<p>In the Bash session from setup, create the forward exercise clone and
-inspect the recorded receiver base.</p>
-<div class="sourceCode" id="e28-training-code-6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-training-code-6-1"><a href="#e28-training-code-6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="e28-training-code-6-2"><a href="#e28-training-code-6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="e28-training-code-6-3"><a href="#e28-training-code-6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/trim-base</span>
-<span id="e28-training-code-6-4"><a href="#e28-training-code-6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
+<h3>Inspect the 2.x receiver baseline</h3>
+<p>Continue in the 2.x receiver cloned in <a href="#prerequisites">Prerequisites</a>. Fetch and inspect its recorded
+baseline.</p>
+<div class="sourceCode" id="e28-order-1-cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-1-cb3-1"><a href="#e28-order-1-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-1-cb3-2"><a href="#e28-order-1-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/trim-base <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-1-cb3-3"><a href="#e28-order-1-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
 </section>
 <section id="clone-the-2.x-receiver-in-vs-code" class="level3 vscode">
 <h3>Clone the 2.x receiver in VS Code</h3>
@@ -365,6 +369,12 @@ APEX_CICD_E.28_Foundation_2x clone.</figcaption>
 APEX_CICD_E.28_Foundation_2x clone.</figcaption>
 </figure>
 </div>
+<p>In the same Bash session you used in Prerequisites, enter the new
+clone and set its local Git identity.</p>
+<div class="sourceCode" id="e28-order-forward-cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-forward-cb4-1"><a href="#e28-order-forward-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-forward-cb4-2"><a href="#e28-order-forward-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-forward-cb4-3"><a href="#e28-order-forward-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-forward-cb4-4"><a href="#e28-order-forward-cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT</span></code></pre></div>
 <div id="vscode-forward-open-graph" class="vscode-operation">
 <p><strong>Find the baseline.</strong> In the Command Palette choose
 <strong>Git Graph: View Git Graph</strong>. Locate the row labeled
@@ -656,12 +666,15 @@ stays on GitHub. Begin with a fresh 1.x exercise clone and use
 baseline.</p>
 <section id="clone-the-1.x-receiver" class="level3 cli">
 <h3>Clone the 1.x receiver</h3>
-<p>In the Bash session from setup, create the reverse exercise clone and
-inspect the recorded receiver base.</p>
-<div class="sourceCode" id="e28-training-code-7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-training-code-7-1"><a href="#e28-training-code-7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="e28-training-code-7-2"><a href="#e28-training-code-7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">/APEX_CICD_E.28&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="e28-training-code-7-3"><a href="#e28-training-code-7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/limit-base</span>
-<span id="e28-training-code-7-4"><a href="#e28-training-code-7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/limit-base</span></code></pre></div>
+<p>In the Bash session from setup, clone and enter the 1.x receiver, set
+its local Git identity, and inspect its recorded baseline.</p>
+<div class="sourceCode" id="e28-order-2-cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-2-cb11-1"><a href="#e28-order-2-cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-2"><a href="#e28-order-2-cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">/APEX_CICD_E.28&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-3"><a href="#e28-order-2-cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-4"><a href="#e28-order-2-cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-5"><a href="#e28-order-2-cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-6"><a href="#e28-order-2-cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/limit-base <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-2-cb11-7"><a href="#e28-order-2-cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/limit-base</span></code></pre></div>
 </section>
 <section id="clone-the-1.x-receiver-in-vs-code" class="level3 vscode">
 <h3>Clone the 1.x receiver in VS Code</h3>
@@ -716,6 +729,12 @@ APEX_CICD_E.28 clone.</figcaption>
 clone.</figcaption>
 </figure>
 </div>
+<p>In the same Bash session you used in Prerequisites, enter the new
+clone and set its local Git identity.</p>
+<div class="sourceCode" id="e28-order-reverse-cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="e28-order-reverse-cb12-1"><a href="#e28-order-reverse-cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run the training directory setup first<span class="va">}</span><span class="st">/APEX_CICD_E.28&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-reverse-cb12-2"><a href="#e28-order-reverse-cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-reverse-cb12-3"><a href="#e28-order-reverse-cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="e28-order-reverse-cb12-4"><a href="#e28-order-reverse-cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> var GIT_COMMITTER_IDENT</span></code></pre></div>
 <div id="vscode-reverse-open-graph" class="vscode-operation">
 <p><strong>Find the baseline.</strong> In the Command Palette choose
 <strong>Git Graph: View Git Graph</strong>. Locate the row labeled
