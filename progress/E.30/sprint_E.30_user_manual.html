@@ -187,6 +187,9 @@ lesson · E.29 APEX page transfer and migration (VS Code)</a></p>
 <section id="understand-the-git-and-github-features-in-this-lesson"
 class="level2">
 <h2>Understand the Git and GitHub features in this lesson</h2>
+<div id="model" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>A branch names a Git commit. A feature branch gives a selected change
 its own history while <code>develop</code> collects tested changes.
 <code>release</code> holds the candidate being qualified for delivery.
@@ -294,6 +297,9 @@ different working directories.</p>
 <section id="acquire-the-actual-repositories-and-inspect-the-baseline"
 class="level2">
 <h2>Acquire the actual repositories and inspect the baseline</h2>
+<div id="baseline" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <section id="explain-acquisition-before-running-it" class="level3">
 <h3>Explain acquisition before running it</h3>
 <p><code>git clone</code> copies the real hosted repository and history
@@ -423,10 +429,24 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="inspect-partner-
 <span id="inspect-partner-tags-4"><a href="#inspect-partner-tags-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">--list</span> v1.0.0 partner/v1.0.0</span></code></pre></div>
 <p>The last command lists both local names. Git can also follow other
 tags on fetched history under their original names.</p>
+<div class="vscode">
+<p>Run the commands in the integrated terminal. The tag listing shows
+the remote name before fetch and both distinct local names after
+fetch.</p>
+<figure>
+<img src="screenshots/vscode-partner-tags.png"
+alt="The VS Code terminal shows the partner refspec and the two distinct local tags." />
+<figcaption aria-hidden="true">The VS Code terminal shows the partner
+refspec and the two distinct local tags.</figcaption>
+</figure>
+</div>
 </section>
 <section id="follow-both-linked-transfers-and-their-selected-order"
 class="level2">
 <h2>Follow both linked transfers and their selected order</h2>
+<div id="partner" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <section id="explain-fetching-and-attribution" class="level3">
 <h3>Explain fetching and attribution</h3>
 <p>Complete <a href="#map-partner-tags">Map partner tags to avoid name
@@ -506,6 +526,9 @@ source-repository success cannot stand in for the receiving check.</p>
 <section id="promote-a-patch-through-release-to-tagged-main"
 class="level2">
 <h2>Promote a patch through release to tagged main</h2>
+<div id="patch" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>The primary path uses separately checked PRs: feature
 <strong>1</strong>, <code>develop</code> to <code>release</code>
 <strong>2</strong>, original <code>release</code> to <code>main</code>
@@ -566,6 +589,9 @@ enabled.</p>
 <section id="observe-the-actual-application-and-saved-greeting"
 class="level2">
 <h2>Observe the actual application and saved greeting</h2>
+<div id="deployment" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>The prepared E.30 application is <a
 href="http://127.0.0.1:8080/ords/f?p=830001:1">830001, E30-PATCH</a>. It
 is reachable only on the prepared local host. Sign in with the retained
@@ -669,6 +695,9 @@ released patch before new native development.</figcaption>
 </section>
 <section id="validate-the-native-minor-candidate" class="level2">
 <h2>Validate the native minor candidate</h2>
+<div id="minor" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>The next actual branch <strong>feature-native-name-limit</strong>
 starts after PR8. SQLcl exports <code>GREETING_LIMIT</code> and the
 dependent <code>FORMAT_MESSAGE</code>, stages against current
@@ -830,6 +859,9 @@ nor waives a native check.</p>
 </section>
 <section id="cleanup-and-the-retained-handover" class="level2">
 <h2>Cleanup and the retained handover</h2>
+<div id="cleanup" class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>Close browser report tabs without another form submission. In VS
 Code, close the integrated terminal with its trash control, then open
 the Command Palette and choose <strong>Workspaces: Close

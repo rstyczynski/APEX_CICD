@@ -89,7 +89,7 @@ In the graphical workflow, Git Graph's **Record Origin** checkbox provides the `
 
 ![Git Graph is installed in the training profile.](../E.28/screenshots/bug59-setup-extension-installed.png)
 
-Use Git with authenticated HTTPS read access to both private E.27 Foundation repositories. Use a file manager to create one empty training directory. No Oracle service or APEX_CICD checkout is needed for the Git exercises. [Shared illustrated setup](../E.28/sprint_E.28_user_manual.html?mode=vscode#prepare-vs-code-for-the-exercises) · [Published setup](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/?mode=vscode#prepare-vs-code-for-the-exercises).
+Use Git with authenticated HTTPS read access to both private E.27 Foundation repositories. Use a file manager to create one empty training directory. No Oracle service or APEX_CICD checkout is needed for the Git exercises. [Shared illustrated setup](../E.28/sprint_E.28_user_manual.html?mode=vscode#prepare-vs-code-for-the-exercises) · [Published setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises).
 
 **Checkpoint:** You have authenticated read access to both repositories and an empty local training directory.
 
