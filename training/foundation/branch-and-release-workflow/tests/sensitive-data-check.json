@@ -1,7 +1,7 @@
 {
-  "captured_utc": "2026-12-08T12:35:14.059943+00:00",
-  "method": "Compare all current private role password values and retained LAB_USER value against E.30 deliverable bytes and unpacked presentation; no values emitted",
-  "files_checked": 294,
+  "captured_utc": "2026-12-08T13:30:47.656715+00:00",
+  "method": "Compare all current private role password values and retained LAB_USER value against explicitly staged E.30 deliverable bytes and unpacked presentation; no values emitted",
+  "files_checked": 290,
   "credential_matches": [],
   "pass": true
 }

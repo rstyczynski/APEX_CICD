@@ -1,0 +1,12 @@
+{
+  "captured_utc": "2026-12-08T13:31:09.124645+00:00",
+  "method": "Native Chrome actual local gallery navigation and rendered final image inspected at display size",
+  "captures": 53,
+  "path": [
+    "capture-52",
+    "Previous -> capture-51",
+    "Next -> capture-52",
+    "Full resolution -> powerpoint-master-layout-test-slide7.png (2934x1800)"
+  ],
+  "pass": true
+}

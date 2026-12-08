@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-12-08T13:33:36.689560+00:00",
+  "repository": "rstyczynski/APEX_CICD",
+  "completion_commit": "1c22252d6e6c2fafba29602140deb0c6030e6eb2",
+  "published_merge_commit": "4d71d92b7a38b5878895069d37e5071674d87907",
+  "verified_origin_main": "4d71d92b7a38b5878895069d37e5071674d87907",
+  "merge_policy": "Both local and origin histories retained; verified E.29/E.30 lifecycle and current E.30 criteria preserved; remote training introduction/files retained. No force push.",
+  "clean_checkout_verification": {
+    "local_links": 4739,
+    "complete_sql_sources": 29,
+    "gallery_images": 53,
+    "pass": true,
+    "native_helper_unit_methods": 4
+  },
+  "working_tree_policy": "Publication uses an isolated clean worktree; unrelated original checkout changes preserved and excluded. Original local main remains at the scoped completion ancestor rather than resetting the dirty checkout.",
+  "pass": true
+}

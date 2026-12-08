@@ -1,0 +1,36 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+____________ __________ ______________ 
+Hello        2.0.0                   0 
+World        2.0.0                   0 
+
+
+[1mCOMPONENT[m        [1mINSTALLED[m [1mVERSION[m    
+_____________ ____________ __________ 
+Foundation               1 2.0.0      
+Hello                    1 2.0.0      
+World                    1 2.0.0      
+
+
+[1mCOMPONENT[m    [1mVERSION[m    
+____________ __________ 
+Hello        2.0.0      
+World        2.0.0      
+
+E30_RETAINED_HISTORY_CONFIGURATION_READONLY_PASS
+
+
+PL/SQL procedure successfully completed.
+
+
+   [1mHISTORY_ROWS[m 
+_______________ 
+            369 
+
+
+   [1mSUCCESSFUL_REQUEST_IDS[m 
+_________________________ 
+                      368 
+
+E29_NATIVE_COMPLETE
