@@ -384,7 +384,8 @@ class="level2">
 <section id="explain-fetching-and-attribution" class="level3">
 <h3>Explain fetching and attribution</h3>
 <p>Both repositories publish <code>v1.0.0</code>, and the two tags point
-to different commits. Fetch the partner's branches and explicitly map
+to different commits. Git stores tags from all remotes in the same local
+<code>refs/tags/</code> namespace. Fetch the partner's branches and explicitly map
 its release tag to the local name <code>partner/v1.0.0</code>. The two
 published tag names stay the same.</p>
 <p>The primary repository's
@@ -421,20 +422,21 @@ URL with <code>git remote -v</code> and start with the tag listing. In
 the fetch, the first refspec maps partner branches under
 <code>refs/remotes/partner/</code>. The second maps the partner’s
 published <code>v1.0.0</code> to the local tag
-<code>partner/v1.0.0</code>. The <code>-n</code> option disables
-automatic tag following so Git imports the partner release tag only at
-the destination you name.</p>
+<code>partner/v1.0.0</code>. Start from the primary clone where the baseline
+step fetched <code>v1.0.0</code> from <code>origin</code>. Git keeps that
+local tag. Automatic tag following can also bring in other tags on fetched
+history.</p>
 <div class="sourceCode" id="inspect-partner-tags"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="inspect-partner-tags-1"><a href="#inspect-partner-tags-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x.git</span>
 <span id="inspect-partner-tags-2"><a href="#inspect-partner-tags-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> ls-remote <span class="at">--tags</span> <span class="at">--refs</span> partner</span>
-<span id="inspect-partner-tags-3"><a href="#inspect-partner-tags-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">-n</span> partner <span class="st">&#39;+refs/heads/*:refs/remotes/partner/*&#39;</span>   <span class="st">&#39;refs/tags/v1.0.0:refs/tags/partner/v1.0.0&#39;</span></span>
+<span id="inspect-partner-tags-3"><a href="#inspect-partner-tags-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner <span class="st">&#39;+refs/heads/*:refs/remotes/partner/*&#39;</span> <span class="st">&#39;refs/tags/v1.0.0:refs/tags/partner/v1.0.0&#39;</span></span>
 <span id="inspect-partner-tags-4"><a href="#inspect-partner-tags-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">--list</span> v1.0.0 partner/v1.0.0</span></code></pre></div>
 <p>The local list shows <code>v1.0.0</code> from the primary clone and
 <code>partner/v1.0.0</code> from the explicit fetch. Run the next block
 to fetch the training base from <code>origin</code> and inspect the
 receiving history.</p>
 <div class="sourceCode" id="cb3"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">-n</span> origin tag training/e30/receive-name-limit-base</span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e30/receive-name-limit-base</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span><span class="st">&#39;%h %s%n%b&#39;</span> training/e30/receive-name-limit-base..origin/receive-name-limit <span class="at">--</span> sql</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> ls-tree <span class="at">-r</span> <span class="at">--name-only</span> origin/develop <span class="at">--</span> sql</span></code></pre></div>
 <div class="vscode">
