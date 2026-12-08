@@ -76,10 +76,12 @@ The sprint PR has already merged. This local replay starts at the historical rec
 
 ```bash
 git -C "$E29_WORK/1x" remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
-git -C "$E29_WORK/1x" fetch partner main
-git -C "$E29_WORK/1x" switch -c rehearse-page 263e004
-git -C "$E29_WORK/1x" cherry-pick -x 87fca0f
-git -C "$E29_WORK/1x" diff 263e004 HEAD -- src
+git -C "$E29_WORK/1x" fetch --no-tags origin tag training/e29/page-base
+git -C "$E29_WORK/1x" fetch --no-tags partner main
+git -C "$E29_WORK/1x" fetch --no-tags partner tag training/e29/page
+git -C "$E29_WORK/1x" switch -c rehearse-page training/e29/page-base
+git -C "$E29_WORK/1x" cherry-pick -x training/e29/page
+git -C "$E29_WORK/1x" diff training/e29/page-base HEAD -- src
 git -C "$E29_WORK/1x" log -1 --format=full
 ```
 

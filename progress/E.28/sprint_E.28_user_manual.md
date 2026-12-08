@@ -24,7 +24,8 @@ mkdir -p "$E28_ROOT/.local-apex/E.28/lesson"
 git clone https://github.com/rstyczynski/APEX_CICD_E.28.git "$E28_ROOT/.local-apex/E.28/lesson/1x"
 git clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git "$E28_ROOT/.local-apex/E.28/lesson/2x"
 cd "$E28_ROOT/.local-apex/E.28/lesson/2x"
-git show --stat 82b4c07
+git fetch --no-tags origin tag training/e28/trim-base
+git show --stat training/e28/trim-base
 ```
 
 :::
@@ -61,11 +62,12 @@ In the receiving 2.x clone, add the named partner remote, fetch its main, start 
 
 ```bash
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git
-git fetch partner main
-git switch -c receive/trim-name 82b4c07
-git cherry-pick -x 1c12d620f2263e3962493669cd31bd6c1ff5e966
-git diff 82b4c07 HEAD -- sql
-git log --format=full 82b4c07..HEAD
+git fetch --no-tags partner main
+git fetch --no-tags partner tag training/e28/trim
+git switch -c receive/trim-name training/e28/trim-base
+git cherry-pick -x training/e28/trim
+git diff training/e28/trim-base HEAD -- sql
+git log --format=full training/e28/trim-base..HEAD
 ```
 
 To inspect the already-open sprint PR without creating a duplicate:
@@ -175,11 +177,12 @@ Run in the 1.x exercise clone from section 1. This starts at the pre-transfer re
 ```bash
 cd "$E28_ROOT/.local-apex/E.28/lesson/1x"
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git
-git fetch partner main
-git switch -c receive/name-limit 42cf951
-git cherry-pick -x 764d39bc413dd901f955ef066b2868b3822c132b 3c5a59155577d977d88b34c79af979eb3bef5ae9 ad8c8f85eb05813613a82d453bae71dc3816e1bb
-git log --reverse --format=full 42cf951..HEAD
-git diff 42cf951 HEAD -- sql
+git fetch --no-tags partner main
+git fetch --no-tags partner tag training/e28/limit tag training/e28/formatter tag training/e28/install
+git switch -c receive/name-limit training/e28/limit-base
+git cherry-pick -x training/e28/limit training/e28/formatter training/e28/install
+git log --reverse --format=full training/e28/limit-base..HEAD
+git diff training/e28/limit-base HEAD -- sql
 gh pr view 1 --repo rstyczynski/APEX_CICD_E.28
 gh pr diff 1 --repo rstyczynski/APEX_CICD_E.28
 gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28

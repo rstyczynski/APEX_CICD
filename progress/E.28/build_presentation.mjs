@@ -43,8 +43,8 @@ text(s,head+' heading',head,x,224,340,65,28,{bold:true});text(s,head+' responsib
 text(s,'Scope limit','E.29 owns the APEX deployment. SQLcl PROJECT processing is outside this SQL fixture exercise.',70,540,1140,100,23);
 notes(s,['GitHub Actions remains visible as the native workflow. Python helpers assert evidence and do not schedule or merge a hidden pipeline.']);
 divider('The forward receiving PR','One whitespace correction from 1.x to 2.x');
-s=page('Start the receiving branch at its main baseline','Fetch partner main and select the original whitespace correction');
-text(s,'Native selection commands','git switch -c receive/trim-name 82b4c07\ngit fetch partner main\ngit cherry-pick -x 1c12d62\ngit diff 82b4c07 HEAD -- sql',70,220,1140,240,23,{typeface:'Courier'});
+s=page('Start the receiving branch at its main baseline','Fetch the training tags and select the original whitespace correction');
+text(s,'Native selection commands',"git fetch --no-tags origin tag training/e28/trim-base\ngit fetch --no-tags partner tag training/e28/trim\ngit switch -c receive/trim-name training/e28/trim-base\ngit cherry-pick -x training/e28/trim\ngit diff training/e28/trim-base HEAD -- sql",70,220,1140,240,23,{typeface:'Courier'});
 text(s,'Acquire source','The manual supplies both clone URLs and the partner remote. The source trailer records the full original SHA.',70,518,1130,110,22);
 notes(s,['Use the complete acquisition commands in the manual. This receiving branch has already been created and pushed. Inspect it without duplicating the PR.'],['progress/E.28/sprint_E.28_user_manual.md#2-receive-the-single-whitespace-fix']);
 s=page('The actual PR changes one return expression','PR #1 targets 2.x main with one attributed receiving commit');

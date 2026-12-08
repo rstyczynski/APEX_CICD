@@ -149,12 +149,14 @@ replaying the lesson.</p>
 <p>Run in the project checkout. These commands create disposable clones
 for this exercise, then inspect the recorded receiver base. Choose a new
 empty directory for a fresh repeat.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_ROOT</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/1x&quot;</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/2x&quot;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/2x&quot;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> 82b4c07</span></code></pre></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/trim-base</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
 </section>
 <section id="open-the-isolated-training-folder" class="level3 vscode">
 <h3>Open the isolated training folder</h3>
@@ -190,12 +192,14 @@ only by the explicit fixture installer in a fresh test schema.</p>
 main, start the receiving branch at its baseline and cherry-pick only
 the whitespace correction. The <code>-x</code> option records the source
 commit in the receiving commit message.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/trim-name 82b4c07</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> 1c12d620f2263e3962493669cd31bd6c1ff5e966</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff 82b4c07 HEAD <span class="at">--</span> sql</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--format</span><span class="op">=</span>full 82b4c07..HEAD</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/trim</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/trim-name training/e28/trim-base</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/trim</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/trim-base HEAD <span class="at">--</span> sql</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--format</span><span class="op">=</span>full training/e28/trim-base..HEAD</span></code></pre></div>
 <p>To inspect the already-open sprint PR without creating a
 duplicate:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28_Foundation_2x</span>
@@ -357,16 +361,18 @@ follows.</p>
 pre-transfer receiver main, fetches partner main and selects exactly the
 three mapped commits with source trailers. For historical replay the
 fixed base avoids applying changes a second time to current main.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/1x&quot;</span></span>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/1x&quot;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/name-limit 42cf951</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> 764d39bc413dd901f955ef066b2868b3822c132b 3c5a59155577d977d88b34c79af979eb3bef5ae9 ad8c8f85eb05813613a82d453bae71dc3816e1bb</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>full 42cf951..HEAD</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff 42cf951 HEAD <span class="at">--</span> sql</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span></code></pre></div>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/limit tag training/e28/formatter tag training/e28/install</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/name-limit training/e28/limit-base</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>full training/e28/limit-base..HEAD</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/limit-base HEAD <span class="at">--</span> sql</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks 1 <span class="at">--repo</span> rstyczynski/APEX_CICD_E.28</span></code></pre></div>
 </section>
 <section id="select-the-dependent-commits-in-git-graph" class="level3 vscode">
 <h3>Select the dependent commits in Git Graph</h3>
