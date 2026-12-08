@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.29/native.py", line 40, in <module>
+    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);p.add_argument('sql',type=Path);p.add_argument('log',type=Path);p.add_argument('--role',default='author');p.add_argument('--sql-argument',action='append',default=[]);a=p.parse_args();invoke(a.directory.resolve(),a.sql.read_text(),a.log.resolve(),a.role,a.sql_argument)
+                                                                                                                                                                                                                                                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/sprint-work/E.29/native.py", line 37, in invoke
+    if r.returncode or 'E29_NATIVE_COMPLETE' not in out:raise RuntimeError('SQLcl refusal; inspect '+str(log))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SQLcl refusal; inspect /Users/rstyczynski/projects/APEX_CICD/progress/E.29/tests/world-interrupt.log
+Child exit: 1

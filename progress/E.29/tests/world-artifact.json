@@ -1,0 +1,8 @@
+{
+  "tag": "v2.0.0",
+  "source": "f9692bf561ee2c9865efe8b939861a1beeb71741",
+  "archive": "e29-world-2.0.0.zip",
+  "sha256": "0082477e8369cda7c3ff779d2c6e3c7f5aeb0fc8b562c1cf8edee989fc166a9d",
+  "native_dist_files": 48,
+  "all_inventory_and_bytes_match_tag": true
+}

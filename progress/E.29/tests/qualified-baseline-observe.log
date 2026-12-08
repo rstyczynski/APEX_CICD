@@ -1,0 +1,24 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m     [1mVERSION[m    
+_____________ __________ 
+Foundation    1.1.0      
+Hello         1.1.0      
+World         1.1.0      
+
+
+   [1mAPPLICATION_ID[m [1mOWNER[m            
+_________________ ________________ 
+           829003 E29_QUALIFIED    
+
+QUALIFIED_LEGACY_1_1_ARBITRARY_TEXT_PASS
+
+
+PL/SQL procedure successfully completed.
+
+FOUNDATION_2_SCHEMA_ABSENT_AT_BASELINE
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

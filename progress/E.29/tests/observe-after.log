@@ -1,0 +1,17 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+   [1mAPPLICATION_ID[m    [1mPAGE_ID[m [1mBUTTON_NAME[m        [1mLABEL[m                    
+_________________ __________ __________________ ________________________ 
+           829002          1 CREATE_GREETING    Save partner greeting    
+
+
+   [1mPAGE_ID[m [1mPAGE_TITLE[m                      
+__________ _______________________________ 
+         1 Hello/World - partner update    
+
+E29_INSTALLED_AFTER_STATE_PASS_NO_BROWSER_CLAIM
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

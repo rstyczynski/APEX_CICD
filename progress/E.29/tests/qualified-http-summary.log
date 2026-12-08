@@ -1,0 +1,5 @@
+UTC 2026-12-07T23:52:26.168780+00:00
+Application 829003 HTTP GET with ephemeral cookie jar
+Status 200; actual Log In page returned
+No authentication, rendered browser, submission or screenshot assertion
+Raw HTML, session identifiers and cookies not retained

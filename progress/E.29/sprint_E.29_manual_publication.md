@@ -1,0 +1,11 @@
+# E.29 manual publication and document checks
+
+The walkthrough is an execution review draft. [Switchable HTML](sprint_E.29_user_manual.html), [complete-source Markdown](sprint_E.29_user_manual.md), [standalone slide walkthrough](sprint_E.29_increment_demo.md) and [gallery](screenshots/index.html) link actual evidence and missing UI work. No screenshots are present; previous/next controls are disabled rather than a fictitious image-navigation success.
+
+## Publication scope
+
+Only the new `repo_interchange_e29/` subtree is prepared on the existing APEX_CICD gh-pages branch. E.27/E.28 pages are preserved. The published draft is labeled with unverified browser/graphical steps. Evidence links target the dedicated `e29-execution-evidence` progress branch in APEX_CICD, rather than nonexistent E.29 files on main. The root checkout's unrelated dirty work is preserved. Its active local PLAN/board are not replaced from a stale remote base. A branch publication is a resumable evidence delivery, not a lifecycle closure or main merge.
+
+## Verification boundary
+
+Static checks inspect relative file/fragment targets, both mode links/classes, JavaScript syntax, full SQL source synchronization and standalone embedded assets. HTTP verifies both published query URLs and the gallery are served, with response bytes matching prepared files. These checks do not prove browser mode switching, chapter position, copy controls, layout, image navigation or illustrated step execution. Those remain mandatory UI checks under R29-5; see [blocker audit](sprint_E.29_remaining_requirements.md). Exact static and HTTP receipts are retained under tests and linked in its inventory. Publication refs and response observations are appended after actual push/check.

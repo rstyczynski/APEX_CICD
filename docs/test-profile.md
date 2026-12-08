@@ -489,3 +489,7 @@ The [E.27 team guide](foundation-partner-transfer-guide.md) documents independen
 ## E.28 receiving PR qualification
 
 The [E.28 accepted design](../progress/E.28/sprint_E.28_design.md#testing-strategy) partitions component foundation_partner_pr into disjoint new and existing selectors. The [test record](../progress/E.28/sprint_E.28_tests.md) supplies executed A2/A3/B2/B3 commands, current candidate identities, Oracle cleanup and explicit synthetic-versus-live scope. Its [requirements checklist](../progress/E.28/sprint_E.28_requirements_evidence.md) keeps GUI, publication, gallery/archive and slide inspection separate from shell gate passes. No broader production deployment qualification follows from this SQL fixture experiment.
+
+## E.29 bounded replay evidence
+
+The local [E.29 plan](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) selects none/none automated-suite fields for this experiment. [Design and explicit validation specification](../progress/E.29/sprint_E.29_design.md) retain mandatory native verification, receiving checks and real application/migration behavior; [test evidence](../progress/E.29/sprint_E.29_tests.md) distinguishes live Oracle/native observations, source regressions and unverified browser behavior. Fresh target829003 qualifies the corrected actual Foundation API/schema transition; earlier target829002 is characterization only. Finite overlap counts are observations rather than production availability guarantees. No automatic-suite pass or PBI completion is inferred from the profile.

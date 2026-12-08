@@ -1,0 +1,19 @@
+{
+  "number": 1,
+  "html_url": "https://github.com/rstyczynski/APEX_CICD_E.29/pull/1",
+  "state": "open",
+  "merged": false,
+  "mergeable": true,
+  "mergeable_state": "clean",
+  "merge_commit_sha": "ab39f2b5fe46880fb9d5d7d07afc76dc94bc9762",
+  "base": {
+    "ref": "main",
+    "sha": "263e00439a251d8d18b0a191ba3120b57440d634"
+  },
+  "head": {
+    "ref": "e29-page",
+    "sha": "4de131425d223059dab907aae3087c1ba7023ee5"
+  },
+  "tested_candidate": "ab39f2b5fe46880fb9d5d7d07afc76dc94bc9762",
+  "successful_run": 47939948631
+}

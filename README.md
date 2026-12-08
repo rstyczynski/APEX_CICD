@@ -416,6 +416,10 @@ E.14 is Done for PBI-050 and PBI-080 following explicit Product Owner finalizati
 
 ## Recent Updates
 
+### Sprint E.29 — Native page transfer and Foundation replay (in progress)
+
+The [complete demonstration walkthrough](progress/E.29/sprint_E.29_increment_demo.md), [editable review slides](progress/E.29/sprint_E.29_increment_demo.pptx) and [switchable CLI/VS Code manual](progress/E.29/sprint_E.29_user_manual.html) continue E.28 with the actual APEX application. Native receiving releases and the corrected real Foundation/schema migration pass the recorded database checks. [Handover](progress/E.29/sprint_E.29_handover.md), [requirements](progress/E.29/sprint_E.29_requirements_evidence.md), [gallery](progress/E.29/screenshots/index.html) and [chat archive](progress/E.29/chat/index.html) preserve results and exact limits. Browser access is unavailable; screenshots, browser submission/history, graphical replay and final demonstration remain unverified. E.29 is not closed.
+
 ### Sprint E.25 — Native replay and mixed-format limitation
 
 Actual Builder/APEXlang source work, native application replay and real cleanup failure/recovery are retained with independent Oracle checks. Native same-application mixed verification fails in both global modes. The [E.25 handover](progress/E.25/sprint_E.25_handover.md) records current gates, material limits and the final lifecycle decision.

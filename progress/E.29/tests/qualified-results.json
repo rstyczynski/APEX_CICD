@@ -1,0 +1,45 @@
+{
+  "target": "829003 / E29_QUALIFIED",
+  "history_rows": 369,
+  "successful_request_ids": 368,
+  "detail_rows": 369,
+  "original_history_rows": 4,
+  "ui_verified": false,
+  "counts_are_finite_observations": true,
+  "windows": {
+    "hello": {
+      "unaffected": "World",
+      "recovery_writes": 100,
+      "native_overlap_writes": 40,
+      "maintenance_samples": {
+        "1": 8,
+        "0": 32
+      },
+      "first_db_timestamp": "2026-12-07 23:43:13.987046000",
+      "last_db_timestamp": "2026-12-07 23:43:33.931793000",
+      "evidence": [
+        "qualified-traffic-during-hello.log",
+        "qualified-traffic-native-hello.log",
+        "qualified-deploy-hello.log",
+        "qualified-hello-recovery.log"
+      ]
+    },
+    "world": {
+      "unaffected": "Hello",
+      "recovery_writes": 100,
+      "native_overlap_writes": 40,
+      "maintenance_samples": {
+        "1": 16,
+        "0": 24
+      },
+      "first_db_timestamp": "2026-12-07 23:50:01.861086000",
+      "last_db_timestamp": "2026-12-07 23:50:21.916290000",
+      "evidence": [
+        "qualified-traffic-during-world.log",
+        "qualified-traffic-native-world.log",
+        "qualified-deploy-world.log",
+        "qualified-world-recovery.log"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Corrected Elaboration experiment input for the actual PBI-050/PBI-129 schema/API replay. Native SQLcl 25.4.1.0 / build 25.4.1.022.0618 stage/source verification and frozen structure/snapshot checks pass. Every dist file and byte matches the immutable tag. Source: 62fa8ff57cb4ac043e15889f8476b5f4ba616a83.
+
+The corrected 1.1 baseline preserves arbitrary-text calls and defers the new contract implementation. Foundation 2 delivery adds a real structured representation with capture/backfill and template/entry-parameter API while legacy callers continue. The tags live on the disclosed corrective branches. Receiving-page and component-main PR lineage remains unchanged. Actual qualification and remaining browser/capture limits: APEX_CICD/progress/E.29.

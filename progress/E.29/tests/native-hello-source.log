@@ -1,0 +1,13 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Procedure HELLO_CONSUMER compiled
+
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** PROCEDURES ***
+[0;32m-------------------------------
+PROCEDURE                     1
+-------------------------------[0m
+Exported 1 objects
+Elapsed 2 sec
+E29_NATIVE_COMPLETE

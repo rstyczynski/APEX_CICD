@@ -1,0 +1,33 @@
+$ git -C .local-apex/e29/cli-replay remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
+
+
+$ git -C .local-apex/e29/cli-replay fetch partner main
+
+From https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> partner/main
+
+$ git -C .local-apex/e29/cli-replay switch -c rehearse-page 263e004
+
+Switched to a new branch 'rehearse-page'
+
+$ git -C .local-apex/e29/cli-replay cherry-pick -x 87fca0f
+[rehearse-page 4f75500] feat: show the partner Home update and Save partner greeting control
+ Date: Mon Dec 7 23:57:01 2026 +0100
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+
+$ git -C .local-apex/e29/cli-replay diff --exit-code 268088c HEAD -- src
+
+
+$ git -C .local-apex/e29/cli-replay log -1 --format=full
+commit 4f755001ddeba77e7e619475df4e74714525e5eb
+Author: Ryszard Styczynski <rstyczynski@gmail.com>
+Commit: Ryszard Styczynski <rstyczynski@gmail.com>
+
+    feat: show the partner Home update and Save partner greeting control
+    
+    (cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)
+
+
+PASS actual fresh-clone CLI replay, exact source tree equality to receiving pick; no remote mutation or GUI claim

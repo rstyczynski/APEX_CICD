@@ -1,0 +1,18 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Package E29_BRIDGE compiled
+
+
+Package Body E29_BRIDGE compiled
+
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** PACKAGE_SPECS ***
+*** PACKAGE_BODIES ***
+[0;32m-------------------------------
+PACKAGE_BODY                  1
+PACKAGE_SPEC                  1
+-------------------------------[0m
+Exported 2 objects
+Elapsed 3 sec
+E29_NATIVE_COMPLETE

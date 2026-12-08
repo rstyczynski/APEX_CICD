@@ -1,0 +1,23 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+
+Stage is Comparing:
+[0;33mOld Branch	refs/heads/e29-baseline-mapping[0m
+[0;32mNew Branch	refs/heads/e29-world[0m
+
+[0;37m[0m
+[0;37m[0m
+[0;32mStage processing completed, please review and commit your changes to repository[0m
+[0;37m[0m
+[0;33mChanges not staged for commit[0m
+[0;31m	modified: dist/releases/apex/f829001/f829001.xml[0m
+[0;31m	modified: dist/releases/apex/f829001/f829001.sql[0m
+[0;31m	modified: dist/releases/next/release.changelog.xml[0m
+
+[0;33m Untracked files:[0m
+[0;31m	artifact[0m
+[0;31m	dist/releases/1.1.2/changes/e29-baseline-mapping/_custom[0m
+[0;31m	dist/releases/next/changes[0m
+[0;32mProcess completed successfully[0m
+E29_NATIVE_COMPLETE

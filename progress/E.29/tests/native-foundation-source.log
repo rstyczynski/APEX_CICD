@@ -1,0 +1,39 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Table E29_GREETING_DETAILS created.
+
+
+Trigger E29_DETAILS_CAPTURE compiled
+
+
+Package E29_FOUNDATION_V2 compiled
+
+
+Package Body E29_FOUNDATION_V2 compiled
+
+
+0 rows merged.
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+Please update project.config.json or use PROJECT CONFIG SET[0m
+*** PACKAGE_BODIES ***
+*** PACKAGE_SPECS ***
+*** TRIGGERS ***
+*** REF_CONSTRAINTS ***
+*** TABLES ***
+[0;32m-------------------------------
+PACKAGE_BODY                  1
+PACKAGE_SPEC                  1
+REF_CONSTRAINT                1
+TABLE                         1
+TRIGGER                       1
+-------------------------------[0m
+Exported 5 objects
+Elapsed 11 sec
+E29_NATIVE_COMPLETE

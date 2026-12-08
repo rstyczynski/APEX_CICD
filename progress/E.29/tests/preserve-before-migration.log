@@ -1,0 +1,26 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Table E29_PRESERVED_HISTORY created.
+
+
+Table E29_PRESERVED_HELLO_CONFIG created.
+
+
+Table E29_PRESERVED_WORLD_CONFIG created.
+
+
+   [1mORIGINAL_HISTORY_ROWS[m 
+________________________ 
+                       3 
+
+
+   [1mCONFIG_ID[m [1mPREFIX[m       [1mDEFAULT_ENTRY_ID[m 
+____________ _________ ___________________ 
+           1                             1 
+
+
+   [1mCONFIG_ID[m [1mPREFIX[m       [1mDEFAULT_ENTRY_ID[m 
+____________ _________ ___________________ 
+           1                             1 
+
+E29_NATIVE_COMPLETE

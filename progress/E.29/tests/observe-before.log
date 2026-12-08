@@ -1,0 +1,25 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+   [1mAPPLICATION_ID[m [1mOWNER[m          [1mALIAS[m                     
+_________________ ______________ _________________________ 
+           829001 E29_AUTHOR     E29-HELLO-WORLD           
+           829002 E29_TARGET2    E29-HELLO-WORLD-TARGET    
+
+
+   [1mAPPLICATION_ID[m    [1mPAGE_ID[m [1mBUTTON_NAME[m        [1mLABEL[m              
+_________________ __________ __________________ __________________ 
+           829002          1 CREATE_GREETING    Create greeting    
+
+
+   [1mGREETING_ID[m [1mGREETING_TEXT[m    
+______________ ________________ 
+             1 Hello World      
+             2 Hello World      
+             3 Hello World      
+
+E29_INSTALLED_BEFORE_STATE_PASS_NO_BROWSER_CLAIM
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

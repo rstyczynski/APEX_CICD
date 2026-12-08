@@ -1,0 +1,17 @@
+{
+  "number": 1,
+  "html_url": "https://github.com/rstyczynski/APEX_CICD_E.29/pull/1",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-07T23:02:53Z",
+  "merge_commit_sha": "1e6839c74a5486c2e6ac4a31a20151888626581e",
+  "head": {
+    "ref": "e29-page",
+    "sha": "4de131425d223059dab907aae3087c1ba7023ee5"
+  },
+  "base": {
+    "ref": "main",
+    "sha_at_api_read": "263e00439a251d8d18b0a191ba3120b57440d634"
+  },
+  "note": "Base SHA is the current API observation, not an assertion of original review base. Reviewed candidate identities are in retained review and hosted logs."
+}

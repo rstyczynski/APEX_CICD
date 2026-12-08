@@ -1,0 +1,27 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-08T00:25:53.807456 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: e29-hello/e29_author/procedures/hello_consumer.sql::1796684795118::E29_AUTHOR
+Procedure HELLO_CONSUMER compiled
+Running Changeset: e29-hello/_custom/hello-cutover.sql::1796684796116::SqlCl
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:              31
+Filtered out:                 0
+-------------------------------
+Total change sets:           33
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796685953735.log
+
+Operation completed successfully.
+
+
+E29_NATIVE_COMPLETE

@@ -1,0 +1,13 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m [1mOBSERVED_AT[m                            
+____________ __________ ______________ ______________________________________ 
+Hello        2.0.0                   0 07-DEC-26 11.44.06.920820000 PM GMT    
+World        1.1.0                   0 07-DEC-26 11.44.06.920820000 PM GMT    
+
+E29_MIXED_2_AND_1_1_READ_WRITE_PASS
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

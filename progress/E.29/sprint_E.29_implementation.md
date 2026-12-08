@@ -15,3 +15,11 @@ The first baseline deployment failed at seed with ORA-20302. Source review found
 ## UI and archive
 
 The browser host is unavailable, Chrome/Safari native capture returns cgWindowNotFound and VS Code control timed out. There are no fabricated screenshots. Native history read succeeded outside the sandbox after the sandboxed attempt failed; exact coverage is in the chat index.
+
+## Corrected qualifying increment
+
+The first mapped 829002 caller-switch experiment lacked the inherited PBI-050 Foundation schema/API change. It is retained as characterization. Corrected partner v1.1.3 installs a real arbitrary-text legacy API and absent new implementation; partner v2.0.1 adds the actual details table, trigger, typed template API and native backfill. Qualifying target829003 then passes native expansion, separate independently released Hello/World migrations, mixed versions, interruption/recovery, concurrent unaffected writes, full preservation and no-op repeat. [Final functional record](sprint_E.29_tests.md) owns exact counts and scope. No label-only transition or failed candidate is accepted.
+
+Native source verification covers changes before freezing; frozen release validation uses disclosed accepted-source branches. Primary Hello source/release PRs pass current hosted checks and review before merge. The new API binds actual structured entry IDs and rejects unknown templates without writes. The domain package is application behavior; narrow helpers remain one-invocation/byte-comparison glue. GitHub Actions owns visible sequencing, Git owns history and SQLcl PROJECT owns delivery. Root production source/method pins remain unchanged.
+
+The complete-source switchable manual, honest empty gallery, 19-slide editable review draft and standalone walkthrough are prepared. All renders are inspected. Actual app screenshots, browser submission/refreshed history, VS Code execution, visual mode/gallery checks and live demonstration remain external UI dependencies; [blocker audit](sprint_E.29_remaining_requirements.md) states observed errors and supported alternatives. No closure is asserted.

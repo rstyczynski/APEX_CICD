@@ -1,0 +1,549 @@
+receiving-native	Set up job	﻿2026-12-07T23:18:10.9230292Z Current runner version: '2.338.2'
+receiving-native	Set up job	2026-12-07T23:18:10.9254079Z ##[group]Runner Image Provisioner
+receiving-native	Set up job	2026-12-07T23:18:10.9254792Z Hosted Compute Agent
+receiving-native	Set up job	2026-12-07T23:18:10.9255333Z Version: 20261111.635
+receiving-native	Set up job	2026-12-07T23:18:10.9255864Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+receiving-native	Set up job	2026-12-07T23:18:10.9256492Z Build Date: 2026-11-11T01:49:01Z
+receiving-native	Set up job	2026-12-07T23:18:10.9257120Z Worker ID: {5f027d4e-0c39-46e5-8256-77c9ca360141}
+receiving-native	Set up job	2026-12-07T23:18:10.9257690Z Region: centralus
+receiving-native	Set up job	2026-12-07T23:18:10.9258175Z Cloud: Azure
+receiving-native	Set up job	2026-12-07T23:18:10.9258634Z ##[endgroup]
+receiving-native	Set up job	2026-12-07T23:18:10.9259768Z ##[group]Operating System
+receiving-native	Set up job	2026-12-07T23:18:10.9260337Z Ubuntu
+receiving-native	Set up job	2026-12-07T23:18:10.9260779Z 26.04.1
+receiving-native	Set up job	2026-12-07T23:18:10.9261261Z LTS
+receiving-native	Set up job	2026-12-07T23:18:10.9261694Z ##[endgroup]
+receiving-native	Set up job	2026-12-07T23:18:10.9262181Z ##[group]Runner Image
+receiving-native	Set up job	2026-12-07T23:18:10.9262989Z Image: ubuntu-26.04
+receiving-native	Set up job	2026-12-07T23:18:10.9263475Z Version: 20261129.15.1
+receiving-native	Set up job	2026-12-07T23:18:10.9264408Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+receiving-native	Set up job	2026-12-07T23:18:10.9265813Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+receiving-native	Set up job	2026-12-07T23:18:10.9266605Z ##[endgroup]
+receiving-native	Set up job	2026-12-07T23:18:10.9267542Z ##[group]GITHUB_TOKEN Permissions
+receiving-native	Set up job	2026-12-07T23:18:10.9269121Z Contents: read
+receiving-native	Set up job	2026-12-07T23:18:10.9269652Z Metadata: read
+receiving-native	Set up job	2026-12-07T23:18:10.9270174Z ##[endgroup]
+receiving-native	Set up job	2026-12-07T23:18:10.9271933Z Secret source: Actions
+receiving-native	Set up job	2026-12-07T23:18:10.9273004Z Cache mode: write
+receiving-native	Set up job	2026-12-07T23:18:10.9273591Z Prepare workflow directory
+receiving-native	Set up job	2026-12-07T23:18:10.9764337Z Prepare all required actions
+receiving-native	Set up job	2026-12-07T23:18:10.9846015Z Getting action download info
+receiving-native	Set up job	2026-12-07T23:18:11.2706522Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+receiving-native	Set up job	2026-12-07T23:18:11.4228804Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+receiving-native	Set up job	2026-12-07T23:18:12.0014974Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+receiving-native	Set up job	2026-12-07T23:18:12.2920651Z Complete job name: receiving-native
+receiving-native	Initialize containers	﻿2026-12-07T23:18:12.3492863Z ##[group]Checking docker version
+receiving-native	Initialize containers	2026-12-07T23:18:12.3504068Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4195987Z '1.54'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4210618Z Docker daemon API version: '1.54'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4211836Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4399204Z '1.54'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4416372Z Docker client API version: '1.54'
+receiving-native	Initialize containers	2026-12-07T23:18:12.4421727Z ##[endgroup]
+receiving-native	Initialize containers	2026-12-07T23:18:12.4425484Z ##[group]Clean up resources from previous jobs
+receiving-native	Initialize containers	2026-12-07T23:18:12.4430751Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=754680"
+receiving-native	Initialize containers	2026-12-07T23:18:12.4593001Z ##[command]/usr/bin/docker network prune --force --filter "label=754680"
+receiving-native	Initialize containers	2026-12-07T23:18:12.4742381Z ##[endgroup]
+receiving-native	Initialize containers	2026-12-07T23:18:12.4743572Z ##[group]Create local container network
+receiving-native	Initialize containers	2026-12-07T23:18:12.4753285Z ##[command]/usr/bin/docker network create --label 754680 github_network_b8691d8c78bd45a8b49f0f8b93a50824
+receiving-native	Initialize containers	2026-12-07T23:18:12.5207832Z 9916a9a5cd99b05af365b4433e3e9635e7568d59b11c0d88b5c7c125e3b66feb
+receiving-native	Initialize containers	2026-12-07T23:18:12.5234191Z ##[endgroup]
+receiving-native	Initialize containers	2026-12-07T23:18:12.5256826Z ##[group]Starting oracle service container
+receiving-native	Initialize containers	2026-12-07T23:18:12.5275652Z ##[command]/usr/bin/docker pull gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-native	Initialize containers	2026-12-07T23:18:13.0985882Z 23.26.3-slim-faststart: Pulling from gvenzl/oracle-free
+receiving-native	Initialize containers	2026-12-07T23:18:13.3418664Z 08cfdc1896da: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3419490Z c98b5ccaeeef: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3420109Z aded2e633dcb: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3420747Z 5906d8b208ed: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3421350Z d1739759989e: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3421881Z ff02e3672d6f: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3422328Z 3326d8a3199c: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3422883Z e73e62da10c4: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:13.3424057Z 4938d42ac84e: Pulling fs layer
+receiving-native	Initialize containers	2026-12-07T23:18:14.4458399Z c98b5ccaeeef: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:14.9443804Z d1739759989e: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:16.4427352Z 08cfdc1896da: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:17.3436382Z 3326d8a3199c: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:20.0441912Z aded2e633dcb: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:20.6471559Z 3326d8a3199c: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:21.0427995Z 4938d42ac84e: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:21.0428679Z ff02e3672d6f: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:21.0432535Z e73e62da10c4: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:21.0434712Z 5906d8b208ed: Download complete
+receiving-native	Initialize containers	2026-12-07T23:18:21.9460229Z d1739759989e: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:23.9472991Z aded2e633dcb: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:25.8470983Z 5906d8b208ed: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:26.8440361Z 08cfdc1896da: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:27.4487762Z e73e62da10c4: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:30.7451917Z 4938d42ac84e: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:33.3465625Z c98b5ccaeeef: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:38.6435001Z ff02e3672d6f: Pull complete
+receiving-native	Initialize containers	2026-12-07T23:18:39.5096064Z Digest: sha256:31aa4d1623c302e495e90a35b5ef809c8e51ba800e5a64dd4c2dd6e346ec6831
+receiving-native	Initialize containers	2026-12-07T23:18:39.5097482Z Status: Downloaded newer image for gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-native	Initialize containers	2026-12-07T23:18:39.5579056Z docker.io/gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-native	Initialize containers	2026-12-07T23:18:39.5640510Z ##[command]/usr/bin/docker create --name 0e389695ab184654b54ccb45ef59e14b_gvenzloraclefree23263slimfaststart_866c15 --label 754680 --network github_network_b8691d8c78bd45a8b49f0f8b93a50824 --network-alias oracle -p 1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 60 -e "ORACLE_PASSWORD=***" -e "APP_USER=E29_AUTHOR" -e "APP_USER_PASSWORD=***" -e GITHUB_ACTIONS=true -e CI=true gvenzl/oracle-free:23.26.3-slim-faststart
+receiving-native	Initialize containers	2026-12-07T23:18:53.2509820Z 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:53.2537085Z ##[command]/usr/bin/docker start 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:53.4499541Z 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:53.4525935Z ##[command]/usr/bin/docker ps --all --filter id=9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+receiving-native	Initialize containers	2026-12-07T23:18:53.4727210Z 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7 Up Less than a second (health: starting)
+receiving-native	Initialize containers	2026-12-07T23:18:53.4750795Z ##[command]/usr/bin/docker port 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:53.4897618Z 1521/tcp -> 0.0.0.0:1521
+receiving-native	Initialize containers	2026-12-07T23:18:53.4898287Z 1521/tcp -> [::]:1521
+receiving-native	Initialize containers	2026-12-07T23:18:53.5002361Z ##[endgroup]
+receiving-native	Initialize containers	2026-12-07T23:18:53.5016104Z ##[group]Waiting for all services to be ready
+receiving-native	Initialize containers	2026-12-07T23:18:53.5029836Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:53.5172747Z starting
+receiving-native	Initialize containers	2026-12-07T23:18:53.5200831Z oracle service is starting, waiting 2 seconds before checking again.
+receiving-native	Initialize containers	2026-12-07T23:18:55.5199905Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:55.5351000Z starting
+receiving-native	Initialize containers	2026-12-07T23:18:55.5414156Z oracle service is starting, waiting 4 seconds before checking again.
+receiving-native	Initialize containers	2026-12-07T23:18:59.9354153Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:18:59.9481650Z starting
+receiving-native	Initialize containers	2026-12-07T23:18:59.9497811Z oracle service is starting, waiting 7 seconds before checking again.
+receiving-native	Initialize containers	2026-12-07T23:19:07.3645587Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:19:07.3770640Z starting
+receiving-native	Initialize containers	2026-12-07T23:19:07.3785248Z oracle service is starting, waiting 18 seconds before checking again.
+receiving-native	Initialize containers	2026-12-07T23:19:25.8077806Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Initialize containers	2026-12-07T23:19:25.8204060Z healthy
+receiving-native	Initialize containers	2026-12-07T23:19:25.8222518Z oracle service is healthy.
+receiving-native	Initialize containers	2026-12-07T23:19:25.8223432Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	﻿2026-12-07T23:19:25.8449365Z ##[group]Run actions/checkout@v4
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8449787Z with:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8449961Z   fetch-depth: 0
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8450172Z   repository: rstyczynski/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8452497Z   token: ***
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8452903Z   ssh-strict: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8453078Z   ssh-user: git
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8453254Z   persist-credentials: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8453450Z   clean: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8453636Z   sparse-checkout-cone-mode: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8453879Z   fetch-tags: false
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8454057Z   show-progress: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8454235Z   lfs: false
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8454392Z   submodules: false
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8454567Z   set-safe-directory: true
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8454768Z   allow-unsafe-pr-checkout: false
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:25.8455133Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0326271Z Syncing repository: rstyczynski/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0327418Z ##[group]Getting Git version info
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0327754Z Working directory is '/home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29'
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0328328Z [command]/usr/bin/git version
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0352422Z git version 2.56.1
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0380314Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0385730Z Temporarily overriding HOME='/home/runner/work/_temp/6ea51002-b571-4f75-b0a0-e8cf8736fb1c' before making global git config changes
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0386595Z Adding repository directory to the temporary git global config as a safe directory
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0387427Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0449247Z Deleting the contents of '/home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29'
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0451674Z ##[group]Initializing the repository
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0455990Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0530444Z hint: Using 'master' as the name for the initial branch. This default branch name
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0531195Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0531678Z hint: to use in all of your new repositories, which will suppress this warning,
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0531998Z hint: call:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0532158Z hint:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0532414Z hint: 	git config --global init.defaultBranch <name>
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0532921Z hint:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0533216Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0533630Z hint: 'development'. The just-created branch can be renamed via this command:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0533981Z hint:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0534202Z hint: 	git branch -m <name>
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0534400Z hint:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0534660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0537804Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29/.git/
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0549921Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0596305Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0596937Z ##[group]Disabling automatic garbage collection
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0599063Z [command]/usr/bin/git config --local gc.auto 0
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0628724Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0634590Z ##[group]Setting up auth
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0635104Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.0681527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1055876Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1115874Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1373275Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1405711Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1641310Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1677855Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1678419Z ##[group]Fetching the repository
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.1686864Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +7b5ba7e90c174e3172c0382003f143bc0edd6e45:refs/remotes/pull/4/merge
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5627727Z From https://github.com/rstyczynski/APEX_CICD_E.29
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5628550Z  * [new branch]      e29-hello                                -> origin/e29-hello
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5629448Z  * [new branch]      e29-hello-release                        -> origin/e29-hello-release
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5630330Z  * [new branch]      e29-page                                 -> origin/e29-page
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5631220Z  * [new branch]      e29-page-release                         -> origin/e29-page-release
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5631890Z  * [new branch]      main                                     -> origin/main
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5632467Z  * [new tag]         v1.1.1                                   -> v1.1.1
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5633185Z  * [new tag]         v1.2.0                                   -> v1.2.0
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5633744Z  * [new ref]         7b5ba7e90c174e3172c0382003f143bc0edd6e45 -> pull/4/merge
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5635474Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5635950Z ##[group]Determining the checkout info
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5636567Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5641965Z [command]/usr/bin/git sparse-checkout disable
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5689350Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5718868Z ##[group]Checking out the ref
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5722110Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/4/merge
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5815507Z Note: switching to 'refs/remotes/pull/4/merge'.
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5816130Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5816625Z You are in 'detached HEAD' state. You can look around, make experimental
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5817270Z changes and commit them, and you can discard any commits you make in this
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5817881Z state without impacting any branches by switching back to a branch.
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5818274Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5818507Z If you want to create a new branch to retain commits you create, you may
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5819059Z do so (now or later) by using -c with the switch command. Example:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5819370Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5819507Z   git switch -c <new-branch-name>
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5819728Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5819849Z Or undo this operation with:
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5820057Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5820182Z   git switch -
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5820339Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5820603Z Turn off this advice by setting config variable advice.detachedHead to false
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5820979Z 
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5821500Z HEAD is now at 7b5ba7e Merge 7c503db5523837cbaf0b95f27f1920128a89104f into c1b67c61a63ee536b81a0ad4139ef67e8c450e48
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5826148Z ##[endgroup]
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5869084Z [command]/usr/bin/git log -1 --format=%H
+receiving-native	Run actions/checkout@v4	2026-12-07T23:19:26.5894260Z 7b5ba7e90c174e3172c0382003f143bc0edd6e45
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	﻿2026-12-07T23:19:26.6129680Z ##[group]Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130004Z with:
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130177Z   distribution: temurin
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130372Z   java-version: 21
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130547Z   java-package: jdk
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130720Z   check-latest: false
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6130898Z   server-id: github
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6131081Z   server-username: GITHUB_ACTOR
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6131292Z   server-password: GITHUB_TOKEN
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6131494Z   overwrite-settings: true
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6131688Z   job-status: success
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6134109Z   token: ***
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.6134290Z ##[endgroup]
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7505112Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7510962Z ##[group]Installed distributions
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7534566Z Resolved Java 21.0.13+2 from tool-cache
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7534989Z Setting Java 21.0.13+2 as the default
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7542689Z (node:2850) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7543527Z (Use `node --trace-deprecation ...` to show where the warning was created)
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7545163Z Creating toolchains.xml for JDK version 21 from temurin
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7600866Z Writing to /home/runner/.m2/toolchains.xml
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7601369Z 
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7601559Z Java configuration:
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7601874Z   Distribution: temurin
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7623265Z   Version: 21.0.13+2
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7623744Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7624126Z 
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7624544Z ##[endgroup]
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7636724Z Creating settings.xml with server-id: github
+receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:26.7637227Z Writing to /home/runner/.m2/settings.xml
+receiving-native	Record actual receiving candidate and reviewed diff	﻿2026-12-07T23:19:26.7819564Z ##[group]Run git merge-base --is-ancestor "$BASE_SHA" HEAD
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7820184Z ^[[36;1mgit merge-base --is-ancestor "$BASE_SHA" HEAD^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7850131Z ^[[36;1mgit merge-base --is-ancestor "$HEAD_SHA" HEAD^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7850677Z ^[[36;1mecho "TESTED_CANDIDATE=$(git rev-parse HEAD)"^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7851074Z ^[[36;1mgit diff --check "$BASE_SHA" HEAD^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7851440Z ^[[36;1mgit diff --stat "$BASE_SHA" HEAD^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7851888Z ^[[36;1mgit log --reverse --format='%H %s%n%b' "$BASE_SHA..$HEAD_SHA"^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7852321Z ^[[36;1mgit branch -f receiving-base "$BASE_SHA"^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7852818Z ^[[36;1mgit switch -c "$HEAD_REF"^[[0m
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7895091Z shell: /usr/bin/bash -e {0}
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7895345Z env:
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7895616Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7896025Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7896441Z   BASE_SHA: c1b67c61a63ee536b81a0ad4139ef67e8c450e48
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7896713Z   HEAD_SHA: 7c503db5523837cbaf0b95f27f1920128a89104f
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7896951Z   HEAD_REF: e29-hello-release
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.7897258Z ##[endgroup]
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8047888Z TESTED_CANDIDATE=7b5ba7e90c174e3172c0382003f143bc0edd6e45
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8081742Z  .dbtools/project.config.json                                      | 2 +-
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8082349Z  .../{next => 2.0.0}/changes/e29-hello/_custom/hello-cutover.sql   | 0
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8082983Z  .../changes/e29-hello/e29_author/procedures/hello_consumer.sql    | 0
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8083346Z  .../{next => 2.0.0}/changes/e29-hello/stage.changelog.xml         | 0
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8083900Z  dist/releases/2.0.0/changes/main/stage.changelog.xml              | 6 ++++++
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8084530Z  dist/releases/2.0.0/release.changelog.xml                         | 8 ++++++++
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8085328Z  dist/releases/main.changelog.xml                                  | 1 +
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8086146Z  dist/releases/next/release.changelog.xml                          | 1 -
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8086513Z  8 files changed, 16 insertions(+), 2 deletions(-)
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8097702Z 7c503db5523837cbaf0b95f27f1920128a89104f build: freeze reviewed Hello source as native 2.0.0 release
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8098039Z 
+receiving-native	Record actual receiving candidate and reviewed diff	2026-12-07T23:19:26.8138696Z Switched to a new branch 'e29-hello-release'
+receiving-native	Install qualified SQLcl	﻿2026-12-07T23:19:26.8176300Z ##[group]Run curl --fail --location --retry 3 "$SQLCL_URL" -o "$RUNNER_TEMP/sqlcl.zip"
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8176785Z ^[[36;1mcurl --fail --location --retry 3 "$SQLCL_URL" -o "$RUNNER_TEMP/sqlcl.zip"^[[0m
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8177172Z ^[[36;1mecho "$SQLCL_SHA256  $RUNNER_TEMP/sqlcl.zip" | sha256sum -c -^[[0m
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8177540Z ^[[36;1munzip -q "$RUNNER_TEMP/sqlcl.zip" -d "$RUNNER_TEMP/native-tools"^[[0m
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8177879Z ^[[36;1mchmod +x "$RUNNER_TEMP/native-tools/sqlcl/bin/sql"^[[0m
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8178197Z ^[[36;1mecho "$RUNNER_TEMP/native-tools/sqlcl/bin" >> "$GITHUB_PATH"^[[0m
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8208467Z shell: /usr/bin/bash -e {0}
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8208682Z env:
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8208935Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8209324Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8209786Z   SQLCL_URL: https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8210287Z   SQLCL_SHA256: b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8210603Z ##[endgroup]
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8321695Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8322231Z                                  Dload  Upload  Total   Spent   Left   Speed
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:26.8322540Z 
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.8360075Z   0      0   0      0   0      0      0      0                              0
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.8760115Z  95 97.33M  95 92.96M   0      0 92.58M      0   00:01   00:01         92.68M
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.8760837Z 100 97.33M 100 97.33M   0      0 93.22M      0   00:01   00:01         92.68M
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.8761363Z 100 97.33M 100 97.33M   0      0 93.22M      0   00:01   00:01         92.68M
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.8761911Z 100 97.33M 100 97.33M   0      0 93.21M      0   00:01   00:01         92.68M
+receiving-native	Install qualified SQLcl	2026-12-07T23:19:27.9538545Z /home/runner/work/_temp/sqlcl.zip: OK
+receiving-native	Refuse incompatible metadata and client build	﻿2026-12-07T23:19:28.5805143Z ##[group]Run test "$(jq -r '.sqlcl.version' .dbtools/project.config.json)" = '25.4.1.0'
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5805625Z ^[[36;1mtest "$(jq -r '.sqlcl.version' .dbtools/project.config.json)" = '25.4.1.0'^[[0m
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5805982Z ^[[36;1msql -version | tee "$RUNNER_TEMP/version.log"^[[0m
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5806258Z ^[[36;1mgrep -F '25.4.1.0' "$RUNNER_TEMP/version.log"^[[0m
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5806544Z ^[[36;1mgrep -F '25.4.1.022.0618' "$RUNNER_TEMP/version.log"^[[0m
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5835222Z shell: /usr/bin/bash -e {0}
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5835442Z env:
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5835713Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5836096Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:28.5836398Z ##[endgroup]
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:29.9550947Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:30.6990548Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+receiving-native	Refuse incompatible metadata and client build	2026-12-07T23:19:30.7001016Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+receiving-native	Native PROJECT source and distribution verification	﻿2026-12-07T23:19:30.7034145Z ##[group]Run mkdir -p result
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7034416Z ^[[36;1mmkdir -p result^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7034609Z ^[[36;1mumask 077^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7035120Z ^[[36;1mprintf 'set echo off verify off\nwhenever sqlerror exit failure rollback\nconnect E29_AUTHOR/"%s"@//127.0.0.1:1521/FREEPDB1\n' "$E29_PASSWORD" > "$RUNNER_TEMP/verify.sql"^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7035926Z ^[[36;1mprintf 'project verify -compared-branch-name receiving-base -verbose\nprompt E29_VERIFY_COMPLETE\nexit\n' >> "$RUNNER_TEMP/verify.sql"^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7036884Z ^[[36;1msql -nohistory -noupdates -home "$RUNNER_TEMP/native-home" -S /nolog @"$RUNNER_TEMP/verify.sql" | tee result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7037393Z ^[[36;1mpython3 support/assert_native.py result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7037736Z ^[[36;1mgrep -F 'E29_VERIFY_COMPLETE' result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7038046Z ^[[36;1mgrep -E 'Errors: *0' result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7067393Z shell: /usr/bin/bash -e {0}
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7067645Z env:
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7067916Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7068302Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7068907Z   E29_PASSWORD: ***
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:30.7069086Z ##[endgroup]
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:36.5055440Z ^[[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:36.5056496Z Please update project.config.json or use PROJECT CONFIG SET^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5246136Z -------- Results Summary ----------
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5263412Z ^[[0;31mErrors:     0^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5273137Z ^[[0;33mWarnings:   0^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5273487Z ^[[0;32mInfo:       15^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5273773Z ---------------------------------
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5273987Z 
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5274245Z  ------- ----------- -------------------------------------- ---------------------------------- 
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5274817Z   Level   Group       Test Name                              Message                           
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5275318Z           Name                                                                                 
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5275837Z  ------- ----------- -------------------------------------- ---------------------------------- 
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5276533Z   ^[[0;32mINFO^[[0m    init        verifyprojectname                      The final project name will be    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5277105Z                                                              "e29"                             
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5277532Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5278176Z   ^[[0;32mINFO^[[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5278752Z                                                              version:                          
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5279213Z                                                              There are no differences found.   
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5279655Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5280393Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5281237Z                                                              verified, all staged apps have    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5281726Z                                                              an entry in apex changelog.       
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5282213Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5283193Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5283937Z                                                              verified, everything is as        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5284374Z                                                              expected.                         
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5285477Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5286376Z   ^[[0;32mINFO^[[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5286995Z                                                              contents in dist match the Apex   
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5287458Z                                                              applications in src, no issues    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5288235Z                                                              found.                            
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5288838Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5289547Z   ^[[0;32mINFO^[[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5290164Z                                                              generated format: liquibase       
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5290691Z                                                              All included scripts are          
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5291171Z                                                              present, not cross-referencing    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5291665Z                                                              and readable (40 checked)         
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5292115Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5293101Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolationsprintchange   Next folder is empty,             
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5303317Z                                                              SoftObjectIsolation value can be  
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5333523Z                                                              changed.                          
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5352291Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5394068Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5413476Z                                                              OK: Code folder is absent.        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5423071Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5453776Z   ^[[0;32mINFO^[[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5463555Z                                                              generated format: liquibase       
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5464399Z                                                              dist/releases/main.changelog.xml  
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5465266Z                                                              - There are no duplicate          
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5471268Z                                                              entries.                          
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5472022Z                                                              Release Changelogs - There are    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5473957Z                                                              no duplicate entries.             
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5474647Z                                                              Stage Changelogs - There are no   
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5475260Z                                                              duplicate entries.                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5475812Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5476793Z   ^[[0;32mINFO^[[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5477579Z                                                              no issues.                        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5478203Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5479511Z   ^[[0;32mINFO^[[0m    stage       stagesourcediff                        All modified files are            
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5480220Z                                                              represented in dist folder        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5480841Z                                                              All changes in dist folder are    
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5481427Z                                                              represented in src folder         
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5482272Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5483262Z   ^[[0;32mINFO^[[0m    project     sqlclversion                           SQLcl Version check passed        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5484023Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5484902Z   ^[[0;32mINFO^[[0m    export      exportvalidatefilters                  Filters validation is             
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5485733Z                                                              successful.                       
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5486394Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5487285Z   ^[[0;32mINFO^[[0m    export      exportformatterrules                   The XML parsing of                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5488090Z                                                              project.sqlformat.xml file        
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5488715Z                                                              passed successfully.              
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5489348Z                                                              Keys and values for               
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5489958Z                                                              project.sqlformat.xml are all     
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5490596Z                                                              valid.                            
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5491198Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5492081Z   ^[[0;32mINFO^[[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5493141Z                                                              issues.                           
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5493764Z                                                                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5494209Z 
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:37.5494472Z E29_VERIFY_COMPLETE
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:38.1848655Z E29_VERIFY_COMPLETE
+receiving-native	Native PROJECT source and distribution verification	2026-12-07T23:19:38.1859591Z ^[[0;31mErrors:     0^[[0m
+receiving-native	Run actions/upload-artifact@v4	﻿2026-12-07T23:19:38.1905514Z ##[group]Run actions/upload-artifact@v4
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1905768Z with:
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1905949Z   name: receiving-native-evidence
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1906158Z   path: result
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1906333Z   if-no-files-found: warn
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1906529Z   compression-level: 6
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1906710Z   overwrite: false
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1906896Z   include-hidden-files: false
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1907091Z env:
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1907330Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1907707Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.1908009Z ##[endgroup]
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.3312562Z (node:3148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.3313713Z (Use `node --trace-deprecation ...` to show where the warning was created)
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.3386578Z With the provided path, there will be 1 file uploaded
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.3443296Z Artifact name is valid!
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.3443943Z Root directory input is valid!
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.6106693Z Beginning upload of artifact content to blob storage
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.6279404Z (node:3148) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.7571635Z Uploaded bytes 1241
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.7977008Z Finished uploading artifact content to blob storage!
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.7977817Z SHA256 digest of uploaded artifact zip is 533a0e2f231424f0649414d832f1817b554a2c3ce10528020971db09c9264836
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:38.7979234Z Finalizing artifact upload
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:39.1694085Z Artifact receiving-native-evidence.zip successfully finalized. Artifact ID 16115137085
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:39.1695086Z Artifact receiving-native-evidence has been successfully uploaded! Final size is 1241 bytes. Artifact ID is 16115137085
+receiving-native	Run actions/upload-artifact@v4	2026-12-07T23:19:39.1696202Z Artifact download URL: https://github.com/rstyczynski/APEX_CICD_E.29/actions/runs/47942996908/artifacts/16115137085
+receiving-native	Clean transient tools and generated paths	﻿2026-12-07T23:19:39.1842350Z ##[group]Run rm -rf "$RUNNER_TEMP/native-tools" "$RUNNER_TEMP/native-home"
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1843284Z ^[[36;1mrm -rf "$RUNNER_TEMP/native-tools" "$RUNNER_TEMP/native-home"^[[0m
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1843895Z ^[[36;1mrm -f "$RUNNER_TEMP/sqlcl.zip" "$RUNNER_TEMP/verify.sql" "$RUNNER_TEMP/version.log"^[[0m
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1884318Z shell: /usr/bin/bash -e {0}
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1884647Z env:
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1885047Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1885715Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Clean transient tools and generated paths	2026-12-07T23:19:39.1886239Z ##[endgroup]
+receiving-native	Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	﻿2026-12-07T23:19:39.2408227Z Post job cleanup.
+receiving-native	Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:39.3541972Z (node:3163) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+receiving-native	Post Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-07T23:19:39.3542797Z (Use `node --trace-deprecation ...` to show where the warning was created)
+receiving-native	Post Run actions/checkout@v4	﻿2026-12-07T23:19:39.3738199Z Post job cleanup.
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4543401Z [command]/usr/bin/git version
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4553277Z git version 2.56.1
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4586858Z Temporarily overriding HOME='/home/runner/work/_temp/a5948d27-5a45-42e0-a24c-44d0fbd084b4' before making global git config changes
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4587914Z Adding repository directory to the temporary git global config as a safe directory
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4595030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.29/APEX_CICD_E.29
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4636527Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4669759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4930251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4964187Z http.https://github.com/.extraheader
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.4969276Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.5004884Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.5296029Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+receiving-native	Post Run actions/checkout@v4	2026-12-07T23:19:39.5323243Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+receiving-native	Stop containers	﻿2026-12-07T23:19:39.5687206Z Print service container logs: 0e389695ab184654b54ccb45ef59e14b_gvenzloraclefree23263slimfaststart_866c15
+receiving-native	Stop containers	2026-12-07T23:19:39.5691279Z ##[command]/usr/bin/docker logs --details 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Stop containers	2026-12-07T23:19:39.5818916Z  CONTAINER: starting up...
+receiving-native	Stop containers	2026-12-07T23:19:39.5819712Z  CONTAINER: first database startup, initializing...
+receiving-native	Stop containers	2026-12-07T23:19:39.5820164Z  CONTAINER: starting up Oracle Database...
+receiving-native	Stop containers	2026-12-07T23:19:39.5820520Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5820960Z  LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 07-DEC-2026 23:18:53
+receiving-native	Stop containers	2026-12-07T23:19:39.5821439Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5821655Z  Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+receiving-native	Stop containers	2026-12-07T23:19:39.5821983Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5822386Z  Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+receiving-native	Stop containers	2026-12-07T23:19:39.5823410Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5833300Z  TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+receiving-native	Stop containers	2026-12-07T23:19:39.5834364Z  System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+receiving-native	Stop containers	2026-12-07T23:19:39.5835264Z  Log messages written to /opt/oracle/diag/tnslsnr/9194f04acd17/listener/alert/log.xml
+receiving-native	Stop containers	2026-12-07T23:19:39.5836094Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+receiving-native	Stop containers	2026-12-07T23:19:39.5836852Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=9194f04acd17)(PORT=1521)))
+receiving-native	Stop containers	2026-12-07T23:19:39.5837379Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5837750Z  Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+receiving-native	Stop containers	2026-12-07T23:19:39.5838097Z  STATUS of the LISTENER
+receiving-native	Stop containers	2026-12-07T23:19:39.5838359Z  ------------------------
+receiving-native	Stop containers	2026-12-07T23:19:39.5838641Z  Alias                     LISTENER
+receiving-native	Stop containers	2026-12-07T23:19:39.5838957Z  Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+receiving-native	Stop containers	2026-12-07T23:19:39.5839272Z  Start Date                07-DEC-2026 23:18:53
+receiving-native	Stop containers	2026-12-07T23:19:39.5839532Z  Uptime                    0 days 0 hr. 0 min. 0 sec
+receiving-native	Stop containers	2026-12-07T23:19:39.5839796Z  Trace Level               off
+receiving-native	Stop containers	2026-12-07T23:19:39.5840043Z  Security                  ON: Local OS Authentication
+receiving-native	Stop containers	2026-12-07T23:19:39.5840289Z  SNMP                      OFF
+receiving-native	Stop containers	2026-12-07T23:19:39.5840493Z  Default Service           FREE
+receiving-native	Stop containers	2026-12-07T23:19:39.5840838Z  Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+receiving-native	Stop containers	2026-12-07T23:19:39.5841292Z  Listener Log File         /opt/oracle/diag/tnslsnr/9194f04acd17/listener/alert/log.xml
+receiving-native	Stop containers	2026-12-07T23:19:39.5841637Z  Listening Endpoints Summary...
+receiving-native	Stop containers	2026-12-07T23:19:39.5841902Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+receiving-native	Stop containers	2026-12-07T23:19:39.5842276Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=9194f04acd17)(PORT=1521)))
+receiving-native	Stop containers	2026-12-07T23:19:39.5842574Z  The listener supports no services
+receiving-native	Stop containers	2026-12-07T23:19:39.5842972Z  The command completed successfully
+receiving-native	Stop containers	2026-12-07T23:19:39.5843194Z  ORACLE instance started.
+receiving-native	Stop containers	2026-12-07T23:19:39.5843382Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5843579Z  Total System Global Area 1603398928 bytes
+receiving-native	Stop containers	2026-12-07T23:19:39.5843838Z  Fixed Size		    5033232 bytes
+receiving-native	Stop containers	2026-12-07T23:19:39.5844050Z  Variable Size		  620756992 bytes
+receiving-native	Stop containers	2026-12-07T23:19:39.5844266Z  Database Buffers	  973078528 bytes
+receiving-native	Stop containers	2026-12-07T23:19:39.5844487Z  Redo Buffers		    4530176 bytes
+receiving-native	Stop containers	2026-12-07T23:19:39.5844687Z  Database mounted.
+receiving-native	Stop containers	2026-12-07T23:19:39.5844863Z  Database opened.
+receiving-native	Stop containers	2026-12-07T23:19:39.5845032Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5845192Z  ORACLE DATABASE VERSION
+receiving-native	Stop containers	2026-12-07T23:19:39.5845456Z  ------------------------------------------------------------------------------------
+receiving-native	Stop containers	2026-12-07T23:19:39.5845863Z  Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+receiving-native	Stop containers	2026-12-07T23:19:39.5846183Z  Version 23.26.3.0.0
+receiving-native	Stop containers	2026-12-07T23:19:39.5846363Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5846512Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5846652Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5846845Z  CONTAINER: Resetting SYS and SYSTEM passwords.
+receiving-native	Stop containers	2026-12-07T23:19:39.5847089Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5847241Z  User altered.
+receiving-native	Stop containers	2026-12-07T23:19:39.5847413Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5847564Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5847712Z  User altered.
+receiving-native	Stop containers	2026-12-07T23:19:39.5848152Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5848370Z  CONTAINER: Creating app user for default pluggable database.
+receiving-native	Stop containers	2026-12-07T23:19:39.5848641Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5848804Z  Session altered.
+receiving-native	Stop containers	2026-12-07T23:19:39.5848978Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5849117Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5849268Z  User created.
+receiving-native	Stop containers	2026-12-07T23:19:39.5849422Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5849562Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5849721Z  Grant succeeded.
+receiving-native	Stop containers	2026-12-07T23:19:39.5849881Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5850097Z  CONTAINER: DONE: Creating app user for default pluggable database.
+receiving-native	Stop containers	2026-12-07T23:19:39.5850378Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5850524Z  #########################
+receiving-native	Stop containers	2026-12-07T23:19:39.5850712Z  DATABASE IS READY TO USE!
+receiving-native	Stop containers	2026-12-07T23:19:39.5850900Z  #########################
+receiving-native	Stop containers	2026-12-07T23:19:39.5851067Z  
+receiving-native	Stop containers	2026-12-07T23:19:39.5851240Z  ####################################################################
+receiving-native	Stop containers	2026-12-07T23:19:39.5851550Z  CONTAINER: The following output is now from the alert_FREE.log file:
+receiving-native	Stop containers	2026-12-07T23:19:39.5851970Z  ####################################################################
+receiving-native	Stop containers	2026-12-07T23:19:39.5852227Z  ===========================================================
+receiving-native	Stop containers	2026-12-07T23:19:39.5852520Z  Unable to obtain current patch information due to error: 20013
+receiving-native	Stop containers	2026-12-07T23:19:39.5852951Z  ===========================================================
+receiving-native	Stop containers	2026-12-07T23:19:39.5853187Z  2026-12-07T23:19:09.087409+00:00
+receiving-native	Stop containers	2026-12-07T23:19:39.5853466Z  PDB$SEED(2):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+receiving-native	Stop containers	2026-12-07T23:19:39.5853797Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+receiving-native	Stop containers	2026-12-07T23:19:39.5854053Z  2026-12-07T23:19:13.313102+00:00
+receiving-native	Stop containers	2026-12-07T23:19:39.5854304Z  FREEPDB1(3):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+receiving-native	Stop containers	2026-12-07T23:19:39.5854641Z  Completed: Pluggable database FREEPDB1 opened read write 
+receiving-native	Stop containers	2026-12-07T23:19:39.5854916Z  Completed: ALTER DATABASE OPEN
+receiving-native	Stop containers	2026-12-07T23:19:39.5855117Z  2026-12-07T23:19:14.681960+00:00
+receiving-native	Stop containers	2026-12-07T23:19:39.5855407Z  Thread 1 advanced to log sequence 13 (LGWR switch),  current SCN: 2303513
+receiving-native	Stop containers	2026-12-07T23:19:39.5855777Z    Current log# 1 seq# 13 mem# 0: /opt/oracle/oradata/FREE/redo01.log
+receiving-native	Stop containers	2026-12-07T23:19:39.5862165Z Stop and remove container: 0e389695ab184654b54ccb45ef59e14b_gvenzloraclefree23263slimfaststart_866c15
+receiving-native	Stop containers	2026-12-07T23:19:39.5866852Z ##[command]/usr/bin/docker rm --force 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Stop containers	2026-12-07T23:19:39.9737564Z 9194f04acd17473713767d56c51a0b5cc3edaa586f40612f4c1671be37eb03e7
+receiving-native	Stop containers	2026-12-07T23:19:39.9765816Z Remove container network: github_network_b8691d8c78bd45a8b49f0f8b93a50824
+receiving-native	Stop containers	2026-12-07T23:19:39.9769875Z ##[command]/usr/bin/docker network rm github_network_b8691d8c78bd45a8b49f0f8b93a50824
+receiving-native	Stop containers	2026-12-07T23:19:40.0351058Z github_network_b8691d8c78bd45a8b49f0f8b93a50824
+receiving-native	Complete job	﻿2026-12-07T23:19:40.0419526Z Cleaning up orphan processes
+receiving-native	Complete job	2026-12-07T23:19:40.0777996Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

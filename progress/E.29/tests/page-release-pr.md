@@ -1,0 +1,3 @@
+Freeze the already reviewed and merged Home page transfer from #1 as native SQLcl PROJECT release 1.2.0. Source remains the reviewed Home update. Native PROJECT moves the next release changelog to 1.2.0 and records lastReleaseVersion; no hand-authored replacement packaging is used.
+
+The required current-candidate native check must pass before this metadata enters main. Tag and ZIP packaging follow the resulting main merge, then deployment and exact target observations are recorded separately. Browser submission/history and screenshots remain unverified while application-window access is unavailable.

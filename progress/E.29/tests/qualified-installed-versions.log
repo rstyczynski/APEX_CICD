@@ -1,0 +1,58 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mBANNER_FULL[m                                                                            
+______________________________________________________________________________________ 
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free    
+Version 23.26.3.0.0                                                                    
+
+
+[1mVERSION_NO[m    
+_____________ 
+24.2.0        
+
+
+[1mCOMPONENT[m        [1mINSTALLED[m [1mVERSION[m    
+_____________ ____________ __________ 
+Foundation               1 2.0.0      
+Hello                    1 2.0.0      
+World                    1 2.0.0      
+
+
+[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+____________ __________ ______________ 
+Hello        2.0.0                   0 
+World        2.0.0                   0 
+
+
+[1mNAME[m                 [1mLINE[m [1mTEXT[m                                                             
+_________________ _______ ________________________________________________________________ 
+HELLO_CONSUMER          1 procedure hello_consumer (                                       
+HELLO_CONSUMER          2     p_request varchar2                                           
+HELLO_CONSUMER          3 ) as                                                             
+HELLO_CONSUMER          4 begin                                                            
+HELLO_CONSUMER          5     e29_bridge.template_write('Hello',                           
+HELLO_CONSUMER          6                               p_request,                         
+HELLO_CONSUMER          7                               'configured-greeting',             
+HELLO_CONSUMER          8                               sys.odcivarchar2list('Hello'));    
+HELLO_CONSUMER          9 end;                                                             
+WORLD_CONSUMER          1 procedure world_consumer (                                       
+WORLD_CONSUMER          2     p_request varchar2                                           
+WORLD_CONSUMER          3 ) as                                                             
+WORLD_CONSUMER          4 begin                                                            
+WORLD_CONSUMER          5     e29_bridge.template_write('World',                           
+
+[1mNAME[m                 [1mLINE[m [1mTEXT[m                                                             
+_________________ _______ ________________________________________________________________ 
+WORLD_CONSUMER          6                               p_request,                         
+WORLD_CONSUMER          7                               'configured-greeting',             
+WORLD_CONSUMER          8                               sys.odcivarchar2list('World'));    
+WORLD_CONSUMER          9 end;                                                             
+
+18 rows selected. 
+
+
+   [1mAPPLICATION_ID[m [1mOWNER[m            [1mALIAS[m            [1mVERSION[m    
+_________________ ________________ ________________ __________ 
+           829003 E29_QUALIFIED    E29-QUALIFIED    1.0.1      
+
+E29_NATIVE_COMPLETE
