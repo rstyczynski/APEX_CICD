@@ -1,8 +1,8 @@
 {
-  "utc": "2026-12-08T08:31:00.641987+00:00",
-  "static_links_checked": 80095,
+  "utc": "2026-12-08T08:58:30.686773+00:00",
+  "static_links_checked": 80119,
   "documents_checked": 232,
-  "manual_sql_expansions": 31,
+  "manual_sql_expansions": 32,
   "embedded_javascript_blocks_syntax_checked": 6,
   "prepared_pages_javascript_blocks": 3,
   "static_checks": "PASS",
