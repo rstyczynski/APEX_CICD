@@ -10,6 +10,26 @@ Primary feature PR1 first fails with ORA-20210; ordinary merge is policy-refused
 
 Forward primaryPR1 to companionPR1 and reverse companionPR2 to primaryPR3 retain original/receiving links and source attribution. Reverse order preserves the shared limit, dependent formatter and installation correction, excluding partner_diagnostic.sql. The companion was initially seeded with the wrong 1.x fixture. Its old line1 success is invalid as 2.x acceptance; companionPR3 restores the genuine E.28 template_write API and invalid-template refusal. Current [line1](tests/local-line1-receiving.log) and [line2](tests/local-line2-receiving.log) execute actual Oracle assertions with PASS markers and owned-schema cleanup. Hosted current companion checks also pass.
 
+### Receiving base verification
+
+On 2026-12-08, a fresh clone of the primary E.30 repository confirmed that `training/e30/receive-name-limit-base` resolves to the first parent of the [receiving PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3) merge. On that merge, `^1` selects the tip of `develop` immediately before the receiving changes landed.
+
+Run this audit from the primary clone. The final line displays the commit only if the tag and the PR merge's first parent resolve to the same commit.
+
+```bash
+git fetch origin tag training/e30/receive-name-limit-base
+merge_commit=$(gh pr view 3 -R rstyczynski/APEX_CICD_E.30 --json mergeCommit --jq '.mergeCommit.oid')
+audit_base=$(git rev-parse "${merge_commit}^1")
+tagged_base=$(git rev-parse 'training/e30/receive-name-limit-base^{commit}')
+test -n "$audit_base" && test "$audit_base" = "$tagged_base" && git show -s --format='%H %s' "$tagged_base"
+```
+
+The check passed. Both refs resolved to `dd631b0e87c5937c72ab489c7a7647e11dee6a4f`, the merge of [feature PR #1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1). The walkthrough's tag-based range returned these receiving SQL commits in order:
+
+1. `5036466` adds the shared greeting-length prerequisite.
+2. `94a2ffe` enforces the shared greeting-length limit.
+3. `d8e0245` installs the greeting limit before the dependent formatter.
+
 ## Native promotion and identity — PASS
 
 Primary checked PR5/6 freeze/promote patch1.2.1 to main tagv1.0.1; PR9/10/11 freeze/promote minor1.3.0 to main tagv1.1.0. Both fixture/native jobs pass. [Patch check](tests/patch-main-promotion-checks.log), [minor fixture](tests/minor-main-fixture-check.log), [minor native](tests/minor-main-native-check.log). The native job pins the official download/checksum, uses RUNNER_TEMP and always cleanup; source and tool metadata must remain unchanged after qualification.

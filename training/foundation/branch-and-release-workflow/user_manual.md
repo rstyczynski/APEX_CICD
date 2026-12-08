@@ -153,20 +153,7 @@ Run the commands in the integrated terminal. The tag listing shows the remote na
 
 Complete [Map partner tags to avoid name collisions](#map-partner-tags) in the primary clone before inspecting the transfers.
 
-The primary repository's `training/e30/receive-name-limit-base` tag names the `feature-trim-name` merge from PR #1. That commit was the tip of `develop` when `receive-name-limit` was created. This example applies NFR-6 by using the tag as the fixed base.
-
-To audit the tag's source, run these two commands in Terminal A from the primary E.30 clone. `gh pr view` looks up the merge commit of the primary receiving [PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3). `^1` selects its first parent, the tip of `develop` immediately before the merge.
-
-```{#find-receiving-base .bash}
-merge_commit=$(gh pr view 3 -R rstyczynski/APEX_CICD_E.30 --json mergeCommit --jq '.mergeCommit.oid')
-git show -s --oneline "${merge_commit}^1"
-```
-
-The audit prints the merge commit for feature PR #1. The log command below uses the tag to refer to that commit.
-
-The log pins that historical base so it can still show the three receiving SQL commits after PR #3 has merged. Using today's `origin/develop` as the base would exclude those commits because they are already in its history. For a live comparison before a branch is merged, comparing against the current target branch is usually enough. Pin the old base when you want to inspect what was added from that specific point in history.
-
-`origin/receive-name-limit` is a remote-tracking branch ref. It reflects the last fetched tip from `origin` and can move on a later fetch. The example pins only the base.
+Fetch `training/e30/receive-name-limit-base` from `origin` and use it as the fixed starting point. The tag identifies the feature PR #1 merge that preceded the receiving changes. The range lists the three SQL commits up to the fetched `origin/receive-name-limit` branch tip, even after PR #3 merged them into `develop`. [Receiving base verification](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_tests.md#receiving-base-verification){#find-receiving-base}.
 
 ```bash
 git fetch origin tag training/e30/receive-name-limit-base
