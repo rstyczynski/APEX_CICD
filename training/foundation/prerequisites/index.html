@@ -26,17 +26,20 @@
       <li><strong>E.27 / E.27.1 and E.28.</strong> You can complete the Git transfer and pull request exercises without a local database. GitHub Actions starts its own temporary Oracle service. For optional local SQL validation, work with the lab operator. You need Python 3, the APEX_CICD checkout with the fixture verifier and test manifest, and an existing <code>apex-cicd</code> Podman connection with the <code>apex-db</code> container, Oracle <code>FREEPDB1</code> and SQL*Plus. See the <a href="../selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">E.27 Oracle validation instructions</a>.</li>
       <li><strong>E.29 and E.30.</strong> You can complete the Git and release ZIP inspection steps without a database. Live deployment and migration use an already prepared Podman lab with Oracle, APEX and ORDS. The lab operator provides the running <code>apex-db</code> container on the <code>apex-cicd</code> connection, the <code>FREEPDB1</code> database service and the <code>E1_DEV_C</code> APEX workspace. Browser exercises also require an APEX workspace login.</li>
     </ul>
+    <p>If you need to build the lab from scratch, follow the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/deploy.md#fresh-walkthrough-infrastructure-sequence">Podman lab installation guide</a> to install Oracle, APEX and ORDS. Then <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.1/cicd-walkthrough.md#initialize-project-delivery-control">initialize project delivery control</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.1/cicd-walkthrough.md#provision-each-assigned-area">provision developer area C</a> for the <code>E1_DEV_C</code> workspace and login used in E.29 and E.30.</p>
     <p>Follow the <a href="../apex-page-transfer-and-migration/?mode=cli#prepare-a-fresh-oracle-and-apex-training-target">Oracle and APEX training target setup</a> for E.29 and E.30. It shows how to create a disposable schema and generate its credentials for SQLcl. For E.30, select the <code>e30-patch</code> or <code>e30-migration</code> profile for the route you plan to run, with a separate private credential file for each target.</p>
 
     <h2>1. Install the tools</h2>
     <ul>
       <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>.</li>
       <li><strong>GitHub CLI.</strong> Install <a href="https://cli.github.com/">GitHub CLI</a> and make sure <code>gh</code> is on PATH in that terminal.</li>
+      <li><strong>Python 3.</strong> Install Python 3 for the local Oracle checks and the E.29/E.30 release ZIP verification and deployment helpers. Make sure <code>python3</code> is on PATH in that terminal.</li>
       <li><strong>Editor (optional).</strong> To open files from the terminal with VS Code, <a href="https://code.visualstudio.com/docs/configure/command-line">add <code>code</code> to PATH</a> and check <code>code --version</code>. You can use any editor or file manager.</li>
     </ul>
-    <p>Open a Bash terminal and check both installations. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
+    <p>Open the Bash terminal you will use for the exercises and run the version checks below. Run the Python 3 check if you plan to use the Python helpers. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
     <pre><code>git --version
-gh --version</code></pre>
+gh --version
+python3 --version</code></pre>
 
     <h2>2. Get repository access and sign in</h2>
     <p>Open <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x">Foundation 1.x</a> and <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x">Foundation 2.x</a>. For private repositories, use your <a href="https://github.com/signup">GitHub account</a> to request read access from the trainer or owner and accept the invitations with that account. Read access is enough for the local transfer exercise. Public repositories allow anonymous Git clone and fetch. The CLI lesson also checks your GitHub CLI login.</p>
