@@ -285,8 +285,8 @@ git status --short --branch
 
 ```bash
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git
-git fetch --no-tags partner main
-git fetch --no-tags partner tag training/e27/trim
+git fetch partner main
+git fetch partner tag training/e27/trim
 git show training/e27/trim -- sql/format_message.sql
 git diff HEAD training/e27/trim -- sql/format_message.sql
 ```
@@ -389,7 +389,7 @@ Use the terminal where you set `E27_TRAINING`. Clone 1.x, then set the local mai
 ```bash
 git clone https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git "$E27_TRAINING/foundation-1x"
 cd "$E27_TRAINING/foundation-1x"
-git fetch --no-tags origin tag training/e27/trim
+git fetch origin tag training/e27/trim
 git switch --detach training/e27/trim
 git switch -C main
 git config user.name 'Foundation training'
@@ -497,8 +497,8 @@ Fetch 2.x main and inspect the changed files in all four source commits.
 
 ```bash
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git
-git fetch --no-tags partner main
-git fetch --no-tags partner tag training/e27/limit tag training/e27/diagnostics tag training/e27/formatter tag training/e27/install
+git fetch partner main
+git fetch partner tag training/e27/limit tag training/e27/diagnostics tag training/e27/formatter tag training/e27/install
 git show --format=oneline --name-only \
   training/e27/limit \
   training/e27/diagnostics \

@@ -111,7 +111,7 @@ E28_ROOT=$(git rev-parse --show-toplevel)
 mkdir -p "$E28_ROOT/.local-apex/E.28/lesson/forward"
 git clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git "$E28_ROOT/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x"
 cd "$E28_ROOT/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x"
-git fetch --no-tags origin tag training/e28/trim-base
+git fetch origin tag training/e28/trim-base
 git show --stat training/e28/trim-base
 ```
 
@@ -193,8 +193,8 @@ In the receiving 2.x clone, add the named partner remote, fetch its main, start 
 
 ```bash
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git
-git fetch --no-tags partner main
-git fetch --no-tags partner tag training/e28/trim
+git fetch partner main
+git fetch partner tag training/e28/trim
 git switch -c receive/trim-name training/e28/trim-base
 git cherry-pick -x training/e28/trim
 git diff training/e28/trim-base HEAD -- sql
@@ -343,7 +343,7 @@ E28_ROOT=$(git rev-parse --show-toplevel)
 mkdir -p "$E28_ROOT/.local-apex/E.28/lesson/reverse"
 git clone https://github.com/rstyczynski/APEX_CICD_E.28.git "$E28_ROOT/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28"
 cd "$E28_ROOT/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28"
-git fetch --no-tags origin tag training/e28/limit-base
+git fetch origin tag training/e28/limit-base
 git show --stat training/e28/limit-base
 ```
 
@@ -448,8 +448,8 @@ Run in the 1.x exercise clone you just created. Fetch the 2.x sender’s `main` 
 
 ```bash
 git remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git
-git fetch --no-tags partner main
-git fetch --no-tags partner tag training/e28/limit tag training/e28/formatter tag training/e28/install
+git fetch partner main
+git fetch partner tag training/e28/limit tag training/e28/formatter tag training/e28/install
 git switch -c receive/name-limit training/e28/limit-base
 git cherry-pick -x training/e28/limit training/e28/formatter training/e28/install
 git log --reverse --format=full training/e28/limit-base..HEAD

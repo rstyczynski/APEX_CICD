@@ -206,9 +206,9 @@ The sprint PR has already merged. This local replay starts at the historical rec
 
 ```bash
 git -C "$E29_WORK/APEX_CICD_E.29" remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
-git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags origin tag training/e29/page-base
-git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags partner main
-git -C "$E29_WORK/APEX_CICD_E.29" fetch --no-tags partner tag training/e29/page
+git -C "$E29_WORK/APEX_CICD_E.29" fetch origin tag training/e29/page-base
+git -C "$E29_WORK/APEX_CICD_E.29" fetch partner main
+git -C "$E29_WORK/APEX_CICD_E.29" fetch partner tag training/e29/page
 git -C "$E29_WORK/APEX_CICD_E.29" switch -c rehearse-page training/e29/page-base
 git -C "$E29_WORK/APEX_CICD_E.29" cherry-pick -x training/e29/page
 git -C "$E29_WORK/APEX_CICD_E.29" diff training/e29/page-base HEAD -- src
@@ -297,9 +297,9 @@ In the progress shell, fetch the two training tags from the receiver and run the
 
 ```bash
 receiver="$E29_WORK/APEX_CICD_E.29"
-git -C "$receiver" fetch --no-tags origin tag training/e29/page-base tag training/e29/page-pick
+git -C "$receiver" fetch origin tag training/e29/page-base tag training/e29/page-pick
 test "$(git -C "$receiver" rev-parse HEAD^)" = "$(git -C "$receiver" rev-parse training/e29/page-base)"
-git -C "$receiver" fetch --no-tags partner tag training/e29/page
+git -C "$receiver" fetch partner tag training/e29/page
 source_commit=$(git -C "$receiver" rev-parse 'training/e29/page^{commit}')
 git -C "$receiver" log -1 --format=%B | grep -Fx "(cherry picked from commit ${source_commit})"
 git -C "$receiver" diff --exit-code training/e29/page-pick HEAD -- src
@@ -408,7 +408,7 @@ In either mode, run the shared Bash commands from the progress checkout. Git fet
 repo="$E29_WORK/APEX_CICD_E.29"
 out="$repo/artifact"
 mkdir -p "$out"
-git -C "$repo" fetch --no-tags origin tag training-bug69-page
+git -C "$repo" fetch origin tag training-bug69-page
 gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$out"
 test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-page^{commit}')"
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
@@ -419,7 +419,7 @@ python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-page "$out/e2
 repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
 out="$repo/artifact"
 mkdir -p "$out"
-git -C "$repo" fetch --no-tags origin tag training-bug69-legacy
+git -C "$repo" fetch origin tag training-bug69-legacy
 gh release download training-bug69-legacy --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
 test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-legacy^{commit}')"
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
@@ -952,7 +952,7 @@ In either mode, run the shared Bash commands from the progress checkout. Git fet
 repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
 out="$repo/artifact/foundation"
 mkdir -p "$out"
-git -C "$repo" fetch --no-tags origin tag training-bug69-foundation
+git -C "$repo" fetch origin tag training-bug69-foundation
 gh release download training-bug69-foundation --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
 test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-foundation^{commit}')"
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
@@ -1105,7 +1105,7 @@ In either mode, run the shared Bash commands from the progress checkout. Git fet
 repo="$E29_WORK/APEX_CICD_E.29"
 out="$repo/artifact/hello"
 mkdir -p "$out"
-git -C "$repo" fetch --no-tags origin tag training-bug69-hello
+git -C "$repo" fetch origin tag training-bug69-hello
 gh release download training-bug69-hello --repo rstyczynski/APEX_CICD_E.29 --dir "$out"
 test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-hello^{commit}')"
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
@@ -1321,7 +1321,7 @@ In either mode, run the shared Bash commands from the progress checkout. Git fet
 repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
 out="$repo/artifact/world"
 mkdir -p "$out"
-git -C "$repo" fetch --no-tags origin tag training-bug69-world
+git -C "$repo" fetch origin tag training-bug69-world
 gh release download training-bug69-world --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
 test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-world^{commit}')"
 (cd "$out" && shasum -a 256 -c SHA256SUMS)
@@ -1584,7 +1584,7 @@ end;
   test -f "$repo/.dbtools/project.config.json"
   python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-baseline-observe.sql "$E29_UI_WORK/before.log" --role visual_target
   mkdir -p "$repo/artifact"
-  git -C "$repo" fetch --no-tags origin tag training-bug69-page
+  git -C "$repo" fetch origin tag training-bug69-page
   gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$repo/artifact"
   python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-page "$repo/artifact/e29-page-bug69-1.2.1.zip" "$E29_UI_WORK/page-receipt.json"
   python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-preserve-before.sql "$E29_UI_WORK/snapshot.log" --role visual_target
