@@ -8,6 +8,8 @@ Source: PBI-129 paragraph 1, PLAN paragraphs 1/3 and E.28 receiving review. Actu
 
 ## R29-2 — Browser page and exact persisted greeting: pending external UI access
 
+Current inventory counts are unknown, not observed zero: see the [explicit evidence correction](tests/window-inventory-correction.md). Chrome/IAB and native Chrome still fail directly. Another native route requires knowing an already isolated training context; the environment-information question remains pending.
+
 Source: PBI-129 Test and PLAN paragraph 2. [Qualified before metadata](tests/qualified-before.log) and [after metadata](tests/qualified-after.log) prove actual installed label/title. [HTTP](tests/qualified-http-summary.log) proves login reachability. Neither proves visible browser behavior. Before/after viewport captures, submission through updated control, refreshed Greeting history and exact persisted browser text remain mandatory and unverified. Optional distinct choices exist; zero matching greetings is recorded in [preparation](tests/qualified-browser-choices.log). [Blocker audit](sprint_E.29_remaining_requirements.md#application-and-graphical-access) records exact failures and alternatives.
 
 ## R29-3 — Actual Foundation upgrade, separate windows and coexistence: verified functional behavior

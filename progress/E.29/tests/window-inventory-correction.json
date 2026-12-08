@@ -1,0 +1,30 @@
+{
+  "source": "Current CUA getState with explicit Array.isArray check; exact arguments/results in chat archive",
+  "training_apps": {
+    "Chrome": {
+      "running": true,
+      "window_inventory_present": false,
+      "window_count": null
+    },
+    "Safari": {
+      "running": true,
+      "window_inventory_present": false,
+      "window_count": null
+    },
+    "VS Code": {
+      "running": true,
+      "window_inventory_present": false,
+      "window_count": null
+    }
+  },
+  "withdrawn_inference": "Missing optional windows lists were previously coalesced to zero; those counts are unverified",
+  "current_direct_errors": {
+    "chrome": "The browser access host is unavailable",
+    "iab": "The browser access host is unavailable",
+    "native_chrome": "Computer Use server error -10005: cgWindowNotFound"
+  },
+  "root_cause": "unknown",
+  "ui_acceptance": "UNVERIFIED",
+  "recorded_at": "2026-12-08T00:37:55.093333+00:00",
+  "observation_time": "Use the actual CUA event timestamp in the linked chat tool archive; this receipt time is not a reconstructed tool timestamp"
+}

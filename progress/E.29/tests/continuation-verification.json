@@ -9,10 +9,20 @@
     "native Chrome cgWindowNotFound"
   ],
   "native_accessible_windows": {
-    "Chrome": 0,
-    "Safari": 0,
-    "VS Code": 0
+    "Chrome": null,
+    "Safari": null,
+    "VS Code": null
   },
   "static_checks": "PASS; manual and gallery scripts included",
-  "remaining_acceptance": "actual screenshots/browser greeting/graphical replay/visual navigation/live demo and dependent closure remain unverified"
+  "remaining_acceptance": "actual screenshots/browser greeting/graphical replay/visual navigation/live demo and dependent closure remain unverified",
+  "window_inventory_correction": {
+    "corrected_at": "2026-12-08T00:37:55.093333+00:00",
+    "reason": "The earlier diagnostic coalesced missing optional window inventory to zero; count presence was not recorded, so zero counts were not established",
+    "original_reported_values": {
+      "Chrome": 0,
+      "Safari": 0,
+      "VS Code": 0
+    },
+    "authoritative_correction": "window-inventory-correction.md"
+  }
 }

@@ -1,5 +1,7 @@
 # E.29 retained execution and input inventory
 
+[Native window-inventory correction](window-inventory-correction.md) supersedes unverified zero-window summaries. This concerns UI inventory only; recorded consumer maintenance/version measurements and actual capture-file counts are separate observations.
+
 [Functional verification](../sprint_E.29_tests.md) identifies which records qualify each claim. Retained failure/characterization logs are not relabeled pass. SQL files are inputs; their existence does not prove execution. Logs with `qualified-` refer to target829003. Unprefixed earlier window logs refer to characterization target829002. Historical unportable diagnostic mapping inputs are preserved as recorded, not current operating instructions. JSON files are structured receipts, not user-facing transcripts.
 
 - [app-source-provenance.json](app-source-provenance.json)
@@ -271,3 +273,5 @@
 - [retry-2-preservation.log](retry-2-preservation.log)
 - [retry-2-local-http.log](retry-2-local-http.log)
 - [document-cache-regression.json](document-cache-regression.json)
+- [window-inventory-correction.md](window-inventory-correction.md)
+- [window-inventory-correction.json](window-inventory-correction.json)

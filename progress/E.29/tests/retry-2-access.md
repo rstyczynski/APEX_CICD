@@ -1,5 +1,7 @@
 # E.29 second same-chat retry: access recheck
 
+**Window-inventory correction — 2026-12-08:** Earlier zero-window claims in dated records below used a fallback that could mask missing data and were not established. Current inventory omits window lists, so counts are unknown. Use the [corrected observation](window-inventory-correction.md). Direct browser-host/native Chrome failures remain observed; no root cause or UI success is inferred.
+
 The immediately created native history snapshot records the preceding incomplete response and current retry request. Exact current calls and returned results are retained in the [chat tool archive](../chat/index.html). This engineering record describes those observed results; it is not raw terminal output or a replacement transcript.
 
 The current isolated Chrome call uses `createBrowserTab('chrome', 'http://127.0.0.1:8080/ords/f?p=829003:1', {sessionName:'🧪 E29 finalization'})`; it returns **The browser access host is unavailable**. The built-in browser call with the same target and visible:true returns the same error. Privacy-preserving native inventory emits selected application IDs and window counts only: Chrome, Safari and VS Code each have zero accessible windows. Native selection `getApp('com.google.Chrome')` returns **Computer Use server error -10005: cgWindowNotFound**. No application/monitor capture or unrelated window content was emitted.

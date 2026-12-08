@@ -1,5 +1,7 @@
 # E.29 resumable handover
 
+**Window-inventory correction — 2026-12-08:** Earlier zero-window claims in dated records below used a fallback that could mask missing data and were not established. Current inventory omits window lists, so counts are unknown. Use the [corrected observation](tests/window-inventory-correction.md). Direct browser-host/native Chrome failures remain observed; no root cause or UI success is inferred.
+
 **Execution remains in progress.** Native page receiving/release, actual Foundation schema/API expansion, separate caller windows, mixed operation, interrupted recovery and preservation are verified. The running-app browser journey, application screenshots and final graphical demonstration are blocked by unavailable computer/browser access. [Remaining requirements and exact continuation](sprint_E.29_remaining_requirements.md) records the unmet criteria, actual failures, alternatives and external change needed. This is not a sprint closure or acceptance record.
 
 ## Review materials
@@ -35,3 +37,5 @@ The second same-chat retry again confirms the same current browser/native-window
 The [third same-chat retry audit](sprint_E.29_remaining_requirements.md#third-same-chat-retry--2026-12-08) records renewed browser/native failure, absent optional native launch support and unchanged mandatory UI criteria. Its immediate/final [history snapshots](chat/index.html) preserve the actual continuation and explicit coverage limits. Restore desktop Computer Use/browser access before the recorded exact UI continuation; qualifying state and lifecycle remain preserved.
 
 The [fourth same-chat retry audit](sprint_E.29_remaining_requirements.md#fourth-same-chat-retry--2026-12-08) again verifies the current browser/native-window failure and audits every remaining criterion. Immediate/final [history snapshots](chat/index.html) preserve the continuation within explicit coverage. Qualifying work and truthful unfinished lifecycle remain unchanged.
+
+The [fifth same-chat retry](sprint_E.29_remaining_requirements.md#fifth-same-chat-retry--2026-12-08) corrects the native window-count inference and preserves actual current browser/native Chrome errors. Window counts are unknown, while the three processes are reported running. An environment-information question asks which native app is already isolated to E.29, allowing a safe alternative retry if confirmed; no answer is inferred. The preserved real Git/native/Oracle results remain independently verified.

@@ -1,5 +1,7 @@
 # E.29 functional verification record
 
+**Window-inventory correction — 2026-12-08:** Earlier zero-window claims in dated records below used a fallback that could mask missing data and were not established. Current inventory omits window lists, so counts are unknown. Use the [corrected observation](tests/window-inventory-correction.md). Direct browser-host/native Chrome failures remain observed; no root cause or UI success is inferred.
+
 The [checklist](sprint_E.29_requirements_evidence.md) owns mandatory acceptance. The local authorized PLAN profile is Test none / Regression none for this Elaboration experiment; no automated A/B suite or manifest is fabricated. Explicit live acceptance and affected regressions below still run. The sprint is not accepted: browser interaction and the illustrated graphical journey remain unverified.
 
 ## Qualifying replay
