@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundation training prerequisites</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 1rem 0 .5rem; }
+    h2 { font-size: 1.25rem; margin: 1.75rem 0 .5rem; }
+    p { margin: .5rem 0 1rem; }
+    li + li { margin-top: .35rem; }
+    pre { overflow-x: auto; padding: .8rem 1rem; background: color-mix(in srgb, CanvasText 8%, Canvas); border-radius: .4rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Training"><a href="../">Foundation training contents</a></nav>
+    <h1>Foundation training prerequisites</h1>
+    <p>Set up your terminal and check access to both Foundation repositories before starting Selective SQL transfers in CLI mode.</p>
+
+    <h2>1. Install the tools</h2>
+    <ul>
+      <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>.</li>
+      <li><strong>GitHub CLI.</strong> Install <a href="https://cli.github.com/">GitHub CLI</a> and make sure <code>gh</code> is on PATH in that terminal.</li>
+      <li><strong>Editor (optional).</strong> To open files from the terminal with VS Code, <a href="https://code.visualstudio.com/docs/configure/command-line">add <code>code</code> to PATH</a> and check <code>code --version</code>. You can use any editor or file manager.</li>
+    </ul>
+    <p>Open a Bash terminal and check both installations. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
+    <pre><code>git --version
+gh --version</code></pre>
+
+    <h2>2. Get repository access and sign in</h2>
+    <p>Open <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x">Foundation 1.x</a> and <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x">Foundation 2.x</a>. For private repositories, use your <a href="https://github.com/signup">GitHub account</a> to request read access from the trainer or owner and accept the invitations with that account. Read access is enough for the local transfer exercise. Public repositories allow anonymous Git clone and fetch. The CLI lesson also checks your GitHub CLI login.</p>
+    <p>Start <code>gh auth login</code> with the browser and HTTPS options. Complete authorization with the invited account, then run <code>gh auth setup-git</code> to register GitHub CLI as Git’s HTTPS credential helper for GitHub.com. GitHub CLI obtains the token during browser sign-in. Use your system credential store for persistent login.</p>
+    <pre><code>gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git --hostname github.com</code></pre>
+
+    <h2 id="personal-access-token">If you need to supply a personal access token</h2>
+    <p>Follow <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub’s instructions for creating a token</a>. Choose an expiration date. Where your account and approved credential manager support fine-grained tokens, select the two repositories and grant read access to Contents. Check GitHub’s limitations for repository collaborators before choosing this option.</p>
+    <p>For local Git over HTTPS, supply the token to your approved credential manager at its credential prompt. For <code>gh</code>, the following Bash block reads the token without echoing it and exports it only in this terminal. Keep the token out of remote URLs, shell history, checkout files and logs. Close the terminal or run <code>unset GH_TOKEN</code> when you finish. If Git already uses GitHub CLI as its credential helper, that helper can use the same terminal’s <code>GH_TOKEN</code>.</p>
+    <pre><code>set +x
+if IFS= read -r -s -p 'GitHub token: ' FoundationToken &amp;&amp; [[ -n $FoundationToken ]]; then
+  export GH_TOKEN="$FoundationToken"
+fi
+unset FoundationToken
+printf '\n'</code></pre>
+
+    <h2>3. Verify access before cloning</h2>
+    <p>Run the checks from the terminal you’ll use for the exercises. The first command shows your active GitHub login. The other two check the exact HTTPS remotes used by the lesson and should each print a commit ID and <code>refs/heads/main</code>.</p>
+    <pre><code>gh api --hostname github.com user --jq .login
+git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git refs/heads/main
+git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git refs/heads/main</code></pre>
+    <p>If the login is wrong, check the selected GitHub CLI account and whether a token is overriding it. If Git reports “repository not found” or an authentication error, confirm you accepted both invitations and that your HTTPS credential helper is using the invited account. Ask the repository owner to verify access if either remote still fails.</p>
+    <p><a href="../selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
+
+    <h2>Optional Oracle validation</h2>
+    <p>The Git transfer exercises run locally with the tools above. To repeat the SQL fixture checks, work with the lab operator. You need Python 3, the APEX_CICD checkout containing the E.27 verifier and test manifest, and the prepared <code>apex-cicd</code> Podman connection and <code>apex-db</code> container with Oracle <code>FREEPDB1</code> and SQL*Plus. See the lesson’s <a href="../selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">Oracle validation instructions</a>.</p>
+  </main>
+</body>
+</html>
