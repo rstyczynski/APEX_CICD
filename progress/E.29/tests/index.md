@@ -342,3 +342,9 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 [archive-inherited-redaction-correction.json](archive-inherited-redaction-correction.json)
 
 [final-scoped-privacy-check.json](final-scoped-privacy-check.json)
+
+
+[Seventeenth-continuation source/evidence and blocker review](retry-17-review.md)
+
+
+[Seventeenth-continuation exact known-credential/source check](retry17-scoped-privacy-check.json)

@@ -14,7 +14,7 @@ The first baseline deployment failed at seed with ORA-20302. Source review found
 
 ## UI and archive
 
-The browser host is unavailable, Chrome/Safari native capture returns cgWindowNotFound and VS Code control timed out. There are no fabricated screenshots. Native history read succeeded outside the sandbox after the sandboxed attempt failed; exact coverage is in the chat index.
+Initial browser-host/native attempts failed with cgWindowNotFound and a VS Code timeout. These historical failures are superseded by the actual native Chrome/VS Code evidence below; the current credential hand-off is recorded separately. No screenshots are fabricated. Native history read succeeded outside the sandbox after the sandboxed attempt failed; exact coverage is in the chat index.
 
 ## Corrected qualifying increment
 
@@ -22,7 +22,7 @@ The first mapped 829002 caller-switch experiment lacked the inherited PBI-050 Fo
 
 Native source verification covers changes before freezing; frozen release validation uses disclosed accepted-source branches. Primary Hello source/release PRs pass current hosted checks and review before merge. The new API binds actual structured entry IDs and rejects unknown templates without writes. The domain package is application behavior; narrow helpers remain one-invocation/byte-comparison glue. GitHub Actions owns visible sequencing, Git owns history and SQLcl PROJECT owns delivery. Root production source/method pins remain unchanged.
 
-The complete-source switchable manual, honest empty gallery, 19-slide editable review draft and standalone walkthrough are prepared. All renders are inspected. Actual app screenshots, browser submission/refreshed history, VS Code execution, visual mode/gallery checks and live demonstration remain external UI dependencies; [blocker audit](sprint_E.29_remaining_requirements.md) states observed errors and supported alternatives. No closure is asserted.
+The complete-source switchable manual,29-capture gallery,19-slide editable review draft and standalone walkthrough are prepared. Actual native GitHub/VS Code and APEX login/recovery captures, graphical source replay and published mode/gallery checks now pass. Authenticated Home/greeting/component views and the live running-app demonstration require the user-operated password change; [blocker audit](sprint_E.29_remaining_requirements.md) records the exact boundary. No closure is asserted.
 
 ## Controlled visual baseline preparation
 
