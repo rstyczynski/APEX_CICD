@@ -303,7 +303,7 @@ exercise clone and inspect the recorded receiver base.</p>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/forward/APEX_CICD_E.28_Foundation_2x&quot;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/trim-base</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/trim-base</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/trim-base</span></code></pre></div>
 </section>
 <section id="clone-the-2.x-receiver-in-vs-code" class="level3 vscode">
@@ -396,8 +396,8 @@ main, start the receiving branch at its baseline and cherry-pick only
 the whitespace correction. The <code>-x</code> option records the source
 commit in the receiving commit message.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28.git</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/trim</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e28/trim</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/trim-name training/e28/trim-base</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/trim</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff training/e28/trim-base HEAD <span class="at">--</span> sql</span>
@@ -619,7 +619,7 @@ exercise clone and inspect the recorded receiver base.</p>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse&quot;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.28.git <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E28_ROOT</span><span class="st">/.local-apex/E.28/lesson/reverse/APEX_CICD_E.28&quot;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e28/limit-base</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e28/limit-base</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--stat</span> training/e28/limit-base</span></code></pre></div>
 </section>
 <section id="clone-the-1.x-receiver-in-vs-code" class="level3 vscode">
@@ -736,8 +736,8 @@ sender’s <code>main</code> from GitHub, create the receiving branch at
 its recorded baseline and cherry-pick the three mapped commits with
 source trailers.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e28/limit tag training/e28/formatter tag training/e28/install</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e28/limit tag training/e28/formatter tag training/e28/install</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> receive/name-limit training/e28/limit-base</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>full training/e28/limit-base..HEAD</span>
