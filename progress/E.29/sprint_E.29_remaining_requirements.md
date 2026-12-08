@@ -33,3 +33,5 @@ Complete the actual graphical Git selection/review walkthrough in a new disposab
 ## Dependent lifecycle work
 
 Final R29-5 illustration/navigation acceptance and R29-6 live demonstration/final audit/closure depend on those missing actual UI observations. No additional application implementation or prepared-target setup is now required before the before-state capture. PLAN remains Progress/YOLO; board/PBI remain under construction. No acceptance or closure is recorded. A transient publication connection failure recovered through native Git and is not an ongoing blocker. R29-7's immediate/final snapshots preserve accessible actual turns/tool activity with explicit buffer/truncation/media limits; later messages are captured on continuation.
+
+The fifteenth-continuation final history refresh was denied before execution (`rejected by user`). The actual immediate archive remains preserved; both indexes disclose its exact coverage and later-message gap. The denied refresh is an additional unfinished archive action and needs a future explicitly authorized continuation. No alternative transcript is reconstructed and no denial is bypassed.

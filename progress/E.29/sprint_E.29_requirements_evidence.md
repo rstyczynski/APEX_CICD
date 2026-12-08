@@ -33,3 +33,5 @@ Source: current execution instructions, canonical manager and local P8/P9. Setup
 ## R29-7 — Accessible conversation archive: verified within disclosed coverage
 
 Source: current chat archive instructions. [Archive index](chat/index.md) links timestamp/thread snapshots, readable User/Assistant conversation, separate associated tools and structured source. Native app-server thread/read plus accessible persisted records are used; sandbox failure was retried outside sandbox. Coverage, truncation, omitted media, redactions and buffered/later turns are explicit per snapshot. No reconstructed turns or completeness claim. Refresh before final response; messages emitted after a snapshot are covered on the next continuation.
+
+Current archive limitation: the fifteenth-continuation final reader invocation was denied with `rejected by user` before execution. The successful immediate snapshot is preserved, and both chat indexes disclose its cutoff and the later uncaptured turns. A final refresh remains unmet; the denied action was not retried or bypassed.

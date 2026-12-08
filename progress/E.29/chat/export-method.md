@@ -19,3 +19,7 @@ The Product Owner explicitly renewed the history archive request after interrupt
 ## Coverage resumed after the thirteenth final-refresh denial
 
 The thirteenth final reader invocation was denied with `rejected by user` before execution, and the turn was then interrupted. The Product Owner's new explicit archive request authorized the successful immediate fourteenth snapshot `20261208T064112264781Z_01a252ae-5cc7-71b1-922a-af3427f0b73f`. This later snapshot preserves that actual denial and the interruption/retry instructions within its stated cutoff. The denied invocation is never labeled an export, and no missing event is reconstructed.
+
+## Fifteenth continuation final-refresh denial
+
+The fifteenth-continuation final history-reader command was denied before execution with “rejected by user” and was not rerun or bypassed. The successful immediate snapshot 20261208T064253924744Z_01a252ae-5cc7-71b1-922a-af3427f0b73f remains the latest export (messages1–132,970 tool records, with its disclosed cutoff). Later Chrome failure/audit edits, this denial and following turns are outside that snapshot; no transcript is reconstructed. Preserve them on a future explicitly authorized continuation.
