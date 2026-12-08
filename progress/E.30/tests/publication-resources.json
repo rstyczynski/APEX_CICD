@@ -1,6 +1,6 @@
 {
-  "captured_utc": "2026-12-08T13:35:00.469563+00:00",
-  "pages_revision": "9b6aa49f2f0d5699f2967b632e017bcdba1d0ebe",
+  "captured_utc": "2026-12-08T13:37:53.606135+00:00",
+  "pages_revision": "246bda07fb0c7f38f924b858872be7dd3ba27c9e",
   "method": "HTTP200 and exact reviewed-tree resource byte comparison; native Chrome mode/navigation inspection is separate",
   "resources": [
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "training/e30/sprint_E.30_documentation_audit.md",
-      "sha256": "14bf2d24a0c4cbcc4e2f3b16263d2f9c7e3381974a057b849bef6ab126792108",
-      "bytes": 8887,
+      "sha256": "e62e746fa2defc0b548b04c32aff2fd73f9b73a061d589467c43baf52346aafd",
+      "bytes": 9888,
       "match": true
     },
     {
@@ -430,6 +430,72 @@
       "match": true
     },
     {
+      "path": "training/e30/screenshots/raw/native-release-preparation-pr.png",
+      "sha256": "cf9d040f7b4481687aa117c71abc2308c430649cc959d2b8ef7d894c83dc4f40",
+      "bytes": 557778,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-dark-modern-selection.png",
+      "sha256": "6c4d788be5ee68f0c489dedd1e79e0849d8a180053f3ef981a397f7598d4b76c",
+      "bytes": 424857,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-create-terminal-command.png",
+      "sha256": "841aad3e1e1af0c95cd8813e6064e0560a20bb55b89220a173ef6f2237308b5b",
+      "bytes": 273137,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-owned-workspace-trust.png",
+      "sha256": "2e48421f557d6473ea0894626ac8fdab4f137f206517473f5776021779ee10aa",
+      "bytes": 248659,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-real-primary-clone.png",
+      "sha256": "bc2ed5ed4ee859124d1d76dbeeee82a13cb91520b3a9991e03523010fd70ac52",
+      "bytes": 256989,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-baseline-and-main-history.png",
+      "sha256": "340178058447ceca87a903946cede50c2612fe4cb7d9f3de7862f920594d90a3",
+      "bytes": 375333,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-released-history-returned-to-develop.png",
+      "sha256": "2d4031ae0cb9e9328a4c2a0f767698f9ec978d57413d0304b3178ac21d5d0551",
+      "bytes": 419227,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-fetch-partner-source.png",
+      "sha256": "1349522fc5efd0eed508641e23151759f8fd7ccd1d77b4ce841449e3d4627811",
+      "bytes": 333115,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-history-range-first-view.png",
+      "sha256": "5eb918b4a5a2349ab3202e802ab1429529cf3a110641a1eda5eafe4addf56484",
+      "bytes": 405713,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-original-pr-and-passing-check.png",
+      "sha256": "099654cbcd180e85164b683154a64b53400ad3d08f2823d8cab28d35b802c43e",
+      "bytes": 291953,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/raw/vscode-selected-sql-and-exclusion.png",
+      "sha256": "a42bc271064498883f53505ae47868ab3009386b6ea42eb8e3eeeec3261e4879",
+      "bytes": 421283,
+      "match": true
+    },
+    {
       "path": "training/foundation/branch-and-release-workflow/index.html",
       "sha256": "eb4e418ecd9bffac47d5675c2611670e51d3f190ababf2c9573a5a924c1696b0",
       "bytes": 259875,
@@ -473,8 +539,8 @@
     },
     {
       "path": "training/foundation/branch-and-release-workflow/sprint_E.30_documentation_audit.md",
-      "sha256": "14bf2d24a0c4cbcc4e2f3b16263d2f9c7e3381974a057b849bef6ab126792108",
-      "bytes": 8887,
+      "sha256": "e62e746fa2defc0b548b04c32aff2fd73f9b73a061d589467c43baf52346aafd",
+      "bytes": 9888,
       "match": true
     },
     {
@@ -793,6 +859,72 @@
       "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-master-layout-test-slide7.png",
       "sha256": "33e878641f3ac00c13a44de61f7e35b5f786a67440ea0851c41fd8ff40e59fef",
       "bytes": 622526,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/native-release-preparation-pr.png",
+      "sha256": "cf9d040f7b4481687aa117c71abc2308c430649cc959d2b8ef7d894c83dc4f40",
+      "bytes": 557778,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-dark-modern-selection.png",
+      "sha256": "6c4d788be5ee68f0c489dedd1e79e0849d8a180053f3ef981a397f7598d4b76c",
+      "bytes": 424857,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-create-terminal-command.png",
+      "sha256": "841aad3e1e1af0c95cd8813e6064e0560a20bb55b89220a173ef6f2237308b5b",
+      "bytes": 273137,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-owned-workspace-trust.png",
+      "sha256": "2e48421f557d6473ea0894626ac8fdab4f137f206517473f5776021779ee10aa",
+      "bytes": 248659,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-real-primary-clone.png",
+      "sha256": "bc2ed5ed4ee859124d1d76dbeeee82a13cb91520b3a9991e03523010fd70ac52",
+      "bytes": 256989,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-baseline-and-main-history.png",
+      "sha256": "340178058447ceca87a903946cede50c2612fe4cb7d9f3de7862f920594d90a3",
+      "bytes": 375333,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-released-history-returned-to-develop.png",
+      "sha256": "2d4031ae0cb9e9328a4c2a0f767698f9ec978d57413d0304b3178ac21d5d0551",
+      "bytes": 419227,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-fetch-partner-source.png",
+      "sha256": "1349522fc5efd0eed508641e23151759f8fd7ccd1d77b4ce841449e3d4627811",
+      "bytes": 333115,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-history-range-first-view.png",
+      "sha256": "5eb918b4a5a2349ab3202e802ab1429529cf3a110641a1eda5eafe4addf56484",
+      "bytes": 405713,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-original-pr-and-passing-check.png",
+      "sha256": "099654cbcd180e85164b683154a64b53400ad3d08f2823d8cab28d35b802c43e",
+      "bytes": 291953,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/raw/vscode-selected-sql-and-exclusion.png",
+      "sha256": "a42bc271064498883f53505ae47868ab3009386b6ea42eb8e3eeeec3261e4879",
+      "bytes": 421283,
       "match": true
     }
   ],

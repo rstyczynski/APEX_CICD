@@ -28,6 +28,9 @@ for relative in ['training/e30','training/foundation/branch-and-release-workflow
  shutil.copytree(r/'tests',dest/'tests',dirs_exist_ok=True)
  (dest/'screenshots').mkdir(exist_ok=True)
  for item in json.loads((r/'screenshots/captures.json').read_text()):shutil.copy2(r/'screenshots'/item['file'],dest/'screenshots'/item['file'])
+ for item in json.loads((r/'screenshots/captures.json').read_text()):
+  for raw in re.findall(r'raw/[\w.\-]+?\.(?:png|jpg|jpeg)',item.get('framing','')):
+   (dest/'screenshots/raw').mkdir(exist_ok=True);shutil.copy2(r/'screenshots'/raw,dest/'screenshots'/raw)
  (dest/'screenshots/index.html').write_text(rewrite((r/'screenshots/index.html').read_text(),r/'screenshots/index.html'))
  (dest/'index.html').write_text(rewrite((r/'sprint_E.30_user_manual.html').read_text(),r/'sprint_E.30_user_manual.html'))
 p=pages/'training/foundation/index.html';s=p.read_text().replace('<strong>Preparation guide.</strong> Rehearse partner transfers','<strong>Execution and handover edition.</strong> Follow verified partner transfers').replace('Branch and release preparation guide','Branch and release workflow');p.write_text(s)

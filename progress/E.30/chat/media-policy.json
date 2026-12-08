@@ -521,6 +521,72 @@
       "pixelIdentity": "(1280, 720)2b32814d61c1a1fc5be3f47cc11e6b77e83bb65d179529631e0b7a1a4403ea95",
       "reviewed_source": ".local-apex/e30/presentation/slide-29.png",
       "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "cf9d040f7b4481687aa117c71abc2308c430649cc959d2b8ef7d894c83dc4f40",
+      "pixelIdentity": "(2562, 1898)35491286d20250704a1c49e6ac54160b914f62c96bfffc0e5bad84a6f1bc7fba",
+      "reviewed_source": "progress/E.30/screenshots/raw/native-release-preparation-pr.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "340178058447ceca87a903946cede50c2612fe4cb7d9f3de7862f920594d90a3",
+      "pixelIdentity": "(2880, 1800)ae6f7ec7293002378894fcca8a54a7f0e06dc39bf232b5ad652bc3ac99a99486",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-baseline-and-main-history.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "841aad3e1e1af0c95cd8813e6064e0560a20bb55b89220a173ef6f2237308b5b",
+      "pixelIdentity": "(2880, 1800)2decd0b1ffd2c79203dfba894a0144fa1777e864ceb35599387772f79d6ed3b3",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-create-terminal-command.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "6c4d788be5ee68f0c489dedd1e79e0849d8a180053f3ef981a397f7598d4b76c",
+      "pixelIdentity": "(2880, 1800)5776fdc83301747d9b8e52c61989fb105527cff1b747f10957e853fb5870a6cc",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-dark-modern-selection.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "1349522fc5efd0eed508641e23151759f8fd7ccd1d77b4ce841449e3d4627811",
+      "pixelIdentity": "(2880, 1800)c02b90bc17f131cb7cfd27c757f264a9d2cf9bdc21df38aca1887d60a530f9a5",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-fetch-partner-source.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "5eb918b4a5a2349ab3202e802ab1429529cf3a110641a1eda5eafe4addf56484",
+      "pixelIdentity": "(2880, 1800)ce2cd165cfa2ff9c0c6f20e5ae5cca481ab13c8d441de5f2de6be17d6d62307c",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-history-range-first-view.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "099654cbcd180e85164b683154a64b53400ad3d08f2823d8cab28d35b802c43e",
+      "pixelIdentity": "(2880, 1800)bf4e963f3f0ad420ce69ccca8ce03812ee546af9242e5f4b157f997dfe439f45",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-original-pr-and-passing-check.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "2e48421f557d6473ea0894626ac8fdab4f137f206517473f5776021779ee10aa",
+      "pixelIdentity": "(2880, 1800)8bde78e02ec90fadfcf60ee0f95545e8ca60d0d71daf501f7331cd68f767157b",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-owned-workspace-trust.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "bc2ed5ed4ee859124d1d76dbeeee82a13cb91520b3a9991e03523010fd70ac52",
+      "pixelIdentity": "(2880, 1800)c3379eeae34166fd4de1eb108f1f4b6d02c73612b6f20cdac29862f35a130dbb",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-real-primary-clone.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "2d4031ae0cb9e9328a4c2a0f767698f9ec978d57413d0304b3178ac21d5d0551",
+      "pixelIdentity": "(2880, 1800)77de8abc24e3476af1d09067f54842712fc1c905a48a57c78c79e073e9bd7ac7",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-released-history-returned-to-develop.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
+    },
+    {
+      "sha256": "a42bc271064498883f53505ae47868ab3009386b6ea42eb8e3eeeec3261e4879",
+      "pixelIdentity": "(2880, 1800)8fd0d4926e553ef5047d0b1e84198a85ec7e1e1b8481c10004ce25d95df3b0ac",
+      "reviewed_source": "progress/E.30/screenshots/raw/vscode-selected-sql-and-exclusion.png",
+      "review": "Reviewed uncropped owned training application window retained as provenance for its gallery crop; synthetic VS Code workspace or public GitHub PR only, no session-bearing APEX chrome or private credentials."
     }
   ],
   "scope": "Reviewed E.30 evidence and rendered slides only. Unknown/private/unframed media remains explicitly omitted; no missing images reconstructed."

@@ -4,7 +4,7 @@ from urllib.request import urlopen,Request
 from urllib.parse import urljoin
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
-import hashlib,json,subprocess,datetime
+import hashlib,json,subprocess,datetime,re
 r=Path(__file__).resolve().parent;pages=r.parents[1]/'.local-apex/e30/pages-final';base='https://rstyczynski.github.io/APEX_CICD/'
 class Links(HTMLParser):
  def __init__(self):super().__init__();self.links=[]
@@ -17,6 +17,8 @@ for slug in ['selective-sql-transfers','receiving-pull-requests','apex-page-tran
 for folder in ['training/e30/','training/foundation/branch-and-release-workflow/']:
  paths.extend(folder+x for x in ['index.html','sprint_E.30_user_manual.css','screenshots/index.html','sprint_E.30_increment_demo.pptx','sprint_E.30_requirements_evidence.md','sprint_E.30_closure.md','sprint_E.30_completion_report.md','sprint_E.30_documentation_audit.md'])
  for x in json.loads((r/'screenshots/captures.json').read_text()):paths.append(folder+'screenshots/'+x['file'])
+ for x in json.loads((r/'screenshots/captures.json').read_text()):
+  for raw in re.findall(r'raw/[\w.\-]+?\.(?:png|jpg|jpeg)',x.get('framing','')):paths.append(folder+'screenshots/'+raw)
 def check(p):
  u=base+p;data=urlopen(Request(u,headers={'Cache-Control':'no-cache'}),timeout=30).read();clean=p.split('?')[0];local=pages/clean
  if clean.endswith('/'):local=local/'index.html'
