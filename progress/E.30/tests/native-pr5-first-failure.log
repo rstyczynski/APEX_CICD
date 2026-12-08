@@ -1,0 +1,91 @@
+receiving-native	Native PROJECT source and distribution verification	﻿2026-12-08T11:15:33.5655545Z ##[group]Run mkdir -p result
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5655834Z ^[[36;1mmkdir -p result^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5656038Z ^[[36;1mumask 077^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5656548Z ^[[36;1mprintf 'set echo off verify off\nwhenever sqlerror exit failure rollback\nconnect E29_AUTHOR/"%s"@//127.0.0.1:1521/FREEPDB1\n' "$E29_PASSWORD" > "$RUNNER_TEMP/verify.sql"^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5657353Z ^[[36;1mprintf 'project verify -compared-branch-name receiving-base -verbose\nprompt E29_VERIFY_COMPLETE\nexit\n' >> "$RUNNER_TEMP/verify.sql"^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5658069Z ^[[36;1msql -nohistory -noupdates -home "$RUNNER_TEMP/native-home" -S /nolog @"$RUNNER_TEMP/verify.sql" | tee result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5658611Z ^[[36;1mpython3 support/assert_native.py result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5659911Z ^[[36;1mgrep -F 'E29_VERIFY_COMPLETE' result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5660225Z ^[[36;1mgrep -E 'Errors: *0' result/native-verify.log^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5691118Z shell: /usr/bin/bash -e {0}
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5691392Z env:
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5691654Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5692051Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5692741Z   E29_PASSWORD: ***
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:33.5692921Z ##[endgroup]
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:40.6636627Z ^[[0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:40.6646219Z Please update project.config.json or use PROJECT CONFIG SET^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6770862Z -------- Results Summary ----------
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6790832Z ^[[0;31mErrors:     1^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6810186Z ^[[0;33mWarnings:   0^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6810819Z ^[[0;32mInfo:       14^[[0m
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6843129Z ---------------------------------
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6860709Z 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6880482Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6881541Z   Level   Group       Test Name                              Message                                               
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6882379Z           Name                                                                                                     
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6883111Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6884246Z   ^[[0;32mINFO^[[0m    init        verifyprojectname                      The final project name will be "e29"                  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6885097Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6886044Z   ^[[0;32mINFO^[[0m    init        initconfigfileschanges                 Comparison with current SQLcl version:                
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6886926Z                                                              There are no differences found.                       
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6887659Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6888646Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogcomplete                  All Apex apps have been verified, all staged apps     
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6889685Z                                                              have an entry in apex changelog.                      
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6890434Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6891388Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been verified, everything is as    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6892273Z                                                              expected.                                             
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6892993Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6894684Z   ^[[0;32mINFO^[[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their contents in dist      
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6895644Z                                                              match the Apex applications in src, no issues found.  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6896407Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6897462Z   ^[[0;32mINFO^[[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json generated format:        
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6898399Z                                                              liquibase                                             
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6899171Z                                                              All included scripts are present, not                 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6900146Z                                                              cross-referencing and readable (39 checked)           
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6900924Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6902019Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolationsprintchange   Next folder is empty, SoftObjectIsolation value can   
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6903005Z                                                              be changed.                                           
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6903720Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6904742Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change                           
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6905675Z                                                              OK: Code folder is absent.                            
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6906396Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6907435Z   ^[[0;32mINFO^[[0m    stage       stageduplicateentries                  .dbtools/project.config.json generated format:        
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6908386Z                                                              liquibase                                             
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6909191Z                                                              dist/releases/main.changelog.xml - There are no       
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6910226Z                                                              duplicate entries.                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6911134Z                                                              Release Changelogs - There are no duplicate entries.  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6911951Z                                                              Stage Changelogs - There are no duplicate entries.    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6912706Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6913791Z   ^[[0;32mINFO^[[0m    stage       stagechangelogcomplete                 Stage Changelog validation found no issues.           
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6914698Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6915693Z   ^[[0;31mERROR^[[0m   stage       stagesourcediff                        There is one modified file not represented in dist    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6916606Z                                                              folder                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6917342Z                                                              Added                                                 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6918106Z                                                              src/database/e29_author/functions/format_message.sql  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6918887Z                                                              file is not represented in dist folder                
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6920166Z                                                              All changes in dist folder are represented in src     
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6920935Z                                                              folder                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6922014Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6923023Z   ^[[0;32mINFO^[[0m    project     sqlclversion                           SQLcl Version check passed                            
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6923879Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6924894Z   ^[[0;32mINFO^[[0m    export      exportvalidatefilters                  Filters validation is successful.                     
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6925803Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6926850Z   ^[[0;32mINFO^[[0m    export      exportformatterrules                   The XML parsing of project.sqlformat.xml file passed  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6927788Z                                                              successfully.                                         
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6928584Z                                                              Keys and values for project.sqlformat.xml are all     
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6929365Z                                                              valid.                                                
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6930136Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6931107Z   ^[[0;32mINFO^[[0m    snapshot    verifysnapshot                         Snapshot validation found no issues.                  
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6932009Z                                                                                                                    
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6932557Z 
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6932827Z E29_VERIFY_COMPLETE
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4453822Z Traceback (most recent call last):
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4456124Z   File "/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/support/assert_native.py", line 9, in <module>
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4456648Z     check(Path(sys.argv[1]).read_text())
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4456876Z     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4457210Z   File "/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/support/assert_native.py", line 6, in check
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4458195Z     if re.search(r'(?im)^\s*(?:Errors:\s*[1-9]\d*|ERROR\b|ORA-\d{5}|PLS-\d{5}|SP2-|Error starting|Unknown command|Unknown option|Invalid argument)|(?:Migration failed|Verification failed|Export failed|Stage failed|Import Errors)',value):raise ValueError('Native failure diagnostic')
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4459216Z                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4459915Z ValueError: Native failure diagnostic
+receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:42.4608461Z ##[error]Process completed with exit code 1.

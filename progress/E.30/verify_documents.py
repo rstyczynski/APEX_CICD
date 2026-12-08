@@ -1,0 +1,57 @@
+"""Check local evidence/image/navigation links and source consistency without driving a browser."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,unquote
+import re,json,subprocess,hashlib
+r=Path(__file__).resolve().parent;project=r.parents[1]
+class Doc(HTMLParser):
+ def __init__(self):super().__init__();self.links=[];self.ids=set();self.images=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if a.get('id'):self.ids.add(a['id'])
+  for key in ['href','src']:
+   if a.get(key):self.links.append(a[key])
+  if tag=='img':self.images.append(a.get('src'))
+cache={}
+def anchors(p):
+ if p not in cache:
+  if p.suffix=='.html':d=Doc();d.feed(p.read_text());cache[p]=d.ids
+  elif p.suffix=='.md':
+   text=p.read_text();ids=set(re.findall(r'id=[\"\']([^\"\']+)',text))
+   for h in re.findall(r'^#{1,6}\s+(.+)$',text,re.M):ids.add(re.sub(r'[^\w\- ]','',h.lower()).strip().replace(' ','-'))
+   cache[p]=ids
+  else:cache[p]=set()
+ return cache[p]
+fail=[];checked=0;files=list(r.glob('*.html'))+list((r/'chat').glob('*.html'))+[r/'screenshots/index.html',project/'docs/training/index.html']
+for p in files:
+ d=Doc();d.feed(p.read_text())
+ for link in d.links:
+  u=urlsplit(link)
+  if u.scheme or u.netloc:continue
+  q=(p.parent/unquote(u.path)).resolve() if u.path else p
+  if q.is_dir():q=q/'index.html'
+  checked+=1
+  if not q.exists():fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing file'})
+  elif u.fragment and q.suffix in ['.md','.html'] and unquote(u.fragment) not in anchors(q):fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing anchor'})
+# Markdown navigation is checked separately from fenced execution source.
+for p in r.glob('*.md'):
+ text=re.sub(r'```.*?```','',p.read_text(),flags=re.S)
+ for link in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',text):
+  u=urlsplit(link.strip('<>'))
+  if u.scheme or u.netloc:continue
+  q=(p.parent/unquote(u.path)).resolve() if u.path else p
+  if q.is_dir():q=q/'index.html'
+  checked+=1
+  if not q.exists():fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing Markdown target'})
+  elif u.fragment and q.suffix in ['.md','.html'] and unquote(u.fragment) not in anchors(q):fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing Markdown anchor'})
+
+# Complete displayed SQL is synchronized with each referenced execution file.
+s=(r/'sprint_E.30_user_manual.md').read_text();sql_sources=re.findall(r'This is the complete executed SQL file `([^`]+)`.*?```sql\n(.*?)\n```',s,re.S)
+for name,body in sql_sources:
+ if (project/name).read_text().rstrip()!=body.rstrip():fail.append({'source':name,'reason':'displayed SQL differs'})
+ledger=json.loads((r/'screenshots/captures.json').read_text())
+for x in ledger:
+ if not (r/'screenshots'/x['file']).exists():fail.append({'source':'capture ledger','reason':'missing image','link':x['file']})
+result={'scope':'E.30 local HTML, full readable chat archive, screenshot gallery, local series index and synchronized complete SQL','html_files':len(files),'local_links_checked':checked,'displayed_SQL_sources':len(sql_sources),'gallery_captures':len(ledger),'failures':fail,'pass':not fail}
+(r/'tests/document-static-check.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result,indent=2)[:7000]);raise SystemExit(bool(fail))

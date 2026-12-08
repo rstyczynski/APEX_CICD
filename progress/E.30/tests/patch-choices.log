@@ -1,0 +1,28 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+Commit complete.
+
+
+   [1mENTRY_ID[m [1mENTRY_TEXT[m    
+___________ _____________ 
+          1 Hello         
+         21 Hello E30     
+
+
+   [1mENTRY_ID[m [1mENTRY_TEXT[m       
+___________ ________________ 
+          1 World            
+         21 World release    
+
+
+[1mNATIVE_TRIM_RESULT[m    
+_____________________ 
+Hello World           
+
+E29_NATIVE_COMPLETE

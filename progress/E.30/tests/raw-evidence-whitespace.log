@@ -1,0 +1,2142 @@
+progress/E.30/tests/final-native-readback-closure.log:8: trailing whitespace.
++   [1mGREETING_ID[m [1mGREETING_TEXT[m              
+progress/E.30/tests/final-native-readback-closure.log:9: trailing whitespace.
++______________ __________________________ 
+progress/E.30/tests/final-native-readback-closure.log:10: trailing whitespace.
++             1 Hello World                
+progress/E.30/tests/final-native-readback-closure.log:11: trailing whitespace.
++            21 Hello E30 World release    
+progress/E.30/tests/final-native-readback.log:8: trailing whitespace.
++   [1mGREETING_ID[m [1mGREETING_TEXT[m              
+progress/E.30/tests/final-native-readback.log:9: trailing whitespace.
++______________ __________________________ 
+progress/E.30/tests/final-native-readback.log:10: trailing whitespace.
++             1 Hello World                
+progress/E.30/tests/final-native-readback.log:11: trailing whitespace.
++            21 Hello E30 World release    
+progress/E.30/tests/local-line1-receiving-cleanup.log:6: new blank line at EOF.
+progress/E.30/tests/local-line2-receiving-cleanup.log:6: new blank line at EOF.
+progress/E.30/tests/migration-final-preservation.log:3: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+progress/E.30/tests/migration-final-preservation.log:4: trailing whitespace.
++____________ __________ ______________ 
+progress/E.30/tests/migration-final-preservation.log:5: trailing whitespace.
++Hello        2.0.0                   0 
+progress/E.30/tests/migration-final-preservation.log:6: trailing whitespace.
++World        2.0.0                   0 
+progress/E.30/tests/migration-final-preservation.log:9: trailing whitespace.
++[1mCOMPONENT[m        [1mINSTALLED[m [1mVERSION[m    
+progress/E.30/tests/migration-final-preservation.log:10: trailing whitespace.
++_____________ ____________ __________ 
+progress/E.30/tests/migration-final-preservation.log:11: trailing whitespace.
++Foundation               1 2.0.0      
+progress/E.30/tests/migration-final-preservation.log:12: trailing whitespace.
++Hello                    1 2.0.0      
+progress/E.30/tests/migration-final-preservation.log:13: trailing whitespace.
++World                    1 2.0.0      
+progress/E.30/tests/migration-final-preservation.log:16: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m    
+progress/E.30/tests/migration-final-preservation.log:17: trailing whitespace.
++____________ __________ 
+progress/E.30/tests/migration-final-preservation.log:18: trailing whitespace.
++Hello        2.0.0      
+progress/E.30/tests/migration-final-preservation.log:19: trailing whitespace.
++World        2.0.0      
+progress/E.30/tests/migration-final-preservation.log:27: trailing whitespace.
++   [1mHISTORY_ROWS[m 
+progress/E.30/tests/migration-final-preservation.log:28: trailing whitespace.
++_______________ 
+progress/E.30/tests/migration-final-preservation.log:29: trailing whitespace.
++            369 
+progress/E.30/tests/migration-final-preservation.log:32: trailing whitespace.
++   [1mSUCCESSFUL_REQUEST_IDS[m 
+progress/E.30/tests/migration-final-preservation.log:33: trailing whitespace.
++_________________________ 
+progress/E.30/tests/migration-final-preservation.log:34: trailing whitespace.
++                      368 
+progress/E.30/tests/migration-foundation-observe.log:3: trailing whitespace.
++[1mCOMPONENT[m     [1mVERSION[m    
+progress/E.30/tests/migration-foundation-observe.log:4: trailing whitespace.
++_____________ __________ 
+progress/E.30/tests/migration-foundation-observe.log:5: trailing whitespace.
++Foundation    2.0.0      
+progress/E.30/tests/migration-foundation-observe.log:6: trailing whitespace.
++Hello         1.1.0      
+progress/E.30/tests/migration-foundation-observe.log:7: trailing whitespace.
++World         1.1.0      
+progress/E.30/tests/migration-foundation-observe.log:10: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+progress/E.30/tests/migration-foundation-observe.log:11: trailing whitespace.
++____________ __________ ______________ 
+progress/E.30/tests/migration-foundation-observe.log:12: trailing whitespace.
++Hello        1.1.0                   0 
+progress/E.30/tests/migration-foundation-observe.log:13: trailing whitespace.
++World        1.1.0                   0 
+progress/E.30/tests/migration-foundation-observe.log:16: trailing whitespace.
++   [1mGREETING_ROWS[m 
+progress/E.30/tests/migration-foundation-observe.log:17: trailing whitespace.
++________________ 
+progress/E.30/tests/migration-foundation-observe.log:18: trailing whitespace.
++              84 
+progress/E.30/tests/migration-foundation-observe.log:21: trailing whitespace.
++   [1mREPRESENTATION_ROWS[m 
+progress/E.30/tests/migration-foundation-observe.log:22: trailing whitespace.
++______________________ 
+progress/E.30/tests/migration-foundation-observe.log:23: trailing whitespace.
++                    84 
+progress/E.30/tests/migration-hello-window-start.log:6: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m [1mOBSERVED_AT[m                            
+progress/E.30/tests/migration-hello-window-start.log:7: trailing whitespace.
++____________ __________ ______________ ______________________________________ 
+progress/E.30/tests/migration-hello-window-start.log:8: trailing whitespace.
++Hello        1.1.0                   1 08-DEC-26 11.20.42.794767000 AM GMT    
+progress/E.30/tests/migration-hello-window-start.log:9: trailing whitespace.
++World        1.1.0                   0 08-DEC-26 11.20.42.794767000 AM GMT    
+progress/E.30/tests/migration-mixed-world-window.log:3: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m [1mOBSERVED_AT[m                            
+progress/E.30/tests/migration-mixed-world-window.log:4: trailing whitespace.
++____________ __________ ______________ ______________________________________ 
+progress/E.30/tests/migration-mixed-world-window.log:5: trailing whitespace.
++Hello        2.0.0                   0 08-DEC-26 11.24.02.000308000 AM GMT    
+progress/E.30/tests/migration-mixed-world-window.log:6: trailing whitespace.
++World        1.1.0                   0 08-DEC-26 11.24.02.000308000 AM GMT    
+progress/E.30/tests/migration-mixed-world-window.log:17: trailing whitespace.
++[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m [1mOBSERVED_AT[m                            
+progress/E.30/tests/migration-mixed-world-window.log:18: trailing whitespace.
++____________ __________ ______________ ______________________________________ 
+progress/E.30/tests/migration-mixed-world-window.log:19: trailing whitespace.
++Hello        2.0.0                   0 08-DEC-26 11.24.02.446157000 AM GMT    
+progress/E.30/tests/migration-mixed-world-window.log:20: trailing whitespace.
++World        1.1.0                   1 08-DEC-26 11.24.02.446157000 AM GMT    
+progress/E.30/tests/migration-prepare.log:3: trailing whitespace.
++[1mCOMPONENT[m     [1mVERSION[m    
+progress/E.30/tests/migration-prepare.log:4: trailing whitespace.
++_____________ __________ 
+progress/E.30/tests/migration-prepare.log:5: trailing whitespace.
++Foundation    1.1.0      
+progress/E.30/tests/migration-prepare.log:6: trailing whitespace.
++Hello         1.1.0      
+progress/E.30/tests/migration-prepare.log:7: trailing whitespace.
++World         1.1.0      
+progress/E.30/tests/migration-prepare.log:10: trailing whitespace.
++   [1mAPPLICATION_ID[m [1mOWNER[m            
+progress/E.30/tests/migration-prepare.log:11: trailing whitespace.
++_________________ ________________ 
+progress/E.30/tests/migration-prepare.log:12: trailing whitespace.
++           830002 E30_MIGRATION    
+progress/E.30/tests/migration-prepare.log:48: trailing whitespace.
++   [1mORIGINAL_HISTORY_ROWS[m 
+progress/E.30/tests/migration-prepare.log:49: trailing whitespace.
++________________________ 
+progress/E.30/tests/migration-prepare.log:50: trailing whitespace.
++                       4 
+progress/E.30/tests/migration-prepare.log:53: trailing whitespace.
++   [1mCONFIG_ID[m [1mPREFIX[m       [1mDEFAULT_ENTRY_ID[m 
+progress/E.30/tests/migration-prepare.log:54: trailing whitespace.
++____________ _________ ___________________ 
+progress/E.30/tests/migration-prepare.log:55: trailing whitespace.
++           1                             1 
+progress/E.30/tests/migration-prepare.log:58: trailing whitespace.
++   [1mCONFIG_ID[m [1mPREFIX[m       [1mDEFAULT_ENTRY_ID[m 
+progress/E.30/tests/migration-prepare.log:59: trailing whitespace.
++____________ _________ ___________________ 
+progress/E.30/tests/migration-prepare.log:60: trailing whitespace.
++           1                             1 
+progress/E.30/tests/migration-repeat-preservation.log:3: trailing whitespace.
++   [1mHISTORY_ROWS[m 
+progress/E.30/tests/migration-repeat-preservation.log:4: trailing whitespace.
++_______________ 
+progress/E.30/tests/migration-repeat-preservation.log:5: trailing whitespace.
++            369 
+progress/E.30/tests/migration-repeat-preservation.log:8: trailing whitespace.
++   [1mSUCCESSFUL_REQUEST_IDS[m 
+progress/E.30/tests/migration-repeat-preservation.log:9: trailing whitespace.
++_________________________ 
+progress/E.30/tests/migration-repeat-preservation.log:10: trailing whitespace.
++                      368 
+progress/E.30/tests/migration-repeat-preservation.log:13: trailing whitespace.
++   [1mREPRESENTATION_ROWS[m 
+progress/E.30/tests/migration-repeat-preservation.log:14: trailing whitespace.
++______________________ 
+progress/E.30/tests/migration-repeat-preservation.log:15: trailing whitespace.
++                   369 
+progress/E.30/tests/minor-main-fixture-check.log:186: trailing whitespace.
++2026-12-08T11:50:31.5008993Z 
+progress/E.30/tests/minor-main-fixture-check.log:190: trailing whitespace.
++2026-12-08T11:50:31.5010596Z 
+progress/E.30/tests/minor-main-fixture-check.log:193: trailing whitespace.
++2026-12-08T11:50:31.5011817Z 
+progress/E.30/tests/minor-main-fixture-check.log:195: trailing whitespace.
++2026-12-08T11:50:31.5012158Z 
+progress/E.30/tests/minor-main-fixture-check.log:197: trailing whitespace.
++2026-12-08T11:50:31.5012463Z 
+progress/E.30/tests/minor-main-fixture-check.log:199: trailing whitespace.
++2026-12-08T11:50:31.5012852Z 
+progress/E.30/tests/minor-main-fixture-check.log:201: trailing whitespace.
++2026-12-08T11:50:31.5013487Z 
+progress/E.30/tests/minor-main-fixture-check.log:224: trailing whitespace.
++2026-12-08T11:50:31.5522443Z 
+progress/E.30/tests/minor-main-fixture-check.log:230: trailing whitespace.
++2026-12-08T11:50:31.5524579Z 
+progress/E.30/tests/minor-main-fixture-check.log:236: trailing whitespace.
++2026-12-08T11:50:31.5526463Z 
+progress/E.30/tests/minor-main-fixture-check.log:240: trailing whitespace.
++2026-12-08T11:50:31.5527765Z 
+progress/E.30/tests/minor-main-fixture-check.log:242: trailing whitespace.
++2026-12-08T11:50:31.5528405Z 
+progress/E.30/tests/minor-main-fixture-check.log:246: trailing whitespace.
++2026-12-08T11:50:31.5529862Z 
+progress/E.30/tests/minor-main-fixture-check.log:248: trailing whitespace.
++2026-12-08T11:50:31.5530437Z 
+progress/E.30/tests/minor-main-fixture-check.log:250: trailing whitespace.
++2026-12-08T11:50:31.5531211Z 
+progress/E.30/tests/minor-main-fixture-check.log:256: trailing whitespace.
++2026-12-08T11:50:31.5534981Z 
+progress/E.30/tests/minor-main-fixture-check.log:298: trailing whitespace.
++2026-12-08T11:50:31.7348934Z 
+progress/E.30/tests/minor-main-fixture-check.log:300: trailing whitespace.
++2026-12-08T11:50:31.7349723Z 
+progress/E.30/tests/minor-main-fixture-check.log:301: trailing whitespace.
++2026-12-08T11:50:31.7731649Z 
+progress/E.30/tests/minor-main-fixture-check.log:303: trailing whitespace.
++2026-12-08T11:50:31.7732720Z 
+progress/E.30/tests/minor-main-fixture-check.log:304: trailing whitespace.
++2026-12-08T11:50:31.7744129Z 
+progress/E.30/tests/minor-main-fixture-check.log:306: trailing whitespace.
++2026-12-08T11:50:31.7744535Z 
+progress/E.30/tests/minor-main-fixture-check.log:307: trailing whitespace.
++2026-12-08T11:50:31.7971670Z 
+progress/E.30/tests/minor-main-fixture-check.log:309: trailing whitespace.
++2026-12-08T11:50:31.7972275Z 
+progress/E.30/tests/minor-main-fixture-check.log:310: trailing whitespace.
++2026-12-08T11:50:31.8096572Z 
+progress/E.30/tests/minor-main-fixture-check.log:312: trailing whitespace.
++2026-12-08T11:50:31.8097115Z 
+progress/E.30/tests/minor-main-fixture-check.log:313: trailing whitespace.
++2026-12-08T11:50:31.8187430Z 
+progress/E.30/tests/minor-main-fixture-check.log:315: trailing whitespace.
++2026-12-08T11:50:31.8188161Z 
+progress/E.30/tests/minor-main-fixture-check.log:316: trailing whitespace.
++2026-12-08T11:50:31.9637361Z 
+progress/E.30/tests/minor-main-fixture-check.log:318: trailing whitespace.
++2026-12-08T11:50:31.9638436Z 
+progress/E.30/tests/minor-main-fixture-check.log:319: trailing whitespace.
++2026-12-08T11:50:31.9669278Z 
+progress/E.30/tests/minor-main-fixture-check.log:321: trailing whitespace.
++2026-12-08T11:50:31.9669879Z 
+progress/E.30/tests/minor-main-fixture-check.log:322: trailing whitespace.
++2026-12-08T11:50:31.9698429Z 
+progress/E.30/tests/minor-main-fixture-check.log:324: trailing whitespace.
++2026-12-08T11:50:31.9699333Z 
+progress/E.30/tests/minor-main-fixture-check.log:325: trailing whitespace.
++2026-12-08T11:50:31.9713357Z 
+progress/E.30/tests/minor-main-fixture-check.log:327: trailing whitespace.
++2026-12-08T11:50:31.9713909Z 
+progress/E.30/tests/minor-main-fixture-check.log:328: trailing whitespace.
++2026-12-08T11:50:31.9931631Z 
+progress/E.30/tests/minor-main-fixture-check.log:330: trailing whitespace.
++2026-12-08T11:50:31.9942206Z 
+progress/E.30/tests/minor-main-fixture-check.log:331: trailing whitespace.
++2026-12-08T11:50:32.0020218Z 
+progress/E.30/tests/minor-main-fixture-check.log:333: trailing whitespace.
++2026-12-08T11:50:32.0020687Z 
+progress/E.30/tests/minor-main-fixture-check.log:334: trailing whitespace.
++2026-12-08T11:50:32.0125001Z 
+progress/E.30/tests/minor-main-fixture-check.log:336: trailing whitespace.
++2026-12-08T11:50:32.0125599Z 
+progress/E.30/tests/minor-main-fixture-check.log:337: trailing whitespace.
++2026-12-08T11:50:32.0169163Z 
+progress/E.30/tests/minor-main-fixture-check.log:339: trailing whitespace.
++2026-12-08T11:50:32.0169810Z 
+progress/E.30/tests/minor-main-fixture-check.log:340: trailing whitespace.
++2026-12-08T11:50:32.0199322Z 
+progress/E.30/tests/minor-main-fixture-check.log:342: trailing whitespace.
++2026-12-08T11:50:32.0199801Z 
+progress/E.30/tests/minor-main-fixture-check.log:344: trailing whitespace.
++2026-12-08T11:50:32.1231374Z 
+progress/E.30/tests/minor-main-fixture-check.log:346: trailing whitespace.
++2026-12-08T11:50:32.1231802Z 
+progress/E.30/tests/minor-main-fixture-check.log:347: trailing whitespace.
++2026-12-08T11:50:32.1254209Z 
+progress/E.30/tests/minor-main-fixture-check.log:349: trailing whitespace.
++2026-12-08T11:50:32.1254738Z 
+progress/E.30/tests/minor-main-fixture-check.log:351: trailing whitespace.
++2026-12-08T11:50:32.1290065Z 
+progress/E.30/tests/minor-main-fixture-check.log:353: trailing whitespace.
++2026-12-08T11:50:32.1290443Z 
+progress/E.30/tests/minor-main-fixture-check.log:354: trailing whitespace.
++2026-12-08T11:50:32.1301281Z 
+progress/E.30/tests/minor-main-fixture-check.log:356: trailing whitespace.
++2026-12-08T11:50:32.1301784Z 
+progress/E.30/tests/minor-main-fixture-check.log:358: trailing whitespace.
++2026-12-08T11:50:32.1744044Z 
+progress/E.30/tests/minor-main-fixture-check.log:360: trailing whitespace.
++2026-12-08T11:50:32.1744471Z 
+progress/E.30/tests/minor-main-fixture-check.log:381: trailing whitespace.
++2026-12-08T11:50:32.3983437Z  
+progress/E.30/tests/minor-main-fixture-check.log:383: trailing whitespace.
++2026-12-08T11:50:32.3984815Z  
+progress/E.30/tests/minor-main-fixture-check.log:385: trailing whitespace.
++2026-12-08T11:50:32.3985535Z  
+progress/E.30/tests/minor-main-fixture-check.log:387: trailing whitespace.
++2026-12-08T11:50:32.3986125Z  
+progress/E.30/tests/minor-main-fixture-check.log:393: trailing whitespace.
++2026-12-08T11:50:32.3988567Z  
+progress/E.30/tests/minor-main-fixture-check.log:413: trailing whitespace.
++2026-12-08T11:50:32.4019537Z  
+progress/E.30/tests/minor-main-fixture-check.log:421: trailing whitespace.
++2026-12-08T11:50:32.4021618Z  
+progress/E.30/tests/minor-main-fixture-check.log:426: trailing whitespace.
++2026-12-08T11:50:32.4022943Z  
+progress/E.30/tests/minor-main-fixture-check.log:427: trailing whitespace.
++2026-12-08T11:50:32.4023088Z  
+progress/E.30/tests/minor-main-fixture-check.log:428: trailing whitespace.
++2026-12-08T11:50:32.4023232Z  
+progress/E.30/tests/minor-main-fixture-check.log:430: trailing whitespace.
++2026-12-08T11:50:32.4023652Z  
+progress/E.30/tests/minor-main-fixture-check.log:432: trailing whitespace.
++2026-12-08T11:50:32.4023959Z  
+progress/E.30/tests/minor-main-fixture-check.log:433: trailing whitespace.
++2026-12-08T11:50:32.4024097Z  
+progress/E.30/tests/minor-main-fixture-check.log:435: trailing whitespace.
++2026-12-08T11:50:32.4024593Z  
+progress/E.30/tests/minor-main-fixture-check.log:439: trailing whitespace.
++2026-12-08T11:50:32.4025434Z  
+progress/E.30/tests/minor-main-fixture-check.log:443: trailing whitespace.
++2026-12-08T11:50:32.4026122Z  
+progress/E.30/tests/minor-main-fixture-check.log:452: trailing whitespace.
++2026-12-08T11:50:32.4028703Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/minor-main-fixture-check.log:455: trailing whitespace.
++2026-12-08T11:50:32.4029522Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/minor-main-native-check.log:190: trailing whitespace.
++2026-12-08T11:50:37.6655623Z 
+progress/E.30/tests/minor-main-native-check.log:194: trailing whitespace.
++2026-12-08T11:50:37.6656612Z 
+progress/E.30/tests/minor-main-native-check.log:197: trailing whitespace.
++2026-12-08T11:50:37.6657211Z 
+progress/E.30/tests/minor-main-native-check.log:199: trailing whitespace.
++2026-12-08T11:50:37.6657440Z 
+progress/E.30/tests/minor-main-native-check.log:201: trailing whitespace.
++2026-12-08T11:50:37.6657618Z 
+progress/E.30/tests/minor-main-native-check.log:203: trailing whitespace.
++2026-12-08T11:50:37.6657837Z 
+progress/E.30/tests/minor-main-native-check.log:205: trailing whitespace.
++2026-12-08T11:50:37.6658400Z 
+progress/E.30/tests/minor-main-native-check.log:231: trailing whitespace.
++2026-12-08T11:50:37.8394988Z 
+progress/E.30/tests/minor-main-native-check.log:236: trailing whitespace.
++2026-12-08T11:50:37.8396323Z 
+progress/E.30/tests/minor-main-native-check.log:280: trailing whitespace.
++2026-12-08T11:50:37.8979045Z 
+progress/E.30/tests/minor-main-native-check.log:286: trailing whitespace.
++2026-12-08T11:50:37.8981180Z 
+progress/E.30/tests/minor-main-native-check.log:292: trailing whitespace.
++2026-12-08T11:50:37.8982882Z 
+progress/E.30/tests/minor-main-native-check.log:296: trailing whitespace.
++2026-12-08T11:50:37.8983947Z 
+progress/E.30/tests/minor-main-native-check.log:298: trailing whitespace.
++2026-12-08T11:50:37.8984698Z 
+progress/E.30/tests/minor-main-native-check.log:302: trailing whitespace.
++2026-12-08T11:50:37.8985883Z 
+progress/E.30/tests/minor-main-native-check.log:304: trailing whitespace.
++2026-12-08T11:50:37.8986315Z 
+progress/E.30/tests/minor-main-native-check.log:306: trailing whitespace.
++2026-12-08T11:50:37.8986873Z 
+progress/E.30/tests/minor-main-native-check.log:327: trailing whitespace.
++2026-12-08T11:50:37.9225923Z 
+progress/E.30/tests/minor-main-native-check.log:364: trailing whitespace.
++2026-12-08T11:50:50.6165790Z 
+progress/E.30/tests/minor-main-native-check.log:368: trailing whitespace.
++2026-12-08T11:50:50.6169840Z 
+progress/E.30/tests/minor-main-native-check.log:375: trailing whitespace.
++2026-12-08T11:50:51.7256770Z 
+progress/E.30/tests/minor-main-native-check.log:386: trailing whitespace.
++2026-12-08T11:50:52.1693716Z 
+progress/E.30/tests/minor-main-native-check.log:387: trailing whitespace.
++2026-12-08T11:50:52.1694195Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/minor-main-native-check.log:388: trailing whitespace.
++2026-12-08T11:50:52.1694833Z   Level   Group       Test Name                              Message                           
+progress/E.30/tests/minor-main-native-check.log:389: trailing whitespace.
++2026-12-08T11:50:52.1695376Z           Name                                                                                 
+progress/E.30/tests/minor-main-native-check.log:390: trailing whitespace.
++2026-12-08T11:50:52.1695957Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/minor-main-native-check.log:391: trailing whitespace.
++2026-12-08T11:50:52.1696730Z   [0;32mINFO[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/minor-main-native-check.log:392: trailing whitespace.
++2026-12-08T11:50:52.1697390Z                                                              "e29"                             
+progress/E.30/tests/minor-main-native-check.log:393: trailing whitespace.
++2026-12-08T11:50:52.1697878Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:394: trailing whitespace.
++2026-12-08T11:50:52.1698940Z   [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/minor-main-native-check.log:395: trailing whitespace.
++2026-12-08T11:50:52.1699551Z                                                              version:                          
+progress/E.30/tests/minor-main-native-check.log:396: trailing whitespace.
++2026-12-08T11:50:52.1700046Z                                                              There are no differences found.   
+progress/E.30/tests/minor-main-native-check.log:397: trailing whitespace.
++2026-12-08T11:50:52.1700542Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:398: trailing whitespace.
++2026-12-08T11:50:52.1701455Z   [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/minor-main-native-check.log:399: trailing whitespace.
++2026-12-08T11:50:52.1702077Z                                                              verified, all staged apps have    
+progress/E.30/tests/minor-main-native-check.log:400: trailing whitespace.
++2026-12-08T11:50:52.1702594Z                                                              an entry in apex changelog.       
+progress/E.30/tests/minor-main-native-check.log:401: trailing whitespace.
++2026-12-08T11:50:52.1703094Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:402: trailing whitespace.
++2026-12-08T11:50:52.1703795Z   [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/minor-main-native-check.log:403: trailing whitespace.
++2026-12-08T11:50:52.1704546Z                                                              verified, everything is as        
+progress/E.30/tests/minor-main-native-check.log:404: trailing whitespace.
++2026-12-08T11:50:52.1705053Z                                                              expected.                         
+progress/E.30/tests/minor-main-native-check.log:405: trailing whitespace.
++2026-12-08T11:50:52.1705583Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:406: trailing whitespace.
++2026-12-08T11:50:52.1706291Z   [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/minor-main-native-check.log:407: trailing whitespace.
++2026-12-08T11:50:52.1706906Z                                                              contents in dist match the Apex   
+progress/E.30/tests/minor-main-native-check.log:408: trailing whitespace.
++2026-12-08T11:50:52.1707419Z                                                              applications in src, no issues    
+progress/E.30/tests/minor-main-native-check.log:409: trailing whitespace.
++2026-12-08T11:50:52.1707925Z                                                              found.                            
+progress/E.30/tests/minor-main-native-check.log:410: trailing whitespace.
++2026-12-08T11:50:52.1708413Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:411: trailing whitespace.
++2026-12-08T11:50:52.1709089Z   [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/minor-main-native-check.log:412: trailing whitespace.
++2026-12-08T11:50:52.1709713Z                                                              generated format: liquibase       
+progress/E.30/tests/minor-main-native-check.log:413: trailing whitespace.
++2026-12-08T11:50:52.1710235Z                                                              All included scripts are          
+progress/E.30/tests/minor-main-native-check.log:414: trailing whitespace.
++2026-12-08T11:50:52.1710763Z                                                              present, not cross-referencing    
+progress/E.30/tests/minor-main-native-check.log:415: trailing whitespace.
++2026-12-08T11:50:52.1711277Z                                                              and readable (46 checked)         
+progress/E.30/tests/minor-main-native-check.log:416: trailing whitespace.
++2026-12-08T11:50:52.1711771Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:417: trailing whitespace.
++2026-12-08T11:50:52.1712466Z   [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/minor-main-native-check.log:418: trailing whitespace.
++2026-12-08T11:50:52.1713139Z                                                              changes folder and                
+progress/E.30/tests/minor-main-native-check.log:419: trailing whitespace.
++2026-12-08T11:50:52.1713686Z                                                              SoftObjectIsolation value is set  
+progress/E.30/tests/minor-main-native-check.log:420: trailing whitespace.
++2026-12-08T11:50:52.1714475Z                                                              to change.                        
+progress/E.30/tests/minor-main-native-check.log:421: trailing whitespace.
++2026-12-08T11:50:52.1714981Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:422: trailing whitespace.
++2026-12-08T11:50:52.1715665Z   [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/minor-main-native-check.log:423: trailing whitespace.
++2026-12-08T11:50:52.1716270Z                                                              OK: Code folder is absent.        
+progress/E.30/tests/minor-main-native-check.log:424: trailing whitespace.
++2026-12-08T11:50:52.1716768Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:425: trailing whitespace.
++2026-12-08T11:50:52.1717424Z   [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/minor-main-native-check.log:426: trailing whitespace.
++2026-12-08T11:50:52.1718236Z                                                              generated format: liquibase       
+progress/E.30/tests/minor-main-native-check.log:427: trailing whitespace.
++2026-12-08T11:50:52.1718861Z                                                              dist/releases/main.changelog.xml  
+progress/E.30/tests/minor-main-native-check.log:428: trailing whitespace.
++2026-12-08T11:50:52.1719363Z                                                              - There are no duplicate          
+progress/E.30/tests/minor-main-native-check.log:429: trailing whitespace.
++2026-12-08T11:50:52.1719859Z                                                              entries.                          
+progress/E.30/tests/minor-main-native-check.log:430: trailing whitespace.
++2026-12-08T11:50:52.1720498Z                                                              Release Changelogs - There are    
+progress/E.30/tests/minor-main-native-check.log:431: trailing whitespace.
++2026-12-08T11:50:52.1721008Z                                                              no duplicate entries.             
+progress/E.30/tests/minor-main-native-check.log:432: trailing whitespace.
++2026-12-08T11:50:52.1721486Z                                                              Stage Changelogs - There are no   
+progress/E.30/tests/minor-main-native-check.log:433: trailing whitespace.
++2026-12-08T11:50:52.1721972Z                                                              duplicate entries.                
+progress/E.30/tests/minor-main-native-check.log:434: trailing whitespace.
++2026-12-08T11:50:52.1722435Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:435: trailing whitespace.
++2026-12-08T11:50:52.1723113Z   [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/minor-main-native-check.log:436: trailing whitespace.
++2026-12-08T11:50:52.1723713Z                                                              no issues.                        
+progress/E.30/tests/minor-main-native-check.log:437: trailing whitespace.
++2026-12-08T11:50:52.1724346Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:438: trailing whitespace.
++2026-12-08T11:50:52.1725193Z   [0;32mINFO[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/minor-main-native-check.log:439: trailing whitespace.
++2026-12-08T11:50:52.1725746Z                                                              represented in dist folder        
+progress/E.30/tests/minor-main-native-check.log:440: trailing whitespace.
++2026-12-08T11:50:52.1726202Z                                                              All changes in dist folder are    
+progress/E.30/tests/minor-main-native-check.log:441: trailing whitespace.
++2026-12-08T11:50:52.1726653Z                                                              represented in src folder         
+progress/E.30/tests/minor-main-native-check.log:442: trailing whitespace.
++2026-12-08T11:50:52.1727101Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:443: trailing whitespace.
++2026-12-08T11:50:52.1727698Z   [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/minor-main-native-check.log:444: trailing whitespace.
++2026-12-08T11:50:52.1728237Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:445: trailing whitespace.
++2026-12-08T11:50:52.1728896Z   [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/minor-main-native-check.log:446: trailing whitespace.
++2026-12-08T11:50:52.1729518Z                                                              successful.                       
+progress/E.30/tests/minor-main-native-check.log:447: trailing whitespace.
++2026-12-08T11:50:52.1730157Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:448: trailing whitespace.
++2026-12-08T11:50:52.1731026Z   [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/minor-main-native-check.log:449: trailing whitespace.
++2026-12-08T11:50:52.1731518Z                                                              project.sqlformat.xml file        
+progress/E.30/tests/minor-main-native-check.log:450: trailing whitespace.
++2026-12-08T11:50:52.1731895Z                                                              passed successfully.              
+progress/E.30/tests/minor-main-native-check.log:451: trailing whitespace.
++2026-12-08T11:50:52.1732256Z                                                              Keys and values for               
+progress/E.30/tests/minor-main-native-check.log:452: trailing whitespace.
++2026-12-08T11:50:52.1732595Z                                                              project.sqlformat.xml are all     
+progress/E.30/tests/minor-main-native-check.log:453: trailing whitespace.
++2026-12-08T11:50:52.1732921Z                                                              valid.                            
+progress/E.30/tests/minor-main-native-check.log:454: trailing whitespace.
++2026-12-08T11:50:52.1733240Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:455: trailing whitespace.
++2026-12-08T11:50:52.1733743Z   [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/minor-main-native-check.log:456: trailing whitespace.
++2026-12-08T11:50:52.1738513Z                                                              issues.                           
+progress/E.30/tests/minor-main-native-check.log:457: trailing whitespace.
++2026-12-08T11:50:52.1738745Z                                                                                                
+progress/E.30/tests/minor-main-native-check.log:458: trailing whitespace.
++2026-12-08T11:50:52.1738884Z 
+progress/E.30/tests/minor-main-native-check.log:518: trailing whitespace.
++2026-12-08T11:50:54.2895163Z  
+progress/E.30/tests/minor-main-native-check.log:520: trailing whitespace.
++2026-12-08T11:50:54.2895975Z  
+progress/E.30/tests/minor-main-native-check.log:522: trailing whitespace.
++2026-12-08T11:50:54.2896700Z  
+progress/E.30/tests/minor-main-native-check.log:524: trailing whitespace.
++2026-12-08T11:50:54.2897736Z  
+progress/E.30/tests/minor-main-native-check.log:530: trailing whitespace.
++2026-12-08T11:50:54.2900835Z  
+progress/E.30/tests/minor-main-native-check.log:550: trailing whitespace.
++2026-12-08T11:50:54.2908917Z  
+progress/E.30/tests/minor-main-native-check.log:558: trailing whitespace.
++2026-12-08T11:50:54.2911560Z  
+progress/E.30/tests/minor-main-native-check.log:563: trailing whitespace.
++2026-12-08T11:50:54.2913823Z  
+progress/E.30/tests/minor-main-native-check.log:564: trailing whitespace.
++2026-12-08T11:50:54.2914216Z  
+progress/E.30/tests/minor-main-native-check.log:565: trailing whitespace.
++2026-12-08T11:50:54.2914485Z  
+progress/E.30/tests/minor-main-native-check.log:567: trailing whitespace.
++2026-12-08T11:50:54.2915171Z  
+progress/E.30/tests/minor-main-native-check.log:569: trailing whitespace.
++2026-12-08T11:50:54.2915725Z  
+progress/E.30/tests/minor-main-native-check.log:570: trailing whitespace.
++2026-12-08T11:50:54.2915991Z  
+progress/E.30/tests/minor-main-native-check.log:572: trailing whitespace.
++2026-12-08T11:50:54.2916797Z  
+progress/E.30/tests/minor-main-native-check.log:574: trailing whitespace.
++2026-12-08T11:50:54.2917529Z  
+progress/E.30/tests/minor-main-native-check.log:576: trailing whitespace.
++2026-12-08T11:50:54.2917879Z  
+progress/E.30/tests/minor-main-native-check.log:577: trailing whitespace.
++2026-12-08T11:50:54.2918033Z  
+progress/E.30/tests/minor-main-native-check.log:579: trailing whitespace.
++2026-12-08T11:50:54.2918371Z  
+progress/E.30/tests/minor-main-native-check.log:580: trailing whitespace.
++2026-12-08T11:50:54.2918524Z  
+progress/E.30/tests/minor-main-native-check.log:582: trailing whitespace.
++2026-12-08T11:50:54.2918869Z  
+progress/E.30/tests/minor-main-native-check.log:584: trailing whitespace.
++2026-12-08T11:50:54.2919427Z  
+progress/E.30/tests/minor-main-native-check.log:588: trailing whitespace.
++2026-12-08T11:50:54.2920202Z  
+progress/E.30/tests/minor-main-native-check.log:597: trailing whitespace.
++2026-12-08T11:50:54.2922672Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/minor-main-native-check.log:600: trailing whitespace.
++2026-12-08T11:50:54.2923278Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/minor-readback.log:8: trailing whitespace.
++   [1mGREETING_ID[m [1mGREETING_TEXT[m              
+progress/E.30/tests/minor-readback.log:9: trailing whitespace.
++______________ __________________________ 
+progress/E.30/tests/minor-readback.log:10: trailing whitespace.
++             1 Hello World                
+progress/E.30/tests/minor-readback.log:11: trailing whitespace.
++            21 Hello E30 World release    
+progress/E.30/tests/native-help.log:48: trailing whitespace.
++    connection name "apexsb_conn" 
+progress/E.30/tests/native-help.log:64: trailing whitespace.
++    List all objects in alphabetical order 
+progress/E.30/tests/native-help.log:70: trailing whitespace.
++    HR.COUNTRIES,HR.EMPLOYEES 
+progress/E.30/tests/native-help.log:88: trailing whitespace.
++    Examples of custom export filters are in ".dbtools/filters/project.filters" 
+progress/E.30/tests/native-help.log:91: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:135: trailing whitespace.
++      
+progress/E.30/tests/native-help.log:137: trailing whitespace.
++      [33m  SQL> project config set -name export.demo.demoComments -type BOOLEAN 
+progress/E.30/tests/native-help.log:184: trailing whitespace.
++    [33m  SQL> project config -list[0m 
+progress/E.30/tests/native-help.log:185: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:187: trailing whitespace.
++    include default value and description 
+progress/E.30/tests/native-help.log:189: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:190: trailing whitespace.
++    List all configuration parameters that include the specified name stage 
+progress/E.30/tests/native-help.log:192: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:369: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:372: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:375: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:378: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:436: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:442: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:445: trailing whitespace.
++    
+progress/E.30/tests/native-help.log:453: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:454: trailing whitespace.
++    - Project init command: 
+progress/E.30/tests/native-help.log:456: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:457: trailing whitespace.
++    - Project export command: 
+progress/E.30/tests/native-help.log:459: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:460: trailing whitespace.
++    - Project stage command: 
+progress/E.30/tests/native-help.log:462: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:463: trailing whitespace.
++    - Project release command: 
+progress/E.30/tests/native-help.log:465: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:466: trailing whitespace.
++    - Project gen_artifacts command: 
+progress/E.30/tests/native-help.log:468: trailing whitespace.
++  
+progress/E.30/tests/native-help.log:469: trailing whitespace.
++    - Project deploy command: 
+progress/E.30/tests/native-help.log:471: trailing whitespace.
++  
+progress/E.30/tests/native-minor-stage-current-develop.log:28: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-minor-stage-current-develop.log:29: trailing whitespace.
++  Level   Group       Test Name                              Message                           
+progress/E.30/tests/native-minor-stage-current-develop.log:30: trailing whitespace.
++          Name                                                                                 
+progress/E.30/tests/native-minor-stage-current-develop.log:31: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-minor-stage-current-develop.log:32: trailing whitespace.
++  [0;32mINFO[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/native-minor-stage-current-develop.log:33: trailing whitespace.
++                                                             "e29"                             
+progress/E.30/tests/native-minor-stage-current-develop.log:34: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:35: trailing whitespace.
++  [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/native-minor-stage-current-develop.log:36: trailing whitespace.
++                                                             version:                          
+progress/E.30/tests/native-minor-stage-current-develop.log:37: trailing whitespace.
++                                                             There are no differences found.   
+progress/E.30/tests/native-minor-stage-current-develop.log:38: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:39: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/native-minor-stage-current-develop.log:40: trailing whitespace.
++                                                             verified, all staged apps have    
+progress/E.30/tests/native-minor-stage-current-develop.log:41: trailing whitespace.
++                                                             an entry in apex changelog.       
+progress/E.30/tests/native-minor-stage-current-develop.log:42: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:43: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/native-minor-stage-current-develop.log:44: trailing whitespace.
++                                                             verified, everything is as        
+progress/E.30/tests/native-minor-stage-current-develop.log:45: trailing whitespace.
++                                                             expected.                         
+progress/E.30/tests/native-minor-stage-current-develop.log:46: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:47: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/native-minor-stage-current-develop.log:48: trailing whitespace.
++                                                             contents in dist match the Apex   
+progress/E.30/tests/native-minor-stage-current-develop.log:49: trailing whitespace.
++                                                             applications in src, no issues    
+progress/E.30/tests/native-minor-stage-current-develop.log:50: trailing whitespace.
++                                                             found.                            
+progress/E.30/tests/native-minor-stage-current-develop.log:51: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:52: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/native-minor-stage-current-develop.log:53: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-minor-stage-current-develop.log:54: trailing whitespace.
++                                                             All included scripts are          
+progress/E.30/tests/native-minor-stage-current-develop.log:55: trailing whitespace.
++                                                             present, not cross-referencing    
+progress/E.30/tests/native-minor-stage-current-develop.log:56: trailing whitespace.
++                                                             and readable (42 checked)         
+progress/E.30/tests/native-minor-stage-current-develop.log:57: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:58: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/native-minor-stage-current-develop.log:59: trailing whitespace.
++                                                             changes folder and                
+progress/E.30/tests/native-minor-stage-current-develop.log:60: trailing whitespace.
++                                                             SoftObjectIsolation value is set  
+progress/E.30/tests/native-minor-stage-current-develop.log:61: trailing whitespace.
++                                                             to change.                        
+progress/E.30/tests/native-minor-stage-current-develop.log:62: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:63: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/native-minor-stage-current-develop.log:64: trailing whitespace.
++                                                             OK: Code folder is absent.        
+progress/E.30/tests/native-minor-stage-current-develop.log:65: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:66: trailing whitespace.
++  [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/native-minor-stage-current-develop.log:67: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-minor-stage-current-develop.log:68: trailing whitespace.
++                                                             dist/releases/main.changelog.xml  
+progress/E.30/tests/native-minor-stage-current-develop.log:69: trailing whitespace.
++                                                             - There are no duplicate          
+progress/E.30/tests/native-minor-stage-current-develop.log:70: trailing whitespace.
++                                                             entries.                          
+progress/E.30/tests/native-minor-stage-current-develop.log:71: trailing whitespace.
++                                                             Release Changelogs - There are    
+progress/E.30/tests/native-minor-stage-current-develop.log:72: trailing whitespace.
++                                                             no duplicate entries.             
+progress/E.30/tests/native-minor-stage-current-develop.log:73: trailing whitespace.
++                                                             Stage Changelogs - There are no   
+progress/E.30/tests/native-minor-stage-current-develop.log:74: trailing whitespace.
++                                                             duplicate entries.                
+progress/E.30/tests/native-minor-stage-current-develop.log:75: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:76: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/native-minor-stage-current-develop.log:77: trailing whitespace.
++                                                             no issues.                        
+progress/E.30/tests/native-minor-stage-current-develop.log:78: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:79: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/native-minor-stage-current-develop.log:80: trailing whitespace.
++                                                             represented in dist folder        
+progress/E.30/tests/native-minor-stage-current-develop.log:81: trailing whitespace.
++                                                             All changes in dist folder are    
+progress/E.30/tests/native-minor-stage-current-develop.log:82: trailing whitespace.
++                                                             represented in src folder         
+progress/E.30/tests/native-minor-stage-current-develop.log:83: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:84: trailing whitespace.
++  [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/native-minor-stage-current-develop.log:85: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:86: trailing whitespace.
++  [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/native-minor-stage-current-develop.log:87: trailing whitespace.
++                                                             successful.                       
+progress/E.30/tests/native-minor-stage-current-develop.log:88: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:89: trailing whitespace.
++  [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/native-minor-stage-current-develop.log:90: trailing whitespace.
++                                                             project.sqlformat.xml file        
+progress/E.30/tests/native-minor-stage-current-develop.log:91: trailing whitespace.
++                                                             passed successfully.              
+progress/E.30/tests/native-minor-stage-current-develop.log:92: trailing whitespace.
++                                                             Keys and values for               
+progress/E.30/tests/native-minor-stage-current-develop.log:93: trailing whitespace.
++                                                             project.sqlformat.xml are all     
+progress/E.30/tests/native-minor-stage-current-develop.log:94: trailing whitespace.
++                                                             valid.                            
+progress/E.30/tests/native-minor-stage-current-develop.log:95: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-current-develop.log:96: trailing whitespace.
++  [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/native-minor-stage-current-develop.log:97: trailing whitespace.
++                                                             issues.                           
+progress/E.30/tests/native-minor-stage-current-develop.log:98: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:28: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-minor-stage-verify.log:29: trailing whitespace.
++  Level   Group       Test Name                              Message                           
+progress/E.30/tests/native-minor-stage-verify.log:30: trailing whitespace.
++          Name                                                                                 
+progress/E.30/tests/native-minor-stage-verify.log:31: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-minor-stage-verify.log:32: trailing whitespace.
++  [0;32mINFO[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/native-minor-stage-verify.log:33: trailing whitespace.
++                                                             "e29"                             
+progress/E.30/tests/native-minor-stage-verify.log:34: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:35: trailing whitespace.
++  [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/native-minor-stage-verify.log:36: trailing whitespace.
++                                                             version:                          
+progress/E.30/tests/native-minor-stage-verify.log:37: trailing whitespace.
++                                                             There are no differences found.   
+progress/E.30/tests/native-minor-stage-verify.log:38: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:39: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/native-minor-stage-verify.log:40: trailing whitespace.
++                                                             verified, all staged apps have    
+progress/E.30/tests/native-minor-stage-verify.log:41: trailing whitespace.
++                                                             an entry in apex changelog.       
+progress/E.30/tests/native-minor-stage-verify.log:42: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:43: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/native-minor-stage-verify.log:44: trailing whitespace.
++                                                             verified, everything is as        
+progress/E.30/tests/native-minor-stage-verify.log:45: trailing whitespace.
++                                                             expected.                         
+progress/E.30/tests/native-minor-stage-verify.log:46: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:47: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/native-minor-stage-verify.log:48: trailing whitespace.
++                                                             contents in dist match the Apex   
+progress/E.30/tests/native-minor-stage-verify.log:49: trailing whitespace.
++                                                             applications in src, no issues    
+progress/E.30/tests/native-minor-stage-verify.log:50: trailing whitespace.
++                                                             found.                            
+progress/E.30/tests/native-minor-stage-verify.log:51: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:52: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/native-minor-stage-verify.log:53: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-minor-stage-verify.log:54: trailing whitespace.
++                                                             All included scripts are          
+progress/E.30/tests/native-minor-stage-verify.log:55: trailing whitespace.
++                                                             present, not cross-referencing    
+progress/E.30/tests/native-minor-stage-verify.log:56: trailing whitespace.
++                                                             and readable (42 checked)         
+progress/E.30/tests/native-minor-stage-verify.log:57: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:58: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/native-minor-stage-verify.log:59: trailing whitespace.
++                                                             changes folder and                
+progress/E.30/tests/native-minor-stage-verify.log:60: trailing whitespace.
++                                                             SoftObjectIsolation value is set  
+progress/E.30/tests/native-minor-stage-verify.log:61: trailing whitespace.
++                                                             to change.                        
+progress/E.30/tests/native-minor-stage-verify.log:62: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:63: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/native-minor-stage-verify.log:64: trailing whitespace.
++                                                             OK: Code folder is absent.        
+progress/E.30/tests/native-minor-stage-verify.log:65: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:66: trailing whitespace.
++  [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/native-minor-stage-verify.log:67: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-minor-stage-verify.log:68: trailing whitespace.
++                                                             dist/releases/main.changelog.xml  
+progress/E.30/tests/native-minor-stage-verify.log:69: trailing whitespace.
++                                                             - There are no duplicate          
+progress/E.30/tests/native-minor-stage-verify.log:70: trailing whitespace.
++                                                             entries.                          
+progress/E.30/tests/native-minor-stage-verify.log:71: trailing whitespace.
++                                                             Release Changelogs - There are    
+progress/E.30/tests/native-minor-stage-verify.log:72: trailing whitespace.
++                                                             no duplicate entries.             
+progress/E.30/tests/native-minor-stage-verify.log:73: trailing whitespace.
++                                                             Stage Changelogs - There are no   
+progress/E.30/tests/native-minor-stage-verify.log:74: trailing whitespace.
++                                                             duplicate entries.                
+progress/E.30/tests/native-minor-stage-verify.log:75: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:76: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/native-minor-stage-verify.log:77: trailing whitespace.
++                                                             no issues.                        
+progress/E.30/tests/native-minor-stage-verify.log:78: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:79: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/native-minor-stage-verify.log:80: trailing whitespace.
++                                                             represented in dist folder        
+progress/E.30/tests/native-minor-stage-verify.log:81: trailing whitespace.
++                                                             All changes in dist folder are    
+progress/E.30/tests/native-minor-stage-verify.log:82: trailing whitespace.
++                                                             represented in src folder         
+progress/E.30/tests/native-minor-stage-verify.log:83: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:84: trailing whitespace.
++  [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/native-minor-stage-verify.log:85: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:86: trailing whitespace.
++  [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/native-minor-stage-verify.log:87: trailing whitespace.
++                                                             successful.                       
+progress/E.30/tests/native-minor-stage-verify.log:88: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:89: trailing whitespace.
++  [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/native-minor-stage-verify.log:90: trailing whitespace.
++                                                             project.sqlformat.xml file        
+progress/E.30/tests/native-minor-stage-verify.log:91: trailing whitespace.
++                                                             passed successfully.              
+progress/E.30/tests/native-minor-stage-verify.log:92: trailing whitespace.
++                                                             Keys and values for               
+progress/E.30/tests/native-minor-stage-verify.log:93: trailing whitespace.
++                                                             project.sqlformat.xml are all     
+progress/E.30/tests/native-minor-stage-verify.log:94: trailing whitespace.
++                                                             valid.                            
+progress/E.30/tests/native-minor-stage-verify.log:95: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-minor-stage-verify.log:96: trailing whitespace.
++  [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/native-minor-stage-verify.log:97: trailing whitespace.
++                                                             issues.                           
+progress/E.30/tests/native-minor-stage-verify.log:98: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:26: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-patch-stage-verify.log:27: trailing whitespace.
++  Level   Group       Test Name                              Message                           
+progress/E.30/tests/native-patch-stage-verify.log:28: trailing whitespace.
++          Name                                                                                 
+progress/E.30/tests/native-patch-stage-verify.log:29: trailing whitespace.
++ ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/native-patch-stage-verify.log:30: trailing whitespace.
++  [0;32mINFO[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/native-patch-stage-verify.log:31: trailing whitespace.
++                                                             "e29"                             
+progress/E.30/tests/native-patch-stage-verify.log:32: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:33: trailing whitespace.
++  [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/native-patch-stage-verify.log:34: trailing whitespace.
++                                                             version:                          
+progress/E.30/tests/native-patch-stage-verify.log:35: trailing whitespace.
++                                                             There are no differences found.   
+progress/E.30/tests/native-patch-stage-verify.log:36: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:37: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/native-patch-stage-verify.log:38: trailing whitespace.
++                                                             verified, all staged apps have    
+progress/E.30/tests/native-patch-stage-verify.log:39: trailing whitespace.
++                                                             an entry in apex changelog.       
+progress/E.30/tests/native-patch-stage-verify.log:40: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:41: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/native-patch-stage-verify.log:42: trailing whitespace.
++                                                             verified, everything is as        
+progress/E.30/tests/native-patch-stage-verify.log:43: trailing whitespace.
++                                                             expected.                         
+progress/E.30/tests/native-patch-stage-verify.log:44: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:45: trailing whitespace.
++  [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/native-patch-stage-verify.log:46: trailing whitespace.
++                                                             contents in dist match the Apex   
+progress/E.30/tests/native-patch-stage-verify.log:47: trailing whitespace.
++                                                             applications in src, no issues    
+progress/E.30/tests/native-patch-stage-verify.log:48: trailing whitespace.
++                                                             found.                            
+progress/E.30/tests/native-patch-stage-verify.log:49: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:50: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/native-patch-stage-verify.log:51: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-patch-stage-verify.log:52: trailing whitespace.
++                                                             All included scripts are          
+progress/E.30/tests/native-patch-stage-verify.log:53: trailing whitespace.
++                                                             present, not cross-referencing    
+progress/E.30/tests/native-patch-stage-verify.log:54: trailing whitespace.
++                                                             and readable (38 checked)         
+progress/E.30/tests/native-patch-stage-verify.log:55: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:56: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/native-patch-stage-verify.log:57: trailing whitespace.
++                                                             changes folder and                
+progress/E.30/tests/native-patch-stage-verify.log:58: trailing whitespace.
++                                                             SoftObjectIsolation value is set  
+progress/E.30/tests/native-patch-stage-verify.log:59: trailing whitespace.
++                                                             to change.                        
+progress/E.30/tests/native-patch-stage-verify.log:60: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:61: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/native-patch-stage-verify.log:62: trailing whitespace.
++                                                             OK: Code folder is absent.        
+progress/E.30/tests/native-patch-stage-verify.log:63: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:64: trailing whitespace.
++  [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/native-patch-stage-verify.log:65: trailing whitespace.
++                                                             generated format: liquibase       
+progress/E.30/tests/native-patch-stage-verify.log:66: trailing whitespace.
++                                                             dist/releases/main.changelog.xml  
+progress/E.30/tests/native-patch-stage-verify.log:67: trailing whitespace.
++                                                             - There are no duplicate          
+progress/E.30/tests/native-patch-stage-verify.log:68: trailing whitespace.
++                                                             entries.                          
+progress/E.30/tests/native-patch-stage-verify.log:69: trailing whitespace.
++                                                             Release Changelogs - There are    
+progress/E.30/tests/native-patch-stage-verify.log:70: trailing whitespace.
++                                                             no duplicate entries.             
+progress/E.30/tests/native-patch-stage-verify.log:71: trailing whitespace.
++                                                             Stage Changelogs - There are no   
+progress/E.30/tests/native-patch-stage-verify.log:72: trailing whitespace.
++                                                             duplicate entries.                
+progress/E.30/tests/native-patch-stage-verify.log:73: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:74: trailing whitespace.
++  [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/native-patch-stage-verify.log:75: trailing whitespace.
++                                                             no issues.                        
+progress/E.30/tests/native-patch-stage-verify.log:76: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:77: trailing whitespace.
++  [0;32mINFO[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/native-patch-stage-verify.log:78: trailing whitespace.
++                                                             represented in dist folder        
+progress/E.30/tests/native-patch-stage-verify.log:79: trailing whitespace.
++                                                             All changes in dist folder are    
+progress/E.30/tests/native-patch-stage-verify.log:80: trailing whitespace.
++                                                             represented in src folder         
+progress/E.30/tests/native-patch-stage-verify.log:81: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:82: trailing whitespace.
++  [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/native-patch-stage-verify.log:83: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:84: trailing whitespace.
++  [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/native-patch-stage-verify.log:85: trailing whitespace.
++                                                             successful.                       
+progress/E.30/tests/native-patch-stage-verify.log:86: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:87: trailing whitespace.
++  [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/native-patch-stage-verify.log:88: trailing whitespace.
++                                                             project.sqlformat.xml file        
+progress/E.30/tests/native-patch-stage-verify.log:89: trailing whitespace.
++                                                             passed successfully.              
+progress/E.30/tests/native-patch-stage-verify.log:90: trailing whitespace.
++                                                             Keys and values for               
+progress/E.30/tests/native-patch-stage-verify.log:91: trailing whitespace.
++                                                             project.sqlformat.xml are all     
+progress/E.30/tests/native-patch-stage-verify.log:92: trailing whitespace.
++                                                             valid.                            
+progress/E.30/tests/native-patch-stage-verify.log:93: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-patch-stage-verify.log:94: trailing whitespace.
++  [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/native-patch-stage-verify.log:95: trailing whitespace.
++                                                             issues.                           
+progress/E.30/tests/native-patch-stage-verify.log:96: trailing whitespace.
++                                                                                               
+progress/E.30/tests/native-pr5-first-failure.log:23: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6860709Z 
+progress/E.30/tests/native-pr5-first-failure.log:24: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6880482Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+progress/E.30/tests/native-pr5-first-failure.log:25: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6881541Z   Level   Group       Test Name                              Message                                               
+progress/E.30/tests/native-pr5-first-failure.log:26: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6882379Z           Name                                                                                                     
+progress/E.30/tests/native-pr5-first-failure.log:27: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6883111Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+progress/E.30/tests/native-pr5-first-failure.log:28: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6884246Z   ^[[0;32mINFO^[[0m    init        verifyprojectname                      The final project name will be "e29"                  
+progress/E.30/tests/native-pr5-first-failure.log:29: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6885097Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:30: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6886044Z   ^[[0;32mINFO^[[0m    init        initconfigfileschanges                 Comparison with current SQLcl version:                
+progress/E.30/tests/native-pr5-first-failure.log:31: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6886926Z                                                              There are no differences found.                       
+progress/E.30/tests/native-pr5-first-failure.log:32: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6887659Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:33: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6888646Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogcomplete                  All Apex apps have been verified, all staged apps     
+progress/E.30/tests/native-pr5-first-failure.log:34: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6889685Z                                                              have an entry in apex changelog.                      
+progress/E.30/tests/native-pr5-first-failure.log:35: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6890434Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:36: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6891388Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been verified, everything is as    
+progress/E.30/tests/native-pr5-first-failure.log:37: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6892273Z                                                              expected.                                             
+progress/E.30/tests/native-pr5-first-failure.log:38: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6892993Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:39: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6894684Z   ^[[0;32mINFO^[[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their contents in dist      
+progress/E.30/tests/native-pr5-first-failure.log:40: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6895644Z                                                              match the Apex applications in src, no issues found.  
+progress/E.30/tests/native-pr5-first-failure.log:41: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6896407Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:42: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6897462Z   ^[[0;32mINFO^[[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json generated format:        
+progress/E.30/tests/native-pr5-first-failure.log:43: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6898399Z                                                              liquibase                                             
+progress/E.30/tests/native-pr5-first-failure.log:44: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6899171Z                                                              All included scripts are present, not                 
+progress/E.30/tests/native-pr5-first-failure.log:45: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6900146Z                                                              cross-referencing and readable (39 checked)           
+progress/E.30/tests/native-pr5-first-failure.log:46: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6900924Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:47: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6902019Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolationsprintchange   Next folder is empty, SoftObjectIsolation value can   
+progress/E.30/tests/native-pr5-first-failure.log:48: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6903005Z                                                              be changed.                                           
+progress/E.30/tests/native-pr5-first-failure.log:49: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6903720Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:50: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6904742Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change                           
+progress/E.30/tests/native-pr5-first-failure.log:51: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6905675Z                                                              OK: Code folder is absent.                            
+progress/E.30/tests/native-pr5-first-failure.log:52: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6906396Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:53: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6907435Z   ^[[0;32mINFO^[[0m    stage       stageduplicateentries                  .dbtools/project.config.json generated format:        
+progress/E.30/tests/native-pr5-first-failure.log:54: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6908386Z                                                              liquibase                                             
+progress/E.30/tests/native-pr5-first-failure.log:55: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6909191Z                                                              dist/releases/main.changelog.xml - There are no       
+progress/E.30/tests/native-pr5-first-failure.log:56: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6910226Z                                                              duplicate entries.                                    
+progress/E.30/tests/native-pr5-first-failure.log:57: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6911134Z                                                              Release Changelogs - There are no duplicate entries.  
+progress/E.30/tests/native-pr5-first-failure.log:58: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6911951Z                                                              Stage Changelogs - There are no duplicate entries.    
+progress/E.30/tests/native-pr5-first-failure.log:59: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6912706Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:60: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6913791Z   ^[[0;32mINFO^[[0m    stage       stagechangelogcomplete                 Stage Changelog validation found no issues.           
+progress/E.30/tests/native-pr5-first-failure.log:61: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6914698Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:62: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6915693Z   ^[[0;31mERROR^[[0m   stage       stagesourcediff                        There is one modified file not represented in dist    
+progress/E.30/tests/native-pr5-first-failure.log:63: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6916606Z                                                              folder                                                
+progress/E.30/tests/native-pr5-first-failure.log:64: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6917342Z                                                              Added                                                 
+progress/E.30/tests/native-pr5-first-failure.log:65: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6918106Z                                                              src/database/e29_author/functions/format_message.sql  
+progress/E.30/tests/native-pr5-first-failure.log:66: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6918887Z                                                              file is not represented in dist folder                
+progress/E.30/tests/native-pr5-first-failure.log:67: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6920166Z                                                              All changes in dist folder are represented in src     
+progress/E.30/tests/native-pr5-first-failure.log:68: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6920935Z                                                              folder                                                
+progress/E.30/tests/native-pr5-first-failure.log:69: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6922014Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:70: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6923023Z   ^[[0;32mINFO^[[0m    project     sqlclversion                           SQLcl Version check passed                            
+progress/E.30/tests/native-pr5-first-failure.log:71: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6923879Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:72: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6924894Z   ^[[0;32mINFO^[[0m    export      exportvalidatefilters                  Filters validation is successful.                     
+progress/E.30/tests/native-pr5-first-failure.log:73: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6925803Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:74: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6926850Z   ^[[0;32mINFO^[[0m    export      exportformatterrules                   The XML parsing of project.sqlformat.xml file passed  
+progress/E.30/tests/native-pr5-first-failure.log:75: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6927788Z                                                              successfully.                                         
+progress/E.30/tests/native-pr5-first-failure.log:76: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6928584Z                                                              Keys and values for project.sqlformat.xml are all     
+progress/E.30/tests/native-pr5-first-failure.log:77: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6929365Z                                                              valid.                                                
+progress/E.30/tests/native-pr5-first-failure.log:78: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6930136Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:79: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6931107Z   ^[[0;32mINFO^[[0m    snapshot    verifysnapshot                         Snapshot validation found no issues.                  
+progress/E.30/tests/native-pr5-first-failure.log:80: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6932009Z                                                                                                                    
+progress/E.30/tests/native-pr5-first-failure.log:81: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:15:41.6932557Z 
+progress/E.30/tests/patch-browser-readback.log:3: trailing whitespace.
++   [1mGREETING_ID[m [1mGREETING_TEXT[m              
+progress/E.30/tests/patch-browser-readback.log:4: trailing whitespace.
++______________ __________________________ 
+progress/E.30/tests/patch-browser-readback.log:5: trailing whitespace.
++             1 Hello World                
+progress/E.30/tests/patch-browser-readback.log:6: trailing whitespace.
++            21 Hello E30 World release    
+progress/E.30/tests/patch-choices.log:12: trailing whitespace.
++   [1mENTRY_ID[m [1mENTRY_TEXT[m    
+progress/E.30/tests/patch-choices.log:13: trailing whitespace.
++___________ _____________ 
+progress/E.30/tests/patch-choices.log:14: trailing whitespace.
++          1 Hello         
+progress/E.30/tests/patch-choices.log:15: trailing whitespace.
++         21 Hello E30     
+progress/E.30/tests/patch-choices.log:18: trailing whitespace.
++   [1mENTRY_ID[m [1mENTRY_TEXT[m       
+progress/E.30/tests/patch-choices.log:19: trailing whitespace.
++___________ ________________ 
+progress/E.30/tests/patch-choices.log:20: trailing whitespace.
++          1 World            
+progress/E.30/tests/patch-choices.log:21: trailing whitespace.
++         21 World release    
+progress/E.30/tests/patch-choices.log:24: trailing whitespace.
++[1mNATIVE_TRIM_RESULT[m    
+progress/E.30/tests/patch-choices.log:25: trailing whitespace.
++_____________________ 
+progress/E.30/tests/patch-choices.log:26: trailing whitespace.
++Hello World           
+progress/E.30/tests/patch-main-promotion-checks.log:187: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9290559Z 
+progress/E.30/tests/patch-main-promotion-checks.log:191: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9291817Z 
+progress/E.30/tests/patch-main-promotion-checks.log:194: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9292581Z 
+progress/E.30/tests/patch-main-promotion-checks.log:196: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9292819Z 
+progress/E.30/tests/patch-main-promotion-checks.log:198: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9293055Z 
+progress/E.30/tests/patch-main-promotion-checks.log:200: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9293253Z 
+progress/E.30/tests/patch-main-promotion-checks.log:202: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:21:40.9293711Z 
+progress/E.30/tests/patch-main-promotion-checks.log:228: trailing whitespace.
++receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-08T11:21:41.1377233Z 
+progress/E.30/tests/patch-main-promotion-checks.log:233: trailing whitespace.
++receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-08T11:21:41.1378683Z 
+progress/E.30/tests/patch-main-promotion-checks.log:264: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:21:41.1906510Z 
+progress/E.30/tests/patch-main-promotion-checks.log:266: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:21:41.1907394Z 
+progress/E.30/tests/patch-main-promotion-checks.log:268: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:21:41.1908021Z 
+progress/E.30/tests/patch-main-promotion-checks.log:270: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:21:41.1908667Z 
+progress/E.30/tests/patch-main-promotion-checks.log:289: trailing whitespace.
++receiving-native	Install qualified SQLcl	2026-12-08T11:21:41.2226380Z 
+progress/E.30/tests/patch-main-promotion-checks.log:326: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:00.5847193Z 
+progress/E.30/tests/patch-main-promotion-checks.log:330: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:00.5848815Z 
+progress/E.30/tests/patch-main-promotion-checks.log:337: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:01.6578555Z 
+progress/E.30/tests/patch-main-promotion-checks.log:348: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3608429Z 
+progress/E.30/tests/patch-main-promotion-checks.log:349: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3608731Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/patch-main-promotion-checks.log:350: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3609338Z   Level   Group       Test Name                              Message                           
+progress/E.30/tests/patch-main-promotion-checks.log:351: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3609842Z           Name                                                                                 
+progress/E.30/tests/patch-main-promotion-checks.log:352: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3610354Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/patch-main-promotion-checks.log:353: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3611097Z   ^[[0;32mINFO^[[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/patch-main-promotion-checks.log:354: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3611661Z                                                              "e29"                             
+progress/E.30/tests/patch-main-promotion-checks.log:355: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3612087Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:356: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3612778Z   ^[[0;32mINFO^[[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/patch-main-promotion-checks.log:357: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3613821Z                                                              version:                          
+progress/E.30/tests/patch-main-promotion-checks.log:358: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3614481Z                                                              There are no differences found.   
+progress/E.30/tests/patch-main-promotion-checks.log:359: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3614932Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:360: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3615644Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/patch-main-promotion-checks.log:361: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3616239Z                                                              verified, all staged apps have    
+progress/E.30/tests/patch-main-promotion-checks.log:362: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3616892Z                                                              an entry in apex changelog.       
+progress/E.30/tests/patch-main-promotion-checks.log:363: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3617352Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:364: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3618044Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/patch-main-promotion-checks.log:365: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3618673Z                                                              verified, everything is as        
+progress/E.30/tests/patch-main-promotion-checks.log:366: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3619174Z                                                              expected.                         
+progress/E.30/tests/patch-main-promotion-checks.log:367: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3619605Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:368: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3620226Z   ^[[0;32mINFO^[[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/patch-main-promotion-checks.log:369: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3620784Z                                                              contents in dist match the Apex   
+progress/E.30/tests/patch-main-promotion-checks.log:370: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3621223Z                                                              applications in src, no issues    
+progress/E.30/tests/patch-main-promotion-checks.log:371: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3621681Z                                                              found.                            
+progress/E.30/tests/patch-main-promotion-checks.log:372: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3622138Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:373: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3622841Z   ^[[0;32mINFO^[[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/patch-main-promotion-checks.log:374: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3623515Z                                                              generated format: liquibase       
+progress/E.30/tests/patch-main-promotion-checks.log:375: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3624003Z                                                              All included scripts are          
+progress/E.30/tests/patch-main-promotion-checks.log:376: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3624447Z                                                              present, not cross-referencing    
+progress/E.30/tests/patch-main-promotion-checks.log:377: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3624934Z                                                              and readable (41 checked)         
+progress/E.30/tests/patch-main-promotion-checks.log:378: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3625388Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:379: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3626108Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/patch-main-promotion-checks.log:380: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3629232Z                                                              changes folder and                
+progress/E.30/tests/patch-main-promotion-checks.log:381: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3630006Z                                                              SoftObjectIsolation value is set  
+progress/E.30/tests/patch-main-promotion-checks.log:382: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3630562Z                                                              to change.                        
+progress/E.30/tests/patch-main-promotion-checks.log:383: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3631045Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:384: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3631838Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/patch-main-promotion-checks.log:385: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3632511Z                                                              OK: Code folder is absent.        
+progress/E.30/tests/patch-main-promotion-checks.log:386: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3632994Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:387: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3633733Z   ^[[0;32mINFO^[[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/patch-main-promotion-checks.log:388: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3634388Z                                                              generated format: liquibase       
+progress/E.30/tests/patch-main-promotion-checks.log:389: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3634900Z                                                              dist/releases/main.changelog.xml  
+progress/E.30/tests/patch-main-promotion-checks.log:390: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3635912Z                                                              - There are no duplicate          
+progress/E.30/tests/patch-main-promotion-checks.log:391: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3636383Z                                                              entries.                          
+progress/E.30/tests/patch-main-promotion-checks.log:392: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3637024Z                                                              Release Changelogs - There are    
+progress/E.30/tests/patch-main-promotion-checks.log:393: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3637508Z                                                              no duplicate entries.             
+progress/E.30/tests/patch-main-promotion-checks.log:394: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3637944Z                                                              Stage Changelogs - There are no   
+progress/E.30/tests/patch-main-promotion-checks.log:395: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3638366Z                                                              duplicate entries.                
+progress/E.30/tests/patch-main-promotion-checks.log:396: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3638786Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:397: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3639497Z   ^[[0;32mINFO^[[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/patch-main-promotion-checks.log:398: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3640095Z                                                              no issues.                        
+progress/E.30/tests/patch-main-promotion-checks.log:399: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3640515Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:400: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3641139Z   ^[[0;32mINFO^[[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/patch-main-promotion-checks.log:401: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3641689Z                                                              represented in dist folder        
+progress/E.30/tests/patch-main-promotion-checks.log:402: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3642123Z                                                              All changes in dist folder are    
+progress/E.30/tests/patch-main-promotion-checks.log:403: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3642557Z                                                              represented in src folder         
+progress/E.30/tests/patch-main-promotion-checks.log:404: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3643354Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:405: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3644019Z   ^[[0;32mINFO^[[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/patch-main-promotion-checks.log:406: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3644426Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:407: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3644885Z   ^[[0;32mINFO^[[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/patch-main-promotion-checks.log:408: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3645282Z                                                              successful.                       
+progress/E.30/tests/patch-main-promotion-checks.log:409: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3645573Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:410: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3645998Z   ^[[0;32mINFO^[[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/patch-main-promotion-checks.log:411: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3646387Z                                                              project.sqlformat.xml file        
+progress/E.30/tests/patch-main-promotion-checks.log:412: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3647108Z                                                              passed successfully.              
+progress/E.30/tests/patch-main-promotion-checks.log:413: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3647556Z                                                              Keys and values for               
+progress/E.30/tests/patch-main-promotion-checks.log:414: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3648001Z                                                              project.sqlformat.xml are all     
+progress/E.30/tests/patch-main-promotion-checks.log:415: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3648396Z                                                              valid.                            
+progress/E.30/tests/patch-main-promotion-checks.log:416: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3648783Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:417: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3649428Z   ^[[0;32mINFO^[[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/patch-main-promotion-checks.log:418: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3649992Z                                                              issues.                           
+progress/E.30/tests/patch-main-promotion-checks.log:419: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3650405Z                                                                                                
+progress/E.30/tests/patch-main-promotion-checks.log:420: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:22:02.3650672Z 
+progress/E.30/tests/patch-main-promotion-checks.log:480: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7742599Z  
+progress/E.30/tests/patch-main-promotion-checks.log:482: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7747190Z  
+progress/E.30/tests/patch-main-promotion-checks.log:484: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7747922Z  
+progress/E.30/tests/patch-main-promotion-checks.log:486: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7748758Z  
+progress/E.30/tests/patch-main-promotion-checks.log:492: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7752196Z  
+progress/E.30/tests/patch-main-promotion-checks.log:512: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7760512Z  
+progress/E.30/tests/patch-main-promotion-checks.log:520: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7762437Z  
+progress/E.30/tests/patch-main-promotion-checks.log:525: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7763797Z  
+progress/E.30/tests/patch-main-promotion-checks.log:526: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7763948Z  
+progress/E.30/tests/patch-main-promotion-checks.log:527: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7764097Z  
+progress/E.30/tests/patch-main-promotion-checks.log:529: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7764544Z  
+progress/E.30/tests/patch-main-promotion-checks.log:531: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7764867Z  
+progress/E.30/tests/patch-main-promotion-checks.log:532: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7765014Z  
+progress/E.30/tests/patch-main-promotion-checks.log:534: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7765548Z  
+progress/E.30/tests/patch-main-promotion-checks.log:536: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7766033Z  
+progress/E.30/tests/patch-main-promotion-checks.log:538: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7766361Z  
+progress/E.30/tests/patch-main-promotion-checks.log:539: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7766513Z  
+progress/E.30/tests/patch-main-promotion-checks.log:541: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7767016Z  
+progress/E.30/tests/patch-main-promotion-checks.log:542: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7767159Z  
+progress/E.30/tests/patch-main-promotion-checks.log:544: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7767471Z  
+progress/E.30/tests/patch-main-promotion-checks.log:546: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7767973Z  
+progress/E.30/tests/patch-main-promotion-checks.log:550: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7768686Z  
+progress/E.30/tests/patch-main-promotion-checks.log:559: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7771316Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/patch-main-promotion-checks.log:562: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:22:04.7772146Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/patch-main-promotion-checks.log:760: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1035565Z 
+progress/E.30/tests/patch-main-promotion-checks.log:764: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1036954Z 
+progress/E.30/tests/patch-main-promotion-checks.log:767: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1037739Z 
+progress/E.30/tests/patch-main-promotion-checks.log:769: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1037919Z 
+progress/E.30/tests/patch-main-promotion-checks.log:771: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1038084Z 
+progress/E.30/tests/patch-main-promotion-checks.log:773: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1038219Z 
+progress/E.30/tests/patch-main-promotion-checks.log:775: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:22:07.1038534Z 
+progress/E.30/tests/patch-main-promotion-checks.log:794: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:22:07.1470081Z 
+progress/E.30/tests/patch-main-promotion-checks.log:796: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:22:07.1470640Z 
+progress/E.30/tests/patch-main-promotion-checks.log:798: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:22:07.1471328Z 
+progress/E.30/tests/patch-main-promotion-checks.log:800: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:22:07.1471955Z 
+progress/E.30/tests/patch-main-promotion-checks.log:804: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:22:07.1473089Z 
+progress/E.30/tests/patch-main-promotion-checks.log:814: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3268980Z 
+progress/E.30/tests/patch-main-promotion-checks.log:816: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3269769Z 
+progress/E.30/tests/patch-main-promotion-checks.log:817: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3606247Z 
+progress/E.30/tests/patch-main-promotion-checks.log:819: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3607046Z 
+progress/E.30/tests/patch-main-promotion-checks.log:820: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3615197Z 
+progress/E.30/tests/patch-main-promotion-checks.log:822: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3615573Z 
+progress/E.30/tests/patch-main-promotion-checks.log:823: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3822497Z 
+progress/E.30/tests/patch-main-promotion-checks.log:825: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3823121Z 
+progress/E.30/tests/patch-main-promotion-checks.log:826: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3860604Z 
+progress/E.30/tests/patch-main-promotion-checks.log:828: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3860973Z 
+progress/E.30/tests/patch-main-promotion-checks.log:829: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3887844Z 
+progress/E.30/tests/patch-main-promotion-checks.log:831: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.3888162Z 
+progress/E.30/tests/patch-main-promotion-checks.log:832: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5465210Z 
+progress/E.30/tests/patch-main-promotion-checks.log:834: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5465984Z 
+progress/E.30/tests/patch-main-promotion-checks.log:835: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5487275Z 
+progress/E.30/tests/patch-main-promotion-checks.log:837: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5487718Z 
+progress/E.30/tests/patch-main-promotion-checks.log:838: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5510284Z 
+progress/E.30/tests/patch-main-promotion-checks.log:840: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5510557Z 
+progress/E.30/tests/patch-main-promotion-checks.log:841: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5515017Z 
+progress/E.30/tests/patch-main-promotion-checks.log:843: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5629957Z 
+progress/E.30/tests/patch-main-promotion-checks.log:844: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5629982Z 
+progress/E.30/tests/patch-main-promotion-checks.log:846: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5630366Z 
+progress/E.30/tests/patch-main-promotion-checks.log:847: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5708005Z 
+progress/E.30/tests/patch-main-promotion-checks.log:849: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5708487Z 
+progress/E.30/tests/patch-main-promotion-checks.log:850: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5734046Z 
+progress/E.30/tests/patch-main-promotion-checks.log:852: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5734790Z 
+progress/E.30/tests/patch-main-promotion-checks.log:853: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5758317Z 
+progress/E.30/tests/patch-main-promotion-checks.log:855: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.5758816Z 
+progress/E.30/tests/patch-main-promotion-checks.log:856: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6614571Z 
+progress/E.30/tests/patch-main-promotion-checks.log:858: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6615616Z 
+progress/E.30/tests/patch-main-promotion-checks.log:859: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6637458Z 
+progress/E.30/tests/patch-main-promotion-checks.log:861: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6638195Z 
+progress/E.30/tests/patch-main-promotion-checks.log:862: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6673306Z 
+progress/E.30/tests/patch-main-promotion-checks.log:864: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6673753Z 
+progress/E.30/tests/patch-main-promotion-checks.log:865: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6687954Z 
+progress/E.30/tests/patch-main-promotion-checks.log:867: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.6688554Z 
+progress/E.30/tests/patch-main-promotion-checks.log:868: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.7028218Z 
+progress/E.30/tests/patch-main-promotion-checks.log:870: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:22:07.7029010Z 
+progress/E.30/tests/patch-main-promotion-checks.log:891: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9203129Z  
+progress/E.30/tests/patch-main-promotion-checks.log:893: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9214504Z  
+progress/E.30/tests/patch-main-promotion-checks.log:895: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9214857Z  
+progress/E.30/tests/patch-main-promotion-checks.log:897: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9215263Z  
+progress/E.30/tests/patch-main-promotion-checks.log:903: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9216921Z  
+progress/E.30/tests/patch-main-promotion-checks.log:923: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9221693Z  
+progress/E.30/tests/patch-main-promotion-checks.log:931: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9222833Z  
+progress/E.30/tests/patch-main-promotion-checks.log:936: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9223798Z  
+progress/E.30/tests/patch-main-promotion-checks.log:937: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9224026Z  
+progress/E.30/tests/patch-main-promotion-checks.log:938: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9224127Z  
+progress/E.30/tests/patch-main-promotion-checks.log:940: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9224432Z  
+progress/E.30/tests/patch-main-promotion-checks.log:942: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9224661Z  
+progress/E.30/tests/patch-main-promotion-checks.log:943: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9224764Z  
+progress/E.30/tests/patch-main-promotion-checks.log:945: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9225172Z  
+progress/E.30/tests/patch-main-promotion-checks.log:949: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9245115Z  
+progress/E.30/tests/patch-main-promotion-checks.log:953: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9245644Z  
+progress/E.30/tests/patch-main-promotion-checks.log:962: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9247499Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/patch-main-promotion-checks.log:965: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:22:07.9248117Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/patch-native-preparation-checks.log:186: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9827884Z 
+progress/E.30/tests/patch-native-preparation-checks.log:190: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9829515Z 
+progress/E.30/tests/patch-native-preparation-checks.log:193: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9830482Z 
+progress/E.30/tests/patch-native-preparation-checks.log:195: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9830820Z 
+progress/E.30/tests/patch-native-preparation-checks.log:197: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9831128Z 
+progress/E.30/tests/patch-native-preparation-checks.log:199: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9831387Z 
+progress/E.30/tests/patch-native-preparation-checks.log:201: trailing whitespace.
++receiving-fixture	Run actions/checkout@v4	2026-12-08T11:18:59.9831982Z 
+progress/E.30/tests/patch-native-preparation-checks.log:220: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:19:00.0459147Z 
+progress/E.30/tests/patch-native-preparation-checks.log:222: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:19:00.0459940Z 
+progress/E.30/tests/patch-native-preparation-checks.log:224: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:19:00.0460640Z 
+progress/E.30/tests/patch-native-preparation-checks.log:226: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:19:00.0461296Z 
+progress/E.30/tests/patch-native-preparation-checks.log:228: trailing whitespace.
++receiving-fixture	Record reviewed source and diff	2026-12-08T11:19:00.0462026Z 
+progress/E.30/tests/patch-native-preparation-checks.log:238: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2233319Z 
+progress/E.30/tests/patch-native-preparation-checks.log:240: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2234417Z 
+progress/E.30/tests/patch-native-preparation-checks.log:241: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2574836Z 
+progress/E.30/tests/patch-native-preparation-checks.log:243: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2575530Z 
+progress/E.30/tests/patch-native-preparation-checks.log:244: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2589445Z 
+progress/E.30/tests/patch-native-preparation-checks.log:246: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2590074Z 
+progress/E.30/tests/patch-native-preparation-checks.log:247: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2838508Z 
+progress/E.30/tests/patch-native-preparation-checks.log:249: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2839077Z 
+progress/E.30/tests/patch-native-preparation-checks.log:250: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2878324Z 
+progress/E.30/tests/patch-native-preparation-checks.log:252: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2885539Z 
+progress/E.30/tests/patch-native-preparation-checks.log:253: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2911910Z 
+progress/E.30/tests/patch-native-preparation-checks.log:255: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.2912245Z 
+progress/E.30/tests/patch-native-preparation-checks.log:256: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4265482Z 
+progress/E.30/tests/patch-native-preparation-checks.log:258: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4266035Z 
+progress/E.30/tests/patch-native-preparation-checks.log:259: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4269010Z 
+progress/E.30/tests/patch-native-preparation-checks.log:261: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4269485Z 
+progress/E.30/tests/patch-native-preparation-checks.log:262: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4294233Z 
+progress/E.30/tests/patch-native-preparation-checks.log:264: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4294713Z 
+progress/E.30/tests/patch-native-preparation-checks.log:265: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4307058Z 
+progress/E.30/tests/patch-native-preparation-checks.log:267: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4307587Z 
+progress/E.30/tests/patch-native-preparation-checks.log:268: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4443266Z 
+progress/E.30/tests/patch-native-preparation-checks.log:270: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4443843Z 
+progress/E.30/tests/patch-native-preparation-checks.log:271: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4529395Z 
+progress/E.30/tests/patch-native-preparation-checks.log:273: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4529928Z 
+progress/E.30/tests/patch-native-preparation-checks.log:274: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4556858Z 
+progress/E.30/tests/patch-native-preparation-checks.log:276: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4557260Z 
+progress/E.30/tests/patch-native-preparation-checks.log:277: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4584188Z 
+progress/E.30/tests/patch-native-preparation-checks.log:279: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.4584769Z 
+progress/E.30/tests/patch-native-preparation-checks.log:280: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5553667Z 
+progress/E.30/tests/patch-native-preparation-checks.log:282: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5554736Z 
+progress/E.30/tests/patch-native-preparation-checks.log:283: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5576980Z 
+progress/E.30/tests/patch-native-preparation-checks.log:285: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5577482Z 
+progress/E.30/tests/patch-native-preparation-checks.log:286: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5609557Z 
+progress/E.30/tests/patch-native-preparation-checks.log:288: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5610020Z 
+progress/E.30/tests/patch-native-preparation-checks.log:289: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5621024Z 
+progress/E.30/tests/patch-native-preparation-checks.log:291: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.5621479Z 
+progress/E.30/tests/patch-native-preparation-checks.log:292: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.6045457Z 
+progress/E.30/tests/patch-native-preparation-checks.log:294: trailing whitespace.
++receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:19:00.6046079Z 
+progress/E.30/tests/patch-native-preparation-checks.log:315: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8250820Z  
+progress/E.30/tests/patch-native-preparation-checks.log:317: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8251840Z  
+progress/E.30/tests/patch-native-preparation-checks.log:319: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8252537Z  
+progress/E.30/tests/patch-native-preparation-checks.log:321: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8253364Z  
+progress/E.30/tests/patch-native-preparation-checks.log:327: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8256966Z  
+progress/E.30/tests/patch-native-preparation-checks.log:347: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8269542Z  
+progress/E.30/tests/patch-native-preparation-checks.log:355: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8271232Z  
+progress/E.30/tests/patch-native-preparation-checks.log:360: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8273312Z  
+progress/E.30/tests/patch-native-preparation-checks.log:361: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8273484Z  
+progress/E.30/tests/patch-native-preparation-checks.log:362: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8273626Z  
+progress/E.30/tests/patch-native-preparation-checks.log:364: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8274045Z  
+progress/E.30/tests/patch-native-preparation-checks.log:366: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8274363Z  
+progress/E.30/tests/patch-native-preparation-checks.log:367: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8274501Z  
+progress/E.30/tests/patch-native-preparation-checks.log:369: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8275269Z  
+progress/E.30/tests/patch-native-preparation-checks.log:373: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8276198Z  
+progress/E.30/tests/patch-native-preparation-checks.log:377: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8276880Z  
+progress/E.30/tests/patch-native-preparation-checks.log:386: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8298587Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/patch-native-preparation-checks.log:389: trailing whitespace.
++receiving-fixture	Stop containers	2026-12-08T11:19:00.8299442Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/patch-native-preparation-checks.log:588: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2493942Z 
+progress/E.30/tests/patch-native-preparation-checks.log:592: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2496175Z 
+progress/E.30/tests/patch-native-preparation-checks.log:595: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2497473Z 
+progress/E.30/tests/patch-native-preparation-checks.log:597: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2497884Z 
+progress/E.30/tests/patch-native-preparation-checks.log:599: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2498262Z 
+progress/E.30/tests/patch-native-preparation-checks.log:601: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2498583Z 
+progress/E.30/tests/patch-native-preparation-checks.log:603: trailing whitespace.
++receiving-native	Run actions/checkout@v4	2026-12-08T11:18:20.2499267Z 
+progress/E.30/tests/patch-native-preparation-checks.log:629: trailing whitespace.
++receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-08T11:18:20.4710417Z 
+progress/E.30/tests/patch-native-preparation-checks.log:634: trailing whitespace.
++receiving-native	Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3	2026-12-08T11:18:20.4712556Z 
+progress/E.30/tests/patch-native-preparation-checks.log:665: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:18:20.5310291Z 
+progress/E.30/tests/patch-native-preparation-checks.log:667: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:18:20.5311400Z 
+progress/E.30/tests/patch-native-preparation-checks.log:669: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:18:20.5313050Z 
+progress/E.30/tests/patch-native-preparation-checks.log:671: trailing whitespace.
++receiving-native	Record actual receiving candidate and reviewed diff	2026-12-08T11:18:20.5314039Z 
+progress/E.30/tests/patch-native-preparation-checks.log:688: trailing whitespace.
++receiving-native	Install qualified SQLcl	2026-12-08T11:18:20.5535596Z 
+progress/E.30/tests/patch-native-preparation-checks.log:725: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:34.6657671Z 
+progress/E.30/tests/patch-native-preparation-checks.log:729: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:34.6668533Z 
+progress/E.30/tests/patch-native-preparation-checks.log:736: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:35.9183360Z 
+progress/E.30/tests/patch-native-preparation-checks.log:747: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4970875Z 
+progress/E.30/tests/patch-native-preparation-checks.log:748: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4971393Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/patch-native-preparation-checks.log:749: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4972404Z   Level   Group       Test Name                              Message                           
+progress/E.30/tests/patch-native-preparation-checks.log:750: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4973304Z           Name                                                                                 
+progress/E.30/tests/patch-native-preparation-checks.log:751: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4974204Z  ------- ----------- -------------------------------------- ---------------------------------- 
+progress/E.30/tests/patch-native-preparation-checks.log:752: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4975452Z   ^[[0;32mINFO^[[0m    init        verifyprojectname                      The final project name will be    
+progress/E.30/tests/patch-native-preparation-checks.log:753: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4976651Z                                                              "e29"                             
+progress/E.30/tests/patch-native-preparation-checks.log:754: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4977400Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:755: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4978563Z   ^[[0;32mINFO^[[0m    init        initconfigfileschanges                 Comparison with current SQLcl     
+progress/E.30/tests/patch-native-preparation-checks.log:756: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4980016Z                                                              version:                          
+progress/E.30/tests/patch-native-preparation-checks.log:757: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4980839Z                                                              There are no differences found.   
+progress/E.30/tests/patch-native-preparation-checks.log:758: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4981789Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:759: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4982953Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogcomplete                  All Apex apps have been           
+progress/E.30/tests/patch-native-preparation-checks.log:760: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4983940Z                                                              verified, all staged apps have    
+progress/E.30/tests/patch-native-preparation-checks.log:761: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4984754Z                                                              an entry in apex changelog.       
+progress/E.30/tests/patch-native-preparation-checks.log:762: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4985537Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:763: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4986944Z   ^[[0;32mINFO^[[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been           
+progress/E.30/tests/patch-native-preparation-checks.log:764: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4988052Z                                                              verified, everything is as        
+progress/E.30/tests/patch-native-preparation-checks.log:765: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4988863Z                                                              expected.                         
+progress/E.30/tests/patch-native-preparation-checks.log:766: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4989649Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:767: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4990837Z   ^[[0;32mINFO^[[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their   
+progress/E.30/tests/patch-native-preparation-checks.log:768: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4991870Z                                                              contents in dist match the Apex   
+progress/E.30/tests/patch-native-preparation-checks.log:769: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4992700Z                                                              applications in src, no issues    
+progress/E.30/tests/patch-native-preparation-checks.log:770: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4993495Z                                                              found.                            
+progress/E.30/tests/patch-native-preparation-checks.log:771: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4994266Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:772: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4995455Z   ^[[0;32mINFO^[[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json      
+progress/E.30/tests/patch-native-preparation-checks.log:773: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4996649Z                                                              generated format: liquibase       
+progress/E.30/tests/patch-native-preparation-checks.log:774: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4997397Z                                                              All included scripts are          
+progress/E.30/tests/patch-native-preparation-checks.log:775: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4998146Z                                                              present, not cross-referencing    
+progress/E.30/tests/patch-native-preparation-checks.log:776: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4998924Z                                                              and readable (41 checked)         
+progress/E.30/tests/patch-native-preparation-checks.log:777: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.4999665Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:778: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5000889Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolationsprintchange   Soft objects are present in       
+progress/E.30/tests/patch-native-preparation-checks.log:779: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5001882Z                                                              changes folder and                
+progress/E.30/tests/patch-native-preparation-checks.log:780: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5002664Z                                                              SoftObjectIsolation value is set  
+progress/E.30/tests/patch-native-preparation-checks.log:781: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5003462Z                                                              to change.                        
+progress/E.30/tests/patch-native-preparation-checks.log:782: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5004220Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:783: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5005361Z   ^[[0;32mINFO^[[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change       
+progress/E.30/tests/patch-native-preparation-checks.log:784: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5006563Z                                                              OK: Code folder is absent.        
+progress/E.30/tests/patch-native-preparation-checks.log:785: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5007274Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:786: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5008349Z   ^[[0;32mINFO^[[0m    stage       stageduplicateentries                  .dbtools/project.config.json      
+progress/E.30/tests/patch-native-preparation-checks.log:787: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5009386Z                                                              generated format: liquibase       
+progress/E.30/tests/patch-native-preparation-checks.log:788: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5010335Z                                                              dist/releases/main.changelog.xml  
+progress/E.30/tests/patch-native-preparation-checks.log:789: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5011506Z                                                              - There are no duplicate          
+progress/E.30/tests/patch-native-preparation-checks.log:790: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5012484Z                                                              entries.                          
+progress/E.30/tests/patch-native-preparation-checks.log:791: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5013264Z                                                              Release Changelogs - There are    
+progress/E.30/tests/patch-native-preparation-checks.log:792: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5014055Z                                                              no duplicate entries.             
+progress/E.30/tests/patch-native-preparation-checks.log:793: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5014862Z                                                              Stage Changelogs - There are no   
+progress/E.30/tests/patch-native-preparation-checks.log:794: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5015644Z                                                              duplicate entries.                
+progress/E.30/tests/patch-native-preparation-checks.log:795: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5016584Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:796: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5017778Z   ^[[0;32mINFO^[[0m    stage       stagechangelogcomplete                 Stage Changelog validation found  
+progress/E.30/tests/patch-native-preparation-checks.log:797: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5029120Z                                                              no issues.                        
+progress/E.30/tests/patch-native-preparation-checks.log:798: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5030555Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:799: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5031899Z   ^[[0;32mINFO^[[0m    stage       stagesourcediff                        All modified files are            
+progress/E.30/tests/patch-native-preparation-checks.log:800: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5033301Z                                                              represented in dist folder        
+progress/E.30/tests/patch-native-preparation-checks.log:801: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5034160Z                                                              All changes in dist folder are    
+progress/E.30/tests/patch-native-preparation-checks.log:802: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5034982Z                                                              represented in src folder         
+progress/E.30/tests/patch-native-preparation-checks.log:803: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5035768Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:804: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5037053Z   ^[[0;32mINFO^[[0m    project     sqlclversion                           SQLcl Version check passed        
+progress/E.30/tests/patch-native-preparation-checks.log:805: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5038125Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:806: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5039297Z   ^[[0;32mINFO^[[0m    export      exportvalidatefilters                  Filters validation is             
+progress/E.30/tests/patch-native-preparation-checks.log:807: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5040310Z                                                              successful.                       
+progress/E.30/tests/patch-native-preparation-checks.log:808: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5041455Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:809: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5042759Z   ^[[0;32mINFO^[[0m    export      exportformatterrules                   The XML parsing of                
+progress/E.30/tests/patch-native-preparation-checks.log:810: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5043790Z                                                              project.sqlformat.xml file        
+progress/E.30/tests/patch-native-preparation-checks.log:811: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5044616Z                                                              passed successfully.              
+progress/E.30/tests/patch-native-preparation-checks.log:812: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5045472Z                                                              Keys and values for               
+progress/E.30/tests/patch-native-preparation-checks.log:813: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5046484Z                                                              project.sqlformat.xml are all     
+progress/E.30/tests/patch-native-preparation-checks.log:814: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5047397Z                                                              valid.                            
+progress/E.30/tests/patch-native-preparation-checks.log:815: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5048419Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:816: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5049638Z   ^[[0;32mINFO^[[0m    snapshot    verifysnapshot                         Snapshot validation found no      
+progress/E.30/tests/patch-native-preparation-checks.log:817: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5050561Z                                                              issues.                           
+progress/E.30/tests/patch-native-preparation-checks.log:818: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5051325Z                                                                                                
+progress/E.30/tests/patch-native-preparation-checks.log:819: trailing whitespace.
++receiving-native	Native PROJECT source and distribution verification	2026-12-08T11:18:36.5051887Z 
+progress/E.30/tests/patch-native-preparation-checks.log:879: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0596232Z  
+progress/E.30/tests/patch-native-preparation-checks.log:881: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0597336Z  
+progress/E.30/tests/patch-native-preparation-checks.log:883: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0598186Z  
+progress/E.30/tests/patch-native-preparation-checks.log:885: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0599312Z  
+progress/E.30/tests/patch-native-preparation-checks.log:891: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0602017Z  
+progress/E.30/tests/patch-native-preparation-checks.log:911: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0609918Z  
+progress/E.30/tests/patch-native-preparation-checks.log:919: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0612409Z  
+progress/E.30/tests/patch-native-preparation-checks.log:924: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0614404Z  
+progress/E.30/tests/patch-native-preparation-checks.log:925: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0614577Z  
+progress/E.30/tests/patch-native-preparation-checks.log:926: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0614744Z  
+progress/E.30/tests/patch-native-preparation-checks.log:928: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0615261Z  
+progress/E.30/tests/patch-native-preparation-checks.log:930: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0615643Z  
+progress/E.30/tests/patch-native-preparation-checks.log:931: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0615817Z  
+progress/E.30/tests/patch-native-preparation-checks.log:933: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0616637Z  
+progress/E.30/tests/patch-native-preparation-checks.log:935: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0617271Z  
+progress/E.30/tests/patch-native-preparation-checks.log:937: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0617660Z  
+progress/E.30/tests/patch-native-preparation-checks.log:938: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0617842Z  
+progress/E.30/tests/patch-native-preparation-checks.log:940: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0618223Z  
+progress/E.30/tests/patch-native-preparation-checks.log:941: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0618402Z  
+progress/E.30/tests/patch-native-preparation-checks.log:943: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0618782Z  
+progress/E.30/tests/patch-native-preparation-checks.log:945: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0619391Z  
+progress/E.30/tests/patch-native-preparation-checks.log:949: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0620254Z  
+progress/E.30/tests/patch-native-preparation-checks.log:958: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0623472Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/patch-native-preparation-checks.log:961: trailing whitespace.
++receiving-native	Stop containers	2026-12-08T11:18:39.0624854Z  Completed: Pluggable database FREEPDB1 opened read write 
+progress/E.30/tests/patch-preserve-before.log:12: trailing whitespace.
++   [1mAPPLICATION_ID[m [1mOWNER[m        [1mALIAS[m        
+progress/E.30/tests/patch-preserve-before.log:13: trailing whitespace.
++_________________ ____________ ____________ 
+progress/E.30/tests/patch-preserve-before.log:14: trailing whitespace.
++           830001 E30_PATCH    E30-PATCH    
+progress/E.30/tests/patch-preserve-before.log:17: trailing whitespace.
++[1mPAGE_TITLE[m                  
+progress/E.30/tests/patch-preserve-before.log:18: trailing whitespace.
++___________________________ 
+progress/E.30/tests/patch-preserve-before.log:19: trailing whitespace.
++APEX Delivery Laboratory    
+progress/E.30/tests/patch-preserve-before.log:22: trailing whitespace.
++[1mLABEL[m              
+progress/E.30/tests/patch-preserve-before.log:23: trailing whitespace.
++__________________ 
+progress/E.30/tests/patch-preserve-before.log:24: trailing whitespace.
++Create greeting    
+progress/E.30/tests/patch-preserve-before.log:27: trailing whitespace.
++   [1mGREETING_ID[m [1mGREETING_TEXT[m    
+progress/E.30/tests/patch-preserve-before.log:28: trailing whitespace.
++______________ ________________ 
+progress/E.30/tests/patch-preserve-before.log:29: trailing whitespace.
++             1 Hello World      
+progress/E.30/tests/patch-return-native-failure.log:188: trailing whitespace.
++2026-12-08T11:25:43.9112046Z 
+progress/E.30/tests/patch-return-native-failure.log:192: trailing whitespace.
++2026-12-08T11:25:43.9115054Z 
+progress/E.30/tests/patch-return-native-failure.log:195: trailing whitespace.
++2026-12-08T11:25:43.9116584Z 
+progress/E.30/tests/patch-return-native-failure.log:197: trailing whitespace.
++2026-12-08T11:25:43.9117058Z 
+progress/E.30/tests/patch-return-native-failure.log:199: trailing whitespace.
++2026-12-08T11:25:43.9117490Z 
+progress/E.30/tests/patch-return-native-failure.log:201: trailing whitespace.
++2026-12-08T11:25:43.9117822Z 
+progress/E.30/tests/patch-return-native-failure.log:203: trailing whitespace.
++2026-12-08T11:25:43.9118762Z 
+progress/E.30/tests/patch-return-native-failure.log:229: trailing whitespace.
++2026-12-08T11:25:44.1472867Z 
+progress/E.30/tests/patch-return-native-failure.log:234: trailing whitespace.
++2026-12-08T11:25:44.1475325Z 
+progress/E.30/tests/patch-return-native-failure.log:269: trailing whitespace.
++2026-12-08T11:25:44.2089448Z 
+progress/E.30/tests/patch-return-native-failure.log:271: trailing whitespace.
++2026-12-08T11:25:44.2090551Z 
+progress/E.30/tests/patch-return-native-failure.log:273: trailing whitespace.
++2026-12-08T11:25:44.2092204Z 
+progress/E.30/tests/patch-return-native-failure.log:275: trailing whitespace.
++2026-12-08T11:25:44.2093090Z 
+progress/E.30/tests/patch-return-native-failure.log:296: trailing whitespace.
++2026-12-08T11:25:44.2526741Z 
+progress/E.30/tests/patch-return-native-failure.log:335: trailing whitespace.
++2026-12-08T11:25:57.0581907Z You are attempting to run stage command on a protected branch, this action has been stopped 
+progress/E.30/tests/patch-return-native-failure.log:344: trailing whitespace.
++2026-12-08T11:26:01.5499879Z 
+progress/E.30/tests/patch-return-native-failure.log:345: trailing whitespace.
++2026-12-08T11:26:01.5500596Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+progress/E.30/tests/patch-return-native-failure.log:346: trailing whitespace.
++2026-12-08T11:26:01.5502188Z   Level   Group       Test Name                              Message                                               
+progress/E.30/tests/patch-return-native-failure.log:347: trailing whitespace.
++2026-12-08T11:26:01.5507393Z           Name                                                                                                     
+progress/E.30/tests/patch-return-native-failure.log:348: trailing whitespace.
++2026-12-08T11:26:01.5508534Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+progress/E.30/tests/patch-return-native-failure.log:349: trailing whitespace.
++2026-12-08T11:26:01.5510164Z   [0;32mINFO[0m    init        verifyprojectname                      The final project name will be "e29"                  
+progress/E.30/tests/patch-return-native-failure.log:350: trailing whitespace.
++2026-12-08T11:26:01.5511652Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:351: trailing whitespace.
++2026-12-08T11:26:01.5513508Z   [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl version:                
+progress/E.30/tests/patch-return-native-failure.log:352: trailing whitespace.
++2026-12-08T11:26:01.5514990Z                                                              There are no differences found.                       
+progress/E.30/tests/patch-return-native-failure.log:353: trailing whitespace.
++2026-12-08T11:26:01.5516058Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:354: trailing whitespace.
++2026-12-08T11:26:01.5542869Z   [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been verified, all staged apps     
+progress/E.30/tests/patch-return-native-failure.log:355: trailing whitespace.
++2026-12-08T11:26:01.5566768Z                                                              have an entry in apex changelog.                      
+progress/E.30/tests/patch-return-native-failure.log:356: trailing whitespace.
++2026-12-08T11:26:01.5581305Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:357: trailing whitespace.
++2026-12-08T11:26:01.5585949Z   [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been verified, everything is as    
+progress/E.30/tests/patch-return-native-failure.log:358: trailing whitespace.
++2026-12-08T11:26:01.5590159Z                                                              expected.                                             
+progress/E.30/tests/patch-return-native-failure.log:359: trailing whitespace.
++2026-12-08T11:26:01.5592301Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:360: trailing whitespace.
++2026-12-08T11:26:01.5593796Z   [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their contents in dist      
+progress/E.30/tests/patch-return-native-failure.log:361: trailing whitespace.
++2026-12-08T11:26:01.5595880Z                                                              match the Apex applications in src, no issues found.  
+progress/E.30/tests/patch-return-native-failure.log:362: trailing whitespace.
++2026-12-08T11:26:01.5596957Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:363: trailing whitespace.
++2026-12-08T11:26:01.5598437Z   [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json generated format:        
+progress/E.30/tests/patch-return-native-failure.log:364: trailing whitespace.
++2026-12-08T11:26:01.5599715Z                                                              liquibase                                             
+progress/E.30/tests/patch-return-native-failure.log:365: trailing whitespace.
++2026-12-08T11:26:01.5600938Z                                                              All included scripts are present, not                 
+progress/E.30/tests/patch-return-native-failure.log:366: trailing whitespace.
++2026-12-08T11:26:01.5602020Z                                                              cross-referencing and readable (39 checked)           
+progress/E.30/tests/patch-return-native-failure.log:367: trailing whitespace.
++2026-12-08T11:26:01.5603025Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:368: trailing whitespace.
++2026-12-08T11:26:01.5606215Z   [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Next folder is empty, SoftObjectIsolation value can   
+progress/E.30/tests/patch-return-native-failure.log:369: trailing whitespace.
++2026-12-08T11:26:01.5607600Z                                                              be changed.                                           
+progress/E.30/tests/patch-return-native-failure.log:370: trailing whitespace.
++2026-12-08T11:26:01.5608578Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:371: trailing whitespace.
++2026-12-08T11:26:01.5609827Z   [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change                           
+progress/E.30/tests/patch-return-native-failure.log:372: trailing whitespace.
++2026-12-08T11:26:01.5611220Z                                                              OK: Code folder is absent.                            
+progress/E.30/tests/patch-return-native-failure.log:373: trailing whitespace.
++2026-12-08T11:26:01.5612085Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:374: trailing whitespace.
++2026-12-08T11:26:01.5613240Z   [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json generated format:        
+progress/E.30/tests/patch-return-native-failure.log:375: trailing whitespace.
++2026-12-08T11:26:01.5614242Z                                                              liquibase                                             
+progress/E.30/tests/patch-return-native-failure.log:376: trailing whitespace.
++2026-12-08T11:26:01.5615092Z                                                              dist/releases/main.changelog.xml - There are no       
+progress/E.30/tests/patch-return-native-failure.log:377: trailing whitespace.
++2026-12-08T11:26:01.5615923Z                                                              duplicate entries.                                    
+progress/E.30/tests/patch-return-native-failure.log:378: trailing whitespace.
++2026-12-08T11:26:01.5616917Z                                                              Release Changelogs - There are no duplicate entries.  
+progress/E.30/tests/patch-return-native-failure.log:379: trailing whitespace.
++2026-12-08T11:26:01.5618061Z                                                              Stage Changelogs - There are no duplicate entries.    
+progress/E.30/tests/patch-return-native-failure.log:380: trailing whitespace.
++2026-12-08T11:26:01.5619042Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:381: trailing whitespace.
++2026-12-08T11:26:01.5620407Z   [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found no issues.           
+progress/E.30/tests/patch-return-native-failure.log:382: trailing whitespace.
++2026-12-08T11:26:01.5621811Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:383: trailing whitespace.
++2026-12-08T11:26:01.5623211Z   [0;31mERROR[0m   stage       stagesourcediff                        There is one modified file not represented in dist    
+progress/E.30/tests/patch-return-native-failure.log:384: trailing whitespace.
++2026-12-08T11:26:01.5624253Z                                                              folder                                                
+progress/E.30/tests/patch-return-native-failure.log:385: trailing whitespace.
++2026-12-08T11:26:01.5625086Z                                                              Added                                                 
+progress/E.30/tests/patch-return-native-failure.log:386: trailing whitespace.
++2026-12-08T11:26:01.5625984Z                                                              src/database/e29_author/functions/format_message.sql  
+progress/E.30/tests/patch-return-native-failure.log:387: trailing whitespace.
++2026-12-08T11:26:01.5626887Z                                                              file is not represented in dist folder                
+progress/E.30/tests/patch-return-native-failure.log:388: trailing whitespace.
++2026-12-08T11:26:01.5627849Z                                                              All changes in dist folder are represented in src     
+progress/E.30/tests/patch-return-native-failure.log:389: trailing whitespace.
++2026-12-08T11:26:01.5628829Z                                                              folder                                                
+progress/E.30/tests/patch-return-native-failure.log:390: trailing whitespace.
++2026-12-08T11:26:01.5629775Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:391: trailing whitespace.
++2026-12-08T11:26:01.5631249Z   [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed                            
+progress/E.30/tests/patch-return-native-failure.log:392: trailing whitespace.
++2026-12-08T11:26:01.5632314Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:393: trailing whitespace.
++2026-12-08T11:26:01.5633599Z   [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is successful.                     
+progress/E.30/tests/patch-return-native-failure.log:394: trailing whitespace.
++2026-12-08T11:26:01.5634811Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:395: trailing whitespace.
++2026-12-08T11:26:01.5636143Z   [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of project.sqlformat.xml file passed  
+progress/E.30/tests/patch-return-native-failure.log:396: trailing whitespace.
++2026-12-08T11:26:01.5637303Z                                                              successfully.                                         
+progress/E.30/tests/patch-return-native-failure.log:397: trailing whitespace.
++2026-12-08T11:26:01.5638325Z                                                              Keys and values for project.sqlformat.xml are all     
+progress/E.30/tests/patch-return-native-failure.log:398: trailing whitespace.
++2026-12-08T11:26:01.5639280Z                                                              valid.                                                
+progress/E.30/tests/patch-return-native-failure.log:399: trailing whitespace.
++2026-12-08T11:26:01.5640223Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:400: trailing whitespace.
++2026-12-08T11:26:01.5642243Z   [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no issues.                  
+progress/E.30/tests/patch-return-native-failure.log:401: trailing whitespace.
++2026-12-08T11:26:01.5643861Z                                                                                                                    
+progress/E.30/tests/patch-return-native-failure.log:402: trailing whitespace.
++2026-12-08T11:26:01.5644575Z 
+progress/E.30/tests/patch-return-native-failure.log:469: trailing whitespace.
++2026-12-08T11:26:03.8260245Z  
+progress/E.30/tests/patch-return-native-failure.log:471: trailing whitespace.
++2026-12-08T11:26:03.8261738Z  
+progress/E.30/tests/patch-return-native-failure.log:473: trailing whitespace.
++2026-12-08T11:26:03.8263146Z  
+progress/E.30/tests/patch-return-native-failure.log:475: trailing whitespace.
++2026-12-08T11:26:03.8264318Z  
+progress/E.30/tests/patch-return-native-failure.log:481: trailing whitespace.
++2026-12-08T11:26:03.8267250Z  
+progress/E.30/tests/patch-return-native-failure.log:501: trailing whitespace.
++2026-12-08T11:26:03.8274778Z  
+progress/E.30/tests/patch-return-native-failure.log:509: trailing whitespace.
++2026-12-08T11:26:03.8276840Z  
+progress/E.30/tests/patch-return-native-failure.log:514: trailing whitespace.
++2026-12-08T11:26:03.8278560Z  
+progress/E.30/tests/patch-return-native-failure.log:515: trailing whitespace.
++2026-12-08T11:26:03.8278739Z  
+progress/E.30/tests/patch-return-native-failure.log:516: trailing whitespace.
++2026-12-08T11:26:03.8278925Z  
+progress/E.30/tests/patch-return-native-failure.log:518: trailing whitespace.
++2026-12-08T11:26:03.8279467Z  
+progress/E.30/tests/patch-return-native-failure.log:520: trailing whitespace.
++2026-12-08T11:26:03.8279883Z  
+progress/E.30/tests/patch-return-native-failure.log:521: trailing whitespace.
++2026-12-08T11:26:03.8280059Z  
+progress/E.30/tests/patch-return-native-failure.log:523: trailing whitespace.
++2026-12-08T11:26:03.8280860Z  
+progress/E.30/tests/patch-return-native-failure.log:525: trailing whitespace.
++2026-12-08T11:26:03.8281480Z  
+progress/E.30/tests/patch-return-native-failure.log:527: trailing whitespace.
++2026-12-08T11:26:03.8282051Z  
+progress/E.30/tests/patch-return-native-failure.log:528: trailing whitespace.
++2026-12-08T11:26:03.8282333Z  
+progress/E.30/tests/patch-return-native-failure.log:530: trailing whitespace.
++2026-12-08T11:26:03.8282861Z  
+progress/E.30/tests/patch-return-native-failure.log:531: trailing whitespace.
++2026-12-08T11:26:03.8283115Z  
+progress/E.30/tests/patch-return-native-failure.log:533: trailing whitespace.
++2026-12-08T11:26:03.8283657Z  
+progress/E.30/tests/patch-return-native-failure.log:535: trailing whitespace.
++2026-12-08T11:26:03.8284509Z  
+progress/E.30/tests/patch-return-native-failure.log:539: trailing whitespace.
++2026-12-08T11:26:03.8285419Z  
+progress/E.30/tests/patch-return-native-failure.log:548: trailing whitespace.
++2026-12-08T11:26:03.8288550Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+progress/E.30/tests/patch-return-native-failure.log:551: trailing whitespace.
++2026-12-08T11:26:03.8289813Z  Completed: Pluggable database FREEPDB1 opened read write 

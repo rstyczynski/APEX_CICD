@@ -1051,7 +1051,7 @@ Extend the team guide to show how maintainers develop, selectively transfer and 
 
 Test: Demonstrate linked source and receiving pull requests for both transfer directions, trace a feature from develop through integration and release to a validated tag on main, and show how develop incorporates the released state for subsequent work.
 
-Status: Proposed
+Status: Done
 
 ### PBI-131. Validate partner SQL transfers through receiving pull requests
 

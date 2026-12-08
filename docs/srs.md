@@ -347,6 +347,44 @@ The three logical components are **Database Foundation**, **Hello** and **World*
 
 **FR-13 — Automated operations through supported interfaces.** All system operations in the delivery lifecycle must be executable by automation using available Oracle tools and supported interfaces for APEX/database access: environment and developer-area preparation, initial capture, task reservation, source export, validation, installation/upgrade, version/compatibility and state handling, drift detection, verification, and controlled recovery/teardown. Given authorized inputs and credentials, execution must not require interactive App Builder administration, manual file transfer or manual SQL steps. Human authoring, review and approval remain explicit actor decisions; after a decision, the operational steps must be automated. Project orchestration may compose Oracle capabilities but must not depend on undocumented APEX internals or direct writes to APEX repository tables. The [automation interface inventory](architecture.md#automation-tools-and-interfaces) identifies the selected tools, purposes, interfaces, permissions and Elaboration proof for this requirement. An operation without a demonstrated supported path remains an architectural gap; do not silently replace it with a manual procedure or claim it validated.
 
+### FR-14 — Beginner VS Code partner walkthroughs
+
+A developer following the VS Code mode of a Foundation partner walkthrough for the first time must be able to set up an empty training profile, select the Dark Modern theme, install and verify any extension used by the exercise, and follow the workflow from repository acquisition through cleanup. Present each VS Code operation in order with a real, legible dark-theme screenshot beside the instruction. Use an isolated VS Code window containing only synthetic training data for captures. Setup may link directly to the shared illustrated guide, with any sprint-specific extension or step illustrated in the sprint manual.
+
+Verify every operation and its screenshot against both the local HTML manual and its published VS Code mode. A missing, broken or mismatched screenshot fails acceptance for that edition.
+
+Assigned to [E.27 and its E.27.1 graphical companion](../PLAN.md#sprint-e27---produce-the-foundation-partner-transfer-guide), [E.28](../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests), [E.29](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app), and [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases). [Shared illustrated setup](../progress/E.28/sprint_E.28_user_manual.html?mode=vscode#prepare-vs-code-for-the-exercises).
+
+### FR-15 — Publish Foundation manuals to GitHub Pages
+
+Publish each completed Foundation training manual on the project's GitHub Pages site by handover. E.27 and E.27.1 share one manual with CLI and VS Code modes. Each subsequent sprint has its own manual. Link the published manuals in sprint order so readers can follow the same training sequence.
+
+For acceptance, open the live CLI and VS Code URLs, confirm that both show the current handover edition, and verify that the mode switch, cross-manual links, and screenshots work. Record the live URLs and the verified publication revision in the handover evidence. Any later correction to a published manual must be republished and verified against the live edition.
+
+Assigned to [E.27](../PLAN.md#sprint-e27---produce-the-foundation-partner-transfer-guide), [E.27.1](../PLAN.md#sprint-e271---replicate-the-e27-walkthrough-in-vs-code), [E.28](../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests), [E.29](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app), and [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases).
+
+### FR-16 — Foundation training table of contents
+
+Publish a master table of contents for the Foundation training series on the project's GitHub Pages site. List the manuals in sprint order with their sprint IDs, titles, short descriptions, and direct links to the CLI and VS Code modes. Use one entry for the shared E.27 and E.27.1 manual. Label any published preparation guide as such until the completed manual is available.
+
+Every manual must link back to the master table of contents. Update the index whenever a manual is published or its URL changes. For acceptance, open the live index, verify that it covers all published manuals, follow both mode links for every entry, and verify that each manual links back to the index.
+
+Assigned to [E.27](../PLAN.md#sprint-e27---produce-the-foundation-partner-transfer-guide), [E.27.1](../PLAN.md#sprint-e271---replicate-the-e27-walkthrough-in-vs-code), [E.28](../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests), [E.29](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app), and [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases).
+
+### FR-17 — Introduce Git and GitHub concepts in Foundation manuals
+
+Each Foundation training manual must open with a dedicated section, shared by CLI and VS Code modes, that introduces the Git and GitHub features the lesson teaches. Before the first exercise or setup step, explain what each feature does, why it is used in this lesson, and how it relates to the learner's task. Use the lesson's own scenario to explain new terms and link to earlier introductions for concepts the learner has already covered.
+
+For acceptance, read the introduction in both modes of the local manual and the published edition, where available. Confirm that it prepares a first-time reader to explain the purpose of the featured operations and recognize their roles in the exercise. Use the [E.27 Git introduction](../progress/E.27/sprint_E.27_user_manual.md#the-few-git-terms-you-need) as the reference.
+
+Assigned to [E.27 and its E.27.1 graphical companion](../PLAN.md#sprint-e27---produce-the-foundation-partner-transfer-guide), [E.28](../PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests), [E.29](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app), and [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases).
+
+### FR-18 — Copy a chapter link in the current manual mode
+
+The E.27 and E.27.1 shared manual and the completed E.28, E.29 and E.30 manuals must provide a **Copy link** button next to every chapter heading. The button copies the URL for that chapter using its published anchor and the active CLI or VS Code mode. The manual confirms a successful copy or displays the URL for manual copying when clipboard access is unavailable.
+
+For acceptance, test every chapter button on GitHub Pages in both modes. After switching modes, copy a chapter link and open it in a fresh tab. Confirm that it opens the selected chapter with the copied mode active. Use the [Foundation training table of contents](https://rstyczynski.github.io/APEX_CICD/training/foundation/) to reach the published manuals. For [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases), verify the completed walkthrough at handover.
+
 ## Quality requirements and initial release
 
 **NFR-1 — Safety and access.** Keep services on loopback and secrets outside Git, artifacts and logs. Routine deployment uses dedicated schema credentials; SYSDBA is restricted to explicit platform provisioning/assessment. Use APEX authentication for the shared lab user role, authorization on page processes, server validation and escaped output. Fine-grained administrator/user roles, public registration and production authentication are excluded.

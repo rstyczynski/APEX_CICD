@@ -1,0 +1,24 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-08T12:40:09.640465 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: feature-native-name-limit/e29_author/functions/greeting_limit.sql::1796729838223::E29_AUTHOR
+Function GREETING_LIMIT compiled
+Running Changeset: feature-native-name-limit/e29_author/functions/format_message.sql::1796729882516::E29_AUTHOR
+Function FORMAT_MESSAGE compiled
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:              32
+Filtered out:                 0
+-------------------------------
+Total change sets:           34
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796730009568.log
+
+Operation completed successfully.
+
+
+E29_NATIVE_COMPLETE

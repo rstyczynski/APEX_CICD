@@ -1,0 +1,120 @@
+{
+  "requirement": "FR-14",
+  "captured_utc": "2026-12-08T13:03:57.721984+00:00",
+  "edition": "actual execution handover; replaces synthetic-only preparation",
+  "local_manual": "../sprint_E.30_user_manual.html?mode=vscode",
+  "published_manual": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode",
+  "method": "Instruction/image adjacency review in the generated local HTML, real isolated Dark Modern native operations, native Chrome local/live mode switch and full-resolution/gallery navigation, plus exact live bytes of all reviewed screenshot assets. No claim that a static screenshot proves functional acceptance.",
+  "operations": [
+    {
+      "operation": "shared empty profile",
+      "image_or_shared_setup": "Shared illustrated E.28 setup (direct published link, permitted by FR-14)",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "Dark Modern",
+      "image_or_shared_setup": "vscode-dark-modern-selection.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "create terminal",
+      "image_or_shared_setup": "vscode-create-terminal-command.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "owned folder trust",
+      "image_or_shared_setup": "vscode-owned-workspace-trust.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "actual clone",
+      "image_or_shared_setup": "vscode-real-primary-clone.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "baseline/history",
+      "image_or_shared_setup": "vscode-baseline-and-main-history.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "original PR/repaired check",
+      "image_or_shared_setup": "vscode-original-pr-and-passing-check.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "partner remote/fetch",
+      "image_or_shared_setup": "vscode-fetch-partner-source.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "ordered selection/exclusion",
+      "image_or_shared_setup": "vscode-selected-sql-and-exclusion.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "patch tag/checks",
+      "image_or_shared_setup": "vscode-patch-inspection.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "released patch before new feature",
+      "image_or_shared_setup": "vscode-released-history-returned-to-develop.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "minor promotions/final ancestry",
+      "image_or_shared_setup": "vscode-final-minor-and-ancestry.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "close owned terminal",
+      "image_or_shared_setup": "vscode-terminal-closed.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "close workspace command",
+      "image_or_shared_setup": "vscode-close-workspace-command.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    },
+    {
+      "operation": "closed workspace outcome",
+      "image_or_shared_setup": "vscode-workspace-closed.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
+    }
+  ],
+  "extension_used": null,
+  "local_mode_roundtrip": true,
+  "published_mode_roundtrip": true,
+  "real_PR_and_tags": true,
+  "pass": true
+}

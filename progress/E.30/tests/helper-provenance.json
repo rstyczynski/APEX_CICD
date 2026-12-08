@@ -1,0 +1,8 @@
+{
+  "method": "Unmodified snapshot of the actually executed E.29 single-invocation, diagnostics and artifact helpers; retained in E.30 to avoid depending on unrelated uncommitted prior-sprint changes. No lifecycle orchestration added.",
+  "sha256": {
+    "native.py": "ddeb35f016f7037a8bcadf9da1cf0eeb476edde4aa8a403aa624288a57955ce4",
+    "assert_native.py": "d155d7de09f4067b66a5fcb18b06763762ca64a36356ede7237744dd06cee8ac",
+    "verify_artifact.py": "cb8a9a9476b16a192bd8f70d0d6118fa65bab41dd640f59c25f6c86c090137d1"
+  }
+}

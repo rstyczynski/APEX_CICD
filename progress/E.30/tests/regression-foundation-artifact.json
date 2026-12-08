@@ -1,0 +1,8 @@
+{
+  "tag": "v2.0.1",
+  "source": "89f8fe6ef999f701db399e5b58c6b6c080bf399c",
+  "archive": "e29-foundation-2.0.1.zip",
+  "sha256": "15eb8d5654387b091f6f54db98f4d5548e061cceffe682681c501374782ed1f5",
+  "native_dist_files": 55,
+  "all_inventory_and_bytes_match_tag": true
+}

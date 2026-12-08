@@ -754,7 +754,7 @@ Backlog Items:
 
 ## Sprint E.30 - Introduce branches for partner transfers and releases
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Test: none
 Regression: none
@@ -777,6 +777,10 @@ The PBI-130 walkthrough must satisfy [FR-14](docs/srs.md#fr-14--beginner-vs-code
 
 [FR-17](docs/srs.md#fr-17--introduce-git-and-github-concepts-in-foundation-manuals) applies to the branch and release walkthrough at handover. [BUG-75](BUGS.md#bug-75--e30-preparation-guide-only-partly-introduces-the-branching-workflow) tracks the gap in the current preparation guide.
 
+[FR-18](docs/srs.md#fr-18--copy-a-chapter-link-in-the-current-manual-mode) applies to the completed E.30 manual at handover. Include a **Copy link** button at each chapter heading and verify that the copied link preserves the chapter anchor and the active mode on GitHub Pages.
+
 Backlog Items:
 
 * PBI-130. Demonstrate the partner repository branch and release workflow
+
+Closed on2026-12-08 under the Product Owner's explicit YOLO completion authorization after the real hosted/native/application/migration experiments and completed manual handover pass. The preparation edition is superseded by the completed CLI/VS Code execution edition. [Closure](progress/E.30/sprint_E.30_closure.md), [handover](progress/E.30/sprint_E.30_handover.md), [requirement evidence](progress/E.30/sprint_E.30_requirements_evidence.md) and [publication](progress/E.30/sprint_E.30_manual_publication.md) record outcomes, limits and finalization.

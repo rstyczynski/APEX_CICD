@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oracle APEX delivery with Git and GitHub</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 0 0 .5rem; }
+    ol { list-style: none; padding: 0; margin: 1.75rem 0 0; }
+    li { border-top: 1px solid GrayText; padding: 1.1rem 0; }
+    h2 { font-size: 1.2rem; margin: 0; }
+    p { margin: .4rem 0 0; }
+    .modes { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .modes a { display: inline-block; padding: .3rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Oracle APEX delivery with Git and GitHub</h1>
+    <p>Start with the prerequisites, then follow the walkthroughs in order. Each walkthrough has CLI and VS Code modes.</p>
+    <ol>
+      <li>
+        <h2><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">Prerequisites</a></h2>
+        <p>Install the CLI tools, set up GitHub credentials and verify read access before the first transfer.</p>
+      </li>
+      <li>
+        <h2>E.27 / E.27.1 · Selective SQL transfers</h2>
+        <p>Cherry-pick selected SQL commits directly between the Foundation 1.x and 2.x repositories.</p>
+        <p class="modes">
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli" aria-label="Selective SQL transfers in CLI mode">CLI</a>
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=vscode" aria-label="Selective SQL transfers in VS Code mode">VS Code</a>
+        </p>
+      </li>
+      <li>
+        <h2>E.28 · Review partner changes with pull requests</h2>
+        <p>Review and test transferred SQL in the receiving repository, including a blocked merge and recovery on the same pull request.</p>
+        <p class="modes">
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli" aria-label="Review partner changes with pull requests in CLI mode">CLI</a>
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode" aria-label="Review partner changes with pull requests in VS Code mode">VS Code</a>
+        </p>
+      </li>
+      <li>
+        <h2>E.29 · APEX page transfer and migration</h2>
+        <p>Transfer and deploy a Hello/World page change, verify the saved greeting, and rehearse separate component migrations.</p>
+        <p class="modes">
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli" aria-label="APEX page transfer and migration in CLI mode">CLI</a>
+          <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode" aria-label="APEX page transfer and migration in VS Code mode">VS Code</a>
+        </p>
+      </li>
+      <li>
+        <h2>E.30 · Branch and release workflow</h2>
+        <p><strong>Execution and handover edition.</strong> Follow verified partner transfers and the path from a feature branch through develop, release, and main to a tagged deployment.</p>
+        <p class="modes">
+          <a href="../../progress/E.30/sprint_E.30_user_manual.html?mode=cli" aria-label="Branch and release workflow in CLI mode">CLI</a>
+          <a href="../../progress/E.30/sprint_E.30_user_manual.html?mode=vscode" aria-label="Branch and release workflow in VS Code mode">VS Code</a>
+        </p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

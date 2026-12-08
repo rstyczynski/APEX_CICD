@@ -1,0 +1,527 @@
+{
+  "images": [
+    {
+      "sha256": "0f1f5d715333b8dfb8b4fe91af6782f556b9231aa570505de5417296a82758b1",
+      "pixelIdentity": "(2562, 1898)6d4b0d0f6e4bd9e1ffe63048f580819289cf1ed7d7c5e7b92d4e16d158609832",
+      "reviewed_source": "progress/E.30/screenshots/hosted-start-readme-only.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "c3c91bce3e9f9cfe218c9b62c53eb5ef102b976982994838c619ce97ae781512",
+      "pixelIdentity": "(2562, 1898)19ea0fd1041de59e75726f4fde0afb37387d5e6a99302b56d74a542f52b7492b",
+      "reviewed_source": "progress/E.30/screenshots/feature-pr-required-check-failing.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "39f80ad443a9b335491777ec32c6047b25d94fed0de4e265199a3b1aa9a241e0",
+      "pixelIdentity": "(2562, 1550)62dde1931f9c460c3af051d8555c365ff277d9c10004f795f4a01820503b6de9",
+      "reviewed_source": "progress/E.30/screenshots/native-release-preparation-pr.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "c72a020a0f55bc6e02fe5f5b894091578d9b76cd488073a7e36ac1180b587893",
+      "pixelIdentity": "(2562, 860)49b14886111335ef93c644fa40786512ef533b49222241eeefcbf8eac399c515",
+      "reviewed_source": "progress/E.30/screenshots/application-baseline-login.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "17388bcf7884a96d5edb1f79d40da609d3af0f2920daa024cca5aeeec0225df2",
+      "pixelIdentity": "(2562, 710)24e5a491bedcb581b4b51c75ecc9a1996285021fc6f9ae2d2282776b4983d9af",
+      "reviewed_source": "progress/E.30/screenshots/application-original-create-greeting.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "6fcf2004f55c84ab7944b6ca130b0f76872f11471d19f791a8292fe670b9cc63",
+      "pixelIdentity": "(2562, 710)ae43ea57d33398adb7d68ad1f5daac445b46d552ce09221e45a2cfdffc7c4df7",
+      "reviewed_source": "progress/E.30/screenshots/application-original-history.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "594b031173020984b03a6ec51f24c012ef8a609466670e358bb9678581387c4b",
+      "pixelIdentity": "(2880, 900)7ecde3731542eba35ee9d66a5458b68ad067cd2fdb47fd1a9a465af011bb3cb8",
+      "reviewed_source": "progress/E.30/screenshots/vscode-dark-modern-selection.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "49120968df60c5d4ea80207d53ec24f18db61ac69c444959bc8d42f045ba9db3",
+      "pixelIdentity": "(2880, 900)cfc523e15965a97b20600f1032dec61cb5f73c204092a5ad1053469d885a31b8",
+      "reviewed_source": "progress/E.30/screenshots/vscode-create-terminal-command.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "48db1931e6eae7330c8d98543fdfa08d12ea7554d465c7a34d61691d4e35b111",
+      "pixelIdentity": "(2880, 1180)47337d5076f1d676640e80a3e0d041859e6a3041c44465af751d7e4710b5f41b",
+      "reviewed_source": "progress/E.30/screenshots/vscode-owned-workspace-trust.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "a5506d3666b015ceab2580cb4c4dbc38a261aa1cb4fff59e7ae5847e50715dc2",
+      "pixelIdentity": "(2880, 900)ad3fd474f6ab062f73f9f12765a2e72f7b3db71b40e144cb658e000a507bf184",
+      "reviewed_source": "progress/E.30/screenshots/vscode-real-primary-clone.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "755c0621d782f0eb35e0d0501c7c59c30e6e53153ab3729247fa186ed47e1a30",
+      "pixelIdentity": "(2880, 900)366a8622ce458b135f01405f09f60e18246b8f42834faa17df54767c5c1b2fa9",
+      "reviewed_source": "progress/E.30/screenshots/vscode-baseline-and-main-history.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "6274f784a915076f1c4441100e5f54b058f2251dc49db38f72d30d85f698dedf",
+      "pixelIdentity": "(2562, 860)d29eb6c02c40f87d6c1ab3ebbb6b6c6cea64fea897cc50dc50679b433d03cd2a",
+      "reviewed_source": "progress/E.30/screenshots/application-updated-save-partner-greeting.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "08bf9214d5f9f0cdd0e7605c072b46e60a9a4d4ac02cb7ea4def7208192b063f",
+      "pixelIdentity": "(2562, 860)bdc0ed58d217fac131f79d9c1d001f2918aedcfb0040d727d294f64fcabf6706",
+      "reviewed_source": "progress/E.30/screenshots/application-release-inputs-before-save.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "6b7ad1aae9796c30ca583c6bdabcd9e2d8dbd04d2c8903d773df29432e58704b",
+      "pixelIdentity": "(2562, 860)8e9665e0622c24f65839ba91ba7d23a8e95c682b4fbd2c1fa9adadf9072dc897",
+      "reviewed_source": "progress/E.30/screenshots/application-release-greeting-saved.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "d9e777cb0e201b51abfc45d01f6a8e7d2fc2e83930b258e2992c7ce2154ca57f",
+      "pixelIdentity": "(2562, 860)8a8edadf8faa70f43338758bd7594781623ae5b556c8dfb3507007fddaf62b31",
+      "reviewed_source": "progress/E.30/screenshots/application-release-history-refreshed.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "4d7b112d3f6fc63a362d33d7b685e05e8b73ae357ca16dd57a0337b943903087",
+      "pixelIdentity": "(2562, 860)d03f91899d0a6f47676dda0d28a466c660d309f86718cc84c8a2d8b6d797450e",
+      "reviewed_source": "progress/E.30/screenshots/migration-installed-components.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "07367978f9210464a9a64ab234ef5fd5d668808b0bac5aa1fe390f5dec697edb",
+      "pixelIdentity": "(2562, 860)9cf0b25e336e9ebf0488e68979fb7f48622bb60782d364b2653f6a76c5f53314",
+      "reviewed_source": "progress/E.30/screenshots/migration-preserved-hello-config.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "9416b1d87a2e917033040545f1eaa7526fcf1fce19fc77624c5c31b3e37c4bf7",
+      "pixelIdentity": "(2562, 860)6ceb363e1f0d516b81cea741fe70ee7a3c0581e26cc48ef3a35b6e4ebed49a12",
+      "reviewed_source": "progress/E.30/screenshots/migration-preserved-world-config.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "80c5917c4d3e845bea8c39ef9954c86e5bfcedbcf69c903ad7f0913367589f17",
+      "pixelIdentity": "(2562, 860)ca8992264570024469e1c08a3ee5918af471f3950a41cdfe928e6619e93cdcf7",
+      "reviewed_source": "progress/E.30/screenshots/migration-history-report.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "f97d5c5a836080924db07575ba96171416ecb841c6b7b642fceabc2a61486dc2",
+      "pixelIdentity": "(2880, 1000)8beaaa63adc1fba9840412570f37419562d9402da834b16bf5d199588986c879",
+      "reviewed_source": "progress/E.30/screenshots/vscode-released-history-returned-to-develop.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "17379be5f7f76b50b485a507325173754912fbb19f62b0717cb1e1546c406fab",
+      "pixelIdentity": "(2880, 1000)142bbc08b0fe874c8be08680c74c74daa8eaeb2dbd067f50acd745eb6770f4bb",
+      "reviewed_source": "progress/E.30/screenshots/vscode-fetch-partner-source.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "2a5c0e6bb206beaf6c331e5a5b3313e51c030feb5253aec2ae8e35d047554f19",
+      "pixelIdentity": "(2880, 1000)15990bbfc3cae76ebf0741299b81036883659cdb0c7507d403ff498bb0f96be1",
+      "reviewed_source": "progress/E.30/screenshots/vscode-history-range-first-view.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "caf62b4c2b1fb01e451723b32bdad2512c8e5abafa71a68c96e31ede92c1467b",
+      "pixelIdentity": "(2880, 1000)243b246db8ce96d12ef3295ef43d35a6dc4eaeea3c6a86c3359b42d7edf5b0b4",
+      "reviewed_source": "progress/E.30/screenshots/vscode-original-pr-and-passing-check.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "fc7d237948a2e58487bd96ab1f76d753c66aac6622c034f43dca64f7dcb895c2",
+      "pixelIdentity": "(2880, 1000)d47426695324c8cef4dd6525f29d1677563f725806424aa8f8897fc8d897b392",
+      "reviewed_source": "progress/E.30/screenshots/vscode-selected-sql-and-exclusion.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "dd14e4b09d0b9d8b57bdb5704844be4d576e98961bf334ada647e6c00efa89f7",
+      "pixelIdentity": "(2562, 1510)8afad53e8d7b9ed500980761cf5575122148a8c937ae1de6204e5c838d966271",
+      "reviewed_source": "progress/E.30/screenshots/migration-original-history.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "43136c9d54d05c262f198979a8a87761a5420c7edb298ca3d536e3e67a6aa673",
+      "pixelIdentity": "(2562, 1010)4cf8403ee3a09b86a9dd8bd5510c160c21db10fb87940fc9a0c6d0d8912baa70",
+      "reviewed_source": "progress/E.30/screenshots/migration-installed-components-readable.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "9b71d84fa1dcba3e167c1a23fb3fc0bc5c9418277ca2eaac603d3e7af4d12c27",
+      "pixelIdentity": "(2562, 960)72d392a1038419acf6e222d465ab4e5132dd7d54b028a046133020c60fb97ded",
+      "reviewed_source": "progress/E.30/screenshots/application-final-readable-control.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "47ff1b57772eb52bfe129b9f4e05c253dfc61419122bac54ef4b6e9d234a278d",
+      "pixelIdentity": "(2562, 1160)5b60cb5dc38576b6fb01143a4c54923818687775feef908766112353be555b07",
+      "reviewed_source": "progress/E.30/screenshots/application-final-readable-history.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "e7566bedf90b3179f3aaae34feaf21fc9d4c8475d0b0900633383fd898a6b4e2",
+      "pixelIdentity": "(2880, 1250)2a7edc65b668d39efcdc7a3074644477705af720394a202444cacada8ecb5b39",
+      "reviewed_source": "progress/E.30/screenshots/vscode-final-minor-and-ancestry.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "04838f52e3398f353520261a85f8b0adcfe1dd7114402191b69778304042273d",
+      "pixelIdentity": "(2880, 1100)59e086310e4f5c0bc43f1098e0d1488ea28558723b6781d3ff651955dd278a19",
+      "reviewed_source": "progress/E.30/screenshots/vscode-terminal-closed.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b2f44e6f68a6fa72280799097b0cef969fc1622043dc8f25d1d41efe8b5c56c0",
+      "pixelIdentity": "(2880, 900)5f95aaefd1928884a38aeec986a647a29ef5c9b689a6886669b4148c8352725a",
+      "reviewed_source": "progress/E.30/screenshots/vscode-close-workspace-command.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "5289009cc78afd79b19ec772dc1a3c37b6160bc3cc39f20d5b4772d04c2cee3d",
+      "pixelIdentity": "(2880, 1100)60535af083435e4c03cdcf60089716f03639c234511836bf72cf59f100c87680",
+      "reviewed_source": "progress/E.30/screenshots/vscode-workspace-closed.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "80b9b3bc1b86115d9c47097c7008edadd642112108213e3dafa79d3b51e827d0",
+      "pixelIdentity": "(1755, 620)68d524d9329b7e7c6dafa1241ad07b4dde54d2d74661318793658a6c38a8e156",
+      "reviewed_source": "progress/E.30/screenshots/feature-pr-blocked-slide.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "91fe0857efa5437e92953eb99062c6c244dfe9b0d1631c0eda5667dc5fbbf40f",
+      "pixelIdentity": "(2470, 520)9158354760ce2c63a6e79fad65a32c6dd6ae6074d325c5d5412e639eac11f922",
+      "reviewed_source": "progress/E.30/screenshots/migration-original-history-slide.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "8b547da1bd630e46223ec164491be0dc4745a10792e99e75cbfd67af3bc48aa4",
+      "pixelIdentity": "(1800, 710)e8947ea61ddfc171f056e96ef633bf51ff376b1f8f22f25555e0159921a72db3",
+      "reviewed_source": "progress/E.30/screenshots/application-original-control-slide.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "a770de45e334d5579b7009121ad77e6f7cf7d26309c8102ec72f7f591843288d",
+      "pixelIdentity": "(2562, 1410)8133906e94dee625cbeec2d06754acf928dbc323aeb353a1a7723254dd9a63b6",
+      "reviewed_source": "progress/E.30/screenshots/local-manual-vscode.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "1134ed276c90a9678c17ec97ca132c4575e60bbbf7bdb42e57be4d3c7db541d3",
+      "pixelIdentity": "(2562, 1410)8706a73fefca7377e9b94ec6f8b54f9167b5bbd3d5c3e37f9729a9c961d03f08",
+      "reviewed_source": "progress/E.30/screenshots/local-manual-cli.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "97035e1e1e9306d15d72efe6ebd30a3fe184a5cfbf4676c042e27c18a09c8648",
+      "pixelIdentity": "(2562, 1410)f9312764fc40e3bc4e5302a07f5c5a58c5270912e1f511b1e5bdacb953cdf186",
+      "reviewed_source": "progress/E.30/screenshots/gallery-save.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "72667a46f8e2212de6a62272e1b377a63832cdb2681ac8bb586b4c0559043497",
+      "pixelIdentity": "(2190, 1150)3dfbedcbc7fa48b9bd4c7a742fdb64c66fe91526198fe924f917fdc4c70298e5",
+      "reviewed_source": "progress/E.30/screenshots/vscode-patch-inspection.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "cba961b696a924cb660ff08abffadbf6a2bdcd0e931250a15c2435739ba61a78",
+      "pixelIdentity": "(2936, 1800)dfca751c212878edfad1ce0f7f32412f8c0bcfd760034ad022524128a5820bda",
+      "reviewed_source": "progress/E.30/screenshots/powerpoint-native-command-slide.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "1208a0ee17eda0c04a69ec1c5120310aa83a898ca98dc79f8196560c6c33bdbd",
+      "pixelIdentity": "(2936, 1800)cc14a93b0f56213776dbd62cc2494cdf48cf6217a881bd4d228b672be38f5450",
+      "reviewed_source": "progress/E.30/screenshots/powerpoint-closing-slide.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "725b3f3b48513ee0eeb8ad47bf9dfd4c47a97e0eabb8079e11df4bf47c310ef0",
+      "pixelIdentity": "(2562, 1410)3ced3c25bdfb5e9e3343cc70f00ca566ad1e06a2606b37e313b965c4a8361012",
+      "reviewed_source": "progress/E.30/screenshots/published-manual-cli.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b78d54310c4782bbe329483c719907e106a773f528c84b24be6047927f088306",
+      "pixelIdentity": "(2562, 1410)24e4e19a0746a8719f28f8b98db93da3b50191ddcf7e4b278e3fcf5d1d87947b",
+      "reviewed_source": "progress/E.30/screenshots/published-manual-vscode.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "c8607d4789c285f2d69d2daedd1040c8f211cdb0202d0ca8e804d9e058c9f165",
+      "pixelIdentity": "(2562, 1410)4c2f4a62763910a408cc92bb2d4b92f81bdaaf9d9625230745e989094342a52c",
+      "reviewed_source": "progress/E.30/screenshots/published-master-index.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b4e279727a7aff6a3acf04e04ee239e618f3c21147d2eb468af7531219255af9",
+      "pixelIdentity": "(2562, 1410)68b3c8f771cfe8cd269b747d1ace00b018f1b7828b2c64f8cf307b453cdf80b8",
+      "reviewed_source": "progress/E.30/screenshots/chapter-copy-before.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b7627edcc7363168bcfb65e3216a65039a7d912eabda8ab3aa7f7ee605a07c36",
+      "pixelIdentity": "(2562, 1410)922bb3c43db7f3489d8182270a896e3c2139f139a718e105b58b5b17fe54d2a3",
+      "reviewed_source": "progress/E.30/screenshots/chapter-copy-confirmed.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "e7c51fb1a1d718fb3f37a1fa1bd3e78d7fe39f68beb11a282fc525f01a63f0ce",
+      "pixelIdentity": "(896, 392)3d09cbaf26d2139e152bf4e928d8f04ac70199ef33f2391f42f00c76774fc626",
+      "reviewed_source": "progress/E.30/screenshots/chapter-copy-fallback.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "19acbaa350471ea9e2564a876ed146de31c22b368b2ff8681809645a55ca6f5f",
+      "pixelIdentity": "(2562, 1410)13e6a41f155645dff45ba1f53282f7ee6a80aacc2b3ac39f59b16f22713e20d9",
+      "reviewed_source": "progress/E.30/screenshots/chapter-copy-fresh-cli.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "4488b3f53f1cf431ac9ffc313434da8d5314d79623a25344f75a412320c449ef",
+      "pixelIdentity": "(2562, 1410)5fb93e5c059237824b720131d76d714fd74ac1f45dc1ec39c888a59fd3fde80f",
+      "reviewed_source": "progress/E.30/screenshots/chapter-copy-fresh-vscode.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "cdd2aea564d8f17e71001577eabd79df085825a4ef92c9773eb5f0176979ba9f",
+      "pixelIdentity": "(2562, 1410)f31875f39e109801b49964e245118b8d4f0290cacda650e96dd4c4d0bec3a703",
+      "reviewed_source": "progress/E.30/screenshots/published-master-completed-entry.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "e067e69918d118dce21a53d8ab17381ae7dc1b5953d5374f25e3d45108603e88",
+      "pixelIdentity": "(1280, 720)7a7ee0d4180f9a3c57e701894e1cc51fdcb0027b85e7d3e8871cf871f4c2e60d",
+      "reviewed_source": ".local-apex/e30/presentation/slide-22.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "66ac1e50ecdae35d3685adf0209e96329336e2e2b31a7d3dc0b1f7ce930a622b",
+      "pixelIdentity": "(1280, 720)58d1c38916b349ee5acb519a3abebe2ab10f3ea84842919124140d060cf1e77d",
+      "reviewed_source": ".local-apex/e30/presentation/slide-23.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "9086c6d7315f3c874328787156646270782d41479b800b2f9765507ede638a2a",
+      "pixelIdentity": "(1280, 720)1c2c3f052f128b14fd30763fb2d77873a4360f003f010d089451a5bd2d3a07c7",
+      "reviewed_source": ".local-apex/e30/presentation/slide-21.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b8a485cd5f22b01db75a9784e7fd1f98fb923f557c227a37cfdb07ece783bbb1",
+      "pixelIdentity": "(1280, 720)eeb928cc9a55e27114622e0cf050ee313120757b14154003d9fcc0c791ef1836",
+      "reviewed_source": ".local-apex/e30/presentation/slide-09.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "a8165586bee56ed4bf0d9e1f1ce388ace8027b6547b5d354d9475a9a8a16ad01",
+      "pixelIdentity": "(1280, 720)59458350578f22ea43fc25dbac1411def636b404f255446ebe1349251f59ac10",
+      "reviewed_source": ".local-apex/e30/presentation/slide-08.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "7884968818d1e308ab32a3a7bb3770a6bd81da6ec3ababee0ce82f212449c850",
+      "pixelIdentity": "(1280, 720)3c3eec8ed8bc5de9805cab3466bc5329c008beba94ad8ba563d9872f6e8c2f8d",
+      "reviewed_source": ".local-apex/e30/presentation/slide-20.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "ff1b10d2f681fb172776477755f735dc120528b8eefcf39746b50349aa4beed5",
+      "pixelIdentity": "(1280, 720)034f8a0c0d36d6f90387c265d1e0d1f516df46843518cfb314329fc75cf4aac9",
+      "reviewed_source": ".local-apex/e30/presentation/slide-18.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "c282d7cc8f795283b1f3158088cbcd40d26eb386e029c2adb943de2d443253b1",
+      "pixelIdentity": "(1280, 720)c034df896530165a296653d377404ff868286afd3c5ba42639b43b8767d206a4",
+      "reviewed_source": ".local-apex/e30/presentation/slide-24.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "1fcf6686f217d20e6dfb863f4a2e93441a68eb61315c550bc9462031c2e39a08",
+      "pixelIdentity": "(1280, 720)8f8410c41eea5a6d500369f2c624eb38b7375f78f3f77fde269a49753030a4ff",
+      "reviewed_source": ".local-apex/e30/presentation/slide-30.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "d0b60b2c062e5b6a63f5667b082dab78e5a631673ffdfb12f4b09e7f2968a963",
+      "pixelIdentity": "(1280, 720)cbddc4d002326c700cfc319d4ed2475b194e45284b27c8422bbadef3064b6ad1",
+      "reviewed_source": ".local-apex/e30/presentation/slide-31.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "ff53b1a84dd4804082276b3e74ba6fccc9d8aed0af354a4f6ee08218f5f207a7",
+      "pixelIdentity": "(1280, 720)00b6f16fe4c26f2b45ae0b9791e1849b879fc8acd6ae18cfb21ac4eafd82f383",
+      "reviewed_source": ".local-apex/e30/presentation/slide-25.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "d91ff610363495f81c69749de71b7358fa5bf0cf428a9bac60d89fb6fd4309b3",
+      "pixelIdentity": "(1280, 720)642f2159bc46bf6c750e42f1aa7fc3ea6eda4a0813912bbb574e45eca9afab2a",
+      "reviewed_source": ".local-apex/e30/presentation/slide-19.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "b3b15f0bec059532874bb5054419870f446664047c5be272c3b399b2dd3c6335",
+      "pixelIdentity": "(1280, 720)1bc38e39e78df5113e09acfe3d18e5c4ab5e6244f2c843253cf311ccc662fdb3",
+      "reviewed_source": ".local-apex/e30/presentation/slide-27.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "671d2cd26ca84b1ca1e86d9f9238fe4839d48201f8ad145483dcd7ea70a0ed0d",
+      "pixelIdentity": "(1280, 720)00a16cf344b08c8edc4c50a4db599cb8008e3e08a7886b1fddd95bc1e17285e9",
+      "reviewed_source": ".local-apex/e30/presentation/slide-26.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "d946e6881e3d17e2f7e46326abd272d42f9eee6d6cd403020f2b05d5146226d0",
+      "pixelIdentity": "(1280, 720)ab640de63a33183544d8a57c9b39f6298e517a2aef9ac5edf45a8ea295fd2089",
+      "reviewed_source": ".local-apex/e30/presentation/slide-17.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "e7a4e125a48d1c9f5cd18a36432ce7f34974d6d5e62ae435d561d63641b19474",
+      "pixelIdentity": "(1280, 720)75f7669bd750eac1e30f43d08f9bb8ea97150b434f7c928e4a8e5b9015bbdfb8",
+      "reviewed_source": ".local-apex/e30/presentation/slide-03.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "03cc1f9a3e516f6671877bee5099087f69688678ad0ff13a071ddbd91b2c3947",
+      "pixelIdentity": "(1280, 720)6bb1882c4d5183628f4dddceeebc2ea1b3f0d7fcb3b1de1e76cac275395e1461",
+      "reviewed_source": ".local-apex/e30/presentation/slide-02.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "be0c4648191d3bb9dc20c245412249504da028ceac9d8831513f7e3a84e84a96",
+      "pixelIdentity": "(1280, 720)884bd20e6e62d3c78e9770ec98f317e1b13a8d1484ff878b52121a2e21f8e6de",
+      "reviewed_source": ".local-apex/e30/presentation/slide-16.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "79413e069b2282112ece794d0e82a70f6f44eb166e5b99e3e07d1ba4aa95c5c6",
+      "pixelIdentity": "(1280, 720)112d69d99af54c16fe0d1a8b5f44f6f8af4531203ee3451c691bdbbf76e760d4",
+      "reviewed_source": ".local-apex/e30/presentation/slide-14.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "8191d2ca539d356117a8969358105c44198c6481d5194ff1b152a1e656012013",
+      "pixelIdentity": "(1280, 720)1ce705066f069b126f4200add0de08b3ed2e6fc0dced6dbc5f3e13ab2cfacfc1",
+      "reviewed_source": ".local-apex/e30/presentation/slide-28.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "ec274c43b54e5d8bed08f49c6ed8994bfb5a095c2d72043557666c27fac24149",
+      "pixelIdentity": "(1280, 720)a5427aabe9162dcaed3de030096ad1a7d24f64cd68335f8196c4e484fb646cc0",
+      "reviewed_source": ".local-apex/e30/presentation/slide-29.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "3484853b61f81aa9592bc6a2129dc8687d441c09af4114016c5104d9d01fe6b7",
+      "pixelIdentity": "(1280, 720)855cd68483058f846a12f8d953f9e88a201a4eafa4160afc8ee7c9826412d225",
+      "reviewed_source": ".local-apex/e30/presentation/slide-15.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "9c891316e6b42c41765426e0d541cc7c84d08324cfb950359296929c3f905d99",
+      "pixelIdentity": "(1280, 720)7cd7155ab62946028a606cbe8d57091047fa47b70ae3fe7bb86ea7588a2c6872",
+      "reviewed_source": ".local-apex/e30/presentation/slide-01.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "a80d52b13ef3aa47631f5be66a6a6ab690d2ee6ddf0f430b703bc2cc66dbdaf8",
+      "pixelIdentity": "(1280, 720)e70139241de8aefd5181d75cbf6413bbb9c1f97b7257132693944e72e3991092",
+      "reviewed_source": ".local-apex/e30/presentation/slide-05.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "f9694826c989c35603cb765c1a6f4c43dcc7f73b77b8ba191a8cfcc545cb561b",
+      "pixelIdentity": "(1280, 720)c8a2b89d6bc8135e3b6077189a9ff9817491b9effc180502434965a7ae5462a7",
+      "reviewed_source": ".local-apex/e30/presentation/slide-11.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "5594d046fa512d568b2ceaa04fc630cc3659f64be1f3d7758ccf57e23141d7ed",
+      "pixelIdentity": "(1280, 720)adacac3fdd9fcc7628a60475ed45a7338984f32e2779096b59917fc6402dd247",
+      "reviewed_source": ".local-apex/e30/presentation/slide-10.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "80a7c6d27956a3b0fa65d9731d8555cdf40de46ede91850c643116ed3e955928",
+      "pixelIdentity": "(1280, 720)9f7554ddbfb8f458560722036252037d3884fcb9c36f0fd9db26911160025619",
+      "reviewed_source": ".local-apex/e30/presentation/slide-04.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "e97130b44346ab73c269796bab0113744b511b19791495f9e891e376602c1a8d",
+      "pixelIdentity": "(1280, 720)7b9ab7ac76d5f781ef9378079e88d7eb6ce34af6458336b8f8e708707428f8a6",
+      "reviewed_source": ".local-apex/e30/presentation/slide-12.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "11ecb572f086eefcc3a6f8beca50c7857d03a22049c97a4896dfa1d4959178f7",
+      "pixelIdentity": "(1280, 720)9b49e0239855deb88aba8c39962f47e60cc9154140adeff9c8f26f2be371974c",
+      "reviewed_source": ".local-apex/e30/presentation/slide-06.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "c8315bda931872dd30cb048dc4c0d918e28b2326f1fe70ba23f0130464840c05",
+      "pixelIdentity": "(1280, 720)c7f4ee426d7ae26689f601c5ed436e611ada165662be96860e74be926d3a3187",
+      "reviewed_source": ".local-apex/e30/presentation/slide-07.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "a4068eff34457df5952c34835d1408fece25bed59545c717ca0e3b80a08fa01d",
+      "pixelIdentity": "(1280, 720)d7a3fcb371815ef469a539514e98e4e912ea82fa32aaa7ba81344fd616b8581d",
+      "reviewed_source": ".local-apex/e30/presentation/slide-13.png",
+      "review": "Viewed real E.30 application/document/slide content; viewport/window framed and no credential/session-bearing chrome."
+    },
+    {
+      "sha256": "f41a3b1703e5f41e703038c5fcdd617a15d4fca532e93234f8ac986f48ff7b5d",
+      "pixelIdentity": "(1600, 748)3d8434f5ac98779935b570f0350786fdda4101a67e361308edbdeef35676a5d8",
+      "reviewed_source": "progress/E.30/screenshots/published-master-completed-entry.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "08270c69256ca43250d99669aed13b97c6ff6b2dec279cee2c74ccb48f9d6c96",
+      "pixelIdentity": "(2934, 1800)3ec48e6b1910c18b7171e41e269e7ccf14eb2c6d3a598b1a8dfad79596f6af73",
+      "reviewed_source": "progress/E.30/screenshots/powerpoint-final-status.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "2b6a6083f88fe4704d41a2b845cca9fa8172f50c4f2039cb2d3c8400379b6c1d",
+      "pixelIdentity": "(2934, 1800)6e3a0e1e40d76ddfbf5ebc5fef43e934fdc021b83ff3e881c0f7b11636c6592d",
+      "reviewed_source": "progress/E.30/screenshots/powerpoint-master-layout-test-slide6.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "33e878641f3ac00c13a44de61f7e35b5f786a67440ea0851c41fd8ff40e59fef",
+      "pixelIdentity": "(2934, 1800)aa38b41add2e654bb72b20df2e04c351b7c4df39565cc1fbb7eeafea84dfaf27",
+      "reviewed_source": "progress/E.30/screenshots/powerpoint-master-layout-test-slide7.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "2ad3c863eb8a35ed9bfbe6df1a0d275cb2a452853fa32f52f057f40313806943",
+      "pixelIdentity": "(1280, 720)73f534777b996118652cfc51508f1f1c9d87ba1228a1530df3c411a1ab132b83",
+      "reviewed_source": ".local-apex/e30/presentation/slide-30.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    },
+    {
+      "sha256": "7a33a836a803f2b295757e92fe5dfa6a6d54ba2663be616121ebef540347dc3f",
+      "pixelIdentity": "(1280, 720)2b32814d61c1a1fc5be3f47cc11e6b77e83bb65d179529631e0b7a1a4403ea95",
+      "reviewed_source": ".local-apex/e30/presentation/slide-29.png",
+      "review": "Individually viewed real E.30 application/document/slide content; owned window or viewport, no credentials or session-bearing chrome. Disposable layout QA explicitly labeled."
+    }
+  ],
+  "scope": "Reviewed E.30 evidence and rendered slides only. Unknown/private/unframed media remains explicitly omitted; no missing images reconstructed."
+}

@@ -1,0 +1,26 @@
+{
+  "method": "Disposable exported PPTX copy; shared layout title changes from142D4E toE30070; native PowerPoint checks two slides using this same layout.",
+  "original_sha256": "9041475ad63862e7f1d61e26489c57acb976d37c398b06b97454a3970b6997f1",
+  "test_copy": ".local-apex/e30/presentation/master-propagation-test.pptx",
+  "changed_layout_parts": [
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml",
+    "ppt/slideLayouts/slideLayout7.xml"
+  ],
+  "native_two_slide_result": "PASS: PowerPoint displayed the changed magenta shared-layout title on slides 6 and 7; both use slideLayout7.xml.",
+  "original_unchanged": true,
+  "native_slides": [
+    6,
+    7
+  ],
+  "pass_result": true
+}

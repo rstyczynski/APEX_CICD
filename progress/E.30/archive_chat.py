@@ -87,6 +87,7 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ s=re.sub(r'(?i)((?:session|cs|dialogCs)%3D)[^%&\s<>]+',r'\1[REDACTED encoded APEX token]',s)
  # Suppress unrelated home-folder picker metadata surfaced by the native dialog.
  # Keep the requested synthetic training paths and all actual Git/APEX evidence.
  s=re.sub(r'(?im)^.*(?:text field .*URL: file:///Users/[^/\s]+/[^\r\n]*|Value: OneDrive[^\r\n]*).*$','[REDACTED unrelated native home-folder picker metadata]',s)

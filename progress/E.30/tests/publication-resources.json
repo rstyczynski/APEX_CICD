@@ -1,0 +1,752 @@
+{
+  "captured_utc": "2026-12-08T13:30:24.073472+00:00",
+  "pages_revision": "46630dad0c6a4183c213a17525ca9edb47584aa6",
+  "method": "HTTP200 and exact reviewed-tree resource byte comparison; native Chrome mode/navigation inspection is separate",
+  "resources": [
+    {
+      "path": "training/foundation/index.html",
+      "sha256": "fa57734d2771d2defc8e8ea2af106f2bd8ed383677104f445662d37c83e67049",
+      "bytes": 3318,
+      "match": true
+    },
+    {
+      "path": "training/index.html",
+      "sha256": "aed5cc2d4fef2c77e57cd124511fd0618254e20ce6ccedd43a53fbf2b2b9292c",
+      "bytes": 478,
+      "match": true
+    },
+    {
+      "path": "training/foundation/selective-sql-transfers/?mode=cli",
+      "sha256": "3d9f1efedd1e6cd3a8d92287b594a45cda6d4d013517ebbdd366ae17b295293a",
+      "bytes": 11027973,
+      "match": true
+    },
+    {
+      "path": "training/foundation/selective-sql-transfers/?mode=vscode",
+      "sha256": "3d9f1efedd1e6cd3a8d92287b594a45cda6d4d013517ebbdd366ae17b295293a",
+      "bytes": 11027973,
+      "match": true
+    },
+    {
+      "path": "training/foundation/receiving-pull-requests/?mode=cli",
+      "sha256": "68ff577e4bad5bb2364f8d48ee8127205464778f3bf476ccfeedf0b98cd883f7",
+      "bytes": 11374382,
+      "match": true
+    },
+    {
+      "path": "training/foundation/receiving-pull-requests/?mode=vscode",
+      "sha256": "68ff577e4bad5bb2364f8d48ee8127205464778f3bf476ccfeedf0b98cd883f7",
+      "bytes": 11374382,
+      "match": true
+    },
+    {
+      "path": "training/foundation/apex-page-transfer-and-migration/?mode=cli",
+      "sha256": "6114e68603358cf409edca262fe6fbe839a827c44bd7a7b485725af9070f6578",
+      "bytes": 12638360,
+      "match": true
+    },
+    {
+      "path": "training/foundation/apex-page-transfer-and-migration/?mode=vscode",
+      "sha256": "6114e68603358cf409edca262fe6fbe839a827c44bd7a7b485725af9070f6578",
+      "bytes": 12638360,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/?mode=cli",
+      "sha256": "eb4e418ecd9bffac47d5675c2611670e51d3f190ababf2c9573a5a924c1696b0",
+      "bytes": 259875,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/?mode=vscode",
+      "sha256": "eb4e418ecd9bffac47d5675c2611670e51d3f190ababf2c9573a5a924c1696b0",
+      "bytes": 259875,
+      "match": true
+    },
+    {
+      "path": "training/e30/index.html",
+      "sha256": "eb4e418ecd9bffac47d5675c2611670e51d3f190ababf2c9573a5a924c1696b0",
+      "bytes": 259875,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_user_manual.css",
+      "sha256": "16c3f40db77b20a4084435718f2abe2fdfbf84a659d87e54e5f4f599d1eaf14f",
+      "bytes": 3194,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/index.html",
+      "sha256": "ba793f9b15c2148227674085f2e9bf3bd6c0b4d315c87ee75024f1e1dfcd12dc",
+      "bytes": 55435,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_increment_demo.pptx",
+      "sha256": "9041475ad63862e7f1d61e26489c57acb976d37c398b06b97454a3970b6997f1",
+      "bytes": 1733975,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/hosted-start-readme-only.png",
+      "sha256": "0f1f5d715333b8dfb8b4fe91af6782f556b9231aa570505de5417296a82758b1",
+      "bytes": 396618,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/feature-pr-required-check-failing.png",
+      "sha256": "c3c91bce3e9f9cfe218c9b62c53eb5ef102b976982994838c619ce97ae781512",
+      "bytes": 502631,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/native-release-preparation-pr.png",
+      "sha256": "39f80ad443a9b335491777ec32c6047b25d94fed0de4e265199a3b1aa9a241e0",
+      "bytes": 1063274,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-baseline-login.png",
+      "sha256": "c72a020a0f55bc6e02fe5f5b894091578d9b76cd488073a7e36ac1180b587893",
+      "bytes": 56138,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-original-create-greeting.png",
+      "sha256": "17388bcf7884a96d5edb1f79d40da609d3af0f2920daa024cca5aeeec0225df2",
+      "bytes": 127424,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-original-history.png",
+      "sha256": "6fcf2004f55c84ab7944b6ca130b0f76872f11471d19f791a8292fe670b9cc63",
+      "bytes": 247421,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-dark-modern-selection.png",
+      "sha256": "594b031173020984b03a6ec51f24c012ef8a609466670e358bb9678581387c4b",
+      "bytes": 480826,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-create-terminal-command.png",
+      "sha256": "49120968df60c5d4ea80207d53ec24f18db61ac69c444959bc8d42f045ba9db3",
+      "bytes": 370718,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-owned-workspace-trust.png",
+      "sha256": "48db1931e6eae7330c8d98543fdfa08d12ea7554d465c7a34d61691d4e35b111",
+      "bytes": 340382,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-real-primary-clone.png",
+      "sha256": "a5506d3666b015ceab2580cb4c4dbc38a261aa1cb4fff59e7ae5847e50715dc2",
+      "bytes": 298670,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-baseline-and-main-history.png",
+      "sha256": "755c0621d782f0eb35e0d0501c7c59c30e6e53153ab3729247fa186ed47e1a30",
+      "bytes": 594776,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-updated-save-partner-greeting.png",
+      "sha256": "6274f784a915076f1c4441100e5f54b058f2251dc49db38f72d30d85f698dedf",
+      "bytes": 211726,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-release-inputs-before-save.png",
+      "sha256": "08bf9214d5f9f0cdd0e7605c072b46e60a9a4d4ac02cb7ea4def7208192b063f",
+      "bytes": 212235,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-release-greeting-saved.png",
+      "sha256": "6b7ad1aae9796c30ca583c6bdabcd9e2d8dbd04d2c8903d773df29432e58704b",
+      "bytes": 256677,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-release-history-refreshed.png",
+      "sha256": "d9e777cb0e201b51abfc45d01f6a8e7d2fc2e83930b258e2992c7ce2154ca57f",
+      "bytes": 274963,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-installed-components.png",
+      "sha256": "4d7b112d3f6fc63a362d33d7b685e05e8b73ae357ca16dd57a0337b943903087",
+      "bytes": 214600,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-preserved-hello-config.png",
+      "sha256": "07367978f9210464a9a64ab234ef5fd5d668808b0bac5aa1fe390f5dec697edb",
+      "bytes": 191194,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-preserved-world-config.png",
+      "sha256": "9416b1d87a2e917033040545f1eaa7526fcf1fce19fc77624c5c31b3e37c4bf7",
+      "bytes": 194866,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-history-report.png",
+      "sha256": "80c5917c4d3e845bea8c39ef9954c86e5bfcedbcf69c903ad7f0913367589f17",
+      "bytes": 192287,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-released-history-returned-to-develop.png",
+      "sha256": "f97d5c5a836080924db07575ba96171416ecb841c6b7b642fceabc2a61486dc2",
+      "bytes": 653619,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-fetch-partner-source.png",
+      "sha256": "17379be5f7f76b50b485a507325173754912fbb19f62b0717cb1e1546c406fab",
+      "bytes": 444398,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-history-range-first-view.png",
+      "sha256": "2a5c0e6bb206beaf6c331e5a5b3313e51c030feb5253aec2ae8e35d047554f19",
+      "bytes": 588300,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-original-pr-and-passing-check.png",
+      "sha256": "caf62b4c2b1fb01e451723b32bdad2512c8e5abafa71a68c96e31ede92c1467b",
+      "bytes": 358483,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-selected-sql-and-exclusion.png",
+      "sha256": "fc7d237948a2e58487bd96ab1f76d753c66aac6622c034f43dca64f7dcb895c2",
+      "bytes": 611281,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-original-history.png",
+      "sha256": "dd14e4b09d0b9d8b57bdb5704844be4d576e98961bf334ada647e6c00efa89f7",
+      "bytes": 557650,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-installed-components-readable.png",
+      "sha256": "43136c9d54d05c262f198979a8a87761a5420c7edb298ca3d536e3e67a6aa673",
+      "bytes": 216958,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-final-readable-control.png",
+      "sha256": "9b71d84fa1dcba3e167c1a23fb3fc0bc5c9418277ca2eaac603d3e7af4d12c27",
+      "bytes": 216805,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-final-readable-history.png",
+      "sha256": "47ff1b57772eb52bfe129b9f4e05c253dfc61419122bac54ef4b6e9d234a278d",
+      "bytes": 333380,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-final-minor-and-ancestry.png",
+      "sha256": "e7566bedf90b3179f3aaae34feaf21fc9d4c8475d0b0900633383fd898a6b4e2",
+      "bytes": 900018,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-terminal-closed.png",
+      "sha256": "04838f52e3398f353520261a85f8b0adcfe1dd7114402191b69778304042273d",
+      "bytes": 119750,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-close-workspace-command.png",
+      "sha256": "b2f44e6f68a6fa72280799097b0cef969fc1622043dc8f25d1d41efe8b5c56c0",
+      "bytes": 226153,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-workspace-closed.png",
+      "sha256": "5289009cc78afd79b19ec772dc1a3c37b6160bc3cc39f20d5b4772d04c2cee3d",
+      "bytes": 97961,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/feature-pr-blocked-slide.png",
+      "sha256": "80b9b3bc1b86115d9c47097c7008edadd642112108213e3dafa79d3b51e827d0",
+      "bytes": 270035,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/migration-original-history-slide.png",
+      "sha256": "91fe0857efa5437e92953eb99062c6c244dfe9b0d1631c0eda5667dc5fbbf40f",
+      "bytes": 280012,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/application-original-control-slide.png",
+      "sha256": "8b547da1bd630e46223ec164491be0dc4745a10792e99e75cbfd67af3bc48aa4",
+      "bytes": 112881,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/local-manual-vscode.png",
+      "sha256": "a770de45e334d5579b7009121ad77e6f7cf7d26309c8102ec72f7f591843288d",
+      "bytes": 931289,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/local-manual-cli.png",
+      "sha256": "1134ed276c90a9678c17ec97ca132c4575e60bbbf7bdb42e57be4d3c7db541d3",
+      "bytes": 940575,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/gallery-save.png",
+      "sha256": "97035e1e1e9306d15d72efe6ebd30a3fe184a5cfbf4676c042e27c18a09c8648",
+      "bytes": 570045,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/vscode-patch-inspection.png",
+      "sha256": "72667a46f8e2212de6a62272e1b377a63832cdb2681ac8bb586b4c0559043497",
+      "bytes": 562193,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/powerpoint-native-command-slide.png",
+      "sha256": "cba961b696a924cb660ff08abffadbf6a2bdcd0e931250a15c2435739ba61a78",
+      "bytes": 1459332,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/powerpoint-closing-slide.png",
+      "sha256": "1208a0ee17eda0c04a69ec1c5120310aa83a898ca98dc79f8196560c6c33bdbd",
+      "bytes": 1593370,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/published-manual-cli.png",
+      "sha256": "725b3f3b48513ee0eeb8ad47bf9dfd4c47a97e0eabb8079e11df4bf47c310ef0",
+      "bytes": 927144,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/published-manual-vscode.png",
+      "sha256": "b78d54310c4782bbe329483c719907e106a773f528c84b24be6047927f088306",
+      "bytes": 931291,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/published-master-index.png",
+      "sha256": "c8607d4789c285f2d69d2daedd1040c8f211cdb0202d0ca8e804d9e058c9f165",
+      "bytes": 450689,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/chapter-copy-before.png",
+      "sha256": "b4e279727a7aff6a3acf04e04ee239e618f3c21147d2eb468af7531219255af9",
+      "bytes": 1759660,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/chapter-copy-confirmed.png",
+      "sha256": "b7627edcc7363168bcfb65e3216a65039a7d912eabda8ab3aa7f7ee605a07c36",
+      "bytes": 1759360,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/chapter-copy-fallback.png",
+      "sha256": "e7c51fb1a1d718fb3f37a1fa1bd3e78d7fe39f68beb11a282fc525f01a63f0ce",
+      "bytes": 102653,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/chapter-copy-fresh-cli.png",
+      "sha256": "19acbaa350471ea9e2564a876ed146de31c22b368b2ff8681809645a55ca6f5f",
+      "bytes": 827220,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/chapter-copy-fresh-vscode.png",
+      "sha256": "4488b3f53f1cf431ac9ffc313434da8d5314d79623a25344f75a412320c449ef",
+      "bytes": 771240,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/published-master-completed-entry.png",
+      "sha256": "f41a3b1703e5f41e703038c5fcdd617a15d4fca532e93234f8ac986f48ff7b5d",
+      "bytes": 205096,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/powerpoint-final-status.png",
+      "sha256": "08270c69256ca43250d99669aed13b97c6ff6b2dec279cee2c74ccb48f9d6c96",
+      "bytes": 705757,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/powerpoint-master-layout-test-slide6.png",
+      "sha256": "2b6a6083f88fe4704d41a2b845cca9fa8172f50c4f2039cb2d3c8400379b6c1d",
+      "bytes": 628022,
+      "match": true
+    },
+    {
+      "path": "training/e30/screenshots/powerpoint-master-layout-test-slide7.png",
+      "sha256": "33e878641f3ac00c13a44de61f7e35b5f786a67440ea0851c41fd8ff40e59fef",
+      "bytes": 622526,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/index.html",
+      "sha256": "eb4e418ecd9bffac47d5675c2611670e51d3f190ababf2c9573a5a924c1696b0",
+      "bytes": 259875,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_user_manual.css",
+      "sha256": "16c3f40db77b20a4084435718f2abe2fdfbf84a659d87e54e5f4f599d1eaf14f",
+      "bytes": 3194,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/index.html",
+      "sha256": "ba793f9b15c2148227674085f2e9bf3bd6c0b4d315c87ee75024f1e1dfcd12dc",
+      "bytes": 55435,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_increment_demo.pptx",
+      "sha256": "9041475ad63862e7f1d61e26489c57acb976d37c398b06b97454a3970b6997f1",
+      "bytes": 1733975,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/hosted-start-readme-only.png",
+      "sha256": "0f1f5d715333b8dfb8b4fe91af6782f556b9231aa570505de5417296a82758b1",
+      "bytes": 396618,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/feature-pr-required-check-failing.png",
+      "sha256": "c3c91bce3e9f9cfe218c9b62c53eb5ef102b976982994838c619ce97ae781512",
+      "bytes": 502631,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/native-release-preparation-pr.png",
+      "sha256": "39f80ad443a9b335491777ec32c6047b25d94fed0de4e265199a3b1aa9a241e0",
+      "bytes": 1063274,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-baseline-login.png",
+      "sha256": "c72a020a0f55bc6e02fe5f5b894091578d9b76cd488073a7e36ac1180b587893",
+      "bytes": 56138,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-original-create-greeting.png",
+      "sha256": "17388bcf7884a96d5edb1f79d40da609d3af0f2920daa024cca5aeeec0225df2",
+      "bytes": 127424,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-original-history.png",
+      "sha256": "6fcf2004f55c84ab7944b6ca130b0f76872f11471d19f791a8292fe670b9cc63",
+      "bytes": 247421,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-dark-modern-selection.png",
+      "sha256": "594b031173020984b03a6ec51f24c012ef8a609466670e358bb9678581387c4b",
+      "bytes": 480826,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-create-terminal-command.png",
+      "sha256": "49120968df60c5d4ea80207d53ec24f18db61ac69c444959bc8d42f045ba9db3",
+      "bytes": 370718,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-owned-workspace-trust.png",
+      "sha256": "48db1931e6eae7330c8d98543fdfa08d12ea7554d465c7a34d61691d4e35b111",
+      "bytes": 340382,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-real-primary-clone.png",
+      "sha256": "a5506d3666b015ceab2580cb4c4dbc38a261aa1cb4fff59e7ae5847e50715dc2",
+      "bytes": 298670,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-baseline-and-main-history.png",
+      "sha256": "755c0621d782f0eb35e0d0501c7c59c30e6e53153ab3729247fa186ed47e1a30",
+      "bytes": 594776,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-updated-save-partner-greeting.png",
+      "sha256": "6274f784a915076f1c4441100e5f54b058f2251dc49db38f72d30d85f698dedf",
+      "bytes": 211726,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-release-inputs-before-save.png",
+      "sha256": "08bf9214d5f9f0cdd0e7605c072b46e60a9a4d4ac02cb7ea4def7208192b063f",
+      "bytes": 212235,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-release-greeting-saved.png",
+      "sha256": "6b7ad1aae9796c30ca583c6bdabcd9e2d8dbd04d2c8903d773df29432e58704b",
+      "bytes": 256677,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-release-history-refreshed.png",
+      "sha256": "d9e777cb0e201b51abfc45d01f6a8e7d2fc2e83930b258e2992c7ce2154ca57f",
+      "bytes": 274963,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-installed-components.png",
+      "sha256": "4d7b112d3f6fc63a362d33d7b685e05e8b73ae357ca16dd57a0337b943903087",
+      "bytes": 214600,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-preserved-hello-config.png",
+      "sha256": "07367978f9210464a9a64ab234ef5fd5d668808b0bac5aa1fe390f5dec697edb",
+      "bytes": 191194,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-preserved-world-config.png",
+      "sha256": "9416b1d87a2e917033040545f1eaa7526fcf1fce19fc77624c5c31b3e37c4bf7",
+      "bytes": 194866,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-history-report.png",
+      "sha256": "80c5917c4d3e845bea8c39ef9954c86e5bfcedbcf69c903ad7f0913367589f17",
+      "bytes": 192287,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-released-history-returned-to-develop.png",
+      "sha256": "f97d5c5a836080924db07575ba96171416ecb841c6b7b642fceabc2a61486dc2",
+      "bytes": 653619,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-fetch-partner-source.png",
+      "sha256": "17379be5f7f76b50b485a507325173754912fbb19f62b0717cb1e1546c406fab",
+      "bytes": 444398,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-history-range-first-view.png",
+      "sha256": "2a5c0e6bb206beaf6c331e5a5b3313e51c030feb5253aec2ae8e35d047554f19",
+      "bytes": 588300,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-original-pr-and-passing-check.png",
+      "sha256": "caf62b4c2b1fb01e451723b32bdad2512c8e5abafa71a68c96e31ede92c1467b",
+      "bytes": 358483,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-selected-sql-and-exclusion.png",
+      "sha256": "fc7d237948a2e58487bd96ab1f76d753c66aac6622c034f43dca64f7dcb895c2",
+      "bytes": 611281,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-original-history.png",
+      "sha256": "dd14e4b09d0b9d8b57bdb5704844be4d576e98961bf334ada647e6c00efa89f7",
+      "bytes": 557650,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-installed-components-readable.png",
+      "sha256": "43136c9d54d05c262f198979a8a87761a5420c7edb298ca3d536e3e67a6aa673",
+      "bytes": 216958,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-final-readable-control.png",
+      "sha256": "9b71d84fa1dcba3e167c1a23fb3fc0bc5c9418277ca2eaac603d3e7af4d12c27",
+      "bytes": 216805,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-final-readable-history.png",
+      "sha256": "47ff1b57772eb52bfe129b9f4e05c253dfc61419122bac54ef4b6e9d234a278d",
+      "bytes": 333380,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-final-minor-and-ancestry.png",
+      "sha256": "e7566bedf90b3179f3aaae34feaf21fc9d4c8475d0b0900633383fd898a6b4e2",
+      "bytes": 900018,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-terminal-closed.png",
+      "sha256": "04838f52e3398f353520261a85f8b0adcfe1dd7114402191b69778304042273d",
+      "bytes": 119750,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-close-workspace-command.png",
+      "sha256": "b2f44e6f68a6fa72280799097b0cef969fc1622043dc8f25d1d41efe8b5c56c0",
+      "bytes": 226153,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-workspace-closed.png",
+      "sha256": "5289009cc78afd79b19ec772dc1a3c37b6160bc3cc39f20d5b4772d04c2cee3d",
+      "bytes": 97961,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/feature-pr-blocked-slide.png",
+      "sha256": "80b9b3bc1b86115d9c47097c7008edadd642112108213e3dafa79d3b51e827d0",
+      "bytes": 270035,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/migration-original-history-slide.png",
+      "sha256": "91fe0857efa5437e92953eb99062c6c244dfe9b0d1631c0eda5667dc5fbbf40f",
+      "bytes": 280012,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/application-original-control-slide.png",
+      "sha256": "8b547da1bd630e46223ec164491be0dc4745a10792e99e75cbfd67af3bc48aa4",
+      "bytes": 112881,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/local-manual-vscode.png",
+      "sha256": "a770de45e334d5579b7009121ad77e6f7cf7d26309c8102ec72f7f591843288d",
+      "bytes": 931289,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/local-manual-cli.png",
+      "sha256": "1134ed276c90a9678c17ec97ca132c4575e60bbbf7bdb42e57be4d3c7db541d3",
+      "bytes": 940575,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/gallery-save.png",
+      "sha256": "97035e1e1e9306d15d72efe6ebd30a3fe184a5cfbf4676c042e27c18a09c8648",
+      "bytes": 570045,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/vscode-patch-inspection.png",
+      "sha256": "72667a46f8e2212de6a62272e1b377a63832cdb2681ac8bb586b4c0559043497",
+      "bytes": 562193,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-native-command-slide.png",
+      "sha256": "cba961b696a924cb660ff08abffadbf6a2bdcd0e931250a15c2435739ba61a78",
+      "bytes": 1459332,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-closing-slide.png",
+      "sha256": "1208a0ee17eda0c04a69ec1c5120310aa83a898ca98dc79f8196560c6c33bdbd",
+      "bytes": 1593370,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/published-manual-cli.png",
+      "sha256": "725b3f3b48513ee0eeb8ad47bf9dfd4c47a97e0eabb8079e11df4bf47c310ef0",
+      "bytes": 927144,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/published-manual-vscode.png",
+      "sha256": "b78d54310c4782bbe329483c719907e106a773f528c84b24be6047927f088306",
+      "bytes": 931291,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/published-master-index.png",
+      "sha256": "c8607d4789c285f2d69d2daedd1040c8f211cdb0202d0ca8e804d9e058c9f165",
+      "bytes": 450689,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/chapter-copy-before.png",
+      "sha256": "b4e279727a7aff6a3acf04e04ee239e618f3c21147d2eb468af7531219255af9",
+      "bytes": 1759660,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/chapter-copy-confirmed.png",
+      "sha256": "b7627edcc7363168bcfb65e3216a65039a7d912eabda8ab3aa7f7ee605a07c36",
+      "bytes": 1759360,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/chapter-copy-fallback.png",
+      "sha256": "e7c51fb1a1d718fb3f37a1fa1bd3e78d7fe39f68beb11a282fc525f01a63f0ce",
+      "bytes": 102653,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/chapter-copy-fresh-cli.png",
+      "sha256": "19acbaa350471ea9e2564a876ed146de31c22b368b2ff8681809645a55ca6f5f",
+      "bytes": 827220,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/chapter-copy-fresh-vscode.png",
+      "sha256": "4488b3f53f1cf431ac9ffc313434da8d5314d79623a25344f75a412320c449ef",
+      "bytes": 771240,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/published-master-completed-entry.png",
+      "sha256": "f41a3b1703e5f41e703038c5fcdd617a15d4fca532e93234f8ac986f48ff7b5d",
+      "bytes": 205096,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-final-status.png",
+      "sha256": "08270c69256ca43250d99669aed13b97c6ff6b2dec279cee2c74ccb48f9d6c96",
+      "bytes": 705757,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-master-layout-test-slide6.png",
+      "sha256": "2b6a6083f88fe4704d41a2b845cca9fa8172f50c4f2039cb2d3c8400379b6c1d",
+      "bytes": 628022,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/screenshots/powerpoint-master-layout-test-slide7.png",
+      "sha256": "33e878641f3ac00c13a44de61f7e35b5f786a67440ea0851c41fd8ff40e59fef",
+      "bytes": 622526,
+      "match": true
+    }
+  ],
+  "pass": true
+}

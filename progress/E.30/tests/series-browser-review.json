@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "slug": "selective-sql-transfers",
+      "mode": "cli",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "selective-sql-transfers",
+      "mode": "vscode",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "receiving-pull-requests",
+      "mode": "cli",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "receiving-pull-requests",
+      "mode": "vscode",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "apex-page-transfer-and-migration",
+      "mode": "cli",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "apex-page-transfer-and-migration",
+      "mode": "vscode",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "branch-and-release-workflow",
+      "mode": "cli",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true
+    },
+    {
+      "slug": "branch-and-release-workflow",
+      "mode": "vscode",
+      "master_link_followed": true,
+      "selected_mode_correct": true,
+      "backlink": true,
+      "note": "AX URL can truncate; actual named link followed and destination checked separately."
+    }
+  ],
+  "live_mode_roundtrip": true,
+  "edition": "Execution and handover edition",
+  "scope": "Each master CLI/VS Code link followed in native Chrome; selected mode and real master backlink verified."
+}

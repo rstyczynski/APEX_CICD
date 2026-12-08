@@ -4,13 +4,472 @@
     "caption": "Hosted starting state before E.30 seeding",
     "observed": "One main branch, zero tags, README only, no published releases. Captured during this execution through native Chrome window capture.",
     "requirement": "R2",
-    "record": "../sprint_E.30_implementation.md"
+    "record": "../sprint_E.30_implementation.md",
+    "group": "Hosted baseline and failed feature"
   },
   {
     "file": "feature-pr-required-check-failing.png",
     "caption": "Feature PR required check fails and merge is disabled",
     "observed": "GitHub shows one required failing check and disabled Merge pull request. Oracle failure and normal CLI refusal are separately retained.",
     "requirement": "R3",
-    "record": "../tests/feature-first-failure.log"
+    "record": "../tests/feature-first-failure.log",
+    "group": "Hosted baseline and failed feature"
+  },
+  {
+    "file": "native-release-preparation-pr.png",
+    "caption": "Native release preparation awaits its required check",
+    "observed": "PR5 separately exposes native and fixture jobs; merge remains disabled while native verification runs.",
+    "requirement": "R4/R5",
+    "record": "../tests/native-pr5-first-failure.log",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/native-release-preparation-pr.png.",
+    "group": "Native preparation and fresh baseline"
+  },
+  {
+    "file": "application-baseline-login.png",
+    "caption": "Fresh E.30 application sign-in",
+    "observed": "Ordinary APEX authentication is used; capture precedes credential entry.",
+    "requirement": "R5/R7",
+    "record": "../tests/native-patch-baseline-deploy.log",
+    "framing": "Application viewport cropped from direct window capture to exclude browser session parameters. No session-bearing uncropped image is included in the gallery or versioned evidence.",
+    "group": "Native preparation and fresh baseline"
+  },
+  {
+    "file": "application-original-create-greeting.png",
+    "caption": "Original Create greeting control",
+    "observed": "Fresh native legacy baseline displays original control and configured-default selectors before update.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-preserve-before.log",
+    "framing": "Application viewport cropped from direct window capture to exclude browser session parameters. No session-bearing uncropped image is included in the gallery or versioned evidence.",
+    "group": "Native preparation and fresh baseline"
+  },
+  {
+    "file": "application-original-history.png",
+    "caption": "Original single-row history",
+    "observed": "Baseline contains only ID1 Hello World in E30_PATCH.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-preserve-before.log",
+    "framing": "Application viewport cropped from direct window capture to exclude browser session parameters. No session-bearing uncropped image is included in the gallery or versioned evidence.",
+    "group": "Native preparation and fresh baseline"
+  },
+  {
+    "file": "vscode-dark-modern-selection.png",
+    "caption": "Select Dark Modern in the isolated E30 Training profile",
+    "observed": "Theme picker selects Dark Modern in the owned empty temporary workspace.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_implementation.md",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/vscode-dark-modern-selection.png.",
+    "group": "Isolated VS Code acquisition"
+  },
+  {
+    "file": "vscode-create-terminal-command.png",
+    "caption": "Create the integrated terminal",
+    "observed": "Command Palette selects Terminal: Create New Terminal after closing Welcome and hiding the secondary sidebar.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_implementation.md",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/vscode-create-terminal-command.png.",
+    "group": "Isolated VS Code acquisition"
+  },
+  {
+    "file": "vscode-owned-workspace-trust.png",
+    "caption": "Trust only the owned empty training folder",
+    "observed": "Terminal creation requires trusting the synthetic training workspace; unrelated repositories are excluded.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_implementation.md",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/vscode-owned-workspace-trust.png.",
+    "group": "Isolated VS Code acquisition"
+  },
+  {
+    "file": "vscode-real-primary-clone.png",
+    "caption": "Clone the real E.30 primary repository",
+    "observed": "Integrated terminal completes actual GitHub acquisition into foundation1.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_implementation.md",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/vscode-real-primary-clone.png.",
+    "group": "Isolated VS Code acquisition"
+  },
+  {
+    "file": "vscode-baseline-and-main-history.png",
+    "caption": "Inspect tagged baseline and the checked PR chain",
+    "observed": "Terminal shows actual v1.0.0 SHA and feature/develop/release/main merge history.",
+    "requirement": "R8/R2",
+    "record": "../tests/pr-state.json",
+    "framing": "Reframed from direct application-window capture; uncropped source retained under raw/vscode-baseline-and-main-history.png.",
+    "group": "Isolated VS Code acquisition"
+  },
+  {
+    "file": "application-updated-save-partner-greeting.png",
+    "caption": "Transferred Save partner greeting control",
+    "observed": "Native patch deployment changes the actual control and page title; this capture precedes the browser save.",
+    "requirement": "R5/R7",
+    "record": "../tests/native-patch-candidate-deploy.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Actual patch and saved greeting"
+  },
+  {
+    "file": "application-release-inputs-before-save.png",
+    "caption": "Release inputs selected before the save",
+    "observed": "Hello E30 and World release are selected without changing configured defaults.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-choices.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Actual patch and saved greeting"
+  },
+  {
+    "file": "application-release-greeting-saved.png",
+    "caption": "One actual greeting save succeeds",
+    "observed": "The actual application reports Hello E30 World release saved to history after one click.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-browser-readback.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Actual patch and saved greeting"
+  },
+  {
+    "file": "application-release-history-refreshed.png",
+    "caption": "Original report refresh shows exact persisted result",
+    "observed": "The report shows exactly one new ID21 alongside original ID1. Independent SQL checks full data/configuration equality.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-browser-readback.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Actual patch and saved greeting"
+  },
+  {
+    "file": "migration-installed-components.png",
+    "caption": "Fresh migrated components, initial report framing",
+    "observed": "Actual E30_MIGRATION report shows Foundation, Hello and World2.0.0. A later enlarged view improves presentation readability.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Fresh migration reports"
+  },
+  {
+    "file": "migration-preserved-hello-config.png",
+    "caption": "Migrated Hello configuration remains",
+    "observed": "Actual report preserves the blank prefix and Hello default; full configuration equality is checked in SQL.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Fresh migration reports"
+  },
+  {
+    "file": "migration-preserved-world-config.png",
+    "caption": "Migrated World configuration remains",
+    "observed": "Actual report preserves the blank prefix and World default; full configuration equality is checked in SQL.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Fresh migration reports"
+  },
+  {
+    "file": "migration-history-report.png",
+    "caption": "Fresh migrated history report",
+    "observed": "The actual migrated target exposes retained and newly written history; the later ascending view exposes original IDs.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Fresh migration reports"
+  },
+  {
+    "file": "vscode-released-history-returned-to-develop.png",
+    "caption": "Released patch returns before native minor development",
+    "observed": "A fresh fetch shows v1.0.1 and the actual released-history return preceding native feature/integration commits.",
+    "requirement": "R6/R8",
+    "record": "../tests/hosted-evidence.json",
+    "framing": "Reframed direct isolated VS Code window; original is retained under raw/vscode-released-history-returned-to-develop.png.",
+    "group": "Receiving history inspection"
+  },
+  {
+    "file": "vscode-fetch-partner-source.png",
+    "caption": "Fetch partner refs without importing tags",
+    "observed": "The isolated VS Code terminal adds/fetches the actual companion remote using --no-tags.",
+    "requirement": "R1/R8",
+    "record": "../tests/hosted-evidence.json",
+    "framing": "Reframed direct isolated VS Code window; original is retained under raw/vscode-fetch-partner-source.png.",
+    "group": "Receiving history inspection"
+  },
+  {
+    "file": "vscode-history-range-first-view.png",
+    "caption": "First history inspection uses a moving range",
+    "observed": "This initial inspection used develop first-parent history. A fixed actual receiving-base range replaces it in the next selection capture.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_implementation.md",
+    "framing": "Reframed direct isolated VS Code window; original is retained under raw/vscode-history-range-first-view.png.",
+    "group": "Receiving history inspection"
+  },
+  {
+    "file": "vscode-original-pr-and-passing-check.png",
+    "caption": "Inspect the actual original PR and repaired check",
+    "observed": "GitHub CLI in the isolated integrated terminal shows the source/base and corrected passing check.",
+    "requirement": "R3/R8",
+    "record": "../tests/hosted-evidence.json",
+    "framing": "Reframed direct isolated VS Code window; original is retained under raw/vscode-original-pr-and-passing-check.png.",
+    "group": "Receiving history inspection"
+  },
+  {
+    "file": "vscode-selected-sql-and-exclusion.png",
+    "caption": "Inspect the fixed receiving range and SQL inventory",
+    "observed": "The actual receiving-base range shows ordered source attribution; partner_diagnostic.sql is absent from the receiving inventory.",
+    "requirement": "R1/R8",
+    "record": "../tests/hosted-evidence.json",
+    "framing": "Reframed direct isolated VS Code window; original is retained under raw/vscode-selected-sql-and-exclusion.png.",
+    "group": "Receiving history inspection"
+  },
+  {
+    "file": "migration-original-history.png",
+    "caption": "Ascending original history after fresh migration",
+    "observed": "At150% browser zoom, actual original IDs1\u20134 include Legacy E29 arbitrary text. This read-only repeat does not replay a write.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Enlarged read-only application inspection"
+  },
+  {
+    "file": "migration-installed-components-readable.png",
+    "caption": "Enlarged migrated component versions",
+    "observed": "At150% zoom, all three actual2.0.0 version rows remain readable for gallery and slides.",
+    "requirement": "R7",
+    "record": "../tests/migration-repeat-preservation.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Enlarged read-only application inspection"
+  },
+  {
+    "file": "application-final-readable-control.png",
+    "caption": "Enlarged current native candidate control",
+    "observed": "Later read-only inspection after native1.3.0 deployment shows the retained Save partner greeting control.",
+    "requirement": "R5/R10",
+    "record": "../tests/minor-readback.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Enlarged read-only application inspection"
+  },
+  {
+    "file": "application-final-readable-history.png",
+    "caption": "Enlarged current two-row persisted history",
+    "observed": "Later read-only inspection at150% confirms ID21 Hello E30 World release and original ID1 remain visible. Exact SQL preservation passes.",
+    "requirement": "R5/R10",
+    "record": "../tests/minor-readback.log",
+    "framing": "Application viewport cropped from direct target-window capture; session-bearing browser chrome is excluded.",
+    "group": "Enlarged read-only application inspection"
+  },
+  {
+    "file": "vscode-final-minor-and-ancestry.png",
+    "caption": "Final minor promotions and released development ancestry",
+    "observed": "Real fetch exposes v1.1.0 and merged PR12; both ancestry checks and both promotion/return jobs pass.",
+    "requirement": "R4/R6/R8",
+    "record": "../tests/hosted-evidence.json",
+    "framing": "Direct isolated VS Code window, reframed to the relevant controls.",
+    "group": "Released minor history and VS Code cleanup"
+  },
+  {
+    "file": "vscode-terminal-closed.png",
+    "caption": "Close only the owned integrated terminal",
+    "observed": "The terminal is closed; the training folder remains.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_user_manual.md#cleanup-and-the-retained-handover",
+    "framing": "Direct isolated VS Code window, reframed to the relevant controls.",
+    "group": "Released minor history and VS Code cleanup"
+  },
+  {
+    "file": "vscode-close-workspace-command.png",
+    "caption": "Select Workspaces: Close Workspace",
+    "observed": "The installed VS Code names the command Workspaces: Close Workspace. The manual uses that observed label.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_user_manual.md#cleanup-and-the-retained-handover",
+    "framing": "Direct isolated VS Code window, reframed to the relevant controls.",
+    "group": "Released minor history and VS Code cleanup"
+  },
+  {
+    "file": "vscode-workspace-closed.png",
+    "caption": "Owned workspace closed",
+    "observed": "The isolated E30 Training window has no open workspace or terminal.",
+    "requirement": "R8",
+    "record": "../sprint_E.30_user_manual.md#cleanup-and-the-retained-handover",
+    "framing": "Direct isolated VS Code window, reframed to the relevant controls.",
+    "group": "Released minor history and VS Code cleanup"
+  },
+  {
+    "file": "feature-pr-blocked-slide.png",
+    "caption": "Feature PR required check fails and merge is disabled \u2014 presentation crop",
+    "observed": "GitHub shows one required failing check and disabled Merge pull request. Oracle failure and normal CLI refusal are separately retained.",
+    "requirement": "R3",
+    "record": "../tests/feature-first-failure.log",
+    "framing": "Presentation crop of feature-pr-required-check-failing.png; no content added. Original full-context capture remains in this gallery.",
+    "group": "Presentation framing"
+  },
+  {
+    "file": "migration-original-history-slide.png",
+    "caption": "Ascending original history after fresh migration \u2014 presentation crop",
+    "observed": "At150% browser zoom, actual original IDs1\u20134 include Legacy E29 arbitrary text. This read-only repeat does not replay a write.",
+    "requirement": "R7",
+    "record": "../tests/migration-final-preservation.log",
+    "framing": "Presentation crop of migration-original-history.png; no content added. Original full-context capture remains in this gallery.",
+    "group": "Presentation framing"
+  },
+  {
+    "file": "application-original-control-slide.png",
+    "caption": "Original Create greeting control \u2014 presentation crop",
+    "observed": "Fresh native legacy baseline displays original control and configured-default selectors before update.",
+    "requirement": "R5/R7",
+    "record": "../tests/patch-preserve-before.log",
+    "framing": "Presentation crop of application-original-create-greeting.png; no content added. Original full-context capture remains in this gallery.",
+    "group": "Presentation framing"
+  },
+  {
+    "file": "local-manual-vscode.png",
+    "caption": "Local VS Code mode renders the execution manual",
+    "observed": "Actual local Chrome inspection; mode switching and gallery previous/next/full-resolution navigation were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../sprint_E.30_documentation_audit.md",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Manual and gallery review"
+  },
+  {
+    "file": "local-manual-cli.png",
+    "caption": "Local mode switch shows the CLI edition",
+    "observed": "Actual local Chrome inspection; mode switching and gallery previous/next/full-resolution navigation were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../sprint_E.30_documentation_audit.md",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Manual and gallery review"
+  },
+  {
+    "file": "gallery-save.png",
+    "caption": "Offline gallery shows the actual save scenario",
+    "observed": "Actual local Chrome inspection; mode switching and gallery previous/next/full-resolution navigation were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../sprint_E.30_documentation_audit.md",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Manual and gallery review"
+  },
+  {
+    "file": "vscode-patch-inspection.png",
+    "caption": "Read-only actual patch tag and required-check inspection",
+    "observed": "Actual immutable patch commit and both successful checks on PR5/6; public release metadata confirms not draft or prerelease.",
+    "requirement": "R4/R8",
+    "record": "../tests/published-patch-artifact.json",
+    "framing": "Direct isolated VS Code window focused on its terminal.",
+    "group": "Manual validation repeats"
+  },
+  {
+    "file": "powerpoint-native-command-slide.png",
+    "caption": "PowerPoint opens the actual editable command slide",
+    "observed": "Actual PowerPoint application view of the31-slide E.30 deck; command alignment, margins, intact paths and closing content are readable.",
+    "requirement": "R12",
+    "record": "../tests/deck-validation-v4.json",
+    "framing": "Direct PowerPoint target-window capture; contains only the owned E.30 deck.",
+    "group": "Presentation review"
+  },
+  {
+    "file": "powerpoint-closing-slide.png",
+    "caption": "PowerPoint shows the actual final closing slide",
+    "observed": "Actual PowerPoint application view of the31-slide E.30 deck; command alignment, margins, intact paths and closing content are readable.",
+    "requirement": "R12",
+    "record": "../tests/deck-validation-v4.json",
+    "framing": "Direct PowerPoint target-window capture; contains only the owned E.30 deck.",
+    "group": "Presentation review"
+  },
+  {
+    "file": "published-manual-cli.png",
+    "caption": "Published manual cli",
+    "observed": "Actual live Chrome review of the completed execution edition and series navigation; both modes and the return to the master index were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../tests/series-browser-review.json",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Published handover review"
+  },
+  {
+    "file": "published-manual-vscode.png",
+    "caption": "Published manual vscode",
+    "observed": "Actual live Chrome review of the completed execution edition and series navigation; both modes and the return to the master index were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../tests/series-browser-review.json",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Published handover review"
+  },
+  {
+    "file": "published-master-index.png",
+    "caption": "Published master index",
+    "observed": "Actual live Chrome review of the completed execution edition and series navigation; both modes and the return to the master index were exercised.",
+    "requirement": "R8/R9/R10",
+    "record": "../tests/series-browser-review.json",
+    "framing": "Direct application viewport; browser chrome excluded.",
+    "group": "Published handover review"
+  },
+  {
+    "file": "chapter-copy-before.png",
+    "caption": "Published chapter link before copying",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "chapter-copy-confirmed.png",
+    "caption": "Actual native Copied confirmation",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "chapter-copy-fallback.png",
+    "caption": "Manual-copy recovery displays the exact chapter URL",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "chapter-copy-fresh-cli.png",
+    "caption": "Copied CLI chapter opens in a fresh tab",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "chapter-copy-fresh-vscode.png",
+    "caption": "Manually copied VS Code chapter opens in a fresh tab",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "published-master-completed-entry.png",
+    "caption": "Completed E.30 entry in the current series index",
+    "observed": "Actual published manual UI during FR-18 checks. All19 chapters in both modes provide the exact URL;37 use Clipboard API confirmation and one uses the tested manual-copy fallback. Both fresh-tab routes preserve mode/anchor.",
+    "requirement": "R9/R10/R13",
+    "record": "../tests/chapter-copy-links.json",
+    "framing": "Direct application viewport or complete native copy dialog; no monitor capture.",
+    "group": "Chapter-link copy and recovery"
+  },
+  {
+    "file": "powerpoint-final-status.png",
+    "caption": "Final handover candidate status slide in PowerPoint",
+    "observed": "Actual final31-slide package opens in PowerPoint; slide30 has the concise PBI-130 outcome and retains the scope/credential limits. Final lifecycle is recorded in the closure and audited commit.",
+    "requirement": "R12",
+    "record": "../tests/deck-validation-v6.json",
+    "framing": "Direct PowerPoint target-window capture of the owned E.30 deck only.",
+    "group": "Final presentation review"
+  },
+  {
+    "file": "powerpoint-master-layout-test-slide6.png",
+    "caption": "Disposable PowerPoint layout test \u2014 slide 6",
+    "observed": "Actual PowerPoint shows the shared layout title in magenta on the disposable test copy. Delivered deck retains its original color and SHA256. This is presentation QA, not application acceptance.",
+    "requirement": "R12",
+    "record": "../tests/master-propagation.json",
+    "group": "Presentation layout verification"
+  },
+  {
+    "file": "powerpoint-master-layout-test-slide7.png",
+    "caption": "Disposable PowerPoint layout test \u2014 slide 7",
+    "observed": "Actual PowerPoint shows the shared layout title in magenta on the disposable test copy. Delivered deck retains its original color and SHA256. This is presentation QA, not application acceptance.",
+    "requirement": "R12",
+    "record": "../tests/master-propagation.json",
+    "group": "Presentation layout verification"
   }
 ]
