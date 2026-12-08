@@ -185,9 +185,9 @@ The original sprint PRs are linked in <a href="#handoff-and-recovery">Handoff an
 </section>
 <section id="prerequisites" class="level2">
 <h2>1. Prerequisites</h2>
-<p>Use Bash, Git, Python 3 and GitHub CLI. In VS Code mode use the
-training profile below with Git Graph and the GitHub Pull Requests
-extension. GitHub Actions starts Oracle for the receiving check.</p>
+<p>Use Bash, Git and GitHub CLI. In VS Code mode use the training
+profile below with Git Graph and the GitHub Pull Requests extension.
+GitHub Actions starts Oracle for the receiving check.</p>
 <p>Use the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">shared
 GitHub CLI sign-in and Git credential setup</a>. Use a GitHub account
 with write access to the prepared public receivers so you can push and
@@ -202,8 +202,7 @@ branch protection availability</a></p>
 <p>Check the tools in Bash. If GitHub CLI is already signed in, continue
 to the temporary exercise directory.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span></span></code></pre></div>
 <p>If you need to sign in, run this command and complete the browser
 prompts below.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span></span></code></pre></div>
@@ -459,32 +458,32 @@ training/e28/trim source trailer and the changed SQL file.</figcaption>
 </section>
 <section id="create-forward-receiving-pr" class="level3">
 <h3>Publish U2 and open your receiving PR</h3>
-<p>Save the selected tip before introducing the exercise regression. In
-<code>sql/format_message.sql</code>, the selected implementation trims
-both sides. Change it to trim only the right side so that a leading
-space survives. Amend the last local cherry-pick before publishing. The
-cherry-pick’s source trailer stays on the commit. This is the first
-published tip, <strong>U2</strong>.</p>
+<p>Apply this one-line patch to <code>sql/format_message.sql</code>. It
+changes <code>trim</code> to <code>rtrim</code> so a leading space
+survives and the first PR fails the whitespace check. The block saves
+the correct commit so you can restore the line at U3.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">path = Path(&quot;sql/format_message.sql&quot;)</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">source = path.read_text()</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">good = &quot;return &#39;Hello &#39;||trim(p_name);&quot;</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">bad = &quot;return &#39;Hello &#39;||rtrim(p_name);&quot;</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="st">if source.count(good) != 1:</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st">    raise SystemExit(&quot;Expected the selected formatter exactly once&quot;)</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">path.write_text(source.replace(good, bad, 1))</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="op">PYSQL</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> apply <span class="op">&lt;&lt;&#39;PATCH&#39;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">diff --git a/sql/format_message.sql b/sql/format_message.sql</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">--- a/sql/format_message.sql</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">+++ b/sql/format_message.sql</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">@@ -3,3 +3,3 @@</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">-return &#39;Hello &#39;||trim(p_name);</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="st">+return &#39;Hello &#39;||rtrim(p_name);</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="st"> end;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st"> /</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="op">PATCH</span></span></code></pre></div>
+<p>Review the change, then amend the last local cherry-pick to create
+<strong>U2</strong>. The commit keeps its source trailer.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
 <div class="cli">
 <p>Push U2 and create your PR. Both the head and the base belong to the
 exercise receiver.</p>
@@ -761,32 +760,32 @@ installer source trailer.</figcaption>
 </section>
 <section id="create-reverse-receiving-pr" class="level3">
 <h3>Publish U2 and open your receiving PR</h3>
-<p>Save the selected tip before introducing the exercise regression. In
-<code>sql/format_message.sql</code>, the selected implementation trims
-both sides. Change it to trim only the right side so that a leading
-space survives. Amend the last local cherry-pick before publishing. The
-cherry-pick’s source trailer stays on the commit. This is the first
-published tip, <strong>U2</strong>.</p>
+<p>Apply this one-line patch to <code>sql/format_message.sql</code>. It
+changes <code>trim</code> to <code>rtrim</code> so a leading space
+survives and the first PR fails the whitespace check. The block saves
+the correct commit so you can restore the line at U3.</p>
 <div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="st">path = Path(&quot;sql/format_message.sql&quot;)</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="st">source = path.read_text()</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="st">good = &quot;return &#39;Hello &#39;||trim(p_name);&quot;</span></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="st">bad = &quot;return &#39;Hello &#39;||rtrim(p_name);&quot;</span></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="st">if source.count(good) != 1:</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="st">    raise SystemExit(&quot;Expected the selected formatter exactly once&quot;)</span></span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="st">path.write_text(source.replace(good, bad, 1))</span></span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="op">PYSQL</span></span></code></pre></div>
-<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> apply <span class="op">&lt;&lt;&#39;PATCH&#39;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="st">diff --git a/sql/format_message.sql b/sql/format_message.sql</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="st">--- a/sql/format_message.sql</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="st">+++ b/sql/format_message.sql</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="st">@@ -3,3 +3,3 @@</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="st">-return &#39;Hello &#39;||trim(p_name);</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="st">+return &#39;Hello &#39;||rtrim(p_name);</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="st"> end;</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="st"> /</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="op">PATCH</span></span></code></pre></div>
+<p>Review the change, then amend the last local cherry-pick to create
+<strong>U2</strong>. The commit keeps its source trailer.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
 <div class="cli">
 <p>Push U2 and create your PR. Both the head and the base belong to the
 exercise receiver.</p>
