@@ -72,7 +72,7 @@ Enter the acquisition command in the integrated terminal and wait for receiving/
 
 :::
 
-The primary baseline is `6e57279d2f3f490e4f36bea559bea121b32ca14f`. Its original `main`, `develop`, `release` and `v1.0.0` refs match in the [baseline receipt](tests/hosted-baseline.json). The partner baseline is `6b8dd686c64cee412cb93c2b439a8ae1297172b4`. The screenshot records the real point at which it was captured; later development naturally adds commits. Use immutable tags and [current hosted receipts](tests/hosted-evidence.json) for exact identities.
+The `v1.0.0` tag marks the starting commit in each repository (`6e57279` in the primary repo and `6b8dd68` in the partner repo). Branch tips can move as new commits are added. See the [baseline receipt](tests/hosted-baseline.json) and [hosted evidence](tests/hosted-evidence.json) for the full commit IDs.
 
 **Checkpoint:** identify the common baseline and distinguish a commit from a moving branch name. Do not move or recreate the published baseline tag.
 
