@@ -516,13 +516,19 @@ remains S2. The check command returns a failure status on purpose. If
 GitHub has just queued the run, wait for the check to appear and run
 that block again.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
-<p><strong>Expected at U2.</strong> When the run finishes, look for a
-failed <code>receiving-fixture</code> row like this. The duration and
-URL vary.</p>
-<pre class="text"><code>receiving-fixture    fail    1m17s    &lt;check run URL&gt;</code></pre>
-<p>The command exits with status <code>1</code>. Open the check run URL
-to find <code>ORA-20210: whitespace regression</code> in the Oracle log.
-Then run the next block to confirm the PR is blocked.</p>
+<p><strong>Expected at U2.</strong> When the run finishes, look for one
+failing check and an <code>X</code> beside
+<code>receiving-fixture</code>. The duration and URL vary.</p>
+<pre class="text"><code>Some checks were not successful
+0 cancelled, 1 failing, 0 successful, 0 skipped, and 0 pending checks
+
+   NAME                                                       DESCRIPTION  ELAPSED  URL
+X  Receiving fixture checks/receiving-fixture (pull_request)               1m17s    &lt;check run URL&gt;</code></pre>
+<p>When output is redirected, the <code>receiving-fixture</code> row
+shows <code>fail</code>. The command exits with status <code>1</code>.
+Open the check run URL to find
+<code>ORA-20210: whitespace regression</code> in the Oracle log. Then
+run the next block to confirm the PR is blocked.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> statusCheckRollup <span class="at">--jq</span> <span class="st">&#39;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="st">  [.statusCheckRollup[] | select(.name == &quot;receiving-fixture&quot; and .conclusion == &quot;FAILURE&quot;)] | length</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span><span class="va">)</span><span class="st">&quot;</span> = 1 <span class="kw">&amp;&amp;</span></span>
@@ -806,13 +812,19 @@ remains S2. The check command returns a failure status on purpose. If
 GitHub has just queued the run, wait for the check to appear and run
 that block again.</p>
 <div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
-<p><strong>Expected at U2.</strong> When the run finishes, look for a
-failed <code>receiving-fixture</code> row like this. The duration and
-URL vary.</p>
-<pre class="text"><code>receiving-fixture    fail    1m17s    &lt;check run URL&gt;</code></pre>
-<p>The command exits with status <code>1</code>. Open the check run URL
-to find <code>ORA-20210: whitespace regression</code> in the Oracle log.
-Then run the next block to confirm the PR is blocked.</p>
+<p><strong>Expected at U2.</strong> When the run finishes, look for one
+failing check and an <code>X</code> beside
+<code>receiving-fixture</code>. The duration and URL vary.</p>
+<pre class="text"><code>Some checks were not successful
+0 cancelled, 1 failing, 0 successful, 0 skipped, and 0 pending checks
+
+   NAME                                                       DESCRIPTION  ELAPSED  URL
+X  Receiving fixture checks/receiving-fixture (pull_request)               1m17s    &lt;check run URL&gt;</code></pre>
+<p>When output is redirected, the <code>receiving-fixture</code> row
+shows <code>fail</code>. The command exits with status <code>1</code>.
+Open the check run URL to find
+<code>ORA-20210: whitespace regression</code> in the Oracle log. Then
+run the next block to confirm the PR is blocked.</p>
 <div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> statusCheckRollup <span class="at">--jq</span> <span class="st">&#39;</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="st">  [.statusCheckRollup[] | select(.name == &quot;receiving-fixture&quot; and .conclusion == &quot;FAILURE&quot;)] | length</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span><span class="va">)</span><span class="st">&quot;</span> = 1 <span class="kw">&amp;&amp;</span></span>
