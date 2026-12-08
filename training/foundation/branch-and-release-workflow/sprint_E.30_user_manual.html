@@ -174,6 +174,7 @@ href="/APEX_CICD/training/foundation/">Foundation training index</a>.</p>
 <section id="understand-the-git-and-github-features-in-this-lesson"
 class="level2">
 <h2>Understand the Git and GitHub features in this lesson</h2>
+<div id="model" class="chapter-anchor-alias" aria-hidden="true"></div>
 <p>A branch names a Git commit. A feature branch gives a selected change
 its own history while <code>develop</code> collects tested changes.
 <code>release</code> holds the candidate being qualified for delivery.
@@ -281,6 +282,7 @@ different working directories.</p>
 <section id="acquire-the-actual-repositories-and-inspect-the-baseline"
 class="level2">
 <h2>Acquire the actual repositories and inspect the baseline</h2>
+<div id="baseline" class="chapter-anchor-alias" aria-hidden="true"></div>
 <section id="explain-acquisition-before-running-it" class="level3">
 <h3>Explain acquisition before running it</h3>
 <p><code>git clone</code> copies the real hosted repository and history
@@ -382,6 +384,7 @@ pieces of evidence. A successful command exit alone is insufficient.</p>
 <section id="follow-both-linked-transfers-and-their-selected-order"
 class="level2">
 <h2>Follow both linked transfers and their selected order</h2>
+<div id="partner" class="chapter-anchor-alias" aria-hidden="true"></div>
 <section id="explain-fetching-and-attribution" class="level3">
 <h3>Explain fetching and attribution</h3>
 <p>Adding the partner remote gives this inspection clone a second source
@@ -448,6 +451,7 @@ source-repository success cannot stand in for the receiving check.</p>
 <section id="promote-a-patch-through-release-to-tagged-main"
 class="level2">
 <h2>Promote a patch through release to tagged main</h2>
+<div id="patch" class="chapter-anchor-alias" aria-hidden="true"></div>
 <p>The primary path uses separately checked PRs: feature
 <strong>1</strong>, <code>develop</code> to <code>release</code>
 <strong>2</strong>, original <code>release</code> to <code>main</code>
@@ -508,6 +512,7 @@ enabled.</p>
 <section id="observe-the-actual-application-and-saved-greeting"
 class="level2">
 <h2>Observe the actual application and saved greeting</h2>
+<div id="deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 <p>The prepared E.30 application is <a
 href="http://127.0.0.1:8080/ords/f?p=830001:1">830001, E30-PATCH</a>. It
 is reachable only on the prepared local host. Sign in with the retained
@@ -611,6 +616,7 @@ released patch before new native development.</figcaption>
 </section>
 <section id="validate-the-native-minor-candidate" class="level2">
 <h2>Validate the native minor candidate</h2>
+<div id="minor" class="chapter-anchor-alias" aria-hidden="true"></div>
 <p>The next actual branch <strong>feature-native-name-limit</strong>
 starts after PR8. SQLcl exports <code>GREETING_LIMIT</code> and the
 dependent <code>FORMAT_MESSAGE</code>, stages against current
@@ -765,6 +771,7 @@ nor waives a native check.</p>
 </section>
 <section id="cleanup-and-the-retained-handover" class="level2">
 <h2>Cleanup and the retained handover</h2>
+<div id="cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
 <p>Close browser report tabs without another form submission. In VS
 Code, close the integrated terminal with its trash control, then open
 the Command Palette and choose <strong>Workspaces: Close
@@ -2308,18 +2315,21 @@ document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
 document.documentElement.dataset.mode = initialMode;
+function headingForFragment(selector) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target?.classList.contains('chapter-anchor-alias')) return target.previousElementSibling;
+  return target?.matches(selector) ? target : target?.querySelector(selector);
+}
 // The toolbar is inserted after native fragment positioning. Re-align the
 // named shared heading after embedded images finish loading.
 if (location.hash) window.addEventListener('load', () => {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const heading = target?.matches('h2,h3') ? target : target?.querySelector('h2,h3');
+  const heading = headingForFragment('h2,h3');
   heading?.scrollIntoView({behavior: 'instant', block: 'start'});
 }, {once: true});
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const sharedHeading = anchor?.matches('h2') ? anchor : anchor?.querySelector('h2');
+  const sharedHeading = headingForFragment('h2');
   const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
   document.documentElement.dataset.mode = select.value;
   pageUrl.hash = location.hash;

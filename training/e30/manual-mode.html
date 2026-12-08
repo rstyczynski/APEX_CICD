@@ -19,18 +19,21 @@ document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
 document.documentElement.dataset.mode = initialMode;
+function headingForFragment(selector) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target?.classList.contains('chapter-anchor-alias')) return target.previousElementSibling;
+  return target?.matches(selector) ? target : target?.querySelector(selector);
+}
 // The toolbar is inserted after native fragment positioning. Re-align the
 // named shared heading after embedded images finish loading.
 if (location.hash) window.addEventListener('load', () => {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const heading = target?.matches('h2,h3') ? target : target?.querySelector('h2,h3');
+  const heading = headingForFragment('h2,h3');
   heading?.scrollIntoView({behavior: 'instant', block: 'start'});
 }, {once: true});
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const sharedHeading = anchor?.matches('h2') ? anchor : anchor?.querySelector('h2');
+  const sharedHeading = headingForFragment('h2');
   const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
   document.documentElement.dataset.mode = select.value;
   pageUrl.hash = location.hash;

@@ -4,6 +4,8 @@ Execution edition for Sprint E.30. The final acceptance state is recorded in the
 
 ## Understand the Git and GitHub features in this lesson
 
+<div id="model" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 A branch names a Git commit. A feature branch gives a selected change its own history while `develop` collects tested changes. `release` holds the candidate being qualified for delivery. `main` records the delivered history. Here both `develop` and `release` originally point at the same `v1.0.0` baseline as `main`. The complete branch relationships appear in the [branching overview](branching-model.png).
 
 A pull request asks the receiving maintainer to compare and integrate two branches. GitHub Actions runs visible checks on its proposed merge. A failed required check disables normal merging. Correcting the source branch updates that same PR and schedules fresh checks. This lesson first exposes a missing whitespace correction, observes a real Oracle failure and refused merge, then corrects and revalidates the original feature PR. See the [PR workflow](pr-workflow.png).
@@ -45,6 +47,8 @@ Open a Bash terminal in a new empty training directory. Keep this as **Terminal 
 :::
 
 ## Acquire the actual repositories and inspect the baseline
+
+<div id="baseline" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 ### Explain acquisition before running it
 
@@ -103,6 +107,8 @@ The maintainer then checks the integrated `develop` revision, rather than relyin
 
 ## Follow both linked transfers and their selected order
 
+<div id="partner" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 ### Explain fetching and attribution
 
 Adding the partner remote gives this inspection clone a second source of named refs. Fetching with `--no-tags` avoids mixing the partner's tag namespace into the primary namespace. It changes no current working files. The fixed source/base range below selects the actual receiving commits, independent of how far `develop` has advanced.
@@ -134,6 +140,8 @@ The initial companion seed accidentally used the 1.x fixture API. Its early line
 
 ## Promote a patch through release to tagged main
 
+<div id="patch" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 The primary path uses separately checked PRs: feature **1**, `develop` to `release` **2**, original `release` to `main` **4**, native release preparation **5**, and checked native `release` to `main` **6**. The native preparation exports the selected trim function, stages it, verifies it and freezes package `1.2.1`. Both required Actions jobs pass before the resulting main commit receives tag `v1.0.1`.
 
 ![Native release preparation exposes its separate required checks.](screenshots/native-release-preparation-pr.png)
@@ -163,6 +171,8 @@ Run the tag and checks inspection commands in the integrated terminal. The captu
 Native CI restages a frozen candidate through SQLcl PROJECT before its stage-diff verification. It requires the source and tool metadata to remain unchanged by qualification. The original frozen distribution supplies the artifact; regenerated CI qualification files are discarded. Native staging uses an unprotected temporary branch name because SQLcl correctly refuses staging on its protected `main` name. GitHub branch protection and SQLcl metadata protections remain enabled.
 
 ## Observe the actual application and saved greeting
+
+<div id="deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The prepared E.30 application is [830001, E30-PATCH](http://127.0.0.1:8080/ords/f?p=830001:1). It is reachable only on the prepared local host. Sign in with the retained laboratory account through ordinary APEX authentication. Do not capture the password or session-bearing browser address bar. This guide's application images retain only the application viewport.
 
@@ -211,6 +221,8 @@ Run the ancestry and history commands in the integrated terminal. Inspect the re
 :::
 
 ## Validate the native minor candidate
+
+<div id="minor" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The next actual branch **feature-native-name-limit** starts after PR8. SQLcl exports `GREETING_LIMIT` and the dependent `FORMAT_MESSAGE`, stages against current `develop`, verifies the source/distribution and freezes native package **1.3.0**. Its [feature PR9](https://github.com/rstyczynski/APEX_CICD_E.30/pull/9) passes separate fixture and native checks. A fresh integrated `develop` run precedes the checked release and main promotion chain in the [hosted receipt](tests/hosted-evidence.json).
 
@@ -270,6 +282,8 @@ The local fixture retry initially reused nested container copies, so its expecte
 The `help project` convenience call opened SQLcl's help pager and reached its bounded timeout. Oracle's [PROJECT command reference](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) and successful native invocations supplied the supported syntax. That help timeout neither proves a deployment failure nor waives a native check.
 
 ## Cleanup and the retained handover
+
+<div id="cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 Close browser report tabs without another form submission. In VS Code, close the integrated terminal with its trash control, then open the Command Palette and choose **Workspaces: Close Workspace** (the observed label in this VS Code build). Close its Welcome tab if it opens. Preserve the owned Oracle/APEX targets and their test records for inspection. Do not drop shared schemas, remove the retained credential record, delete the existing private transient input or clean another sprint's artifacts. The clone is disposable only after you confirm it has no unpushed work; deleting it is unnecessary for this lesson.
 
