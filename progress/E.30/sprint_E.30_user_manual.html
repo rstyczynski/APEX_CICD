@@ -309,16 +309,12 @@ alt="The tagged baseline and original feature/develop/release/main chain." />
 feature/develop/release/main chain.</figcaption>
 </figure>
 </div>
-<p>The primary baseline is
-<code>6e57279d2f3f490e4f36bea559bea121b32ca14f</code>. Its original
-<code>main</code>, <code>develop</code>, <code>release</code> and
-<code>v1.0.0</code> refs match in the <a
-href="tests/hosted-baseline.json">baseline receipt</a>. The partner
-baseline is <code>6b8dd686c64cee412cb93c2b439a8ae1297172b4</code>. The
-screenshot records the real point at which it was captured; later
-development naturally adds commits. Use immutable tags and <a
-href="tests/hosted-evidence.json">current hosted receipts</a> for exact
-identities.</p>
+<p>The <code>v1.0.0</code> tag marks the starting commit in each
+repository (<code>6e57279</code> in the primary repo and
+<code>6b8dd68</code> in the partner repo). Branch tips can move as new
+commits are added. See the <a href="tests/hosted-baseline.json">baseline
+receipt</a> and <a href="tests/hosted-evidence.json">hosted evidence</a>
+for the full commit IDs.</p>
 <p><strong>Checkpoint:</strong> identify the common baseline and
 distinguish a commit from a moving branch name. Do not move or recreate
 the published baseline tag.</p>
