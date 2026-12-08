@@ -108,7 +108,11 @@ p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5e
 <li><a href="#foundation-partner-transfers" id="toc-foundation-partner-transfers">E.27 / E.27.1 · Selective SQL
 transfers</a>
 <ul>
-<li><a href="#start-with-the-problem" id="toc-start-with-the-problem">Start with the problem</a></li>
+<li><a href="#start-with-the-problem" id="toc-start-with-the-problem">Start with the problem</a>
+<ul>
+<li><a href="#the-greeting-example" id="toc-the-greeting-example">The
+greeting example</a></li>
+</ul></li>
 <li><a href="#the-few-git-terms-you-need" id="toc-the-few-git-terms-you-need">The few Git terms you need</a></li>
 <li><a href="#prepare-a-training-area" id="toc-prepare-a-training-area">1. Prepare a training area</a>
 <ul>
@@ -187,12 +191,30 @@ limits</a></li>
 <p>The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27/sprint_E.27_closure.md">E.27 closure</a> records
 acceptance of the original CLI exercise. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27.1/sprint_E.27.1_handover.md">E.27.1 handover</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27.1/screenshots/index.md">capture gallery</a> preserve the
 earlier graphical rehearsal.</p>
-<p>Use the mode selector to read the same step in CLI or VS Code. Each
-direction is a standalone exercise. Clone the receiver at the start of
-its section, fetch the sender from GitHub as <code>partner</code>, then
-clean up the receiving clone before starting the other direction.</p>
+<p>Use the mode selector to follow the exercises in CLI or VS Code. Each
+direction is a standalone exercise.</p>
 <section id="start-with-the-problem" class="level2">
 <h2>Start with the problem</h2>
+<p>Two teams maintain Foundation independently. The <strong>1.x
+team</strong> owns the <code>APEX_CICD_E.27_Foundation_1x</code> GitHub
+repository. The <strong>2.x team</strong> owns the
+<code>APEX_CICD_E.27_Foundation_2x</code> GitHub repository. Each team
+has its own <code>main</code> branch, commit history, and release
+schedule.</p>
+<p>A fix made by one team can benefit the other, and some improvements
+need several commits to work. The teams need a way to share those
+specific changes while keeping unrelated work and releases in their own
+repositories.</p>
+<p>This tutorial teaches selective transfers with Git. For each
+direction, clone the receiving repository, add the sending GitHub
+repository as a remote named <code>partner</code>, and fetch its commits
+for inspection. Then cherry-pick the selected commits onto the
+receiver&#39;s local <code>main</code>, applying prerequisites first when a
+change spans multiple commits. You’ll transfer one whitespace fix from
+1.x to 2.x, then three commits for a name-length limit from 2.x to 1.x.
+The separate diagnostics change stays in 2.x.</p>
+<section id="the-greeting-example" class="level3">
+<h3>The greeting example</h3>
 <p>A user enters <code>World</code> with a space on each side. The old
 formatter adds <code>Hello</code> and a separator space, then appends
 the name exactly as entered. Each <code>␠</code> below represents one
@@ -202,19 +224,20 @@ space.</p>
 <li>Old greeting: <code>Hello␠␠World␠</code></li>
 <li>Fixed greeting: <code>Hello␠World</code></li>
 </ul>
-<p>The 1.x fix calls <code>trim(p_name)</code> before appending the
-name. A clean input of <code>World</code> gives the same greeting in
-both versions. Your task is to transfer just this fix to 2.x.</p>
-<p>Next we work in the other direction. The 2.x team adds a length
-limit, makes the formatter use that limit, and installs the pieces in
-the right order. Those three changes belong together. Its separate
-diagnostics change serves another purpose and stays on 2.x.</p>
+<p>The 1.x team fixes the greeting by calling <code>trim(p_name)</code>
+before appending the name. Clean input such as <code>World</code>
+produces the same greeting before and after the fix.</p>
+<p>In the reverse exercise, the 2.x team&#39;s first commit defines the
+length limit, the second makes the formatter enforce it, and the third
+updates the installer so the limit is available before the formatter is
+installed.</p>
 <p>You will practice in local training copies. The commands below do not
 push your work to GitHub. E.27 demonstrates direct transfers on main. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/PLAN.md#sprint-e28---review-partner-sql-transfers-through-receiving-pull-requests">E.28</a>
 adds receiving pull requests. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app">E.29</a>
 adds the running APEX page and migration. <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases">E.30</a>
 adds feature, develop and release branches. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27/sprint_E.27_design.md">approved design</a> owns E.27&#39;s
 SQL-only scope.</p>
+</section>
 </section>
 <section id="the-few-git-terms-you-need" class="level2">
 <h2>The few Git terms you need</h2>
