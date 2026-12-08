@@ -1,8 +1,8 @@
 # Transfer and run the Hello/World partner update
 
-**Execution draft: browser and graphical walkthrough evidence remains pending.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
+**Execution draft: authenticated application acceptance remains pending.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
 
-Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery currently records capture gaps. No mock application image or earlier sprint screenshot qualifies an E.29 action. VS Code instructions below describe the intended graphical route; this session has not executed them while window access is unavailable.
+Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery now contains actual login and password-change recovery captures; authenticated Home and greeting captures remain missing. No mock application image or earlier sprint screenshot qualifies an E.29 action. The receiving graphical replay is now [executed and independently verified](tests/vscode-graphical-replay.md). Native Chrome now works, but both existing authorized app logins require a user-operated password change.
 
 The already-qualified829003 migration must remain preserved. Chapters1–8 document its complete original procedure; do not rerun their write-bearing commands on that completed target. The separate real baseline829004 is prepared for the missing browser case.
 
@@ -54,7 +54,11 @@ The native invocations below assume you remain at `E29_PROGRESS`; `E29_WORK/1x` 
 
 ### Open isolated training windows
 
-Use **Git: Clone** for each URL above and a new exercise folder. Open the receiving clone in a new VS Code window. Install/use Git Graph and the GitHub Pull Requests extension where required. Keep only the synthetic training repository visible, close unrelated editors and inspect the window before capture. The `code` command is the documented file/folder viewer. This graphical route still needs actual execution and captures in E.29.
+Use **Git: Clone**, enter the receiving URL, choose a new exercise folder and select **Open in New Window**. Keep the synthetic training repository visible and navigate directly to its folder when a native destination picker opens. The verified receiving replay uses VS Code's built-in **Source Control → Graph**; no extension installation or new sign-in is required. The `code` command is the documented file/folder viewer. The [native execution record](tests/vscode-graphical-replay.md) separates graphical operations from independent read-only Git verification.
+
+![Actual Git Clone URL input; the separate training clone preserves main.](screenshots/vscode-clone-url.png)
+
+![Actual clone completion offers Open in New Window.](screenshots/vscode-clone-completed.png)
 
 :::
 
@@ -83,9 +87,25 @@ git -C "$E29_WORK/1x" log -1 --format=full
 
 ::: {.vscode}
 
-### Select the same source in Git Graph
+### Select and attribute the same source in Source Control Graph
 
-Add the 2.x repository as remote **partner** and fetch its main. Locate the historical receiving main `263e004`, create/check out a new **rehearse-page** branch, then select partner commit **87fca0f**. Choose **Cherry Pick**, enable **Record Origin**, leave **No Commit** unchecked and confirm. Inspect both changed source files, including the unchanged persistence process around the changed button. Do not publish a second copy of the already merged sprint PR.
+Run **Git: Add Remote**, enter the partner URL and name it **partner**, then run **Git: Fetch From All Remotes**. In Source Control Graph locate historical receiving main `263e004`; use its context menu **Copy Commit Hash** to verify the identity, then **Create Branch** named **rehearse-page-gui**. Filter Graph to partner/main, locate source `87fca0f`, verify its full hash and choose **Cherry Pick**.
+
+The observed native cherry-pick did not add an origin trailer. Run **Git: Commit Staged (Amend)**. In the native COMMIT_EDITMSG editor enter the complete message below, then choose its visible **Commit** control. This amends only the new local rehearsal pick. It is the tested attribution step, rather than an unobserved Record Origin option.
+
+```text
+feat: show the partner Home update and Save partner greeting control
+
+(cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)
+```
+
+![Actual native amendment records the complete source trailer before Commit.](screenshots/13-vscode-source-trailer.png)
+
+Filter Graph explicitly to **rehearse-page-gui**; Auto can include incoming origin/main history as well. Expand the new pick and inspect both changed files. Open the readable page comparison against its parent; collapse unchanged regions to see both title and submit-label changes together. Expand the persistence process when reviewing its unchanged behavior. The [independent receipt](tests/vscode-replay-verified.json) verifies the resulting `b2cad6b` source tree equals accepted receiving pick `268088c`, its parent is `263e004`, its full source trailer is present, main is preserved and the working tree is clean. The local branch is retained without publication.
+
+![Actual native Graph shows the rehearsal pick, its two files and receiving baseline lineage.](screenshots/vscode-attributed-replay-lineage.png)
+
+![Actual read-only comparison shows the two Home changes at readable zoom.](screenshots/vscode-replay-page-diff.png)
 
 :::
 
@@ -112,7 +132,13 @@ gh run view 47939948631 --repo rstyczynski/APEX_CICD_E.29 --log
 
 ### Inspect review and enforcement in GitHub
 
-Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) from the GitHub Pull Requests view. Inspect **Commits**, **Files changed**, the developer scenarios and refreshed maintainer review. In **Checks**, inspect the native log's tested candidate and client/build. Return to the merge area and compare the retained failed and recovered states. Current green checks cannot reconstruct the missing graphical capture of the earlier refusal.
+Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) directly in Chrome, as in the actual native browser review. Inspect **Commits**, **Files changed**, the developer scenarios and refreshed maintainer review. In **Checks**, inspect the native log's tested candidate and client/build. Return to the merge area and compare the retained failed and recovered states. Current green checks cannot reconstruct the missing graphical capture of the earlier refusal. The [native browser review](tests/github-native-review.md) records inspection of the actual merged PR, source trailer, diff and historical failed/passing jobs.
+
+![Actual merged receiving PR preserves the source and receiving pick identities.](screenshots/receiving-pr-overview.png)
+
+![Actual failed native run shows the missing active connection.](screenshots/receiving-native-connection-error.png)
+
+![Actual corrected receiving-native job succeeds with zero native verification errors.](screenshots/receiving-native-success.png)
 
 :::
 
@@ -142,7 +168,11 @@ Read SOURCE_SHA and verify SHA256SUMS in each artifact folder. Native packaging 
 
 ### Inspect the exact tag and artifact
 
-In Git Graph inspect/check out tag **v1.2.0** in 1.x and **v1.1.3** in 2.x. Follow the repository's **Releases** link, download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder, and compare the source SHA with the tag's commit. Use VS Code's Explorer to inspect the recorded artifact receipt. Native SQLcl operations below still require SQLcl; VS Code does not replace that tool. Its integrated terminal is an explicit CLI boundary, and any claimed graphical-only replay must disclose it.
+Use the status-bar **Checkout Branch/Tag** picker to select **v1.2.0** in 1.x; the actual receiving tag resolves to `d3fd318`. Select **v1.1.3** in the partner clone for the original baseline. The separate Git: Checkout to (Detached) branch picker did not expose tags in this session. Follow the repository's **Releases** link, download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder, and compare the source SHA with the tag's commit. Use VS Code's Explorer to inspect the recorded artifact receipt. Native SQLcl operations below still require SQLcl; VS Code does not replace that tool. Its integrated terminal is an explicit CLI boundary, and any claimed graphical-only replay must disclose it.
+
+![Actual receiving release tag resolves to d3fd318.](screenshots/vscode-release-tag.png)
+
+![Actual tagged PROJECT metadata pins SQLcl25.4.1.0 and native release1.2.0.](screenshots/vscode-release-metadata.png)
 
 :::
 
@@ -463,7 +493,7 @@ python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/qualified-
 
 ### Inspect the real schema and contract change
 
-Inspect partner tag **v2.0.1** in Git Graph and open its native table, trigger, package and custom-backfill files in Explorer. Compare the new JSON representation and typed API to the earlier 1.1.3 source. Download/verify the selected artifact, then execute the same explicit native SQLcl operations in the isolated integrated terminal. Read the actual legacy traffic and equality observation. The graphical view still requires execution and application-window captures.
+Inspect partner tag **v2.0.1** in Source Control Graph and open its native table, trigger, package and custom-backfill files in Explorer. Compare the new JSON representation and typed API to the earlier 1.1.3 source. Download/verify the selected artifact, then execute the same explicit native SQLcl operations in the isolated integrated terminal. Read the actual legacy traffic and equality observation. The graphical view still requires execution and application-window captures.
 
 :::
 
@@ -848,7 +878,7 @@ Continue to the [E.30 preparation lesson](https://rstyczynski.github.io/APEX_CIC
 
 ## 9. Resume the prepared before and after browser case
 
-This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the missing original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. This is native/SQL preparation; no screenshot or authenticated browser action has occurred. The current [access audit](sprint_E.29_remaining_requirements.md) owns the remaining blocker.
+This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the missing original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. This is native/SQL preparation; native Chrome now supplies actual login and password-change recovery captures, while authenticated Home remains unobserved. The current [access audit](sprint_E.29_remaining_requirements.md) owns the remaining blocker.
 
 The prepared operator input outside checkout now includes **visual_target**, bound to E29_VISUAL. Keep E29_TRANSIENT_INPUT operator-provided and private. The nonsecret `progress/E.29/tests/visual-mapping.properties` maps source829001 to target829004 in E1_DEV_C. Use that role/mapping together; the qualified target's existing `target` role is a different connection. Do not create another account, reset a schema or rerun the qualifying migration merely to continue the UI case. The new baseline and receiving cache checkouts are disposable; their immutable source/tag/archive receipts are authoritative.
 
@@ -923,13 +953,21 @@ Expect a complete inventory/byte-match PASS for main tag d3fd318357f26f078c11818
 
 ### Inspect the receiving tag in the isolated training window
 
-Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** in Git Graph. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. This graphical route remains unexecuted while window access is unavailable.
+Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** through the status-bar Checkout Branch/Tag picker. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. The receiving graphical selection/tag route is verified in the native execution record; the authenticated application steps below remain pending.
 
 :::
 
 ### Shared checkpoint: capture the real original page first
 
-Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. Browser-host failures still prevent this step; keep the baseline unchanged until access works and the capture exists.
+Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. Native Chrome reaches the real login, but existing LAB_USER and DEV_C both reach a mandatory password-change gate. Keep the baseline unchanged until the user completes that security step and the actual before-state capture exists.
+
+### Actual login and recovery checkpoint
+
+The [actual authentication record](tests/native-browser-authentication.md) records the sixteenth-continuation native Chrome sign-in attempts. The existing LAB_USER and authorized Builder DEV_C both reach the required password-change gate. These captures record the actual starting and recovery states; they do not show authenticated Home or a greeting submission. A password change requires the user's direct operation. Keep new credentials out of chat and captures, and resume the original-page capture only after that step succeeds. No account flag, authentication scheme or credential is changed by the agent.
+
+![Actual app829004 login before credential entry. Evidence: native-browser-authentication.md; R29-2/R29-5 starting state only.](screenshots/00-login-start.png)
+
+![Actual LAB_USER sign-in reaches mandatory password change. Empty fields and exact warning are preserved; no new credential is entered. Evidence: native-browser-authentication.md.](screenshots/01-password-change-required.png)
 
 ### Explain the conditional native page update
 

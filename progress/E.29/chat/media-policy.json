@@ -164,6 +164,271 @@
       "sha256": "7a4bcf821d2ccc697d0622df15085e2f55e40ba637c8364982b4dafc9b4ea785",
       "pixelIdentity": "(1280, 720)6c71f58454f356991ee9bb8ce5e688c9a141c1588442572ff4ef612fbb084317",
       "reason": "Visually reviewed E.29 v3 slide render; editable metadata illustration, no application or private-window capture"
+    },
+    {
+      "sha256": "e78eea7842d150523450a346e931dc2ed6d09ec28a6b940b800e3250ce244566",
+      "pixelIdentity": "(2562, 1600)c125b5490fd645d4fe343acb551cd14b4925229e055fed7227c013fbbb0dbf77",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "67bded9eee40847b0e51e629a916b901791b0c2c43dbc3a54c96c5eba87d4c94",
+      "pixelIdentity": "(2880, 1450)3bbede2872a6b33d00c3e6d6b559e46826180cc04f6a9e7b6ba6562e40d99c4a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "c54221ace18e26b5aa078ffb8018f248c96456b40b8afb936dafc2f4f044cc08",
+      "pixelIdentity": "(2562, 1600)86829a9702940b79f30d0881ba152fa7019e4209a0e4351793bdfa66acab45d7",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "49b19f8521687645334537a0797871c45e2f0734140bea8f96adaed41108e7c8",
+      "pixelIdentity": "(2562, 1600)6a755ccbe65ec84f66dd3234b97fcdc250af8ed003e9cf50ccd4ef9ece6069ea",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "1385654b39770d4414f44201806477bf2f48ddc21f082ec53e55af31db5b9f65",
+      "pixelIdentity": "(1700, 225)1ecf34e949083290f5a63beb83ee953e95c28d8a378c401785642d7d8dae49fe",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "db57d45f2b10a5e47bf1f3fc2331aa1c9a24a339afb4a6c699ce7df00462148b",
+      "pixelIdentity": "(2562, 1600)583f048095187748e653d1a983ce4c58894ffe151e8e75250546858c56c8bb9b",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "3308283c17df0090d81b22805f9a3579d893a84775966b52b480c10ce5d094a9",
+      "pixelIdentity": "(1880, 1170)adac3c0cc5099afde3e73088d799be47ee4ea7dcef040d9e139da60ed3144f1b",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "47c8a2cb99ba9848299d6baa80fea32b49dc28e220bd9efa7050a284e1ef38c5",
+      "pixelIdentity": "(2562, 1600)0f4296c83d9725faa7de28454c3a03faf3bca923d848ca360ff7290e497fd748",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "da8880da3fce2eb46fc9da88455bb02907a843a8d33d44ac5b4b10d45aee682e",
+      "pixelIdentity": "(520, 460)810c94a12d45fdcf1a967adc8a34e993e68f5c75e92ba601cb00953ccaf36a3f",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "2c7e76af07234a58bc481eb472ed907686619c2147349d791aedfc872b379820",
+      "pixelIdentity": "(1830, 990)e56f43db1011f4e8941e43f2fecb596b45b78fe670ff0824b6788a00e5fb1037",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "17aff3b715ab33a31777653d0d5c3edb295d954b5eb7f408a481b0a9c5567a8b",
+      "pixelIdentity": "(2562, 1600)2bfd94ea379d70d44f076d18eda4fdccbaf2c12a3e7edae9c73200142451e1e5",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "b09f6bd863738ded5d1753cb0bb838f5676508d765f8c8af51ed0c1ce1446414",
+      "pixelIdentity": "(2562, 1600)89f741a5a41ae48211f374bba89fdc946186e72a00c564df7305f2a6ba6481cb",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "b0b8606bce531be4d4d40caf0520d6913eb0e2fc0b20bb35740491e9bf26b24e",
+      "pixelIdentity": "(1840, 1260)cb32165f9d1ac6bed26df8d6345a73991fe8792fb5fcdef9349d47629c6ceba1",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "b90adb1b30512ad525083313aff4b328bf46dd762b0667b528f0cbe6732e3cc3",
+      "pixelIdentity": "(2360, 1100)59fc6f83f407ce4984e71c61b2e4766695fee69ebc34af0a08902b9f8f7f786c",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "e8b7db2986064c3837d30d583f3a96f99fb263ef8c54b1330de501566fd0ed73",
+      "pixelIdentity": "(1500, 320)7252ec67ef24984c6daa4751bf5a8d1b502a3404b43d0db8d98baeed018fafe2",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "3dc37e184b0ee606ff2db338ec5826c4ce85e6725e6405b41fd80a092052de84",
+      "pixelIdentity": "(1040, 940)030050289c53b97cb8024cd194cd8d87e4b62c9a1eb1dd03ce8ab79b57094c29",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "7e17823cfd6fafa640178ea884cc399e53257c4b6d9f23aba41b707bea9d83e4",
+      "pixelIdentity": "(2562, 1600)1f244f13885975d05fc8a5543d100de89e0c21146bc3f86dda95becbda314449",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "9b75e42cb2b1f575b7894e133792a1e180d37798cbbd666f5076d645cca9690a",
+      "pixelIdentity": "(1700, 360)6f95deb7b03f7a37c44d72029340ce0613ee5f3c15c798e1598967e3f19bf5af",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "44334b46bf21d5c6324cfa32f36a162d04cd138fa62d5e5e656f3dcb10fc4c39",
+      "pixelIdentity": "(2562, 1600)da688ecda1c4ca84e423c0e6938473a1ecbe1dd89f8d63e90d85d911a83974cb",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "5b151c4eca0330bd77aa655081e02d952c4de1fa89bdc84e7f4b777ed2178ff6",
+      "pixelIdentity": "(1830, 1310)ff2bcc997fb40ef1c28d7fdb696e315cce7dd271dcbc984147e5f0212a13d2e1",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "63088e127bf1924baa8a302fa3f9977326e148983ec8b14676d720cab9258946",
+      "pixelIdentity": "(1962, 660)97e3b96bc33d6e08c877f660079d40afb14338409d3cd4b6e44a0e15eea9fa35",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "155033876eef88009782ead238719908378db98d357f1e8e25135e76177734a2",
+      "pixelIdentity": "(1800, 450)e93bde06c62a937567ff2e0f91e5945cc363ec45cf3765371def42aae7723087",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "0848c1ee8a142568490431f87ed0e0e98da822d351f4c58231feba5da7d3cdc2",
+      "pixelIdentity": "(1540, 450)e3cde60bda5de2904043b9bd9db9187b98ab7a6716b5779791775b100d67d71a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "aecca78ef7b7e0abe041479a039770a4745cc3f726385bd4aa9fa5ee4fd2ea8a",
+      "pixelIdentity": "(1830, 1058)ed6b40485d378eeb8a7727528eed51bb4227cabc01a926ee7f62f4946da86a4d",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "2ba9b4a054e607dbc51189ac354de3400513009630084db32854e9dd605dfa7d",
+      "pixelIdentity": "(1550, 700)c0e4230b758ff875e8811deef88bb6d7edac568524bd126b223a6aa9e44ce9c7",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "5a8973bb5509fdf5bd250b94ce198daef2c9bc380026483d52c90bc96c2995f4",
+      "pixelIdentity": "(1120, 699)bd35b53284d9c6219b79f1545dbc4e63c03647199e9796482fc5f395af0d09ee",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "85db7fbc8677806472c249342c2e5ffa0c6666ad6832da48e140a2f366ef2c7c",
+      "pixelIdentity": "(1120, 564)a5f01c68f2a1342ffbe5d0871455d8e22978f82aab8d4470691497d9ee8244b3",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "a4ae9c954d25827cb4149e1e4bff552e0224af4029c4b1e6ae4202dbe9f479ab",
+      "pixelIdentity": "(1120, 699)cc6fcf088c12a71d3feca2cebd1fa4f6a0a2dd6a30bdeebbbcadf660f0fe11d4",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "032d3461c139c1623fbe08e6e15c957110de42fd148fb99efb20af684e7fa3b6",
+      "pixelIdentity": "(1120, 699)8aa7434eade4a39b0067fd153bafcd5d5ab45211dda1458b00568a5a1dfe38bd",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "6f929cd0108c4e2327cb85453e5e4b187056b12d3049e2faacb4ff47a5f9696a",
+      "pixelIdentity": "(1120, 148)fcccaf3967071f9b125fe6f3f86cb9bb0ac1122f8d4db2a957fed4b80a13c913",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "f0df4e4a4e37b34c0423a52c3244034dbd967f2a6954978a74d72770f1a1bef2",
+      "pixelIdentity": "(1120, 699)fb371a714d37b6484b46bf03e5e6fa3a137edc80df305c92c89cdf041dbe9d4a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "6349573856de7263db21effb634d93a277b1e745741917076b7653c746f0473d",
+      "pixelIdentity": "(1120, 697)98b00cbe5510a0a8183a84145f4d62a62ee793264356a226b57c7c9086d8f5f7",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "0e7442663fa06a7c97a8f46dd158f48f81ccd7d68791df1b30df47c33cc2a054",
+      "pixelIdentity": "(1120, 699)02a32ee3013f602518be33c129d6d11bbea09b11cd86d7df07be9dcd7ac561a4",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "3192e2f7f729a24477da85c033157f434d39d8844d3ccd44fafbfa08e18b7648",
+      "pixelIdentity": "(1120, 606)93f229cbf2b1b4e4ace89cbcf67b05efa5da134162ad1727b274eec722cf80f1",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "7b9a0dbf224524f4f41813dd2d122b9392fbd1c91c51405dac1c1e5af0468381",
+      "pixelIdentity": "(1120, 699)59d8dccafd5489663f1a62253c63c7db07dd8323fe8de59c3270702f75262f25",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "29e1d6641d967b41451d6a46dc26923e467b34052c308c7922958eeb1795ddfb",
+      "pixelIdentity": "(1120, 699)d9a351fb630e7cb7d5cc7bd1cfc7d72240b42f33e1af30c1a83e3f7d6fbd1b84",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "6976f494b2881dbcaffbd3798e51daff068f7e8abf40103e711f10074e1d323d",
+      "pixelIdentity": "(1120, 767)dd6dece4f9852ce72cd1134de9d8879db17fafbfbe4f6c944e6a785bb7440245",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "6c1b8f8b9d04e062465396a80f3ba184ca6d49582e23c78f2ff90cffaaf167e4",
+      "pixelIdentity": "(1120, 522)116c74c797ae79ed8675a960d362eee1b1ee9b9c4f34ebe74db4590475c9b07f",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "5485cdb5f3d59a93f8719f63f8f7a1ecf8dd84a7090e635b29bec6296454e38b",
+      "pixelIdentity": "(1120, 239)84c29a1fd2a49e1b1e8f4722e535b3b15fbf2e383fe2b4dfea74ad1b4926778f",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "40aaf8af6a9ac9b441a536a285d4f8e992d08e41e4741298836ca27d8d6575ae",
+      "pixelIdentity": "(1120, 699)75d86697adb4b0c07c184f0061866df51b59087003ef872cf00872ebe031bddc",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "4ea82686fd7ee3b072be2d1e3a948647da305125d19c9c10f5d9007779a1e849",
+      "pixelIdentity": "(1120, 237)3dc3efabee73ad6923d3d122cb601922aec0634f81c483a5dc98dd6f84bd4c63",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "1cc994aacf35c521cf18a65e51bdfd0ded26110cf778de586b5dfe9e920542cc",
+      "pixelIdentity": "(1120, 699)1f2411def1ac30d4e5261a7db648541cc8ce3050863a473196980cfa50397e43",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "60cc55a9088dece35c4fde4b567903e27567871cf0fb4e340f671b89c802278e",
+      "pixelIdentity": "(1120, 802)cd4048bd43e4e3431610644866517c5b241825c181d31fdb7f99731ef4b1b86a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "31081dd0ddec01af9db31491cb8032b133ed72c0dc9d14ba409f67f5fa235730",
+      "pixelIdentity": "(1120, 377)342e61323f075c586ad67fbc5326470d799965c0c1960d2e24abe83e64b5250a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "76351ee737aad6aa3531307de75842ba8d99a6e2f8d6f4de90a6a75a6cfcccdc",
+      "pixelIdentity": "(1120, 280)dd10d6e839596ef84443fc8a33a88e995ccc03415c4fdf27a2347d542c339053",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "1601e4487f2f480e59411fd491f1bcdbbd07969f2f956a951d8cdf5ef5d8a17c",
+      "pixelIdentity": "(1120, 327)dfb364ba40efb7020c1c544437aeeb4f60864a269a1e7cb2da7fd35e5dfbf74b",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "9ddc997e43530666c7a899d0c913d27c7172cfaa8a15ff2a71ca1ac6857e98eb",
+      "pixelIdentity": "(1120, 648)712c6adf1d4fb756283f57f59c92729b07c1f810ddf47c26094d4a455be2004a",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "df7aab8dad3e8b825d8a6d352b397725e0dc974ba00bf18b0250db54e056025b",
+      "pixelIdentity": "(1120, 506)d2fe58d7af87824dd197038ca4ed467fcd55f0d26df526043b7472a50ed26ba7",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "11f025dd0d1a62f809d66e5057a4ce23beda3530a7b609f3878b6114e7fe12d0",
+      "pixelIdentity": "(1280, 720)5c8370fda6efb598bed2c40237e9f987266bcaae865190406f75ff9c4e92dadc",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "1685caa02c891abf2b574021ed50ededb62109681a0b20dc87e7c054dc17ab00",
+      "pixelIdentity": "(1280, 720)dc63d33039c4d88d78b7e3eb36e27d9ebed2e0a7aa87495eb187dafbefd08d94",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "a76f51335bdeb8d429fc71dc2d6afe006f058c1557252ded4e77487e4c2f266b",
+      "pixelIdentity": "(1280, 720)1aafe05ce7dba762cd0c84034a10701b1f4afdbd7889b218bb627fedeb2d544f",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "f29eb01e099f88ea92f0de1a5fd452e3073748ef290f55ef88df8e3b2390ec5e",
+      "pixelIdentity": "(1280, 720)f395411ecb215772a10cd9bb4666b4486a43ad59e4f09e23273ce771962192e2",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "0bc22015b4fa93f69eda895deb45353e8e4acaa98bc9319bfa783763f75bec9d",
+      "pixelIdentity": "(1440, 2100)03cb800a7d358cf3d26d935db9a40e9a2cb2a39a704141c9a779c61007b9db6b",
+      "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
     }
   ]
 }

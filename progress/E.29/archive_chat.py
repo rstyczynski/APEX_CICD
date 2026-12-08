@@ -72,6 +72,10 @@ def pretty(v):
  return str(v)
 
 def redact(s):
+ # Suppress unrelated home-folder picker metadata surfaced by the native dialog.
+ # Keep the requested synthetic training paths and all actual Git/APEX evidence.
+ s=re.sub(r'(?im)^.*(?:text field .*URL: file:///Users/[^/\s]+/[^\r\n]*|Value: OneDrive[^\r\n]*).*$','[REDACTED unrelated native home-folder picker metadata]',s)
+ s=re.sub(r'(?i)Connection with [^!\r\n]+ has been lost!','[REDACTED unrelated device notification]',s)
  s=re.sub(r'(?im)(ORACLE PASSWORD FOR SYS, SYSTEM AND PDBADMIN:)\s*[^\r\n]+',r'\1 [REDACTED transient service credential]',s)
  s=re.sub(r"https?://login\.microsoftonline\.com/[^\s<>\"\']+", "[REDACTED unrelated authentication URL]",s)
  s=re.sub(r'(?i)([?&](?:cs|dialogCs)=)[A-Za-z0-9_%+/.=-]+',r'\1[REDACTED APEX checksum token]',s)

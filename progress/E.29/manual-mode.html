@@ -2,7 +2,7 @@
 html[data-mode="cli"] .vscode, html[data-mode="vscode"] .cli { display: none }
 .training-mode { position: sticky; top: 0; z-index: 3; background: #f1f6fa; color: #173e5a; border-bottom: 1px solid #91adc2; padding: .5em 1em; }
 .training-mode select { margin-left: .5em; font: inherit }
-h2,h3 { scroll-margin-top: 4rem }
+h2,h3,section.level2,section.level3 { scroll-margin-top: 4rem }
 div.sourceCode:has(.editor-input)::before { content: 'Editor · SQL' }
 @media print { .training-mode {position:static} }
 </style>
@@ -29,7 +29,9 @@ if (location.hash) window.addEventListener('load', () => {
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const heading = [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
+  const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const sharedHeading = anchor?.matches('h2') ? anchor : anchor?.querySelector('h2');
+  const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
   document.documentElement.dataset.mode = select.value;
   pageUrl.hash = location.hash;
   pageUrl.searchParams.set('mode', select.value);

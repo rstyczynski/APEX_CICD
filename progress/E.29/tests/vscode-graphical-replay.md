@@ -1,0 +1,25 @@
+# Actual VS Code graphical page replay
+
+Sources: PLAN E.29's switchable CLI/VS Code walkthrough and current graphical-capture instructions. [Independent Git-object receipt](vscode-replay-verified.json) verifies the resulting exact parent/source/trailer/tree and preserved main. GUI controls perform every mutation described here; terminal tools only inspect Git objects afterward. No duplicate receiving PR or remote rehearsal branch is published.
+
+## Actual controls and bounded choice
+
+Prepared an empty synthetic training folder. Chrome's VS Code URI handler with windowId=_blank opens that specific folder after explicit native open prompts; no CLI launches a GUI and no unrelated editor is selected first. Official [VS Code URL documentation](https://code.visualstudio.com/docs/configure/command-line#_opening-vs-code-with-urls) and the [verified new-window protocol request](https://github.com/microsoft/vscode/issues/141548) describe the supported entry point; actual new-window results are observed independently. Git: Clone through the visible command palette clones the public receiver, then Open in New Window opens only that clone. Native Git: Add Remote adds the public partner; Git: Fetch From All Remotes fetches it.
+
+Git Graph is not offered in this prepared command list. The already installed built-in Source Control Graph supplies the same Git history/branch/selection responsibility, avoiding a new extension or third-party sign-in. This is a bounded implementation choice inside VS Code/Git, not a replacement of core technology or a weakened source-attribution requirement. The manual is updated to its actually executed controls. Native SQLcl responsibility and the original receiving PR remain unchanged.
+
+The graph's baseline row is verified by Copy Commit Hash and safe paste into the native command field:263e00439a251d8d18b0a191ba3120b57440d634. The graph context Create Branch creates/checks out rehearse-page-gui from that row. The ref picker selects partner/main. The source row's copied hash is independently inspected as87fca0fc9af49cdb1b736f529183117b80a00724, then its native Cherry Pick action applies it.
+
+Initial GUI result233c6b2 has the correct parent and two page files, but no source trailer. It is not accepted as attributed. Native Git: Commit Staged (Amend) opens COMMIT_EDITMSG; the full subject plus exact source trailer is entered in that native editor and committed using its visible Commit control. Result b2cad6bda82cbb6e8e76a14f735224e40951e745 retains the required parent and exactly matches accepted receiving pick268088c's src tree. This actual amendment is not described as an unperformed Record Origin toggle or CLI -x invocation.
+
+The native graph's Auto filter includes both current and incoming origin/main histories. One read-only comparison therefore opens the accepted268088c pick, accurately labeled as that separate historical comparison. Selecting the explicit rehearse-page-gui ref then opens the actual263e004→b2cad6b page diff. Both title and button changes are visible after native Collapse Unchanged Regions; the final capture uses readable editor zoom. The source-trailer crop is captured before committing.
+
+The detached-only command picker does not offer tags. The actual status-bar Checkout Branch/Tag control does, resolving v1.2.0 to d3fd318 and checking it out. The actual .dbtools/project.config.json displays lastReleaseVersion1.2.0 and SQLcl25.4.1.0; this is metadata inspection, not proof of the running executable build. That build has separate native preflight receipts. The local rehearsal branch remains saved, the worktree is clean and main remains af1b0db.
+
+## Recovery, privacy and limitations
+
+Upper-case Shift in one shortcut is rejected; lower-case modifier spelling and visible native controls recover. A stale element ID after extension initialization is refreshed from current AX state. Early graph captures have a narrow pane and are diagnostic rather than readable handover evidence; the primary pane is widened and final crops are inspected at intended size.
+
+The default clone destination picker briefly surfaces unrelated home-folder filename metadata in tool text. Capture is stopped, direct Go to Folder positions it at the synthetic destination, and no picker screenshot is taken. An unrelated transient device notification later appears at the bottom of a source-message screenshot; the raw local capture is removed after retaining only the readable top source-message crop. No raw image containing that notification is included in the gallery or media allowlist. Archive sanitization explicitly removes unrelated picker metadata/device-notification text; previous service/chat records cannot be erased by deleting local staging. Credentials and private input files are never displayed.
+
+These observations qualify the actual local graphical selection, native source attribution, diff inspection and receiving tag inspection. They do not prove authenticated APEX behavior, a new PR/merge, or a new migration execution. All data-bearing SQL remains on its previously qualified target and is not rerun here.

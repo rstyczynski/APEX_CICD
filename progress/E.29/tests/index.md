@@ -307,3 +307,23 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 - [pages-visual-continuation-http.json](pages-visual-continuation-http.json) — completed build a475c88, all three HTTP200 responses match prepared bytes; graphical behavior remains unverified.
 
 - [retry-8-access.md](retry-8-access.md) — fresh supported UI failures, unknown window counts and audit of every open criterion; no new database/application run.
+
+## Sixteenth-continuation evidence
+
+[archive-privacy-regression.json](archive-privacy-regression.json)
+
+[browser-gate-qualified-preservation.log](browser-gate-qualified-preservation.log)
+
+[browser-gate-visual-preservation.log](browser-gate-visual-preservation.log)
+
+[deck-validation-review-v4.json](deck-validation-review-v4.json)
+
+[github-native-review.md](github-native-review.md)
+
+[manual-gallery-ui.md](manual-gallery-ui.md)
+
+[native-browser-authentication.md](native-browser-authentication.md)
+
+[vscode-graphical-replay.md](vscode-graphical-replay.md)
+
+[vscode-replay-verified.json](vscode-replay-verified.json)

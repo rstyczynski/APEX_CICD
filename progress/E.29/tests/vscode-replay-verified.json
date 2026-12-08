@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-08T07:08:49.502639+00:00",
+  "branch": "rehearse-page-gui",
+  "head": "b2cad6bda82cbb6e8e76a14f735224e40951e745",
+  "parent": "263e00439a251d8d18b0a191ba3120b57440d634",
+  "source": "87fca0fc9af49cdb1b736f529183117b80a00724",
+  "message": "feat: show the partner Home update and Save partner greeting control\n\n(cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)",
+  "accepted_receiving_pick": "268088cc29b44d679037467f041ba075b33425b9",
+  "source_tree": "92c58328eb441163b58b80544474a4140cf2cff8",
+  "matches_accepted_src_tree": true,
+  "changed_files": [
+    "src/database/e29_author/apex_apps/f829001/f829001.sql",
+    "src/database/e29_author/apex_apps/f829001/readable/application/pages/p00001.yaml"
+  ],
+  "main_preserved": "af1b0dbbdf48fc5c45493d3c3c6951ab962cc196",
+  "working_tree_clean": true,
+  "current_detached_tag": "v1.2.0",
+  "current_head": "d3fd318357f26f078c11818c3c9d1e81889a68aa",
+  "ui_method": "Native VS Code Git Clone, Add Remote, Fetch From All Remotes, Source Control Graph branch/cherry-pick, native Commit Staged (Amend), direct branch filter and source diff; native branch/tag status picker selects release tag. CLI only reads the resulting Git objects for independent verification.",
+  "boundary": "Initial GUI cherry-pick 233c6b2 lacks origin trailer; native graphical amendment adds exact source. No remote branch published and no database deployment performed."
+}

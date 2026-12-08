@@ -1,33 +1,29 @@
 # E.29 screenshot evidence index
 
-[Requirements](../sprint_E.29_requirements_evidence.md) own mandatory acceptance. [HTML gallery](index.html) is the local navigation entry. No images have been captured; these are gaps, not completed interactions.
+[HTML gallery](index.html) provides local thumbnail, previous/next and full-resolution navigation. [Requirements](../sprint_E.29_requirements_evidence.md) own mandatory acceptance; [actual authentication record](../tests/native-browser-authentication.md) owns the observed starting/error sequence. Images are cropped native application-window captures from this continuation and contain no credentials or browser session details.
 
-## 1. Baseline running application
+## 1. Application access and authentication recovery
 
-R29-2/R29-5: intended Home state with Create greeting and original Greeting history. Installed target metadata is verified in [before-state observation](../tests/qualified-before.log); this does not prove browser rendering. Browser host unavailable; native Chrome/Safari returned cgWindowNotFound and VS Code control timed out. A later Chrome retry returned the same error. No screenshot is available.
+[Login starting state](00-login-start.png): prepared app829004 shows its real login before credential entry. This proves visible login reachability and supplies the actual starting state; it does not prove authenticated Home. R29-2/R29-5, execution record above.
 
-## 2. Source and receiving review
+[Mandatory password change](01-password-change-required.png): existing LAB_USER sign-in reaches the real password-change gate with empty password fields. An existing authorized DEV_C login reaches the same gate; that alternative is recorded textually. No new credential is entered or authentication weakened. R29-2/R29-5 recovery evidence, execution record above.
 
-R29-1/R29-5: intended actual GitHub/VS Code source selection, receiving diff, failed check/refused merge, recovery and current reviewed merge. [Review receipt](../tests/page-pr-reviewed.json), [review text](../tests/page-review.md) and [refused merge](../tests/blocked-merge.log) preserve functional/API observations; no graphical execution is claimed.
+## Remaining application captures
 
-## 3. Deployed Home and persisted greeting
+Original Home/Create greeting and its original history remain missing pending the required user-operated password change. Updated Home/Save partner greeting, one actual submission and exact refreshed Hello E29 World review remain missing. Baseline829004 is preserved before receiving v1.2.0 deployment; follow [manual chapter9](../sprint_E.29_user_manual.html#resume-the-prepared-before-and-after-browser-case). Qualified829003 migration data remains separate.
 
-R29-2/R29-5: updated control, submission success and refreshed exact Greeting history require live browser observation/capture. Pending UI access; no screenshot or mock substitutes.
+Actual graphical source/receiving review is now captured in the following groups. Authenticated installed component/preservation views remain pending; dated native Git/SQL/Oracle evidence does not replace them. Native slide renders belong to presentation/chat records, not this gallery. Manual/gallery visible navigation is checked separately and recorded as it occurs.
 
-## 4. Separate component windows and recovery
+## 2. Manual and gallery diagnostics
 
-R29-3/R29-4/R29-5: installed component versions, mixed state, unaffected activity, interruption and recovery need readable application/consumer views. Actual SQL/native observations are linked in the test record; they do not supply missing app-window captures.
+The registry preserves initial CLI chapter clipping, initial VS Code instructions and the first actual two-image gallery as dated observations, rather than relabeling them final guidance. [Visible test record](../tests/manual-gallery-ui.md) owns mode switching, navigation, repairs and current checks. Current manual/gallery captures follow the source/review sequence in the registry.
 
-## 5. Manual/gallery and presentation inspection
+## 3. Receiving review and native check recovery
 
-R29-5/R29-6: actual mode switching, chapter retention, thumbnail/previous/next/full-size gallery navigation and rendered final slide inspection remain required. Empty gallery controls are disabled and cannot establish navigation across captured evidence.
+Actual merged PR, Home diff, attributed commit, required check and retained passing/failing native jobs are linked in [native GitHub review](../tests/github-native-review.md). Later inspection of historical results does not reconstruct an original graphical merge-refusal capture.
 
-## Continuation and gallery preparation
+## 4. Native VS Code selection and release inspection
 
-The same-chat retry archives the preceding incomplete attempt and current request immediately. Fresh Chrome and built-in browser calls still report host unavailable. Target829003 passes a fresh read-only preservation check; no greeting is resubmitted.
+Actual clone URL/completion, branch creation, complete source-trailer amendment, isolated lineage, release tag, PROJECT metadata and source comparison are linked in [graphical execution](../tests/vscode-graphical-replay.md) and [independent Git verification](../tests/vscode-replay-verified.json). The replay remains local and main is preserved. All retained captures are reviewed at the gallery's1120px content width; small native dialogs remain at their original size. Raw window captures are cropped to relevant application content. A source-message crop omits an unrelated transient notification; the uncropped local copy was removed without claiming removal from earlier tool/service output.
 
-The offline gallery now implements grouped thumbnail selection, previous/next navigation, direct capture links, full-resolution access and associated requirement/evidence captions. Its real-capture registry `captures.json` remains empty; static HTML/JavaScript checks do not qualify image-navigation acceptance. Add only actual reviewed captures with id, filename, scenario, caption, observed result, requirement IDs, capture time and labeled relative evidence links, then run `build_gallery.py` from the sprint folder or root path. The builder checks real image/evidence existence and embeds local data without fetch/server dependencies. It does not generate application images. Native slide renders belong in the chat/presentation records, not this application evidence gallery.
-
-## Prepared real before-state
-
-Actual app829004/E29_VISUAL is now retained at native partner v1.1.3 with Create greeting, contracts1.1.0, one original history row and optional distinct choices2/2. [Final native observation](../tests/visual-baseline-final-observe.log) and [exact artifact receipt](../tests/visual-baseline-artifact.json) support that preparation only. Fresh Chrome/IAB attempts still fail at the browser host. Capture the real original page/history before applying the prepared receiving update; follow [current manual chapter9](../sprint_E.29_user_manual.html#resume-the-prepared-before-and-after-browser-case). The actual image registry remains empty.
+[Machine-readable capture registry](captures.json) owns exact execution order, caption, observed result, timestamp/coverage and relative requirement/execution links for each image. Full-resolution files remain directly accessible offline. Gallery/slide renders support, rather than replace, functional checks.

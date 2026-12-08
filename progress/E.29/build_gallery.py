@@ -23,11 +23,10 @@ for group,items in groups.items():
   cards.append('<a class="thumbnail" id="'+e(c['id'])+'" href="#'+e(c['id'])+'"><img loading="lazy" src="'+e(c['file'])+'" alt="'+e(c['caption'])+'"><span>'+e(c['caption'])+'</span></a>')
  cards.append('</div></section>')
 gaps=[
- ('Baseline Home and Greeting history','R29-2 / R29-5: actual baseline app829004 is prepared with Create greeting and one original row. Browser viewport observation/capture remains missing.','../tests/visual-baseline-final-observe.log','Prepared visual baseline metadata'),
- ('Source selection and receiving review','R29-1 / R29-5: real source/review/check evidence exists, but graphical replay and captures remain missing.','../tests/page-review.md','Receiving review'),
- ('Updated control and exact persisted greeting','R29-2 / R29-5: submit through Save partner greeting, refresh history and verify exact Hello E29 World review once actual browser access returns.','../tests/qualified-browser-choices.log','Prepared distinct choices; no submission'),
+ ('Baseline Home and Greeting history','R29-2 / R29-5: actual baseline app829004 is prepared with Create greeting and one original row. Authenticated Home observation/capture remains missing behind the actual password-change gate.','../tests/visual-baseline-final-observe.log','Prepared visual baseline metadata'),
+ ('Updated control and exact persisted greeting','R29-2 / R29-5: submit through Save partner greeting, refresh history and verify exact Hello E29 World review after the required user-operated password change restores authenticated access.','../tests/qualified-browser-choices.log','Prepared distinct choices; no submission'),
  ('Separate windows and recovery','R29-3 / R29-4 / R29-5: live native/Oracle behavior passes; requested application-window illustrations remain missing.','../sprint_E.29_tests.md','Actual functional observations'),
- ('Manual, gallery and presentation inspection','R29-5 / R29-6: browser mode switching and gallery/image navigation need actual visible testing; slide renders were inspected separately.','../sprint_E.29_remaining_requirements.md','Remaining acceptance and alternatives')]
+ ('Manual, gallery and presentation inspection','R29-5 / R29-6: native Chrome visibly verifies mode switching and the initial two-image gallery navigation; final rebuilt/published checks are recorded separately.','../sprint_E.29_remaining_requirements.md','Remaining acceptance and alternatives')]
 gaphtml=''.join('<section class="gap"><h2>'+str(i)+'. '+e(h)+'</h2><p>'+e(t)+'</p><a href="'+e(link)+'">'+e(label)+'</a></section>' for i,(h,t,link,label) in enumerate(gaps,1))
 page='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -75,7 +74,7 @@ function showCapture() {
   document.getElementById('position').textContent = (current+1) + ' / ' + captures.length;
   previous.disabled = current === 0;
   next.disabled = current === captures.length - 1;
-  viewer.scrollIntoView({block:'start'});
+  requestAnimationFrame(() => requestAnimationFrame(() => viewer.scrollIntoView({block:'start'})));
 }
 previous.addEventListener('click', () => { if (current > 0) location.hash = captures[current-1].id; });
 next.addEventListener('click', () => { if (current >= 0 && current+1 < captures.length) location.hash = captures[current+1].id; });

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "unrelated picker metadata omitted",
+    "unrelated device notification omitted",
+    "APEX session token redacted",
+    "public sprint provenance URL preserved"
+  ],
+  "scope": "Synthetic sanitizer regression; actual scoped-file/credential absence checked separately."
+}
