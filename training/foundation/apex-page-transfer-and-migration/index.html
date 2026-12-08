@@ -1841,33 +1841,88 @@ inspection shell if you also followed chapter 9 independently.</p>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }
-@media print { .manual-copy { display: none } }
+.manual-code-copy-host { position: relative; }
+div.sourceCode.manual-code-copy-host::before { padding-inline-start: 2.5rem; }
+.manual-code-copy-host:not(.sourceCode) > pre { padding-block-start: 2.25rem; }
+.manual-code-copy {
+  position: absolute;
+  inset: .15rem auto auto .35rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: #1a3b50;
+  color: #e4f0f8;
+}
+.manual-code-copy:hover, .manual-code-copy:focus-visible { background: #285671; }
+.manual-code-copy[data-feedback]::after {
+  content: attr(data-feedback);
+  position: absolute;
+  inset-inline-start: calc(100% + .25rem);
+  white-space: nowrap;
+  padding: 0 .35rem;
+  border-radius: .2rem;
+  background: #1a3b50;
+  font-size: .75rem;
+  pointer-events: none;
+}
+@media print {
+  .manual-copy { display: none; }
+  div.sourceCode.manual-code-copy-host::before { padding-inline-start: 20px; }
+  .manual-code-copy-host:not(.sourceCode) > pre { padding-block-start: revert; }
+}
 </style>
 <script>
-function addCopyControl(source, container, label) {
+function addCopyControl(source, container, label, iconOnly = false) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'manual-copy';
-  button.textContent = label;
+  if (iconOnly) {
+    button.classList.add('manual-code-copy');
+    button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  }
+  function showState(message) {
+    const description = message || label;
+    if (iconOnly) {
+      button.title = description;
+      button.setAttribute('aria-label', description);
+      if (message) button.dataset.feedback = message;
+      else delete button.dataset.feedback;
+    } else {
+      button.textContent = description;
+    }
+  }
+  showState();
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(source.textContent);
-      button.textContent = 'Copied';
+      showState('Copied');
     } catch {
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      button.textContent = 'Selected — press Ctrl+C or ⌘C';
+      showState('Selected · press Ctrl+C or ⌘C');
     }
   });
-  button.addEventListener('blur', () => { button.textContent = label; });
-  container.after(button);
+  button.addEventListener('blur', () => showState());
+  if (iconOnly) container.prepend(button);
+  else container.after(button);
 }
 document.querySelectorAll('pre.bash, pre.sql.editor-input').forEach(pre => {
-  addCopyControl(pre.querySelector('code'), pre.parentElement.matches('div.sourceCode') ?
-    pre.parentElement : pre, pre.matches('.bash') ? 'Copy commands' : 'Copy SQL');
+  let host = pre.parentElement;
+  if (!host.matches('div.sourceCode')) {
+    host = document.createElement('div');
+    pre.before(host);
+    host.append(pre);
+  }
+  host.classList.add('manual-code-copy-host');
+  addCopyControl(pre.querySelector('code'), host, pre.matches('.bash') ? 'Copy commands' : 'Copy SQL', true);
 });
 document.querySelectorAll('.field-input').forEach(field => addCopyControl(field, field, 'Copy'));
 </script>
@@ -1921,12 +1976,28 @@ viewer.querySelector('button').onclick = () => viewer.close();
 viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 </script>
 <style>
+.chapter-with-copy-link { position: relative; }
 .chapter-copy-link {
-  margin-inline-start: .7em;
-  padding: .2em .55em;
-  font: normal .8rem system-ui, sans-serif;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-end: .25rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  color: inherit;
+  background: transparent;
   vertical-align: middle;
   cursor: pointer;
+}
+.chapter-copy-link:hover, .chapter-copy-link:focus-visible { background: #e5eef5; }
+@media (min-width: 701px) {
+  .chapter-copy-link {
+    position: absolute;
+    inset-inline-start: -2.25rem;
+    inset-block-start: 1.2rem;
+  }
 }
 @media print { .chapter-copy-link { display: none } }
 </style>
@@ -1941,7 +2012,10 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
     const label = `Copy link to ${chapter}`;
     button.type = 'button';
     button.className = 'chapter-copy-link';
-    button.textContent = 'Copy link';
+    const linkIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3.8-3.8a4 4 0 0 0-5.7-5.7l-2.2 2.2"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3.8 3.8a4 4 0 0 0 5.7 5.7l2.2-2.2"/></svg>';
+    const copiedIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+    button.innerHTML = linkIcon;
+    button.title = 'Copy chapter link';
     button.setAttribute('aria-label', label);
 
     button.addEventListener('click', async () => {
@@ -1950,17 +2024,20 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
       url.hash = anchor;
       try {
         await navigator.clipboard.writeText(url.href);
-        button.textContent = 'Copied';
+        button.innerHTML = copiedIcon;
+        button.title = 'Copied';
         button.setAttribute('aria-label', `Copied link to ${chapter}`);
       } catch {
         window.prompt('Copy this chapter link', url.href);
       }
     });
     button.addEventListener('blur', () => {
-      button.textContent = 'Copy link';
+      button.innerHTML = linkIcon;
+      button.title = 'Copy chapter link';
       button.setAttribute('aria-label', label);
     });
-    heading.append(button);
+    heading.classList.add('chapter-with-copy-link');
+    heading.prepend(button);
   });
 })();
 </script>
