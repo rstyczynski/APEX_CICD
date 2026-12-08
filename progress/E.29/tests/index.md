@@ -305,3 +305,5 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 
 - [pages-visual-building-http.json](pages-visual-building-http.json) — preliminary old served bytes while the new Pages build was running; failed comparison retained.
 - [pages-visual-continuation-http.json](pages-visual-continuation-http.json) — completed build a475c88, all three HTTP200 responses match prepared bytes; graphical behavior remains unverified.
+
+- [retry-8-access.md](retry-8-access.md) — fresh supported UI failures, unknown window counts and audit of every open criterion; no new database/application run.
