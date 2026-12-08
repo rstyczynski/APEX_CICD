@@ -98,7 +98,7 @@ Git Graph supplies **Record Origin**, the option that adds a source commit trail
 
 ## 2. Receive the single whitespace fix
 
-In the **1.x → 2.x** workflow, [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) is the local receiver and [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) stays on GitHub. Begin with a fresh 2.x exercise clone and use `training/e28/trim-base` as the receiving branch baseline (recorded commit `82b4c07`).
+In the **1.x → 2.x** workflow, [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) is the local receiver and [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) stays on GitHub. Begin with a fresh 2.x exercise clone and use `training/e28/trim-base` as the receiving branch baseline.
 
 ::: {.cli}
 
@@ -159,11 +159,11 @@ git show --stat training/e28/trim-base
 
 ::: {#vscode-forward-open-graph .vscode-operation}
 
-**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate commit `82b4c07` in the Commit column.
+**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate the row labeled `training/e28/trim-base`.
 
 ![The Command Palette offers the Git Graph view.](screenshots/bug59-open-git-graph.png)
 
-![Git Graph shows the receiver baseline 82b4c07.](screenshots/bug59-forward-baseline.png)
+![Git Graph shows the receiver baseline training/e28/trim-base.](screenshots/bug59-forward-baseline.png)
 
 :::
 
@@ -173,7 +173,7 @@ git show --stat training/e28/trim-base
 
 **Checkpoint:** fetching and browsing a partner history do not apply it to the receiving main. Each transfer must start a receiving branch from the intended receiving main baseline.
 
-The source commit is `1c12d620f2263e3962493669cd31bd6c1ff5e966`. Its entire SQL change replaces the return expression with `return 'Hello '||trim(p_name);`. The complete resulting formatter is:
+The source fix is tagged `training/e28/trim` on the 1.x sender. Its entire SQL change replaces the return expression with `return 'Hello '||trim(p_name);`. The complete resulting formatter is:
 
 ```sql
 create or replace function format_message(p_name varchar2) return varchar2 is
@@ -229,9 +229,9 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 
 ::: {#vscode-forward-branch .vscode-operation}
 
-**Create and check out the receiving branch.** Right-click `82b4c07`, choose **Create Branch...**, enter `receive/trim-name` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
+**Create and check out the receiving branch.** Right-click `training/e28/trim-base`, choose **Create Branch...**, enter `receive/trim-name` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
 
-![The Create Branch dialog targets 82b4c07 and has Check out enabled.](screenshots/bug59-forward-create-branch.png)
+![The Create Branch dialog targets training/e28/trim-base and has Check out enabled.](screenshots/bug59-forward-create-branch.png)
 
 ![The checked-out receiving branch receive/trim-name points to its baseline.](screenshots/bug59-forward-checkout.png)
 
@@ -239,11 +239,11 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 
 ::: {#vscode-forward-pick .vscode-operation}
 
-**Cherry-pick the whitespace fix.** Right-click commit `1c12d62` and choose **Cherry Pick...**. Check **Record Origin**, leave **No Commit** unchecked, and click **Yes, cherry pick**. Find the single new commit on your receiving branch.
+**Cherry-pick the whitespace fix.** Right-click commit `training/e28/trim` and choose **Cherry Pick...**. Check **Record Origin**, leave **No Commit** unchecked, and click **Yes, cherry pick**. Find the single new commit on your receiving branch.
 
 ![The commit context menu offers Cherry Pick for the selected source.](screenshots/bug59-forward-cherry-pick-menu.png)
 
-![The dialog identifies 1c12d620, with Record Origin on and No Commit off.](screenshots/bug59-forward-cherry-pick-confirm.png)
+![The dialog identifies the whitespace fix, with Record Origin on and No Commit off.](screenshots/bug59-forward-cherry-pick-confirm.png)
 
 ![One new commit appears above the receiving baseline.](screenshots/bug59-forward-pick-result.png)
 
@@ -253,7 +253,7 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28_Foundation_2x
 
 **Inspect the receiving change.** Click the new commit and scroll its details to the source trailer, then click `format_message.sql` in the changed files to view the diff.
 
-![The receiving commit details show the 1c12d62 source trailer and the changed SQL file.](screenshots/bug59-forward-inspect-commit.png)
+![The receiving commit details show the training/e28/trim source trailer and the changed SQL file.](screenshots/bug59-forward-inspect-commit.png)
 
 ![The actual editor diff shows the added trim call.](screenshots/bug59-forward-inspect-diff.png)
 
@@ -273,7 +273,7 @@ The [forward rehearsal receipt](tests/vscode-forward-rehearsal.json) records the
 
 ::::
 
-**Checkpoint:** the initial sprint PR contained receiving commit `83ae48a`. The deliberate failure and recovery replaced that candidate with one final receiving commit, `05f4d9e`, and only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
+**Checkpoint:** [the forward receiving PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) ended with one receiving commit after the deliberate failure and recovery. Only `sql/format_message.sql` changes. Its `-x` trailer names the source fix. Receiver main remains unchanged until the PR merge. [Actual diff capture](screenshots/02-forward-pr-exact-diff.png) and [PR record](tests/forward-pr-initial.json) support that observation.
 
 ![Actual forward PR diff. Exactly one formatter return expression changes. Evidence: initial forward PR record and capture 02.](screenshots/02-forward-pr-exact-diff.png)
 
@@ -304,9 +304,9 @@ In your browser, open **Checks** on the receiving PR and select **receiving-fixt
 
 ::::
 
-**Checkpoint:** initial candidate `2b49ed7` passed, but the private account could not enforce checks. After both labs became public through an external change, strict native protection enabled. On this same PR, head `4d4d2ca` deliberately used `rtrim`, leaving leading whitespace. Local and hosted run `47932151921` failed with ORA-20210. An actual native merge request returned HTTP 405, “Required status check receiving-fixture is failing.” Main remained unchanged. [Refusal record](tests/forward-blocked-merge.log) and [failed UI](screenshots/17-native-failed-check-merge-disabled.png) preserve both boundaries.
+**Checkpoint:** the initial candidate passed, but the private account could not enforce checks. After both labs became public through an external change, strict native protection enabled. On this same PR, the deliberate failure used `rtrim`, leaving leading whitespace. Local and hosted run `47932151921` failed with ORA-20210. An actual native merge request returned HTTP 405, “Required status check receiving-fixture is failing.” Main remained unchanged. [Refusal record](tests/forward-blocked-merge.log) and [failed UI](screenshots/17-native-failed-check-merge-disabled.png) preserve both boundaries.
 
-The contributor restored the exact original patch as head `05f4d9e2343efb290bf13677d745874e462dc120`. Local checks passed again. Native run `47932644630` passed on candidate `010e0c988b085c7ca82f67fa8d3d7dae8682d133`. The maintainer refreshed review of those identities, source attribution and exact one-file scope before native merge. Resulting 2.x main: `6e5e7df1081daec31c39366f269b23051a4ab051`. No bypass occurred. [Recovered developer results](tests/forward-recovered-developer.log), [hosted results](tests/forward-recovered-hosted.log) and [merged PR](tests/forward-pr-merged.json) preserve the result.
+The contributor restored the exact original patch on [the forward receiving PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1). Local checks passed again. Native run `47932644630` passed on the recovered merge candidate. The maintainer refreshed review of those identities, source attribution and exact one-file scope before native merge. [The forward PR](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1) then merged into 2.x main. No bypass occurred. [Recovered developer results](tests/forward-recovered-developer.log), [hosted results](tests/forward-recovered-hosted.log) and [merged PR](tests/forward-pr-merged.json) preserve the result.
 
 ![A real failing required check disables merge on the same forward PR. Capture 17 and the HTTP 405 record establish failure behavior.](screenshots/17-native-failed-check-merge-disabled.png)
 
@@ -330,7 +330,7 @@ After preserving any work you need and returning any open terminals to the proje
 
 ## 4. Receive the ordered dependent changes back
 
-In the **2.x → 1.x** workflow, [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) is the local receiver and [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) stays on GitHub. Begin with a fresh 1.x exercise clone and use `training/e28/limit-base` as the receiving branch baseline (recorded commit `42cf951`).
+In the **2.x → 1.x** workflow, [1.x](https://github.com/rstyczynski/APEX_CICD_E.28) is the local receiver and [2.x](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x) stays on GitHub. Begin with a fresh 1.x exercise clone and use `training/e28/limit-base` as the receiving branch baseline.
 
 ::: {.cli}
 
@@ -391,11 +391,11 @@ git show --stat training/e28/limit-base
 
 ::: {#vscode-reverse-open-graph .vscode-operation}
 
-**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate commit `42cf951` in the Commit column.
+**Find the baseline.** In the Command Palette choose **Git Graph: View Git Graph**. Locate the row labeled `training/e28/limit-base`.
 
 ![The Command Palette offers the Git Graph view.](screenshots/bug59-open-git-graph.png)
 
-![Git Graph shows the receiver baseline 42cf951.](screenshots/bug59-reverse-baseline.png)
+![Git Graph shows the receiver baseline training/e28/limit-base.](screenshots/bug59-reverse-baseline.png)
 
 :::
 
@@ -405,11 +405,11 @@ git show --stat training/e28/limit-base
 
 The 2.x source development replays the original three name-length commits with diagnostics between the first and second. Its protected main receives this preparation through [source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The [source map](tests/reverse-source-map.json) preserves full original and replayed identities.
 
-1. Original `fee54cf54c91240186d4ca5923de02922ad5246c` becomes `764d39bc413dd901f955ef066b2868b3822c132b`: define the shared limit.
-2. Original `83c6bfbaa1bebf6943be953df62397d5910aa17c` becomes `3c5a59155577d977d88b34c79af979eb3bef5ae9`: call the limit from the formatter.
-3. Original `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` becomes `ad8c8f85eb05813613a82d453bae71dc3816e1bb`: install the prerequisite first.
+1. `training/e27/limit` is replayed as `training/e28/limit`: define the shared limit.
+2. `training/e27/formatter` is replayed as `training/e28/formatter`: call the limit from the formatter.
+3. `training/e27/install` is replayed as `training/e28/install`: install the prerequisite first.
 
-Exclude `d362f84f6eb89232fb70494b8b992c128ccedcb6`, the replay of original diagnostic `874ab1719dfc288a5440eedb8edf1b6d6786f972`.
+Leave out the diagnostic replay from [source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2).
 
 ### Explain the SQL dependency
 
@@ -479,9 +479,9 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28
 
 ::: {#vscode-reverse-branch .vscode-operation}
 
-**Create and check out the receiving branch.** Right-click `42cf951`, choose **Create Branch...**, enter `receive/name-limit` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
+**Create and check out the receiving branch.** Right-click `training/e28/limit-base`, choose **Create Branch...**, enter `receive/name-limit` and check **Check out**. Click **Create Branch**. In Git Graph, check that the receiving branch label and the checked-out marker appear at the baseline.
 
-![The Create Branch dialog targets 42cf951 and has Check out enabled.](screenshots/bug59-reverse-create-branch.png)
+![The Create Branch dialog targets training/e28/limit-base and has Check out enabled.](screenshots/bug59-reverse-create-branch.png)
 
 ![The checked-out receiving branch receive/name-limit points to its baseline.](screenshots/bug59-reverse-checkout.png)
 
@@ -489,27 +489,27 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28
 
 ::: {#vscode-reverse-pick-1 .vscode-operation}
 
-**Pick the shared limit first.** Right-click `764d39b`, choose **Cherry Pick...**, enable **Record Origin**, leave **No Commit** unchecked and click **Yes, cherry pick**.
+**Pick the shared limit first.** Right-click `training/e28/limit`, choose **Cherry Pick...**, enable **Record Origin**, leave **No Commit** unchecked and click **Yes, cherry pick**.
 
 ![The source prerequisite commit is selected in the Git Graph context menu.](screenshots/bug59-reverse-cherry-pick-menu.png)
 
-![Git Graph confirms the first pick, 764d39bc.](screenshots/bug59-reverse-cherry-pick-1.png)
+![Git Graph confirms the first receiving pick.](screenshots/bug59-reverse-cherry-pick-1.png)
 
 :::
 
 ::: {#vscode-reverse-pick-2 .vscode-operation}
 
-**Pick the formatter change second.** Apply `3c5a591` with the same options. Skip the diagnostic `d362f84`.
+**Pick the formatter change second.** Apply `training/e28/formatter` with the same options. Skip the diagnostics commit.
 
-![Git Graph confirms the second pick, 3c5a5915.](screenshots/bug59-reverse-cherry-pick-2.png)
+![Git Graph confirms the second receiving pick.](screenshots/bug59-reverse-cherry-pick-2.png)
 
 :::
 
 ::: {#vscode-reverse-pick-3 .vscode-operation}
 
-**Pick the installer change third.** Apply `ad8c8f8` with the same options. Check that the receiving branch shows exactly three new commits.
+**Pick the installer change third.** Apply `training/e28/install` with the same options. Check that the receiving branch shows exactly three new commits.
 
-![Git Graph confirms the third pick, ad8c8f85.](screenshots/bug59-reverse-cherry-pick-3.png)
+![Git Graph confirms the third receiving pick.](screenshots/bug59-reverse-cherry-pick-3.png)
 
 ![The receiving branch contains the three selected changes.](screenshots/bug59-reverse-pick-result.png)
 
@@ -519,11 +519,11 @@ gh pr checks 1 --repo rstyczynski/APEX_CICD_E.28
 
 **Inspect the three source trailers in order.** Click each new receiving commit in Git Graph and scroll its details to the corresponding source SHA.
 
-![The first receiving commit preserves the 764d39b source trailer.](screenshots/bug59-reverse-inspect-1.png)
+![The first receiving commit preserves the shared limit source trailer.](screenshots/bug59-reverse-inspect-1.png)
 
-![The second receiving commit preserves the 3c5a591 source trailer.](screenshots/bug59-reverse-inspect-2.png)
+![The second receiving commit preserves the formatter source trailer.](screenshots/bug59-reverse-inspect-2.png)
 
-![The third receiving commit preserves the ad8c8f8 source trailer.](screenshots/bug59-reverse-inspect-3.png)
+![The third receiving commit preserves the installer source trailer.](screenshots/bug59-reverse-inspect-3.png)
 
 :::
 
@@ -539,7 +539,7 @@ In your browser, open the [actual reverse PR](https://github.com/rstyczynski/APE
 
 ::::
 
-**Checkpoint:** the reverse receiving commits are `4a8412f`, `d63c768`, `f9a68cb`, in that order. Exactly three SQL files change. No diagnostics enter 1.x. The [developer log](tests/reverse-developer.log) passes common, 1.x and transfer contracts, including 80-character acceptance and 81-character refusal, in an isolated Oracle schema with cleanup. Check the [final transfer receipt](tests/transfers.json) and [test record](sprint_E.28_tests.md) for merged identities and independent qualification.
+**Checkpoint:** [the reverse receiving PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) preserves the shared limit, formatter and installer order. Exactly three SQL files change. No diagnostics enter 1.x. The [developer log](tests/reverse-developer.log) passes common, 1.x and transfer contracts, including 80-character acceptance and 81-character refusal, in an isolated Oracle schema with cleanup. Check the [final transfer receipt](tests/transfers.json) and [test record](sprint_E.28_tests.md) for merged identities and independent qualification.
 
 ![Actual reverse PR shows three commits and three SQL files. Diagnostics are absent. Capture 20 supports the diff review.](screenshots/20-reverse-pr-three-files.png)
 

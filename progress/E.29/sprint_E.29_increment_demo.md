@@ -74,7 +74,7 @@ Use the BUG-69 replay releases below for any new deployment. They descend from t
 
 ## 1. Prepare the exact application and toolchain
 
-The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff was 1.x main `0dc0cacedfc8e866f3137202046385497d8f244b` and 2.x main `9971d53829dc527239db8087344ea24dde02a0cc`. The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
+The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff uses the merged [1.x receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) and [2.x source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
 
 This replay uses the prepared Oracle 23.26.3/APEX 24.2 host, Java 21 and qualified SQLcl **25.4.1.0, build 25.4.1.022.0618**. The selected Git state's `.dbtools/project.config.json` must agree with the executing release. Read the actual release/build before every native operation. A newer executable or manually edited version field does not qualify it. [Oracle PROJECT documentation](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) defines native export, stage, verify, release, packaging and deployment. Use slashless staging branches because this pinned client has an observed slash-path verification defect.
 
@@ -196,13 +196,13 @@ Check that Explorer shows **APEX_CICD_E.29**.
 
 ## 2. Select the actual Home-page change
 
-Source 2.x commit `87fca0f` changes the Home title to **Hello/World - partner update** and the submit control from **Create greeting** to **Save partner greeting**. The classic source and readable YAML change together. The underlying Save greeting snapshot PL/SQL process still calls `lab_runtime.record_greeting` and writes the actual immutable Greeting history. Review that process, rather than assuming a button-label change proves persistence.
+On the 2.x sender, `training/e29/page` changes the Home title to **Hello/World - partner update** and the submit control from **Create greeting** to **Save partner greeting**. The classic source and readable YAML change together. The underlying Save greeting snapshot PL/SQL process still calls `lab_runtime.record_greeting` and writes the actual immutable Greeting history. Review that process, rather than assuming a button-label change proves persistence.
 
 ::: {.cli}
 
 ### Replay selection from the recorded receiving main
 
-The sprint PR has already merged. This local replay starts at the historical receiving main baseline `263e004` and creates a separate exercise branch. It does not reset or republish main.
+The sprint PR has already merged. This local replay starts at the historical receiving baseline `training/e29/page-base` and creates a separate exercise branch. It does not reset or republish main.
 
 ```bash
 git -C "$E29_WORK/APEX_CICD_E.29" remote add partner https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git
@@ -241,7 +241,7 @@ Select **Source Control: Focus on Graph View**. Locate the receiving baseline ro
 
 ![The built-in Source Control Graph command.](screenshots/steps/graph-command.png){style="--preview-width: 55.74%"}
 
-Select the baseline row and open its context menu (Shift+F10 or right-click). **Copy Commit Hash** identifies `263e00439a251d8d18b0a191ba3120b57440d634`. On that same row select **Create Branch…**.
+Select the baseline row and open its context menu (Shift+F10 or right-click). Confirm that the row carries the `training/e29/page-base` tag. On that same row select **Create Branch…**.
 
 ![Commit-specific Graph menu with Copy Commit Hash and Create Branch.](screenshots/steps/baseline-actions.png){style="--preview-width: 25.09%"}
 
@@ -257,7 +257,7 @@ Use the Graph reference picker next to **Graph**, filter for **partner/main**, s
 
 ![The partner/main remote branch in the graph filter.](screenshots/steps/partner-filter.png){style="--preview-width: 55.74%"}
 
-Find **feat: show the partner Home update and Save partner greeting control** in that history. Confirm the full source hash `87fca0fc9af49cdb1b736f529183117b80a00724` with its row menu, then choose **Cherry Pick**.
+Find **feat: show the partner Home update and Save partner greeting control** in that history. Confirm that the row carries `training/e29/page`. Select **Copy Commit Hash** to capture its full ID, then choose **Cherry Pick**.
 
 ![Source commit menu with Cherry Pick and Copy Commit Hash.](screenshots/steps/pick-menu.png){style="--preview-width: 25.09%"}
 
@@ -265,13 +265,7 @@ The native pick needs its source trailer. Select **Git: Commit Staged (Amend)**.
 
 ![Amend the new local pick.](screenshots/steps/amend-command.png){style="--preview-width: 55.74%"}
 
-Replace the commit message with the following text. Choose **Commit** at the bottom of the editor.
-
-```text
-feat: show the partner Home update and Save partner greeting control
-
-(cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)
-```
+Keep the subject, add a blank line and append `(cherry picked from commit ID)`. Replace `ID` with the full source commit ID you copied from the row tagged `training/e29/page`. Choose **Commit** at the bottom of the editor.
 
 ![Commit message with the full source trailer.](screenshots/13-vscode-source-trailer.png){style="--preview-width: 41.67%"}
 
@@ -305,12 +299,14 @@ In the progress shell, fetch the two training tags from the receiver and run the
 receiver="$E29_WORK/APEX_CICD_E.29"
 git -C "$receiver" fetch --no-tags origin tag training/e29/page-base tag training/e29/page-pick
 test "$(git -C "$receiver" rev-parse HEAD^)" = "$(git -C "$receiver" rev-parse training/e29/page-base)"
-git -C "$receiver" log -1 --format=%B | grep -Fx '(cherry picked from commit 87fca0fc9af49cdb1b736f529183117b80a00724)'
+git -C "$receiver" fetch --no-tags partner tag training/e29/page
+source_commit=$(git -C "$receiver" rev-parse 'training/e29/page^{commit}')
+git -C "$receiver" log -1 --format=%B | grep -Fx "(cherry picked from commit ${source_commit})"
 git -C "$receiver" diff --exit-code training/e29/page-pick HEAD -- src
 git -C "$receiver" diff --name-only HEAD^ HEAD
 ```
 
-**Checkpoint:** the real attributed receiving pick is `268088c`. [Receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) contains the selected Home change and native receiving delivery corrections. The source trailer and [review receipt](tests/page-pr-reviewed.json) identify the source, base, head and tested candidate. A local replay establishes selection only.
+**Checkpoint:** [Receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) contains the selected Home change and native receiving delivery corrections. The source trailer and [review receipt](tests/page-pr-reviewed.json) identify the source, base, head and tested candidate. A local replay establishes selection only.
 
 ## 3. Review the current candidate and native refusal/recovery
 
@@ -373,7 +369,7 @@ git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-l
 
 The following screenshots show the original sprint tags. Use the corrected tags in the shared download and deployment commands that follow this inspection.
 
-In the receiver status bar click the branch name. Type **v1.2.0** and select the tag at **d3fd318**.
+In the receiver status bar click the branch name. Type **v1.2.0** and select that release tag.
 
 ![Receiving page release v1.2.0.](screenshots/steps/receiver-tag.png){style="--preview-width: 55.74%"}
 

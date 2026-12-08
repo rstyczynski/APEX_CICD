@@ -94,3 +94,13 @@ In two overlapping sessions, the second writer received ORA-00054 while the firs
 ## BUG-69 replay releases
 
 The [seven release receipts](tests/bug69-release-verification.json) identify the native ZIPs, immutable tags, source commits and SHA-256 digests for corrected E.29 and E.30 replays. SQLcl PROJECT staged, verified, froze and packaged the additive correction with build 25.4.1.022.0618. Fresh isolated lab targets preserved the original greeting and configuration through both browser journeys. The migration rerun passed separate Hello and World windows, resumption after both interruptions, mixed contracts, unique request-to-history equality and the zero-changeset repeat. The E.30 minor accepted 80 characters and rejected 81. Older sprint release tags and their original evidence identify the historical exercises.
+
+## Commit identities for the tagged walkthrough
+
+- E.28 handoff: the 1.x receiving merge was `0dc0cacedfc8e866f3137202046385497d8f244b`. The 2.x source-preparation merge was `9971d53829dc527239db8087344ea24dde02a0cc`. [E.28 verification](../E.28/sprint_E.28_tests.md#commit-identities-for-the-tagged-walkthrough)
+- Receiver `training/e29/page-base`: `263e00439a251d8d18b0a191ba3120b57440d634`.
+- Partner `training/e29/page`: `87fca0fc9af49cdb1b736f529183117b80a00724`. This is the source identifier in the cherry-pick trailer.
+- Receiver `training/e29/page-pick`: `268088cc29b44d679037467f041ba075b33425b9`. The graphical replay produced `b2cad6bda82cbb6e8e76a14f735224e40951e745` with the same source tree. [Graphical replay receipt](tests/vscode-replay-verified.json)
+- Receiver `v1.2.0`: `d3fd318357f26f078c11818c3c9d1e81889a68aa`. [Native artifact receipt](tests/page-artifact.json)
+
+The walkthrough resolves the source ID from the partner's training tag before verifying the attribution trailer. [Receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1)

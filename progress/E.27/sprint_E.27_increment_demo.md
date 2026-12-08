@@ -10,11 +10,11 @@ Use the guide's ordinary-terminal training-area step. GitHub access and Git are 
 
 ## Receive one fix — slides 5–6
 
-Sender is 1.x, receiver is local 2.x. Open the recorded 2.0.0 baseline, create local main, fetch partner main and inspect the chosen formatter diff. Apply source 1c12d62 with -x. Stop at the visible count of 1, the trim-only diff and the source attribution. The recorded real Oracle assertion fails before the fix and passes afterward.
+Sender is 1.x, receiver is local 2.x. Open the recorded 2.0.0 baseline, create local main, fetch partner main and inspect the chosen formatter diff. Apply source training/e27/trim with -x. Stop at the visible count of 1, the trim-only diff and the source attribution. The recorded real Oracle assertion fails before the fix and passes afterward.
 
 ## Receive related SQL — slide 7
 
-Sender is 2.x, receiver is local 1.x. Define the length limit, use it in the formatter, and install the pieces in order. Select fee54cf, 83c6bfb and a2df0c8, excluding diagnostics source 874ab17. Stop at count 3, the intended file list, source attribution and the explicit message PASS: diagnostics.sql was left behind. Rehearsal receiving IDs can differ from the original published example.
+Sender is 2.x, receiver is local 1.x. Define the length limit, use it in the formatter, and install the pieces in order. Select training/e27/limit, training/e27/formatter and training/e27/install, excluding diagnostics source training/e27/diagnostics. Stop at count 3, the intended file list, source attribution and the explicit message PASS: diagnostics.sql was left behind. Rehearsal receiving IDs can differ from the original published example.
 
 ## Verify behavior and recognize limits — slides 8–10
 

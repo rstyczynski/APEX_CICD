@@ -53,3 +53,14 @@ The four final gate logs are linked above. Retained earlier gate executions and 
 - [test_run_B3_integration_20261207_222826.log](test_run_B3_integration_20261207_222826.log).
 
 [Red skeleton](tests/skeleton-red.log), [development unit](tests/development-regression-unit.log), [development integration](tests/development-regression-integration.log), [initial hosted run](tests/forward-hosted-initial.log), [dispatch](tests/forward-dispatch.log), [source preparation hosted](tests/source-preparation-hosted.log). Hosted logs explicitly redact transient generated service credentials; native runs remain authoritative. The initial local collection repair re-enabled server output after ALTER SESSION. It changed observation, not assertions.
+
+## Commit identities for the tagged walkthrough
+
+The public training tags and PR records retain these identities:
+
+- Forward baseline `training/e28/trim-base`: `82b4c07f08d938fb9c82f1ddb188bc8494e83d85`. Sender `training/e28/trim`: `1c12d620f2263e3962493669cd31bd6c1ff5e966`.
+- Forward receiving [PR #1](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/1): initial receiving head `83ae48aaca339735f0372ca14b95424ac56d591d`; initial passing candidate `2b49ed74ba3894aa7b224fe1638673ea589854bf`; deliberate failing head `4d4d2caed71dd6b0424abda014efd6c4292c0d6b`; recovered head `05f4d9e2343efb290bf13677d745874e462dc120`; recovered merge candidate `010e0c988b085c7ca82f67fa8d3d7dae8682d133`; merged result `6e5e7df1081daec31c39366f269b23051a4ab051`.
+- Reverse baseline `training/e28/limit-base`: `42cf9514cb495ba44f4d3cac8881fdabe00d76b1`. Source preparation [PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2) merged at `9971d53829dc527239db8087344ea24dde02a0cc`. It published `training/e28/limit`, `training/e28/formatter`, and `training/e28/install` at `764d39bc413dd901f955ef066b2868b3822c132b`, `3c5a59155577d977d88b34c79af979eb3bef5ae9`, and `ad8c8f85eb05813613a82d453bae71dc3816e1bb`. The excluded diagnostic is `d362f84f6eb89232fb70494b8b992c128ccedcb6`. The [source map](tests/reverse-source-map.json) records its original E.27 commit and the other original picks.
+- Reverse receiving [PR #1](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1): `4a8412f75cdf153498245357de2a909c0ed62ab6`, `d63c768061e9fd3e0641b776a8ee7b2928692b34`, and `f9a68cbfea7dc7398ba82c86519051dc729a0518` in order. The tested candidate was `b6f68d119d5132c9384e4000ecb9e49374500502` and the merged result was `0dc0cacedfc8e866f3137202046385497d8f244b`.
+
+See the [transfer receipt](tests/transfers.json) and [hosted merge record](tests/forward-pr-merged.json) for the corresponding review and check results.

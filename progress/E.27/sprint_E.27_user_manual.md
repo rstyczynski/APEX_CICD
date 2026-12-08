@@ -33,7 +33,7 @@ Git stores the fetched history, including versioned file contents, in its intern
 
 A **commit** records a snapshot of your files, with a message describing the change. The original whitespace fix is one commit. Cherry-picking creates a receiving commit with the same change.
 
-Each commit has a **hash**, an identifier calculated by Git, often displayed in shortened form such as `1c12d62`. Git calculates this value. Your receiving commit hashes can differ from the recorded results.
+Each commit has a **hash**, an identifier calculated by Git, often displayed in shortened form. Git calculates this value. Your receiving commit hashes can differ from the recorded results.
 
 A **tag** gives a commit a readable name. For example, `v2.0.0` selects the exact 2.x release from which the forward exercise starts.
 
@@ -62,7 +62,7 @@ printf 'Training folder: %s\n' "$E27_TRAINING"
 
 ## 2. Receive the single fix in 2.x
 
-For **1.x → 2.x**, the receiver is 2.x at `v2.0.0`. The whitespace fix is already on 1.x GitHub main as `1c12d620f2263e3962493669cd31bd6c1ff5e966`.
+For **1.x → 2.x**, the receiver is 2.x at `v2.0.0`. The 1.x sender publishes the whitespace fix as `training/e27/trim`.
 
 ### Clone the 2.x receiver
 
@@ -100,7 +100,7 @@ git diff v2.0.0 HEAD -- sql
 git log -1 --format=%B
 ```
 
-**Checkpoint:** Local `main` is one commit ahead of `v2.0.0`. Only `sql/format_message.sql` changed. The new commit records source `1c12d62`. The [recorded failing assertion](../E.27/tests/forward-before-red.log) and [passing assertion](../E.27/tests/forward-after-green.log) show `ORA-20210: whitespace regression` before the fix and `TRIM_PASS` afterward.
+**Checkpoint:** Local `main` is one commit ahead of `v2.0.0`. Only `sql/format_message.sql` changed. The source trailer identifies the commit at `training/e27/trim`. The [recorded failing assertion](../E.27/tests/forward-before-red.log) and [passing assertion](../E.27/tests/forward-after-green.log) show `ORA-20210: whitespace regression` before the fix and `TRIM_PASS` afterward.
 
 ### Clean up the forward workflow
 
@@ -108,7 +108,7 @@ Preserve any results you need and close any outside terminal using the clone. In
 
 ## 3. Receive the related changes in 1.x
 
-For **2.x → 1.x**, start with a fresh 1.x receiver at `training/e27/trim` (recorded commit `1c12d620f2263e3962493669cd31bd6c1ff5e966`). That published commit already contains the 1.x whitespace fix and is the recorded parent of the three receiving changes.
+For **2.x → 1.x**, start with a fresh 1.x receiver at `training/e27/trim`. That published commit already contains the 1.x whitespace fix and is the recorded parent of the three receiving changes.
 
 ### Clone the 1.x receiver
 
@@ -125,17 +125,17 @@ git config user.email 'foundation-training@example.invalid'
 git status --short --branch
 ```
 
-**Checkpoint:** Local `main` is clean at `1c12d62`.
+**Checkpoint:** Local `main` is clean at `training/e27/trim`.
 
 ### Fetch 2.x and select the dependent commits
 
 Pick these source commits in order:
 
-1. `fee54cf54c91240186d4ca5923de02922ad5246c` adds `sql/greeting_limit.sql`, which returns 80.
-2. `83c6bfbaa1bebf6943be953df62397d5910aa17c` makes `sql/format_message.sql` call the limit.
-3. `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6` updates `sql/install.sql` to compile the limit before the formatter.
+1. `training/e27/limit` adds `sql/greeting_limit.sql`, which returns 80.
+2. `training/e27/formatter` makes `sql/format_message.sql` call the limit.
+3. `training/e27/install` updates `sql/install.sql` to compile the limit before the formatter.
 
-Skip `874ab1719dfc288a5440eedb8edf1b6d6786f972`, which adds the separate 2.x diagnostics file. The [complete reverse SQL](#complete-sql-added-by-the-reverse-transfer) shows how the selected files fit together.
+Skip the change tagged `training/e27/diagnostics`, which adds the separate 2.x diagnostics file. The [complete reverse SQL](#complete-sql-added-by-the-reverse-transfer) shows how the selected files fit together.
 
 Fetch 2.x main and inspect the changed files in all four source commits.
 
@@ -164,7 +164,7 @@ git diff --exit-code training/e27/install HEAD -- sql/greeting_limit.sql sql/for
 test ! -e sql/diagnostics.sql && printf 'PASS: diagnostics.sql was left behind\n'
 ```
 
-**Checkpoint:** Local `main` is three commits ahead of `1c12d62`. The changed files are `sql/greeting_limit.sql`, `sql/format_message.sql` and `sql/install.sql`. The 1.x API still declares `legacy_write`. Diagnostics stays on 2.x. The [transfer map](../E.27/tests/transfer-map.json) and [receiving diff](../E.27/tests/reverse-received.diff) preserve the original result.
+**Checkpoint:** Local `main` is three commits ahead of `training/e27/trim`. The changed files are `sql/greeting_limit.sql`, `sql/format_message.sql` and `sql/install.sql`. The 1.x API still declares `legacy_write`. Diagnostics stays on 2.x. The [transfer map](../E.27/tests/transfer-map.json) and [receiving diff](../E.27/tests/reverse-received.diff) preserve the original result.
 
 ### Clean up the reverse workflow
 
@@ -425,13 +425,13 @@ fi
 
 ## Published source identities
 
-[APEX_CICD_E.27_Foundation_1x v1.1.0](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.0) uses source `f9ee14a6fb2988832142378f15c9da94e137d0cf` and archive SHA-256 `8f8d50011c0db89eff2be9b607640828c82b34f9e849a3d586efa7009a9b6a58`.
+[APEX_CICD_E.27_Foundation_1x v1.1.0](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.0) has its exact source and archive checksum in the [release receipts](../E.27/tests/releases.json).
 
-[APEX_CICD_E.27_Foundation_1x v1.1.1](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.1) uses source `303ab08f0ffe2b8447e635673191507d7befa430` and archive SHA-256 `6287130ae10e42667245e32c3696e916d8c654a8bc82320c5f2b8da7515aa5c8`.
+[APEX_CICD_E.27_Foundation_1x v1.1.1](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x/releases/tag/v1.1.1) has its exact source and archive checksum in the [release receipts](../E.27/tests/releases.json).
 
-[APEX_CICD_E.27_Foundation_2x v2.0.0](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.0) uses source `c590048f59519821a6e6a8ab02b3b39677b60840` and archive SHA-256 `741710475f87985cf8ab940753814d5ef871f055de33390e4d1db00b0e5591c8`.
+[APEX_CICD_E.27_Foundation_2x v2.0.0](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.0) has its exact source and archive checksum in the [release receipts](../E.27/tests/releases.json).
 
-[APEX_CICD_E.27_Foundation_2x v2.0.1](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.1) uses source `3b14831cb1b8df1e32a1b2c6e134af9f5244d2e5` and archive SHA-256 `63d3a623153a3a2e8439665ce0df7587f7981b674e106acfb839b65e4cc81e67`.
+[APEX_CICD_E.27_Foundation_2x v2.0.1](https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x/releases/tag/v2.0.1) has its exact source and archive checksum in the [release receipts](../E.27/tests/releases.json).
 
 The [release inventory](../E.27/tests/releases.json) is machine-readable. A3 downloads all four published archives, verifies checksums/source IDs, compares every archived file byte with its tagged Git source, then runs the actual SQLPlus installer/contracts against fresh Oracle schemas. Hosted jobs separately validate their exact revision before native GitHub release publication. The archived [1.x history](../E.27/tests/foundation-1x.bundle) and [2.x history](../E.27/tests/foundation-2x.bundle) preserve the Git exercise without storing credentials.
 

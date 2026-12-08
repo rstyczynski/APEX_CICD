@@ -31,3 +31,14 @@ Presentation finalization initially required explicit runtime module configurati
 ## Review 1 documentation rehearsal
 
 The revised Git lesson is executed in seven separate command groups from an ordinary non-repository directory, with a temporary training folder and explicit success messages. The eighth, prepared-project block separately passes the real Oracle integration check. [Rehearsal checks](tests/review-1-checks.json) record those outcomes and the refreshed twelve-slide validation. All qualified runtime source hashes are unchanged; the original ordered gates remain applicable. No full regression rerun, novice-human usability pass or independent expert recheck is claimed for a documentation-only correction.
+
+## Commit identities for the tagged walkthrough
+
+The tags below were checked against the public Foundation repositories. Retain the full commit IDs here for traceability. The walkthrough uses the tag names.
+
+- Foundation 1.x `training/e27/trim`: `1c12d620f2263e3962493669cd31bd6c1ff5e966`.
+- Foundation 2.x `v2.0.0`: `c590048f59519821a6e6a8ab02b3b39677b60840`.
+- Foundation 2.x `training/e27/limit`, `training/e27/formatter`, and `training/e27/install`, in that order: `fee54cf54c91240186d4ca5923de02922ad5246c`, `83c6bfbaa1bebf6943be953df62397d5910aa17c`, and `a2df0c83fd6cee92fa245895c0a7aedb0d9175f6`.
+- Foundation 2.x `training/e27/diagnostics`, excluded from the receiving sequence: `874ab1719dfc288a5440eedb8edf1b6d6786f972`.
+
+The [transfer map](tests/transfer-map.json) records the source-to-receiver mapping. The [release receipts](tests/releases.json) record the exact revision and archive SHA-256 for each training release.

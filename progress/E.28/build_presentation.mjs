@@ -62,18 +62,18 @@ divider('Native merge enforcement','A failed Oracle assertion prevents the recei
 s=page('A failing required check prevents merge','The same forward PR recovers after an exact patch restoration');
 s.images.add({blob:await fs.readFile(path.join(work,'failure.png')),contentType:'image/png',alt:'Actual failing required check and disabled merge',fit:'contain',position:{left:55,top:200,width:1170,height:210}});
 text(s,'Failure result','rtrim leaves leading whitespace. Oracle raises -20210.\nGitHub refuses the merge with HTTP 405.',70,444,1130,90,23);
-text(s,'Recovery result','Restore trim, repeat Oracle checks and refresh review.\nNative merge succeeds at 6e5e7df after run 47932644630.',70,548,1130,100,23);
+text(s,'Recovery result','Restore trim, repeat Oracle checks and refresh review.\nForward receiving PR #1 merges after run 47932644630.',70,548,1130,100,23);
 notes(s,['Show actual historical failure run 47932151921 and HTTP refusal. Public lab capability resolved the earlier restriction externally. Strict protection includes administrators. No bypass occurred.'],['progress/E.28/tests/forward-blocked-merge.log','progress/E.28/tests/forward-recovered-hosted.log','progress/E.28/screenshots/17-native-failed-check-merge-disabled.png','progress/E.28/screenshots/19-forward-native-merge-completed.png']);
 divider('Reverse transfer and handoff','Carry verified receiving revisions into E.29 after both merges');
 s=page('Three ordered picks leave diagnostics on 2.x','The actual VS Code replay matches the receiving PR tree');
 s.images.add({blob:await fs.readFile(path.join(work,'reverse.png')),contentType:'image/png',alt:'Actual three graphical reverse picks and excluded diagnostic history',fit:'contain',position:{left:55,top:200,width:1170,height:350}});
-text(s,'Reverse result','Define limit, call limit, install prerequisite first.\nReceiver main 0dc0cac passes Oracle boundaries at 80 and 81 characters.',70,570,1130,85,22);
-notes(s,['Open the receiving PR diff and review, then show merged main. Sources are 764d39b, 3c5a591 and ad8c8f8. Exclude d362f84. A separate local graphical replay does not create another remote PR.'],['progress/E.28/tests/transfers.json','progress/E.28/tests/vscode-reverse-rehearsal.json','progress/E.28/screenshots/25-vscode-reverse-three-picks.png']);
+text(s,'Reverse result','Define limit, call limit, install prerequisite first.\nReverse receiving PR #1 passes Oracle boundaries at 80 and 81 characters.',70,570,1130,85,22);
+notes(s,['Open the receiving PR diff and review, then show merged main. Use training/e28/limit, training/e28/formatter and training/e28/install. Exclude diagnostics from source PR #2. A separate local graphical replay does not create another remote PR.'],['progress/E.28/tests/transfers.json','progress/E.28/tests/vscode-reverse-rehearsal.json','progress/E.28/screenshots/25-vscode-reverse-three-picks.png']);
 s=page('Qualification covers both exact receiving merges','PBI-131 delivers the receiving review lesson');
 bullets(s,['A2: pinned Git selection and wrong-identity refusal pass.','A3: native PR/check provenance and fresh Oracle checks pass for both merges.','B2: four scoped unit regressions pass. B3: bridge and separate-window Oracle regressions pass.','Manual, screenshot gallery and both published modes connect to the actual receiving evidence.'],68,198,1140,430,23);
 notes(s,['Separate synthetic assertion tests from real Git and live Oracle behavior. The test record supplies exact gate selectors and timestamped logs. E.29 and E.30 are planned later work, with no new PBI created.'],['progress/E.28/sprint_E.28_tests.md','progress/E.28/sprint_E.28_requirements_evidence.md']);
 s=page('Questions','Continue from the reviewed receiving revisions in E.29');
-text(s,'Closing result','1.x receiving merge: 0dc0cac\n2.x receiving merge: 6e5e7df\n2.x subsequent source main: 9971d53',70,240,1130,185,29,{typeface:'Courier',bold:true});
+text(s,'Closing result','1.x receiving merge: PR #1\n2.x receiving merge: PR #1\n2.x source preparation: PR #2',70,240,1130,185,29,{typeface:'Courier',bold:true});
 text(s,'Closing state','The manual and evidence identify every reviewed candidate.\nE.29 owns the APEX page transfer and deployment.',70,518,1130,100,23);
 notes(s,['Invite questions and a repeat of any step. No Product Owner reaction or independent-person approval is invented.'],['progress/E.28/sprint_E.28_handover.md','progress/E.28/tests/transfers.json']);
 for(let i=0;i<deck.slides.items.length;i++){
