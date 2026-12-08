@@ -18,6 +18,12 @@ Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint
 
 :::
 
+## From partner pull request to running app {#reviewed-release-path}
+
+In E.28, the receiving team reviewed a SQL change before merging it into its own `main`. Here you use the same process for the Hello/World Home page. Cherry-pick the 2.x page change onto a branch in the 1.x repository and open a **receiving pull request** into 1.x `main`. The diff shows the proposed page change, and the required **receiving-native** check verifies the current merge candidate with SQLcl PROJECT. After the check passes and the maintainer reviews the candidate, the merge puts the approved change on the receiver’s `main`. [E.28 introduction to receiving pull requests](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/#receiving-pr-introduction)
+
+A **Git tag** gives a specific commit a release name. Here `v1.2.0` identifies the receiving release commit on 1.x `main` that contains the reviewed Home-page change. A **GitHub release** publishes downloadable assets for that tag, including the native SQLcl PROJECT package `e29-1.2.0.zip`. You verify that the downloaded package comes from the tagged revision, deploy it through SQLcl, then use **Save partner greeting** and refresh Greeting history to confirm the exact text. That completes the path from the proposed change to the running app.
+
 ## 1. Prepare the exact application and toolchain
 
 The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff was 1.x main `0dc0cacedfc8e866f3137202046385497d8f244b` and 2.x main `9971d53829dc527239db8087344ea24dde02a0cc`. The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
@@ -28,7 +34,7 @@ The original app's E1 release-authority initialization hook and VERIFIER-only re
 
 ### Explain the single-invocation helper
 
-`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It verifies the pinned executable and native metadata, reads transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout, creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. The prepared host's transient file is not a new-host provisioning guide or production credential store. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
+`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It requires compatible `.dbtools/project.config.json` in the selected checkout and verifies the pinned executable before reading transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout. It creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. The prepared host's transient file is not a new-host provisioning guide or production credential store. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
 
 ### Get the progress checkout
 

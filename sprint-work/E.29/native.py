@@ -11,9 +11,17 @@ TOOL=ROOT/'.local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql'
 ENV=os.environ.copy();ENV['JAVA_HOME']=str(ROOT/'.local-apex/tools/jdk-21.0.12.1+1/Contents/Home');ENV.pop('JAVA_TOOL_OPTIONS',None)
 def invoke(directory,sql,log,role='author',arguments=()):
  cfg=Path(directory)/'.dbtools/project.config.json'
+ try:
+  metadata=json.loads(cfg.read_text())
+  project_version=metadata['sqlcl']['version']
+ except FileNotFoundError as error:
+  raise RuntimeError(f'Missing SQLcl project metadata at {cfg}; select the qualified project checkout') from error
+ except (OSError,ValueError,TypeError,KeyError) as error:
+  raise RuntimeError(f'Cannot read SQLcl project version from {cfg}') from error
+ if project_version!='25.4.1.0':
+  raise RuntimeError(f'SQLcl metadata mismatch before operation: {cfg} requires {project_version!r}, expected 25.4.1.0')
  version=subprocess.run([str(TOOL),'-version'],env=ENV,text=True,capture_output=True,check=True).stdout
  if '25.4.1.0' not in version or '25.4.1.022.0618' not in version:raise RuntimeError('Unqualified client identity: '+version)
- if cfg.exists() and json.loads(cfg.read_text())['sqlcl']['version']!='25.4.1.0':raise RuntimeError('SQLcl metadata mismatch before operation')
  private=json.loads(Path(os.environ['E29_TRANSIENT_INPUT']).read_text())
  account=private.get(role,{})
  with tempfile.TemporaryDirectory(prefix='e29-native-') as home:
