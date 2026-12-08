@@ -161,7 +161,7 @@ merge_commit=$(gh pr view 3 -R rstyczynski/APEX_CICD_E.30 --json mergeCommit --j
 git show -s --oneline "${merge_commit}^1"
 ```
 
-The audit prints `dd631b0 Merge pull request #1 from rstyczynski/feature-trim-name`. The log command below uses the tag to refer to that commit.
+The audit prints the merge commit for feature PR #1. The log command below uses the tag to refer to that commit.
 
 The log pins that historical base so it can still show the three receiving SQL commits after PR #3 has merged. Using today's `origin/develop` as the base would exclude those commits because they are already in its history. For a live comparison before a branch is merged, comparing against the current target branch is usually enough. Pin the old base when you want to inspect what was added from that specific point in history.
 
