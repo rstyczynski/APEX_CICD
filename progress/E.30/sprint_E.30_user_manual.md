@@ -101,11 +101,31 @@ The maintainer then checks the integrated `develop` revision, rather than relyin
 
 **Checkpoint:** explain why the original red result, the corrected source head and the tested integrated revision are different pieces of evidence. A successful command exit alone is insufficient.
 
+## Map partner tags to avoid name collisions {#map-partner-tags}
+
+A release tag belongs to its repository. In E.30, the primary and partner repositories both publish `v1.0.0`, and the two tags point to different commits. A Git clone stores tags from all remotes in the same local `refs/tags/` namespace. When fetching from a partner, use a distinct local name for a tag you need from that repository.
+
+Use Terminal A in the primary clone, where the baseline step already fetched its `v1.0.0` from `origin`. If the `partner` remote already exists, confirm its URL with `git remote -v` and start with the tag listing.
+
+Git fetch reads each refspec as `source:destination`. The source is in the partner repository. The destination is in your local clone.
+
+- **Branches.** `+refs/heads/*:refs/remotes/partner/*` updates your `partner/*` remote-tracking branches. The leading `+` lets those tracking refs follow a branch the partner has rewritten.
+- **Release tag.** `refs/tags/v1.0.0:refs/tags/partner/v1.0.0` maps **their published `v1.0.0` to your local `partner/v1.0.0`**. Your clone keeps the primary tag as `v1.0.0`, and both repositories keep publishing their tags as `v1.0.0`.
+
+```{#inspect-partner-tags .bash}
+git remote add partner https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x.git
+git ls-remote --tags --refs partner
+git fetch partner '+refs/heads/*:refs/remotes/partner/*' 'refs/tags/v1.0.0:refs/tags/partner/v1.0.0'
+git tag --list v1.0.0 partner/v1.0.0
+```
+
+The last command lists both local names. Git can also follow other tags on fetched history under their original names.
+
 ## Follow both linked transfers and their selected order
 
 ### Explain fetching and attribution
 
-Both repositories publish `v1.0.0`, and the two tags point to different commits. Git stores tags from all remotes in the same local `refs/tags/` namespace. Fetch the partner's branches and explicitly map its release tag to the local name `partner/v1.0.0`. The two published tag names stay the same.
+Complete [Map partner tags to avoid name collisions](#map-partner-tags) in the primary clone before inspecting the transfers.
 
 The primary repository's `training/e30/receive-name-limit-base` tag names the `feature-trim-name` merge from PR #1. That commit was the tip of `develop` when `receive-name-limit` was created. This example applies NFR-6 by using the tag as the fixed base.
 
@@ -122,17 +142,6 @@ The log pins that historical base so it can still show the three receiving SQL c
 
 `origin/receive-name-limit` is a remote-tracking branch ref. It reflects the last fetched tip from `origin` and can move on a later fetch. The example pins only the base.
 
-**Inspect and fetch the partner's release tag.** In Terminal A, add the partner remote. If it already exists, confirm its URL with `git remote -v` and start with the tag listing. In the fetch, the first refspec maps partner branches under `refs/remotes/partner/`. The second maps the partner’s published `v1.0.0` to the local tag `partner/v1.0.0`. Start from the primary clone where the baseline step fetched `v1.0.0` from `origin`. Git keeps that local tag. Automatic tag following can also bring in other tags on fetched history.
-
-```{#inspect-partner-tags .bash}
-git remote add partner https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x.git
-git ls-remote --tags --refs partner
-git fetch partner '+refs/heads/*:refs/remotes/partner/*' 'refs/tags/v1.0.0:refs/tags/partner/v1.0.0'
-git tag --list v1.0.0 partner/v1.0.0
-```
-
-The local list shows `v1.0.0` from the primary clone and `partner/v1.0.0` from the explicit fetch. Run the next block to fetch the training base from `origin` and inspect the receiving history.
-
 ```bash
 git fetch origin tag training/e30/receive-name-limit-base
 git log --reverse --format='%h %s%n%b' training/e30/receive-name-limit-base..origin/receive-name-limit -- sql
@@ -141,7 +150,7 @@ git ls-tree -r --name-only origin/develop -- sql
 
 ::: {.vscode}
 
-Enter the remote/fetch commands in the integrated terminal, then the history and file-list commands. Read the prerequisite before its dependent formatter. The source-attribution lines retain the upstream E.28 and E.30 chain.
+Run the receiving-history and file-list commands in the same integrated terminal. Read the prerequisite before its dependent formatter. The source-attribution lines retain the upstream E.28 and E.30 chain.
 
 ![The ordered attributed selection and receiving SQL inventory exclude the partner diagnostic.](screenshots/vscode-selected-sql-and-exclusion.png)
 

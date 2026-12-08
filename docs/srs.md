@@ -389,7 +389,7 @@ For acceptance, test every chapter button on GitHub Pages in both modes. After s
 
 When two repositories synchronize through Git fetch, the workflow must preserve the identity of each repository's tags. When the same tag name points to different commits, operators must be able to list each repository's tags and fetch a selected tag into a distinct local ref that identifies its source repository. Fetching must preserve existing local tags and both repositories' published tag names and targets. The workflow documentation must show how to discover, fetch and distinguish those tags. [NFR-6](#quality-requirements-and-initial-release) governs the use of tags to select fixed revisions.
 
-For acceptance, start with a fresh clone of one repository and configure the other as a remote. Use two tags with the same published name and different commit targets. Follow the documented fetch and verify that both local refs resolve to their respective source commits and that both published tags retain their original names and targets. E.30 demonstrates this with `v1.0.0` and `partner/v1.0.0`. [E.30 walkthrough](../progress/E.30/sprint_E.30_user_manual.md#explain-fetching-and-attribution)
+For acceptance, start with a fresh clone of one repository and configure the other as a remote. Use two tags with the same published name and different commit targets. Follow the documented fetch and verify that both local refs resolve to their respective source commits and that both published tags retain their original names and targets. E.30 demonstrates this with `v1.0.0` and `partner/v1.0.0`. [E.30 walkthrough](../progress/E.30/sprint_E.30_user_manual.md#map-partner-tags)
 
 ## Quality requirements and initial release
 
