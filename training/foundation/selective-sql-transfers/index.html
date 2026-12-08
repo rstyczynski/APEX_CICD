@@ -816,18 +816,17 @@ parent of the three receiving changes.</p>
 <section id="clone-the-1.x-receiver" class="level3">
 <h3>Clone the 1.x receiver</h3>
 <div class="cli">
-<p>Use the terminal where you set <code>E27_TRAINING</code>. Clone 1.x,
-then set the local main of this fresh training copy to the recorded
-baseline. Set the training identity before creating the receiving
+<p>Use the terminal where you set <code>E27_TRAINING</code>. Clone 1.x
+at <code>training/e27/trim</code> and create local <code>main</code>
+without an upstream. <code>origin/main</code> remains available for
+comparison. Set the training identity before creating the receiving
 commits.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e27/trim</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> training/e27/trim</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-C</span> main</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&#39;Foundation training&#39;</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> training/e27/trim https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--no-track</span> <span class="at">-c</span> main <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-reverse-clone"></span></p>
@@ -958,7 +957,8 @@ and email.</figcaption>
 </figure>
 </div>
 <p class="checkpoint"><strong>Checkpoint:</strong> Local <code>main</code> is clean at
-<code>training/e27/trim</code>.</p>
+<code>training/e27/trim</code> and has no upstream. The CLI status is
+<code>## main</code>.</p>
 </section>
 <section id="fetch-2.x-and-select-the-dependent-commits" class="level3">
 <h3>Fetch 2.x and select the dependent commits</h3>
