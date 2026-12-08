@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-08T00:12:17.103215+00:00",
+  "retained_target_assertion": "PASS: 369 history /369 details /368 requests, original history and both active consumers retained",
+  "source_and_native_artifacts": "unchanged; prior source/tag/native checks reused with disclosed scope",
+  "gallery": "offline implementation prepared; registry has zero actual images",
+  "browser_attempts": [
+    "Chrome host unavailable",
+    "IAB host unavailable",
+    "native Chrome cgWindowNotFound"
+  ],
+  "native_accessible_windows": {
+    "Chrome": 0,
+    "Safari": 0,
+    "VS Code": 0
+  },
+  "static_checks": "PASS; manual and gallery scripts included",
+  "remaining_acceptance": "actual screenshots/browser greeting/graphical replay/visual navigation/live demo and dependent closure remain unverified"
+}
