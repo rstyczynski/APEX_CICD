@@ -1,0 +1,18 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+E30_NATIVE_MINOR_80_ACCEPTED_81_REJECTED_PASS
+
+
+PL/SQL procedure successfully completed.
+
+
+   [1mGREETING_ID[m [1mGREETING_TEXT[m              
+______________ __________________________ 
+             1 Hello World                
+            21 Hello E30 World release    
+
+E30_NATIVE_PATCH_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

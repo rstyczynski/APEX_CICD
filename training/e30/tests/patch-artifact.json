@@ -1,0 +1,8 @@
+{
+  "tag": "v1.0.1",
+  "source": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+  "archive": "e30-patch-1.2.1.zip",
+  "sha256": "9b725e79cab7a51b08441719a19a313369b197696143756861d7eb0f39289ebb",
+  "native_dist_files": 47,
+  "all_inventory_and_bytes_match_tag": true
+}

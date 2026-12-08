@@ -1,0 +1,38 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+____________ __________ ______________ 
+Hello        2.0.0                   0 
+World        2.0.0                   0 
+
+
+[1mCOMPONENT[m        [1mINSTALLED[m [1mVERSION[m    
+_____________ ____________ __________ 
+Foundation               1 2.0.0      
+Hello                    1 2.0.0      
+World                    1 2.0.0      
+
+
+[1mCOMPONENT[m    [1mVERSION[m    
+____________ __________ 
+Hello        2.0.0      
+World        2.0.0      
+
+Rollback
+declare n number; before_count number; after_count number; begin
+*
+ERROR at line 1:
+ORA-20202: duplicate request
+ORA-06512: at "E29_QUALIFIED.E29_FOUNDATION_V2", line 109
+ORA-06512: at "E29_QUALIFIED.E29_FOUNDATION_V2", line 50
+ORA-06512: at line 1
+ORA-06512: at "E29_QUALIFIED.E29_BRIDGE", line 152
+ORA-06512: at "E29_QUALIFIED.HELLO_CONSUMER", line 5
+ORA-06512: at line 24
+
+https://docs.oracle.com/error-help/db/ora-20202/
+
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-20202/
+https://docs.oracle.com/error-help/db/ora-06512/

@@ -1,0 +1,467 @@
+﻿2026-12-08T11:49:20.3398440Z Current runner version: '2.338.2'
+2026-12-08T11:49:20.3421810Z ##[group]Runner Image Provisioner
+2026-12-08T11:49:20.3422562Z Hosted Compute Agent
+2026-12-08T11:49:20.3423199Z Version: 20261111.635
+2026-12-08T11:49:20.3423751Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T11:49:20.3424374Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T11:49:20.3424994Z Worker ID: {0b8a56da-a449-4d90-94dd-8984d75cd0fc}
+2026-12-08T11:49:20.3425624Z Region: centralus
+2026-12-08T11:49:20.3426146Z Cloud: Azure
+2026-12-08T11:49:20.3426629Z ##[endgroup]
+2026-12-08T11:49:20.3428291Z ##[group]Operating System
+2026-12-08T11:49:20.3428898Z Ubuntu
+2026-12-08T11:49:20.3429358Z 26.04.1
+2026-12-08T11:49:20.3429808Z LTS
+2026-12-08T11:49:20.3430308Z ##[endgroup]
+2026-12-08T11:49:20.3430814Z ##[group]Runner Image
+2026-12-08T11:49:20.3431653Z Image: ubuntu-26.04
+2026-12-08T11:49:20.3432173Z Version: 20261129.15.1
+2026-12-08T11:49:20.3433227Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T11:49:20.3434503Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T11:49:20.3435366Z ##[endgroup]
+2026-12-08T11:49:20.3436301Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T11:49:20.3438177Z Contents: read
+2026-12-08T11:49:20.3438725Z Metadata: read
+2026-12-08T11:49:20.3439188Z ##[endgroup]
+2026-12-08T11:49:20.3440894Z Secret source: Actions
+2026-12-08T11:49:20.3441942Z Cache mode: write
+2026-12-08T11:49:20.3442873Z Prepare workflow directory
+2026-12-08T11:49:20.3795542Z Prepare all required actions
+2026-12-08T11:49:20.3854551Z Getting action download info
+2026-12-08T11:49:20.6014136Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T11:49:20.7720019Z Complete job name: receiving-fixture
+2026-12-08T11:49:20.8236262Z ##[group]Checking docker version
+2026-12-08T11:49:20.8250332Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-08T11:49:20.9593830Z '1.54'
+2026-12-08T11:49:20.9623800Z Docker daemon API version: '1.54'
+2026-12-08T11:49:20.9624464Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-08T11:49:20.9801836Z '1.54'
+2026-12-08T11:49:20.9816223Z Docker client API version: '1.54'
+2026-12-08T11:49:20.9820309Z ##[endgroup]
+2026-12-08T11:49:20.9823363Z ##[group]Clean up resources from previous jobs
+2026-12-08T11:49:20.9828285Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=381d13"
+2026-12-08T11:49:20.9964035Z ##[command]/usr/bin/docker network prune --force --filter "label=381d13"
+2026-12-08T11:49:21.0089360Z ##[endgroup]
+2026-12-08T11:49:21.0089789Z ##[group]Create local container network
+2026-12-08T11:49:21.0098087Z ##[command]/usr/bin/docker network create --label 381d13 github_network_9161d10650ba4cbba8255e7a4b29f79c
+2026-12-08T11:49:21.0525125Z d8d91da293b926a8e285fe9bb3e1a2386a158ab764d888e74a8436b5319a9fbd
+2026-12-08T11:49:21.0551499Z ##[endgroup]
+2026-12-08T11:49:21.0572919Z ##[group]Starting oracle service container
+2026-12-08T11:49:21.0590906Z ##[command]/usr/bin/docker pull gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:49:21.4927442Z 23.26.3-slim-faststart: Pulling from gvenzl/oracle-free
+2026-12-08T11:49:21.6902336Z aded2e633dcb: Pulling fs layer
+2026-12-08T11:49:21.6903403Z ff02e3672d6f: Pulling fs layer
+2026-12-08T11:49:21.6904181Z 4938d42ac84e: Pulling fs layer
+2026-12-08T11:49:21.6904917Z e73e62da10c4: Pulling fs layer
+2026-12-08T11:49:21.6907569Z c98b5ccaeeef: Pulling fs layer
+2026-12-08T11:49:21.6908381Z 5906d8b208ed: Pulling fs layer
+2026-12-08T11:49:21.6909118Z 08cfdc1896da: Pulling fs layer
+2026-12-08T11:49:21.6909581Z 3326d8a3199c: Pulling fs layer
+2026-12-08T11:49:21.6910134Z d1739759989e: Pulling fs layer
+2026-12-08T11:49:23.0775865Z c98b5ccaeeef: Download complete
+2026-12-08T11:49:23.4791214Z d1739759989e: Download complete
+2026-12-08T11:49:23.6793352Z 08cfdc1896da: Download complete
+2026-12-08T11:49:23.6810866Z 3326d8a3199c: Download complete
+2026-12-08T11:49:26.4783718Z 3326d8a3199c: Pull complete
+2026-12-08T11:49:27.6766413Z aded2e633dcb: Download complete
+2026-12-08T11:49:28.7763702Z 5906d8b208ed: Download complete
+2026-12-08T11:49:29.3761849Z e73e62da10c4: Download complete
+2026-12-08T11:49:29.3762388Z ff02e3672d6f: Download complete
+2026-12-08T11:49:29.3767038Z 4938d42ac84e: Download complete
+2026-12-08T11:49:29.9779155Z d1739759989e: Pull complete
+2026-12-08T11:49:32.0791719Z aded2e633dcb: Pull complete
+2026-12-08T11:49:34.1785114Z 5906d8b208ed: Pull complete
+2026-12-08T11:49:35.6771492Z 08cfdc1896da: Pull complete
+2026-12-08T11:49:36.2783335Z e73e62da10c4: Pull complete
+2026-12-08T11:49:39.9776036Z 4938d42ac84e: Pull complete
+2026-12-08T11:49:41.8763114Z c98b5ccaeeef: Pull complete
+2026-12-08T11:49:47.0764308Z ff02e3672d6f: Pull complete
+2026-12-08T11:49:47.7489822Z Digest: sha256:31aa4d1623c302e495e90a35b5ef809c8e51ba800e5a64dd4c2dd6e346ec6831
+2026-12-08T11:49:47.7490841Z Status: Downloaded newer image for gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:49:47.8554385Z docker.io/gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:49:47.8614952Z ##[command]/usr/bin/docker create --name f5bcbb7270204b3c82e32a55e4ffcf18_gvenzloraclefree23263slimfaststart_e107fb --label 381d13 --network github_network_9161d10650ba4cbba8255e7a4b29f79c --network-alias oracle --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 60 -e "ORACLE_RANDOM_PASSWORD=yes" -e GITHUB_ACTIONS=true -e CI=true gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:50:01.6643017Z 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:01.6680704Z ##[command]/usr/bin/docker start 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:01.8450627Z 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:01.8476975Z ##[command]/usr/bin/docker ps --all --filter id=633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-08T11:50:01.8688584Z 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af Up Less than a second (health: starting)
+2026-12-08T11:50:01.8713226Z ##[command]/usr/bin/docker port 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:01.8878012Z ##[endgroup]
+2026-12-08T11:50:01.8886564Z ##[group]Waiting for all services to be ready
+2026-12-08T11:50:01.8899089Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:01.9042255Z starting
+2026-12-08T11:50:01.9067016Z oracle service is starting, waiting 2 seconds before checking again.
+2026-12-08T11:50:03.9067204Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:03.9208961Z starting
+2026-12-08T11:50:03.9242250Z oracle service is starting, waiting 4 seconds before checking again.
+2026-12-08T11:50:08.0308930Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:08.0437417Z starting
+2026-12-08T11:50:08.0452432Z oracle service is starting, waiting 7 seconds before checking again.
+2026-12-08T11:50:15.7905602Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:15.8034692Z starting
+2026-12-08T11:50:15.8048835Z oracle service is starting, waiting 14 seconds before checking again.
+2026-12-08T11:50:30.5448566Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:30.5582819Z healthy
+2026-12-08T11:50:30.5600352Z oracle service is healthy.
+2026-12-08T11:50:30.5601403Z ##[endgroup]
+2026-12-08T11:50:30.5839046Z ##[group]Run actions/checkout@v4
+2026-12-08T11:50:30.5839493Z with:
+2026-12-08T11:50:30.5839679Z   fetch-depth: 0
+2026-12-08T11:50:30.5839894Z   repository: rstyczynski/APEX_CICD_E.30
+2026-12-08T11:50:30.5842426Z   token: ***
+2026-12-08T11:50:30.5842670Z   ssh-strict: true
+2026-12-08T11:50:30.5842895Z   ssh-user: git
+2026-12-08T11:50:30.5843089Z   persist-credentials: true
+2026-12-08T11:50:30.5843294Z   clean: true
+2026-12-08T11:50:30.5843485Z   sparse-checkout-cone-mode: true
+2026-12-08T11:50:30.5843714Z   fetch-tags: false
+2026-12-08T11:50:30.5843900Z   show-progress: true
+2026-12-08T11:50:30.5844127Z   lfs: false
+2026-12-08T11:50:30.5844301Z   submodules: false
+2026-12-08T11:50:30.5844479Z   set-safe-directory: true
+2026-12-08T11:50:30.5844694Z   allow-unsafe-pr-checkout: false
+2026-12-08T11:50:30.5845079Z ##[endgroup]
+2026-12-08T11:50:30.8404992Z Syncing repository: rstyczynski/APEX_CICD_E.30
+2026-12-08T11:50:30.8406706Z ##[group]Getting Git version info
+2026-12-08T11:50:30.8407373Z Working directory is '/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30'
+2026-12-08T11:50:30.8408155Z [command]/usr/bin/git version
+2026-12-08T11:50:30.8411728Z git version 2.56.1
+2026-12-08T11:50:30.8432626Z ##[endgroup]
+2026-12-08T11:50:30.8438035Z Temporarily overriding HOME='/home/runner/work/_temp/20bdf907-863c-4ebd-b001-3357577d30a9' before making global git config changes
+2026-12-08T11:50:30.8439123Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T11:50:30.8442421Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:50:30.8503659Z Deleting the contents of '/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30'
+2026-12-08T11:50:30.8506070Z ##[group]Initializing the repository
+2026-12-08T11:50:30.8510252Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:50:30.8609354Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T11:50:30.8610510Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T11:50:30.8611316Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T11:50:30.8611834Z hint: call:
+2026-12-08T11:50:30.8612167Z hint:
+2026-12-08T11:50:30.8612549Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T11:50:30.8612942Z hint:
+2026-12-08T11:50:30.8613430Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T11:50:30.8614009Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T11:50:30.8614447Z hint:
+2026-12-08T11:50:30.8614712Z hint: 	git branch -m <name>
+2026-12-08T11:50:30.8615077Z hint:
+2026-12-08T11:50:30.8615425Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T11:50:30.8617565Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/.git/
+2026-12-08T11:50:30.8627568Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.30
+2026-12-08T11:50:30.8675909Z ##[endgroup]
+2026-12-08T11:50:30.8676498Z ##[group]Disabling automatic garbage collection
+2026-12-08T11:50:30.8678939Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T11:50:30.8714520Z ##[endgroup]
+2026-12-08T11:50:30.8714980Z ##[group]Setting up auth
+2026-12-08T11:50:30.8720242Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T11:50:30.8763253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T11:50:30.9266183Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T11:50:30.9296140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T11:50:30.9535518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T11:50:30.9565557Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T11:50:30.9798475Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T11:50:30.9832785Z ##[endgroup]
+2026-12-08T11:50:30.9833316Z ##[group]Fetching the repository
+2026-12-08T11:50:30.9841290Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +9eaa31f4c52698688ac2ce34f651428ede57f890:refs/remotes/pull/11/merge
+2026-12-08T11:50:31.4641631Z From https://github.com/rstyczynski/APEX_CICD_E.30
+2026-12-08T11:50:31.4642365Z  * [new branch]      develop                                  -> origin/develop
+2026-12-08T11:50:31.4643184Z  * [new branch]      feature-native-name-limit                -> origin/feature-native-name-limit
+2026-12-08T11:50:31.4643973Z  * [new branch]      feature-trim-name                        -> origin/feature-trim-name
+2026-12-08T11:50:31.4644599Z  * [new branch]      main                                     -> origin/main
+2026-12-08T11:50:31.4645223Z  * [new branch]      receive-name-limit                       -> origin/receive-name-limit
+2026-12-08T11:50:31.4645898Z  * [new branch]      release                                  -> origin/release
+2026-12-08T11:50:31.4646569Z  * [new branch]      release-native-patch                     -> origin/release-native-patch
+2026-12-08T11:50:31.4647337Z  * [new branch]      sync-released-patch                      -> origin/sync-released-patch
+2026-12-08T11:50:31.4648019Z  * [new tag]         v1.0.0                                   -> v1.0.0
+2026-12-08T11:50:31.4648533Z  * [new tag]         v1.0.1                                   -> v1.0.1
+2026-12-08T11:50:31.4649130Z  * [new ref]         9eaa31f4c52698688ac2ce34f651428ede57f890 -> pull/11/merge
+2026-12-08T11:50:31.4650779Z ##[endgroup]
+2026-12-08T11:50:31.4651467Z ##[group]Determining the checkout info
+2026-12-08T11:50:31.4652069Z ##[endgroup]
+2026-12-08T11:50:31.4671776Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T11:50:31.4707104Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T11:50:31.4740747Z ##[group]Checking out the ref
+2026-12-08T11:50:31.4744175Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/11/merge
+2026-12-08T11:50:31.5008685Z Note: switching to 'refs/remotes/pull/11/merge'.
+2026-12-08T11:50:31.5008993Z 
+2026-12-08T11:50:31.5009258Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T11:50:31.5009664Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T11:50:31.5010270Z state without impacting any branches by switching back to a branch.
+2026-12-08T11:50:31.5010596Z 
+2026-12-08T11:50:31.5010837Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T11:50:31.5011510Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T11:50:31.5011817Z 
+2026-12-08T11:50:31.5011948Z   git switch -c <new-branch-name>
+2026-12-08T11:50:31.5012158Z 
+2026-12-08T11:50:31.5012265Z Or undo this operation with:
+2026-12-08T11:50:31.5012463Z 
+2026-12-08T11:50:31.5012575Z   git switch -
+2026-12-08T11:50:31.5012852Z 
+2026-12-08T11:50:31.5013128Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T11:50:31.5013487Z 
+2026-12-08T11:50:31.5013942Z HEAD is now at 9eaa31f Merge 20d9efd4daf9445e2c3f240c73e470aece5c7e4f into 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3
+2026-12-08T11:50:31.5019190Z ##[endgroup]
+2026-12-08T11:50:31.5062320Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T11:50:31.5084044Z 9eaa31f4c52698688ac2ce34f651428ede57f890
+2026-12-08T11:50:31.5299855Z ##[group]Run echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
+2026-12-08T11:50:31.5300464Z [36;1mecho "TESTED_CANDIDATE=$(git rev-parse HEAD)"[0m
+2026-12-08T11:50:31.5300789Z [36;1mgit merge-base --is-ancestor "$HEAD_SHA" HEAD[0m
+2026-12-08T11:50:31.5301296Z [36;1mgit merge-base --is-ancestor "$BASE_SHA" HEAD[0m
+2026-12-08T11:50:31.5301658Z [36;1mgit -c core.whitespace=-blank-at-eof diff --check "$BASE_SHA" HEAD[0m
+2026-12-08T11:50:31.5302030Z [36;1mgit log --reverse --format='%H %s%n%b' "$BASE_SHA..HEAD"[0m
+2026-12-08T11:50:31.5302316Z [36;1mgit diff "$BASE_SHA" HEAD -- sql[0m
+2026-12-08T11:50:31.5337193Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:50:31.5337440Z env:
+2026-12-08T11:50:31.5337667Z   BASE_SHA: 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3
+2026-12-08T11:50:31.5337947Z   HEAD_SHA: 20d9efd4daf9445e2c3f240c73e470aece5c7e4f
+2026-12-08T11:50:31.5338186Z ##[endgroup]
+2026-12-08T11:50:31.5419122Z TESTED_CANDIDATE=9eaa31f4c52698688ac2ce34f651428ede57f890
+2026-12-08T11:50:31.5519649Z 5036466b2e4fd19517621360ab0b13a9f03e6588 feat: add shared greeting length limit prerequisite
+2026-12-08T11:50:31.5520386Z (cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)
+2026-12-08T11:50:31.5520935Z (cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)
+2026-12-08T11:50:31.5521588Z (cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)
+2026-12-08T11:50:31.5522112Z (cherry picked from commit 4439bd5dc68e95e3ebd69f8a52e2514367b2e591)
+2026-12-08T11:50:31.5522443Z 
+2026-12-08T11:50:31.5522745Z 94a2ffefe128f9f190afa5c533957ef19e4f2bce feat: enforce shared greeting length limit
+2026-12-08T11:50:31.5523346Z (cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)
+2026-12-08T11:50:31.5523697Z (cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)
+2026-12-08T11:50:31.5524032Z (cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)
+2026-12-08T11:50:31.5524363Z (cherry picked from commit 8452a8e3dde8ba36f30d6c4586ade8bcd28326b0)
+2026-12-08T11:50:31.5524579Z 
+2026-12-08T11:50:31.5524815Z d8e0245bd3389be18554c4a864adbdf5387aa68f fix: install greeting limit before dependent formatter
+2026-12-08T11:50:31.5525256Z (cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)
+2026-12-08T11:50:31.5525591Z (cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)
+2026-12-08T11:50:31.5525912Z (cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)
+2026-12-08T11:50:31.5526260Z (cherry picked from commit 1ebd702acb0933f1c40b11b3468c28dc25c70bcf)
+2026-12-08T11:50:31.5526463Z 
+2026-12-08T11:50:31.5526692Z 10d91659c235722562c91896fd2e5070ab16c047 Merge pull request #3 from rstyczynski/receive-name-limit
+2026-12-08T11:50:31.5527077Z feat: receive ordered partner greeting guard
+2026-12-08T11:50:31.5527463Z 2a8728253e0e18868ae552ae0556068656f90437 chore: integrate released patch ancestry into development
+2026-12-08T11:50:31.5527765Z 
+2026-12-08T11:50:31.5528035Z 421363e050880a3f7801edb6e7b4a71a6f79706e ci: verify identical candidates on an unprotected native staging branch
+2026-12-08T11:50:31.5528405Z 
+2026-12-08T11:50:31.5528641Z 8e7799f00cf00e91ffb30c2381420e4b60336549 Merge pull request #8 from rstyczynski/sync-released-patch
+2026-12-08T11:50:31.5529070Z chore: return released patch ancestry with native staging repair
+2026-12-08T11:50:31.5529537Z 7cfeed2821eb5d7084b622bf384070443d1cc1fe feat: export the ordered partner name guard as native schema functions
+2026-12-08T11:50:31.5529862Z 
+2026-12-08T11:50:31.5530119Z 218677417c56bc5a303756338d364391ea0cff9b feat: freeze native name guard minor release 1.3.0 and training guidance
+2026-12-08T11:50:31.5530437Z 
+2026-12-08T11:50:31.5530698Z 222706600777948a40fc729bdacbd8fc5d0e5eba test: enable receiving result markers after switching Oracle container
+2026-12-08T11:50:31.5531211Z 
+2026-12-08T11:50:31.5531589Z bfb17d571c66f6d84d738a49881a07713516a92b Merge pull request #9 from rstyczynski/feature-native-name-limit
+2026-12-08T11:50:31.5532601Z feat: qualify the received partner guard as native minor release
+2026-12-08T11:50:31.5533517Z 20d9efd4daf9445e2c3f240c73e470aece5c7e4f Merge pull request #10 from rstyczynski/develop
+2026-12-08T11:50:31.5534116Z release: promote integrated native minor candidate
+2026-12-08T11:50:31.5534599Z 9eaa31f4c52698688ac2ce34f651428ede57f890 Merge 20d9efd4daf9445e2c3f240c73e470aece5c7e4f into 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3
+2026-12-08T11:50:31.5534981Z 
+2026-12-08T11:50:31.5549119Z diff --git a/sql/format_message.sql b/sql/format_message.sql
+2026-12-08T11:50:31.5549528Z index 80a67fa..a28c5ca 100644
+2026-12-08T11:50:31.5549825Z --- a/sql/format_message.sql
+2026-12-08T11:50:31.5550116Z +++ b/sql/format_message.sql
+2026-12-08T11:50:31.5550413Z @@ -1,5 +1,6 @@
+2026-12-08T11:50:31.5550813Z  create or replace function format_message(p_name varchar2) return varchar2 is
+2026-12-08T11:50:31.5551384Z  begin
+2026-12-08T11:50:31.5551898Z +if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
+2026-12-08T11:50:31.5552510Z  return 'Hello '||trim(p_name);
+2026-12-08T11:50:31.5552809Z  end;
+2026-12-08T11:50:31.5552983Z  /
+2026-12-08T11:50:31.5553227Z diff --git a/sql/greeting_limit.sql b/sql/greeting_limit.sql
+2026-12-08T11:50:31.5553723Z new file mode 100644
+2026-12-08T11:50:31.5553976Z index 0000000..49e60ad
+2026-12-08T11:50:31.5554165Z --- /dev/null
+2026-12-08T11:50:31.5554333Z +++ b/sql/greeting_limit.sql
+2026-12-08T11:50:31.5554523Z @@ -0,0 +1,5 @@
+2026-12-08T11:50:31.5554738Z +create or replace function greeting_limit return number is
+2026-12-08T11:50:31.5554987Z +begin
+2026-12-08T11:50:31.5555139Z +return 80;
+2026-12-08T11:50:31.5555289Z +end;
+2026-12-08T11:50:31.5555432Z +/
+2026-12-08T11:50:31.5555612Z diff --git a/sql/install.sql b/sql/install.sql
+2026-12-08T11:50:31.5555844Z index 90a1fd2..35ff7b7 100644
+2026-12-08T11:50:31.5556032Z --- a/sql/install.sql
+2026-12-08T11:50:31.5556201Z +++ b/sql/install.sql
+2026-12-08T11:50:31.5556364Z @@ -1,4 +1,5 @@
+2026-12-08T11:50:31.5556521Z  @@tables.sql
+2026-12-08T11:50:31.5556687Z +@@greeting_limit.sql
+2026-12-08T11:50:31.5556859Z  @@format_message.sql
+2026-12-08T11:50:31.5557022Z  @@save_message.sql
+2026-12-08T11:50:31.5557184Z  @@api.sql
+2026-12-08T11:50:31.5587761Z ##[group]Run docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28
+2026-12-08T11:50:31.5588118Z [36;1mdocker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28[0m
+2026-12-08T11:50:31.5588424Z [36;1mdocker cp sql "$ORACLE_CONTAINER:/tmp/e28/sql"[0m
+2026-12-08T11:50:31.5588711Z [36;1mdocker cp tests "$ORACLE_CONTAINER:/tmp/e28/tests"[0m
+2026-12-08T11:50:31.5589145Z [36;1mdocker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e28 && sqlplus -s / as sysdba @tests/ci.sql'[0m
+2026-12-08T11:50:31.5616278Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:50:31.5616481Z env:
+2026-12-08T11:50:31.5616770Z   ORACLE_CONTAINER: 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:31.5617124Z ##[endgroup]
+2026-12-08T11:50:31.7348934Z 
+2026-12-08T11:50:31.7349491Z Session altered.
+2026-12-08T11:50:31.7349723Z 
+2026-12-08T11:50:31.7731649Z 
+2026-12-08T11:50:31.7732511Z User created.
+2026-12-08T11:50:31.7732720Z 
+2026-12-08T11:50:31.7744129Z 
+2026-12-08T11:50:31.7744387Z Session altered.
+2026-12-08T11:50:31.7744535Z 
+2026-12-08T11:50:31.7971670Z 
+2026-12-08T11:50:31.7972082Z Table created.
+2026-12-08T11:50:31.7972275Z 
+2026-12-08T11:50:31.8096572Z 
+2026-12-08T11:50:31.8096944Z Table created.
+2026-12-08T11:50:31.8097115Z 
+2026-12-08T11:50:31.8187430Z 
+2026-12-08T11:50:31.8187883Z Table created.
+2026-12-08T11:50:31.8188161Z 
+2026-12-08T11:50:31.9637361Z 
+2026-12-08T11:50:31.9638016Z 1 row created.
+2026-12-08T11:50:31.9638436Z 
+2026-12-08T11:50:31.9669278Z 
+2026-12-08T11:50:31.9669700Z 1 row created.
+2026-12-08T11:50:31.9669879Z 
+2026-12-08T11:50:31.9698429Z 
+2026-12-08T11:50:31.9698963Z 1 row created.
+2026-12-08T11:50:31.9699333Z 
+2026-12-08T11:50:31.9713357Z 
+2026-12-08T11:50:31.9713729Z Commit complete.
+2026-12-08T11:50:31.9713909Z 
+2026-12-08T11:50:31.9931631Z 
+2026-12-08T11:50:31.9941877Z Function created.
+2026-12-08T11:50:31.9942206Z 
+2026-12-08T11:50:32.0020218Z 
+2026-12-08T11:50:32.0020484Z Function created.
+2026-12-08T11:50:32.0020687Z 
+2026-12-08T11:50:32.0125001Z 
+2026-12-08T11:50:32.0125378Z Procedure created.
+2026-12-08T11:50:32.0125599Z 
+2026-12-08T11:50:32.0169163Z 
+2026-12-08T11:50:32.0169564Z Package created.
+2026-12-08T11:50:32.0169810Z 
+2026-12-08T11:50:32.0199322Z 
+2026-12-08T11:50:32.0199589Z Package body created.
+2026-12-08T11:50:32.0199801Z 
+2026-12-08T11:50:32.1231183Z COMMON_PASS
+2026-12-08T11:50:32.1231374Z 
+2026-12-08T11:50:32.1231531Z PL/SQL procedure successfully completed.
+2026-12-08T11:50:32.1231802Z 
+2026-12-08T11:50:32.1254209Z 
+2026-12-08T11:50:32.1254449Z PL/SQL procedure successfully completed.
+2026-12-08T11:50:32.1254738Z 
+2026-12-08T11:50:32.1289902Z LINE_1_PASS
+2026-12-08T11:50:32.1290065Z 
+2026-12-08T11:50:32.1290214Z PL/SQL procedure successfully completed.
+2026-12-08T11:50:32.1290443Z 
+2026-12-08T11:50:32.1301281Z 
+2026-12-08T11:50:32.1301534Z PL/SQL procedure successfully completed.
+2026-12-08T11:50:32.1301784Z 
+2026-12-08T11:50:32.1743862Z TRANSFER_PASS
+2026-12-08T11:50:32.1744044Z 
+2026-12-08T11:50:32.1744219Z PL/SQL procedure successfully completed.
+2026-12-08T11:50:32.1744471Z 
+2026-12-08T11:50:32.1744577Z E30_COMPLETE
+2026-12-08T11:50:32.1942639Z Post job cleanup.
+2026-12-08T11:50:32.2676324Z [command]/usr/bin/git version
+2026-12-08T11:50:32.2715331Z git version 2.56.1
+2026-12-08T11:50:32.2749156Z Temporarily overriding HOME='/home/runner/work/_temp/71c7b29d-c5f3-4898-bb49-6433b8983909' before making global git config changes
+2026-12-08T11:50:32.2749967Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T11:50:32.2762134Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:50:32.2789204Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T11:50:32.2820971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T11:50:32.3093999Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T11:50:32.3123166Z http.https://github.com/.extraheader
+2026-12-08T11:50:32.3133341Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T11:50:32.3173409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T11:50:32.3462733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T11:50:32.3486742Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T11:50:32.3853766Z Print service container logs: f5bcbb7270204b3c82e32a55e4ffcf18_gvenzloraclefree23263slimfaststart_e107fb
+2026-12-08T11:50:32.3857277Z ##[command]/usr/bin/docker logs --details 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:32.3981697Z  CONTAINER: starting up...
+2026-12-08T11:50:32.3982499Z  CONTAINER: first database startup, initializing...
+2026-12-08T11:50:32.3983094Z  CONTAINER: starting up Oracle Database...
+2026-12-08T11:50:32.3983437Z  
+2026-12-08T11:50:32.3984092Z  LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 08-DEC-2026 11:50:01
+2026-12-08T11:50:32.3984815Z  
+2026-12-08T11:50:32.3985164Z  Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+2026-12-08T11:50:32.3985535Z  
+2026-12-08T11:50:32.3985819Z  Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+2026-12-08T11:50:32.3986125Z  
+2026-12-08T11:50:32.3986315Z  TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+2026-12-08T11:50:32.3986751Z  System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+2026-12-08T11:50:32.3987191Z  Log messages written to /opt/oracle/diag/tnslsnr/633fe1e0ddd3/listener/alert/log.xml
+2026-12-08T11:50:32.3987855Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:50:32.3988252Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=633fe1e0ddd3)(PORT=1521)))
+2026-12-08T11:50:32.3988567Z  
+2026-12-08T11:50:32.3988803Z  Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:50:32.3989093Z  STATUS of the LISTENER
+2026-12-08T11:50:32.3989277Z  ------------------------
+2026-12-08T11:50:32.3989465Z  Alias                     LISTENER
+2026-12-08T11:50:32.3989731Z  Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+2026-12-08T11:50:32.3990025Z  Start Date                08-DEC-2026 11:50:01
+2026-12-08T11:50:32.3990282Z  Uptime                    0 days 0 hr. 0 min. 0 sec
+2026-12-08T11:50:32.3990516Z  Trace Level               off
+2026-12-08T11:50:32.3990769Z  Security                  ON: Local OS Authentication
+2026-12-08T11:50:32.3991232Z  SNMP                      OFF
+2026-12-08T11:50:32.3991518Z  Default Service           FREE
+2026-12-08T11:50:32.3992022Z  Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+2026-12-08T11:50:32.3992796Z  Listener Log File         /opt/oracle/diag/tnslsnr/633fe1e0ddd3/listener/alert/log.xml
+2026-12-08T11:50:32.3993288Z  Listening Endpoints Summary...
+2026-12-08T11:50:32.3993659Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:50:32.4018081Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=633fe1e0ddd3)(PORT=1521)))
+2026-12-08T11:50:32.4018604Z  The listener supports no services
+2026-12-08T11:50:32.4018924Z  The command completed successfully
+2026-12-08T11:50:32.4019264Z  ORACLE instance started.
+2026-12-08T11:50:32.4019537Z  
+2026-12-08T11:50:32.4019776Z  Total System Global Area 1603398928 bytes
+2026-12-08T11:50:32.4020092Z  Fixed Size		    5033232 bytes
+2026-12-08T11:50:32.4020306Z  Variable Size		  620756992 bytes
+2026-12-08T11:50:32.4020513Z  Database Buffers	  973078528 bytes
+2026-12-08T11:50:32.4020729Z  Redo Buffers		    4530176 bytes
+2026-12-08T11:50:32.4020930Z  Database mounted.
+2026-12-08T11:50:32.4021447Z  Database opened.
+2026-12-08T11:50:32.4021618Z  
+2026-12-08T11:50:32.4021776Z  ORACLE DATABASE VERSION
+2026-12-08T11:50:32.4022054Z  ------------------------------------------------------------------------------------
+2026-12-08T11:50:32.4022454Z  Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+2026-12-08T11:50:32.4022771Z  Version 23.26.3.0.0
+2026-12-08T11:50:32.4022943Z  
+2026-12-08T11:50:32.4023088Z  
+2026-12-08T11:50:32.4023232Z  
+2026-12-08T11:50:32.4023422Z  CONTAINER: Resetting SYS and SYSTEM passwords.
+2026-12-08T11:50:32.4023652Z  
+2026-12-08T11:50:32.4023800Z  User altered.
+2026-12-08T11:50:32.4023959Z  
+2026-12-08T11:50:32.4024097Z  
+2026-12-08T11:50:32.4024437Z  User altered.
+2026-12-08T11:50:32.4024593Z  
+2026-12-08T11:50:32.4024758Z  ############################################
+2026-12-08T11:50:32.4025007Z  ORACLE PASSWORD FOR SYS AND SYSTEM: ZjZhMmYz
+2026-12-08T11:50:32.4025239Z  ############################################
+2026-12-08T11:50:32.4025434Z  
+2026-12-08T11:50:32.4025579Z  #########################
+2026-12-08T11:50:32.4025762Z  DATABASE IS READY TO USE!
+2026-12-08T11:50:32.4025940Z  #########################
+2026-12-08T11:50:32.4026122Z  
+2026-12-08T11:50:32.4026295Z  ####################################################################
+2026-12-08T11:50:32.4026595Z  CONTAINER: The following output is now from the alert_FREE.log file:
+2026-12-08T11:50:32.4026886Z  ####################################################################
+2026-12-08T11:50:32.4027125Z  ===========================================================
+2026-12-08T11:50:32.4027415Z  Unable to obtain current patch information due to error: 20013
+2026-12-08T11:50:32.4027717Z  ===========================================================
+2026-12-08T11:50:32.4027945Z  2026-12-08T11:50:17.170323+00:00
+2026-12-08T11:50:32.4028384Z  PDB$SEED(2):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+2026-12-08T11:50:32.4028703Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+2026-12-08T11:50:32.4028945Z  2026-12-08T11:50:21.299434+00:00
+2026-12-08T11:50:32.4029203Z  FREEPDB1(3):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+2026-12-08T11:50:32.4029522Z  Completed: Pluggable database FREEPDB1 opened read write 
+2026-12-08T11:50:32.4029791Z  Completed: ALTER DATABASE OPEN
+2026-12-08T11:50:32.4029982Z  2026-12-08T11:50:22.645685+00:00
+2026-12-08T11:50:32.4030246Z  Thread 1 advanced to log sequence 13 (LGWR switch),  current SCN: 2303216
+2026-12-08T11:50:32.4030620Z    Current log# 1 seq# 13 mem# 0: /opt/oracle/oradata/FREE/redo01.log
+2026-12-08T11:50:32.4036215Z Stop and remove container: f5bcbb7270204b3c82e32a55e4ffcf18_gvenzloraclefree23263slimfaststart_e107fb
+2026-12-08T11:50:32.4040147Z ##[command]/usr/bin/docker rm --force 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:32.8202132Z 633fe1e0ddd3ed4ea1f46b71b2f22a39a3864f6bf92e5b1f34230320733115af
+2026-12-08T11:50:32.8232716Z Remove container network: github_network_9161d10650ba4cbba8255e7a4b29f79c
+2026-12-08T11:50:32.8237649Z ##[command]/usr/bin/docker network rm github_network_9161d10650ba4cbba8255e7a4b29f79c
+2026-12-08T11:50:32.8853403Z github_network_9161d10650ba4cbba8255e7a4b29f79c
+2026-12-08T11:50:32.8922370Z Cleaning up orphan processes
+2026-12-08T11:50:32.9303473Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,61 @@
+{
+  "primary": {
+    "refs": {
+      "origin/main": "9d034a2a4acca86844089ad7b9add51773cd8047",
+      "origin/develop": "1accdc6981816253bfb2971bb2ba7a886a56d60b",
+      "v1.0.1": "a1cbfe4cab898db24cad5da4c94533f739c0dd2c",
+      "v1.1.0": "c5cd348e889f97c45a2e6a5b66927bc7d44b5f99",
+      "subsequent-development-check": "1accdc6981816253bfb2971bb2ba7a886a56d60b"
+    },
+    "ancestry": [
+      {
+        "ancestor": "v1.0.1",
+        "descendant": "origin/develop",
+        "exit_code": 0
+      },
+      {
+        "ancestor": "v1.1.0",
+        "descendant": "origin/develop",
+        "exit_code": 0
+      },
+      {
+        "ancestor": "v1.1.0",
+        "descendant": "subsequent-development-check",
+        "exit_code": 0
+      }
+    ]
+  },
+  "companion": {
+    "refs": {
+      "origin/main": "c61c3f6177c576dd8ae97db35c20ac56e071bc30",
+      "origin/develop": "c27bbfc8bac5904ede86abb12e02050fda797c1d"
+    },
+    "ancestry": [
+      {
+        "ancestor": "origin/main",
+        "descendant": "origin/develop",
+        "exit_code": 0
+      }
+    ]
+  },
+  "patch_candidate_identity": {
+    "tested_candidate": "52848ff5cac51fce050fda28cf940841f8030c59",
+    "tag": "v1.0.1",
+    "trees": {
+      "52848ff5cac51fce050fda28cf940841f8030c59": "cb37b0faf92c5e19872de02dfad06af91a8e46f8",
+      "v1.0.1": "cb37b0faf92c5e19872de02dfad06af91a8e46f8"
+    },
+    "identical": true,
+    "method": "GitHub Git commit API for ephemeral PR merge candidate and immutable tag"
+  },
+  "minor_candidate_identity": {
+    "tested_candidate": "9eaa31f4c52698688ac2ce34f651428ede57f890",
+    "tag": "v1.1.0",
+    "trees": {
+      "9eaa31f4c52698688ac2ce34f651428ede57f890": "914bf692fea4d6954927d7a5c91a16a0b2434342",
+      "v1.1.0": "914bf692fea4d6954927d7a5c91a16a0b2434342"
+    },
+    "identical": true,
+    "method": "GitHub Git commit API for ephemeral PR merge candidate and immutable tag"
+  }
+}

@@ -1,0 +1,1390 @@
+{
+  "captured_utc": "2026-12-08T12:08:56.496872+00:00",
+  "repositories": {
+    "APEX_CICD_E.30": {
+      "branches": {
+        "develop": "1accdc6981816253bfb2971bb2ba7a886a56d60b",
+        "feature-native-name-limit": "222706600777948a40fc729bdacbd8fc5d0e5eba",
+        "feature-trim-name": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844",
+        "main": "9d034a2a4acca86844089ad7b9add51773cd8047",
+        "receive-name-limit": "d8e0245bd3389be18554c4a864adbdf5387aa68f",
+        "release": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f",
+        "release-native-patch": "b3007957e50db978fd63562a491af83afffdf4f1",
+        "sync-released-patch": "421363e050880a3f7801edb6e7b4a71a6f79706e"
+      },
+      "tags": {
+        "v1.1.0": "9d034a2a4acca86844089ad7b9add51773cd8047",
+        "v1.0.1": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+        "v1.0.0": "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+      },
+      "pull_requests": [
+        {
+          "number": 12,
+          "title": "chore: return validated minor release to subsequent development",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/12",
+          "state": "closed",
+          "merged_at": "2026-12-08T12:04:06Z",
+          "merge_commit_sha": "1accdc6981816253bfb2971bb2ba7a886a56d60b",
+          "body": "Bring tagged main v1.1.0/native1.3.0 into develop through required checks. The workflow now stages the identical commit on native-review-candidate, preserving SQLcl protectedBranches. Verify both released tags are ancestors of the resulting development revision and of a subsequent development branch.",
+          "base": {
+            "ref": "develop",
+            "sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+          },
+          "head": {
+            "ref": "main",
+            "sha": "9d034a2a4acca86844089ad7b9add51773cd8047"
+          },
+          "commits": [
+            {
+              "sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f",
+              "message": "Merge pull request #10 from rstyczynski/develop\n\nrelease: promote integrated native minor candidate",
+              "parents": [
+                "0722216142a423b954b1b403cb97faab082e27d2",
+                "bfb17d571c66f6d84d738a49881a07713516a92b"
+              ]
+            },
+            {
+              "sha": "9d034a2a4acca86844089ad7b9add51773cd8047",
+              "message": "Merge pull request #11 from rstyczynski/release\n\nrelease: promote native minor package 1.3.0 to main",
+              "parents": [
+                "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+                "20d9efd4daf9445e2c3f240c73e470aece5c7e4f"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48053929151/job/147434411751",
+              "head_sha": "9d034a2a4acca86844089ad7b9add51773cd8047"
+            },
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48053929151/job/147434411048",
+              "head_sha": "9d034a2a4acca86844089ad7b9add51773cd8047"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "title": "release: promote native minor package 1.3.0 to main",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/11",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:51:58Z",
+          "merge_commit_sha": "9d034a2a4acca86844089ad7b9add51773cd8047",
+          "body": "Promotes checked release PR10 after integrated develop run48052396821 and release run48052410760 pass both native/fixture jobs. The exact native candidate ZIP deploys successfully, accepts80/rejects81, preserves both stored greetings and full configuration, and retains v1.0.1 ancestry. This main integration requires both checks again before tag v1.1.0 and full byte comparison/publication.",
+          "base": {
+            "ref": "main",
+            "sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+          },
+          "head": {
+            "ref": "release",
+            "sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f"
+          },
+          "commits": [
+            {
+              "sha": "5036466b2e4fd19517621360ab0b13a9f03e6588",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)\n(cherry picked from commit 4439bd5dc68e95e3ebd69f8a52e2514367b2e591)",
+              "parents": [
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            },
+            {
+              "sha": "94a2ffefe128f9f190afa5c533957ef19e4f2bce",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)\n(cherry picked from commit 8452a8e3dde8ba36f30d6c4586ade8bcd28326b0)",
+              "parents": [
+                "5036466b2e4fd19517621360ab0b13a9f03e6588"
+              ]
+            },
+            {
+              "sha": "d8e0245bd3389be18554c4a864adbdf5387aa68f",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)\n(cherry picked from commit 1ebd702acb0933f1c40b11b3468c28dc25c70bcf)",
+              "parents": [
+                "94a2ffefe128f9f190afa5c533957ef19e4f2bce"
+              ]
+            },
+            {
+              "sha": "10d91659c235722562c91896fd2e5070ab16c047",
+              "message": "Merge pull request #3 from rstyczynski/receive-name-limit\n\nfeat: receive ordered partner greeting guard",
+              "parents": [
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f",
+                "d8e0245bd3389be18554c4a864adbdf5387aa68f"
+              ]
+            },
+            {
+              "sha": "2a8728253e0e18868ae552ae0556068656f90437",
+              "message": "chore: integrate released patch ancestry into development",
+              "parents": [
+                "10d91659c235722562c91896fd2e5070ab16c047",
+                "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+              ]
+            },
+            {
+              "sha": "421363e050880a3f7801edb6e7b4a71a6f79706e",
+              "message": "ci: verify identical candidates on an unprotected native staging branch",
+              "parents": [
+                "2a8728253e0e18868ae552ae0556068656f90437"
+              ]
+            },
+            {
+              "sha": "8e7799f00cf00e91ffb30c2381420e4b60336549",
+              "message": "Merge pull request #8 from rstyczynski/sync-released-patch\n\nchore: return released patch ancestry with native staging repair",
+              "parents": [
+                "10d91659c235722562c91896fd2e5070ab16c047",
+                "421363e050880a3f7801edb6e7b4a71a6f79706e"
+              ]
+            },
+            {
+              "sha": "7cfeed2821eb5d7084b622bf384070443d1cc1fe",
+              "message": "feat: export the ordered partner name guard as native schema functions",
+              "parents": [
+                "8e7799f00cf00e91ffb30c2381420e4b60336549"
+              ]
+            },
+            {
+              "sha": "218677417c56bc5a303756338d364391ea0cff9b",
+              "message": "feat: freeze native name guard minor release 1.3.0 and training guidance",
+              "parents": [
+                "7cfeed2821eb5d7084b622bf384070443d1cc1fe"
+              ]
+            },
+            {
+              "sha": "222706600777948a40fc729bdacbd8fc5d0e5eba",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "218677417c56bc5a303756338d364391ea0cff9b"
+              ]
+            },
+            {
+              "sha": "bfb17d571c66f6d84d738a49881a07713516a92b",
+              "message": "Merge pull request #9 from rstyczynski/feature-native-name-limit\n\nfeat: qualify the received partner guard as native minor release",
+              "parents": [
+                "8e7799f00cf00e91ffb30c2381420e4b60336549",
+                "222706600777948a40fc729bdacbd8fc5d0e5eba"
+              ]
+            },
+            {
+              "sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f",
+              "message": "Merge pull request #10 from rstyczynski/develop\n\nrelease: promote integrated native minor candidate",
+              "parents": [
+                "0722216142a423b954b1b403cb97faab082e27d2",
+                "bfb17d571c66f6d84d738a49881a07713516a92b"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48053451193/job/147432780749",
+              "head_sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48053451193/job/147432780407",
+              "head_sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "title": "release: promote integrated native minor candidate",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/10",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:49:10Z",
+          "merge_commit_sha": "20d9efd4daf9445e2c3f240c73e470aece5c7e4f",
+          "body": "Promotes feature PR9 after fixture and native checks pass on run48051947989. The branch contains validated v1.0.1 ancestry from PR8, selected ordered guard source from partner PR2/receiver PR3, and native PROJECT release1.3.0. Actual candidate deployment passes native limit80 acceptance/81 rejection plus exact browser-history/configuration preservation. This release integration requires both checks again before main promotion.",
+          "base": {
+            "ref": "release",
+            "sha": "0722216142a423b954b1b403cb97faab082e27d2"
+          },
+          "head": {
+            "ref": "develop",
+            "sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+          },
+          "commits": [
+            {
+              "sha": "5036466b2e4fd19517621360ab0b13a9f03e6588",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)\n(cherry picked from commit 4439bd5dc68e95e3ebd69f8a52e2514367b2e591)",
+              "parents": [
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            },
+            {
+              "sha": "94a2ffefe128f9f190afa5c533957ef19e4f2bce",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)\n(cherry picked from commit 8452a8e3dde8ba36f30d6c4586ade8bcd28326b0)",
+              "parents": [
+                "5036466b2e4fd19517621360ab0b13a9f03e6588"
+              ]
+            },
+            {
+              "sha": "d8e0245bd3389be18554c4a864adbdf5387aa68f",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)\n(cherry picked from commit 1ebd702acb0933f1c40b11b3468c28dc25c70bcf)",
+              "parents": [
+                "94a2ffefe128f9f190afa5c533957ef19e4f2bce"
+              ]
+            },
+            {
+              "sha": "d29bb601da397de93636566de8b4c780607db0f2",
+              "message": "Merge pull request #4 from rstyczynski/release\n\nrelease: promote checked patch to main",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "10d91659c235722562c91896fd2e5070ab16c047",
+              "message": "Merge pull request #3 from rstyczynski/receive-name-limit\n\nfeat: receive ordered partner greeting guard",
+              "parents": [
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f",
+                "d8e0245bd3389be18554c4a864adbdf5387aa68f"
+              ]
+            },
+            {
+              "sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+              "message": "Merge pull request #6 from rstyczynski/release\n\nrelease: promote native patch package to main",
+              "parents": [
+                "d29bb601da397de93636566de8b4c780607db0f2",
+                "0722216142a423b954b1b403cb97faab082e27d2"
+              ]
+            },
+            {
+              "sha": "2a8728253e0e18868ae552ae0556068656f90437",
+              "message": "chore: integrate released patch ancestry into development",
+              "parents": [
+                "10d91659c235722562c91896fd2e5070ab16c047",
+                "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+              ]
+            },
+            {
+              "sha": "421363e050880a3f7801edb6e7b4a71a6f79706e",
+              "message": "ci: verify identical candidates on an unprotected native staging branch",
+              "parents": [
+                "2a8728253e0e18868ae552ae0556068656f90437"
+              ]
+            },
+            {
+              "sha": "8e7799f00cf00e91ffb30c2381420e4b60336549",
+              "message": "Merge pull request #8 from rstyczynski/sync-released-patch\n\nchore: return released patch ancestry with native staging repair",
+              "parents": [
+                "10d91659c235722562c91896fd2e5070ab16c047",
+                "421363e050880a3f7801edb6e7b4a71a6f79706e"
+              ]
+            },
+            {
+              "sha": "7cfeed2821eb5d7084b622bf384070443d1cc1fe",
+              "message": "feat: export the ordered partner name guard as native schema functions",
+              "parents": [
+                "8e7799f00cf00e91ffb30c2381420e4b60336549"
+              ]
+            },
+            {
+              "sha": "218677417c56bc5a303756338d364391ea0cff9b",
+              "message": "feat: freeze native name guard minor release 1.3.0 and training guidance",
+              "parents": [
+                "7cfeed2821eb5d7084b622bf384070443d1cc1fe"
+              ]
+            },
+            {
+              "sha": "222706600777948a40fc729bdacbd8fc5d0e5eba",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "218677417c56bc5a303756338d364391ea0cff9b"
+              ]
+            },
+            {
+              "sha": "bfb17d571c66f6d84d738a49881a07713516a92b",
+              "message": "Merge pull request #9 from rstyczynski/feature-native-name-limit\n\nfeat: qualify the received partner guard as native minor release",
+              "parents": [
+                "8e7799f00cf00e91ffb30c2381420e4b60336549",
+                "222706600777948a40fc729bdacbd8fc5d0e5eba"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48052410760/job/147429226226",
+              "head_sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48052410760/job/147429225572",
+              "head_sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+            },
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48052396821/job/147429186576",
+              "head_sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48052396821/job/147429186119",
+              "head_sha": "bfb17d571c66f6d84d738a49881a07713516a92b"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "feat: qualify the received partner guard as native minor release",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/9",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:42:44Z",
+          "merge_commit_sha": "bfb17d571c66f6d84d738a49881a07713516a92b",
+          "body": "Starts at develop after checked patch return PR8, retaining v1.0.1 ancestry. Exports the ordered partner GREETING_LIMIT and dependent FORMAT_MESSAGE, stages and verifies against current develop, then freezes native package1.3.0. The SQL fixture retains the original selected source order and excludes partner_diagnostic.sql. Both receiving jobs must pass before integration. README/diagrams link the CLI and VS Code training journey. Candidate native deployment, boundary/readback preservation and later release/main promotions remain mandatory before tag v1.1.0.",
+          "base": {
+            "ref": "develop",
+            "sha": "8e7799f00cf00e91ffb30c2381420e4b60336549"
+          },
+          "head": {
+            "ref": "feature-native-name-limit",
+            "sha": "222706600777948a40fc729bdacbd8fc5d0e5eba"
+          },
+          "commits": [
+            {
+              "sha": "7cfeed2821eb5d7084b622bf384070443d1cc1fe",
+              "message": "feat: export the ordered partner name guard as native schema functions",
+              "parents": [
+                "8e7799f00cf00e91ffb30c2381420e4b60336549"
+              ]
+            },
+            {
+              "sha": "218677417c56bc5a303756338d364391ea0cff9b",
+              "message": "feat: freeze native name guard minor release 1.3.0 and training guidance",
+              "parents": [
+                "7cfeed2821eb5d7084b622bf384070443d1cc1fe"
+              ]
+            },
+            {
+              "sha": "222706600777948a40fc729bdacbd8fc5d0e5eba",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "218677417c56bc5a303756338d364391ea0cff9b"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48051947989/job/147427644160",
+              "head_sha": "222706600777948a40fc729bdacbd8fc5d0e5eba"
+            },
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48051947989/job/147427643787",
+              "head_sha": "222706600777948a40fc729bdacbd8fc5d0e5eba"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "chore: return released patch ancestry with native staging repair",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/8",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:36:04Z",
+          "merge_commit_sha": "8e7799f00cf00e91ffb30c2381420e4b60336549",
+          "body": "Replaces PR #7, whose native check correctly refused PROJECT stage on a branch named main. This development branch merges the exact released main history and stages the unchanged reviewed candidate on the temporary native-review-candidate CI branch. SQLcl protectedBranches and GitHub required checks remain enforced. The native source tree and tool metadata must remain unchanged by validation. v1.0.1 must be an ancestor after this merge before the next native feature begins.",
+          "base": {
+            "ref": "develop",
+            "sha": "10d91659c235722562c91896fd2e5070ab16c047"
+          },
+          "head": {
+            "ref": "sync-released-patch",
+            "sha": "421363e050880a3f7801edb6e7b4a71a6f79706e"
+          },
+          "commits": [
+            {
+              "sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+              "message": "Merge pull request #2 from rstyczynski/develop\n\nrelease: promote validated whitespace patch candidate",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            },
+            {
+              "sha": "d29bb601da397de93636566de8b4c780607db0f2",
+              "message": "Merge pull request #4 from rstyczynski/release\n\nrelease: promote checked patch to main",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "0ad683842a7843984ac0e209a493aee3122536a8",
+              "message": "feat: prepare native trim patch export and visible verification job",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "857c90a94162d7607dd571f931b95fd0b18df2e7",
+              "message": "feat: freeze native SQLcl patch release 1.2.1",
+              "parents": [
+                "0ad683842a7843984ac0e209a493aee3122536a8"
+              ]
+            },
+            {
+              "sha": "fd2f87a568925b7a2928d8fe920e0f18efc3095f",
+              "message": "ci: preserve native generated EOF while checking authored whitespace",
+              "parents": [
+                "857c90a94162d7607dd571f931b95fd0b18df2e7"
+              ]
+            },
+            {
+              "sha": "b3007957e50db978fd63562a491af83afffdf4f1",
+              "message": "ci: restage released candidates with native PROJECT before diff verification",
+              "parents": [
+                "fd2f87a568925b7a2928d8fe920e0f18efc3095f"
+              ]
+            },
+            {
+              "sha": "0722216142a423b954b1b403cb97faab082e27d2",
+              "message": "Merge pull request #5 from rstyczynski/release-native-patch\n\nrelease: qualify native trim function package 1.2.1",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+                "b3007957e50db978fd63562a491af83afffdf4f1"
+              ]
+            },
+            {
+              "sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+              "message": "Merge pull request #6 from rstyczynski/release\n\nrelease: promote native patch package to main",
+              "parents": [
+                "d29bb601da397de93636566de8b4c780607db0f2",
+                "0722216142a423b954b1b403cb97faab082e27d2"
+              ]
+            },
+            {
+              "sha": "2a8728253e0e18868ae552ae0556068656f90437",
+              "message": "chore: integrate released patch ancestry into development",
+              "parents": [
+                "10d91659c235722562c91896fd2e5070ab16c047",
+                "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+              ]
+            },
+            {
+              "sha": "421363e050880a3f7801edb6e7b4a71a6f79706e",
+              "message": "ci: verify identical candidates on an unprotected native staging branch",
+              "parents": [
+                "2a8728253e0e18868ae552ae0556068656f90437"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48049911254/job/147420667285",
+              "head_sha": "421363e050880a3f7801edb6e7b4a71a6f79706e"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48049911254/job/147420667135",
+              "head_sha": "421363e050880a3f7801edb6e7b4a71a6f79706e"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "chore: return released patch history to develop",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/7",
+          "state": "closed",
+          "merged_at": null,
+          "merge_commit_sha": "b0e2a528e67007ac542ae45fc0d7f1f16b3c9f3c",
+          "body": "Bring validated main tag v1.0.1/native1.2.1 back into develop, retaining the already integrated ordered name-limit receiving selection. Both the released patch ancestry and the next minor feature must remain traceable. This PR tests the integrated development revision before new native development.",
+          "base": {
+            "ref": "develop",
+            "sha": "10d91659c235722562c91896fd2e5070ab16c047"
+          },
+          "head": {
+            "ref": "main",
+            "sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+          },
+          "commits": [
+            {
+              "sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+              "message": "Merge pull request #2 from rstyczynski/develop\n\nrelease: promote validated whitespace patch candidate",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            },
+            {
+              "sha": "d29bb601da397de93636566de8b4c780607db0f2",
+              "message": "Merge pull request #4 from rstyczynski/release\n\nrelease: promote checked patch to main",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "0ad683842a7843984ac0e209a493aee3122536a8",
+              "message": "feat: prepare native trim patch export and visible verification job",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "857c90a94162d7607dd571f931b95fd0b18df2e7",
+              "message": "feat: freeze native SQLcl patch release 1.2.1",
+              "parents": [
+                "0ad683842a7843984ac0e209a493aee3122536a8"
+              ]
+            },
+            {
+              "sha": "fd2f87a568925b7a2928d8fe920e0f18efc3095f",
+              "message": "ci: preserve native generated EOF while checking authored whitespace",
+              "parents": [
+                "857c90a94162d7607dd571f931b95fd0b18df2e7"
+              ]
+            },
+            {
+              "sha": "b3007957e50db978fd63562a491af83afffdf4f1",
+              "message": "ci: restage released candidates with native PROJECT before diff verification",
+              "parents": [
+                "fd2f87a568925b7a2928d8fe920e0f18efc3095f"
+              ]
+            },
+            {
+              "sha": "0722216142a423b954b1b403cb97faab082e27d2",
+              "message": "Merge pull request #5 from rstyczynski/release-native-patch\n\nrelease: qualify native trim function package 1.2.1",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+                "b3007957e50db978fd63562a491af83afffdf4f1"
+              ]
+            },
+            {
+              "sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+              "message": "Merge pull request #6 from rstyczynski/release\n\nrelease: promote native patch package to main",
+              "parents": [
+                "d29bb601da397de93636566de8b4c780607db0f2",
+                "0722216142a423b954b1b403cb97faab082e27d2"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "failure",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48049471707/job/147419120842",
+              "head_sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48049471707/job/147419120652",
+              "head_sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "release: promote native patch package to main",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/6",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:24:20Z",
+          "merge_commit_sha": "6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3",
+          "body": "Promotes PR #5 after fixture and native PROJECT verification pass on run48048257044. Native restaging qualifies the frozen candidate with PROJECT before source/distribution diff verification; source and tool metadata must remain unchanged in the check. SQLcl release1.2.1 contains the trim function selected by #1; tag v1.0.1 will be created only after this checked promotion and actual target validation. Both jobs are required by main protection.",
+          "base": {
+            "ref": "main",
+            "sha": "d29bb601da397de93636566de8b4c780607db0f2"
+          },
+          "head": {
+            "ref": "release",
+            "sha": "0722216142a423b954b1b403cb97faab082e27d2"
+          },
+          "commits": [
+            {
+              "sha": "0ad683842a7843984ac0e209a493aee3122536a8",
+              "message": "feat: prepare native trim patch export and visible verification job",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "857c90a94162d7607dd571f931b95fd0b18df2e7",
+              "message": "feat: freeze native SQLcl patch release 1.2.1",
+              "parents": [
+                "0ad683842a7843984ac0e209a493aee3122536a8"
+              ]
+            },
+            {
+              "sha": "fd2f87a568925b7a2928d8fe920e0f18efc3095f",
+              "message": "ci: preserve native generated EOF while checking authored whitespace",
+              "parents": [
+                "857c90a94162d7607dd571f931b95fd0b18df2e7"
+              ]
+            },
+            {
+              "sha": "b3007957e50db978fd63562a491af83afffdf4f1",
+              "message": "ci: restage released candidates with native PROJECT before diff verification",
+              "parents": [
+                "fd2f87a568925b7a2928d8fe920e0f18efc3095f"
+              ]
+            },
+            {
+              "sha": "0722216142a423b954b1b403cb97faab082e27d2",
+              "message": "Merge pull request #5 from rstyczynski/release-native-patch\n\nrelease: qualify native trim function package 1.2.1",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+                "b3007957e50db978fd63562a491af83afffdf4f1"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48048767265/job/147416728915",
+              "head_sha": "0722216142a423b954b1b403cb97faab082e27d2"
+            },
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48048767265/job/147416728412",
+              "head_sha": "0722216142a423b954b1b403cb97faab082e27d2"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "release: qualify native trim function package 1.2.1",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/5",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:20:16Z",
+          "merge_commit_sha": "0722216142a423b954b1b403cb97faab082e27d2",
+          "body": "Release preparation for the selected trim fix from source PR #1 and partner receiving PR rstyczynski/APEX_CICD_E.30_Foundation_2x#1. Approved SQLcl 25.4.1.0/build25.4.1.022.0618 exports FORMAT_MESSAGE, stages it, verifies source/distribution correspondence and freezes PROJECT release1.2.1. Native verification is visible in a separate Actions job; Oracle fixture checks remain separate. E.30 training tag v1.0.1 will identify the resulting main commit after promotion, not substitute for the native package version.",
+          "base": {
+            "ref": "release",
+            "sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+          },
+          "head": {
+            "ref": "release-native-patch",
+            "sha": "b3007957e50db978fd63562a491af83afffdf4f1"
+          },
+          "commits": [
+            {
+              "sha": "0ad683842a7843984ac0e209a493aee3122536a8",
+              "message": "feat: prepare native trim patch export and visible verification job",
+              "parents": [
+                "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+              ]
+            },
+            {
+              "sha": "857c90a94162d7607dd571f931b95fd0b18df2e7",
+              "message": "feat: freeze native SQLcl patch release 1.2.1",
+              "parents": [
+                "0ad683842a7843984ac0e209a493aee3122536a8"
+              ]
+            },
+            {
+              "sha": "fd2f87a568925b7a2928d8fe920e0f18efc3095f",
+              "message": "ci: preserve native generated EOF while checking authored whitespace",
+              "parents": [
+                "857c90a94162d7607dd571f931b95fd0b18df2e7"
+              ]
+            },
+            {
+              "sha": "b3007957e50db978fd63562a491af83afffdf4f1",
+              "message": "ci: restage released candidates with native PROJECT before diff verification",
+              "parents": [
+                "fd2f87a568925b7a2928d8fe920e0f18efc3095f"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-native",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48048257044/job/147414946593",
+              "head_sha": "b3007957e50db978fd63562a491af83afffdf4f1"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48048257044/job/147414946070",
+              "head_sha": "b3007957e50db978fd63562a491af83afffdf4f1"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "release: promote checked patch to main",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/4",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:10:00Z",
+          "merge_commit_sha": "d29bb601da397de93636566de8b4c780607db0f2",
+          "body": "Promotes release PR #2 after its receiving Oracle checks. Feature lineage: #1; linked receiving partner PR rstyczynski/APEX_CICD_E.30_Foundation_2x#1. Separate main integration check is mandatory before tagging. Native app package and deployment receipts are still pending.",
+          "base": {
+            "ref": "main",
+            "sha": "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+          },
+          "head": {
+            "ref": "release",
+            "sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+          },
+          "commits": [
+            {
+              "sha": "1be2ec602c342b6794f73a8eaebcd34debe6c8bd",
+              "message": "test: require whitespace correction in feature review",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+              ]
+            },
+            {
+              "sha": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844",
+              "message": "fix: trim greeting name whitespace",
+              "parents": [
+                "1be2ec602c342b6794f73a8eaebcd34debe6c8bd"
+              ]
+            },
+            {
+              "sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f",
+              "message": "Merge pull request #1 from rstyczynski/feature-trim-name\n\nfix: trim partner greeting names",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844"
+              ]
+            },
+            {
+              "sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+              "message": "Merge pull request #2 from rstyczynski/develop\n\nrelease: promote validated whitespace patch candidate",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48046742012/job/147409744545",
+              "head_sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "feat: receive ordered partner greeting guard",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/3",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:10:08Z",
+          "merge_commit_sha": "10d91659c235722562c91896fd2e5070ab16c047",
+          "body": "Receiving selection from original https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2. Attributed order: 4439bd5 prerequisite, 8452a8e dependent formatter, 1ebd702 install ordering. Partner-only sql/partner_diagnostic.sql is deliberately excluded. Receiving tests must prove trim regression plus 80/81 boundary before integration. Native APEX and migration acceptance remain separate.",
+          "base": {
+            "ref": "develop",
+            "sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+          },
+          "head": {
+            "ref": "receive-name-limit",
+            "sha": "d8e0245bd3389be18554c4a864adbdf5387aa68f"
+          },
+          "commits": [
+            {
+              "sha": "5036466b2e4fd19517621360ab0b13a9f03e6588",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)\n(cherry picked from commit 4439bd5dc68e95e3ebd69f8a52e2514367b2e591)",
+              "parents": [
+                "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+              ]
+            },
+            {
+              "sha": "94a2ffefe128f9f190afa5c533957ef19e4f2bce",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)\n(cherry picked from commit 8452a8e3dde8ba36f30d6c4586ade8bcd28326b0)",
+              "parents": [
+                "5036466b2e4fd19517621360ab0b13a9f03e6588"
+              ]
+            },
+            {
+              "sha": "d8e0245bd3389be18554c4a864adbdf5387aa68f",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)\n(cherry picked from commit 1ebd702acb0933f1c40b11b3468c28dc25c70bcf)",
+              "parents": [
+                "94a2ffefe128f9f190afa5c533957ef19e4f2bce"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48046686608/job/147409551855",
+              "head_sha": "d8e0245bd3389be18554c4a864adbdf5387aa68f"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "release: promote validated whitespace patch candidate",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/2",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:08:07Z",
+          "merge_commit_sha": "a09eb7e8bd27653a517f072355f4ab850ca25e25",
+          "body": "Promotes feature PR #1 after failed Oracle whitespace check, policy-refused merge, correction 4f0e91c and passing receiving-fixture run 48046116071. Receiving counterpart: https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1. This promotion requires its own passing integration check. Native deployment is pending.",
+          "base": {
+            "ref": "release",
+            "sha": "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+          },
+          "head": {
+            "ref": "develop",
+            "sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+          },
+          "commits": [
+            {
+              "sha": "1be2ec602c342b6794f73a8eaebcd34debe6c8bd",
+              "message": "test: require whitespace correction in feature review",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+              ]
+            },
+            {
+              "sha": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844",
+              "message": "fix: trim greeting name whitespace",
+              "parents": [
+                "1be2ec602c342b6794f73a8eaebcd34debe6c8bd"
+              ]
+            },
+            {
+              "sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f",
+              "message": "Merge pull request #1 from rstyczynski/feature-trim-name\n\nfix: trim partner greeting names",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f",
+                "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48046419647/job/147408634542",
+              "head_sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+            },
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48046396963/job/147408566115",
+              "head_sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+            }
+          ]
+        },
+        {
+          "number": 1,
+          "title": "fix: trim partner greeting names",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/1",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:06:10Z",
+          "merge_commit_sha": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f",
+          "body": "E.30 original 1.x feature PR. Receiving Oracle assertions intentionally expose the missing whitespace correction first. The same PR will be corrected and revalidated before integration. Native APEX source remains the explicitly pinned E.29 baseline; SQL fixture results do not prove native deployment.",
+          "base": {
+            "ref": "develop",
+            "sha": "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+          },
+          "head": {
+            "ref": "feature-trim-name",
+            "sha": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844"
+          },
+          "commits": [
+            {
+              "sha": "1be2ec602c342b6794f73a8eaebcd34debe6c8bd",
+              "message": "test: require whitespace correction in feature review",
+              "parents": [
+                "6e57279d2f3f490e4f36bea559bea121b32ca14f"
+              ]
+            },
+            {
+              "sha": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844",
+              "message": "fix: trim greeting name whitespace",
+              "parents": [
+                "1be2ec602c342b6794f73a8eaebcd34debe6c8bd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48046116071/job/147407613808",
+              "head_sha": "4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844"
+            }
+          ]
+        }
+      ]
+    },
+    "APEX_CICD_E.30_Foundation_2x": {
+      "branches": {
+        "develop": "c27bbfc8bac5904ede86abb12e02050fda797c1d",
+        "feature-name-limit": "37542506368a86c274952e919b47d394aca3058a",
+        "main": "c61c3f6177c576dd8ae97db35c20ac56e071bc30",
+        "qualify-receiving-line2": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d",
+        "receive-trim-name": "59b88f82a16a23ae37f9832f0c57831c2a737d8c",
+        "release": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6"
+      },
+      "tags": {
+        "v1.0.0": "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+      },
+      "pull_requests": [
+        {
+          "number": 6,
+          "title": "chore: return checked partner delivery history to develop",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/6",
+          "state": "closed",
+          "merged_at": "2026-12-08T12:04:10Z",
+          "merge_commit_sha": "c27bbfc8bac5904ede86abb12e02050fda797c1d",
+          "body": "Return the correctly qualified 2.x receiving history from main after separately checked develop/release and release/main PRs. Primary E.30 supplies native package publication. This PR checks the subsequent partner development ancestry without replaying or rewriting prior source commits.",
+          "base": {
+            "ref": "develop",
+            "sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896"
+          },
+          "head": {
+            "ref": "main",
+            "sha": "c61c3f6177c576dd8ae97db35c20ac56e071bc30"
+          },
+          "commits": [
+            {
+              "sha": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6",
+              "message": "Merge pull request #4 from rstyczynski/develop\n\nrelease: promote the corrected 2x receiving fixture",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4",
+                "5f5c00ae0e387d05692a438ae3b7ef126f4f1896"
+              ]
+            },
+            {
+              "sha": "c61c3f6177c576dd8ae97db35c20ac56e071bc30",
+              "message": "Merge pull request #5 from rstyczynski/release\n\nrelease: deliver the checked 2x receiving fixture on main",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4",
+                "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48053943939/job/147434460558",
+              "head_sha": "c61c3f6177c576dd8ae97db35c20ac56e071bc30"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "release: deliver the checked 2x receiving fixture on main",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/5",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:52:13Z",
+          "merge_commit_sha": "c61c3f6177c576dd8ae97db35c20ac56e071bc30",
+          "body": "Separate checked release-to-main promotion after develop-to-release PR4 passes run48052435432. The corrected 2.x template API, invalid-template refusal and selected trim/ordered guard assertions pass. This partner delivery demonstrates the real receiving fixture/history path. Primary E.30 separately publishes and deploys native app packages; no simulation archive is labeled a native SQLcl release.",
+          "base": {
+            "ref": "main",
+            "sha": "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+          },
+          "head": {
+            "ref": "release",
+            "sha": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6"
+          },
+          "commits": [
+            {
+              "sha": "7c90390de33171a97672ba121be2bd2d241711fd",
+              "message": "test: require whitespace correction in feature review\n\n(cherry picked from commit 1be2ec602c342b6794f73a8eaebcd34debe6c8bd)",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+              ]
+            },
+            {
+              "sha": "59b88f82a16a23ae37f9832f0c57831c2a737d8c",
+              "message": "fix: trim greeting name whitespace\n\n(cherry picked from commit 4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844)",
+              "parents": [
+                "7c90390de33171a97672ba121be2bd2d241711fd"
+              ]
+            },
+            {
+              "sha": "359e7332416554b7160500745fcf14cd6058c848",
+              "message": "Merge pull request #1 from rstyczynski/receive-trim-name\n\nfix: receive selected 1.x whitespace correction",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4",
+                "59b88f82a16a23ae37f9832f0c57831c2a737d8c"
+              ]
+            },
+            {
+              "sha": "4439bd5dc68e95e3ebd69f8a52e2514367b2e591",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)",
+              "parents": [
+                "359e7332416554b7160500745fcf14cd6058c848"
+              ]
+            },
+            {
+              "sha": "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)",
+              "parents": [
+                "4439bd5dc68e95e3ebd69f8a52e2514367b2e591"
+              ]
+            },
+            {
+              "sha": "1ebd702acb0933f1c40b11b3468c28dc25c70bcf",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)",
+              "parents": [
+                "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0"
+              ]
+            },
+            {
+              "sha": "37542506368a86c274952e919b47d394aca3058a",
+              "message": "feat: retain unrelated partner diagnostic",
+              "parents": [
+                "1ebd702acb0933f1c40b11b3468c28dc25c70bcf"
+              ]
+            },
+            {
+              "sha": "da72423910a5ea5383891c94543ac50eaa7bb1aa",
+              "message": "Merge pull request #2 from rstyczynski/feature-name-limit\n\nfeat: share ordered greeting length guard",
+              "parents": [
+                "359e7332416554b7160500745fcf14cd6058c848",
+                "37542506368a86c274952e919b47d394aca3058a"
+              ]
+            },
+            {
+              "sha": "7e22a4d4339ab06cb6cc4a376075128646f82a84",
+              "message": "fix: qualify partner selections against the genuine 2x fixture API",
+              "parents": [
+                "da72423910a5ea5383891c94543ac50eaa7bb1aa"
+              ]
+            },
+            {
+              "sha": "96b9b3106b53f1e1c1c022429b4cb624889e3491",
+              "message": "docs: connect partner branch and release diagrams to the training guide",
+              "parents": [
+                "7e22a4d4339ab06cb6cc4a376075128646f82a84"
+              ]
+            },
+            {
+              "sha": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "96b9b3106b53f1e1c1c022429b4cb624889e3491"
+              ]
+            },
+            {
+              "sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896",
+              "message": "Merge pull request #3 from rstyczynski/qualify-receiving-line2\n\nfix: requalify selected SQL against the genuine 2x receiving API",
+              "parents": [
+                "da72423910a5ea5383891c94543ac50eaa7bb1aa",
+                "fc4eed316150bfbcdf5db4b64684afb52bd2f67d"
+              ]
+            },
+            {
+              "sha": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6",
+              "message": "Merge pull request #4 from rstyczynski/develop\n\nrelease: promote the corrected 2x receiving fixture",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4",
+                "5f5c00ae0e387d05692a438ae3b7ef126f4f1896"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48053464349/job/147432825287",
+              "head_sha": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "release: promote the corrected 2x receiving fixture",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/4",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:49:16Z",
+          "merge_commit_sha": "cf1b8ee99bdf566552c55ef6e7a7a57739c617a6",
+          "body": "Integrates source/receiving selections after PR3 restores the genuine E.28 2.x template_write API, invalid-template rejection and explicit PASS markers. Run48051960653 and fresh local Oracle line2 qualification pass. Initial LINE_1 checks are explicitly superseded for line2 acceptance. This checked promotion follows the same develop/release/main process; primary E.30 owns native application package publication.",
+          "base": {
+            "ref": "release",
+            "sha": "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+          },
+          "head": {
+            "ref": "develop",
+            "sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896"
+          },
+          "commits": [
+            {
+              "sha": "7c90390de33171a97672ba121be2bd2d241711fd",
+              "message": "test: require whitespace correction in feature review\n\n(cherry picked from commit 1be2ec602c342b6794f73a8eaebcd34debe6c8bd)",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+              ]
+            },
+            {
+              "sha": "59b88f82a16a23ae37f9832f0c57831c2a737d8c",
+              "message": "fix: trim greeting name whitespace\n\n(cherry picked from commit 4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844)",
+              "parents": [
+                "7c90390de33171a97672ba121be2bd2d241711fd"
+              ]
+            },
+            {
+              "sha": "359e7332416554b7160500745fcf14cd6058c848",
+              "message": "Merge pull request #1 from rstyczynski/receive-trim-name\n\nfix: receive selected 1.x whitespace correction",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4",
+                "59b88f82a16a23ae37f9832f0c57831c2a737d8c"
+              ]
+            },
+            {
+              "sha": "4439bd5dc68e95e3ebd69f8a52e2514367b2e591",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)",
+              "parents": [
+                "359e7332416554b7160500745fcf14cd6058c848"
+              ]
+            },
+            {
+              "sha": "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)",
+              "parents": [
+                "4439bd5dc68e95e3ebd69f8a52e2514367b2e591"
+              ]
+            },
+            {
+              "sha": "1ebd702acb0933f1c40b11b3468c28dc25c70bcf",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)",
+              "parents": [
+                "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0"
+              ]
+            },
+            {
+              "sha": "37542506368a86c274952e919b47d394aca3058a",
+              "message": "feat: retain unrelated partner diagnostic",
+              "parents": [
+                "1ebd702acb0933f1c40b11b3468c28dc25c70bcf"
+              ]
+            },
+            {
+              "sha": "da72423910a5ea5383891c94543ac50eaa7bb1aa",
+              "message": "Merge pull request #2 from rstyczynski/feature-name-limit\n\nfeat: share ordered greeting length guard",
+              "parents": [
+                "359e7332416554b7160500745fcf14cd6058c848",
+                "37542506368a86c274952e919b47d394aca3058a"
+              ]
+            },
+            {
+              "sha": "7e22a4d4339ab06cb6cc4a376075128646f82a84",
+              "message": "fix: qualify partner selections against the genuine 2x fixture API",
+              "parents": [
+                "da72423910a5ea5383891c94543ac50eaa7bb1aa"
+              ]
+            },
+            {
+              "sha": "96b9b3106b53f1e1c1c022429b4cb624889e3491",
+              "message": "docs: connect partner branch and release diagrams to the training guide",
+              "parents": [
+                "7e22a4d4339ab06cb6cc4a376075128646f82a84"
+              ]
+            },
+            {
+              "sha": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "96b9b3106b53f1e1c1c022429b4cb624889e3491"
+              ]
+            },
+            {
+              "sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896",
+              "message": "Merge pull request #3 from rstyczynski/qualify-receiving-line2\n\nfix: requalify selected SQL against the genuine 2x receiving API",
+              "parents": [
+                "da72423910a5ea5383891c94543ac50eaa7bb1aa",
+                "fc4eed316150bfbcdf5db4b64684afb52bd2f67d"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48052435432/job/147429307134",
+              "head_sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "fix: requalify selected SQL against the genuine 2x receiving API",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/3",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:42:52Z",
+          "merge_commit_sha": "5f5c00ae0e387d05692a438ae3b7ef126f4f1896",
+          "body": "The first E.30 seed copied the 1.x fixture API into this line2 repository. Earlier LINE_1 results are invalid as evidence of the 2.x contract. Restore the authoritative E.28 c590048 template_write contract and invalid-template rejection, retaining the exact selected formatter/prerequisite changes. Receiving checks now exercise both 2.x template behavior and the selected trim/80/81 assertions. Linked originals: primary https://github.com/rstyczynski/APEX_CICD_E.30/pull/1 and ordered source #2. The correction preserves the historical seed/tag and explicitly supersedes its incorrect fixture interpretation.",
+          "base": {
+            "ref": "develop",
+            "sha": "da72423910a5ea5383891c94543ac50eaa7bb1aa"
+          },
+          "head": {
+            "ref": "qualify-receiving-line2",
+            "sha": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d"
+          },
+          "commits": [
+            {
+              "sha": "7e22a4d4339ab06cb6cc4a376075128646f82a84",
+              "message": "fix: qualify partner selections against the genuine 2x fixture API",
+              "parents": [
+                "da72423910a5ea5383891c94543ac50eaa7bb1aa"
+              ]
+            },
+            {
+              "sha": "96b9b3106b53f1e1c1c022429b4cb624889e3491",
+              "message": "docs: connect partner branch and release diagrams to the training guide",
+              "parents": [
+                "7e22a4d4339ab06cb6cc4a376075128646f82a84"
+              ]
+            },
+            {
+              "sha": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d",
+              "message": "test: enable receiving result markers after switching Oracle container",
+              "parents": [
+                "96b9b3106b53f1e1c1c022429b4cb624889e3491"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48051960653/job/147427683801",
+              "head_sha": "fc4eed316150bfbcdf5db4b64684afb52bd2f67d"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "feat: share ordered greeting length guard",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:10:04Z",
+          "merge_commit_sha": "da72423910a5ea5383891c94543ac50eaa7bb1aa",
+          "body": "Original reverse-direction E.30 feature. Replays E.28 prerequisite 4a8412f, dependent formatter d63c768 and install-order correction f9a68cb in that order. Receiving Oracle assertions enforce 80 accepted / 81 rejected and trim behavior. The native APEX PROJECT baseline remains unchanged. Receiving PR will link its attributed selection back here.",
+          "base": {
+            "ref": "develop",
+            "sha": "359e7332416554b7160500745fcf14cd6058c848"
+          },
+          "head": {
+            "ref": "feature-name-limit",
+            "sha": "37542506368a86c274952e919b47d394aca3058a"
+          },
+          "commits": [
+            {
+              "sha": "4439bd5dc68e95e3ebd69f8a52e2514367b2e591",
+              "message": "feat: add shared greeting length limit prerequisite\n\n(cherry picked from commit fee54cf54c91240186d4ca5923de02922ad5246c)\n(cherry picked from commit 764d39bc413dd901f955ef066b2868b3822c132b)\n(cherry picked from commit 4a8412f75cdf153498245357de2a909c0ed62ab6)",
+              "parents": [
+                "359e7332416554b7160500745fcf14cd6058c848"
+              ]
+            },
+            {
+              "sha": "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0",
+              "message": "feat: enforce shared greeting length limit\n\n(cherry picked from commit 83c6bfbaa1bebf6943be953df62397d5910aa17c)\n(cherry picked from commit 3c5a59155577d977d88b34c79af979eb3bef5ae9)\n(cherry picked from commit d63c768061e9fd3e0641b776a8ee7b2928692b34)",
+              "parents": [
+                "4439bd5dc68e95e3ebd69f8a52e2514367b2e591"
+              ]
+            },
+            {
+              "sha": "1ebd702acb0933f1c40b11b3468c28dc25c70bcf",
+              "message": "fix: install greeting limit before dependent formatter\n\n(cherry picked from commit a2df0c83fd6cee92fa245895c0a7aedb0d9175f6)\n(cherry picked from commit ad8c8f85eb05813613a82d453bae71dc3816e1bb)\n(cherry picked from commit f9a68cbfea7dc7398ba82c86519051dc729a0518)",
+              "parents": [
+                "8452a8e3dde8ba36f30d6c4586ade8bcd28326b0"
+              ]
+            },
+            {
+              "sha": "37542506368a86c274952e919b47d394aca3058a",
+              "message": "feat: retain unrelated partner diagnostic",
+              "parents": [
+                "1ebd702acb0933f1c40b11b3468c28dc25c70bcf"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48046669520/job/147409491905",
+              "head_sha": "37542506368a86c274952e919b47d394aca3058a"
+            }
+          ]
+        },
+        {
+          "number": 1,
+          "title": "fix: receive selected 1.x whitespace correction",
+          "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1",
+          "state": "closed",
+          "merged_at": "2026-12-08T11:07:19Z",
+          "merge_commit_sha": "359e7332416554b7160500745fcf14cd6058c848",
+          "body": "Receiving selection from original https://github.com/rstyczynski/APEX_CICD_E.30/pull/1. Ordered attributed picks retain the regression assertion and formatter correction; receiving Oracle checks must pass before integration. No unrelated native APEX source edits are included. Release/deployment evidence remains separate.",
+          "base": {
+            "ref": "develop",
+            "sha": "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+          },
+          "head": {
+            "ref": "receive-trim-name",
+            "sha": "59b88f82a16a23ae37f9832f0c57831c2a737d8c"
+          },
+          "commits": [
+            {
+              "sha": "7c90390de33171a97672ba121be2bd2d241711fd",
+              "message": "test: require whitespace correction in feature review\n\n(cherry picked from commit 1be2ec602c342b6794f73a8eaebcd34debe6c8bd)",
+              "parents": [
+                "6b8dd686c64cee412cb93c2b439a8ae1297172b4"
+              ]
+            },
+            {
+              "sha": "59b88f82a16a23ae37f9832f0c57831c2a737d8c",
+              "message": "fix: trim greeting name whitespace\n\n(cherry picked from commit 4f0e91c2564e30c3b2b7bfb20cbc3aeff81c8844)",
+              "parents": [
+                "7c90390de33171a97672ba121be2bd2d241711fd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "name": "receiving-fixture",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/actions/runs/48046201462/job/147407907612",
+              "head_sha": "59b88f82a16a23ae37f9832f0c57831c2a737d8c"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

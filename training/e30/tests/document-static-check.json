@@ -1,0 +1,9 @@
+{
+  "scope": "E.30 local HTML, full readable chat archive, screenshot gallery, local series index and synchronized complete SQL",
+  "html_files": 23,
+  "local_links_checked": 1951,
+  "displayed_SQL_sources": 29,
+  "gallery_captures": 39,
+  "failures": [],
+  "pass": true
+}

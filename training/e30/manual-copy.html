@@ -1,0 +1,32 @@
+<style>
+.manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }
+@media print { .manual-copy { display: none } }
+</style>
+<script>
+function addCopyControl(source, container, label) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'manual-copy';
+  button.textContent = label;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Selected — press Ctrl+C or ⌘C';
+    }
+  });
+  button.addEventListener('blur', () => { button.textContent = label; });
+  container.after(button);
+}
+document.querySelectorAll('pre.bash, pre.sql.editor-input').forEach(pre => {
+  addCopyControl(pre.querySelector('code'), pre.parentElement.matches('div.sourceCode') ?
+    pre.parentElement : pre, pre.matches('.bash') ? 'Copy commands' : 'Copy SQL');
+});
+document.querySelectorAll('.field-input').forEach(field => addCopyControl(field, field, 'Copy'));
+</script>

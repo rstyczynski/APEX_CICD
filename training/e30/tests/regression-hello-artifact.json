@@ -1,0 +1,8 @@
+{
+  "tag": "v2.0.0",
+  "source": "af1b0dbbdf48fc5c45493d3c3c6951ab962cc196",
+  "archive": "e29-hello-2.0.0.zip",
+  "sha256": "cf5427f6eead243f6e8c8cae477bd5ccac1f032ab367f6961a6b74e6b2545e9b",
+  "native_dist_files": 49,
+  "all_inventory_and_bytes_match_tag": true
+}

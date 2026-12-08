@@ -1,0 +1,72 @@
+{
+  "APEX_CICD_E.30": [
+    {
+      "baseRefName": "main",
+      "headRefName": "release",
+      "mergeCommit": {
+        "oid": "d29bb601da397de93636566de8b4c780607db0f2"
+      },
+      "number": 4,
+      "state": "MERGED",
+      "title": "release: promote checked patch to main",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/4"
+    },
+    {
+      "baseRefName": "develop",
+      "headRefName": "receive-name-limit",
+      "mergeCommit": {
+        "oid": "10d91659c235722562c91896fd2e5070ab16c047"
+      },
+      "number": 3,
+      "state": "MERGED",
+      "title": "feat: receive ordered partner greeting guard",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/3"
+    },
+    {
+      "baseRefName": "release",
+      "headRefName": "develop",
+      "mergeCommit": {
+        "oid": "a09eb7e8bd27653a517f072355f4ab850ca25e25"
+      },
+      "number": 2,
+      "state": "MERGED",
+      "title": "release: promote validated whitespace patch candidate",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/2"
+    },
+    {
+      "baseRefName": "develop",
+      "headRefName": "feature-trim-name",
+      "mergeCommit": {
+        "oid": "dd631b0e87c5937c72ab489c7a7647e11dee6a4f"
+      },
+      "number": 1,
+      "state": "MERGED",
+      "title": "fix: trim partner greeting names",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30/pull/1"
+    }
+  ],
+  "APEX_CICD_E.30_Foundation_2x": [
+    {
+      "baseRefName": "develop",
+      "headRefName": "feature-name-limit",
+      "mergeCommit": {
+        "oid": "da72423910a5ea5383891c94543ac50eaa7bb1aa"
+      },
+      "number": 2,
+      "state": "MERGED",
+      "title": "feat: share ordered greeting length guard",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2"
+    },
+    {
+      "baseRefName": "develop",
+      "headRefName": "receive-trim-name",
+      "mergeCommit": {
+        "oid": "359e7332416554b7160500745fcf14cd6058c848"
+      },
+      "number": 1,
+      "state": "MERGED",
+      "title": "fix: receive selected 1.x whitespace correction",
+      "url": "https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1"
+    }
+  ]
+}

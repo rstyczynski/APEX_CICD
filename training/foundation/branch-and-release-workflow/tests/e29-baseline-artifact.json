@@ -1,0 +1,8 @@
+{
+  "tag": "v1.1.3",
+  "source": "62fa8ff57cb4ac043e15889f8476b5f4ba616a83",
+  "archive": "e29-1.1.3.zip",
+  "sha256": "3382c2b766643dbce19784afc54bf09b084c4e25579c1727c321add5732f40bd",
+  "native_dist_files": 47,
+  "all_inventory_and_bytes_match_tag": true
+}

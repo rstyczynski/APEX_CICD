@@ -1,0 +1,31 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+Table E30_PRESERVED_HISTORY created.
+
+
+Table E30_PRESERVED_HELLO_CFG created.
+
+
+Table E30_PRESERVED_WORLD_CFG created.
+
+
+   [1mAPPLICATION_ID[m [1mOWNER[m        [1mALIAS[m        
+_________________ ____________ ____________ 
+           830001 E30_PATCH    E30-PATCH    
+
+
+[1mPAGE_TITLE[m                  
+___________________________ 
+APEX Delivery Laboratory    
+
+
+[1mLABEL[m              
+__________________ 
+Create greeting    
+
+
+   [1mGREETING_ID[m [1mGREETING_TEXT[m    
+______________ ________________ 
+             1 Hello World      
+
+E29_NATIVE_COMPLETE

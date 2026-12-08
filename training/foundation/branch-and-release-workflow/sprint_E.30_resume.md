@@ -1,0 +1,7 @@
+# E.30 continuation and verified state
+
+The initial attempt ended incomplete at local checkpoint4c2f7aa3. The next user instruction explicitly requested continuation and immediate history preservation; timestamped snapshots at11:10 and12:08 UTC retain the preceding attempt and renewal with coverage limits. This continuation completed the real native patch/minor promotions, actual browser save, fresh migration replay and final teaching material; the checkpoint is not used as proof of those later outcomes.
+
+Current exact source/PR/check identities are in tests/hosted-evidence.json. Published native ZIP inventories and bytes match their immutable tags. Tests/final-ancestry.json proves candidate/tag tree identity and released/subsequent development ancestry. Tests/final-native-readback.log rechecks actual native boundaries and the preserved single browser result. The [test record](sprint_E.30_tests.md), [checklist](sprint_E.30_requirements_evidence.md), [handover](sprint_E.30_handover.md) and [closure](sprint_E.30_closure.md) own final evidence and lifecycle. Do not replay one-time seeds or successful fixed-ID requests on completed targets.
+
+Unrelated prior-sprint working changes remain preserved. Source work is in APEX_CICD_E.30 and its authorized companion; final progress publication targets APEX_CICD origin. No external blocker was established. Any future continuation must refresh the supported readable chat archive before work, inspect actual state, and avoid treating this narrative alone as verification.

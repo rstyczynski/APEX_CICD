@@ -1,0 +1,563 @@
+﻿2026-12-08T11:24:44.1143557Z Current runner version: '2.338.2'
+2026-12-08T11:24:44.1168084Z ##[group]Runner Image Provisioner
+2026-12-08T11:24:44.1169044Z Hosted Compute Agent
+2026-12-08T11:24:44.1169790Z Version: 20261111.635
+2026-12-08T11:24:44.1170473Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T11:24:44.1171553Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T11:24:44.1172370Z Worker ID: {dc478c0e-ea4d-464e-95f4-91a3ad66277a}
+2026-12-08T11:24:44.1173131Z Region: northcentralus
+2026-12-08T11:24:44.1173881Z Cloud: Azure
+2026-12-08T11:24:44.1174476Z ##[endgroup]
+2026-12-08T11:24:44.1175898Z ##[group]Operating System
+2026-12-08T11:24:44.1176658Z Ubuntu
+2026-12-08T11:24:44.1177214Z 26.04.1
+2026-12-08T11:24:44.1177855Z LTS
+2026-12-08T11:24:44.1178484Z ##[endgroup]
+2026-12-08T11:24:44.1179074Z ##[group]Runner Image
+2026-12-08T11:24:44.1179791Z Image: ubuntu-26.04
+2026-12-08T11:24:44.1180430Z Version: 20261129.15.1
+2026-12-08T11:24:44.1181981Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T11:24:44.1183556Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T11:24:44.1184619Z ##[endgroup]
+2026-12-08T11:24:44.1185825Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T11:24:44.1187824Z Contents: read
+2026-12-08T11:24:44.1188449Z Metadata: read
+2026-12-08T11:24:44.1189115Z ##[endgroup]
+2026-12-08T11:24:44.1191429Z Secret source: Actions
+2026-12-08T11:24:44.1192558Z Cache mode: write
+2026-12-08T11:24:44.1193278Z Prepare workflow directory
+2026-12-08T11:24:44.1953398Z Prepare all required actions
+2026-12-08T11:24:44.2057933Z Getting action download info
+2026-12-08T11:24:44.4595140Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T11:24:44.5491218Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-08T11:24:44.8818806Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T11:24:45.1382012Z Complete job name: receiving-native
+2026-12-08T11:24:45.1960156Z ##[group]Checking docker version
+2026-12-08T11:24:45.1973576Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-08T11:24:46.8399419Z '1.54'
+2026-12-08T11:24:46.8418554Z Docker daemon API version: '1.54'
+2026-12-08T11:24:46.8419154Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-08T11:24:46.8669231Z '1.54'
+2026-12-08T11:24:46.8686560Z Docker client API version: '1.54'
+2026-12-08T11:24:46.8691946Z ##[endgroup]
+2026-12-08T11:24:46.8694425Z ##[group]Clean up resources from previous jobs
+2026-12-08T11:24:46.8699637Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=25251f"
+2026-12-08T11:24:46.8865199Z ##[command]/usr/bin/docker network prune --force --filter "label=25251f"
+2026-12-08T11:24:46.9021937Z ##[endgroup]
+2026-12-08T11:24:46.9022533Z ##[group]Create local container network
+2026-12-08T11:24:46.9032584Z ##[command]/usr/bin/docker network create --label 25251f github_network_969cd17570114f1a8034a9eed9e181c2
+2026-12-08T11:24:46.9518729Z fd4e4ad48b40cabbceae673e7bed0049ff3a5180512b4a86abaee6bcfd5a3ca6
+2026-12-08T11:24:46.9544981Z ##[endgroup]
+2026-12-08T11:24:46.9569673Z ##[group]Starting oracle service container
+2026-12-08T11:24:46.9591399Z ##[command]/usr/bin/docker pull gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:24:47.3690143Z 23.26.3-slim-faststart: Pulling from gvenzl/oracle-free
+2026-12-08T11:24:47.5105608Z 3326d8a3199c: Pulling fs layer
+2026-12-08T11:24:47.5106677Z d1739759989e: Pulling fs layer
+2026-12-08T11:24:47.5107350Z c98b5ccaeeef: Pulling fs layer
+2026-12-08T11:24:47.5107959Z ff02e3672d6f: Pulling fs layer
+2026-12-08T11:24:47.5108702Z 5906d8b208ed: Pulling fs layer
+2026-12-08T11:24:47.5109329Z 08cfdc1896da: Pulling fs layer
+2026-12-08T11:24:47.5110191Z e73e62da10c4: Pulling fs layer
+2026-12-08T11:24:47.5110628Z aded2e633dcb: Pulling fs layer
+2026-12-08T11:24:47.5113454Z 4938d42ac84e: Pulling fs layer
+2026-12-08T11:24:48.0941608Z c98b5ccaeeef: Download complete
+2026-12-08T11:24:48.3921026Z d1739759989e: Download complete
+2026-12-08T11:24:48.4927177Z 08cfdc1896da: Download complete
+2026-12-08T11:24:48.5946006Z 3326d8a3199c: Download complete
+2026-12-08T11:24:50.8904512Z aded2e633dcb: Download complete
+2026-12-08T11:24:51.2903932Z 4938d42ac84e: Download complete
+2026-12-08T11:24:51.7927416Z 3326d8a3199c: Pull complete
+2026-12-08T11:24:51.9899334Z ff02e3672d6f: Download complete
+2026-12-08T11:24:51.9904246Z e73e62da10c4: Download complete
+2026-12-08T11:24:51.9934404Z 5906d8b208ed: Download complete
+2026-12-08T11:24:53.0933934Z d1739759989e: Pull complete
+2026-12-08T11:24:55.5946960Z aded2e633dcb: Pull complete
+2026-12-08T11:24:58.1967290Z 5906d8b208ed: Pull complete
+2026-12-08T11:24:59.3942112Z 08cfdc1896da: Pull complete
+2026-12-08T11:25:00.0956345Z e73e62da10c4: Pull complete
+2026-12-08T11:25:04.4952322Z 4938d42ac84e: Pull complete
+2026-12-08T11:25:05.9912206Z c98b5ccaeeef: Pull complete
+2026-12-08T11:25:09.4212136Z ff02e3672d6f: Pull complete
+2026-12-08T11:25:09.4213155Z Digest: sha256:31aa4d1623c302e495e90a35b5ef809c8e51ba800e5a64dd4c2dd6e346ec6831
+2026-12-08T11:25:09.4214419Z Status: Downloaded newer image for gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:25:09.4222397Z docker.io/gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:25:09.4314112Z ##[command]/usr/bin/docker create --name 2f35603dfd0c48689935a0386fb7267e_gvenzloraclefree23263slimfaststart_e2e009 --label 25251f --network github_network_969cd17570114f1a8034a9eed9e181c2 --network-alias oracle -p 1521:1521 --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s --health-retries 60 -e "ORACLE_PASSWORD=***" -e "APP_USER=E29_AUTHOR" -e "APP_USER_PASSWORD=***" -e GITHUB_ACTIONS=true -e CI=true gvenzl/oracle-free:23.26.3-slim-faststart
+2026-12-08T11:25:12.4692341Z ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:12.4718289Z ##[command]/usr/bin/docker start ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:12.8451918Z ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:12.8481392Z ##[command]/usr/bin/docker ps --all --filter id=ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-08T11:25:12.8748871Z ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843 Up Less than a second (health: starting)
+2026-12-08T11:25:12.8786907Z ##[command]/usr/bin/docker port ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:12.8956451Z 1521/tcp -> 0.0.0.0:1521
+2026-12-08T11:25:12.8957418Z 1521/tcp -> [::]:1521
+2026-12-08T11:25:12.9011168Z ##[endgroup]
+2026-12-08T11:25:12.9020259Z ##[group]Waiting for all services to be ready
+2026-12-08T11:25:12.9035194Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:12.9226128Z starting
+2026-12-08T11:25:12.9253750Z oracle service is starting, waiting 2 seconds before checking again.
+2026-12-08T11:25:14.9262744Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:14.9460265Z starting
+2026-12-08T11:25:14.9488296Z oracle service is starting, waiting 4 seconds before checking again.
+2026-12-08T11:25:19.2400118Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:19.2582002Z starting
+2026-12-08T11:25:19.2599539Z oracle service is starting, waiting 8 seconds before checking again.
+2026-12-08T11:25:27.6970429Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:27.7118576Z starting
+2026-12-08T11:25:27.7137780Z oracle service is starting, waiting 15 seconds before checking again.
+2026-12-08T11:25:43.1052273Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:25:43.1208429Z healthy
+2026-12-08T11:25:43.1230181Z oracle service is healthy.
+2026-12-08T11:25:43.1231310Z ##[endgroup]
+2026-12-08T11:25:43.1511606Z ##[group]Run actions/checkout@v4
+2026-12-08T11:25:43.1512165Z with:
+2026-12-08T11:25:43.1512380Z   fetch-depth: 0
+2026-12-08T11:25:43.1512634Z   repository: rstyczynski/APEX_CICD_E.30
+2026-12-08T11:25:43.1515046Z   token: ***
+2026-12-08T11:25:43.1515268Z   ssh-strict: true
+2026-12-08T11:25:43.1515492Z   ssh-user: git
+2026-12-08T11:25:43.1515720Z   persist-credentials: true
+2026-12-08T11:25:43.1515965Z   clean: true
+2026-12-08T11:25:43.1516192Z   sparse-checkout-cone-mode: true
+2026-12-08T11:25:43.1516479Z   fetch-tags: false
+2026-12-08T11:25:43.1516714Z   show-progress: true
+2026-12-08T11:25:43.1516934Z   lfs: false
+2026-12-08T11:25:43.1517132Z   submodules: false
+2026-12-08T11:25:43.1517351Z   set-safe-directory: true
+2026-12-08T11:25:43.1517609Z   allow-unsafe-pr-checkout: false
+2026-12-08T11:25:43.1518080Z ##[endgroup]
+2026-12-08T11:25:43.3667986Z Syncing repository: rstyczynski/APEX_CICD_E.30
+2026-12-08T11:25:43.3669922Z ##[group]Getting Git version info
+2026-12-08T11:25:43.3670860Z Working directory is '/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30'
+2026-12-08T11:25:43.3671799Z [command]/usr/bin/git version
+2026-12-08T11:25:43.3685232Z git version 2.56.1
+2026-12-08T11:25:43.3707752Z ##[endgroup]
+2026-12-08T11:25:43.3724526Z Temporarily overriding HOME='/home/runner/work/_temp/b964da87-e918-4e31-b5d1-319de2132a18' before making global git config changes
+2026-12-08T11:25:43.3726266Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T11:25:43.3730064Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:25:43.3789998Z Deleting the contents of '/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30'
+2026-12-08T11:25:43.3794050Z ##[group]Initializing the repository
+2026-12-08T11:25:43.3798928Z [command]/usr/bin/git init /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:25:43.3875218Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T11:25:43.3875852Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T11:25:43.3876677Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T11:25:43.3877189Z hint: call:
+2026-12-08T11:25:43.3877399Z hint:
+2026-12-08T11:25:43.3877734Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T11:25:43.3878069Z hint:
+2026-12-08T11:25:43.3878478Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T11:25:43.3879166Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T11:25:43.3879663Z hint:
+2026-12-08T11:25:43.3880164Z hint: 	git branch -m <name>
+2026-12-08T11:25:43.3880573Z hint:
+2026-12-08T11:25:43.3881254Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T11:25:43.3886210Z Initialized empty Git repository in /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/.git/
+2026-12-08T11:25:43.3897243Z [command]/usr/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.30
+2026-12-08T11:25:43.3946537Z ##[endgroup]
+2026-12-08T11:25:43.3947162Z ##[group]Disabling automatic garbage collection
+2026-12-08T11:25:43.3951133Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T11:25:43.3985846Z ##[endgroup]
+2026-12-08T11:25:43.3986397Z ##[group]Setting up auth
+2026-12-08T11:25:43.3993739Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T11:25:43.4029811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T11:25:43.4479080Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T11:25:43.4521271Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T11:25:43.4841966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T11:25:43.4878522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T11:25:43.5170923Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T11:25:43.5214538Z ##[endgroup]
+2026-12-08T11:25:43.5214991Z ##[group]Fetching the repository
+2026-12-08T11:25:43.5224244Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +b0e2a528e67007ac542ae45fc0d7f1f16b3c9f3c:refs/remotes/pull/7/merge
+2026-12-08T11:25:43.8871243Z From https://github.com/rstyczynski/APEX_CICD_E.30
+2026-12-08T11:25:43.8872070Z  * [new branch]      develop                                  -> origin/develop
+2026-12-08T11:25:43.8872996Z  * [new branch]      feature-trim-name                        -> origin/feature-trim-name
+2026-12-08T11:25:43.8873833Z  * [new branch]      main                                     -> origin/main
+2026-12-08T11:25:43.8874673Z  * [new branch]      receive-name-limit                       -> origin/receive-name-limit
+2026-12-08T11:25:43.8875522Z  * [new branch]      release                                  -> origin/release
+2026-12-08T11:25:43.8876381Z  * [new branch]      release-native-patch                     -> origin/release-native-patch
+2026-12-08T11:25:43.8877224Z  * [new tag]         v1.0.0                                   -> v1.0.0
+2026-12-08T11:25:43.8877884Z  * [new tag]         v1.0.1                                   -> v1.0.1
+2026-12-08T11:25:43.8878633Z  * [new ref]         b0e2a528e67007ac542ae45fc0d7f1f16b3c9f3c -> pull/7/merge
+2026-12-08T11:25:43.8886829Z ##[endgroup]
+2026-12-08T11:25:43.8887661Z ##[group]Determining the checkout info
+2026-12-08T11:25:43.8888507Z ##[endgroup]
+2026-12-08T11:25:43.8894977Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T11:25:43.8949319Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T11:25:43.8985140Z ##[group]Checking out the ref
+2026-12-08T11:25:43.8989255Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/7/merge
+2026-12-08T11:25:43.9109599Z Note: switching to 'refs/remotes/pull/7/merge'.
+2026-12-08T11:25:43.9112046Z 
+2026-12-08T11:25:43.9112923Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T11:25:43.9113773Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T11:25:43.9114584Z state without impacting any branches by switching back to a branch.
+2026-12-08T11:25:43.9115054Z 
+2026-12-08T11:25:43.9115386Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T11:25:43.9116127Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T11:25:43.9116584Z 
+2026-12-08T11:25:43.9116782Z   git switch -c <new-branch-name>
+2026-12-08T11:25:43.9117058Z 
+2026-12-08T11:25:43.9117228Z Or undo this operation with:
+2026-12-08T11:25:43.9117490Z 
+2026-12-08T11:25:43.9117625Z   git switch -
+2026-12-08T11:25:43.9117822Z 
+2026-12-08T11:25:43.9118174Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T11:25:43.9118762Z 
+2026-12-08T11:25:43.9119355Z HEAD is now at b0e2a52 Merge 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3 into 10d91659c235722562c91896fd2e5070ab16c047
+2026-12-08T11:25:43.9122314Z ##[endgroup]
+2026-12-08T11:25:43.9168795Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T11:25:43.9195824Z b0e2a528e67007ac542ae45fc0d7f1f16b3c9f3c
+2026-12-08T11:25:43.9486821Z ##[group]Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+2026-12-08T11:25:43.9487239Z with:
+2026-12-08T11:25:43.9487469Z   distribution: temurin
+2026-12-08T11:25:43.9487714Z   java-version: 21
+2026-12-08T11:25:43.9487937Z   java-package: jdk
+2026-12-08T11:25:43.9488169Z   check-latest: false
+2026-12-08T11:25:43.9488388Z   server-id: github
+2026-12-08T11:25:43.9488611Z   server-username: GITHUB_ACTOR
+2026-12-08T11:25:43.9488881Z   server-password: GITHUB_TOKEN
+2026-12-08T11:25:43.9489131Z   overwrite-settings: true
+2026-12-08T11:25:43.9489371Z   job-status: success
+2026-12-08T11:25:43.9491875Z   token: ***
+2026-12-08T11:25:43.9492115Z ##[endgroup]
+2026-12-08T11:25:44.1210036Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-08T11:25:44.1218458Z ##[group]Installed distributions
+2026-12-08T11:25:44.1389423Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-08T11:25:44.1390176Z Setting Java 21.0.13+2 as the default
+2026-12-08T11:25:44.1400594Z (node:3156) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T11:25:44.1401849Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T11:25:44.1404743Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-08T11:25:44.1472496Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-08T11:25:44.1472867Z 
+2026-12-08T11:25:44.1473672Z Java configuration:
+2026-12-08T11:25:44.1474111Z   Distribution: temurin
+2026-12-08T11:25:44.1474479Z   Version: 21.0.13+2
+2026-12-08T11:25:44.1474917Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:44.1475325Z 
+2026-12-08T11:25:44.1475741Z ##[endgroup]
+2026-12-08T11:25:44.1492337Z Creating settings.xml with server-id: github
+2026-12-08T11:25:44.1525328Z Writing to /home/runner/.m2/settings.xml
+2026-12-08T11:25:44.1740396Z ##[group]Run git merge-base --is-ancestor "$BASE_SHA" HEAD
+2026-12-08T11:25:44.1741206Z [36;1mgit merge-base --is-ancestor "$BASE_SHA" HEAD[0m
+2026-12-08T11:25:44.1741606Z [36;1mgit merge-base --is-ancestor "$HEAD_SHA" HEAD[0m
+2026-12-08T11:25:44.1741956Z [36;1mecho "TESTED_CANDIDATE=$(git rev-parse HEAD)"[0m
+2026-12-08T11:25:44.1742421Z [36;1mgit -c core.whitespace=-blank-at-eof diff --check "$BASE_SHA" HEAD[0m
+2026-12-08T11:25:44.1742830Z [36;1mgit diff --stat "$BASE_SHA" HEAD[0m
+2026-12-08T11:25:44.1743200Z [36;1mgit log --reverse --format='%H %s%n%b' "$BASE_SHA..$HEAD_SHA"[0m
+2026-12-08T11:25:44.1743607Z [36;1mgit branch -f receiving-base "$BASE_SHA"[0m
+2026-12-08T11:25:44.1743915Z [36;1mgit switch -c "$HEAD_REF"[0m
+2026-12-08T11:25:44.1797727Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:25:44.1798131Z env:
+2026-12-08T11:25:44.1798665Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:44.1799575Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:44.1800291Z   BASE_SHA: 10d91659c235722562c91896fd2e5070ab16c047
+2026-12-08T11:25:44.1836603Z   HEAD_SHA: 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3
+2026-12-08T11:25:44.1837122Z   HEAD_REF: main
+2026-12-08T11:25:44.1837452Z ##[endgroup]
+2026-12-08T11:25:44.2018467Z TESTED_CANDIDATE=b0e2a528e67007ac542ae45fc0d7f1f16b3c9f3c
+2026-12-08T11:25:44.2065390Z  .dbtools/project.config.json                       |  2 +-
+2026-12-08T11:25:44.2066215Z  .github/workflows/receiving.yml                    | 80 +++++++++++++++++++++-
+2026-12-08T11:25:44.2066880Z  .../e29_author/functions/format_message.sql        | 12 ++++
+2026-12-08T11:25:44.2067336Z  .../release-native-patch/stage.changelog.xml       |  7 ++
+2026-12-08T11:25:44.2067780Z  dist/releases/1.2.1/release.changelog.xml          |  8 +++
+2026-12-08T11:25:44.2068306Z  dist/releases/main.changelog.xml                   |  1 +
+2026-12-08T11:25:44.2068809Z  .../e29_author/functions/format_message.sql        | 10 +++
+2026-12-08T11:25:44.2069652Z  7 files changed, 118 insertions(+), 2 deletions(-)
+2026-12-08T11:25:44.2086381Z a09eb7e8bd27653a517f072355f4ab850ca25e25 Merge pull request #2 from rstyczynski/develop
+2026-12-08T11:25:44.2087124Z release: promote validated whitespace patch candidate
+2026-12-08T11:25:44.2087660Z d29bb601da397de93636566de8b4c780607db0f2 Merge pull request #4 from rstyczynski/release
+2026-12-08T11:25:44.2088156Z release: promote checked patch to main
+2026-12-08T11:25:44.2088751Z 0ad683842a7843984ac0e209a493aee3122536a8 feat: prepare native trim patch export and visible verification job
+2026-12-08T11:25:44.2089448Z 
+2026-12-08T11:25:44.2089913Z 857c90a94162d7607dd571f931b95fd0b18df2e7 feat: freeze native SQLcl patch release 1.2.1
+2026-12-08T11:25:44.2090551Z 
+2026-12-08T11:25:44.2091506Z fd2f87a568925b7a2928d8fe920e0f18efc3095f ci: preserve native generated EOF while checking authored whitespace
+2026-12-08T11:25:44.2092204Z 
+2026-12-08T11:25:44.2092642Z b3007957e50db978fd63562a491af83afffdf4f1 ci: restage released candidates with native PROJECT before diff verification
+2026-12-08T11:25:44.2093090Z 
+2026-12-08T11:25:44.2093450Z 0722216142a423b954b1b403cb97faab082e27d2 Merge pull request #5 from rstyczynski/release-native-patch
+2026-12-08T11:25:44.2094014Z release: qualify native trim function package 1.2.1
+2026-12-08T11:25:44.2094529Z 6350710e27bd1411ad7a5f8df8a7eb4bb45db3a3 Merge pull request #6 from rstyczynski/release
+2026-12-08T11:25:44.2095026Z release: promote native patch package to main
+2026-12-08T11:25:44.2139304Z Switched to a new branch 'main'
+2026-12-08T11:25:44.2188509Z ##[group]Run curl --fail --location --retry 3 "$SQLCL_URL" -o "$RUNNER_TEMP/sqlcl.zip"
+2026-12-08T11:25:44.2189141Z [36;1mcurl --fail --location --retry 3 "$SQLCL_URL" -o "$RUNNER_TEMP/sqlcl.zip"[0m
+2026-12-08T11:25:44.2189698Z [36;1mecho "$SQLCL_SHA256  $RUNNER_TEMP/sqlcl.zip" | sha256sum -c -[0m
+2026-12-08T11:25:44.2190185Z [36;1munzip -q "$RUNNER_TEMP/sqlcl.zip" -d "$RUNNER_TEMP/native-tools"[0m
+2026-12-08T11:25:44.2190863Z [36;1mchmod +x "$RUNNER_TEMP/native-tools/sqlcl/bin/sql"[0m
+2026-12-08T11:25:44.2191330Z [36;1mecho "$RUNNER_TEMP/native-tools/sqlcl/bin" >> "$GITHUB_PATH"[0m
+2026-12-08T11:25:44.2227989Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:25:44.2228273Z env:
+2026-12-08T11:25:44.2228618Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:44.2229139Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:44.2229797Z   SQLCL_URL: https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip
+2026-12-08T11:25:44.2230447Z   SQLCL_SHA256: b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9
+2026-12-08T11:25:44.2231109Z ##[endgroup]
+2026-12-08T11:25:44.2525365Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-08T11:25:44.2526254Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-08T11:25:44.2526741Z 
+2026-12-08T11:25:45.2543136Z   0      0   0      0   0      0      0      0                              0
+2026-12-08T11:25:45.5247197Z  63 97.33M  63 61.79M   0      0 61.65M      0   00:01   00:01         61.72M
+2026-12-08T11:25:45.5247931Z 100 97.33M 100 97.33M   0      0 76.48M      0   00:01   00:01         61.72M
+2026-12-08T11:25:45.5248667Z 100 97.33M 100 97.33M   0      0 76.48M      0   00:01   00:01         61.72M
+2026-12-08T11:25:45.5249087Z 100 97.33M 100 97.33M   0      0 76.47M      0   00:01   00:01         61.72M
+2026-12-08T11:25:45.6213586Z /home/runner/work/_temp/sqlcl.zip: OK
+2026-12-08T11:25:46.4425056Z ##[group]Run test "$(jq -r '.sqlcl.version' .dbtools/project.config.json)" = '25.4.1.0'
+2026-12-08T11:25:46.4425676Z [36;1mtest "$(jq -r '.sqlcl.version' .dbtools/project.config.json)" = '25.4.1.0'[0m
+2026-12-08T11:25:46.4426305Z [36;1msql -version | tee "$RUNNER_TEMP/version.log"[0m
+2026-12-08T11:25:46.4426660Z [36;1mgrep -F '25.4.1.0' "$RUNNER_TEMP/version.log"[0m
+2026-12-08T11:25:46.4427232Z [36;1mgrep -F '25.4.1.022.0618' "$RUNNER_TEMP/version.log"[0m
+2026-12-08T11:25:46.4466622Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:25:46.4466888Z env:
+2026-12-08T11:25:46.4467211Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:46.4467728Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:46.4468265Z ##[endgroup]
+2026-12-08T11:25:51.6981023Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+2026-12-08T11:25:53.0019250Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+2026-12-08T11:25:53.0032366Z SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+2026-12-08T11:25:53.0086672Z ##[group]Run mkdir -p result
+2026-12-08T11:25:53.0087037Z [36;1mmkdir -p result[0m
+2026-12-08T11:25:53.0087298Z [36;1mumask 077[0m
+2026-12-08T11:25:53.0087989Z [36;1mprintf 'set echo off verify off\nwhenever sqlerror exit failure rollback\nconnect E29_AUTHOR/"%s"@//127.0.0.1:1521/FREEPDB1\n' "$E29_PASSWORD" > "$RUNNER_TEMP/verify.sql"[0m
+2026-12-08T11:25:53.0089223Z [36;1mprintf 'project stage -branch-name receiving-base\nproject verify -compared-branch-name receiving-base -verbose\nprompt E29_VERIFY_COMPLETE\nexit\n' >> "$RUNNER_TEMP/verify.sql"[0m
+2026-12-08T11:25:53.0090287Z [36;1msql -nohistory -noupdates -home "$RUNNER_TEMP/native-home" -S /nolog @"$RUNNER_TEMP/verify.sql" | tee result/native-verify.log[0m
+2026-12-08T11:25:53.0091327Z [36;1mpython3 support/assert_native.py result/native-verify.log[0m
+2026-12-08T11:25:53.0091783Z [36;1mgrep -F 'E29_VERIFY_COMPLETE' result/native-verify.log[0m
+2026-12-08T11:25:53.0092246Z [36;1mgrep -E 'Errors: *0' result/native-verify.log[0m
+2026-12-08T11:25:53.0092606Z [36;1mgit diff --exit-code -- src .dbtools[0m
+2026-12-08T11:25:53.0128868Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:25:53.0129145Z env:
+2026-12-08T11:25:53.0129488Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:53.0130010Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:25:53.0130595Z   E29_PASSWORD: ***
+2026-12-08T11:25:53.0131022Z ##[endgroup]
+2026-12-08T11:25:56.7355454Z [0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+2026-12-08T11:25:56.7382266Z Please update project.config.json or use PROJECT CONFIG SET[0m
+2026-12-08T11:25:57.0544408Z [0;31mERROR: An error has occurred processing your request:
+2026-12-08T11:25:57.0581907Z You are attempting to run stage command on a protected branch, this action has been stopped 
+2026-12-08T11:25:57.0591817Z Please change to a non-protected branch and retry command[0m
+2026-12-08T11:26:00.2109658Z [0;33mWARN: In project.config.json, sqlcl.connectionName is not set.
+2026-12-08T11:26:00.2110279Z Please update project.config.json or use PROJECT CONFIG SET[0m
+2026-12-08T11:26:01.5473163Z -------- Results Summary ----------
+2026-12-08T11:26:01.5481953Z [0;31mErrors:     1[0m
+2026-12-08T11:26:01.5491874Z [0;33mWarnings:   0[0m
+2026-12-08T11:26:01.5492728Z [0;32mInfo:       14[0m
+2026-12-08T11:26:01.5493324Z ---------------------------------
+2026-12-08T11:26:01.5499879Z 
+2026-12-08T11:26:01.5500596Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+2026-12-08T11:26:01.5502188Z   Level   Group       Test Name                              Message                                               
+2026-12-08T11:26:01.5507393Z           Name                                                                                                     
+2026-12-08T11:26:01.5508534Z  ------- ----------- -------------------------------------- ------------------------------------------------------ 
+2026-12-08T11:26:01.5510164Z   [0;32mINFO[0m    init        verifyprojectname                      The final project name will be "e29"                  
+2026-12-08T11:26:01.5511652Z                                                                                                                    
+2026-12-08T11:26:01.5513508Z   [0;32mINFO[0m    init        initconfigfileschanges                 Comparison with current SQLcl version:                
+2026-12-08T11:26:01.5514990Z                                                              There are no differences found.                       
+2026-12-08T11:26:01.5516058Z                                                                                                                    
+2026-12-08T11:26:01.5542869Z   [0;32mINFO[0m    stageapex   apexchangelogcomplete                  All Apex apps have been verified, all staged apps     
+2026-12-08T11:26:01.5566768Z                                                              have an entry in apex changelog.                      
+2026-12-08T11:26:01.5581305Z                                                                                                                    
+2026-12-08T11:26:01.5585949Z   [0;32mINFO[0m    stageapex   apexchangelogfilesvalid                All Apex apps have been verified, everything is as    
+2026-12-08T11:26:01.5590159Z                                                              expected.                                             
+2026-12-08T11:26:01.5592301Z                                                                                                                    
+2026-12-08T11:26:01.5593796Z   [0;32mINFO[0m    stageapex   apexinsrcmatchesdist                   All Apex applications and their contents in dist      
+2026-12-08T11:26:01.5595880Z                                                              match the Apex applications in src, no issues found.  
+2026-12-08T11:26:01.5596957Z                                                                                                                    
+2026-12-08T11:26:01.5598437Z   [0;32mINFO[0m    stage       stagechangelogfilesvalid               .dbtools/project.config.json generated format:        
+2026-12-08T11:26:01.5599715Z                                                              liquibase                                             
+2026-12-08T11:26:01.5600938Z                                                              All included scripts are present, not                 
+2026-12-08T11:26:01.5602020Z                                                              cross-referencing and readable (39 checked)           
+2026-12-08T11:26:01.5603025Z                                                                                                                    
+2026-12-08T11:26:01.5606215Z   [0;32mINFO[0m    stage       stagesoftobjectisolationsprintchange   Next folder is empty, SoftObjectIsolation value can   
+2026-12-08T11:26:01.5607600Z                                                              be changed.                                           
+2026-12-08T11:26:01.5608578Z                                                                                                                    
+2026-12-08T11:26:01.5609827Z   [0;32mINFO[0m    stage       stagesoftobjectisolation               SoftObjectIsolation: Change                           
+2026-12-08T11:26:01.5611220Z                                                              OK: Code folder is absent.                            
+2026-12-08T11:26:01.5612085Z                                                                                                                    
+2026-12-08T11:26:01.5613240Z   [0;32mINFO[0m    stage       stageduplicateentries                  .dbtools/project.config.json generated format:        
+2026-12-08T11:26:01.5614242Z                                                              liquibase                                             
+2026-12-08T11:26:01.5615092Z                                                              dist/releases/main.changelog.xml - There are no       
+2026-12-08T11:26:01.5615923Z                                                              duplicate entries.                                    
+2026-12-08T11:26:01.5616917Z                                                              Release Changelogs - There are no duplicate entries.  
+2026-12-08T11:26:01.5618061Z                                                              Stage Changelogs - There are no duplicate entries.    
+2026-12-08T11:26:01.5619042Z                                                                                                                    
+2026-12-08T11:26:01.5620407Z   [0;32mINFO[0m    stage       stagechangelogcomplete                 Stage Changelog validation found no issues.           
+2026-12-08T11:26:01.5621811Z                                                                                                                    
+2026-12-08T11:26:01.5623211Z   [0;31mERROR[0m   stage       stagesourcediff                        There is one modified file not represented in dist    
+2026-12-08T11:26:01.5624253Z                                                              folder                                                
+2026-12-08T11:26:01.5625086Z                                                              Added                                                 
+2026-12-08T11:26:01.5625984Z                                                              src/database/e29_author/functions/format_message.sql  
+2026-12-08T11:26:01.5626887Z                                                              file is not represented in dist folder                
+2026-12-08T11:26:01.5627849Z                                                              All changes in dist folder are represented in src     
+2026-12-08T11:26:01.5628829Z                                                              folder                                                
+2026-12-08T11:26:01.5629775Z                                                                                                                    
+2026-12-08T11:26:01.5631249Z   [0;32mINFO[0m    project     sqlclversion                           SQLcl Version check passed                            
+2026-12-08T11:26:01.5632314Z                                                                                                                    
+2026-12-08T11:26:01.5633599Z   [0;32mINFO[0m    export      exportvalidatefilters                  Filters validation is successful.                     
+2026-12-08T11:26:01.5634811Z                                                                                                                    
+2026-12-08T11:26:01.5636143Z   [0;32mINFO[0m    export      exportformatterrules                   The XML parsing of project.sqlformat.xml file passed  
+2026-12-08T11:26:01.5637303Z                                                              successfully.                                         
+2026-12-08T11:26:01.5638325Z                                                              Keys and values for project.sqlformat.xml are all     
+2026-12-08T11:26:01.5639280Z                                                              valid.                                                
+2026-12-08T11:26:01.5640223Z                                                                                                                    
+2026-12-08T11:26:01.5642243Z   [0;32mINFO[0m    snapshot    verifysnapshot                         Snapshot validation found no issues.                  
+2026-12-08T11:26:01.5643861Z                                                                                                                    
+2026-12-08T11:26:01.5644575Z 
+2026-12-08T11:26:01.5644956Z E29_VERIFY_COMPLETE
+2026-12-08T11:26:02.3490275Z Traceback (most recent call last):
+2026-12-08T11:26:02.3493264Z   File "/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/support/assert_native.py", line 9, in <module>
+2026-12-08T11:26:02.3494161Z     check(Path(sys.argv[1]).read_text())
+2026-12-08T11:26:02.3494587Z     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T11:26:02.3495327Z   File "/home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30/support/assert_native.py", line 6, in check
+2026-12-08T11:26:02.3497301Z     if re.search(r'(?im)^\s*(?:Errors:\s*[1-9]\d*|ERROR\b|ORA-\d{5}|PLS-\d{5}|SP2-|Error starting|Unknown command|Unknown option|Invalid argument)|(?:Migration failed|Verification failed|Export failed|Stage failed|Import Errors)',value):raise ValueError('Native failure diagnostic')
+2026-12-08T11:26:02.3499921Z                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T11:26:02.3501305Z ValueError: Native failure diagnostic
+2026-12-08T11:26:02.3648099Z ##[error]Process completed with exit code 1.
+2026-12-08T11:26:02.3706421Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T11:26:02.3706721Z with:
+2026-12-08T11:26:02.3706950Z   name: receiving-native-evidence
+2026-12-08T11:26:02.3707226Z   path: result
+2026-12-08T11:26:02.3707450Z   if-no-files-found: warn
+2026-12-08T11:26:02.3707696Z   compression-level: 6
+2026-12-08T11:26:02.3707944Z   overwrite: false
+2026-12-08T11:26:02.3708178Z   include-hidden-files: false
+2026-12-08T11:26:02.3708425Z env:
+2026-12-08T11:26:02.3708732Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:26:02.3709228Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:26:02.3709612Z ##[endgroup]
+2026-12-08T11:26:02.5386864Z (node:3468) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T11:26:02.5387648Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T11:26:02.5466203Z With the provided path, there will be 1 file uploaded
+2026-12-08T11:26:02.5471173Z Artifact name is valid!
+2026-12-08T11:26:02.5472640Z Root directory input is valid!
+2026-12-08T11:26:02.8010625Z Beginning upload of artifact content to blob storage
+2026-12-08T11:26:02.8219786Z (node:3468) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T11:26:02.9327927Z Uploaded bytes 1375
+2026-12-08T11:26:02.9712625Z Finished uploading artifact content to blob storage!
+2026-12-08T11:26:02.9713570Z SHA256 digest of uploaded artifact zip is 6c45c94fdcddb9fabe7e99785193d75ec351abd7a46001c8876262551531cdcd
+2026-12-08T11:26:02.9714910Z Finalizing artifact upload
+2026-12-08T11:26:03.3282044Z Artifact receiving-native-evidence.zip successfully finalized. Artifact ID 16162387735
+2026-12-08T11:26:03.3283121Z Artifact receiving-native-evidence has been successfully uploaded! Final size is 1375 bytes. Artifact ID is 16162387735
+2026-12-08T11:26:03.3283995Z Artifact download URL: https://github.com/rstyczynski/APEX_CICD_E.30/actions/runs/48049471707/artifacts/16162387735
+2026-12-08T11:26:03.3463376Z ##[group]Run rm -rf "$RUNNER_TEMP/native-tools" "$RUNNER_TEMP/native-home"
+2026-12-08T11:26:03.3463935Z [36;1mrm -rf "$RUNNER_TEMP/native-tools" "$RUNNER_TEMP/native-home"[0m
+2026-12-08T11:26:03.3464482Z [36;1mrm -f "$RUNNER_TEMP/sqlcl.zip" "$RUNNER_TEMP/verify.sql" "$RUNNER_TEMP/version.log"[0m
+2026-12-08T11:26:03.3500981Z shell: /usr/bin/bash -e {0}
+2026-12-08T11:26:03.3501253Z env:
+2026-12-08T11:26:03.3501592Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:26:03.3502135Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-08T11:26:03.3502543Z ##[endgroup]
+2026-12-08T11:26:03.4036453Z Post job cleanup.
+2026-12-08T11:26:03.5476950Z (node:3500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T11:26:03.5477820Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T11:26:03.5679399Z Post job cleanup.
+2026-12-08T11:26:03.6654683Z [command]/usr/bin/git version
+2026-12-08T11:26:03.6702179Z git version 2.56.1
+2026-12-08T11:26:03.6738427Z Temporarily overriding HOME='/home/runner/work/_temp/446c2485-bc6b-474c-be63-2f29ee195d49' before making global git config changes
+2026-12-08T11:26:03.6740246Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T11:26:03.6744108Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/APEX_CICD_E.30/APEX_CICD_E.30
+2026-12-08T11:26:03.6786365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T11:26:03.6827047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T11:26:03.7177902Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T11:26:03.7221641Z http.https://github.com/.extraheader
+2026-12-08T11:26:03.7224662Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T11:26:03.7261037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T11:26:03.7607543Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T11:26:03.7643439Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T11:26:03.8099681Z Print service container logs: 2f35603dfd0c48689935a0386fb7267e_gvenzloraclefree23263slimfaststart_e2e009
+2026-12-08T11:26:03.8104680Z ##[command]/usr/bin/docker logs --details ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:26:03.8258190Z  CONTAINER: starting up...
+2026-12-08T11:26:03.8259012Z  CONTAINER: first database startup, initializing...
+2026-12-08T11:26:03.8259724Z  CONTAINER: starting up Oracle Database...
+2026-12-08T11:26:03.8260245Z  
+2026-12-08T11:26:03.8260990Z  LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 08-DEC-2026 11:25:12
+2026-12-08T11:26:03.8261738Z  
+2026-12-08T11:26:03.8262323Z  Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+2026-12-08T11:26:03.8263146Z  
+2026-12-08T11:26:03.8263714Z  Starting /opt/oracle/product/26ai/dbhomeFree/bin/tnslsnr: please wait...
+2026-12-08T11:26:03.8264318Z  
+2026-12-08T11:26:03.8264575Z  TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+2026-12-08T11:26:03.8265133Z  System parameter file is /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+2026-12-08T11:26:03.8265732Z  Log messages written to /opt/oracle/diag/tnslsnr/ff2abcb4c35e/listener/alert/log.xml
+2026-12-08T11:26:03.8266285Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:26:03.8266831Z  Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ff2abcb4c35e)(PORT=1521)))
+2026-12-08T11:26:03.8267250Z  
+2026-12-08T11:26:03.8267570Z  Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:26:03.8267970Z  STATUS of the LISTENER
+2026-12-08T11:26:03.8268215Z  ------------------------
+2026-12-08T11:26:03.8268464Z  Alias                     LISTENER
+2026-12-08T11:26:03.8268826Z  Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+2026-12-08T11:26:03.8269225Z  Start Date                08-DEC-2026 11:25:12
+2026-12-08T11:26:03.8269568Z  Uptime                    0 days 0 hr. 0 min. 0 sec
+2026-12-08T11:26:03.8269898Z  Trace Level               off
+2026-12-08T11:26:03.8270215Z  Security                  ON: Local OS Authentication
+2026-12-08T11:26:03.8270536Z  SNMP                      OFF
+2026-12-08T11:26:03.8271013Z  Default Service           FREE
+2026-12-08T11:26:03.8271467Z  Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+2026-12-08T11:26:03.8272079Z  Listener Log File         /opt/oracle/diag/tnslsnr/ff2abcb4c35e/listener/alert/log.xml
+2026-12-08T11:26:03.8272497Z  Listening Endpoints Summary...
+2026-12-08T11:26:03.8273117Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+2026-12-08T11:26:03.8273581Z    (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ff2abcb4c35e)(PORT=1521)))
+2026-12-08T11:26:03.8273970Z  The listener supports no services
+2026-12-08T11:26:03.8274259Z  The command completed successfully
+2026-12-08T11:26:03.8274542Z  ORACLE instance started.
+2026-12-08T11:26:03.8274778Z  
+2026-12-08T11:26:03.8274999Z  Total System Global Area 1603398928 bytes
+2026-12-08T11:26:03.8275303Z  Fixed Size		    5033232 bytes
+2026-12-08T11:26:03.8275568Z  Variable Size		  620756992 bytes
+2026-12-08T11:26:03.8275838Z  Database Buffers	  973078528 bytes
+2026-12-08T11:26:03.8276106Z  Redo Buffers		    4530176 bytes
+2026-12-08T11:26:03.8276401Z  Database mounted.
+2026-12-08T11:26:03.8276630Z  Database opened.
+2026-12-08T11:26:03.8276840Z  
+2026-12-08T11:26:03.8277043Z  ORACLE DATABASE VERSION
+2026-12-08T11:26:03.8277395Z  ------------------------------------------------------------------------------------
+2026-12-08T11:26:03.8277923Z  Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+2026-12-08T11:26:03.8278342Z  Version 23.26.3.0.0
+2026-12-08T11:26:03.8278560Z  
+2026-12-08T11:26:03.8278739Z  
+2026-12-08T11:26:03.8278925Z  
+2026-12-08T11:26:03.8279160Z  CONTAINER: Resetting SYS and SYSTEM passwords.
+2026-12-08T11:26:03.8279467Z  
+2026-12-08T11:26:03.8279673Z  User altered.
+2026-12-08T11:26:03.8279883Z  
+2026-12-08T11:26:03.8280059Z  
+2026-12-08T11:26:03.8280466Z  User altered.
+2026-12-08T11:26:03.8280860Z  
+2026-12-08T11:26:03.8281136Z  CONTAINER: Creating app user for default pluggable database.
+2026-12-08T11:26:03.8281480Z  
+2026-12-08T11:26:03.8281674Z  Session altered.
+2026-12-08T11:26:03.8282051Z  
+2026-12-08T11:26:03.8282333Z  
+2026-12-08T11:26:03.8282576Z  User created.
+2026-12-08T11:26:03.8282861Z  
+2026-12-08T11:26:03.8283115Z  
+2026-12-08T11:26:03.8283362Z  Grant succeeded.
+2026-12-08T11:26:03.8283657Z  
+2026-12-08T11:26:03.8284064Z  CONTAINER: DONE: Creating app user for default pluggable database.
+2026-12-08T11:26:03.8284509Z  
+2026-12-08T11:26:03.8284729Z  #########################
+2026-12-08T11:26:03.8284974Z  DATABASE IS READY TO USE!
+2026-12-08T11:26:03.8285202Z  #########################
+2026-12-08T11:26:03.8285419Z  
+2026-12-08T11:26:03.8285642Z  ####################################################################
+2026-12-08T11:26:03.8286042Z  CONTAINER: The following output is now from the alert_FREE.log file:
+2026-12-08T11:26:03.8286427Z  ####################################################################
+2026-12-08T11:26:03.8286738Z  ===========================================================
+2026-12-08T11:26:03.8287110Z  Unable to obtain current patch information due to error: 20013
+2026-12-08T11:26:03.8287487Z  ===========================================================
+2026-12-08T11:26:03.8287771Z  2026-12-08T11:25:21.456302+00:00
+2026-12-08T11:26:03.8288134Z  PDB$SEED(2):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+2026-12-08T11:26:03.8288550Z  FREEPDB1(3):Autotune of undo retention is turned on. 
+2026-12-08T11:26:03.8288872Z  2026-12-08T11:25:23.529167+00:00
+2026-12-08T11:26:03.8289190Z  FREEPDB1(3):Opening pdb with Resource Manager plan: DEFAULT_PLAN
+2026-12-08T11:26:03.8289813Z  Completed: Pluggable database FREEPDB1 opened read write 
+2026-12-08T11:26:03.8290185Z  Completed: ALTER DATABASE OPEN
+2026-12-08T11:26:03.8290512Z  2026-12-08T11:25:25.149678+00:00
+2026-12-08T11:26:03.8291134Z  Thread 1 advanced to log sequence 13 (LGWR switch),  current SCN: 2303491
+2026-12-08T11:26:03.8291637Z    Current log# 1 seq# 13 mem# 0: /opt/oracle/oradata/FREE/redo01.log
+2026-12-08T11:26:03.8297916Z Stop and remove container: 2f35603dfd0c48689935a0386fb7267e_gvenzloraclefree23263slimfaststart_e2e009
+2026-12-08T11:26:03.8303553Z ##[command]/usr/bin/docker rm --force ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:26:04.3063575Z ff2abcb4c35ea65ca202b5dd194dd553afcceca3ffaa9073d422975e97938843
+2026-12-08T11:26:04.3107395Z Remove container network: github_network_969cd17570114f1a8034a9eed9e181c2
+2026-12-08T11:26:04.3112536Z ##[command]/usr/bin/docker network rm github_network_969cd17570114f1a8034a9eed9e181c2
+2026-12-08T11:26:04.3902485Z github_network_969cd17570114f1a8034a9eed9e181c2
+2026-12-08T11:26:04.3983349Z Cleaning up orphan processes
+2026-12-08T11:26:04.4394826Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
