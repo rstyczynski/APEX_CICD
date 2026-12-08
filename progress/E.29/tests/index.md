@@ -302,3 +302,6 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 - [visual-receiver-preflight.sql](visual-receiver-preflight.sql)
 - [visual-tool-preflight.log](visual-tool-preflight.log)
 - [visual-tool-preflight.sql](visual-tool-preflight.sql)
+
+- [pages-visual-building-http.json](pages-visual-building-http.json) — preliminary old served bytes while the new Pages build was running; failed comparison retained.
+- [pages-visual-continuation-http.json](pages-visual-continuation-http.json) — completed build a475c88, all three HTTP200 responses match prepared bytes; graphical behavior remains unverified.
