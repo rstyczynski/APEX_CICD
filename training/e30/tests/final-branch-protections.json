@@ -1,0 +1,50 @@
+{
+  "APEX_CICD_E.30": {
+    "main": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture",
+        "receiving-native"
+      ],
+      "enforce_admins": true
+    },
+    "release": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture",
+        "receiving-native"
+      ],
+      "enforce_admins": true
+    },
+    "develop": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture"
+      ],
+      "enforce_admins": true
+    }
+  },
+  "APEX_CICD_E.30_Foundation_2x": {
+    "main": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture"
+      ],
+      "enforce_admins": true
+    },
+    "release": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture"
+      ],
+      "enforce_admins": true
+    },
+    "develop": {
+      "strict": true,
+      "contexts": [
+        "receiving-fixture"
+      ],
+      "enforce_admins": true
+    }
+  }
+}

@@ -1,158 +1,120 @@
 {
   "requirement": "FR-14",
-  "date": "2026-12-08",
-  "sprint": "E.30",
-  "pagesCommit": "0014e8e6a9f4804b155d042b2fa00b1b7177e236",
-  "localManual": "../sprint_E.30_user_manual.html?mode=vscode",
-  "localManualSha256": "d25ec3141e08e33c8a93554931b236619169752dd2697e1a461d88e0016e3b9c",
-  "publishedManual": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode",
-  "browser": "Chromium",
-  "modeRoundTripChecked": true,
-  "result": "local rehearsal only",
-  "checks": {
-    "sprint": "E.30",
-    "figures": 42,
-    "broken": 0,
-    "steps": 17,
-    "emptySteps": 0,
-    "hasWorkspace": false,
-    "hasBashOutput": false,
-    "hasReceiverPicker": false,
-    "oldLightImage": false,
-    "pendingHosted": true,
-    "modeCheck": true
-  },
-  "publishedResourcesMatched": [
+  "captured_utc": "2026-12-08T13:03:57.721984+00:00",
+  "edition": "actual execution handover; replaces synthetic-only preparation",
+  "local_manual": "../sprint_E.30_user_manual.html?mode=vscode",
+  "published_manual": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode",
+  "method": "Instruction/image adjacency review in the generated local HTML, real isolated Dark Modern native operations, native Chrome local/live mode switch and full-resolution/gallery navigation, plus exact live bytes of all reviewed screenshot assets. No claim that a static screenshot proves functional acceptance.",
+  "operations": [
     {
-      "path": "training/foundation/branch-and-release-workflow/?mode=cli",
-      "sha256": "a85508c12e7b2c5a002fe28a491d135e51ad5899d666b413fe99eaede61b5414"
+      "operation": "shared empty profile",
+      "image_or_shared_setup": "Shared illustrated E.28 setup (direct published link, permitted by FR-14)",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/foundation/branch-and-release-workflow/?mode=vscode",
-      "sha256": "a85508c12e7b2c5a002fe28a491d135e51ad5899d666b413fe99eaede61b5414"
+      "operation": "Dark Modern",
+      "image_or_shared_setup": "vscode-dark-modern-selection.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-patch-source-control.png",
-      "sha256": "74d7bd998c7a8fb0f04d36560553d51288125503870959f0aca8596ea242e61d"
+      "operation": "create terminal",
+      "image_or_shared_setup": "vscode-create-terminal-command.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-patch-stage.png",
-      "sha256": "98a9b8b7c550126e7d46b4810ccdcd4d1bc9136f68617515de46ee78ce9142c3"
+      "operation": "owned folder trust",
+      "image_or_shared_setup": "vscode-owned-workspace-trust.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-minor-branch-command.png",
-      "sha256": "155ff1355cf428ea459350f95301c5135c4ea6e210ffb4d9951f0fba96d4afe1"
+      "operation": "actual clone",
+      "image_or_shared_setup": "vscode-real-primary-clone.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-patch-branch-name.png",
-      "sha256": "fc93289826358a82dc14e23488397627c0d70cfe1eb7d97009dca885e888e05d"
+      "operation": "baseline/history",
+      "image_or_shared_setup": "vscode-baseline-and-main-history.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-patch-open-file.png",
-      "sha256": "c0d54c476ebdda7a6ecb6936bd65a1f2cbe6fa7d3e67c1c046562a21ed752850"
+      "operation": "original PR/repaired check",
+      "image_or_shared_setup": "vscode-original-pr-and-passing-check.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-e30-open-folder-command.png",
-      "sha256": "860079db8689880f48186d3eff6a3b238d8eb78759bb5e46798baefabc2bb65e"
+      "operation": "partner remote/fetch",
+      "image_or_shared_setup": "vscode-fetch-partner-source.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-e30-baseline-terminal.png",
-      "sha256": "510fad099fac3a44a1676e900acedbd438df0494f6826df50e1522f8bd9e1d6c"
+      "operation": "ordered selection/exclusion",
+      "image_or_shared_setup": "vscode-selected-sql-and-exclusion.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-patch-diff.png",
-      "sha256": "c00248c6d3e7aabdecfffc5190410c2059ca05729c7c8a879a5bfe9807bf5042"
+      "operation": "patch tag/checks",
+      "image_or_shared_setup": "vscode-patch-inspection.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-minor-stage.png",
-      "sha256": "1a62e309fe8f72dc03a72389bcddba5f33db11dd604394f6933881996f7f85b5"
+      "operation": "released patch before new feature",
+      "image_or_shared_setup": "vscode-released-history-returned-to-develop.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-e30-minor-terminal.png",
-      "sha256": "f7c5738913ef7ecb036294efb09dd7cf448080cdcbe70d34b3ecff403d36589f"
+      "operation": "minor promotions/final ancestry",
+      "image_or_shared_setup": "vscode-final-minor-and-ancestry.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-minor-open-file.png",
-      "sha256": "9cfe08b097accbb1e3e1a0839f8e4a93b78d9c443b5f2b6b9f83679b31dcc934"
+      "operation": "close owned terminal",
+      "image_or_shared_setup": "vscode-terminal-closed.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-minor-diff.png",
-      "sha256": "cc09027db7a198b0446294f700867faa109b849957ffddd1d6bc193095d0198b"
+      "operation": "close workspace command",
+      "image_or_shared_setup": "vscode-close-workspace-command.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     },
     {
-      "path": "training/e30/screenshots/fr14-e30-open-folder-picker.png",
-      "sha256": "62f62ff4a8e90839217040edcb461710af638b15cea539f3a85504fe458069df"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-patch-terminal.png",
-      "sha256": "864ce751158f93beba47e7094811665e0ed6c86f47a0c1cd94ff10a768cad564"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-terminal-command.png",
-      "sha256": "50bca4aad8fb702bb8fa1cfabb4db6554ea4c6670eda21c3044886c1668db98e"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-minor-source-control.png",
-      "sha256": "9362b8ed3836afe0f46887bb1740a58b4087e627dae9c1e03d663f2bb0fd272d"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-graph-command.png",
-      "sha256": "97537156b5919a59cfc7b65235481df9a941aeb43faf1da66f0894504925e3de"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-patch-edit-file.png",
-      "sha256": "760a69ef36c829dc47afa45269aff0cf492f6a571c754df6056170f2c78950a1"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-patch-branch-command.png",
-      "sha256": "155ff1355cf428ea459350f95301c5135c4ea6e210ffb4d9951f0fba96d4afe1"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-close-workspace.png",
-      "sha256": "8d50014e3a8642c163cb7131a2a50e15900a394cf24678eebcf513fda793b771"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-refresh.png",
-      "sha256": "7030b756eb778e93a176b05759266844d0b3125e5f838994696bbdf2f9d401b0"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-bash-profile.png",
-      "sha256": "49382243b6eed4fb3a808dab17792681b6f9b9fda3edfb5dfa1fa519d140c4fc"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-baseline-graph.png",
-      "sha256": "b6d2c923ea265c21b6a9b00be37ab4126256053789277449c86565b38aca925b"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-minor-graph.png",
-      "sha256": "c006d726d04952dd64f6add91545563c767959bcee87499d3f0764965c8d7508"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-patch-commit.png",
-      "sha256": "d594b6cf6f293cb6f1936bbe6843b88ba49fd57bada3919d1ec44bc9c944e3cb"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-e30-patch-graph.png",
-      "sha256": "1eab50ec9cc3860e5a71ece48c846debcf638da4654e6ccaebd6289e8fe632eb"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-minor-branch-name.png",
-      "sha256": "6dbe8a802a7fd7bdc7b22b4feef9d89c1b013115007c229bf811011c87636745"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-minor-commit.png",
-      "sha256": "cca487132c5bde513f63a7964de6a936839a5339a43d81e4093551f3b29d6f78"
-    },
-    {
-      "path": "training/e30/screenshots/fr14-minor-edit-file.png",
-      "sha256": "3feb214aed2e108a85d9f525755f8a0b94e762245db41584572139fb7dce3b61"
+      "operation": "closed workspace outcome",
+      "image_or_shared_setup": "vscode-workspace-closed.png",
+      "instruction_matches_capture": true,
+      "local_asset_readable": true,
+      "published_identical_reviewed_asset": true
     }
   ],
-  "syntheticLocalReleaseTags": {
-    "v1.0.0": "247788b9b9a940dbecf978e8597b9826670e51af",
-    "v1.0.1": "70bf7fa225df16a1a609b44fb3a6fe350960614c",
-    "v1.1.0": "5e2a3d93435e5dd906edc5a91c05ed61e8553f61"
-  },
-  "hostedCoverageGap": "BUG-72",
-  "remoteRefsObserved": "The two designated E.30 repositories advertised only refs/heads/main and no release tags."
+  "extension_used": null,
+  "local_mode_roundtrip": true,
+  "published_mode_roundtrip": true,
+  "real_PR_and_tags": true,
+  "pass": true
 }

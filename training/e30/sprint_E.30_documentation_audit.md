@@ -23,3 +23,21 @@ Live publication, final readable archive refresh, final scoped whitespace checks
 ## Raw evidence whitespace
 
 Native SQLcl, CI logs and upstream generated distribution text retain original ANSI/trailing whitespace. They are evidence, not authored formatting. Run `git diff --cached --check -- . ':!progress/E.30/tests/*.log'` for the scoped completion set, and retain the full raw-log-only whitespace result separately. No unrelated pre-existing working-tree whitespace failure is silently corrected or counted as an E.30 functional failure.
+
+## Final documentor acceptance — 2026-12-08T13:10:28.958816+00:00
+
+The later SRS FR-18 assignment is implemented and every one of nineteen published chapter buttons is tested in both modes.37 direct clipboard copies and one exact manual-copy fallback pass, and copied links open the correct chapter/mode in fresh tabs. The native tool restart interrupted one test without establishing a product failure; smaller native interactions resume from persisted actual results. New chapter requirements, explicit fallback behavior and the test's actual coverage are traced in R13.
+
+Local/live concept introductions, operation/image adjacency, both mode switches and all eight master mode/backlinks pass.51 reviewed window/viewport captures retain original actions, later enlarged repeats, failure/recovery, actual native copy/fallback and PowerPoint review; the final focused series-index crop preserves E.29/E.30 context and readable mode links. Static validation checks local HTML and Markdown targets/anchors, every image/evidence link and29 complete displayed SQL sources. Native Chrome exercised gallery navigation/full resolution.
+
+The final v6 presentation package passes integrity, native-bullet geometry, font policy and ArtifactTool round-trip. All31 renders were individually reviewed; changed slides29/30 and ending31 were rechecked. Actual PowerPoint opens the final31-slide file and displays the corrected status slide; the earlier native command and closing views also pass. The native chooser rejected an attempted path entry; the supported owned Recent File entry opened the actual final package without changing any document. No graphical substitute is counted as a real product result.
+
+The exact copied E.30 helper receives four existing unit methods covering metadata/build refusals and diagnostic handling; these mocked guard checks do not replace real Oracle/SQLcl results. Final GitHub branch protections remain strict, including admins. The known-credential scan finds no current private role or LAB_USER password in the E.30 delivery or unpacked deck. Raw native-log whitespace remains explicitly preserved; the scoped staged authored-file check is required before the completion commit.
+
+YOLO handover/documentation is accepted. No unmet functional criterion, mandatory approval or external dependency remains. The canonical close operation, scoped completion commits, archive refresh and final origin push are the remaining finalization actions, recorded by the closure/completion records and subsequent publication receipt. Unrelated prior-sprint working changes remain excluded.
+
+## Closing gate supplement
+
+The presentations skill's shared-layout propagation gate passes in native PowerPoint: slides6 and7 both show the changed shared title color on a disposable exported copy. The delivered v6 file remains byte-identical to its recorded SHA256. The two explicitly labeled QA captures bring the gallery to53 images; they do not represent application behavior. See [layout receipt](tests/master-propagation.json).
+
+While reconnecting, PowerPoint exposed unrelated recent-file names in a tool result. No such menu screenshot is published. The readable/structured archive redacts that metadata, including the newly observed common prefix; earlier tool output cannot be erased. Further review was restricted to the owned disposable deck. Pages preparation now excludes Office owner files; agent-created copies are removed from the site while the original live PowerPoint owner file is preserved.

@@ -19,3 +19,7 @@ Use the verified E.29 native source and original packages with explicit byte ide
 Use the existing Pages paths and master index, replacing only the E.30 preparation content. Leave earlier manuals untouched and verify their existing cross-links in place. Capture window/viewport evidence, retain original action images and label enlarged later repeats. Correct overlong slide titles and use focused real screenshot crops for presentation readability. Preserve raw native logs unchanged, including generator whitespace; scope authored-file whitespace checking separately and record the exception in the audit.
 
 [Handover](sprint_E.30_handover.md) distinguishes YOLO self-approval from actual Product Owner feedback. The conversation archive explicitly records incomplete accessible coverage. These are disclosed limitations rather than missing acceptance evidence or new product requirements.
+
+## FR-18 chapter navigation
+
+The later shared SRS explicitly assigns mode-aware chapter Copy link buttons to the completed E.30 handover. All nineteen live chapter buttons pass in both modes.37 direct copies and one exact manual-copy fallback are distinguished, and actual copied URLs open at the correct chapter with the selected mode in fresh tabs. The same small native browser API/fallback is already used by the earlier manuals; their source artifacts are preserved. [Full outcome ledger](tests/chapter-copy-links.json).

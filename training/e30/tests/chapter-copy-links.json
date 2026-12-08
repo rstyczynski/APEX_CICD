@@ -1,0 +1,339 @@
+{
+  "captured_utc": "2026-12-08T12:54:55.282Z",
+  "requirement": "FR-18",
+  "live_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/",
+  "method": "Native Chrome button clicks, real Copied confirmations and clipboard paste into the address bar; exact manual-copy prompt verified when used; copied URLs opened in fresh tabs after mode changes.",
+  "chapters": 19,
+  "modes": [
+    "cli",
+    "vscode"
+  ],
+  "results": [
+    {
+      "chapter": "Understand the Git and GitHub features in this lesson",
+      "anchor": "understand-the-git-and-github-features-in-this-lesson",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#understand-the-git-and-github-features-in-this-lesson",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Prepare one isolated training workspace",
+      "anchor": "prepare-one-isolated-training-workspace",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#prepare-one-isolated-training-workspace",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Acquire the actual repositories and inspect the baseline",
+      "anchor": "acquire-the-actual-repositories-and-inspect-the-baseline",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#acquire-the-actual-repositories-and-inspect-the-baseline",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Inspect the original feature and the refusal/revalidation loop",
+      "anchor": "inspect-the-original-feature-and-the-refusalrevalidation-loop",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#inspect-the-original-feature-and-the-refusalrevalidation-loop",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Follow both linked transfers and their selected order",
+      "anchor": "follow-both-linked-transfers-and-their-selected-order",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#follow-both-linked-transfers-and-their-selected-order",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Promote a patch through release to tagged main",
+      "anchor": "promote-a-patch-through-release-to-tagged-main",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#promote-a-patch-through-release-to-tagged-main",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Observe the actual application and saved greeting",
+      "anchor": "observe-the-actual-application-and-saved-greeting",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#observe-the-actual-application-and-saved-greeting",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Return the released state before the next native feature",
+      "anchor": "return-the-released-state-before-the-next-native-feature",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#return-the-released-state-before-the-next-native-feature",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Validate the native minor candidate",
+      "anchor": "validate-the-native-minor-candidate",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#validate-the-native-minor-candidate",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Regress the independent Foundation and consumer migration",
+      "anchor": "regress-the-independent-foundation-and-consumer-migration",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#regress-the-independent-foundation-and-consumer-migration",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Recover from the observed failures",
+      "anchor": "recover-from-the-observed-failures",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#recover-from-the-observed-failures",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Cleanup and the retained handover",
+      "anchor": "cleanup-and-the-retained-handover",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#cleanup-and-the-retained-handover",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Maintainer native sequence and complete SQL source",
+      "anchor": "maintainer-native-sequence-and-complete-sql-source",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#maintainer-native-sequence-and-complete-sql-source",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Prepare the recorded native inputs on this prepared host",
+      "anchor": "prepare-the-recorded-native-inputs-on-this-prepared-host",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#prepare-the-recorded-native-inputs-on-this-prepared-host",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Native patch source and observed deployment",
+      "anchor": "native-patch-source-and-observed-deployment",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#native-patch-source-and-observed-deployment",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Native deployment mapping and package identity",
+      "anchor": "native-deployment-mapping-and-package-identity",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#native-deployment-mapping-and-package-identity",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Native minor source and boundaries",
+      "anchor": "native-minor-source-and-boundaries",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#native-minor-source-and-boundaries",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Fresh migration regression SQL in execution order",
+      "anchor": "fresh-migration-regression-sql-in-execution-order",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#fresh-migration-regression-sql-in-execution-order",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Complete receiving fixture SQL",
+      "anchor": "complete-receiving-fixture-sql",
+      "mode": "cli",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli#complete-receiving-fixture-sql",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Understand the Git and GitHub features in this lesson",
+      "anchor": "understand-the-git-and-github-features-in-this-lesson",
+      "mode": "vscode",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#understand-the-git-and-github-features-in-this-lesson",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Prepare one isolated training workspace",
+      "anchor": "prepare-one-isolated-training-workspace",
+      "mode": "vscode",
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#prepare-one-isolated-training-workspace",
+      "exact_url_match": true
+    },
+    {
+      "chapter": "Acquire the actual repositories and inspect the baseline",
+      "anchor": "acquire-the-actual-repositories-and-inspect-the-baseline",
+      "mode": "vscode",
+      "confirmation": "manual-copy prompt",
+      "displayed_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#acquire-the-actual-repositories-and-inspect-the-baseline",
+      "exact_url_match": true,
+      "clipboard_fallback": true
+    },
+    {
+      "chapter": "Inspect the original feature and the refusal/revalidation loop",
+      "anchor": "inspect-the-original-feature-and-the-refusalrevalidation-loop",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#inspect-the-original-feature-and-the-refusalrevalidation-loop"
+    },
+    {
+      "chapter": "Follow both linked transfers and their selected order",
+      "anchor": "follow-both-linked-transfers-and-their-selected-order",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#follow-both-linked-transfers-and-their-selected-order"
+    },
+    {
+      "chapter": "Promote a patch through release to tagged main",
+      "anchor": "promote-a-patch-through-release-to-tagged-main",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#promote-a-patch-through-release-to-tagged-main"
+    },
+    {
+      "chapter": "Observe the actual application and saved greeting",
+      "anchor": "observe-the-actual-application-and-saved-greeting",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#observe-the-actual-application-and-saved-greeting"
+    },
+    {
+      "chapter": "Return the released state before the next native feature",
+      "anchor": "return-the-released-state-before-the-next-native-feature",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#return-the-released-state-before-the-next-native-feature"
+    },
+    {
+      "chapter": "Validate the native minor candidate",
+      "anchor": "validate-the-native-minor-candidate",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#validate-the-native-minor-candidate"
+    },
+    {
+      "chapter": "Regress the independent Foundation and consumer migration",
+      "anchor": "regress-the-independent-foundation-and-consumer-migration",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#regress-the-independent-foundation-and-consumer-migration"
+    },
+    {
+      "chapter": "Recover from the observed failures",
+      "anchor": "recover-from-the-observed-failures",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#recover-from-the-observed-failures"
+    },
+    {
+      "chapter": "Cleanup and the retained handover",
+      "anchor": "cleanup-and-the-retained-handover",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#cleanup-and-the-retained-handover"
+    },
+    {
+      "chapter": "Maintainer native sequence and complete SQL source",
+      "anchor": "maintainer-native-sequence-and-complete-sql-source",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#maintainer-native-sequence-and-complete-sql-source"
+    },
+    {
+      "chapter": "Prepare the recorded native inputs on this prepared host",
+      "anchor": "prepare-the-recorded-native-inputs-on-this-prepared-host",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#prepare-the-recorded-native-inputs-on-this-prepared-host"
+    },
+    {
+      "chapter": "Native patch source and observed deployment",
+      "anchor": "native-patch-source-and-observed-deployment",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#native-patch-source-and-observed-deployment"
+    },
+    {
+      "chapter": "Native deployment mapping and package identity",
+      "anchor": "native-deployment-mapping-and-package-identity",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#native-deployment-mapping-and-package-identity"
+    },
+    {
+      "chapter": "Native minor source and boundaries",
+      "anchor": "native-minor-source-and-boundaries",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#native-minor-source-and-boundaries"
+    },
+    {
+      "chapter": "Fresh migration regression SQL in execution order",
+      "anchor": "fresh-migration-regression-sql-in-execution-order",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#fresh-migration-regression-sql-in-execution-order"
+    },
+    {
+      "chapter": "Complete receiving fixture SQL",
+      "anchor": "complete-receiving-fixture-sql",
+      "mode": "vscode",
+      "exact_url_match": true,
+      "confirmation": "Copied",
+      "copied_url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode#complete-receiving-fixture-sql"
+    }
+  ],
+  "fresh_tabs": [
+    {
+      "mode": "cli",
+      "anchor": "complete-receiving-fixture-sql",
+      "new_tab": true,
+      "selected_mode_correct": true,
+      "anchor_correct": true
+    },
+    {
+      "mode": "vscode",
+      "anchor": "acquire-the-actual-repositories-and-inspect-the-baseline",
+      "new_tab": true,
+      "selected_mode_correct": true,
+      "anchor_correct": true,
+      "source": "Actual manual-copy fallback after switching from CLI to VS Code"
+    }
+  ],
+  "clipboard_successes": 37,
+  "manual_copy_fallbacks": 1,
+  "complete": true,
+  "pass": true
+}
