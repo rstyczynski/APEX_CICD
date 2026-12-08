@@ -1,6 +1,7 @@
 """Static source/link/JavaScript checks; this does not attest browser interaction."""
 from pathlib import Path
 from html.parser import HTMLParser
+from functools import cache
 from urllib.parse import urlsplit,unquote
 import re,subprocess,json,datetime,tempfile,os
 ROOT=Path(__file__).resolve().parents[2];SPRINT=Path(__file__).resolve().parent
@@ -23,6 +24,7 @@ files=[p for p in SPRINT.rglob('*') if p.is_file() and p.suffix in ('.md','.html
 # Archive HTML links are authored navigation. Literal historical requests/tools
 # remain escaped content, not links to be interpreted as current instructions.
 files.extend((SPRINT/'chat').glob('*.html'))
+@cache
 def ids(p):
  if p.suffix=='.html':return Page(p.read_text()).ids
  return {re.sub(r'[^\w\- ]','',x.lower()).replace(' ','-') for x in re.findall(r'^#+\s+(.+)$',p.read_text(),re.M)}

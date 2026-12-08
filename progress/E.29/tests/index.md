@@ -270,3 +270,4 @@
 - [retry-2-publication.log](retry-2-publication.log)
 - [retry-2-preservation.log](retry-2-preservation.log)
 - [retry-2-local-http.log](retry-2-local-http.log)
+- [document-cache-regression.json](document-cache-regression.json)
