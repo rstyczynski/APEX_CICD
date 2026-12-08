@@ -203,10 +203,13 @@ branch protection availability</a></p>
 to the temporary exercise directory.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span></span></code></pre></div>
-<p>If you need to sign in, run this command and complete the browser
-prompts below.</p>
+<p>If you need to sign in, run this command and follow the terminal and
+browser prompts below.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span></span></code></pre></div>
 <ol type="1">
+<li>If the terminal asks <strong>Authenticate Git with your GitHub
+credentials?</strong>, choose <strong>Yes</strong>. This lets Git use
+the GitHub CLI credentials for the HTTPS pushes in this exercise.</li>
 <li>Copy the one-time code from your terminal, then press
 <strong>Enter</strong> to open GitHub. If the browser does not open, go
 to <a href="https://github.com/login/device">GitHub device
@@ -638,20 +641,30 @@ the same PR.</p>
 </section>
 <section id="e28-forward-u3-check" class="level3">
 <h3>Verify that U3 passes on the same PR</h3>
-<p>After pushing U3, wait for the new <code>receiving-fixture</code> run
-on the same PR. This command uses the PR URL you saved at U2.</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
-<p><strong>Expected after pushing U3.</strong> Look for one successful
-check and a check mark beside <code>receiving-fixture</code>. The
-duration and URL vary.</p>
-<pre class="text"><code>All checks were successful
-0 cancelled, 0 failing, 1 successful, 0 skipped, and 0 pending checks
-
-   NAME                                                       DESCRIPTION  ELAPSED  URL
-✓  Receiving fixture checks/receiving-fixture (pull_request)               1m18s    &lt;check run URL&gt;</code></pre>
-<p>When output is redirected, the <code>receiving-fixture</code> row
-shows <code>pass</code>. The command exits with status
-<code>0</code>.</p>
+<p>Immediately after the push, the PR checks view can still show the
+failed U2 run. In Bash, find the pull request workflow run for your
+receiving branch and the exact U3 commit. If GitHub has yet to list that
+run, wait a few seconds and rerun the block. The block watches the
+selected run and confirms that its head commit is U3 and its
+<code>receiving-fixture</code> job succeeded.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_U3_SHA</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_U3_RUN</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> run list <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--workflow</span> receiving.yml <span class="dt">\</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--event</span> pull_request <span class="at">--branch</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="at">--commit</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--limit</span> 1 <span class="at">--json</span> databaseId <span class="at">--jq</span> <span class="st">&#39;.[0].databaseId // empty&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-z</span> <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;No workflow run for U3 (%s) yet. Wait and rerun this block.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">false</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> run watch <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--exit-status</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="va">E28_U3_RESULT</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> run view <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--json</span> headSha,jobs <span class="dt">\</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--jq</span> <span class="st">&#39;[.headSha, (.jobs[] | select(.name == &quot;receiving-fixture&quot;) | .conclusion)] | @tsv&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$E28_U3_RESULT</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">&#39;%s\tsuccess&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Confirmed: receiving-fixture passed for U3 (%s) in run %s.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p>The final confirmation prints the U3 commit ID and workflow run ID.
+If the run fails, open that run in the receiving repository’s
+<strong>Actions</strong> tab and inspect the
+<code>receiving-fixture</code> log before proceeding.</p>
 <p>Before merging, confirm that the same PR now points to U3 and is
 ready to merge. If GitHub is still calculating mergeability, retry this
 block. Review <strong>Files changed</strong> and the source trailers
@@ -1033,20 +1046,30 @@ the same PR.</p>
 </section>
 <section id="e28-reverse-u3-check" class="level3">
 <h3>Verify that U3 passes on the same PR</h3>
-<p>After pushing U3, wait for the new <code>receiving-fixture</code> run
-on the same PR. This command uses the PR URL you saved at U2.</p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
-<p><strong>Expected after pushing U3.</strong> Look for one successful
-check and a check mark beside <code>receiving-fixture</code>. The
-duration and URL vary.</p>
-<pre class="text"><code>All checks were successful
-0 cancelled, 0 failing, 1 successful, 0 skipped, and 0 pending checks
-
-   NAME                                                       DESCRIPTION  ELAPSED  URL
-✓  Receiving fixture checks/receiving-fixture (pull_request)               1m18s    &lt;check run URL&gt;</code></pre>
-<p>When output is redirected, the <code>receiving-fixture</code> row
-shows <code>pass</code>. The command exits with status
-<code>0</code>.</p>
+<p>Immediately after the push, the PR checks view can still show the
+failed U2 run. In Bash, find the pull request workflow run for your
+receiving branch and the exact U3 commit. If GitHub has yet to list that
+run, wait a few seconds and rerun the block. The block watches the
+selected run and confirms that its head commit is U3 and its
+<code>receiving-fixture</code> job succeeded.</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_U3_SHA</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_U3_RUN</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> run list <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--workflow</span> receiving.yml <span class="dt">\</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--event</span> pull_request <span class="at">--branch</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="at">--commit</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--limit</span> 1 <span class="at">--json</span> databaseId <span class="at">--jq</span> <span class="st">&#39;.[0].databaseId // empty&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-z</span> <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;No workflow run for U3 (%s) yet. Wait and rerun this block.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">false</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> run watch <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--exit-status</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>  <span class="va">E28_U3_RESULT</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> run view <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--json</span> headSha,jobs <span class="dt">\</span></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--jq</span> <span class="st">&#39;[.headSha, (.jobs[] | select(.name == &quot;receiving-fixture&quot;) | .conclusion)] | @tsv&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$E28_U3_RESULT</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">&#39;%s\tsuccess&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Confirmed: receiving-fixture passed for U3 (%s) in run %s.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_U3_SHA</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E28_U3_RUN</span><span class="st">&quot;</span></span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p>The final confirmation prints the U3 commit ID and workflow run ID.
+If the run fails, open that run in the receiving repository’s
+<strong>Actions</strong> tab and inspect the
+<code>receiving-fixture</code> log before proceeding.</p>
 <p>Before merging, confirm that the same PR now points to U3 and is
 ready to merge. If GitHub is still calculating mergeability, retry this
 block. Review <strong>Files changed</strong> and the source trailers
