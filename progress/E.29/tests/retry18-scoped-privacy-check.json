@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-08T07:39:29.191245+00:00",
+  "scoped_files": 2359,
+  "known_transient_and_existing_login_credentials": "ABSENT",
+  "python_sources": "AST PASS",
+  "privacy_scope": "Known credential bytes and explicitly reviewed media; no claim to detect every possible sensitive string",
+  "redaction_selector": "Actual standalone exporter custom-tool-call commands only; previous diagnostic limitations retained"
+}

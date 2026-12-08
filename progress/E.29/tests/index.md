@@ -348,3 +348,6 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 
 
 [Seventeenth-continuation exact known-credential/source check](retry17-scoped-privacy-check.json)
+
+
+[Eighteenth-continuation exact known-credential/source check](retry18-scoped-privacy-check.json)
