@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-08T07:31:19.857146+00:00",
+  "inherited_private_label_count": 3,
+  "corrected_files": [
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.md",
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.md",
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.html",
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api.json",
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f.jsonl",
+    "20261208T064413704964Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.html",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.md",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.html",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.html",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api.json",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f.jsonl",
+    "20261208T072413740838Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.md",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.html",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.md",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f.jsonl",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-tools.html",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api-tools.md",
+    "20261208T073035334412Z_01a252ae-5cc7-71b1-922a-af3427f0b73f-api.json"
+  ],
+  "coverage": "Only explicit redactions added to actual snapshot text/structured source; no messages reconstructed",
+  "limitation": "Does not remove earlier native tool/service output or prior Git objects; no history rewrite performed"
+}

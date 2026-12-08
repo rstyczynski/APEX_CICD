@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-08T07:30:18.610805+00:00",
+  "pages_commit": "6f2168c5f5b758877052cce8a2964eb9ceda67b2",
+  "progress_published_commit": "1eb5b97d7a80a51775458be67e1f4e1b4f627e80",
+  "capture_count": 29,
+  "actual_native_browser_checks": [
+    "published CLI chapter2 readable",
+    "published mode switch retains chapter2 and selects VS Code",
+    "public gallery1/28 first boundary and Next2/28",
+    "public selected full-resolution1962x660 recovery PNG",
+    "public28/28 last boundary and Previous27/28",
+    "final public29/29 Next disabled and Previous28/29",
+    "LAB_USER required Change Password gate left ready; all new/current/confirm fields empty"
+  ],
+  "current_external_prerequisite": "User completes required LAB_USER password change directly in native Chrome; no new credential entered by agent",
+  "not_verified": [
+    "authenticated original Home/history",
+    "receiving page browser before/after replay829004",
+    "updated control submission and exact persisted browser greeting",
+    "authenticated component/history presentation and final live demo",
+    "sprint closure"
+  ],
+  "deck_sha256": "4515a10d6d4d2833d0b86c38490ab848fc8c3bd12de59a10494cf65ccad53278"
+}

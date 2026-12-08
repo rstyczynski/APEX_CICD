@@ -473,5 +473,81 @@
         "label": "Requirement acceptance boundary"
       }
     ]
+  },
+  {
+    "id": "published-cli",
+    "file": "published-cli.png",
+    "scenario": "Published manual and gallery failure/recovery",
+    "caption": "Published CLI chapter2",
+    "observed": "Actual published CLI chapter2 renders with readable commands and the repaired sticky-heading alignment.",
+    "requirements": "R29-5; actual public Pages navigation",
+    "captured_at": "2026-12-08T07:25:07.216238+00:00",
+    "evidence": [
+      {
+        "href": "../tests/manual-gallery-ui.md",
+        "label": "Actual published navigation and repair"
+      },
+      {
+        "href": "../sprint_E.29_manual_publication.md",
+        "label": "Publication versions and limits"
+      }
+    ]
+  },
+  {
+    "id": "published-vscode",
+    "file": "published-vscode.png",
+    "scenario": "Published manual and gallery failure/recovery",
+    "caption": "Published mode switch retains chapter2",
+    "observed": "Actual published select changes to VS Code, retains chapter2 and shows the tested native amendment instructions.",
+    "requirements": "R29-5; actual public Pages navigation",
+    "captured_at": "2026-12-08T07:25:19.733057+00:00",
+    "evidence": [
+      {
+        "href": "../tests/manual-gallery-ui.md",
+        "label": "Actual published navigation and repair"
+      },
+      {
+        "href": "../sprint_E.29_manual_publication.md",
+        "label": "Publication versions and limits"
+      }
+    ]
+  },
+  {
+    "id": "published-gallery-error",
+    "file": "published-gallery-error.png",
+    "scenario": "Published manual and gallery failure/recovery",
+    "caption": "Published gallery viewer fails before repair",
+    "observed": "Actual published25-capture page shows thumbnails but no selected viewer at the requested fragment. A semicolon inside a capture string exposed publication data-rewrite truncation; source gallery remained functional.",
+    "requirements": "R29-5; actual public Pages navigation",
+    "captured_at": "2026-12-08T07:25:52.842929+00:00",
+    "evidence": [
+      {
+        "href": "../tests/manual-gallery-ui.md",
+        "label": "Actual published navigation and repair"
+      },
+      {
+        "href": "../sprint_E.29_manual_publication.md",
+        "label": "Publication versions and limits"
+      }
+    ]
+  },
+  {
+    "id": "published-gallery-recovered",
+    "file": "published-gallery-recovered.png",
+    "scenario": "Published manual and gallery failure/recovery",
+    "caption": "Repaired public gallery selects recovery image",
+    "observed": "Actual published28-capture gallery shows password recovery2/28 with enabled navigation. Full size opens the actual1962\u00d7660 image; final28/28 disables Next, then Previous returns27/28. This is the28-capture version before adding this recovery observation.",
+    "requirements": "R29-5; actual public Pages navigation recovery",
+    "captured_at": "2026-12-08T07:27:35.646668+00:00",
+    "evidence": [
+      {
+        "href": "../tests/manual-gallery-ui.md",
+        "label": "Actual published navigation and repair"
+      },
+      {
+        "href": "../tests/pages-gallery-recovery-http.json",
+        "label": "Exact published HTML recovery bytes"
+      }
+    ]
   }
 ]

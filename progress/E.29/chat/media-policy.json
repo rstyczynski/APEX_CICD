@@ -429,6 +429,36 @@
       "sha256": "0bc22015b4fa93f69eda895deb45353e8e4acaa98bc9319bfa783763f75bec9d",
       "pixelIdentity": "(1440, 2100)03cb800a7d358cf3d26d935db9a40e9a2cb2a39a704141c9a779c61007b9db6b",
       "reason": "Reviewed E.29 synthetic training application crop, intended gallery-size preview, or validated slide render; raw session/private-window captures excluded"
+    },
+    {
+      "sha256": "66095d4e07444ad3fadac374fc6bba7eff740a1cbce261aebdc3170284d20b0f",
+      "pixelIdentity": "(2562, 1600)bf0ff6c051303144829ce6702c71a0a59a060be8a10afbabd197cdbf4f87245f",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "6969b8cdcfac98ed2a3dc406f71723091fc98b8282c2f75ea553abdd7eac02a0",
+      "pixelIdentity": "(2562, 1600)45350419cad4eab560e6400494bdcd4f0627e74a9da2990ba461cfab1ce73e1e",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "05457f668b56761cdf9ed8c3e375e7b0ab0f4151f6b22903bbe08cc05ae06161",
+      "pixelIdentity": "(2562, 1600)b68c4c93915d410a169ab61073c18d7e7fb1476e4c7e6aa4d1d31a057b802f0b",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "402aa8db8d151b8894e1f99c39b95e55c816d762cb350b6539a94418a0219916",
+      "pixelIdentity": "(1120, 699)921dfc72e476a4352c9d0584756b24b6e285ce493dba00a2de6db18e49412ca2",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "9d7fda63a2b1143b8f0515a65e67608c1b5d3990ab0029bf4916375f0a089cb3",
+      "pixelIdentity": "(1120, 699)32bf8379443e7e0b88cc18ea22b952ebc4a5a99b68f66604e3392f4c0e4abf7e",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "15c392eb74a4471f7a10588a26000fddbaa39509c57a40b616fffeba448ffa0b",
+      "pixelIdentity": "(1120, 699)58bbdd4a42c2ba06ac852abb8498c6dec5586c87c2914bcb2bad34b6c69c56f2",
+      "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
     }
   ]
 }

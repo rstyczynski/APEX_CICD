@@ -33,6 +33,6 @@ for capture in captures:
   rewritten=rewrite('href="'+html.escape(record['href'],quote=True)+'"',gallery,True)
   record['href']=html.unescape(re.fullmatch(r'href="(.*)"',rewritten)[1])
 serialized=json.dumps(captures,ensure_ascii=False).replace('<','\\u003c')
-rendered=re.sub(r'const captures = .*?;',lambda m:'const captures = '+serialized+';',rendered,count=1)
+rendered=re.sub(r'const captures = .*?;(?=\nconst viewer)' ,lambda m:'const captures = '+serialized+';',rendered,count=1)
 (images/'index.html').write_text(rendered)
 print('Prepared execution draft:',pages.relative_to(root))

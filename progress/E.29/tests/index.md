@@ -327,3 +327,13 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 [vscode-graphical-replay.md](vscode-graphical-replay.md)
 
 [vscode-replay-verified.json](vscode-replay-verified.json)
+
+
+[pages-gallery-recovery-http.json](pages-gallery-recovery-http.json)
+
+[pages-native-ui-publication-http.json](pages-native-ui-publication-http.json)
+
+
+[native-ui-final29-review.json](native-ui-final29-review.json)
+
+[pages-final29-http.json](pages-final29-http.json)

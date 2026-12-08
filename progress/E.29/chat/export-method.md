@@ -23,3 +23,13 @@ The thirteenth final reader invocation was denied with `rejected by user` before
 ## Fifteenth continuation final-refresh denial
 
 The fifteenth-continuation final history-reader command was denied before execution with “rejected by user” and was not rerun or bypassed. The successful immediate snapshot 20261208T064253924744Z_01a252ae-5cc7-71b1-922a-af3427f0b73f remains the latest export (messages1–132,970 tool records, with its disclosed cutoff). Later Chrome failure/audit edits, this denial and following turns are outside that snapshot; no transcript is reconstructed. Preserve them on a future explicitly authorized continuation.
+
+## Sixteenth-continuation native access and coverage
+
+The renewed user instruction authorizes the immediate064413704964Z snapshot and later072413740838Z supported native reader refresh. These retain accessible preceding attempts, interruptions and denied actions within their own cutoffs; the earlier denied invocation remains a denial. The072413740838Z snapshot covers actual164 conversation messages and1395 tool records through07:23:23.620Z with63 reviewed local tool images. Writer buffering, later messages, upstream truncation and omitted unreviewed/private/inaccessible media remain explicit. Both readable indexes and separate associated tool files are regenerated from actual native source, with no reconstructed turn.
+
+New native home-folder picker metadata and an unrelated transient device notification are explicitly redacted. Raw login/session-window previews and the uncropped notification image are not allowlisted. Only inspected synthetic training viewport crops and reviewed presentation images are retained. Removing agent-created local copies does not erase prior tool/chat/service output. No full-conversation or full-media completeness claim is made.
+
+## Inherited private-label correction
+
+Final privacy verification found that this continuation's sentinel-only redaction input omitted three explicit private labels known to preceding native exporter calls. Eighteen text/structured files in064413704964Z,072413740838Z and073035334412Z are corrected with explicit redaction markers. The exporter now carries forward prior explicit labels from the same accessible native thread. [Correction receipt](../tests/archive-inherited-redaction-correction.json) records affected filenames without repeating private labels. No conversation is reconstructed and no earlier redaction is removed. The first corrected064413704964Z snapshot had already reached published evidence commit1eb5b97d; a corrective commit removes the metadata from the branch tip, but earlier Git objects and tool/service output may retain it. No destructive history rewrite is performed or falsely claimed.

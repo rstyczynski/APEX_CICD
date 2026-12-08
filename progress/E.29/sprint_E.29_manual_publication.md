@@ -1,10 +1,10 @@
 # E.29 manual publication and document checks
 
-The walkthrough is an execution review draft. [Switchable HTML](sprint_E.29_user_manual.html), [complete-source Markdown](sprint_E.29_user_manual.md), [standalone slide walkthrough](sprint_E.29_increment_demo.md) and [gallery](screenshots/index.html) link actual evidence and missing UI work. No screenshots are present; previous/next controls are disabled rather than a fictitious image-navigation success.
+The walkthrough is an execution review draft. [Switchable HTML](sprint_E.29_user_manual.html), [complete-source Markdown](sprint_E.29_user_manual.md), [standalone slide walkthrough](sprint_E.29_increment_demo.md) and [gallery](screenshots/index.html) link actual evidence and missing UI work. The current gallery contains actual native training-window captures, with dated navigation observations and explicit authenticated-app gaps.
 
 ## Publication scope
 
-Only the new `repo_interchange_e29/` subtree is prepared on the existing APEX_CICD gh-pages branch. E.27/E.28 pages are preserved. The published draft is labeled with unverified browser/graphical steps. Evidence links target the dedicated `e29-execution-evidence` progress branch in APEX_CICD, rather than nonexistent E.29 files on main. The root checkout's unrelated dirty work is preserved. Its active local PLAN/board are not replaced from a stale remote base. A branch publication is a resumable evidence delivery, not a lifecycle closure or main merge.
+Only the new `repo_interchange_e29/` subtree is prepared on the existing APEX_CICD gh-pages branch. E.27/E.28 pages are preserved. The published draft distinguishes verified graphical repository/manual/gallery steps from pending authenticated application acceptance. Evidence links target the dedicated `e29-execution-evidence` progress branch in APEX_CICD, rather than nonexistent E.29 files on main. The root checkout's unrelated dirty work is preserved. Its active local PLAN/board are not replaced from a stale remote base. A branch publication is a resumable evidence delivery, not a lifecycle closure or main merge.
 
 ## Verification boundary
 
@@ -17,3 +17,13 @@ Origin evidence branch `e29-execution-evidence` initially points to **05c04878f9
 ## Same-chat continuation publication
 
 Origin progress branch advanced to **9571cd61** for the independently completed capture-navigation implementation and retry audit. Gh-pages **13488bb6ef089edf87c4c81486dcfe88d3697e95** changes only E.29's gallery HTML. Its native Pages build reports built. Both existing manual modes and the updated gallery return200 and exact prepared bytes; [continuation HTTP receipt](tests/pages-continuation-http.json) records hashes. This proves serving/identity, not actual image navigation: the real-capture registry is empty and visible acceptance remains blocked. No other sprint's page or root lifecycle field is published as part of this continuation.
+
+## Sixteenth-continuation native UI and publication repair
+
+Progress commit **1eb5b97d7a80a51775458be67e1f4e1b4f627e80** is published to origin/e29-execution-evidence. Native push reports a local remote-tracking-ref lock permission warning after upload; GitHub's git/ref API independently confirms the full remote SHA. No force push, main merge or unrelated working-tree change is made.
+
+Gh-pages **84a0371e43ce6b3f719ce7fbeee46802b61c597b** publishes actual native captures and the illustrated manual. Both modes return exact prepared bytes and visibly retain chapter2 after selection. Public gallery navigation exposes a real preparation defect despite HTTP identity: a semicolon inside captured prose truncates the original data-rewrite match. **677c9119d1922421e490be25b36bebcd1b1d5469** bounds the replacement by the next declaration; generated Pages script syntax now joins the maintained static checks. Its native build succeeds, HTTP matches repaired bytes and actual native Chrome verifies viewer/next/full-size/last/previous recovery. [Initial HTTP identity](tests/pages-native-ui-publication-http.json), [recovered gallery bytes](tests/pages-gallery-recovery-http.json) and [visible execution](tests/manual-gallery-ui.md) preserve failure and repair separately.
+
+Gh-pages **6f2168c** adds the actual recovery observation, bringing the gallery to29 captured interactions. Final build/ref/HTTP and visible boundary checks are retained below once observed. These commits change only repo_interchange_e29. Authenticated original/updated Home, greeting submission and running-app demonstration remain pending the mandatory user-operated password change. Publication does not establish sprint closure.
+
+Final Pages **6f2168c5f5b758877052cce8a2964eb9ceda67b2** reports built. [Final29 HTTP](tests/pages-final29-http.json) confirms both mode URLs and gallery200/exact bytes. [Native final review](tests/native-ui-final29-review.json) and actual tool observations verify29/29 Next disabled and Previous28/29. The full tested public failure/recovery and final manual modes are preserved in the gallery and native execution record.

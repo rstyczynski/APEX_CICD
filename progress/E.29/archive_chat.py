@@ -3,7 +3,15 @@ import base64,collections,datetime,hashlib,html,io,json,os,re
 from PIL import Image
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
-PRIVATE_LABELS=tuple(json.loads(os.environ['APEX_ARCHIVE_PRIVATE_LABELS']))
+# Carry forward explicit private-label redactions from this same native thread.
+# Retried invocations must not silently lose earlier privacy exclusions.
+private_labels=set(json.loads(os.environ['APEX_ARCHIVE_PRIVATE_LABELS']))
+for history_path in (Path.home()/'.codex/sessions').rglob('*'+os.environ['CODEX_THREAD_ID']+'*.jsonl'):
+ for history_line in history_path.open():
+  for match in re.finditer(r"APEX_ARCHIVE_PRIVATE_LABELS='(\[[^']*\])'",history_line):
+   try: private_labels.update(json.loads(match.group(1).replace('\\"','"')))
+   except ValueError: pass
+PRIVATE_LABELS=tuple(private_labels)
 if not PRIVATE_LABELS or not all(isinstance(x,str) and x for x in PRIVATE_LABELS):
  raise ValueError('APEX_ARCHIVE_PRIVATE_LABELS must be a nonempty JSON array of nonempty strings')
 PRIVATE_LINE_PATTERN=re.compile(r'(?im)^.*(?:'+'|'.join(map(re.escape,PRIVATE_LABELS))+r').*$')
