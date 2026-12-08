@@ -60,9 +60,18 @@ s=page('Both transfers retain their original and receiving PRs','Receiving check
 text(s,'Forward transfer','Primary original PR1\nPartner receiving PR1\nCorrected 2.x contract qualification PR3',75,210,540,230,26);
 text(s,'Reverse transfer','Partner original PR2\nPrimary receiving PR3\nOrdered prerequisite and formatter selection',675,210,540,230,26);
 text(s,'Receiving contract correction','The initial partner fixture used the 1.x API. Its line1 result is superseded.\nThe corrected 2.x template API, invalid-template refusal and selected SQL pass.',75,510,1130,115,22);notes(s,['The historical baseline is preserved and its incorrect fixture interpretation is explicit. Current genuine line2 acceptance uses the corrected PR3/local fixture result.'],['progress/E.30/tests/local-line2-receiving.log','progress/E.30/tests/hosted-evidence.json']);
-s=page('The reverse selection preserves dependency order','The unrelated partner diagnostic stays outside the receiving inventory');
-code(s,"git log --reverse --format='%h %s%n%b' \\\n  dd631b0..origin/receive-name-limit -- sql\ngit ls-tree -r --name-only origin/develop -- sql",200,190,22);
-bullets(s,['Select the shared limit before the formatter that calls it.','Retain the installation-order correction and all -x source attribution.','Require whitespace and 80/81 assertions against the actual receiving API.'],70,445,1140,210,23);notes(s,['The actual named range is stable even when develop advances. The first moving first-parent range was corrected during evidence inspection.'],['progress/E.30/screenshots/vscode-selected-sql-and-exclusion.png','progress/E.30/tests/hosted-evidence.json']);
+s=page('The reverse selection preserves dependency order','NFR-6 uses a tag for the fixed base and a branch ref for the receiving tip');
+code(s,[
+  'base_tag=training/e30/receive-name-limit-base',
+  'git fetch --no-tags origin tag "$base_tag"',
+  "git log --reverse --format='%h %s%n%b' \\",
+  '  "$base_tag"..origin/receive-name-limit -- sql',
+  'git ls-tree -r --name-only origin/develop -- sql',
+].join('\n'),190,205,22);
+bullets(s,['Select the shared limit before the formatter that calls it.','Retain the installation-order correction and all -x source attribution.','Require whitespace and 80/81 assertions against the actual receiving API.'],70,445,1140,210,23);notes(s,[
+  'The training tag names the PR #1 merge that preceded the receiving commits. The remote-tracking branch can move on a later fetch.',
+  'Fetch the partner with --no-tags. The two repositories use v1.0.0 for different commits. Inspect the receiving SQL inventory to confirm the unrelated partner diagnostic is absent.',
+],['docs/srs.md#quality-requirements-and-initial-release','progress/E.30/sprint_E.30_user_manual.md#follow-both-linked-transfers-and-their-selected-order','progress/E.30/tests/hosted-evidence.json']);
 divider('Native release and running application','Package and deploy the checked source with SQLcl PROJECT');
 s=page('SQLcl PROJECT produces the native patch','Actual release 25.4.1.0 and build 25.4.1.022.0618 match the source metadata');
 code(s,'project export -objects FORMAT_MESSAGE -schemas E29_AUTHOR\nproject stage -branch-name release\nproject verify -compared-branch-name release -verbose\nproject release -version 1.2.1\nproject gen-artifact -name e30-patch -version 1.2.1 -format zip',205,320,18.5);

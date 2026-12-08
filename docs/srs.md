@@ -428,6 +428,10 @@ our production policy for qualified builds are distinct. See
 This requirement does not claim that the prototype implements every production
 gate or has completed upgrade qualification.
 
+**NFR-6 — Prefer Git tags for fixed revisions.** In operator-facing commands and walkthroughs, prefer a Git tag over a literal commit hash when the intended revision is fixed. Use an existing tag only when it resolves to the exact intended commit. A dedicated training tag can name a fixed point in the lesson history. Use branch refs for steps that intentionally follow a moving tip. Commit hashes may appear in provenance, diagnostic output and verification evidence. When fetching from multiple repositories, keep their tags separate if the same name can identify different commits.
+
+For E.30, the receiving-range example uses the primary repository's `training/e30/receive-name-limit-base` tag for the pre-transfer base and `origin/receive-name-limit` for the fetched branch tip. Fetch the partner with `--no-tags` because its `v1.0.0` and the primary repository's `v1.0.0` identify different commits. Verify the training tag and the three receiving SQL commits from a fresh clone, and verify the tag-based command in both published modes. [E.30 walkthrough](../progress/E.30/sprint_E.30_user_manual.md#follow-both-linked-transfers-and-their-selected-order).
+
 The initial release must satisfy UC-1 through UC-12 and FR-1 through FR-13, including the A/B/C multi-developer journey and exactly-one-winner Hello reservation race. These are core acceptance criteria, not optional enhancements. Priority is: version-compatible isolated deployment and history preservation; component behavior; repeatable reviewed release; failure/repair; independent reproduction. E.1 validates a thin architectural slice, and does not promise the full release. Exclude independent component deployments, multiple APEX apps per target, real personal data, destructive migrations, data export/import between targets, cloud targets, production backups, extra CI platforms, and optional analysis services. Deferred enhancements require a backlog decision.
 
 ## Assumptions and risks
