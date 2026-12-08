@@ -63,14 +63,14 @@ text(s,'Receiving contract correction','The initial partner fixture used the 1.x
 s=page('The reverse selection preserves dependency order','NFR-6 uses a tag for the fixed base and a branch ref for the receiving tip');
 code(s,[
   'base_tag=training/e30/receive-name-limit-base',
-  'git fetch -n origin tag "$base_tag"',
+  'git fetch origin tag "$base_tag"',
   "git log --reverse --format='%h %s%n%b' \\",
   '  "$base_tag"..origin/receive-name-limit -- sql',
   'git ls-tree -r --name-only origin/develop -- sql',
 ].join('\n'),190,205,22);
 bullets(s,['Select the shared limit before the formatter that calls it.','Retain the installation-order correction and all -x source attribution.','Require whitespace and 80/81 assertions against the actual receiving API.'],70,445,1140,210,23);notes(s,[
   'The training tag names the PR #1 merge that preceded the receiving commits. The remote-tracking branch can move on a later fetch.',
-  'List partner tags with git ls-remote --tags --refs partner. Fetch partner branches and map refs/tags/v1.0.0 to refs/tags/partner/v1.0.0 in the same fetch. The -n option disables automatic tag following. Both published release tags stay v1.0.0. Inspect the receiving SQL inventory for the selected SQL files.',
+  'List partner tags with git ls-remote --tags --refs partner. Fetch partner branches and map refs/tags/v1.0.0 to refs/tags/partner/v1.0.0 in the same fetch. Start with the primary v1.0.0 already present. Git keeps that tag and can automatically follow other tags on fetched history. Both published release tags stay v1.0.0. Inspect the receiving SQL inventory for the selected SQL files.',
 ],['docs/srs.md#quality-requirements-and-initial-release','progress/E.30/sprint_E.30_user_manual.md#follow-both-linked-transfers-and-their-selected-order','progress/E.30/tests/hosted-evidence.json']);
 divider('Native release and running application','Package and deploy the checked source with SQLcl PROJECT');
 s=page('SQLcl PROJECT produces the native patch','Actual release 25.4.1.0 and build 25.4.1.022.0618 match the source metadata');
