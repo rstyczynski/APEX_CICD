@@ -29,3 +29,5 @@ No Product Owner demonstration attendance, reaction or approval is invented. All
 ## Same-chat retry
 
 The preceding incomplete response and retry instructions are retained in a new immediate [archive snapshot](chat/index.html). Fresh Chrome/IAB access still fails at the browser host. A fresh read-only target assertion passes without rerunning completed writes. The offline gallery implementation is improved independently; actual captures and its visible navigation are still pending. [Continuation audit](sprint_E.29_remaining_requirements.md#same-chat-continuation-audit--2026-12-08) records documented recovery options and the exact external access needed. No closure decision is recorded.
+
+The second same-chat retry again confirms the same current browser/native-window failure in [fresh observations](tests/retry-2-access.md). Its immediate/final [history snapshots](chat/index.html) preserve both attempts and current requests within disclosed coverage. Preserved qualification is unchanged; actual UI acceptance and closure remain pending.
