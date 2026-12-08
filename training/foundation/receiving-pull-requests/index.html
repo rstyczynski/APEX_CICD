@@ -159,15 +159,16 @@ the partner’s main on GitHub. Cherry-pick creates U2 on the receiving
 branch from a selected source commit. A failed check blocks the PR until
 a correction is pushed and the checks are rerun.</figcaption>
 </figure>
-<p>Follow the diagram in the prepared receiving repositories. Each one
-starts with <code>main</code> at <code>S1</code> and already has the
-<code>S2</code> tag. You create <code>U1</code>, <code>U2</code>,
-<code>U3</code> and <code>S3</code> as you reach those commits.</p>
+<p>Follow the diagram in the prepared receiving repositories. Both
+receivers are prepared with protected <code>main</code> at tag
+<code>S2</code>. Start your local clone at tag <code>S1</code>. You
+create <code>U1</code>, <code>U2</code>, <code>U3</code> and
+<code>S3</code> as you reach those commits.</p>
 <ol type="1">
-<li><strong>S1</strong> is the receiver’s <code>main</code> when you
-clone it. <strong>S2</strong> is the next recorded commit. Advance
-<code>main</code> to S2 to install the receiving fixture workflow and
-require its check.</li>
+<li><strong>S1</strong> is your first local checkout. Fast-forward your
+local <code>main</code> to <strong>S2</strong>, the commit that adds the
+receiving fixture workflow. The trainer has already advanced the hosted
+<code>main</code> to S2 and required the check.</li>
 <li><strong>U1</strong> is the new receiving branch at S2. Fetch the
 sender’s <code>main</code> as <code>partner/main</code> and cherry-pick
 the selected source changes. The first published tip,
@@ -189,21 +190,23 @@ training profile below with Git Graph and the GitHub Pull Requests
 extension. GitHub Actions starts Oracle for the receiving check.</p>
 <p>Use the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">shared
 GitHub CLI sign-in and Git credential setup</a>. Use a GitHub account
-with administrator access to the prepared public receivers. The
-repositories are already hosted on GitHub and support the required check
-on GitHub Free. Each receiver is ready while its hosted
-<code>main</code> is at <code>S1</code>. After a completed run, a
-trainer must prepare the receiver again before another learner can
-replay it on <code>main</code>. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub
+with write access to the prepared public receivers so you can push and
+merge your own PR. The trainer configures branch protection before the
+lesson. Each receiver is ready while its hosted <code>main</code> is at
+<code>S2</code>. After a completed run, a trainer must prepare the
+receiver again before another learner can replay it on
+<code>main</code>. <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub
 branch protection availability</a></p>
 <section id="authorize-github-cli" class="level3">
 <h3>Authorize GitHub CLI in the browser</h3>
-<p>Run this in Bash. The <code>workflow</code> permission lets GitHub
-CLI push the workflow files added at S2.</p>
+<p>Check the tools in Bash. If GitHub CLI is already signed in, continue
+to the temporary exercise directory.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth refresh <span class="at">--hostname</span> github.com <span class="at">--scopes</span> workflow</span></code></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p>If you need to sign in, run this command and complete the browser
+prompts below.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">--hostname</span> github.com <span class="at">--git-protocol</span> https <span class="at">--web</span></span></code></pre></div>
 <ol type="1">
 <li>Copy the one-time code from your terminal, then press
 <strong>Enter</strong> to open GitHub. If the browser does not open, go
@@ -222,9 +225,9 @@ and return to the prompt.</li>
 <p>Run the next block in that same Bash session. Check that the active
 GitHub account is the one you just authorized. Keep the session open
 through cleanup.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status <span class="at">--hostname</span> github.com <span class="at">--active</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_TRAINING</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e28-training.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Training directory: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status <span class="at">--hostname</span> github.com <span class="at">--active</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_TRAINING</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e28-training.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Training directory: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="prepare-vs-code-for-the-exercises" class="level3 vscode">
 <h3>Prepare VS Code for the exercises</h3>
@@ -331,15 +334,15 @@ receiver at S1</a>.</p>
 <p>Clone the <a href="https://github.com/rstyczynski/APEX_CICD_E.28_Training_2x">prepared
 2.x receiver</a> at <strong>S1</strong> and open its local
 <code>main</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run Prerequisites first<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 https://github.com/rstyczynski/APEX_CICD_E.28_Training_2x.git receiver-2x <span class="kw">&amp;&amp;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> receiver-2x <span class="kw">&amp;&amp;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> main S1</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:?</span>Run Prerequisites first<span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> S1 https://github.com/rstyczynski/APEX_CICD_E.28_Training_2x.git receiver-2x <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> receiver-2x <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> main S1</span></code></pre></div>
 <p>Set the identity and branch name used for the exercise commits.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&#39;rstyczynski/APEX_CICD_E.28_Training_2x&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/trim-name&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_REPO</span><span class="op">=</span><span class="st">&#39;rstyczynski/APEX_CICD_E.28_Training_2x&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_BRANCH</span><span class="op">=</span><span class="st">&#39;receive/trim-name&#39;</span></span></code></pre></div>
 <div class="vscode">
 <p>In the training window, choose <strong>File: Open Folder</strong> and
 open the <code>receiver-2x</code> folder inside the temporary exercise
@@ -348,29 +351,16 @@ using the same Bash session for the copyable commands.</p>
 </div>
 </section>
 <section id="e28-forward-s2" class="level3">
-<h3>Advance main to S2 and protect it</h3>
-<p>Fast-forward your exercise <code>main</code> from S1 to
-<strong>S2</strong>. This commit adds the <code>receiving-fixture</code>
-workflow. The block checks that the hosted <code>main</code> is still at
-<code>S1</code>, then fetches <code>S2</code> from the receiver and
-pushes the fast-forward. If GitHub’s <code>main</code> has already
-moved, the block stops before pushing.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S1<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
-<p>Use GitHub’s <a href="https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection">branch-protection
-API</a> through GitHub CLI. This one command makes
-<code>receiving-fixture</code> required on <code>main</code>, requires
-the PR to be up to date, and applies the rule to administrators. It sets
-up the rule before the first PR runs the check.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api <span class="at">--method</span> PUT <span class="st">&quot;repos/</span><span class="va">$E28_PR_REPO</span><span class="st">/branches/main/protection&quot;</span> <span class="dt">\</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-F</span> <span class="st">&#39;required_status_checks[strict]=true&#39;</span> <span class="dt">\</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-f</span> <span class="st">&#39;required_status_checks[checks][][context]=receiving-fixture&#39;</span> <span class="dt">\</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-F</span> enforce_admins=true <span class="at">-F</span> required_pull_request_reviews=null <span class="at">-F</span> restrictions=null <span class="dt">\</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--jq</span> <span class="st">&#39;[.required_status_checks.checks[].context, .required_status_checks.strict, .enforce_admins.enabled]&#39;</span></span></code></pre></div>
-<p>Continue when GitHub returns
-<code>[&quot;receiving-fixture&quot;,true,true]</code>.</p>
+<h3>Advance your local main to S2</h3>
+<p>Fast-forward your local <code>main</code> from S1 to
+<strong>S2</strong>. The trainer has already installed the workflow and
+configured GitHub to require <code>receiving-fixture</code> on the
+hosted <code>main</code>. Continue once the block succeeds. If the
+hosted <code>main</code> has moved beyond S2, ask the trainer for a
+ready receiver.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin main tag S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2</span></code></pre></div>
 </section>
 <section id="e28-forward-u1" class="level3 cli">
 <h3>Create U1 and select the partner changes</h3>
@@ -632,29 +622,16 @@ using the same Bash session for the copyable commands.</p>
 </div>
 </section>
 <section id="e28-reverse-s2" class="level3">
-<h3>Advance main to S2 and protect it</h3>
-<p>Fast-forward your exercise <code>main</code> from S1 to
-<strong>S2</strong>. This commit adds the <code>receiving-fixture</code>
-workflow. The block checks that the hosted <code>main</code> is still at
-<code>S1</code>, then fetches <code>S2</code> from the receiver and
-pushes the fast-forward. If GitHub’s <code>main</code> has already
-moved, the block stops before pushing.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S1<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
-<p>Use GitHub’s <a href="https://docs.github.com/en/rest/branches/branch-protection#update-branch-protection">branch-protection
-API</a> through GitHub CLI. This one command makes
-<code>receiving-fixture</code> required on <code>main</code>, requires
-the PR to be up to date, and applies the rule to administrators. It sets
-up the rule before the first PR runs the check.</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api <span class="at">--method</span> PUT <span class="st">&quot;repos/</span><span class="va">$E28_PR_REPO</span><span class="st">/branches/main/protection&quot;</span> <span class="dt">\</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-F</span> <span class="st">&#39;required_status_checks[strict]=true&#39;</span> <span class="dt">\</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-f</span> <span class="st">&#39;required_status_checks[checks][][context]=receiving-fixture&#39;</span> <span class="dt">\</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-F</span> enforce_admins=true <span class="at">-F</span> required_pull_request_reviews=null <span class="at">-F</span> restrictions=null <span class="dt">\</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--jq</span> <span class="st">&#39;[.required_status_checks.checks[].context, .required_status_checks.strict, .enforce_admins.enabled]&#39;</span></span></code></pre></div>
-<p>Continue when GitHub returns
-<code>[&quot;receiving-fixture&quot;,true,true]</code>.</p>
+<h3>Advance your local main to S2</h3>
+<p>Fast-forward your local <code>main</code> from S1 to
+<strong>S2</strong>. The trainer has already installed the workflow and
+configured GitHub to require <code>receiving-fixture</code> on the
+hosted <code>main</code>. Continue once the block succeeds. If the
+hosted <code>main</code> has moved beyond S2, ask the trainer for a
+ready receiver.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin main tag S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> S2</span></code></pre></div>
 </section>
 <section id="e28-reverse-u1" class="level3 cli">
 <h3>Create U1 and select the partner changes</h3>
@@ -662,13 +639,13 @@ up the rule before the first PR runs the check.</p>
 S2. Fetch the sender’s <code>main</code> as <code>partner/main</code>.
 Use the recorded tags to select three commits in the original order,
 each with a source trailer.</p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> S2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U1 <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e28/limit tag training/e28/formatter tag training/e28/install <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--oneline</span> U1..HEAD</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> S2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U1 <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e28/limit tag training/e28/formatter tag training/e28/install <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e28/limit training/e28/formatter training/e28/install <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--oneline</span> U1..HEAD</span></code></pre></div>
 </section>
 <section id="select-the-dependent-commits-in-git-graph" class="level3 vscode">
 <h3>Select the dependent commits in Git Graph</h3>
@@ -694,8 +671,8 @@ receive/name-limit points to its baseline.</figcaption>
 <p>In Bash, tag the new branch at U1 and fetch the tags you will
 cherry-pick. Then add the partner remote in Git Graph and refresh the
 view.</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U1 <span class="kw">&amp;&amp;</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git tag training/e28/limit tag training/e28/formatter tag training/e28/install</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U1 <span class="kw">&amp;&amp;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x.git tag training/e28/limit tag training/e28/formatter tag training/e28/install</span></code></pre></div>
 <div id="vscode-reverse-remote" class="vscode-operation">
 <p><strong>Add and fetch the partner.</strong> In Git Graph, click the
 gear for <strong>Repository Settings</strong>, then <strong>Add
@@ -790,34 +767,34 @@ both sides. Change it to trim only the right side so that a leading
 space survives. Amend the last local cherry-pick before publishing. The
 cherry-pick’s source trailer stays on the commit. This is the first
 published tip, <strong>U2</strong>.</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="st">path = Path(&quot;sql/format_message.sql&quot;)</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="st">source = path.read_text()</span></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="st">good = &quot;return &#39;Hello &#39;||trim(p_name);&quot;</span></span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="st">bad = &quot;return &#39;Hello &#39;||rtrim(p_name);&quot;</span></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="st">if source.count(good) != 1:</span></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="st">    raise SystemExit(&quot;Expected the selected formatter exactly once&quot;)</span></span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="st">path.write_text(source.replace(good, bad, 1))</span></span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="op">PYSQL</span></span></code></pre></div>
-<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> branch <span class="at">--show-current</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> config <span class="at">--get</span> remote.origin.url<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;https://github.com/</span><span class="va">$E28_PR_REPO</span><span class="st">.git&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> status <span class="at">--porcelain</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="va">E28_GOOD</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PYSQL&#39;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="st">from pathlib import Path</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="st">path = Path(&quot;sql/format_message.sql&quot;)</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="st">source = path.read_text()</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="st">good = &quot;return &#39;Hello &#39;||trim(p_name);&quot;</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="st">bad = &quot;return &#39;Hello &#39;||rtrim(p_name);&quot;</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="st">if source.count(good) != 1:</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="st">    raise SystemExit(&quot;Expected the selected formatter exactly once&quot;)</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="st">path.write_text(source.replace(good, bad, 1))</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="op">PYSQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U2</span></code></pre></div>
 <div class="cli">
 <p>Push U2 and create your PR. Both the head and the base belong to the
 exercise receiver.</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--set-upstream</span> origin <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--base</span> main <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive name-length limit from Foundation 2.x&#39;</span> <span class="dt">\</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the limit, formatter and installer in order, and rehearses the required check.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Your receiving PR: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--set-upstream</span> origin <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--base</span> main <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive name-length limit from Foundation 2.x&#39;</span> <span class="dt">\</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the limit, formatter and installer in order, and rehearses the required check.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Your receiving PR: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 <div id="vscode-reverse-create-pr" class="vscode">
 <ol type="1">
@@ -835,15 +812,15 @@ publish the branch, choose <strong>origin</strong>. <a href="https://code.visual
 Code pull request documentation</a></li>
 <li>Return to the same Bash session and capture the new PR URL.</li>
 </ol>
-<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--json</span> url <span class="at">--jq</span> .url<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Your receiving PR: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="va">E28_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span> <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E28_PR_REPO</span><span class="st">&quot;</span> <span class="at">--json</span> url <span class="at">--jq</span> .url<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Your receiving PR: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 <p>Verify that the PR targets your exercise <code>main</code>, with S2
 as its base and U2 as its head.</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> baseRefName <span class="at">--jq</span> .baseRefName<span class="va">)</span><span class="st">&quot;</span> = main <span class="kw">&amp;&amp;</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> baseRefOid <span class="at">--jq</span> .baseRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> headRefOid <span class="at">--jq</span> .headRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--name-only</span></span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> baseRefName <span class="at">--jq</span> .baseRefName<span class="va">)</span><span class="st">&quot;</span> = main <span class="kw">&amp;&amp;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> baseRefOid <span class="at">--jq</span> .baseRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> headRefOid <span class="at">--jq</span> .headRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--name-only</span></span></code></pre></div>
 <p><strong>Checkpoint:</strong> The affected files are
 <code>sql/format_message.sql</code>, <code>sql/greeting_limit.sql</code>
 and <code>sql/install.sql</code>.</p>
@@ -858,24 +835,24 @@ failed check and verify that the PR is blocked and <code>main</code>
 remains S2. The check command returns a failure status on purpose. If
 GitHub has just queued the run, wait for the check to appear and run
 that block again.</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
-<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> statusCheckRollup <span class="at">--jq</span> <span class="st">&#39;</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="st">  [.statusCheckRollup[] | select(.name == &quot;receiving-fixture&quot; and .conclusion == &quot;FAILURE&quot;)] | length</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span><span class="va">)</span><span class="st">&quot;</span> = 1 <span class="kw">&amp;&amp;</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeStateStatus <span class="at">--jq</span> .mergeStateStatus<span class="va">)</span><span class="st">&quot;</span> = BLOCKED <span class="kw">&amp;&amp;</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Confirmed: required check blocks this PR and main is still S2.\n&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span></span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> statusCheckRollup <span class="at">--jq</span> <span class="st">&#39;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="st">  [.statusCheckRollup[] | select(.name == &quot;receiving-fixture&quot; and .conclusion == &quot;FAILURE&quot;)] | length</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span><span class="va">)</span><span class="st">&quot;</span> = 1 <span class="kw">&amp;&amp;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeStateStatus <span class="at">--jq</span> .mergeStateStatus<span class="va">)</span><span class="st">&quot;</span> = BLOCKED <span class="kw">&amp;&amp;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> ls-remote origin refs/heads/main <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span><span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Confirmed: required check blocks this PR and main is still S2.\n&#39;</span></span></code></pre></div>
 <p>Restore the exact selected formatter from the saved tip. Commit the
 correction as <strong>U3</strong>, verify its tree matches the selected
 changes, then push the same branch. The existing PR URL stays the
 same.</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> <span class="at">--worktree</span> <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&#39;Restore the selected whitespace handling&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U3 <span class="kw">&amp;&amp;</span></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse HEAD<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> <span class="at">--worktree</span> <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> sql/format_message.sql <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&#39;Restore the selected whitespace handling&#39;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> <span class="st">&quot;</span><span class="va">$E28_GOOD</span><span class="st">&quot;</span> HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag U3 <span class="kw">&amp;&amp;</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="st">&quot;</span><span class="va">$E28_BRANCH</span><span class="st">&quot;</span></span></code></pre></div>
 <p>Wait for the new check to appear on the existing PR and pass. If
 GitHub is still calculating mergeability, rerun the block after the PR
 shows it is ready to merge. Review <strong>Files changed</strong> and
@@ -883,14 +860,14 @@ the source trailers under <strong>Commits</strong>. The final diff
 contains only <code>sql/format_message.sql</code>,
 <code>sql/greeting_limit.sql</code> and
 <code>sql/install.sql</code>.</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> headRefOid <span class="at">--jq</span> .headRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeStateStatus <span class="at">--jq</span> .mergeStateStatus<span class="va">)</span><span class="st">&quot;</span> = CLEAN <span class="kw">&amp;&amp;</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> headRefOid <span class="at">--jq</span> .headRefOid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeStateStatus <span class="at">--jq</span> .mergeStateStatus<span class="va">)</span><span class="st">&quot;</span> = CLEAN <span class="kw">&amp;&amp;</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
 <div class="cli">
 <p>After reviewing the diff and green check, create a merge commit.
 Match the head to U3 to prevent merging a different revision.</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--merge</span> <span class="at">--match-head-commit</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--merge</span> <span class="at">--match-head-commit</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 <div class="vscode">
 <p>In the open PR’s review view check that the latest commit is
@@ -902,19 +879,19 @@ there.</p>
 <p>Fetch the receiver’s <code>main</code> and verify <strong>S3</strong>
 is the merge commit of this PR, with S2 as first parent and U3 as second
 parent. The final file-list check confirms the intended transfer.</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin main <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> state <span class="at">--jq</span> .state<span class="va">)</span><span class="st">&quot;</span> = MERGED <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeCommit <span class="at">--jq</span> .mergeCommit.oid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main^1<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main^2<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> diff <span class="at">--name-only</span> S2 origin/main<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> sql/format_message.sql sql/greeting_limit.sql sql/install.sql<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag S3 origin/main <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">--graph</span> <span class="at">--oneline</span> <span class="at">--decorate</span> S1..S3 <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--oneline</span> <span class="at">--decorate</span> S1</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin main <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> state <span class="at">--jq</span> .state<span class="va">)</span><span class="st">&quot;</span> = MERGED <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeCommit <span class="at">--jq</span> .mergeCommit.oid<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main^1<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse S2<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse origin/main^2<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> diff <span class="at">--name-only</span> S2 origin/main<span class="va">)</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> sql/format_message.sql sql/greeting_limit.sql sql/install.sql<span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag S3 origin/main <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">--graph</span> <span class="at">--oneline</span> <span class="at">--decorate</span> S1..S3 <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--oneline</span> <span class="at">--decorate</span> S1</span></code></pre></div>
 </section>
 <section id="review-the-full-reverse-diff" class="level3">
 <h3>Review the full reverse diff</h3>
-<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff S2 S3 <span class="at">--</span> sql</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff S2 S3 <span class="at">--</span> sql</span></code></pre></div>
 <p>The installer must load the limit before the formatter. Confirm that
 diagnostics never entered the reverse receiver.</p>
 </section>
@@ -939,7 +916,7 @@ scenario explicitly.</p>
 Code, choose <strong>Abort Cherry Pick</strong> in Git Graph. In Bash,
 run the following block from the receiving clone to restore the branch
 to its state before the cherry-pick.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">--abort</span></span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">--abort</span></span></code></pre></div>
 <p>A dependent-first selection is refused by the real-Git test. If a
 fixture fails, keep main unchanged, repair the candidate or its
 prerequisite, rerun the affected tests on the same PR and refresh
@@ -969,14 +946,14 @@ The guard checks the expected directory name before deleting it. The
 prepared GitHub receivers and their PRs remain available for review. For
 optional Oracle qualification, check that the receiving fixture verifier
 dropped its temporary schema.</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:-</span><span class="va">}</span><span class="st">&quot;</span> <span class="kw">in</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="ss">/e28-training.</span><span class="pp">??????</span><span class="kw">)</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> <span class="at">--</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>      <span class="bu">unset</span> <span class="va">E28_TRAINING</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">;;</span></span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="kw">)</span> <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&#39;Refusing cleanup: select this run’s e28-training directory&#39;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span> <span class="cf">;;</span></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="cf">esac</span></span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">case</span> <span class="st">&quot;</span><span class="va">${E28_TRAINING</span><span class="op">:-</span><span class="va">}</span><span class="st">&quot;</span> <span class="kw">in</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="ss">/e28-training.</span><span class="pp">??????</span><span class="kw">)</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="fu">rm</span> <span class="at">-rf</span> <span class="at">--</span> <span class="st">&quot;</span><span class="va">$E28_TRAINING</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>      <span class="bu">unset</span> <span class="va">E28_TRAINING</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">;;</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="pp">*</span><span class="kw">)</span> <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&#39;Refusing cleanup: select this run’s e28-training directory&#39;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span> <span class="cf">;;</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="cf">esac</span></span></code></pre></div>
 </section>
 </section>
 <style>
