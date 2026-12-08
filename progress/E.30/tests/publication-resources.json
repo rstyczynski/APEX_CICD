@@ -1,6 +1,6 @@
 {
-  "captured_utc": "2026-12-08T13:30:24.073472+00:00",
-  "pages_revision": "46630dad0c6a4183c213a17525ca9edb47584aa6",
+  "captured_utc": "2026-12-08T13:35:00.469563+00:00",
+  "pages_revision": "9b6aa49f2f0d5699f2967b632e017bcdba1d0ebe",
   "method": "HTTP200 and exact reviewed-tree resource byte comparison; native Chrome mode/navigation inspection is separate",
   "resources": [
     {
@@ -85,6 +85,30 @@
       "path": "training/e30/sprint_E.30_increment_demo.pptx",
       "sha256": "9041475ad63862e7f1d61e26489c57acb976d37c398b06b97454a3970b6997f1",
       "bytes": 1733975,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_requirements_evidence.md",
+      "sha256": "0e1de5451aaa90246f5414616c90afd7ec97d0710b63f28e8727ae8b3500db21",
+      "bytes": 7160,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_closure.md",
+      "sha256": "d64559a59d3e0399406dd84400a73376211c922d581407149027c9c277cae659",
+      "bytes": 2685,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_completion_report.md",
+      "sha256": "67939b4ecdc27c2ba659da7f939ca9ae1558deacd7d6fc30d65c2ac38776768c",
+      "bytes": 2341,
+      "match": true
+    },
+    {
+      "path": "training/e30/sprint_E.30_documentation_audit.md",
+      "sha256": "14bf2d24a0c4cbcc4e2f3b16263d2f9c7e3381974a057b849bef6ab126792108",
+      "bytes": 8887,
       "match": true
     },
     {
@@ -427,6 +451,30 @@
       "path": "training/foundation/branch-and-release-workflow/sprint_E.30_increment_demo.pptx",
       "sha256": "9041475ad63862e7f1d61e26489c57acb976d37c398b06b97454a3970b6997f1",
       "bytes": 1733975,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_requirements_evidence.md",
+      "sha256": "0e1de5451aaa90246f5414616c90afd7ec97d0710b63f28e8727ae8b3500db21",
+      "bytes": 7160,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_closure.md",
+      "sha256": "d64559a59d3e0399406dd84400a73376211c922d581407149027c9c277cae659",
+      "bytes": 2685,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_completion_report.md",
+      "sha256": "67939b4ecdc27c2ba659da7f939ca9ae1558deacd7d6fc30d65c2ac38776768c",
+      "bytes": 2341,
+      "match": true
+    },
+    {
+      "path": "training/foundation/branch-and-release-workflow/sprint_E.30_documentation_audit.md",
+      "sha256": "14bf2d24a0c4cbcc4e2f3b16263d2f9c7e3381974a057b849bef6ab126792108",
+      "bytes": 8887,
       "match": true
     },
     {

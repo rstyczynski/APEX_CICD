@@ -15,3 +15,5 @@ The [current byte receipt](tests/publication-resources.json) records the verifie
 ## Final handover publication
 
 Pages revision46630dad0c6a4183c213a17525ca9edb47584aa6 is deployed by successful run48070582566. The final live check passes124 exact resource comparisons, including both31-slide deck downloads and all53 gallery captures. Existing prior manuals and concurrent shared index improvements are preserved. The legacy `/training/` route now redirects to the canonical Foundation index so both source README links resolve. [Current exact-byte receipt](tests/publication-resources.json). Later evidence-only bookkeeping can advance Pages without changing the qualified lesson or deck.
+
+The closure-bookkeeping publication is `9b6aa49f2f0d5699f2967b632e017bcdba1d0ebe`, deployed successfully by GitHub Pages run48071483847. The final live check passes132 resources, adding the published requirement checklist, closure, completion report and audit in both aliases. The actual native Chrome redirect from `/training/` reaches the Foundation index and its eight mode links. The lesson/deck bytes are unchanged by this evidence update.

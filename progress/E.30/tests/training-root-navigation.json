@@ -1,0 +1,11 @@
+{
+  "captured_utc": "2026-12-08T13:34:25.137744+00:00",
+  "method": "Native Chrome navigation from the exact source README training-root URL",
+  "requested": "https://rstyczynski.github.io/APEX_CICD/training/",
+  "observed": "https://rstyczynski.github.io/APEX_CICD/training/foundation/",
+  "title": "Oracle APEX delivery with Git and GitHub",
+  "mode_links": 8,
+  "e30_cli_link": true,
+  "e30_vscode_link": true,
+  "pass": true
+}

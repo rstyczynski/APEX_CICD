@@ -15,7 +15,7 @@ paths=['training/foundation/index.html','training/index.html']
 for slug in ['selective-sql-transfers','receiving-pull-requests','apex-page-transfer-and-migration','branch-and-release-workflow']:
  for mode in ['cli','vscode']:paths.append('training/foundation/'+slug+'/?mode='+mode)
 for folder in ['training/e30/','training/foundation/branch-and-release-workflow/']:
- paths.extend(folder+x for x in ['index.html','sprint_E.30_user_manual.css','screenshots/index.html','sprint_E.30_increment_demo.pptx'])
+ paths.extend(folder+x for x in ['index.html','sprint_E.30_user_manual.css','screenshots/index.html','sprint_E.30_increment_demo.pptx','sprint_E.30_requirements_evidence.md','sprint_E.30_closure.md','sprint_E.30_completion_report.md','sprint_E.30_documentation_audit.md'])
  for x in json.loads((r/'screenshots/captures.json').read_text()):paths.append(folder+'screenshots/'+x['file'])
 def check(p):
  u=base+p;data=urlopen(Request(u,headers={'Cache-Control':'no-cache'}),timeout=30).read();clean=p.split('?')[0];local=pages/clean
