@@ -651,11 +651,13 @@ Match the head to U3 to prevent merging a different revision.</p>
 <div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--merge</span> <span class="at">--match-head-commit</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 <div class="vscode">
-<p>In the open PR’s review view check that the latest commit is
-<strong>U3</strong> and the required check passed. Select <strong>Merge
-Pull Request</strong> and choose <strong>Create a merge commit</strong>.
-If you opened the PR in the browser, use the same merge option
-there.</p>
+<p>Refresh or reopen the PR’s review view if it still shows U2 or a
+pending check. Confirm the latest commit is <strong>U3</strong> and the
+required check passed. Under <strong>using method</strong>, select
+<strong>Create Merge Commit</strong>. Then click <strong>Merge Pull
+Request</strong> and confirm with <strong>Create Merge Commit</strong>.
+In the GitHub browser view, choose <strong>Create a merge
+commit</strong> and confirm the merge.</p>
 </div>
 <p>Fetch the receiver’s <code>main</code> and verify <strong>S3</strong>
 is the merge commit of this PR, with S2 as first parent and U3 as second
@@ -1033,11 +1035,13 @@ Match the head to U3 to prevent merging a different revision.</p>
 <div class="sourceCode" id="cb47"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E28_PR_URL</span><span class="st">&quot;</span> <span class="at">--merge</span> <span class="at">--match-head-commit</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> rev-parse U3<span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 <div class="vscode">
-<p>In the open PR’s review view check that the latest commit is
-<strong>U3</strong> and the required check passed. Select <strong>Merge
-Pull Request</strong> and choose <strong>Create a merge commit</strong>.
-If you opened the PR in the browser, use the same merge option
-there.</p>
+<p>Refresh or reopen the PR’s review view if it still shows U2 or a
+pending check. Confirm the latest commit is <strong>U3</strong> and the
+required check passed. Under <strong>using method</strong>, select
+<strong>Create Merge Commit</strong>. Then click <strong>Merge Pull
+Request</strong> and confirm with <strong>Create Merge Commit</strong>.
+In the GitHub browser view, choose <strong>Create a merge
+commit</strong> and confirm the merge.</p>
 </div>
 <p>Fetch the receiver’s <code>main</code> and verify <strong>S3</strong>
 is the merge commit of this PR, with S2 as first parent and U3 as second
