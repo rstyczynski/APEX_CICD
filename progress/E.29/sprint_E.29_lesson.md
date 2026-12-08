@@ -4,6 +4,20 @@
 
 Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery currently records capture gaps. No mock application image or earlier sprint screenshot qualifies an E.29 action. VS Code instructions below describe the intended graphical route; this session has not executed them while window access is unavailable.
 
+The already-qualified829003 migration must remain preserved. Chapters1–8 document its complete original procedure; do not rerun their write-bearing commands on that completed target. The separate real baseline829004 is prepared for the missing browser case.
+
+::: {.cli}
+
+**Current continuation:** use [chapter9 in CLI mode](sprint_E.29_user_manual.html?mode=cli#resume-the-prepared-before-and-after-browser-case).
+
+:::
+
+::: {.vscode}
+
+**Current continuation:** use [chapter9 in VS Code mode](sprint_E.29_user_manual.html?mode=vscode#resume-the-prepared-before-and-after-browser-case).
+
+:::
+
 ## 1. Prepare the exact application and toolchain
 
 The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff was 1.x main `0dc0cacedfc8e866f3137202046385497d8f244b` and 2.x main `9971d53829dc527239db8087344ea24dde02a0cc`. The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
@@ -435,3 +449,118 @@ Require E29_EXACTLY_ONCE_PRESERVED_HISTORY_CONFIGURATION_PASS. Stop and diagnose
 The [test record](sprint_E.29_tests.md), [requirement checklist](sprint_E.29_requirements_evidence.md), [handover](sprint_E.29_handover.md) and [archive](chat/index.html) retain actual observations and gaps. Native installed metadata and successful SQL consumers do not establish the missing browser submission or graphical instruction execution. [Gallery](screenshots/index.html) preserves those gaps explicitly until real captures exist.
 
 Continue to the [E.30 preparation lesson](https://rstyczynski.github.io/APEX_CICD/training/e30/) with the receiving main/tag/artifact and both independent component releases recorded in the handover. E.30 owns its branch/promotion workflow; this lesson does not activate that sprint or qualify production readiness.
+
+## 9. Resume the prepared before and after browser case
+
+This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the missing original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. This is native/SQL preparation; no screenshot or authenticated browser action has occurred. The current [access audit](sprint_E.29_remaining_requirements.md) owns the remaining blocker.
+
+The prepared operator input outside checkout now includes **visual_target**, bound to E29_VISUAL. Keep E29_TRANSIENT_INPUT operator-provided and private. The nonsecret `progress/E.29/tests/visual-mapping.properties` maps source829001 to target829004 in E1_DEV_C. Use that role/mapping together; the qualified target's existing `target` role is a different connection. Do not create another account, reset a schema or rerun the qualifying migration merely to continue the UI case. The new baseline and receiving cache checkouts are disposable; their immutable source/tag/archive receipts are authoritative.
+
+### Explain the prepared-state and preservation checks
+
+The following read-only SQL verifies app identity, original button, contract versions, one seeded greeting and absence of the new Foundation schema. It refuses a mismatched/currently upgraded target. It is the actual executed input for [final baseline observation](tests/visual-baseline-final-observe.log).
+
+{{SQL:visual-baseline-observe.sql}}
+
+The original visual history/configuration copies already exist. The complete executed snapshot SQL is shown for inspection; **do not run it again** on this prepared target. These are test baselines for equality checks, not replacement application history or delivery objects.
+
+{{SQL:visual-preserve-before.sql}}
+
+Optional Hello E29 / World review entries already exist as IDs2/2 on829004, with defaults unchanged and zero matching greetings. [Actual preparation](tests/visual-browser-choices.log) used the complete source displayed in chapter4. Do not insert them again. Qualified829003 instead uses IDs21/21; do not mix the targets.
+
+::: {.cli}
+
+### Acquire the exact receiving input in a new review folder
+
+The byte comparator inventories every native dist file and compares its bytes to the immutable tag; it does not repackage or deploy anything. The actual prepared receiver has the same v1.2.0 source/artifact in [its receipt](tests/visual-page-artifact.json). These commands establish a fresh named shell session for the conditional operation below. GitHub CLI, the code command and the qualified native toolchain from chapter1 must be available.
+
+```bash
+E29_PROGRESS=$(git rev-parse --show-toplevel)
+E29_UI_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-ui.XXXXXX")
+git clone --branch v1.2.0 --single-branch https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_UI_WORK/1x"
+mkdir -p "$E29_UI_WORK/1x/artifact"
+gh release download v1.2.0 --repo rstyczynski/APEX_CICD_E.29 --dir "$E29_UI_WORK/1x/artifact"
+python3 sprint-work/E.29/verify_artifact.py "$E29_UI_WORK/1x" v1.2.0 "$E29_UI_WORK/1x/artifact/e29-1.2.0.zip" "$E29_UI_WORK/page-artifact.json"
+code "$E29_UI_WORK/1x"
+```
+
+Expect a complete inventory/byte-match PASS for main tag d3fd318357f26f078c11818c3c9d1e81889a68aa. Acquisition changes no target. Keep this shell's E29_UI_WORK for the later native invocation; remain in E29_PROGRESS.
+
+:::
+
+::: {.vscode}
+
+### Inspect the receiving tag in the isolated training window
+
+Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** in Git Graph. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. This graphical route remains unexecuted while window access is unavailable.
+
+:::
+
+### Shared checkpoint: capture the real original page first
+
+Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. Browser-host failures still prevent this step; keep the baseline unchanged until access works and the capture exists.
+
+### Explain the conditional native page update
+
+**Pending UI:** the following deployment and assertions have not run on829004 because its before-state capture is still missing. After that capture, SQLcl PROJECT alone deploys the independently released receiving ZIP. The complete small SQL below uses native positional arguments for the declared mapping and ZIP; its installer remaps the actual APEX application. The single-invocation helper verifies selected metadata/release/build and supplies the private **visual_target** connection. Stop on any refusal and inspect the actual target rather than continuing on process exit alone.
+
+{{SQL:native-deploy.sql}}
+
+The post-deployment assertion reads the real app owner, page title and button label, refusing a wrong mapping or missing update. It has not been executed on the retained before-state.
+
+{{SQL:visual-page-after.sql}}
+
+::: {.cli}
+
+### Apply only after the actual before-state capture
+
+In the named shell above, with operator-provided E29_TRANSIENT_INPUT still set, run the exact native delivery then its independent metadata observation. The source SQL is fully displayed above; the first command changes only the prepared visual target under its explicit connection/mapping.
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/native-deploy.sql "$E29_UI_WORK/visual-page-deploy.log" --role visual_target --sql-argument "$E29_PROGRESS/progress/E.29/tests/visual-mapping.properties" --sql-argument artifact/e29-1.2.0.zip
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/visual-page-after.sql "$E29_UI_WORK/visual-page-after.log" --role visual_target
+```
+
+Expect the native deployment success and E29_VISUAL_AFTER_PAGE_NATIVE_METADATA_PASS, then confirm the visible controls in the actual browser. These are conditional expected results, not current829004 pass claims.
+
+:::
+
+::: {.vscode}
+
+### Run the visible native operation through its stated boundary
+
+After the same real before-state capture, inspect the displayed complete native/observation SQL in the isolated editor. Use the integrated terminal for the exact visual_target/mapping/ZIP invocations above. Open the redacted outputs in the editor, then refresh the real browser page. Keep target829004 distinct from the qualified829003; native metadata does not replace the required visible after-state.
+
+:::
+
+### Shared checkpoint: submit once and refresh exact persisted history
+
+Refresh Home829004. Verify **Hello/World - partner update** and **Save partner greeting**, select **Hello E29 / World review** (IDs2/2), and submit exactly once. Capture the action's visible outcome. Open Greeting history and refresh it without resubmitting. Verify exact **Hello E29 World review**, the new greeting ID and one new matching row. Capture the readable result. A failed/missing/doubled action must be recorded truthfully and investigated, not deleted or presented as a passing case.
+
+The following complete read-only SQL independently checks exactly one matching greeting, two total history rows and full preservation of the original row/configuration copies. It is prepared but unrun pending that actual browser submission/refresh. SQL supports the browser observation; it cannot substitute for it.
+
+{{SQL:visual-browser-readback.sql}}
+
+::: {.cli}
+
+### Verify the browser's persisted result independently
+
+After the actual browser step, use the same named shell and prepared visual connection. The assertion displays greeting IDs/text and refuses duplication or lost originals.
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/visual-browser-readback.sql "$E29_UI_WORK/visual-browser-readback.log" --role visual_target
+```
+
+Expect E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS only after the real action.
+
+:::
+
+::: {.vscode}
+
+### Read the independent persisted-result assertion
+
+Inspect the full SQL above and its precise count/equality conditions, then run that single native assertion in the isolated integrated terminal. Compare its new greeting ID/text to the refreshed browser report. Preserve captures of actual application content rather than replacing them with a terminal screenshot.
+
+:::
+
+Finally inspect migrated829003's actual installed versions and retained original history without rerunning its completed write-bearing SQL. Register the real captures and evidence in the gallery, test visible navigation and both manual modes, update/inspect the presentation and deliver the live demonstration. The new visual baseline does not replay or replace the already qualified component windows. [Handover](sprint_E.29_handover.md) and [checklist](sprint_E.29_requirements_evidence.md) own acceptance and closure.

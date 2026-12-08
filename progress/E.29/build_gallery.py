@@ -23,7 +23,7 @@ for group,items in groups.items():
   cards.append('<a class="thumbnail" id="'+e(c['id'])+'" href="#'+e(c['id'])+'"><img loading="lazy" src="'+e(c['file'])+'" alt="'+e(c['caption'])+'"><span>'+e(c['caption'])+'</span></a>')
  cards.append('</div></section>')
 gaps=[
- ('Baseline Home and Greeting history','R29-2 / R29-5: browser viewport observation and original control capture remain missing. Installed metadata is supporting evidence only.','../tests/qualified-before.log','Installed baseline metadata'),
+ ('Baseline Home and Greeting history','R29-2 / R29-5: actual baseline app829004 is prepared with Create greeting and one original row. Browser viewport observation/capture remains missing.','../tests/visual-baseline-final-observe.log','Prepared visual baseline metadata'),
  ('Source selection and receiving review','R29-1 / R29-5: real source/review/check evidence exists, but graphical replay and captures remain missing.','../tests/page-review.md','Receiving review'),
  ('Updated control and exact persisted greeting','R29-2 / R29-5: submit through Save partner greeting, refresh history and verify exact Hello E29 World review once actual browser access returns.','../tests/qualified-browser-choices.log','Prepared distinct choices; no submission'),
  ('Separate windows and recovery','R29-3 / R29-4 / R29-5: live native/Oracle behavior passes; requested application-window illustrations remain missing.','../sprint_E.29_tests.md','Actual functional observations'),

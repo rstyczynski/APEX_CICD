@@ -154,6 +154,16 @@
       "sha256": "64558e2c68eb0bf53f0bcc9a3d8ca924f14e73d6009ee68f334a160562b3d6ee",
       "pixelIdentity": "(1280, 720)ab64ee9bc49f4777d872d0a1fb6ad2cf6ed8233e52d271903d53164878e92a44",
       "reason": "Reviewed E.29 slide render; no private application content"
+    },
+    {
+      "sha256": "2c13fd422dd9b0439263b02fb2afe9c8cd139684c42b07f49b89de776d2d6ad5",
+      "pixelIdentity": "(1280, 720)79120a4ebfec989e684204ccdf7776c16338dd73f14b2ad82bd514278cea9acd",
+      "reason": "Visually reviewed E.29 v3 slide render; editable metadata illustration, no application or private-window capture"
+    },
+    {
+      "sha256": "7a4bcf821d2ccc697d0622df15085e2f55e40ba637c8364982b4dafc9b4ea785",
+      "pixelIdentity": "(1280, 720)6c71f58454f356991ee9bb8ce5e688c9a141c1588442572ff4ef612fbb084317",
+      "reason": "Visually reviewed E.29 v3 slide render; editable metadata illustration, no application or private-window capture"
     }
   ]
 }

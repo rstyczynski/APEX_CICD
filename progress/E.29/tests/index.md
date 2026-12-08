@@ -275,3 +275,30 @@
 - [document-cache-regression.json](document-cache-regression.json)
 - [window-inventory-correction.md](window-inventory-correction.md)
 - [window-inventory-correction.json](window-inventory-correction.json)
+
+## Prepared visual continuation records
+
+Native baseline/preflight/preservation logs record executed checks. `visual-page-after.sql` and `visual-browser-readback.sql` are conditional, unrun inputs pending actual UI access. The v3 deck receipt verifies packaging/layout/import; it does not prove browser behavior.
+
+- [deck-validation-review-v3.json](deck-validation-review-v3.json)
+- [prepare-visual-target.log](prepare-visual-target.log)
+- [visual-app-identity-preservation.log](visual-app-identity-preservation.log)
+- [visual-baseline-artifact.json](visual-baseline-artifact.json)
+- [visual-baseline-deploy.log](visual-baseline-deploy.log)
+- [visual-baseline-final-observe.log](visual-baseline-final-observe.log)
+- [visual-baseline-http.log](visual-baseline-http.log)
+- [visual-baseline-observe.log](visual-baseline-observe.log)
+- [visual-baseline-observe.sql](visual-baseline-observe.sql)
+- [visual-browser-choices.log](visual-browser-choices.log)
+- [visual-browser-readback.sql](visual-browser-readback.sql)
+- [visual-mapping.properties](visual-mapping.properties)
+- [visual-page-after.sql](visual-page-after.sql)
+- [visual-page-artifact.json](visual-page-artifact.json)
+- [visual-preserve-before.log](visual-preserve-before.log)
+- [visual-preserve-before.sql](visual-preserve-before.sql)
+- [visual-qualified-preserve.log](visual-qualified-preserve.log)
+- [visual-qualified-preserve.sql](visual-qualified-preserve.sql)
+- [visual-receiver-preflight.log](visual-receiver-preflight.log)
+- [visual-receiver-preflight.sql](visual-receiver-preflight.sql)
+- [visual-tool-preflight.log](visual-tool-preflight.log)
+- [visual-tool-preflight.sql](visual-tool-preflight.sql)

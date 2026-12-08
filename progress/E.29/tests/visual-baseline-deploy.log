@@ -1,0 +1,273 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+[0;32mStarting the migration...[0m
+Installing/updating schemas
+--Starting Liquibase at 2026-12-08T01:53:42.720066 using Java 21.0.12.1 (version 4.33.0 #0 built at 2025-12-09 17:47+0000)
+Running Changeset: e29-baseline/e29_author/package_specs/e29_bridge.sql::1796684066711::E29_AUTHOR
+Package E29_BRIDGE compiled
+Running Changeset: e29-baseline/e29_author/package_specs/lab_runtime.sql::1796684066741::E29_AUTHOR
+Package LAB_RUNTIME compiled
+Running Changeset: e29-baseline/e29_author/tables/e29_consumers.sql::1796684066867::E29_AUTHOR
+Table E29_CONSUMERS created.
+
+
+Table E29_CONSUMERS altered.
+
+
+Table E29_CONSUMERS altered.
+Running Changeset: e29-baseline/e29_author/tables/e29_requests.sql::1796684066911::E29_AUTHOR
+Table E29_REQUESTS created.
+
+
+Table E29_REQUESTS altered.
+Running Changeset: e29-baseline/e29_author/tables/greeting_history.sql::1796684066945::E29_AUTHOR
+Table GREETING_HISTORY created.
+
+
+Table GREETING_HISTORY altered.
+Running Changeset: e29-baseline/e29_author/tables/hello_config.sql::1796684066989::E29_AUTHOR
+Table HELLO_CONFIG created.
+
+
+Table HELLO_CONFIG altered.
+
+
+Table HELLO_CONFIG altered.
+Running Changeset: e29-baseline/e29_author/tables/hello_entries.sql::1796684067046::E29_AUTHOR
+Table HELLO_ENTRIES created.
+
+
+Table HELLO_ENTRIES altered.
+
+
+Table HELLO_ENTRIES altered.
+
+
+Table HELLO_ENTRIES altered.
+
+
+Table HELLO_ENTRIES altered.
+Running Changeset: e29-baseline/e29_author/tables/lab_components.sql::1796684067089::E29_AUTHOR
+Table LAB_COMPONENTS created.
+
+
+Table LAB_COMPONENTS altered.
+
+
+Table LAB_COMPONENTS altered.
+
+
+Table LAB_COMPONENTS altered.
+Running Changeset: e29-baseline/e29_author/tables/lab_state.sql::1796684067126::E29_AUTHOR
+Table LAB_STATE created.
+
+
+Table LAB_STATE altered.
+
+
+Table LAB_STATE altered.
+Running Changeset: e29-baseline/e29_author/tables/world_config.sql::1796684067150::E29_AUTHOR
+Table WORLD_CONFIG created.
+
+
+Table WORLD_CONFIG altered.
+
+
+Table WORLD_CONFIG altered.
+Running Changeset: e29-baseline/e29_author/tables/world_entries.sql::1796684067177::E29_AUTHOR
+Table WORLD_ENTRIES created.
+
+
+Table WORLD_ENTRIES altered.
+
+
+Table WORLD_ENTRIES altered.
+
+
+Table WORLD_ENTRIES altered.
+Running Changeset: e29-baseline/e29_author/package_bodies/e29_bridge.sql::1796684066620::E29_AUTHOR
+Package Body E29_BRIDGE compiled
+Running Changeset: e29-baseline/e29_author/package_bodies/lab_runtime.sql::1796684066694::E29_AUTHOR
+Package Body LAB_RUNTIME compiled
+Running Changeset: e29-baseline/e29_author/procedures/hello_consumer.sql::1796684066763::E29_AUTHOR
+Procedure HELLO_CONSUMER compiled
+Running Changeset: e29-baseline/e29_author/procedures/world_consumer.sql::1796684066790::E29_AUTHOR
+Procedure WORLD_CONSUMER compiled
+Running Changeset: e29-baseline/e29_author/triggers/greeting_history_immutable.sql::1796684067213::E29_AUTHOR
+Trigger GREETING_HISTORY_IMMUTABLE compiled
+
+
+Trigger GREETING_HISTORY_IMMUTABLE altered.
+Running Changeset: e29-baseline/e29_author/triggers/greeting_history_insert_guard.sql::1796684067229::E29_AUTHOR
+Trigger GREETING_HISTORY_INSERT_GUARD compiled
+
+
+Trigger GREETING_HISTORY_INSERT_GUARD altered.
+Running Changeset: e29-baseline/e29_author/triggers/hello_config_guard.sql::1796684067248::E29_AUTHOR
+Trigger HELLO_CONFIG_GUARD compiled
+
+
+Trigger HELLO_CONFIG_GUARD altered.
+Running Changeset: e29-baseline/e29_author/triggers/hello_config_no_delete.sql::1796684067267::E29_AUTHOR
+Trigger HELLO_CONFIG_NO_DELETE compiled
+
+
+Trigger HELLO_CONFIG_NO_DELETE altered.
+Running Changeset: e29-baseline/e29_author/triggers/hello_entries_guard.sql::1796684067294::E29_AUTHOR
+Trigger HELLO_ENTRIES_GUARD compiled
+
+
+Trigger HELLO_ENTRIES_GUARD altered.
+Running Changeset: e29-baseline/e29_author/triggers/hello_entries_no_delete.sql::1796684067312::E29_AUTHOR
+Trigger HELLO_ENTRIES_NO_DELETE compiled
+
+
+Trigger HELLO_ENTRIES_NO_DELETE altered.
+Running Changeset: e29-baseline/e29_author/triggers/world_config_guard.sql::1796684067332::E29_AUTHOR
+Trigger WORLD_CONFIG_GUARD compiled
+
+
+Trigger WORLD_CONFIG_GUARD altered.
+Running Changeset: e29-baseline/e29_author/triggers/world_config_no_delete.sql::1796684067350::E29_AUTHOR
+Trigger WORLD_CONFIG_NO_DELETE compiled
+
+
+Trigger WORLD_CONFIG_NO_DELETE altered.
+Running Changeset: e29-baseline/e29_author/triggers/world_entries_guard.sql::1796684067370::E29_AUTHOR
+Trigger WORLD_ENTRIES_GUARD compiled
+
+
+Trigger WORLD_ENTRIES_GUARD altered.
+Running Changeset: e29-baseline/e29_author/triggers/world_entries_no_delete.sql::1796684067389::E29_AUTHOR
+Trigger WORLD_ENTRIES_NO_DELETE compiled
+
+
+Trigger WORLD_ENTRIES_NO_DELETE altered.
+Running Changeset: e29-baseline/e29_author/tables/e29_migrations.sql::1796684066892::E29_AUTHOR
+Table E29_MIGRATIONS created.
+
+
+Table E29_MIGRATIONS altered.
+Running Changeset: e29-baseline/e29_author/ref_constraints/e29_requests.greeting_history.sql::1796684066812::E29_AUTHOR
+Table E29_REQUESTS altered.
+Running Changeset: e29-baseline/e29_author/ref_constraints/hello_config.hello_entries.sql::1796684066834::E29_AUTHOR
+Table HELLO_CONFIG altered.
+Running Changeset: e29-baseline/e29_author/ref_constraints/world_config.world_entries.sql::1796684066856::E29_AUTHOR
+Table WORLD_CONFIG altered.
+Running Changeset: e29-baseline/_custom/seed.sql::1796684068503::SqlCl
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+1 row inserted.
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+Running Changeset: releases/apex/f829001/f829001.xml::INSTALL_829001::SQLCL-Generated
+PL/SQL procedure successfully completed.
+
+--application/set_environment
+APPLICATION 829001 - APEX Delivery Laboratory
+--application/delete_application
+--application/create_application
+--application/user_interfaces
+--application/shared_components/navigation/lists/navigation_menu
+--application/shared_components/navigation/lists/navigation_bar
+--application/shared_components/navigation/listentry
+--application/shared_components/files/icons_app_icon_144_rounded_png
+--application/shared_components/files/icons_app_icon_32_png
+--application/shared_components/files/icons_app_icon_192_png
+--application/shared_components/files/icons_app_icon_256_rounded_png
+--application/shared_components/files/icons_app_icon_512_png
+--application/plugin_settings
+--application/shared_components/security/authorizations/administration_rights
+--application/shared_components/navigation/navigation_bar
+--application/shared_components/logic/application_settings
+--application/shared_components/navigation/tabs/standard
+--application/shared_components/navigation/tabs/parent
+--application/shared_components/user_interface/lovs/hello_entries_entry_text
+--application/shared_components/user_interface/lovs/world_entries_entry_text
+--application/pages/page_groups
+--application/shared_components/navigation/breadcrumbs/breadcrumb
+--application/shared_components/navigation/breadcrumbentry
+--application/shared_components/user_interface/templates/popuplov
+--application/shared_components/user_interface/themes
+--application/shared_components/user_interface/theme_style
+--application/shared_components/user_interface/theme_files
+--application/shared_components/user_interface/template_opt_groups
+--application/shared_components/user_interface/template_options
+--application/shared_components/globalization/language
+--application/shared_components/logic/build_options
+--application/shared_components/globalization/messages
+--application/shared_components/globalization/dyntranslations
+--application/shared_components/security/authentications/oracle_apex_accounts
+--application/user_interfaces/combined_files
+--application/pages/page_00000
+--application/pages/page_00001
+--application/pages/page_00010
+--application/pages/page_00020
+--application/pages/page_00100
+--application/pages/page_00101
+--application/pages/page_00110
+--application/pages/page_00111
+--application/pages/page_00200
+--application/pages/page_00201
+--application/pages/page_00210
+--application/pages/page_00211
+--application/pages/page_09999
+--application/end_environment
+...done
+Running Changeset: e29-corrected-baseline/e29_author/package_specs/e29_bridge.sql::1796686450446::E29_AUTHOR
+Package E29_BRIDGE compiled
+Running Changeset: e29-corrected-baseline/e29_author/package_bodies/e29_bridge.sql::1796686450416::E29_AUTHOR
+Package Body E29_BRIDGE compiled
+
+UPDATE SUMMARY
+Run:                         33
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:           33
+
+Liquibase: Update has been successful. Rows affected: 0
+
+Produced logfile: sqlcl-lb-1796691222561.log
+
+Operation completed successfully.
+
+
+E29_NATIVE_COMPLETE

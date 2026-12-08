@@ -1,0 +1,36 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+   [1mAPPLICATION_ID[m [1mOWNER[m         [1mALIAS[m         [1mVERSION[m    
+_________________ _____________ _____________ __________ 
+           829004 E29_VISUAL    E29-VISUAL    1.0.1      
+
+
+[1mLABEL[m              
+__________________ 
+Create greeting    
+
+
+[1mCOMPONENT[m     [1mVERSION[m    
+_____________ __________ 
+Foundation    1.1.0      
+Hello         1.1.0      
+World         1.1.0      
+
+
+[1mCOMPONENT[m    [1mVERSION[m       [1mMAINTENANCE[m 
+____________ __________ ______________ 
+Hello        1.1.0                   0 
+World        1.1.0                   0 
+
+
+   [1mBASELINE_HISTORY_ROWS[m 
+________________________ 
+                       1 
+
+E29_VISUAL_BASELINE_READY_FOR_REAL_UI_CAPTURE
+NO_BROWSER_CAPTURE_OR_SUBMISSION_ASSERTED
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE
