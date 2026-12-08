@@ -105,7 +105,7 @@ The maintainer then checks the integrated `develop` revision, rather than relyin
 
 ### Explain fetching and attribution
 
-Adding the partner remote gives this inspection clone a second source of named refs. Both repositories publish `v1.0.0`, and their tags point to different commits. Git stores tags from all remotes in the same local namespace unless you explicitly map them elsewhere. Fetch the partner with `--no-tags` to keep the primary repository's tags unambiguous. Fetch the training tag explicitly from `origin`. Neither fetch changes working files.
+Both repositories publish `v1.0.0`, and the two tags point to different commits. A normal tag fetch uses the same local `refs/tags/` namespace for every remote. The history exercise below fetches partner branches with `--no-tags` to disable automatic tag following. It fetches the training tag explicitly from `origin` for the receiving history range.
 
 The primary repository's `training/e30/receive-name-limit-base` tag names the `feature-trim-name` merge from PR #1. That commit was the tip of `develop` when `receive-name-limit` was created. This example applies NFR-6 by using the tag as the fixed base.
 
@@ -141,6 +141,16 @@ Enter the remote/fetch commands in the integrated terminal, then the history and
 ![The ordered attributed selection and receiving SQL inventory exclude the partner diagnostic.](screenshots/vscode-selected-sql-and-exclusion.png)
 
 :::
+
+**Inspect the partner's release tags.** In Terminal A, with the `partner` remote configured as above, list its tags without importing them. Then fetch its `v1.0.0` using a refspec in the form `source:destination`. The source is the partner's published tag and the destination is your local tag `partner/v1.0.0`. The explicit refspec fetches that tag even with automatic tag following disabled.
+
+```{#inspect-partner-tags .bash}
+git ls-remote --tags --refs partner
+git fetch --no-tags partner 'refs/tags/v1.0.0:refs/tags/partner/v1.0.0'
+git tag --list v1.0.0 partner/v1.0.0
+```
+
+The local list shows `v1.0.0` from the primary clone and `partner/v1.0.0` from the explicit fetch. Both repositories still publish their release as `v1.0.0`. The `partner/` prefix belongs to this checkout. The fetch leaves the working files as they were.
 
 The forward chain is primary original [PR1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1) and partner receiving [PR1](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1). The reverse chain is partner original [PR2](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2) and primary receiving [PR3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3). The reverse source order is `4439bd5`, `8452a8e`, `1ebd702`; receiving attributed picks are `94a2ffe` for the dependent formatter and `d8e0245` for install order, with the full prerequisite SHA in the receipt. The unrelated `sql/partner_diagnostic.sql` remains on the partner side.
 
