@@ -39,3 +39,7 @@ The actual application HTTP cookie-jar preflight returns the login page, status 
 ## Post-cutoff read-only configuration observation
 
 [Entry preservation assertion](tests/qualified-entry-preservation.log) additionally checks the seeded Hello/World rows against the immutable native seed source (IDs1/text Hello and World), retains the pre-expansion Hola/Mundo entries, and confirms both defaults remain1. It is an actual read-only after-state/source assertion, not a reconstructed before snapshot. No history or configuration is changed. Both published modes/gallery return exact prepared bytes after the Pages build; their visual behavior remains unverified.
+
+## Same-chat retry checks
+
+[Fresh read-only state](tests/continuation-state-readonly.log) again verifies 369 history rows,369 details,368 requests, original history retained and both active consumers2.0. No data-bearing request IDs are repeated. The gallery builder validates existing registered images/evidence, embeds offline data, and supplies thumbnail/previous-next/full-size behavior. The registry remains empty; static HTML/source/JavaScript checks do not qualify visible navigation, screenshots or browser behavior. [Static receipt](tests/document-static-check.json) covers both manual and gallery scripts. Initial immediate retry archive is linked in the [chat index](chat/index.md), with exact coverage and upstream truncation limits. The final refresh captures the additional accessible retry activity.

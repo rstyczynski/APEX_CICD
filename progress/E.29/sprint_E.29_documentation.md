@@ -15,3 +15,5 @@ Retain raw failures and the first caller-only characterization, then qualify a f
 ## Quality assessment and limits
 
 Static links/fragments, SQL synchronization, embedded JavaScript syntax, Python syntax, credential-value scan and exact published asset downloads pass. All 19 slide renders are inspected; package/layout/font/import checks pass. Raw tool logs preserve terminal whitespace separately from authored-source whitespace checks. Native history exports preserve accessible actual turns/tool activity with explicit limits. Actual browser modes, gallery images/navigation, graphical replay, running-app greeting submission and live demonstration remain unverified due the documented host/window failures. Documentation acceptance and closure await those outcomes; no minor-quality waiver replaces them.
+
+The same-chat continuation additionally supplies the real-capture gallery builder and current browser-host recovery audit. The registry is empty and actual navigation acceptance is still pending. Fresh read-only target preservation passes. No phase/closure acceptance follows from retry exit status.

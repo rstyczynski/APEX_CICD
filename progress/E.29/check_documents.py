@@ -44,9 +44,10 @@ page=Page((SPRINT/'sprint_E.29_user_manual.html').read_text())
 assert '?mode=cli' in manual and '?mode=vscode' in manual
 assert 'data-mode="cli"' in (SPRINT/'manual-mode.html').read_text()
 node=os.environ.get('RUNTIME_NODE','node')
+gallery=Page((SPRINT/'screenshots/index.html').read_text())
 with tempfile.TemporaryDirectory(prefix='e29-js-') as tmp:
- for i,s in enumerate(page.scripts):
+ for i,s in enumerate(page.scripts+gallery.scripts):
   f=Path(tmp)/f'script-{i}.js';f.write_text(s);subprocess.run([node,'--check',str(f)],check=True,capture_output=True)
 assert not errors,'\n'.join(errors)
-out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'static_links_checked':count,'documents_checked':len(files),'manual_sql_expansions':len(re.findall(r'\{\{(?:SQL|PROJECT_SQL):',lesson)),'embedded_javascript_blocks_syntax_checked':len(page.scripts),'static_checks':'PASS','browser_render_mode_navigation_capture_and_submission':'UNVERIFIED'}
+out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'static_links_checked':count,'documents_checked':len(files),'manual_sql_expansions':len(re.findall(r'\{\{(?:SQL|PROJECT_SQL):',lesson)),'embedded_javascript_blocks_syntax_checked':len(page.scripts)+len(gallery.scripts),'static_checks':'PASS','browser_render_mode_navigation_capture_and_submission':'UNVERIFIED'}
 (SPRINT/'tests/document-static-check.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS static links, fragments, SQL synchronization, standalone sequence and JavaScript syntax; browser behavior unverified')
