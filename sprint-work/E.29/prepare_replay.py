@@ -61,8 +61,8 @@ def main():
     parser.add_argument('--app-id', type=int)
     args = parser.parse_args()
     role, default_schema, default_app = PROFILES[args.profile]
-    schema = args.schema or default_schema
-    app_id = args.app_id or default_app
+    schema = default_schema if args.schema is None else args.schema
+    app_id = default_app if args.app_id is None else args.app_id
     workspace = 'E1_DEV_C'
     if not re.fullmatch(r'[A-Z][A-Z0-9_]{0,29}', schema) or app_id <= 0:
         parser.error('Use an uppercase Oracle schema name and a positive application ID')
