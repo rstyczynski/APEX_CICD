@@ -179,6 +179,7 @@ limits</a></li>
 </nav>
 <section id="foundation-partner-transfers" class="level1">
 <h1>E.27 / E.27.1 · Selective SQL transfers</h1>
+<p><a href="sprint_E.27_increment_demo.pptx">Download the E.27 companion deck (PowerPoint)</a></p>
 <p>The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27/sprint_E.27_closure.md">E.27 closure</a> records
 acceptance of the original CLI exercise. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27.1/sprint_E.27.1_handover.md">E.27.1 handover</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.27.1/screenshots/index.md">capture gallery</a> preserve the
 earlier graphical rehearsal.</p>
@@ -547,10 +548,12 @@ starts at <code>v2.0.0</code>.</p>
 <section id="fetch-1.x-and-inspect-the-fix" class="level3">
 <h3>Fetch 1.x and inspect the fix</h3>
 <div class="cli">
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show 1c12d620f2263e3962493669cd31bd6c1ff5e966 <span class="at">--</span> sql/format_message.sql</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff HEAD 1c12d620f2263e3962493669cd31bd6c1ff5e966 <span class="at">--</span> sql/format_message.sql</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e27/trim</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show training/e27/trim <span class="at">--</span> sql/format_message.sql</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff HEAD training/e27/trim <span class="at">--</span> sql/format_message.sql</span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-forward-remote"></span></p>
@@ -603,7 +606,8 @@ expression from <code>return &#39;Hello &#39;||p_name;</code> to
 <section id="apply-and-verify-the-fix" class="level3">
 <h3>Apply and verify the fix</h3>
 <div class="cli">
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> 1c12d620f2263e3962493669cd31bd6c1ff5e966</span>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e27/trim</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-list <span class="at">--count</span> v2.0.0..HEAD</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff v2.0.0 HEAD <span class="at">--</span> sql</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
@@ -687,13 +691,15 @@ parent of the three receiving changes.</p>
 then set the local main of this fresh training copy to the recorded
 baseline. Set the training identity before creating the receiving
 commits.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span></span>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E27_TRAINING</span><span class="st">/foundation-1x&quot;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> 1c12d620f2263e3962493669cd31bd6c1ff5e966</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-C</span> main</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&#39;Foundation training&#39;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span></code></pre></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> origin tag training/e27/trim</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> training/e27/trim</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-C</span> main</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&#39;Foundation training&#39;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span> <span class="at">--branch</span></span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-reverse-clone"></span></p>
@@ -844,10 +850,16 @@ SQL</a> shows how the selected files fit together.</p>
 <div class="cli">
 <p>Fetch 2.x main and inspect the changed files in all four source
 commits.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner main</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--format</span><span class="op">=</span>oneline <span class="at">--name-only</span> fee54cf 874ab17 83c6bfb a2df0c8</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff HEAD partner/main <span class="at">--</span> sql</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner tag training/e27/limit tag training/e27/diagnostics tag training/e27/formatter tag training/e27/install</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">--format</span><span class="op">=</span>oneline <span class="at">--name-only</span> <span class="dt">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  training/e27/limit <span class="dt">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  training/e27/diagnostics <span class="dt">\</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  training/e27/formatter <span class="dt">\</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  training/e27/install</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff HEAD partner/main <span class="at">--</span> sql</span></code></pre></div>
 </div>
 <div class="vscode">
 <p><span id="fr14-reverse-remote"></span></p>
@@ -902,14 +914,15 @@ exclude.</figcaption>
 <section id="apply-and-verify-the-three-changes" class="level3">
 <h3>Apply and verify the three changes</h3>
 <div class="cli">
-<p>Cherry-pick the three full source IDs and inspect the resulting
+<p>Cherry-pick the three training tags in order and inspect the resulting
 commits, changed files and source trailers. The source-to-receiver diff
 for the three transferred files should be empty.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> fee54cf54c91240186d4ca5923de02922ad5246c 83c6bfbaa1bebf6943be953df62397d5910aa17c a2df0c83fd6cee92fa245895c0a7aedb0d9175f6</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-list <span class="at">--count</span> 1c12d62..HEAD</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--name-only</span> 1c12d62 HEAD <span class="at">--</span> sql</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>%B 1c12d62..HEAD</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> a2df0c8 HEAD <span class="at">--</span> sql/greeting_limit.sql sql/format_message.sql sql/install.sql</span>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e27/limit training/e27/formatter training/e27/install</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-list <span class="at">--count</span> training/e27/trim..HEAD</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--name-only</span> training/e27/trim HEAD <span class="at">--</span> sql</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--reverse</span> <span class="at">--format</span><span class="op">=</span>%B training/e27/trim..HEAD</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--exit-code</span> training/e27/install HEAD <span class="at">--</span> sql/greeting_limit.sql sql/format_message.sql sql/install.sql</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> ! <span class="at">-e</span> sql/diagnostics.sql <span class="kw">&amp;&amp;</span> <span class="bu">printf</span> <span class="st">&#39;PASS: diagnostics.sql was left behind\n&#39;</span></span></code></pre></div>
 </div>
 <div class="vscode">
