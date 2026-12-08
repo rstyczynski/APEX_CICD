@@ -21,80 +21,80 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** high
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** A default checkout lacks the native helper. The setup names only the repository. [Evidence](progress/E.29/sprint_E.29_lesson.md)
-- **Fix and verification pending.** Acquire the evidence branch and start each terminal in its root.
+- **Symptom and cause.** A default checkout lacks the native helper. The setup names only the repository. [Original setup](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L38)
+- **Fix and verification.** Both entry routes now clone the named evidence branch, select the required paths and establish the progress working directory. Fresh checkouts supplied the native helper and SQL. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-62 — Migration commands continue after an unexpected interruption result
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** high
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** A plain Bash shell continues after false or a missing marker and can reach deployment after a failed check. [Evidence](progress/E.29/sprint_E.29_lesson.md)
-- **Fix and verification pending.** Stop the exercise shell on failed assertions, jobs and deployments. Test both unexpected outcomes.
+- **Symptom and cause.** A plain Bash shell continues after false or a missing marker and can reach deployment after a failed check. [Original interruption block](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L354)
+- **Fix and verification.** The grouped Bash blocks require the expected interruption marker and propagate traffic, recovery and deployment failures. All twelve shell scenarios passed. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-63 — VS Code readers cannot see the required native commands
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** high
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** The selector hides the CLI blocks referenced by the integrated-terminal instructions. The graphical setup leaves shell paths undefined. [Evidence](progress/E.29/manual-mode.html)
-- **Fix and verification pending.** Share the exact native commands and terminal setup across modes.
+- **Symptom and cause.** The selector hides the CLI blocks referenced by the integrated-terminal instructions. The graphical setup leaves shell paths undefined. [Original VS Code instructions](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L207)
+- **Fix and verification.** Both rendered modes now expose the working-directory setup, qualified tool setup and native commands. Browser mode switching and actual native readbacks passed. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-64 — Retained browser case invites a second submission
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** high
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** The chapter 9 shortcut points at a completed app while instructing readers to capture its original state and submit again. [Evidence](progress/E.29/tests/browser-acceptance.md)
-- **Fix and verification pending.** Provide distinct retained inspection and fresh-target replay routes.
+- **Symptom and cause.** The chapter 9 shortcut points at a completed app while instructing readers to capture its original state and submit again. [Original chapter 9](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L483)
+- **Fix and verification.** The retained route now uses read-only assertions. The fresh route checks the original state before permitting a write. Both installed targets refused the fresh-target guards. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-65 — Partner checkout is early in CLI and absent in VS Code
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** medium
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** The transfer needs only the receiver clone and the partner remote. The CLI clones the partner early and the graphical route assumes it exists later. [Evidence](progress/E.29/sprint_E.29_lesson.md)
-- **Fix and verification pending.** Acquire the partner checkout at the first partner release step. Replay in fresh receiving clones.
+- **Symptom and cause.** The transfer needs only the receiver clone and the partner remote. The CLI clones the partner early and the graphical route assumes it exists later. [Original clone order](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L44) · [Original tag selection](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L171)
+- **Fix and verification.** The transfer now clones the receiver, fetches the GitHub sender inside it, and delays the partner checkout until release inspection. Fresh CLI and VS Code replays produced the accepted source tree. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-66 — VS Code operations lack adjacent screenshots
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** high
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** The source provides representative pictures for grouped operations. Remote setup, fetch, branch and pick controls are among the uncovered steps. [Evidence](progress/E.29/screenshots/index.md)
-- **Fix and verification pending.** Capture each operation in an isolated training window and verify its placement in the published edition.
+- **Symptom and cause.** The source provides representative pictures for grouped operations. Remote setup, fetch, branch and pick controls are among the uncovered steps. [Original graphical walkthrough](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L57)
+- **Fix and verification.** The VS Code instructions now place real dark-theme captures beside the operations. All 68 figures visible in the live VS Code mode loaded successfully. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-67 — Standalone chapter 9 uses an undefined checkout path
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** medium
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** The last assertion uses E29_WORK from chapter 1 after the chapter 9 setup defines only E29_UI_WORK. [Evidence](progress/E.29/sprint_E.29_lesson.md)
-- **Fix and verification pending.** Use a checkout and log directory acquired by the chapter 9 route.
+- **Symptom and cause.** The last assertion uses E29_WORK from chapter 1 after the chapter 9 setup defines only E29_UI_WORK. [Original independent assertion](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L625)
+- **Fix and verification.** Chapter 9 now acquires its own progress and tagged application checkouts. Both read-only assertions passed in a separate fresh exercise directory. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-68 — Two gallery links target a retired requirement heading
 
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129
 - **Severity** low
-- **Status** open
+- **Status** fixed
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** Both login captures retain the pending R29-2 fragment after the heading changed to verified. [Evidence](progress/E.29/screenshots/captures.json)
-- **Fix and verification pending.** Resolve both gallery links to the current R29-2 heading.
+- **Symptom and cause.** Both login captures retain the pending R29-2 fragment after the heading changed to verified. [Original gallery links](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/screenshots/captures.json#L16)
+- **Fix and verification.** Both gallery evidence links now point to the current R29-2 fragment. The published gallery entries and destination heading were verified. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
 
 ## BUG-69 — Concurrent greeting writers can associate another session’s row
 
@@ -103,7 +103,7 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Severity** high
 - **Status** open
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** Source inspection found that the legacy and template writers select the table-wide maximum greeting ID after insert. A concurrent commit can change the selected row. The original finite replay passed. [Evidence](progress/E.29/../../sprint-work/E.29/foundation-v2.sql)
+- **Symptom and cause.** Source inspection found that the legacy, bridge and Foundation writers select the table-wide maximum greeting ID after insert. A concurrent commit can change the selected row. The original finite replay passed. [Legacy writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/legacy-baseline.sql#L30) · [Bridge writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/bridge.sql#L25) · [Foundation writer](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/foundation-v2.sql#L41)
 - **Fix and verification pending.** Return the generated key from the insert and exercise overlapping writers with distinct inputs on a fresh isolated fixture.
 
 ## BUG-70 — Native deployment accepts a directory without project metadata at preflight
@@ -113,7 +113,7 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Severity** high
 - **Status** open
 - **Discovered** 2026-12-08, post-closure validation
-- **Symptom and cause.** Source inspection found that native.py checks the project version only when the metadata file exists. Missing metadata permits execution to proceed to credential lookup. [Evidence](progress/E.29/../../sprint-work/E.29/native.py)
+- **Symptom and cause.** Source inspection found that native.py checks the project version only when the metadata file exists. Missing metadata permits execution to proceed to credential lookup. [Native preflight](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/native.py#L16)
 - **Fix and verification pending.** Require metadata for deployment and verify refusal before connection on missing or incompatible input.
 
 ## Sprint bug logs
