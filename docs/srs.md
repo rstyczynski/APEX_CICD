@@ -385,6 +385,12 @@ The E.27 and E.27.1 shared manual and the completed E.28, E.29 and E.30 manuals 
 
 For acceptance, test every chapter button on GitHub Pages in both modes. After switching modes, copy a chapter link and open it in a fresh tab. Confirm that it opens the selected chapter with the copied mode active. Use the [Foundation training table of contents](https://rstyczynski.github.io/APEX_CICD/training/foundation/) to reach the published manuals. For [E.30](../PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases), verify the completed walkthrough at handover.
 
+### FR-20 — Preserve tag identity during cross-repository fetches
+
+When two repositories synchronize through Git fetch, the workflow must preserve the identity of each repository's tags. When the same tag name points to different commits, operators must be able to list each repository's tags and fetch a selected tag into a distinct local ref that identifies its source repository. Fetching must preserve existing local tags and both repositories' published tag names and targets. The workflow documentation must show how to discover, fetch and distinguish those tags. [NFR-6](#quality-requirements-and-initial-release) governs the use of tags to select fixed revisions.
+
+For acceptance, start with a fresh clone of one repository and configure the other as a remote. Use two tags with the same published name and different commit targets. Follow the documented fetch and verify that both local refs resolve to their respective source commits and that both published tags retain their original names and targets. E.30 demonstrates this with `v1.0.0` and `partner/v1.0.0`. [E.30 walkthrough](../progress/E.30/sprint_E.30_user_manual.md#explain-fetching-and-attribution)
+
 ## Quality requirements and initial release
 
 **NFR-1 — Safety and access.** Keep services on loopback and secrets outside Git, artifacts and logs. Routine deployment uses dedicated schema credentials; SYSDBA is restricted to explicit platform provisioning/assessment. Use APEX authentication for the shared lab user role, authorization on page processes, server validation and escaped output. Fine-grained administrator/user roles, public registration and production authentication are excluded.

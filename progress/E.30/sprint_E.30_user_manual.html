@@ -379,13 +379,12 @@ class="level2">
 <h2>Follow both linked transfers and their selected order</h2>
 <section id="explain-fetching-and-attribution" class="level3">
 <h3>Explain fetching and attribution</h3>
-<p>Adding the partner remote gives this inspection clone a second source
-of named refs. Both repositories publish <code>v1.0.0</code>, and their
-tags point to different commits. Git stores tags from all remotes in the
-same local namespace unless you explicitly map them elsewhere. Fetch the
-partner with <code>--no-tags</code> to keep the primary repository's
-tags unambiguous. Fetch the training tag explicitly from
-<code>origin</code>. Neither fetch changes working files.</p>
+<p>Both repositories publish <code>v1.0.0</code>, and the two tags point
+to different commits. A normal tag fetch uses the same local
+<code>refs/tags/</code> namespace for every remote. The history exercise
+below fetches partner branches with <code>--no-tags</code> to disable
+automatic tag following. It fetches the training tag explicitly from
+<code>origin</code> for the receiving history range.</p>
 <p>The primary repository's
 <code>training/e30/receive-name-limit-base</code> tag names the
 <code>feature-trim-name</code> merge from PR #1. That commit was the tip
@@ -442,6 +441,22 @@ alt="The ordered attributed selection and receiving SQL inventory exclude the pa
 receiving SQL inventory exclude the partner diagnostic.</figcaption>
 </figure>
 </div>
+<p><strong>Inspect the partner's release tags.</strong> In Terminal A,
+with the <code>partner</code> remote configured as above, list its tags
+without importing them. Then fetch its <code>v1.0.0</code> using a
+refspec in the form <code>source:destination</code>. The source is the
+partner's published tag and the destination is your local tag
+<code>partner/v1.0.0</code>. The explicit refspec fetches that tag even
+with automatic tag following disabled.</p>
+<div class="sourceCode" id="inspect-partner-tags"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="inspect-partner-tags-1"><a href="#inspect-partner-tags-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> ls-remote <span class="at">--tags</span> <span class="at">--refs</span> partner</span>
+<span id="inspect-partner-tags-2"><a href="#inspect-partner-tags-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner <span class="st">&#39;refs/tags/v1.0.0:refs/tags/partner/v1.0.0&#39;</span></span>
+<span id="inspect-partner-tags-3"><a href="#inspect-partner-tags-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">--list</span> v1.0.0 partner/v1.0.0</span></code></pre></div>
+<p>The local list shows <code>v1.0.0</code> from the primary clone and
+<code>partner/v1.0.0</code> from the explicit fetch. Both repositories
+still publish their release as <code>v1.0.0</code>. The
+<code>partner/</code> prefix belongs to this checkout. The fetch leaves
+the working files as they were.</p>
 <p>The forward chain is primary original <a
 href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/1">PR1</a> and
 partner receiving <a
