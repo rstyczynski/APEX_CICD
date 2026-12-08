@@ -329,15 +329,17 @@ alt="The tagged baseline and original feature/develop/release/main chain." />
 feature/develop/release/main chain.</figcaption>
 </figure>
 </div>
-<p>The <code>v1.0.0</code> tag marks the starting commit in each
-repository (<code>6e57279</code> in the primary repo and
-<code>6b8dd68</code> in the partner repo). Branch tips can move as new
-commits are added. See the <a href="tests/hosted-baseline.json">baseline
-receipt</a> and <a href="tests/hosted-evidence.json">hosted evidence</a>
-for the full commit IDs.</p>
-<p><strong>Checkpoint:</strong> identify the common baseline and
-distinguish a commit from a moving branch name. Do not move or recreate
-the published baseline tag.</p>
+<p>The <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/tree/v1.0.0">primary
+<code>v1.0.0</code></a> and <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/tree/v1.0.0">partner
+<code>v1.0.0</code></a> tags identify the starting commits in their
+respective repositories. Branch tips can move as new commits are added.
+See the <a href="tests/hosted-baseline.json">baseline receipt</a> for
+the exact commits.</p>
+<p><strong>Checkpoint:</strong> identify each repository’s baseline tag
+and distinguish a fixed tag from a moving branch name. Keep the
+published baseline tags as recorded.</p>
 </section>
 </section>
 <section
@@ -476,20 +478,20 @@ base, all three ordered picks and a receiving SQL inventory without
 diagnostics.</figcaption>
 </figure>
 </div>
-<p>The forward chain is primary original <a
-href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/1">PR1</a> and
-partner receiving <a
-href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1">PR1</a>.
-The reverse chain is partner original <a
-href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2">PR2</a>
-and primary receiving <a
-href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/3">PR3</a>. The
-reverse source order is <code>4439bd5</code>, <code>8452a8e</code>,
-<code>1ebd702</code>; receiving attributed picks are
-<code>94a2ffe</code> for the dependent formatter and
-<code>d8e0245</code> for install order, with the full prerequisite SHA
-in the receipt. The unrelated <code>sql/partner_diagnostic.sql</code>
-remains on the partner side.</p>
+<p>The forward transfer links the <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/1">primary
+source PR #1</a> to the <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1">partner
+receiving PR #1</a>. The reverse transfer links the <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2">partner
+source PR #2</a> to the <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/3">primary
+receiving PR #3</a>. Read the reverse selection in dependency order: the
+shared limit prerequisite, the formatter that enforces the limit, then
+the installer-order correction. The unrelated
+<code>sql/partner_diagnostic.sql</code> remains on the partner side. <a
+href="sprint_E.30_tests.md#receiving-base-verification">Transfer
+verification</a> records the source and receiving commit IDs.</p>
 <p>The initial companion seed accidentally used the 1.x fixture API. Its
 early line1 successes do not prove a 2.x contract. Partner <a
 href="https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/3">PR3</a>
@@ -695,14 +697,20 @@ assertions</a> require <strong>80 characters accepted</strong>,
 <strong>81 rejected with -20106</strong>, the trim result and unchanged
 original/browser histories and configurations. These are native deployed
 functions, separate from the receiving fixture's assertions. The checked
-chain is PR9 (feature), PR10 (develop to release), PR11 (release to
-main) and PR12 (released main to develop). Published <a
-href="https://github.com/rstyczynski/APEX_CICD_E.30/releases/tag/v1.1.0">v1.1.0</a>
-is main commit <code>9d034a2a4acca86844089ad7b9add51773cd8047</code>.
-The independently downloaded <a
-href="tests/published-minor-artifact.json">published ZIP receipt</a>
-proves all 51 files match that tag, with SHA-256
-<code>e07a1c831d37abd8003815306d5dfd0446781c83cf9cfdf052500523b6f4b549</code>.</p>
+chain is <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/9">feature PR
+#9</a>, <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/10">release PR
+#10</a>, <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/11">main
+promotion PR #11</a> and <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/12">return to
+develop PR #12</a>. The published <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/releases/tag/v1.1.0"><code>v1.1.0</code>
+release</a> identifies the promoted main revision. The independently
+downloaded <a href="tests/published-minor-artifact.json">published ZIP
+receipt</a> records the exact source commit and SHA-256 checksum and
+verifies that all 51 files match the tag.</p>
 <p><strong>Checkpoint:</strong> verify the final minor tag on main, its
 tested tree, every ZIP byte and its deployed boundary/readback result
 before declaring release completion. The native package version remains
