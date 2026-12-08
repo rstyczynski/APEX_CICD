@@ -1,0 +1,68 @@
+receiving-fixture	Execute receiving contracts in Oracle	﻿2026-12-08T11:04:00.7669825Z ##[group]Run docker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7670310Z ^[[36;1mdocker exec "$ORACLE_CONTAINER" mkdir -p /tmp/e28^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7670688Z ^[[36;1mdocker cp sql "$ORACLE_CONTAINER:/tmp/e28/sql"^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7671059Z ^[[36;1mdocker cp tests "$ORACLE_CONTAINER:/tmp/e28/tests"^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7671662Z ^[[36;1mdocker exec --user oracle "$ORACLE_CONTAINER" bash -lc 'cd /tmp/e28 && sqlplus -s / as sysdba @tests/ci.sql'^[[0m
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7706319Z shell: /usr/bin/bash -e {0}
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7706578Z env:
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7707214Z   ORACLE_CONTAINER: d7b902bf4dd3d09c1d517d3effe65eee31d05542d8a26b4a9ee5419f07670127
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.7707669Z ##[endgroup]
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.9812388Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.9813139Z Session altered.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:00.9813423Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0267307Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0267808Z User created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0268089Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0285108Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0285838Z Session altered.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0286175Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0579386Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0579914Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0580182Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0642428Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0642975Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0643195Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0686609Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0687319Z Table created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.0687678Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2583323Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2583945Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2584330Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2615339Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2615650Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2615898Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2644583Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2644775Z 1 row created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2645029Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2652483Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2652851Z Commit complete.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2653091Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2813794Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2814371Z Function created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2814566Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2929106Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2929615Z Procedure created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2929893Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2970054Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2970463Z Package created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.2970718Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.3011618Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.3011968Z Package body created.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.3012208Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4391280Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4391805Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4392086Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4422107Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4422498Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4422758Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4478591Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4479040Z PL/SQL procedure successfully completed.
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4479513Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4495602Z begin
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4496155Z *
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4496568Z ERROR at line 1:
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4497142Z ORA-20210: whitespace regression
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4497604Z ORA-06512: at line 2
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4497818Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4497827Z 
+receiving-fixture	Execute receiving contracts in Oracle	2026-12-08T11:04:01.4575758Z ##[error]Process completed with exit code 1.

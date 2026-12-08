@@ -108,4 +108,4 @@
 | Sprint E.27.1 | implemented_partially | PBI-132 | under_construction |
 | Sprint E.28 | Done | PBI-131 | Done |
 | Sprint E.29 | Done | PBI-129 | Done |
-| Sprint E.30 | Planned | PBI-130 | Planned |
+| Sprint E.30 | under_design | PBI-130 | test_specified |

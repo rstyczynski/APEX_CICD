@@ -754,12 +754,28 @@ Backlog Items:
 
 ## Sprint E.30 - Introduce branches for partner transfers and releases
 
-Status: Planned
-Mode: managed
-Test: unit, integration
-Regression: unit, integration
+Status: Progress
+Mode: YOLO
+Test: none
+Regression: none
 
-Extend the E.29 guide with the branch workflow in each version repository. Start a feature branch from develop, integrate through a validated pull request, promote the tested revision via release to a tag on main, and bring develop forward. Show the original and linked receiving pull requests for transfers in both directions and trace the running application to the released revision.
+Use the public [Foundation 1.x repository](https://github.com/rstyczynski/APEX_CICD_E.30) and [Foundation 2.x repository](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x) for this sprint.
+
+Extend the E.29 guide with the [E.30 PR workflow](progress/E.30/pr-workflow.png) in each version repository. Start `develop` at the tagged `main` baseline and seed `release` from that same revision. Start feature branches from `develop` and integrate them through PRs into `develop`. Show the original and linked receiving PRs for transfers in both directions. Demonstrate the `v1.0.0` baseline, `v1.0.1` patch and `v1.1.0` minor release from the [branching overview](progress/E.30/branching-model.png).
+
+Demonstrate the E.28 test-and-review loop on a feature PR into `develop`, including a blocked merge and revalidation on the same PR. The `develop` maintainer reviews the feature evidence and verifies the integrated revision’s tests before promotion. Use separate checked PRs from `develop` into `release` and from `release` into `main`. Validate any release changes before promotion. Tag the validated resulting commit on `main`, trace it to the deployed artifact and running app, and bring the released history back into `develop` for the next increment.
+
+Validate selective commit order, receiving fixture results, candidate-to-release identity and subsequent development ancestry. Regress the E.28 receiving PR path and E.29 application and migration journey once their baselines are available. Git owns history, GitHub owns PR review and checks, and SQLcl PROJECT owns native release and deployment on the approved toolchain.
+
+The [CLI and VS Code preparation guide on GitHub Pages](https://rstyczynski.github.io/APEX_CICD/training/e30/) includes a synthetic Git rehearsal and the evidence to collect in the sprint.
+
+For the E.30 handover, complete the manual in the E.27/E.27.1 format with one switchable CLI and VS Code HTML walkthrough and shared checkpoints. Use the E.28 SQL selections and E.29 Hello/World deployment story to show how the linked source and receiving PRs lead through `develop` and `release` to tagged `main` and the running app. Link E.28, E.29 and E.30 in reading order so readers can follow the same story across the three manuals. When the sprint’s walkthrough is ready, update the existing GitHub Pages edition and verify both mode links and any illustrated steps.
+
+The PBI-130 walkthrough must satisfy [FR-14](docs/srs.md#fr-14--beginner-vs-code-partner-walkthroughs) at handover. [E.30 documentation](progress/E.30/sprint_E.30_documentation.md#beginner-vs-code-walkthrough-requirement).
+
+[FR-15](docs/srs.md#fr-15--publish-foundation-manuals-to-github-pages) applies to the completed E.30 manual at handover. [FR-16](docs/srs.md#fr-16--foundation-training-table-of-contents) requires an entry for the branch and release workflow, labeled as preparation until the completed manual is published.
+
+[FR-17](docs/srs.md#fr-17--introduce-git-and-github-concepts-in-foundation-manuals) applies to the branch and release walkthrough at handover. [BUG-75](BUGS.md#bug-75--e30-preparation-guide-only-partly-introduces-the-branching-workflow) tracks the gap in the current preparation guide.
 
 Backlog Items:
 

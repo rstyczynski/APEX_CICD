@@ -1,0 +1,7 @@
+# E.30 implementation in progress
+
+The [design](sprint_E.30_design.md) governs [PBI-130](../../BACKLOG.md#pbi-130-demonstrate-the-partner-repository-branch-and-release-workflow). Both sprint repositories now contain source-bound baseline commits with v1.0.0, develop and release pointing at each main baseline. [Baseline receipt](tests/hosted-baseline.json) records exact refs. Native source/distribution bytes are copied from E.29 v1.2.0 without rewriting tool metadata; fixture baseline is E.28 f9ee14a. Seed whitespace checks exposed historical generated SQL/APEX whitespace. It is preserved for byte identity; checks on the authored workflow/provenance/fixture paths pass. This explicit historical exception does not excuse new diff whitespace failures.
+
+The first primary feature PR introduces a whitespace regression assertion before its correction to exercise the required refusal/revalidation loop. GitHub enforces receiving-fixture on develop, including administrators. [PR 1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1) remains open pending checks and correction. No release or deployment is yet claimed.
+
+The approved SQLcl executable reports25.4.1.0/build25.4.1.022.0618. Podman default points at inactive VM; named apex-cicd reaches running apex-db and apex-ords. Browser-host API is unavailable, but native Chrome control works after refreshing its app state. [Actual starting-state capture](screenshots/hosted-start-readme-only.png) precedes seeding. Existing FR-14 rehearsal captures remain historical synthetic training evidence.

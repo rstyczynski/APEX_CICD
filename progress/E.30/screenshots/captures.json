@@ -1,0 +1,16 @@
+[
+  {
+    "file": "hosted-start-readme-only.png",
+    "caption": "Hosted starting state before E.30 seeding",
+    "observed": "One main branch, zero tags, README only, no published releases. Captured during this execution through native Chrome window capture.",
+    "requirement": "R2",
+    "record": "../sprint_E.30_implementation.md"
+  },
+  {
+    "file": "feature-pr-required-check-failing.png",
+    "caption": "Feature PR required check fails and merge is disabled",
+    "observed": "GitHub shows one required failing check and disabled Merge pull request. Oracle failure and normal CLI refusal are separately retained.",
+    "requirement": "R3",
+    "record": "../tests/feature-first-failure.log"
+  }
+]
