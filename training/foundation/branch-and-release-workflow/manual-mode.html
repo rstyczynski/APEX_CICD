@@ -47,3 +47,48 @@ document.querySelectorAll('figure img').forEach(img => img.addEventListener('cli
 viewer.querySelector('button').onclick = () => viewer.close();
 viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 </script>
+
+<style>
+.chapter-copy-link {
+  margin-inline-start: .7em;
+  padding: .2em .55em;
+  font: normal .8rem system-ui, sans-serif;
+  vertical-align: middle;
+  cursor: pointer;
+}
+@media print { .chapter-copy-link { display: none } }
+</style>
+<script>
+(() => {
+  document.querySelectorAll('h2').forEach(heading => {
+    const anchor = heading.id || heading.parentElement.closest('section[id]')?.id;
+    if (!anchor) return;
+
+    const button = document.createElement('button');
+    const chapter = heading.textContent.trim().replace(/\s+/g, ' ');
+    const label = `Copy link to ${chapter}`;
+    button.type = 'button';
+    button.className = 'chapter-copy-link';
+    button.textContent = 'Copy link';
+    button.setAttribute('aria-label', label);
+
+    button.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('mode', document.documentElement.dataset.mode);
+      url.hash = anchor;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        button.textContent = 'Copied';
+        button.setAttribute('aria-label', `Copied link to ${chapter}`);
+      } catch {
+        window.prompt('Copy this chapter link', url.href);
+      }
+    });
+    button.addEventListener('blur', () => {
+      button.textContent = 'Copy link';
+      button.setAttribute('aria-label', label);
+    });
+    heading.append(button);
+  });
+})();
+</script>

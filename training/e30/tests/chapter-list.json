@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Understand the Git and GitHub features in this lesson",
+    "anchor": "understand-the-git-and-github-features-in-this-lesson"
+  },
+  {
+    "title": "Prepare one isolated training workspace",
+    "anchor": "prepare-one-isolated-training-workspace"
+  },
+  {
+    "title": "Acquire the actual repositories and inspect the baseline",
+    "anchor": "acquire-the-actual-repositories-and-inspect-the-baseline"
+  },
+  {
+    "title": "Inspect the original feature and the refusal/revalidation loop",
+    "anchor": "inspect-the-original-feature-and-the-refusalrevalidation-loop"
+  },
+  {
+    "title": "Follow both linked transfers and their selected order",
+    "anchor": "follow-both-linked-transfers-and-their-selected-order"
+  },
+  {
+    "title": "Promote a patch through release to tagged main",
+    "anchor": "promote-a-patch-through-release-to-tagged-main"
+  },
+  {
+    "title": "Observe the actual application and saved greeting",
+    "anchor": "observe-the-actual-application-and-saved-greeting"
+  },
+  {
+    "title": "Return the released state before the next native feature",
+    "anchor": "return-the-released-state-before-the-next-native-feature"
+  },
+  {
+    "title": "Validate the native minor candidate",
+    "anchor": "validate-the-native-minor-candidate"
+  },
+  {
+    "title": "Regress the independent Foundation and consumer migration",
+    "anchor": "regress-the-independent-foundation-and-consumer-migration"
+  },
+  {
+    "title": "Recover from the observed failures",
+    "anchor": "recover-from-the-observed-failures"
+  },
+  {
+    "title": "Cleanup and the retained handover",
+    "anchor": "cleanup-and-the-retained-handover"
+  },
+  {
+    "title": "Maintainer native sequence and complete SQL source",
+    "anchor": "maintainer-native-sequence-and-complete-sql-source"
+  },
+  {
+    "title": "Prepare the recorded native inputs on this prepared host",
+    "anchor": "prepare-the-recorded-native-inputs-on-this-prepared-host"
+  },
+  {
+    "title": "Native patch source and observed deployment",
+    "anchor": "native-patch-source-and-observed-deployment"
+  },
+  {
+    "title": "Native deployment mapping and package identity",
+    "anchor": "native-deployment-mapping-and-package-identity"
+  },
+  {
+    "title": "Native minor source and boundaries",
+    "anchor": "native-minor-source-and-boundaries"
+  },
+  {
+    "title": "Fresh migration regression SQL in execution order",
+    "anchor": "fresh-migration-regression-sql-in-execution-order"
+  },
+  {
+    "title": "Complete receiving fixture SQL",
+    "anchor": "complete-receiving-fixture-sql"
+  }
+]

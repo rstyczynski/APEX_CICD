@@ -19,3 +19,7 @@ R1–R7 require exact source SHAs, ordered selected commits, PR URLs, blocked me
 ## Decisions and limits
 
 Perform roles serially. Preserve the existing checkout changes and prior sprint artifacts. Use scratch checkouts for disposable repositories only; credentials/configuration remain under existing compliant authorities. Required access and baseline fidelity are still being verified; design acceptance does not assert their availability.
+
+## FR-18 handover refinement
+
+During final reconciliation the shared SRS gained [FR-18](../../docs/srs.md#fr-18--copy-a-chapter-link-in-the-current-manual-mode), explicitly applying chapter Copy link buttons to the completed E.30 walkthrough at handover. Adopt the same small native browser Clipboard API/fallback implementation already published for the previous manuals. Each h2 chapter uses its existing published anchor and current CLI/VS Code mode, confirms Copied or exposes a manual-copy prompt. This is a YOLO documentation refinement within E.30; earlier sprint artifacts remain unchanged. Verify every E.30 chapter button on Pages in both modes and open copied chapter URLs in fresh tabs after mode changes. Preserve exact tested URL/anchor/mode results.
