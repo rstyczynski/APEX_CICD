@@ -1,0 +1,23 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+[1mCOMPONENT[m     [1mVERSION[m    
+_____________ __________ 
+Foundation    2.0.0      
+Hello         2.0.0      
+World         2.0.0      
+
+
+Error starting at line : 7 File @ /private/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e29-native-gjhvmqhw/invoke.sql
+In command -
+select consumer,version,maintenance from e29_consumers order by consumer
+Error at Command Line : 7 Column : 8 File @ /private/var/folders/rt/g188dkwx2rl25f2xnjnqv8hr0000gn/T/e29-native-gjhvmqhw/invoke.sql
+Error report -
+SQL Error: ORA-00904: "CONSUMER": invalid identifier
+
+https://docs.oracle.com/error-help/db/ora-00904/00904. 00000 -  "%s: invalid identifier"
+*Cause:    The identifier or column name entered was invalid.
+*Action:   Ensure the following
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00904/
+Rollback

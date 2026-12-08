@@ -416,9 +416,9 @@ E.14 is Done for PBI-050 and PBI-080 following explicit Product Owner finalizati
 
 ## Recent Updates
 
-### Sprint E.29 — Native page transfer and Foundation replay (in progress)
+### Sprint E.29 — Native page transfer and Foundation replay
 
-The [complete demonstration walkthrough](progress/E.29/sprint_E.29_increment_demo.md), [editable review slides](progress/E.29/sprint_E.29_increment_demo.pptx) and [switchable CLI/VS Code manual](progress/E.29/sprint_E.29_user_manual.html) continue E.28 with the actual APEX application. Native receiving releases and the corrected real Foundation/schema migration pass the recorded database checks. [Handover](progress/E.29/sprint_E.29_handover.md), [requirements](progress/E.29/sprint_E.29_requirements_evidence.md), [gallery](progress/E.29/screenshots/index.html) and [chat archive](progress/E.29/chat/index.html) preserve results and exact limits. Native Chrome/VS Code access, graphical page replay and the published manual/gallery navigation are verified, with 29 actual training-window captures. Both existing authorized app logins reach mandatory password change; authenticated Home before/after, greeting submission/history and the final running-app demonstration remain pending that user-operated credential step. E.29 is not closed.
+The [complete demonstration walkthrough](progress/E.29/sprint_E.29_increment_demo.md), [editable handover slides](progress/E.29/sprint_E.29_increment_demo.pptx) and [switchable CLI/VS Code manual](progress/E.29/sprint_E.29_user_manual.html) continue E.28 with the actual APEX application. Native receiving releases, corrected real Foundation/schema migration and authenticated before/after page journey pass. One browser submission persists **Hello E29 World review** exactly once; separate Hello/World windows, mixed versions, interruption recovery and complete original history/configuration preservation are verified. [Handover](progress/E.29/sprint_E.29_handover.md), [requirements](progress/E.29/sprint_E.29_requirements_evidence.md), [39-capture offline gallery](progress/E.29/screenshots/index.html) and [chat archive](progress/E.29/chat/index.html) preserve exact evidence and limits. The21-slide deck and illustrated manual retain the reviewed source/tag/artifact identities for E.30.
 
 ### Sprint E.25 — Native replay and mixed-format limitation
 

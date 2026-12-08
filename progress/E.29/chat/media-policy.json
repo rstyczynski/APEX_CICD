@@ -459,6 +459,161 @@
       "sha256": "15c392eb74a4471f7a10588a26000fddbaa39509c57a40b616fffeba448ffa0b",
       "pixelIdentity": "(1120, 699)58bbdd4a42c2ba06ac852abb8498c6dec5586c87c2914bcb2bad34b6c69c56f2",
       "reason": "Inspected E.29 public manual/gallery viewport crop or intended-size preview; no credential/session/private chrome"
+    },
+    {
+      "sha256": "89cca302a24b2603e54be2ebfec18f8910a457e4b659e6d0bef706e3a174d673",
+      "pixelIdentity": "(1900, 610)ea45b934ac30e0fdaf773dcaa0ffe6fffb8ee92e963f5a2060386e23451a2914",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "99d4d2916eabff811028afe26387948f5932e499ea0a447edc92dc3737a5830d",
+      "pixelIdentity": "(2132, 515)266506f7e2986c78f795e19a28dc3201f65371c7a5a4d826affde3eb5810fe4a",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "cc04393aedd9eae52ab38ebd0bc2a92bca3dbbfc06d9e13eea0ef6b4440ae413",
+      "pixelIdentity": "(1900, 580)d7690f1711afb3b9631365da54bb45931a62dd539c218e1a7642e369e22d3747",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "a55b1a5c0ade3d7fb8319caa2efb9a81460bf2d2a54e02a00623e283ffbcc2fb",
+      "pixelIdentity": "(1900, 580)dbbf4a115c95b5c9959a8bc548c412d384b58699b65215fc1b251b278e80481b",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "929319b8c879a8a3777cac5a6bb91ba50a4325c4cde38acfa73dce9d623f2cd4",
+      "pixelIdentity": "(2562, 760)d87ab01d38079c22192f9667c07abe5800246fd3ddd4438c5c4c8094ce4f9579",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "4fbd818319707a8f73264e49864f080138410a04bea16de56798800462db0a1e",
+      "pixelIdentity": "(2132, 615)dc1f8e24ff5e77f624b32485f7a8889f7c33e123685d26d4696da1a9745d4ffc",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "b66c5949e335c3c92d274aad94a3bc1fcf9c815f8e6b6fd8e4bc5f2fecf0dec0",
+      "pixelIdentity": "(2132, 565)63025252b8559b6f6572adb106c6a401a05e94a69ac5e20e789ff1a593a2eacb",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "9533c6ea46b5e779120fd6466df1ed7662bee39ee3363f313e4991d80f37d69d",
+      "pixelIdentity": "(2132, 565)76fe6b0bdad274d331271fe208f9b114199051161cecaedaa15a6a764c266cff",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "649b4190971be74e8ce02abbaf88dc141e8d64bece941da0a20d7c7c774bb95b",
+      "pixelIdentity": "(2132, 565)05fb1a4b368042223d02766dbe30e9b02e91e4b2c92e0816ee7a551235404e4e",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "ee5ac486fe6b3cfc99e617492c2dc6b8634839b7863fd92e66dda801e884d0ba",
+      "pixelIdentity": "(2070, 715)856f04a87df412f63d4e7504276700bc0bcdc7f7f0a3ed9e4bbba7e112735d2e",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "a7b7edff7457fea270383059ba26aad5a73f3ea568d89b7ac55c5de59b7f3282",
+      "pixelIdentity": "(1280, 720)ed157187c33e5737b7f07f264afb15bab6e769edbb43e12d378a5c83f0565d22",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "355727dd2084f274c5dd1a25704e4a144d22f0f0c54a8067483bf7d86fca1b45",
+      "pixelIdentity": "(1280, 720)d4c942320d7430b3f698c140491b4e6ddd9d1ede680f8c7539368c88fbdb8c69",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "d4a0f654fa25784703d5a4367aa915db39a6b90d78fe94874f2efcfd05148c6e",
+      "pixelIdentity": "(1280, 720)526b423e7b6d838aa31064239a23618a47bbfc5cfa9fc9ed2487987ec529dcf2",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "cd90fa6000ac53e643af24574acdd16f808ff86746c6a08c1a3654fc4cf54ee5",
+      "pixelIdentity": "(1280, 720)633b5b3fc6c022f673d4aff939eee9298a6431148987325f9afbb01b808f5eab",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "18f8b09388cc26a84b878d8f4ae4926c987ddd3364a688a301190589528e7b56",
+      "pixelIdentity": "(1280, 720)6c3192f2c6798c75a4d7c665ae2f2a1e9846297e2f4c3a57e414a97d2265fcc6",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "78764b58596720aed91fba910e5c810adb92b39f0e50ec45eb30d4b63ba67b4b",
+      "pixelIdentity": "(1280, 720)6c1ec52efe7f761808047282e9b198b53d3fcd19e828ff9de3654e56464baf2b",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "50d922f1ae9b67adb1331d8029d8a51425b6382f873151be7d769f98e9e99b40",
+      "pixelIdentity": "(1280, 720)8a3c3f76c1d1b40a744ed9187ce0dad7fba9cd627febe0ef95aac8245338df81",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "c4dce9ac630282a8ab92ec66709e2214bc9eda1bb3604b4843448b7d70c137c3",
+      "pixelIdentity": "(1280, 720)3a92969b48d0cf6c739568b1c296c9132eb5607535db9abb2ebe60cc17c6a2c3",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "9c102e069014b9d79bf67e4ec9f994dd8aca17d46fb840c3fe19ebf328f680df",
+      "pixelIdentity": "(1280, 720)3b70387b6911481809c81ee0d9d04a4d73bb5e57cccd33f08e4bf6967044b736",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "b1812e3c7904b696d7d265ec099bc0e8de608aff6de81a86b95d439ed372fb8c",
+      "pixelIdentity": "(1280, 720)e3d7a8a7a14d0d971c1c1cad8c21fa837cd648f7f161b1d8002e59a396f50143",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "4584dc268bd7237323807f0de6d53ec997468035acaedc55472a3ac611098c2b",
+      "pixelIdentity": "(1280, 720)41d58713b8134c9508adaf24cddcc5cce91823cad573e5f354dc96ad3ff644f2",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "331a2767c4724f2a6747e201d2c6614cf227d9ff4383fb24974e24fc4ac0af4e",
+      "pixelIdentity": "(1280, 720)3f24582a303f4a133bb7f3877aa94658ac96833065653f84da43cf8d2d8c9444",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "730ba51c7192da85dee6610dd30ea77c1f51d7a3e46d7920d490ead809c502cd",
+      "pixelIdentity": "(1280, 720)4a76e5fc1a77fb128cc9657bacedf4455675b8dee5716e0c76530e4fad02fe2c",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "1866b63628cb66c0ae24b98634dbfe24ab4ed0407b955ae045fb8a23657b54f5",
+      "pixelIdentity": "(1280, 720)9d9e7c1677996c968939cb97364b2cdaf9867d20f897ce7b3da0621288e0f915",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "53ea2c2f622737ca605d909cde03b96ede37e510d31ee1863484cc8c91195a2a",
+      "pixelIdentity": "(1280, 720)6ac1e4ee95c2245fe70e1f0bd86903b151f572a7c82af7f122f39a98112296fe",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "56fa19185591807a389dcc6e4934ac334cb3ec2f73670167337be9bf0dbf5d20",
+      "pixelIdentity": "(1280, 720)d77072816280f5a7e1ad68deab73c4e2865cd8a5a33dca8dfdaff1a8987af58e",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "fc9d7b6b1370c68fda0eb95639704b6a1974a95be921fcb45ab3737331331287",
+      "pixelIdentity": "(1280, 720)1b58f4104afe64025e62422887e757cfc4afbca877c7efa6a91096facc3dca28",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "48dc780c537f5f446a05f43c56a13c52daeffd9a8b8fd32f9190feeda7fbde41",
+      "pixelIdentity": "(1280, 720)0a2e3f173dbb10e0883118cb87280a3ab97fc9092225c9d6b22e79dd6b50e149",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "6666cce38f4a6af62c150dbc43c7d420887596ecb9f46991b9516758cad3e7b0",
+      "pixelIdentity": "(1280, 720)a8f22fa88fff632718a64788703fa7971fbe3a021d2ef20902b4bd4903a8d905",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "cdb98e4d21220fcd885b9f87921b9237bc48350cd087d0399f63ebdfca3919a1",
+      "pixelIdentity": "(1280, 720)08301fb33df1cbb7e257cab32c3c978514e4a85ad80f86cc4554e3d1f96c28d2",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
+    },
+    {
+      "sha256": "88c414705b0c2337c09a00894e578e92f6006437778600ffe07a3abf7295c662",
+      "pixelIdentity": "(1440, 2100)3e037e9daa3df61c508c58189412a31fdc40806b12fe522ff2477a7f7ebf9c37",
+      "reason": "Visually reviewed E.29 final application crop or handover slide; synthetic training data, no credentials or browser session address"
     }
   ]
 }

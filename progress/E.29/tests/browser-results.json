@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-08T08:16:27.870571+00:00",
+  "visual_target": "829004 / E29_VISUAL",
+  "page_release": "v1.2.0",
+  "browser_before": true,
+  "browser_after": true,
+  "browser_single_submission": true,
+  "browser_refreshed_exact_text": "Hello E29 World review",
+  "new_greeting_id": 21,
+  "total_visual_history_rows": 2,
+  "matching_greetings": 1,
+  "full_visual_original_and_configs_preserved": true,
+  "qualified_target": "829003 / E29_QUALIFIED",
+  "qualified_history": 369,
+  "qualified_details": 369,
+  "qualified_requests": 368,
+  "qualified_versions": [
+    "Foundation2.0.0",
+    "Hello2.0.0",
+    "World2.0.0"
+  ],
+  "ui_verified": true,
+  "capture_count": 39,
+  "scope": "Actual controlled browser replay plus separately retained real native/Oracle migration qualification; no retroactive earlier-run screenshots"
+}

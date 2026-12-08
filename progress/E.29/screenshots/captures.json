@@ -549,5 +549,195 @@
         "label": "Exact published HTML recovery bytes"
       }
     ]
+  },
+  {
+    "id": "original-home",
+    "file": "original-home.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Original Home before receiving deployment",
+    "observed": "Actual original title and Create greeting, captured before the v1.2.0 native update.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:04:45.854281+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "original-history",
+    "file": "original-history.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Original history before receiving deployment",
+    "observed": "Actual ID1 / Hello World is the sole original browser history row.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:05:09.902071+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "updated-home",
+    "file": "updated-home.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Receiving release exposes Save partner greeting",
+    "observed": "Actual transferred control after native v1.2.0 deployment; browser window title is Hello/World - partner update.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:06:27.365672+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "greeting-inputs",
+    "file": "greeting-inputs.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Distinct greeting inputs before the single submit",
+    "observed": "Actual Hello E29 / World review choices are selected before clicking the updated control once.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:07:00.213718+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "greeting-submitted",
+    "file": "greeting-submitted.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Actual single-submit success message",
+    "observed": "Actual success toast reads Hello E29 World review \u2014 saved to history.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:07:16.796804+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "greeting-history-refreshed",
+    "file": "greeting-history-refreshed.png",
+    "scenario": "Authenticated page transfer and migrated application",
+    "caption": "Refreshed exact persisted browser history",
+    "observed": "Actual report reload shows ID21 / Hello E29 World review once and original ID1 / Hello World.",
+    "requirements": "R29-2 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:07:43.346693+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "qualified-components",
+    "file": "qualified-components.png",
+    "scenario": "Migrated contracts configuration and original history",
+    "caption": "Migrated app shows three installed2.0.0 contracts",
+    "observed": "Actual829003 Installed components shows Foundation, Hello and World installed1/version2.0.0.",
+    "requirements": "R29-3 / R29-4 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:09:24.594820+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "qualified-hello-config",
+    "file": "qualified-hello-config.png",
+    "scenario": "Migrated contracts configuration and original history",
+    "caption": "Preserved Hello configuration",
+    "observed": "Actual migrated Hello configuration shows blank prefix/default Hello.",
+    "requirements": "R29-3 / R29-4 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:09:41.667307+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "qualified-world-config",
+    "file": "qualified-world-config.png",
+    "scenario": "Migrated contracts configuration and original history",
+    "caption": "Preserved World configuration",
+    "observed": "Actual migrated World configuration shows blank prefix/default World.",
+    "requirements": "R29-3 / R29-4 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:09:51.131245+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
+  },
+  {
+    "id": "qualified-original-history",
+    "file": "qualified-original-history.png",
+    "scenario": "Migrated contracts configuration and original history",
+    "caption": "Original rows remain in migrated history",
+    "observed": "Native Sort Ascending shows original IDs1\u20134, including Legacy E29 arbitrary text, followed by retained new rows.",
+    "requirements": "R29-3 / R29-4 / R29-5 / R29-6",
+    "captured_at": "2026-12-08T08:10:24.919509+00:00",
+    "evidence": [
+      {
+        "href": "../tests/browser-acceptance.md",
+        "label": "Actual browser/native execution"
+      },
+      {
+        "href": "../sprint_E.29_requirements_evidence.md",
+        "label": "Acceptance source and scope"
+      }
+    ]
   }
 ]

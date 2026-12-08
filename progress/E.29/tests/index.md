@@ -351,3 +351,34 @@ Native baseline/preflight/preservation logs record executed checks. `visual-page
 
 
 [Eighteenth-continuation exact known-credential/source check](retry18-scoped-privacy-check.json)
+
+## Final authenticated browser and preservation evidence
+
+[browser-acceptance.md](browser-acceptance.md)
+
+[browser-results.json](browser-results.json)
+
+[deck-validation-handover-v5.json](deck-validation-handover-v5.json)
+
+[deck-validation-handover-v6.json](deck-validation-handover-v6.json)
+
+[final-qualified-config-readonly-first-failure.log](final-qualified-config-readonly-first-failure.log)
+
+[final-qualified-config-readonly-first-failure.sql](final-qualified-config-readonly-first-failure.sql)
+
+[final-qualified-config-readonly.log](final-qualified-config-readonly.log)
+
+[final-qualified-config-readonly.sql](final-qualified-config-readonly.sql)
+
+[final-qualified-preservation.log](final-qualified-preservation.log)
+
+[visual-browser-readback.log](visual-browser-readback.log)
+
+[visual-page-after.log](visual-page-after.log)
+
+[visual-page-deploy.log](visual-page-deploy.log)
+
+
+[deck-visual-review-v6.json](deck-visual-review-v6.json)
+
+[final-authenticated-privacy-check.json](final-authenticated-privacy-check.json)

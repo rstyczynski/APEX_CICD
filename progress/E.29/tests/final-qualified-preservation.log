@@ -1,0 +1,27 @@
+SQLcl: Release 25.4.1.0 Production Build: 25.4.1.022.0618
+
+   [1mHISTORY_ROWS[m 
+_______________ 
+            369 
+
+
+   [1mSUCCESSFUL_REQUEST_IDS[m 
+_________________________ 
+                      368 
+
+
+   [1mREPRESENTATION_ROWS[m 
+______________________ 
+                   369 
+
+E29_NATIVE_REPEAT_PRESERVATION_PASS
+
+
+PL/SQL procedure successfully completed.
+
+E29_QUALIFIED_APP_AND_DATA_UNCHANGED_AFTER_VISUAL_PREPARATION
+
+
+PL/SQL procedure successfully completed.
+
+E29_NATIVE_COMPLETE

@@ -1,45 +1,48 @@
-# E.29 demonstration and slide walkthrough
+# E.29 live demonstration and slide walkthrough
 
-This standalone walkthrough accompanies the [19-slide editable review draft](sprint_E.29_increment_demo.pptx), [complete-source manual](sprint_E.29_user_manual.md), [switchable HTML](sprint_E.29_user_manual.html), [gallery](screenshots/index.html) and [handover](sprint_E.29_handover.md). It reports the native/Oracle execution actually performed. Actual GitHub/VS Code and APEX login/recovery captures now exist; an authenticated running-app demonstration remains pending; this file does not establish that the Product Owner attended or accepted a demonstration.
+This standalone walkthrough accompanies the [21-slide editable handover](sprint_E.29_increment_demo.pptx), [switchable manual](sprint_E.29_user_manual.html), [complete-source manual](sprint_E.29_user_manual.md), [39-capture gallery](screenshots/index.html) and [handover](sprint_E.29_handover.md). It presents actual native/Oracle and authenticated browser execution. No Product Owner attendance or unreceived feedback is invented.
 
-## Before presenting
+## Preflight and actual route
 
-Use the isolated synthetic training windows only. Preserve the qualifying application 829003 and completed data-bearing request IDs. The manual explains the single-invocation helper, connection inputs, every SQL effect/check and complete SQL source before invocation; refer to those explanations before using its commands. Native SQLcl PROJECT handles every real package/deployment. The demonstration does not wrap the whole pipeline in a script. Verify the selected Git state's native metadata against SQLcl 25.4.1.0 build 25.4.1.022.0618. Never display private inputs.
+Keep retained qualified829003 and completed request IDs unchanged. Controlled829004 already contains the receiving page and the one new browser greeting; do not resubmit to refresh. The manual displays complete SQL before native invocations and stages immutable inputs. Its CLI/VS Code paths converge on the same checkpoints; native SQLcl remains an explicit CLI boundary. [Actual browser execution](tests/browser-acceptance.md) records the completed live route and precise targets.
 
-## Slide map and observed walkthrough
+## Slide map
 
-1. Cover: identify the execution review as a draft with browser acceptance pending.
-2. Agenda: receiving page, Foundation/separate windows, preservation/handover.
-3. Receiving section divider.
-4. Architecture: identify Git/GitHub selection/checks, SQLcl PROJECT native artifacts/deployment and actual Oracle/APEX state. Narrow helpers support these native responsibilities.
-5. Rehearse the verified CLI selection from a new clone. The slide displays the acquisition, remote, historical branch and attributed pick commands; the manual establishes inputs and inspection.
-6. Open partner source 87fca0f and attributed pick 268088c in primary PR #1. Inspect title/submit-label changes alongside the actual unchanged persistence process. Manual chapters 2–3 contain the complete native Git/PR inspection. The fresh-clone CLI rehearsal matches the receiving src tree; native graphical replay is verified in its separate local branch; slide6 shows the actual full source-trailer amendment.
-7. Open failed hosted run 47939735172 and [native refused merge](tests/blocked-merge.log), then passing 47939948631 and refreshed review. Explain job-local Oracle, secret/temp mapping, current merge candidate and strict protection. No independent-person reviewer is claimed.
-8. Manual chapter9 now supplies the prepared controlled before-state829004, exact visual_target/mapping and complete conditional post-capture sequence. Preserve it until its actual before capture. The fresh native observation is preparation only; qualified829003 stays migrated and unchanged. Manual chapter 4 explains the complete generic deployment SQL, native mapping/ZIP arguments and real baseline/page install. Show [installed before](tests/qualified-before.log) and [after](tests/qualified-after.log) metadata. These establish installed labels only. Once UI access returns, capture the real controlled before/after journey, submit once through Save partner greeting and verify exact Hello E29 World review after refreshing history. Record new greeting ID/count. The [gallery](screenshots/index.html) currently records this missing evidence.
-9. Foundation/separate-window section divider.
-10. Explain the rejected caller-only characterization and corrected actual Foundation expansion. Preserve its failure evidence; do not claim it qualified the inherited PBI-050 requirement.
-11. Manual chapter 5 displays complete baseline/API-absence, preservation, actual Foundation schema/API/backfill and legacy traffic SQL before native invocation. Show the real absent-new-API observation, then Foundation2 with both consumers1.1 and 84 matching representations. Explain the new JSON details and typed template contract. The 829002 characterization is explicitly excluded from acceptance.
-12. Explain the complete native deployment SQL, mapping and ZIP positional inputs before using the manual's full single-invocation commands.
-13. Manual chapter 6 displays complete Hello maintenance, traffic, interruption, recovery, native deployment and mixed-version assertion SQL. Show old-state rollback and the 100 recovery writes; the separate 40-call series spans actual native apply (8 maintenance /32 active). Those are measured finite samples, not a production availability guarantee.
-14. Show [mixed-version calls](tests/qualified-mixed-version.log): actual Hello2 template and World1.1 legacy both write/read. Then show [distinct typed-parameter proof](tests/qualified-typed-params.log), Hola Mundo and unknown-template refusal with no write.
-15. Manual chapter 7 contains the complete World-specific inputs, not an instruction to invent substitutions. Show World interruption/recovery, 100 unaffected Hello writes and the 40 native-overlap calls (16 maintenance /24 active). Native World input comes from the independently released partner artifact.
-16. Preservation/handover section divider.
-17. Manual chapter 8 includes the complete final equality/readback/duplicate-refusal SQL. Show final 369 history /369 details /368 successful request IDs, full original rows/configuration equality and both active callers2.0. Then show zero-change native repeat and unchanged read-only counts. Do not rerun the write-bearing final assertion on the preserved target.
-18. State the actual UI blocker and [exact continuation](sprint_E.29_remaining_requirements.md). Slide18 shows the actual required-password-change screen. Both existing authorized logins reach it; the user must complete that credential step. Authenticated Home/greeting captures and the live demonstration remain pending.
-19. Questions: distinguish qualification app829003 from prepared before-state829004, then identify the exact page/Foundation/Hello/World input tags. Open the requirement checklist, evidence inventory and chat archive if details are requested. Record real feedback only when received.
-## Inspection and presentation limits
+1. Cover: actual native migration and exact browser readback are verified.
+2. Agenda: receiving page, separate consumer windows and preservation.
+3. Receiving-page section divider.
+4. Native responsibilities: Git/GitHub selection/checks, SQLcl PROJECT delivery and real Oracle/APEX state.
+5. Rehearse attributed selection from historical263e004 using complete commands and acquired repository inputs.
+6. Actual native VS Code source-trailer amendment and independent exact-tree proof.
+7. Actual failed receiving-native check, strict merge refusal and corrected current candidate/review.
+8. Actual original829004 Home/Create greeting before receiving deployment; original history is1/Hello World.
+9. Actual receiving Save partner greeting with Hello E29/World review inputs; one click succeeds.
+10. Actual refreshed history: ID21 exact Hello E29 World review once beside original1; independent full preservation passes.
+11. Foundation/consumer-window section divider.
+12. First caller-only characterization did not satisfy actual Foundation schema/API acceptance; preserve its failure boundary.
+13. Corrected real Foundation expansion/backfill/API with80 successful legacy greetings and84 matching rows after expansion.
+14. Native deploy SQL and exact mapping/ZIP inputs acquired in the full manual.
+15. Hello maintenance/interruption/native recovery while World keeps reading/writing; actual finite overlap8/32.
+16. Mixed Hello2.0/World1.1 real calls operate before World migrates.
+17. World maintenance/interruption/native recovery while Hello keeps reading/writing; actual finite overlap16/24.
+18. Preservation/handover section divider.
+19.369 history/369 details/368 requests; original four rows/configuration unchanged; duplicate refusal and native repeat0 changesets.
+20. Actual running829003 Installed components2.0.0; gallery also shows retained defaults/blank prefixes/original IDs1–4.
+21. Questions/closing with distinct targets and immutable page/Foundation/Hello/World release identities for E.30.
 
-All19 slides were rendered again. Changed slides1/6/8/18 and closing19 were inspected at1280×720; the full ordered overview was inspected, with unchanged slides covered by the preceding full-size review. Package/layout/font/import validation passes in [receipt](tests/deck-validation-review-v4.json); Courier is used for editable code/identity listings, native bullets for parallel items, shared layout slots for recurring roles and one native page number per body slide. E.28 supplied only the plain technical deck style. Actual PowerPoint application rendering and shared-master UI editing are not claimed. Actual native VS Code and APEX recovery images on6/18 have legible captions and execution references in speaker notes. The native/Oracle qualification facts are unchanged. The first v4 finalizer import check failed on a missing runtime-module environment variable; supplying the installed runtime path repaired it and all package/layout/font/import checks pass. The deck remains an execution review draft pending authenticated app acceptance.
+## Presentation and evidence verification
+
+The final deck uses actual application captures, editable text/native bullets and Courier code. [Final package/layout/font/import receipt](tests/deck-validation-handover-v6.json) qualifies the saved artifact. Every final slide is rendered; changed/new slides and closing are inspected at1280×720 and all unchanged slides are checked against the earlier full-size review, with the full ordered overview inspected for flow/page numbering. Speaker notes retain execution/capture sources. PowerPoint application rendering is not claimed. Current gallery/manual/publication checks and the YOLO demonstration decision are recorded in the handover/audit before closure.
 
 ## Complete end-to-end operating sequence
 
 # Transfer and run the Hello/World partner update
 
-**Execution draft: authenticated application acceptance remains pending.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
+**Verified execution: native delivery, separate migration windows and exact browser greeting.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
 
-Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery now contains actual login and password-change recovery captures; authenticated Home and greeting captures remain missing. No mock application image or earlier sprint screenshot qualifies an E.29 action. The receiving graphical replay is now [executed and independently verified](tests/vscode-graphical-replay.md). Native Chrome now works, but both existing authorized app logins require a user-operated password change.
+Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The gallery contains39 actual captures, including the original/updated Home, one submit/success, exact refreshed greeting and migrated versions/configuration/original history. The [authenticated execution record](tests/browser-acceptance.md) and independent SQL logs qualify the application behavior. The user completed the earlier password change and updated the existing local record; no agent credential change or authentication bypass occurred. The receiving graphical replay is [executed and independently verified](tests/vscode-graphical-replay.md).
 
-The already-qualified829003 migration must remain preserved. Chapters1–8 document its complete original procedure; do not rerun their write-bearing commands on that completed target. The separate real baseline829004 is prepared for the missing browser case.
+The already-qualified829003 migration must remain preserved. Chapters1–8 document its complete original procedure; do not rerun their write-bearing commands on that completed target. The separate real baseline829004 retains the completed controlled browser case.
 
 ::: {.cli}
 
@@ -266,11 +269,11 @@ select count(*) existing_matching_greetings from greeting_history where greeting
 python3 sprint-work/E.29/native.py "$E29_WORK/1x" progress/E.29/tests/prepare-browser-choices.sql "$E29_WORK/browser-choices.log" --role target
 ```
 
-### Shared browser checkpoint — still unverified in this session
+### Shared browser checkpoint — verified controlled replay
 
-Open the target [Home page](http://127.0.0.1:8080/ords/f?p=829003:1), authenticate with the operator-provided existing workspace user, and capture the browser viewport alone. Before deployment the control is **Create greeting**. After deployment verify **Hello/World - partner update** and **Save partner greeting**. Select the synthetic choices **Hello E29** and **World review**, submit once, and inspect the success message. Open **Greeting history**, refresh it and verify exact text **Hello E29 World review**. Record the new greeting ID and compare the matching-row count before/after, expecting one new persisted row for that successful submission. Do not submit a second time merely to refresh history.
+The full before/deploy/after/one-submit/refresh sequence is executed on separate app829004 in chapter9 as detailed below. Its original Home shows **Create greeting**. After receiving v1.2.0, the browser title is **Hello/World - partner update** and the actual control is **Save partner greeting**. Selecting **Hello E29** and **World review**, submitting once and reloading Greeting history produces exact **Hello E29 World review**, actual greeting ID21, exactly once beside original ID1. The breadcrumb H1 remains unchanged. [Actual browser/native record](tests/browser-acceptance.md) and [independent readback](tests/visual-browser-readback.log) preserve the result.
 
-The native [before inventory](tests/qualified-before.log) and [after inventory](tests/qualified-after.log) establish installed metadata and retained history, not browser rendering or submission. HTTP reaches the real login page, but authenticated browser behavior remains unverified. Any later controlled before/after replay must be labeled with its actual execution time and state, rather than presented as a screenshot of the first deployment.
+Qualified829003 remains the migration evidence target; it is not reset or given another browser greeting for this replay. Native before/after inventories support metadata/data checks but do not replace the actual browser observation. Both targets are already exercised: do not replay completed write-bearing steps merely to refresh evidence. Chapter9 provides the complete controlled sequence, actual captures and read-only recheck.
 
 ## 5. Preserve the baseline and upgrade the real Foundation
 
@@ -907,13 +910,13 @@ python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/qualified-
 
 Require E29_EXACTLY_ONCE_PRESERVED_HISTORY_CONFIGURATION_PASS. Stop and diagnose any missing marker or mismatch before claiming the migration succeeded.
 
-The [test record](sprint_E.29_tests.md), [requirement checklist](sprint_E.29_requirements_evidence.md), [handover](sprint_E.29_handover.md) and [archive](chat/index.html) retain actual observations and gaps. Native installed metadata and successful SQL consumers do not establish the missing browser submission or graphical instruction execution. [Gallery](screenshots/index.html) preserves those gaps explicitly until real captures exist.
+The [test record](sprint_E.29_tests.md), [requirement checklist](sprint_E.29_requirements_evidence.md), [handover](sprint_E.29_handover.md) and [archive](chat/index.html) retain actual observations and gaps. Native/SQL evidence is supported by the later actual [authenticated browser execution](tests/browser-acceptance.md) and [graphical source replay](tests/vscode-graphical-replay.md). The gallery retains actual interactions, dated failures and recovery without substituting screenshots for functional checks.
 
 Continue to the [E.30 preparation lesson](https://rstyczynski.github.io/APEX_CICD/training/e30/) with the receiving main/tag/artifact and both independent component releases recorded in the handover. E.30 owns its branch/promotion workflow; this lesson does not activate that sprint or qualify production readiness.
 
 ## 9. Resume the prepared before and after browser case
 
-This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the missing original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. This is native/SQL preparation; native Chrome now supplies actual login and password-change recovery captures, while authenticated Home remains unobserved. The current [access audit](sprint_E.29_remaining_requirements.md) owns the remaining blocker.
+This current continuation preserves the already qualified migration app829003. It uses a separate real baseline **829004 / E29_VISUAL / E29-VISUAL** for the controlled original-page capture. The [native baseline receipt](tests/visual-baseline-artifact.json), [deployment](tests/visual-baseline-deploy.log) and [final observation](tests/visual-baseline-final-observe.log) prove that partner v1.1.3 is actually installed: original **Create greeting**, title **APEX Delivery Laboratory**, all three contracts1.1.0 and one Hello World row. The controlled replay is now executed: original Home/history were captured before native v1.2.0 deployment; one browser submission produced greeting21 and exact refreshed text. Do not deploy or resubmit solely to repeat these completed observations. The [acceptance record](tests/browser-acceptance.md) and [final audit](sprint_E.29_remaining_requirements.md) own observed scope.
 
 The prepared operator input outside checkout now includes **visual_target**, bound to E29_VISUAL. Keep E29_TRANSIENT_INPUT operator-provided and private. The nonsecret `progress/E.29/tests/visual-mapping.properties` maps source829001 to target829004 in E1_DEV_C. Use that role/mapping together; the qualified target's existing `target` role is a different connection. Do not create another account, reset a schema or rerun the qualifying migration merely to continue the UI case. The new baseline and receiving cache checkouts are disposable; their immutable source/tag/archive receipts are authoritative.
 
@@ -988,17 +991,17 @@ Expect a complete inventory/byte-match PASS for main tag d3fd318357f26f078c11818
 
 ### Inspect the receiving tag in the isolated training window
 
-Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** through the status-bar Checkout Branch/Tag picker. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. The receiving graphical selection/tag route is verified in the native execution record; the authenticated application steps below remain pending.
+Use Git: Clone for the same receiving URL into a new exercise folder and select **v1.2.0** through the status-bar Checkout Branch/Tag picker. Download its native ZIP, SOURCE_SHA and SHA256SUMS into that clone's artifact folder. Inspect the actual source/diff and recorded byte receipt. SQLcl operations below remain an explicit native CLI boundary in the integrated terminal; use the complete named-shell acquisition block when its variables are needed. The receiving graphical selection/tag route is verified in the native execution record; the authenticated application steps below were subsequently executed on829004 and are recorded with actual captures and exact readback.
 
 :::
 
 ### Shared checkpoint: capture the real original page first
 
-Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. Native Chrome reaches the real login, but existing LAB_USER and DEV_C both reach a mandatory password-change gate. Keep the baseline unchanged until the user completes that security step and the actual before-state capture exists.
+Open [prepared Home829004](http://127.0.0.1:8080/ords/f?p=829004:1) in an isolated browser and authenticate with the operator-provided existing workspace user when needed. Capture its actual application viewport with **Create greeting** and the original Greeting history before any receiving deployment. Preserve legible readable controls/results and exclude unrelated content, credentials and tokens. Label the actual capture time as this controlled replay. The initial qualifying deployment has no retroactive screenshot. The earlier mandatory password-change gate was resolved directly by the user. Ordinary sign-in then succeeded. Actual before-state captures now exist; the retained target is already updated and contains the one submitted browser greeting.
 
 ### Actual login and recovery checkpoint
 
-The [actual authentication record](tests/native-browser-authentication.md) records the sixteenth-continuation native Chrome sign-in attempts. The existing LAB_USER and authorized Builder DEV_C both reach the required password-change gate. These captures record the actual starting and recovery states; they do not show authenticated Home or a greeting submission. A password change requires the user's direct operation. Keep new credentials out of chat and captures, and resume the original-page capture only after that step succeeds. No account flag, authentication scheme or credential is changed by the agent.
+The [actual authentication record](tests/native-browser-authentication.md) records the sixteenth-continuation native Chrome sign-in attempts. The existing LAB_USER and authorized Builder DEV_C initially reached the required password-change gate. These dated captures record that starting/recovery state; later authenticated captures below record Home and the actual greeting. A password change requires the user's direct operation. Keep new credentials out of chat and captures, and resume the original-page capture only after that step succeeds. No account flag, authentication scheme or credential is changed by the agent.
 
 ![Actual app829004 login before credential entry. Evidence: native-browser-authentication.md; R29-2/R29-5 starting state only.](screenshots/00-login-start.png)
 
@@ -1006,7 +1009,7 @@ The [actual authentication record](tests/native-browser-authentication.md) recor
 
 ### Explain the conditional native page update
 
-**Pending UI:** the following deployment and assertions have not run on829004 because its before-state capture is still missing. After that capture, SQLcl PROJECT alone deploys the independently released receiving ZIP. The complete small SQL below uses native positional arguments for the declared mapping and ZIP; its installer remaps the actual APEX application. The single-invocation helper verifies selected metadata/release/build and supplies the private **visual_target** connection. Stop on any refusal and inspect the actual target rather than continuing on process exit alone.
+**Executed controlled replay:** after the actual before-state capture, SQLcl PROJECT alone deploys the independently released receiving ZIP. The complete small SQL below uses native positional arguments for the declared mapping and ZIP; its installer remaps the actual APEX application. The single-invocation helper verifies selected metadata/release/build and supplies the private **visual_target** connection. Stop on any refusal and inspect the actual target rather than continuing on process exit alone.
 
 ```sql
 set define on
@@ -1015,7 +1018,7 @@ define DEFAULTS_FILE = '&1'
 project deploy -file &2
 ```
 
-The post-deployment assertion reads the real app owner, page title and button label, refusing a wrong mapping or missing update. It has not been executed on the retained before-state.
+The post-deployment assertion reads the real app owner, page title and button label, refusing a wrong mapping or missing update. It passed after the controlled native deployment; the original before-state is retained in snapshots and screenshots.
 
 ```sql
 -- Prepared assertion: run only after the actual before-state capture and page deployment.
@@ -1046,7 +1049,7 @@ python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/native-
 python3 sprint-work/E.29/native.py "$E29_UI_WORK/1x" progress/E.29/tests/visual-page-after.sql "$E29_UI_WORK/visual-page-after.log" --role visual_target
 ```
 
-Expect the native deployment success and E29_VISUAL_AFTER_PAGE_NATIVE_METADATA_PASS, then confirm the visible controls in the actual browser. These are conditional expected results, not current829004 pass claims.
+Expect the native deployment success and E29_VISUAL_AFTER_PAGE_NATIVE_METADATA_PASS, then confirm the visible controls in the actual browser. These actual results passed in the controlled replay; retain them rather than redeploying for a timestamp.
 
 :::
 
@@ -1062,7 +1065,7 @@ After the same real before-state capture, inspect the displayed complete native/
 
 Refresh Home829004. Verify **Hello/World - partner update** and **Save partner greeting**, select **Hello E29 / World review** (IDs2/2), and submit exactly once. Capture the action's visible outcome. Open Greeting history and refresh it without resubmitting. Verify exact **Hello E29 World review**, the new greeting ID and one new matching row. Capture the readable result. A failed/missing/doubled action must be recorded truthfully and investigated, not deleted or presented as a passing case.
 
-The following complete read-only SQL independently checks exactly one matching greeting, two total history rows and full preservation of the original row/configuration copies. It is prepared but unrun pending that actual browser submission/refresh. SQL supports the browser observation; it cannot substitute for it.
+The following complete read-only SQL independently checks exactly one matching greeting, two total history rows and full preservation of the original row/configuration copies. It passed after the actual single browser submission/refresh. SQL supports the browser observation; it cannot substitute for it.
 
 ```sql
 -- Prepared assertion: run only after one actual browser submission and history refresh.
@@ -1107,3 +1110,41 @@ Inspect the full SQL above and its precise count/equality conditions, then run t
 :::
 
 Finally inspect migrated829003's actual installed versions and retained original history without rerunning its completed write-bearing SQL. Register the real captures and evidence in the gallery, test visible navigation and both manual modes, update/inspect the presentation and deliver the live demonstration. The new visual baseline does not replay or replace the already qualified component windows. [Handover](sprint_E.29_handover.md) and [checklist](sprint_E.29_requirements_evidence.md) own acceptance and closure.
+
+### Actual controlled-replay results
+
+[Original Home](screenshots/original-home.png) and [original history](screenshots/original-history.png) precede native receiving deployment. The browser page title becomes Hello/World - partner update and the actual control becomes Save partner greeting; the breadcrumb H1 remains APEX Delivery Laboratory.
+
+![Actual updated control and distinct inputs before the single submit.](screenshots/greeting-inputs.png)
+
+![Actual single-submit success message.](screenshots/greeting-submitted.png)
+
+![Actual refreshed browser history: new ID21 exact text once and retained original ID1.](screenshots/greeting-history-refreshed.png)
+
+[Independent readback](tests/visual-browser-readback.log) confirms two total rows, exactly one Hello E29 World review and full original row/configuration preservation. The generated ID21 is observed, not an expectation that it must be2. [Migrated contracts](screenshots/qualified-components.png), [Hello settings](screenshots/qualified-hello-config.png), [World settings](screenshots/qualified-world-config.png) and [original IDs1–4](screenshots/qualified-original-history.png) are actual authenticated829003 views.
+
+### Explain the final read-only configuration equality check
+
+This read-only script displays installed versions, maintenance flags and both configurations, then compares each complete configuration in both directions against its preserved original. It creates no greeting, changes no contract and stops on a mismatch. Existing native/Oracle qualification logs retain the actual window/coexistence/interruption/no-op behavior; no successful request IDs are repeated.
+
+```sql
+set serveroutput on
+select component,version from lab_components order by component;
+select component,version,maintenance from e29_consumers order by component;
+select * from hello_config;
+select * from world_config;
+declare n number;begin
+ select count(*) into n from ((select * from e29_preserved_hello_config minus select * from hello_config) union all (select * from hello_config minus select * from e29_preserved_hello_config));
+ if n<>0 then raise_application_error(-20401,'Hello configuration changed');end if;
+ select count(*) into n from ((select * from e29_preserved_world_config minus select * from world_config) union all (select * from world_config minus select * from e29_preserved_world_config));
+ if n<>0 then raise_application_error(-20402,'World configuration changed');end if;
+ dbms_output.put_line('E29_FINAL_CONFIG_EQUALITY_READONLY_PASS');
+end;
+/
+```
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_WORK/2x" progress/E.29/tests/final-qualified-config-readonly.sql "$E29_WORK/final-qualified-config-readonly.log" --role target
+```
+
+Require E29_FINAL_CONFIG_EQUALITY_READONLY_PASS. The [actual result](tests/final-qualified-config-readonly.log) passes. An initial read-only display query used consumer instead of the real component column; the diagnostic guard refused it, its source/log remain retained, and the corrected script passes. No data-bearing operation was involved in that correction.
