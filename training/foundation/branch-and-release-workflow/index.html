@@ -391,13 +391,19 @@ class="level2">
 of named refs. Fetching with <code>--no-tags</code> keeps the partner's
 tags out of the clone's tag namespace and leaves the working files
 alone.</p>
-<p><code>dd631b0</code> is the abbreviated commit ID of the primary
-repository's <code>feature-trim-name</code> merge (PR #1). It was the
-tip of <code>develop</code> when <code>receive-name-limit</code> was
-created. To trace the ID in Git history, inspect the first parent of the
-primary receiving PR #3 merge commit <code>10d91659</code>. Running
-<code>git show -s --oneline 10d91659^1</code> in the primary clone
-displays <code>dd631b0</code> and the PR #1 merge subject.</p>
+<p>Run these two commands in Terminal A from the primary E.30 clone.
+<code>gh pr view</code> looks up the merge commit of the primary
+receiving <a
+href="https://github.com/rstyczynski/APEX_CICD_E.30/pull/3">PR #3</a>.
+<code>^1</code> selects its first parent, the tip of
+<code>develop</code> immediately before the merge.</p>
+<div class="sourceCode" id="find-receiving-base"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="find-receiving-base-1"><a href="#find-receiving-base-1" aria-hidden="true" tabindex="-1"></a><span class="va">merge_commit</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr view 3 <span class="at">-R</span> rstyczynski/APEX_CICD_E.30 <span class="at">--json</span> mergeCommit <span class="at">--jq</span> <span class="st">&#39;.mergeCommit.oid&#39;</span><span class="va">)</span></span>
+<span id="find-receiving-base-2"><a href="#find-receiving-base-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show <span class="at">-s</span> <span class="at">--oneline</span> <span class="st">&quot;</span><span class="va">${merge_commit}</span><span class="st">^1&quot;</span></span></code></pre></div>
+<p>The output is
+<code>dd631b0 Merge pull request #1 from rstyczynski/feature-trim-name</code>.
+That PR #1 merge was the tip of <code>develop</code> when
+<code>receive-name-limit</code> was created.</p>
 <p>The log pins that historical base so it can still show the three
 receiving SQL commits after PR #3 has merged. Using today's
 <code>origin/develop</code> as the base would exclude those commits

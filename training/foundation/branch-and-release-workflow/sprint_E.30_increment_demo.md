@@ -132,7 +132,14 @@ The maintainer then checks the integrated `develop` revision, rather than relyin
 
 Adding the partner remote gives this inspection clone a second source of named refs. Fetching with `--no-tags` keeps the partner's tags out of the clone's tag namespace and leaves the working files alone.
 
-`dd631b0` is the abbreviated commit ID of the primary repository's `feature-trim-name` merge (PR #1). It was the tip of `develop` when `receive-name-limit` was created. To trace the ID in Git history, inspect the first parent of the primary receiving PR #3 merge commit `10d91659`. Running `git show -s --oneline 10d91659^1` in the primary clone displays `dd631b0` and the PR #1 merge subject.
+Run these two commands in Terminal A from the primary E.30 clone. `gh pr view` looks up the merge commit of the primary receiving [PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3). `^1` selects its first parent, the tip of `develop` immediately before the merge.
+
+```{#find-receiving-base .bash}
+merge_commit=$(gh pr view 3 -R rstyczynski/APEX_CICD_E.30 --json mergeCommit --jq '.mergeCommit.oid')
+git show -s --oneline "${merge_commit}^1"
+```
+
+The output is `dd631b0 Merge pull request #1 from rstyczynski/feature-trim-name`. That PR #1 merge was the tip of `develop` when `receive-name-limit` was created.
 
 The log pins that historical base so it can still show the three receiving SQL commits after PR #3 has merged. Using today's `origin/develop` as the base would exclude those commits because they are already in its history. For a live comparison before a branch is merged, comparing against the current target branch is usually enough. Pin the old base when you want to inspect what was added from that specific point in history.
 
