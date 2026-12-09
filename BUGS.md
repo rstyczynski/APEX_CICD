@@ -1027,3 +1027,25 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The CLI path creates and merges a learner PR, while the VS Code path ends its practice at the cherry-pick and switches to an already merged example.
 - **Fix.** Share the practice PR commands in both modes and run them in integrated Bash for VS Code. The common head push works from either exercise branch. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Ran the updated PR commands in VS Code integrated Bash. The [practice PR](https://github.com/rstyczynski/APEX_CICD_E.29/pull/7) contained the two expected APEX file changes and merged into its practice base. Compared the shared main ref before and after the replay.
+
+## BUG-169 — E.29 VS Code selects an unrelated baseline tag
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, VS Code baseline deployment
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, clean-checkout replay of published E.29 2.1.0 in VS Code
+- **Symptom and cause.** The baseline clone instructions tell the learner to choose v1.1.3, which resolves to commit `62fa8ff`. The 1.1.4 ZIP is verified against `training-bug69-legacy` at commit `cbca145`. The older tag is a historical release and adds an unnecessary checkout before selecting the verified tag.
+- **Fix.** Removed the older tag instruction and screenshot. The learner now selects the verified tag once. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Reran from an empty target on the validation VM. The verified 1.1.4 ZIP deployed from the single selected release tag, and a fresh LAB_USER sign-in displayed Create greeting on app 829003. [Replay receipt](progress/E.29/tests/vscode-published-2.1.0-replay.md)
+
+## BUG-170 — E.29 VS Code amend step omits the save prompt
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, VS Code cherry-pick attribution
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, clean VS Code profile graphical replay
+- **Symptom and cause.** After editing the commit message and choosing **Commit**, VS Code asks whether to save the changes to COMMIT_EDITMSG. The save instruction was separated from the commit action by the example screenshots. Choosing **Don't Save** loses the attribution.
+- **Fix.** Moved the **Save** instruction directly after the **Commit** action and kept the screenshot of the prompt. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Chose **Save** in the actual dialog, then verified the original partner commit ID in the amended commit and matched the two received files against the reference tag. [Replay receipt](progress/E.29/tests/vscode-published-2.1.0-replay.md)

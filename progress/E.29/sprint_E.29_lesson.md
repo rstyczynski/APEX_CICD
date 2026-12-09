@@ -132,7 +132,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v2.1.0 \
+  --branch training/e29/walkthrough-v2.1.1 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -549,13 +549,11 @@ The Graph already created the receiving commit. Select **Git: Commit Staged (Ame
 
 ![Amend the new local pick.](screenshots/steps/amend-command.png){style="--preview-width: 55.74%"}
 
-Keep the existing semantic subject or edit its description. Add a blank line and append `(cherry picked from commit ID)`. Replace `ID` with the full source commit ID you copied from the row tagged `training/e29/page`. Choose **Commit** at the bottom of the editor.
+Keep the existing semantic subject or edit its description. Add a blank line and append `(cherry picked from commit ID)`. Replace `ID` with the full source commit ID you copied from the row tagged `training/e29/page`. Choose **Commit** at the bottom of the editor. If VS Code asks whether to save changes to `COMMIT_EDITMSG`, choose **Save** to keep the source line and finish the amendment.
 
 ![Commit message with the full source trailer.](screenshots/13-vscode-source-trailer.png){style="--preview-width: 41.67%"}
 
 ![Commit the edited message.](screenshots/steps/amend-button.png){style="--preview-width: 25.79%"}
-
-Choose **Save** if VS Code asks to save COMMIT_EDITMSG.
 
 ![Save the amended message.](screenshots/steps/save-message.png){style="--preview-width: 41.67%"}
 
@@ -751,14 +749,6 @@ Select the same exercise parent so both release checkouts sit beside progress.
 Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
 
 ![Explorer shows the partner release checkout.](screenshots/steps/partner-open.png){style="--preview-width: 27.78%"}
-
-:::
-
-::: {.vscode}
-
-Click the branch name in its status bar and choose **v1.1.3** to locate the original partner baseline.
-
-![Original partner baseline release v1.1.3.](screenshots/steps/baseline-tag.png){style="--preview-width: 55.74%"}
 
 :::
 
@@ -1031,6 +1021,11 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 2.1.1 · Updated 2026-12-09 23:05 UTC+01:00
+
+1. Removed the unrelated v1.1.3 checkout in VS Code. Select the verified `training-bug69-legacy` tag for the 1.1.4 baseline package. [BUG-169](../../BUGS.md#bug-169--e29-vs-code-selects-an-unrelated-baseline-tag)
+2. Put the **Save** action directly after **Commit** so the cherry-pick attribution is retained. [BUG-170](../../BUGS.md#bug-170--e29-vs-code-amend-step-omits-the-save-prompt)
 
 ### 2.1.0 · Updated 2026-12-09 22:41 UTC+01:00
 
