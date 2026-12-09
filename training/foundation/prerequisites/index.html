@@ -17,27 +17,27 @@
 </head>
 <body>
   <main>
-    <nav aria-label="Training"><a href="../">Back to training index</a></nav>
+    <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
     <h1>Foundation training prerequisites</h1>
-    <p>Set up your terminal and check access to both Foundation repositories before starting Selective SQL transfers in CLI mode.</p>
+    <p>Start here on a new desktop. Install Podman and the tools for your mode, verify GitHub access, then provision the local lab if your route uses Oracle or APEX.</p>
 
     <h2 id="database-requirements">Which tutorials need a database?</h2>
     <ul>
-      <li><strong>E.27 / E.27.1 and E.28.</strong> You can complete the Git transfer and pull request exercises without a local database. GitHub Actions starts its own temporary Oracle service. For optional local SQL validation, work with the lab operator. You need Python 3, the APEX_CICD checkout with the fixture verifier and test manifest, and an existing <code>apex-cicd</code> Podman connection with the <code>apex-db</code> container, Oracle <code>FREEPDB1</code> and SQL*Plus. See the <a href="../selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">E.27 Oracle validation instructions</a>.</li>
-      <li><strong>E.29 and E.30.</strong> You can complete the Git and release ZIP inspection steps without a database. Live deployment and migration use an already prepared Podman lab with Oracle, APEX and ORDS. The lab operator provides the running <code>apex-db</code> container on the <code>apex-cicd</code> connection, the <code>FREEPDB1</code> database service and the <code>E1_DEV_C</code> APEX workspace. Browser exercises also require an APEX workspace login.</li>
+      <li><strong>E.27 / E.27.1 and E.28.</strong> The Git and pull request exercises require Podman installed. Start the Oracle lab only for optional local SQL validation. GitHub Actions provisions its own service. See the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">E.27 Oracle validation instructions</a>.</li>
+      <li><strong>E.29 and E.30.</strong> Use the local lab for native SQLcl operations, deployment, migration and browser work. Git and release ZIP inspection can run with the lab stopped. Each native exercise creates its own disposable schema and private role input after checking this shared lab.</li>
     </ul>
-    <p>If you need to build the lab from scratch, follow the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/deploy.md#fresh-walkthrough-infrastructure-sequence">Podman lab installation guide</a> to install Oracle, APEX and ORDS. Then <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.1/cicd-walkthrough.md#initialize-project-delivery-control">initialize project delivery control</a> and <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.1/cicd-walkthrough.md#provision-each-assigned-area">provision developer area C</a> for the <code>E1_DEV_C</code> workspace and login used in E.29 and E.30.</p>
-    <p>Follow the <a href="../apex-page-transfer-and-migration/?mode=cli#prepare-a-fresh-oracle-and-apex-training-target">Oracle and APEX training target setup</a> for E.29 and E.30. It shows how to create a disposable schema and generate its credentials for SQLcl. For E.30, select the <code>e30-patch</code> or <code>e30-migration</code> profile for the route you plan to run, with a separate private credential file for each target.</p>
 
     <h2>1. Install the tools</h2>
     <ul>
-      <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>.</li>
+      <li><strong>Podman.</strong> Required for every Foundation tutorial in both modes. Follow the <a href="https://podman.io/docs/installation">Podman installation instructions</a> for your OS.</li>
+      <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>. If macOS prompts for developer tools, install <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">Apple’s standalone Command Line Tools</a> with <code>xcode-select --install</code>.</li>
       <li><strong>GitHub CLI.</strong> Install <a href="https://cli.github.com/">GitHub CLI</a> and make sure <code>gh</code> is on PATH in that terminal.</li>
-      <li><strong>Python 3.</strong> Install Python 3 for the local Oracle checks and the E.29/E.30 release ZIP verification and deployment helpers. Make sure <code>python3</code> is on PATH in that terminal.</li>
+      <li><strong>Python 3.</strong> Install Python 3.10 or later for the local Oracle checks and the E.29/E.30 release ZIP verification and deployment helpers. Make sure <code>python3</code> is on PATH in that terminal.</li>
       <li><strong>Editor (optional).</strong> To open files from the terminal with VS Code, <a href="https://code.visualstudio.com/docs/configure/command-line">add <code>code</code> to PATH</a> and check <code>code --version</code>. You can use any editor or file manager.</li>
     </ul>
     <p>Open the Bash terminal you will use for the exercises and run the version checks below. Run the Python 3 check if you plan to use the Python helpers. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
-    <pre><code>git --version
+    <pre><code>podman --version
+git --version
 gh --version
 python3 --version</code></pre>
 
@@ -63,7 +63,80 @@ printf '\n'</code></pre>
 git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x.git refs/heads/main
 git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x.git refs/heads/main</code></pre>
     <p>If the login is wrong, check the selected GitHub CLI account and whether a token is overriding it. If Git reports “repository not found” or an authentication error, confirm you accepted both invitations and that your HTTPS credential helper is using the invited account. Ask the repository owner to verify access if either remote still fails.</p>
-    <p><a href="../selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
+    <h2 id="apex-lab-setup">4. Provision the local Oracle and APEX lab</h2>
+    <p>The qualified native setup uses Apple Silicon macOS, Podman, Oracle Free 23.26.3, the <code>FREEPDB1</code> service, APEX 24.2, ORDS 25.3, Java 21 and SQLcl <strong>25.4.1.0, build 25.4.1.022.0618</strong>. The same setup serves CLI and VS Code. For another host, use a qualified Apple Silicon lab environment for this native route. For the Podman VM, allow 4 CPUs, 6 GiB RAM and 30 GiB disk, plus room for the tool downloads and extracted caches. Leave local ports 1521 and 8080 free. Allow downloads from GitHub, Oracle and the image registries.</p>
+    <p>The bootstrap checks download SHA-256 values and uses image digests from <code>scripts/apex-images.env</code>. If Oracle Container Registry requires access, accept the image terms with your authorized account and sign in using <code>podman --connection apex-cicd login container-registry.oracle.com</code>. Use the registry prompt or your approved credential store. After signing in, rerun <code>bash docs/training/scripts/setup-apex-lab.sh --install</code> from the same setup checkout.</p>
+    <p>Choose an unused setup checkout and a dedicated private state directory. From a private interactive Bash terminal, run the following block. The setup creates or starts the <code>apex-cicd</code> Podman machine, then uses the repository's native installers to create the Oracle and ORDS containers and install APEX. Save a new training password in your password manager and enter it at the two hidden <code>LAB_USER</code> prompts. Choose 16–64 characters using letters, digits or <code>_#!-</code>.</p>
+    <pre><code>set -e
+APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
+test ! -e "$APEX_TRAINING_CHECKOUT"
+git clone --depth 1 --filter=blob:none --sparse --branch main \
+  https://github.com/rstyczynski/APEX_CICD.git "$APEX_TRAINING_CHECKOUT"
+cd "$APEX_TRAINING_CHECKOUT"
+git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/'
+export APEX_TRAINING_STATE_DIR="$HOME/.config/apex-cicd-training"
+bash docs/training/scripts/setup-apex-lab.sh --install
+export E29_PREPARED_TOOLS="$APEX_TRAINING_CHECKOUT/.local-apex/tools"
+bash docs/training/scripts/setup-apex-lab.sh --check</code></pre>
+    <p>The setup generates separate Oracle, APEX instance administration and ORDS passwords in <code>$APEX_TRAINING_STATE_DIR/platform.env</code>, readable only by your user. Keep that file outside Git and share it with nobody. The ordinary <code>LAB_USER</code> browser password stays in your password manager. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for its pinned tool cache.</p>
+    <details>
+      <summary>Review the complete workspace provisioning SQL</summary>
+      <p>The helper supplies the browser password to SQL*Plus over standard input. The displayed placeholder stands for the value you enter at the hidden prompt.</p>
+      <pre><code>whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+set echo off verify off define off
+alter session set container=FREEPDB1;
+set serveroutput on
+
+declare
+  matches number;
+begin
+  select count(*) into matches from apex_workspaces where workspace = &#x27;E1_DEV_C&#x27;;
+  if matches &lt;&gt; 0 then raise_application_error(-20430, &#x27;E1_DEV_C already exists&#x27;); end if;
+  select count(*) into matches from dba_users where username = &#x27;APEX_TRAINING_OWNER&#x27;;
+  if matches &lt;&gt; 0 then raise_application_error(-20431, &#x27;Training workspace owner already exists&#x27;); end if;
+end;
+/
+
+create user APEX_TRAINING_OWNER no authentication;
+begin
+  apex_instance_admin.add_workspace(p_workspace =&gt; &#x27;E1_DEV_C&#x27;,
+                                    p_primary_schema =&gt; &#x27;APEX_TRAINING_OWNER&#x27;);
+  apex_util.set_security_group_id(apex_util.find_security_group_id(&#x27;E1_DEV_C&#x27;));
+  apex_util.create_user(p_user_name =&gt; &#x27;LAB_USER&#x27;,
+                        p_web_password =&gt; &#x27;__LAB_PASSWORD__&#x27;,
+                        p_developer_privs =&gt; null,
+                        p_default_schema =&gt; &#x27;APEX_TRAINING_OWNER&#x27;,
+                        p_change_password_on_first_use =&gt; &#x27;N&#x27;);
+  commit;
+  if apex_util.is_username_unique(&#x27;LAB_USER&#x27;) then
+    raise_application_error(-20432, &#x27;Training browser user is missing&#x27;);
+  end if;
+end;
+/
+prompt APEX_TRAINING_WORKSPACE_READY
+exit success</code></pre>
+    </details>
+    <h3 id="podman-helper-recovery">If Homebrew Podman reports a krunkit startup error</h3>
+    <p>On Podman 6.0 with the older Homebrew <code>krunkit</code>, the machine can exit before creating any containers. Install the standalone Command Line Tools if needed. From the same setup checkout, build the repository’s checksum-pinned helper and retry with its checkout-local Podman configuration.</p>
+    <pre><code>bash scripts/apex-helper-setup.sh
+CONTAINERS_CONF_OVERRIDE="$PWD/.local-apex/containers.conf" \
+  bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
+    <p>Use the same <code>CONTAINERS_CONF_OVERRIDE</code> when starting this lab again with this Podman and <code>krunkit</code> combination.</p>
+    <h2 id="apex-lab-check">5. Verify the lab before opening the tutorial</h2>
+    <p>Expect <code>APEX_TRAINING_WORKSPACE_READY</code> and <code>APEX_TRAINING_LAB_READY</code>, with the pinned SQLcl release and full build. The check verifies the Oracle service, ORDS, APEX static version and the unlocked ordinary <code>LAB_USER</code> account in <code>E1_DEV_C</code>. It changes no database objects. In a separate tutorial terminal, export the tool path again. Adjust it if you chose a different setup checkout.</p>
+    <pre><code>export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"</code></pre>
+    <p>At the deployed app sign-in, use <code>LAB_USER</code> from the <code>E1_DEV_C</code> workspace and enter the password from your password manager. The walkthrough verifies sign-in after it installs the exercise app.</p>
+    <p>If you stopped the lab, start the named machine with <code>podman machine start apex-cicd</code> when needed. From the setup checkout run <code>bash scripts/apex-start.sh</code>, then repeat the readiness check. If setup reports existing containers, volumes or credentials, preserve them. Check an existing lab with <code>--check</code>. For an interrupted installation, inspect only the named lab resources and the reported stage before deciding how to recover. Consult the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/deploy.md#fresh-walkthrough-infrastructure-sequence">native infrastructure notes</a> for diagnostics.</p>
+    <p><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
+    <h2 id="version-history">Version history</h2>
+    <h3>1.0.0 · Updated 2026-12-09 11:55 UTC+01:00</h3>
+    <ol>
+      <li>Made Podman a requirement for every Foundation tutorial.</li>
+      <li>Added shared setup and readiness checks for the local Oracle, APEX, ORDS and SQLcl lab.</li>
+      <li>Documented how learners create and retain separate platform, browser and exercise credentials.</li>
+      <li>Added recovery for the older Homebrew krunkit helper and the applicable Apple Command Line Tools requirement.</li>
+    </ol>
   </main>
 </body>
 </html>

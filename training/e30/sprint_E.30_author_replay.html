@@ -131,6 +131,12 @@ Archive</a></li>
 <li><a href="#record-the-frozen-minor" id="toc-record-the-frozen-minor">Record the frozen minor</a></li>
 </ul></li>
 <li><a href="#cleanup" id="toc-cleanup">Cleanup</a></li>
+<li><a href="#version-history" id="toc-version-history">Version
+history</a>
+<ul>
+<li><a href="#updated-2026-12-09-1155-utc0100" id="toc-updated-2026-12-09-1155-utc0100">1.0.0 · Updated 2026-12-09
+11:55 UTC+01:00</a></li>
+</ul></li>
 </ul></li>
 </ul>
 </nav>
@@ -142,8 +148,9 @@ APEX_CICD progress checkout in Bash. The <a href="sprint_E.30_user_manual.html">
 story and the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/sprint-work/E.30/prepare_author_replay.py">provisioner</a>
 creates the clone, account and Git-ignored credentials. Native SQLcl
 PROJECT owns export, staging, verification, release and packaging; Git
-owns commits. The prepared tools must be SQLcl 25.4.1.0/build
-25.4.1.022.0618 and Java 21.</p>
+owns commits. Complete the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">shared
+local APEX lab prerequisites</a> and export the tool cache path in this
+terminal.</p>
 <h2 id="prepare">Prepare</h2>
 <p>The provisioner verifies/downloads the baseline, deploys it, exports
 the new author&#39;s initial source and commits that source as the local
@@ -151,9 +158,10 @@ baseline. It creates local release/develop comparison branches. Read the
 provisioning SQL in the main manual before invoking it. It refuses
 existing accounts or targets.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_AUTHOR_CLONE</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e30-author-lesson.XXXXXX&quot;</span><span class="va">)</span><span class="st">/foundation1&quot;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.30/prepare_author_replay.py <span class="at">--directory</span> <span class="st">&quot;</span><span class="va">$E30_AUTHOR_CLONE</span><span class="st">&quot;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">E29_TRANSIENT_INPUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E30_AUTHOR_CLONE</span><span class="st">/.tutorial-local/role-input.json&quot;</span></span></code></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> docs/training/scripts/setup-apex-lab.sh <span class="at">--check</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">E30_AUTHOR_CLONE</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e30-author-lesson.XXXXXX&quot;</span><span class="va">)</span><span class="st">/foundation1&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.30/prepare_author_replay.py <span class="at">--directory</span> <span class="st">&quot;</span><span class="va">$E30_AUTHOR_CLONE</span><span class="st">&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">E29_TRANSIENT_INPUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E30_AUTHOR_CLONE</span><span class="st">/.tutorial-local/role-input.json&quot;</span></span></code></pre></div>
 <p>The private JSON is generated automatically inside the clone. Never
 add it to Git. The provisioner configures local exclusion and
 restrictive permissions.</p>
@@ -271,5 +279,12 @@ removes credentials and downloads.</p>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">E29_TRANSIENT_INPUT</span> <span class="va">E30_AUTHOR_CLONE</span></span></code></pre></div>
 <p>No remote push, PR or release publication is performed by this local
 replay.</p>
+<h2 id="version-history">Version history</h2>
+<h3 id="updated-2026-12-09-1155-utc0100">1.0.0 · Updated 2026-12-09
+11:55 UTC+01:00</h3>
+<ol type="1">
+<li>Linked the authoring replay to the shared local lab setup and added
+its readiness check before creating an author.</li>
+</ol>
 </body>
 </html>
