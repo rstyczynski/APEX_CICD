@@ -19,27 +19,45 @@
   <main>
     <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
     <h1>Foundation training prerequisites</h1>
-    <p>Start here on a new desktop. Install Podman and the tools for your mode, verify GitHub access, then provision the local lab if your route uses Oracle or APEX.</p>
+    <p>Start here on a new desktop. Install the tools for your mode and verify GitHub access. For database exercises, choose the <a href="#apex-lab-setup">local Podman lab</a> or the <a href="#existing-oracle-database">existing Oracle database route</a>.</p>
 
     <h2 id="database-requirements">Which tutorials need a database?</h2>
     <ul>
-      <li><strong>E.27 / E.27.1 and E.28.</strong> The Git and pull request exercises require Podman installed. Start the Oracle lab only for optional local SQL validation. GitHub Actions provisions its own service. See the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli#reference-receiving-sql-and-real-validation">E.27 Oracle validation instructions</a>.</li>
-      <li><strong>E.29 and E.30.</strong> Use the local lab for native SQLcl operations, deployment, migration and browser work. Git and release ZIP inspection can run with the lab stopped. Each native exercise creates its own disposable schema and private role input after checking this shared lab.</li>
+      <li><strong>E.27 / E.27.1 and E.28.</strong> Git and pull request exercises can run with the lab stopped. GitHub Actions provisions its own Oracle service. For optional local SQL validation, choose either database route.</li>
+      <li><strong>E.29 and E.30.</strong> Use either database route for native SQLcl operations, deployment, migration and browser work. Git and release ZIP inspection can run with the lab stopped. Each fresh native exercise uses its own disposable schema and private role input.</li>
     </ul>
 
     <h2>1. Install the tools</h2>
     <ul>
-      <li><strong>Podman.</strong> Required for every Foundation tutorial in both modes. Follow the <a href="https://podman.io/docs/installation">Podman installation instructions</a> for your OS.</li>
+      <li><strong>Podman.</strong> Required for the local lab route in both modes. Follow the <a href="https://podman.io/docs/installation">Podman installation instructions</a> for your OS.</li>
       <li><strong>Bash and Git.</strong> Use Bash on macOS or Linux, or Git Bash on Windows. Install a supported release of <a href="https://git-scm.com/install/">Git</a> that includes <code>git switch</code>. If macOS prompts for developer tools, install <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">Apple’s standalone Command Line Tools</a> with <code>xcode-select --install</code>.</li>
       <li><strong>GitHub CLI.</strong> Install <a href="https://cli.github.com/">GitHub CLI</a> and make sure <code>gh</code> is on PATH in that terminal.</li>
       <li><strong>Python 3.</strong> Install Python 3.10 or later for the local Oracle checks and the E.29/E.30 release ZIP verification and deployment helpers. Make sure <code>python3</code> is on PATH in that terminal.</li>
-      <li><strong>Editor (optional).</strong> To open files from the terminal with VS Code, <a href="https://code.visualstudio.com/docs/configure/command-line">add <code>code</code> to PATH</a> and check <code>code --version</code>. You can use any editor or file manager.</li>
+      <li><strong>System utilities.</strong> The lab uses the standard Bash utilities, plus <code>curl</code>, <code>openssl</code> and <code>shasum</code>. If your shell cannot find one, install it using your operating system’s tools and confirm it is on PATH.</li>
+      <li><strong>VS Code.</strong> Install <a href="https://code.visualstudio.com/">Visual Studio Code</a> for VS Code mode. To open files from the terminal with VS Code, <a href="https://code.visualstudio.com/docs/configure/command-line">add <code>code</code> to PATH</a> and check <code>code --version</code>. The CLI mode works with any editor or file manager.</li>
     </ul>
-    <p>Open the Bash terminal you will use for the exercises and run the version checks below. Run the Python 3 check if you plan to use the Python helpers. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
-    <pre><code>podman --version
-git --version
+    <p>Open the Bash terminal you will use for the exercises and run the version checks below. The lesson uses a writable temporary directory for the two disposable clones and sets the commit identity inside each clone.</p>
+    <pre><code>git --version
 gh --version
 python3 --version</code></pre>
+    <p>For the local lab, also confirm Podman is on PATH.</p>
+    <pre><code>podman --version</code></pre>
+
+    <h3 id="macos-tools">Install the tools on macOS</h3>
+    <ul>
+      <li><strong>Git.</strong> If Git is missing, install Apple’s Command Line Tools. macOS already supplies Bash. <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">Apple installation instructions</a></li>
+      <li><strong>GitHub CLI.</strong> Use the macOS installer or run the Homebrew command below if you already use Homebrew. <a href="https://cli.github.com/">GitHub CLI installation</a></li>
+      <li><strong>Python.</strong> Use the macOS installer for Python 3.10 or later. <a href="https://www.python.org/downloads/macos/">Python downloads</a></li>
+      <li><strong>Podman.</strong> Use the macOS installer. The local lab setup creates the exercise VM. <a href="https://podman.io/docs/installation#macos">Podman installation</a></li>
+      <li><strong>VS Code.</strong> Install the macOS app for VS Code mode and follow the instructions there if you want the terminal launcher. <a href="https://code.visualstudio.com/docs/setup/mac">VS Code installation</a></li>
+    </ul>
+    <pre><code>xcode-select --install</code></pre>
+    <pre><code>brew install gh</code></pre>
+
+    <h4>Install pinned Java and SQLcl on Apple Silicon</h4>
+    <p>The <a href="#apex-lab-setup">local lab installer</a> installs Temurin Java 21.0.12.1+1 and SQLcl 25.4.1.0 build 25.4.1.022.0618. If you already have the lab and only need the clients, run this from the setup checkout. It verifies the downloads and installs the pinned clients without provisioning a lab.</p>
+    <pre><code>bash docs/training/scripts/setup-apex-lab.sh --tools</code></pre>
+    <p>Then <a href="#apex-lab-check">add both clients to PATH and verify them</a> in the Bash session you’ll use for the exercise.</p>
 
     <h2>2. Get repository access and sign in</h2>
     <p>Open <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x">Foundation 1.x</a> and <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x">Foundation 2.x</a>. For private repositories, use your <a href="https://github.com/signup">GitHub account</a> to request read access from the trainer or owner and accept the invitations with that account. Read access is enough for the local transfer exercise. Public repositories allow anonymous Git clone and fetch. The CLI lesson also checks your GitHub CLI login.</p>
@@ -75,9 +93,7 @@ git clone --depth 1 --filter=blob:none --sparse --branch main \
 cd "$APEX_TRAINING_CHECKOUT"
 git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/'
 export APEX_TRAINING_STATE_DIR="$HOME/.config/apex-cicd-training"
-bash docs/training/scripts/setup-apex-lab.sh --install
-export E29_PREPARED_TOOLS="$APEX_TRAINING_CHECKOUT/.local-apex/tools"
-bash docs/training/scripts/setup-apex-lab.sh --check</code></pre>
+bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
     <p>The setup generates separate Oracle, APEX instance administration and ORDS passwords in <code>$APEX_TRAINING_STATE_DIR/platform.env</code>, readable only by your user. Keep that file outside Git and share it with nobody. The ordinary <code>LAB_USER</code> browser password stays in your password manager. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for its pinned tool cache.</p>
     <details>
       <summary>Review the complete workspace provisioning SQL</summary>
@@ -124,12 +140,130 @@ CONTAINERS_CONF_OVERRIDE="$PWD/.local-apex/containers.conf" \
   bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
     <p>Use the same <code>CONTAINERS_CONF_OVERRIDE</code> when starting this lab again with this Podman and <code>krunkit</code> combination.</p>
     <h2 id="apex-lab-check">5. Verify the lab before opening the tutorial</h2>
-    <p>Expect <code>APEX_TRAINING_WORKSPACE_READY</code> and <code>APEX_TRAINING_LAB_READY</code>, with the pinned SQLcl release and full build. The check verifies the Oracle service, ORDS, APEX static version and the unlocked ordinary <code>LAB_USER</code> account in <code>E1_DEV_C</code>. It changes no database objects. In a separate tutorial terminal, export the tool path again. Adjust it if you chose a different setup checkout.</p>
-    <pre><code>export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"</code></pre>
+    <p>Expect <code>APEX_TRAINING_WORKSPACE_READY</code> and <code>APEX_TRAINING_LAB_READY</code>, with the pinned SQLcl release and full build. The check verifies the Oracle service, ORDS, APEX static version and the unlocked ordinary <code>LAB_USER</code> account in <code>E1_DEV_C</code>. It changes no database objects. Add the pinned Java and SQLcl to PATH in each Bash session you use for a tutorial. Adjust the setup checkout path if you chose a different directory. SQLcl’s command is <code>sql</code>.</p>
+    <pre><code>export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"
+export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
+export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"
+java -version
+sql -noupdates -version</code></pre>
+    <p>From the setup checkout, confirm the local lab is ready.</p>
+    <pre><code>bash docs/training/scripts/setup-apex-lab.sh --check</code></pre>
     <p>At the deployed app sign-in, use <code>LAB_USER</code> from the <code>E1_DEV_C</code> workspace and enter the password from your password manager. The walkthrough verifies sign-in after it installs the exercise app.</p>
     <p>If you stopped the lab, start the named machine with <code>podman machine start apex-cicd</code> when needed. From the setup checkout run <code>bash scripts/apex-start.sh</code>, then repeat the readiness check. If setup reports existing containers, volumes or credentials, preserve them. Check an existing lab with <code>--check</code>. For an interrupted installation, inspect only the named lab resources and the reported stage before deciding how to recover. Consult the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/deploy.md#fresh-walkthrough-infrastructure-sequence">native infrastructure notes</a> for diagnostics.</p>
     <p><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
+    <h2 id="existing-oracle-database">Use an existing Oracle database</h2>
+    <p>This route is available in the source checkout for validation. It still needs a full learner replay on a separately hosted disposable PDB before it is qualified. Use the same database stack as the local lab for that replay. For SQL-only E.27 and E.28 fixtures, the exercise needs Oracle and the pinned client. For APEX work, the operator prepares the dedicated <code>E1_DEV_C</code> workspace, an unlocked ordinary <code>LAB_USER</code>, a <code>USERS</code> tablespace, and the ORDS endpoint for the same PDB. Reserve the tutorial schema names and app IDs. Use one learner at a time per PDB for these fixed IDs.</p>
+
+    <h3 id="existing-oracle-configure">Select your PDB and pin the client</h3>
+    <p>Choose a disposable PDB dedicated to training. Enter its database unique name and PDB name as reported by Oracle. Set local listener ports and the service name provided by the lab operator. For a database hosted elsewhere, the operator supplies private forwarding for both ports, bound to <code>127.0.0.1</code>. Save a new file under your private training directory. This file holds connection addresses and names only.</p>
+    <pre><code>umask 077
+TRAINING_PRIVATE=$(mktemp -d "${TMPDIR:-/tmp}/foundation-oracle.XXXXXX")
+export APEX_TRAINING_TARGET="$TRAINING_PRIVATE/target.json"
+cat &gt; "$APEX_TRAINING_TARGET" &lt;&lt;'JSON'
+{
+  "database": "TRAININGDB",
+  "pdb": "TRAININGPDB",
+  "service": "//127.0.0.1:11521/trainingpdb",
+  "ords": "http://127.0.0.1:18080/ords/"
+}
+JSON</code></pre>
+    <p>Replace the sample values with your target before checking. The SQL-only fixture commands leave the ORDS endpoint unused. In the Foundation progress checkout on Apple Silicon macOS, the tools-only setup verifies the pinned Java and SQLcl download checksums and extracts the clients. It uses the setup checkout's tool cache.</p>
+    <pre><code>(
+  set -eu
+  cd "$(git rev-parse --show-toplevel)"
+  bash docs/training/scripts/setup-apex-lab.sh --tools
+)
+export E29_PREPARED_TOOLS="$(git rev-parse --show-toplevel)/.local-apex/tools"
+export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
+export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"</code></pre>
+    <p>For E.29 and E.30, run the common readiness check in each lesson terminal. It verifies the SQLcl build, inspects the session identity, checks APEX 24.2 and the ordinary browser account, and checks the loopback ORDS response. The lab operator enters the PDB's SYS password at the hidden prompt. For fixtures alone, the fixture command performs the SQLcl and Oracle identity checks.</p>
+    <details>
+      <summary>Read the readiness SQL</summary>
+      <pre><code>begin
+  if nvl(upper(sys_context('USERENV','DB_UNIQUE_NAME')), '-') &lt;&gt; '{database}'
+    or nvl(upper(sys_context('USERENV','CON_NAME')), '-') &lt;&gt; '{pdb}'
+    or nvl(sys_context('USERENV','SESSION_USER'), '-') &lt;&gt; '{user}'
+  then raise_application_error(-20440, 'Unexpected training database, PDB or user'); end if;
+end;
+/
+declare
+  matches number;
+begin
+  select count(*) into matches from apex_release where version_no like '24.2.%';
+  if matches &lt;&gt; 1 then raise_application_error(-20441, 'Expected APEX 24.2'); end if;
+  select count(*) into matches from apex_workspace_apex_users
+    where workspace_name = 'E1_DEV_C' and user_name = 'LAB_USER'
+    and is_admin = 'No' and is_application_developer = 'No' and account_locked = 'No';
+  if matches &lt;&gt; 1 then raise_application_error(-20442, 'Expected an unlocked ordinary LAB_USER'); end if;
+end;
+/</code></pre>
+    </details>
+    <pre><code>bash docs/training/scripts/setup-apex-lab.sh --check</code></pre>
+    <p>Continue after <strong>APEX_TRAINING_LAB_READY</strong>. If the check refuses, verify the lab values, forwarding, and account with the operator before running any database-changing step.</p>
+
+    <h3 id="existing-oracle-fixtures">Replay the E.27 and E.28 SQL fixtures</h3>
+    <p>Run this from the Foundation progress checkout. Replace <code>receiver</code> with the receiving checkout for the direction you are testing. The helper uses fresh fixture schemas for each attempt. It runs the receiving install, common assertions, and contract shown in the lesson as the fixture schema. E.27 also checks whitespace and the name boundary when the selected revision contains those changes. E.28 adds the receiving transfer assertions. Use the documented passing or deliberately failing revision.</p>
+    <details>
+      <summary>Read the fixture wrapper SQL</summary>
+      <pre><code>create user {schema} identified by "{generated_password}" quota 20m on users;
+grant create session, create table, create procedure to {schema};
+-- Connect as the new schema and check session identity as above.
+set serveroutput on
+@sql/install.sql
+@tests/common.sql
+@tests/contract.sql
+-- E.28 and E.30 run the transfer fixture after the contract.
+@tests/transfer.sql
+-- E.27 adds these only when the changes are present.
+begin
+  if format_message(' World ') &lt;&gt; 'Hello World'
+  then raise_application_error(-20210, 'Whitespace regression'); end if;
+end;
+/
+begin
+  begin
+    if format_message(rpad('x',81,'x')) is not null
+    then raise_application_error(-20211, 'Long name accepted'); end if;
+  exception when others then if sqlcode &lt;&gt; -20106 then raise; end if;
+  end;
+end;
+/
+-- Reconnect as the PDB administrator and check session identity again.
+drop user {schema} cascade;</code></pre>
+    </details>
+    <pre><code>read -r -p 'Receiving checkout path: ' receiver
+python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e27</code></pre>
+    <p>For E.28, use the same helper with the transfer checks enabled. A passing run prints <strong>TRANSFER_PASS</strong>. Both commands remove the owned fixture schema after the check. For E.30 receiving fixtures, run the command shown in the E.30 manual with the existing target still selected.</p>
+    <pre><code>read -r -p 'Receiving checkout path: ' receiver
+python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code></pre>
+
+    <h3 id="existing-oracle-native">Replay E.29 and E.30 native operations</h3>
+    <p>Follow the fresh routes in the manuals. Use the target environment in the Bash terminal with the tools export. Keep the published schemas, app IDs, mappings and verified artifacts. For provisioning, use the matching command below in place of the manual's provisioning command after it sets the private role path. The helper checks the release checkout's SQLcl metadata before accessing the PDB. It then uses the published provisioning SQL in the manual, connected directly to the chosen PDB after the identity checks above. The operator enters the SYS password at the hidden prompt. Deployment and observations use the generated exercise role.</p>
+    <p>For E.29 migration, use the partner checkout already cloned by the walkthrough.</p>
+    <pre><code>python3 sprint-work/E.29/prepare_replay.py e29-migration \
+  --project "$E29_WORK/APEX_CICD_E.29_Foundation_2x"</code></pre>
+    <p>For the E.29 browser replay, use the receiver checkout prepared earlier in that chapter.</p>
+    <pre><code>python3 sprint-work/E.29/prepare_replay.py e29-browser --project "$E29_UI_WORK/receiver"</code></pre>
+    <p>For E.30, run only the command for the route you selected, from the progress checkout root after downloading and verifying the native inputs.</p>
+    <pre><code>python3 sprint-work/E.29/prepare_replay.py e30-patch --project .local-apex/e30/native-baseline</code></pre>
+    <pre><code>python3 sprint-work/E.29/prepare_replay.py e30-migration --project .local-apex/e30/native-baseline</code></pre>
+    <p>For the E.30 authoring companion, use its existing preparation command and configure a new role file before running it. Keep this path exported throughout the companion in place of the clone-local path. Each subsequent native command checks the session identity before running the displayed SQL.</p>
+    <pre><code>export E29_TRANSIENT_INPUT="$TRAINING_PRIVATE/e30-author.json"</code></pre>
+    <p>For browser checkpoints, use the configured ORDS base and the manual's app path. For example, with the sample forwarding address, E.29 browser app 829004 opens at <code>http://127.0.0.1:18080/ords/f?p=829004:1</code>. Sign in as <code>LAB_USER</code> using the password from your lab operator.</p>
+    <p>At cleanup, keep the same target and freshly generated role file selected. The cleanup helper first authenticates as that role, then the operator uses the manual's guarded SQL to remove its app and schema. For the E.30 authoring companion, use this cleanup block in place of its clone-local cleanup block. The workspace and browser account remain available for the next run.</p>
+    <pre><code>(
+  set -eu
+  test "$E29_TRANSIENT_INPUT" = "$TRAINING_PRIVATE/e30-author.json"
+  python3 docs/training/scripts/cleanup_target.py e30-author
+  rm -- "$E29_TRANSIENT_INPUT"
+)</code></pre>
+    <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
+
     <h2 id="version-history">Version history</h2>
+    <h3>1.1.0 · Updated 2026-12-09 12:13 UTC+01:00</h3>
+    <ol>
+      <li>Added the existing disposable Oracle PDB route for qualification, including SQL fixtures, native operations, browser access and cleanup.</li>
+    </ol>
     <h3>1.0.1 · Updated 2026-12-09 12:01 UTC+01:00</h3>
     <ol>
       <li>Added the free-space requirement for the Podman VM.</li>
