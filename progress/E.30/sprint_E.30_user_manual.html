@@ -1158,6 +1158,10 @@ deploys its baseline and then runs its own checks.</p>
 </section>
 <section id="native-deployment-mappings-and-sql" class="level2">
 <h2>Native deployment mappings and SQL</h2>
+<div id="native-deployment-mapping-and-package-identity"
+class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>The two mappings select different training owners and application
 IDs. Native PROJECT applies each verified ZIP using the selected
 mapping. The complete generic SQL and both mappings are shown here
@@ -1189,6 +1193,10 @@ class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#
 </section>
 <section id="fresh-patch-and-minor-replay" class="level2">
 <h2>Fresh patch and minor replay</h2>
+<div id="native-patch-source-and-observed-deployment"
+class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>Provision only the selected target in this shell. The E.29
 preparation helper checks the schema, application ID and workspace, then
 writes this run’s role input. Native PROJECT installs the verified
@@ -1281,6 +1289,13 @@ class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#
 before continuing.</p>
 <div class="sourceCode" id="cb24"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/patch-browser-readback.sql <span class="st">&quot;</span><span class="va">$E30_RUN</span><span class="st">/logs/patch-browser-readback.log&quot;</span> <span class="at">--role</span> e30_patch</span></code></pre></div>
+</section>
+<section id="deploy-and-verify-the-minor" class="level3">
+<h3>Deploy and verify the minor</h3>
+<div id="native-minor-source-and-boundaries"
+class="chapter-anchor-alias" aria-hidden="true">
+
+</div>
 <p>Apply the verified minor ZIP to the same patch target. Native PROJECT
 installs the prerequisite and dependent formatter. Check the 80/81
 character boundary, original and browser history, and both

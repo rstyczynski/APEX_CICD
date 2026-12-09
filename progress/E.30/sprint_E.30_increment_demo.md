@@ -568,6 +568,8 @@ The native deployment uses the nonsecret mapping and verified ZIP. Choose [Fresh
 
 ## Native deployment mappings and SQL
 
+<div id="native-deployment-mapping-and-package-identity" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 The two mappings select different training owners and application IDs. Native PROJECT applies each verified ZIP using the selected mapping. The complete generic SQL and both mappings are shown here before their use.
 
 ### patch-mapping.properties
@@ -598,6 +600,8 @@ define DEFAULTS_FILE = '&1'
 project deploy -file &2
 ```
 ## Fresh patch and minor replay
+
+<div id="native-patch-source-and-observed-deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 Provision only the selected target in this shell. The E.29 preparation helper
 checks the schema, application ID and workspace, then writes this run’s role
@@ -694,6 +698,10 @@ Run the displayed SQL as `e30_patch`. Inspect the result before continuing.
 ```bash
 python3 sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/patch-browser-readback.sql "$E30_RUN/logs/patch-browser-readback.log" --role e30_patch
 ```
+
+### Deploy and verify the minor
+
+<div id="native-minor-source-and-boundaries" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 Apply the verified minor ZIP to the same patch target. Native PROJECT installs the prerequisite and dependent formatter. Check the 80/81 character boundary, original and browser history, and both configurations.
 

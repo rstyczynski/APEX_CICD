@@ -37,12 +37,12 @@ python3 sprint-work/E.29/prepare_replay.py {profile}
 ```
 """
 
-s+='## Native deployment mappings and SQL\n\nThe two mappings select different training owners and application IDs. Native PROJECT applies each verified ZIP using the selected mapping. The complete generic SQL and both mappings are shown here before their use.\n'
+s+='## Native deployment mappings and SQL\n\n<div id="native-deployment-mapping-and-package-identity" class="chapter-anchor-alias" aria-hidden="true"></div>\n\nThe two mappings select different training owners and application IDs. Native PROJECT applies each verified ZIP using the selected mapping. The complete generic SQL and both mappings are shown here before their use.\n'
 for mapping in ('patch','migration'):
  path=project/'progress/E.30/tests'/f'{mapping}-mapping.properties'
  s+=f'\n### {path.name}\n\n```properties\n'+path.read_text().rstrip()+'\n```\n'
 s+=source('progress/E.30/tests/deploy.sql')
-s+='## Fresh patch and minor replay\n'
+s+='## Fresh patch and minor replay\n\n<div id="native-patch-source-and-observed-deployment" class="chapter-anchor-alias" aria-hidden="true"></div>\n'
 s+=provision('e30-patch','e30_patch','patch')
 path='progress/E.30/tests/patch-preserve.sql'
 s+='\nOpen app 830001 and observe **Create greeting** and the original **Hello World** row. Save the original history and both configurations before the update. These one-time snapshots define the comparisons after both releases.\n'
@@ -54,7 +54,7 @@ s+=source(path)+call(path,'.local-apex/e30/patch-release','patch-choices.log','e
 s+='\nFollow [the application walkthrough](#observe-the-actual-application-and-saved-greeting) in app 830001. Submit **Hello E30 World release** once and refresh Greeting history. Then run the read-only check below.\n'
 path='progress/E.30/tests/patch-browser-readback.sql'
 s+=source(path)+call(path,'.local-apex/e30/patch-release','patch-browser-readback.log','e30_patch')
-s+='\nApply the verified minor ZIP to the same patch target. Native PROJECT installs the prerequisite and dependent formatter. Check the 80/81 character boundary, original and browser history, and both configurations.\n\n```bash\n'+deploy('minor-release','minor/e30-minor-bug69-1.3.1.zip','patch','e30_patch','native-minor-candidate-deploy.log')+'\n```\n'
+s+='\n### Deploy and verify the minor\n\n<div id="native-minor-source-and-boundaries" class="chapter-anchor-alias" aria-hidden="true"></div>\n\nApply the verified minor ZIP to the same patch target. Native PROJECT installs the prerequisite and dependent formatter. Check the 80/81 character boundary, original and browser history, and both configurations.\n\n```bash\n'+deploy('minor-release','minor/e30-minor-bug69-1.3.1.zip','patch','e30_patch','native-minor-candidate-deploy.log')+'\n```\n'
 path='progress/E.30/tests/minor-readback.sql'
 s+=source(path)+call(path,'.local-apex/e30/minor-release','minor-readback.log','e30_patch')
 s+='\nRun [target cleanup](#run-target-cleanup) after the minor check before provisioning the migration target. Keep the verified downloads for the migration.\n'
