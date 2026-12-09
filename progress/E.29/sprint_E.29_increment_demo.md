@@ -40,13 +40,19 @@ The final deck uses actual application captures, editable text/native bullets an
 
 # Transfer and run the Hello/World partner update
 
-Bring a Hello/World Home page update from the 2.x partner repository into the 1.x receiver. Fetch and cherry-pick the change, review it through a pull request, then deploy the baseline and update packages with SQLcl PROJECT. Finish by confirming **Save partner greeting** in APEX.
+Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver. You deploy twice so you can see the page before and after the change on the same APEX app.
+
+1. **Prepare the lab.** Set up the training target for app `829003`.
+2. **Bring in the partner change.** Fetch the partner commit and cherry-pick the Home page change onto your receiving exercise branch.
+3. **Review the pull request.** Open your own practice PR, review the Home page diff in GitHub, and merge it into your exercise base branch.
+4. **Install the baseline with 1.1.4.** Deploy the original app with SQLcl PROJECT. Sign in as `LAB_USER` and confirm that app `829003` shows **Create greeting**. This is the before state.
+5. **Apply the partner update with 1.2.1.** Deploy the receiver’s published update ZIP to the same app `829003`. Reload it and confirm the button now says **Save partner greeting**.
 
 Choose CLI or VS Code with the mode switch and start at Chapter 1.
 
 ## From partner pull request to running app {#reviewed-release-path}
 
-A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In the CLI exercise, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the receiver’s original training tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
+A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the receiver’s original training tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
 
 ![E.29 receiving PR flow. Fetch training/e29/page from the 2.x partner, cherry-pick it onto the local receiving branch, and push it as the PR head. Publish the original receiver baseline as the PR base. Open, review, and merge the PR into that run’s base.](receiving-pr-workflow.png)
 
@@ -161,12 +167,12 @@ Continue when you see `E29_TOOLCHAIN_READY`. Keep this Bash session open through
 
 ### Get the progress checkout
 
-The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the CLI pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
+The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
 
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v2.0.0 \
+  --branch training/e29/walkthrough-v2.1.0 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -709,7 +715,11 @@ Continue to Chapter 3 with your cherry-pick on `rehearse-page`.
 
 ## 3. Open and review a receiving pull request {#review-the-current-candidate-and-native-refusalrecovery}
 
-::: {.cli}
+Continue in the Bash session you used in the previous chapters, with the receiving exercise branch checked out. In VS Code, run the commands below in the integrated Bash terminal.
+
+```bash
+cd "$E29_WORK/APEX_CICD_E.29"
+```
 
 ### 1. Push the PR base
 
@@ -726,11 +736,11 @@ git push origin \
 
 ### 2. Push your cherry-pick as the PR head
 
-Publish the commit on your local `rehearse-page` branch to the head branch for this run.
+From your receiving exercise branch, push its current commit to the PR head for this run.
 
 ```bash
 git push origin \
-  "rehearse-page:refs/heads/receive-e29-$suffix"
+  "HEAD:refs/heads/receive-e29-$suffix"
 ```
 
 ### 3. Create your receiving PR
@@ -748,10 +758,10 @@ printf '%s\n' "$E29_PR_URL"
 
 ### 4. Review your PR in the GitHub web interface
 
-E.28 used VS Code’s pull request view, terminal commands such as `gh pr diff`, and GitHub’s web tabs. In this E.29 CLI step, `--web` opens the PR you just created in your browser. You’ll review it in the same GitHub interface a teammate sees when they open your PR link.
+Use GitHub’s web interface for the review. The `--web` option opens the PR you just created in your browser.
 
 ```bash
-gh pr view "${E29_PR_URL:?Create your PR first}" --web
+gh pr view "$E29_PR_URL" --web
 ```
 
 GitHub opens your PR on the **Conversation** tab. Under the title, confirm the head branch starts with `receive-e29-` and the base branch starts with `main-e29-`. Your PR number and branch suffix will differ from the example.
@@ -773,50 +783,6 @@ gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge
 ```
 
 Chapter 4 uses the published training ZIPs to deploy the reviewed Home page change.
-
-:::
-
-::: {.vscode}
-
-### Inspect review and enforcement in GitHub
-
-Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) in your browser and check the target branch and merge status.
-
-#### Review the changes submitted for merge
-
-Open **Files changed** and inspect the Home page change and receiving corrections.
-
-![Files changed shows the Home title and submit control.](screenshots/receiving-pr-page-diff.png)
-
-#### Trace the source commit
-
-Open **Commits** and find the selected source and receiving attribution.
-
-![Commits shows the chosen source and the receiving attribution.](screenshots/receiving-pr-source-origin.png){style="--preview-width: 44.24%"}
-
-#### Check the verification result
-
-Open **Checks** and look for **receiving-native**.
-
-![Checks shows the required receiving-native job.](screenshots/receiving-pr-checks.png)
-
-![Actual merged receiving PR preserves the source and receiving pick identities.](screenshots/receiving-pr-overview.png)
-
-#### Read the verification logs
-
-Open the native log and check the tested candidate and SQLcl build. The [recorded browser review](tests/github-native-review.md) includes the earlier failure and the successful retry.
-
-![Actual failed native run shows the missing active connection.](screenshots/receiving-native-connection-error.png)
-
-![Actual corrected receiving-native job succeeds with zero native verification errors.](screenshots/receiving-native-success.png)
-
-:::
-
-::: {.vscode}
-
-**Checkpoint:** run **47939735172** failed because native filter verification had no database connection. GitHub refused the merge on this same PR. The corrected connection and native mapping candidate passed **47939948631**, then review refreshed before merge. [Refused merge](tests/blocked-merge.log), [review](tests/page-review.md), [failed run](tests/hosted-47939735172.log) and [corrected run](tests/hosted-47939948631.log) preserve the observations. The mapping fix makes the modifiable native installer consume DEFAULTS_FILE, following [Oracle's target-mapping procedure](https://www.oracle.com/a/tech/docs/apex-lifecycle-management-v3.pdf). The source merged first; [PR #2](https://github.com/rstyczynski/APEX_CICD_E.29/pull/2) then froze native release metadata on main.
-
-:::
 
 ## 4. Deploy the baseline and Home page update {#deploy-the-reviewed-page-and-verify-its-greeting}
 
@@ -972,6 +938,10 @@ If you provisioned a new lab, use the password you entered during [Foundation la
 
 Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
 
+::: {.e29-home-checkpoint .e29-home-baseline}
+![Baseline APEX Home page with the Create greeting button outlined.](screenshots/original-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
+:::
+
 ### Download and verify the Home page update
 
 Use the receiver’s 1.2.1 release to update the baseline you just confirmed. If you already downloaded and verified this ZIP, go to [Deploy the Home page update](#deploy-the-home-page-update).
@@ -1063,14 +1033,13 @@ If you set up your own lab, use the `LAB_USER` password you entered during [Foun
 
 Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**.
 
-::: {.e29-home-update}
-![Updated APEX Home page with the Save partner greeting button outlined.](screenshots/updated-home.png)<span class="e29-update-outline" aria-hidden="true"></span>
+::: {.e29-home-checkpoint}
+![Updated APEX Home page with the Save partner greeting button outlined.](screenshots/updated-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
 :::
 
 Once you see **Save partner greeting**, you have finished E.29.
 
-<details>
-<summary>Optional cleanup after the exercise</summary>
+## Cleanup
 
 Run these commands after finishing if you want to remove the lab app and schema created by this exercise. Keep the target if you plan to use it for the advanced exercise. Close the app and save any nonsecret logs first. The SQL below checks app ownership and workspace membership before removing the exercise app and schema. Podman runs that SQL using the local database administrator. The Bash block selects the app and schema by the ownership marker created during this exercise.
 
@@ -1162,8 +1131,6 @@ cd "$E29_PROGRESS" && (
 )
 ```
 
-</details>
-
 ::: {.cli}
 
 [Next lesson · E.30 Partner branches and releases (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli)
@@ -1178,213 +1145,235 @@ cd "$E29_PROGRESS" && (
 
 ## Version history
 
+### 2.1.0 · Updated 2026-12-09 22:41 UTC+01:00
+
+1. Added the shared practice PR flow to VS Code. Both modes publish exercise branches, open and review their own PR in GitHub, and merge it. [BUG-168](../../BUGS.md#bug-168--e29-vs-code-learners-do-not-create-their-own-pr)
+
+### 2.0.4 · Updated 2026-12-09 22:28 UTC+01:00
+
+1. Added a numbered overview in both modes explaining why 1.1.4 installs the baseline and 1.2.1 updates the same APEX app. [BUG-167](../../BUGS.md#bug-167--e29-introduction-does-not-explain-the-two-deployments)
+
+### 2.0.3 · Updated 2026-12-09 22:26 UTC+01:00
+
+1. Restored optional cleanup as a chapter-level section with its own table-of-contents entry. [BUG-166](../../BUGS.md#bug-166--e29-cleanup-is-missing-from-chapter-navigation)
+
+### 2.0.2 · Updated 2026-12-09 22:25 UTC+01:00
+
+1. Added an annotated baseline Home page screenshot showing **Create greeting** before the partner update. [BUG-165](../../BUGS.md#bug-165--e29-baseline-check-has-no-marked-screenshot)
+
+### 2.0.1 · Updated 2026-12-09 22:23 UTC+01:00
+
+1. Linked every historical changelog item to its fixed bug record, preserving the original dates and wording.
+2. Updated the [tutorial quality guide](../../docs/tutorial-quality-guide.md#learner-first-review) with the review checks learned from this replay.
+3. Indexed the earlier E.29 defects that were already tracked before the numbered walkthrough history. [BUG-61](../../BUGS.md#bug-61--progress-checkout-omits-the-required-evidence-branch) · [BUG-62](../../BUGS.md#bug-62--migration-commands-continue-after-an-unexpected-interruption-result) · [BUG-63](../../BUGS.md#bug-63--vs-code-readers-cannot-see-the-required-native-commands) · [BUG-64](../../BUGS.md#bug-64--retained-browser-case-invites-a-second-submission) · [BUG-65](../../BUGS.md#bug-65--partner-checkout-is-early-in-cli-and-absent-in-vs-code) · [BUG-66](../../BUGS.md#bug-66--vs-code-operations-lack-adjacent-screenshots) · [BUG-67](../../BUGS.md#bug-67--standalone-chapter-9-uses-an-undefined-checkout-path) · [BUG-68](../../BUGS.md#bug-68--two-gallery-links-target-a-retired-requirement-heading) · [BUG-69](../../BUGS.md#bug-69--concurrent-greeting-writers-can-associate-another-sessions-row) · [BUG-70](../../BUGS.md#bug-70--native-deployment-accepts-a-directory-without-project-metadata-at-preflight) · [BUG-71](../../BUGS.md#bug-71--e29-walkthrough-screenshots-render-too-large) · [BUG-74](../../BUGS.md#bug-74--e29-manual-lacks-an-introduction-to-the-reviewed-release-path) · [BUG-82](../../BUGS.md#bug-82--e29-page-replay-and-migration-still-disable-automatic-tag-following) · [BUG-92](../../BUGS.md#bug-92--e29-fresh-git-clone-cannot-commit-the-page-transfer-without-a-configured-identity) · [BUG-93](../../BUGS.md#bug-93--e29-fresh-browser-replay-starts-after-the-required-baseline-deployment) · [BUG-94](../../BUGS.md#bug-94--e29-cleanup-can-delete-its-checkout-before-using-the-cleanup-helper) · [BUG-95](../../BUGS.md#bug-95--e29-failed-target-preparation-leaves-an-unusable-role-file)
+
 ### 2.0.0 · Updated 2026-12-09 22:15 UTC+01:00
 
-1. Ended the core walkthrough at the Home page update in Chapter 4.
-2. Moved Chapters 5–8 to the [advanced Foundation migration exercise](../../docs/training/advanced-foundation-migration/design.md).
-3. Kept cleanup optional and retained the former browser replay in the [1.2.20 lesson source](https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v1.2.20/progress/E.29/sprint_E.29_lesson.md#resume-the-prepared-before-and-after-browser-case).
+1. Ended the core walkthrough at the Home page update in Chapter 4. [BUG-162](../../BUGS.md#bug-162--e29-the-page-transfer-lesson-continued-past-its-intended-finish)
+2. Moved Chapters 5–8 to the [advanced Foundation migration exercise](../../docs/training/advanced-foundation-migration/design.md). [BUG-163](../../BUGS.md#bug-163--e29-the-advanced-migration-had-no-separate-exercise-or-backlog-item)
+3. Kept cleanup optional and retained the former browser replay in the [1.2.20 lesson source](https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v1.2.20/progress/E.29/sprint_E.29_lesson.md#resume-the-prepared-before-and-after-browser-case). [BUG-164](../../BUGS.md#bug-164--e29-cleanup-and-the-historical-browser-replay-extended-the-core-finish)
 
 ### 1.2.20 · Updated 2026-12-09 22:01 UTC+01:00
 
-1. Put the `LAB_USER` sign-in instructions and saved password command at the Home page update check.
-2. Added an annotated screenshot showing the updated Home page button.
+1. Put the `LAB_USER` sign-in instructions and saved password command at the Home page update check. [BUG-160](../../BUGS.md#bug-160--e29-the-updated-home-page-check-omitted-its-sign-in-details)
+2. Added an annotated screenshot showing the updated Home page button. [BUG-161](../../BUGS.md#bug-161--e29-the-updated-home-page-had-no-marked-expected-result)
 
 ### 1.2.19 · Updated 2026-12-09 22:00 UTC+01:00
 
-1. Replaced the extra greeting setup and prior test results in Chapter 4 with a browser check of the deployed Home page.
+1. Replaced the extra greeting setup and prior test results in Chapter 4 with a browser check of the deployed Home page. [BUG-159](../../BUGS.md#bug-159--e29-chapter-4-asked-learners-to-prepare-data-for-a-different-exercise)
 
 ### 1.2.18 · Updated 2026-12-09 21:57 UTC+01:00
 
-1. Added a command to display the saved `LAB_USER` password on the prepared lab Mac.
+1. Added a command to display the saved `LAB_USER` password on the prepared lab Mac. [BUG-158](../../BUGS.md#bug-158--e29-instructions-missed-the-saved-password-on-the-prepared-mac)
 
 ### 1.2.17 · Updated 2026-12-09 21:51 UTC+01:00
 
-1. Explained where to get the `LAB_USER` password at the baseline sign-in.
+1. Explained where to get the `LAB_USER` password at the baseline sign-in. [BUG-157](../../BUGS.md#bug-157--e29-baseline-sign-in-named-the-account-without-the-password-source)
 
 ### 1.2.16 · Updated 2026-12-09 21:40 UTC+01:00
 
-1. Pinned both setup routes to the source tag for this published walkthrough, including the scripts needed by a fresh clone.
+1. Pinned both setup routes to the source tag for this published walkthrough, including the scripts needed by a fresh clone. [BUG-156](../../BUGS.md#bug-156--e29-a-clean-clone-was-missing-three-setup-files)
 
 ### 1.2.15 · Updated 2026-12-09 21:36 UTC+01:00
 
-1. Explained that a reset requires a new saved SQLcl connection and linked the missing-connection error back to setup.
+1. Explained that a reset requires a new saved SQLcl connection and linked the missing-connection error back to setup. [BUG-155](../../BUGS.md#bug-155--e29-reset-recovery-omitted-the-saved-sqlcl-connection)
 
 ### 1.2.14 · Updated 2026-12-09 21:27 UTC+01:00
 
-1. Added expected SQLcl output for the initial 1.1.4 baseline deployment and a successful rerun.
+1. Added expected SQLcl output for the initial 1.1.4 baseline deployment and a successful rerun. [BUG-154](../../BUGS.md#bug-154--e29-the-baseline-example-omitted-expected-deployment-output)
 
 ### 1.2.13 · Updated 2026-12-09 21:24 UTC+01:00
 
-1. Reduced baseline installation to the SQLcl version check and direct `PROJECT DEPLOY`, with resume instructions in the lesson text.
+1. Reduced baseline installation to the SQLcl version check and direct `PROJECT DEPLOY`, with resume instructions in the lesson text. [BUG-153](../../BUGS.md#bug-153--e29-baseline-deployment-accumulated-a-custom-state-wrapper)
 
 ### 1.2.12 · Updated 2026-12-09 21:23 UTC+01:00
 
-1. Put baseline download, installation, and confirmation before preparation of the Home page update in both modes.
+1. Put baseline download, installation, and confirmation before preparation of the Home page update in both modes. [BUG-152](../../BUGS.md#bug-152--e29-the-home-page-update-was-prepared-before-learners-confirmed-the-baseline)
 
 ### 1.2.11 · Updated 2026-12-09 21:19 UTC+01:00
 
-1. Made the baseline step install only on an empty target and print the correct resume point for a previously installed app.
+1. Made the baseline step install only on an empty target and print the correct resume point for a previously installed app. [BUG-151](../../BUGS.md#bug-151--e29-the-baseline-step-had-no-clear-state-check-on-rerun)
 
 ### 1.2.10 · Updated 2026-12-09 21:16 UTC+01:00
 
-1. Explained how to resume Chapter 4 when the baseline or Home page update is already installed, and clarified the baseline refusal message.
+1. Explained how to resume Chapter 4 when the baseline or Home page update is already installed, and clarified the baseline refusal message. [BUG-150](../../BUGS.md#bug-150--e29-a-retained-app-produced-an-unclear-baseline-refusal)
 
 ### 1.2.9 · Updated 2026-12-09 21:02 UTC+01:00
 
-1. Moved the lab check and schema initialization to Chapter 1 before cloning the application repositories.
+1. Moved the lab check and schema initialization to Chapter 1 before cloning the application repositories. [BUG-149](../../BUGS.md#bug-149--e29-the-lab-could-fail-after-the-learner-had-completed-git-work)
 
 ### 1.2.8 · Updated 2026-12-09 20:58 UTC+01:00
 
-1. Moved schema provisioning into a Bash file beside the SQL and replaced the inline block with one command.
+1. Moved schema provisioning into a Bash file beside the SQL and replaced the inline block with one command. [BUG-148](../../BUGS.md#bug-148--e29-the-walkthrough-pasted-provisioning-internals-into-the-learners-shell)
 
 ### 1.2.7 · Updated 2026-12-09 20:54 UTC+01:00
 
-1. Explained how to continue when the schema setup has already run, and replaced its silent refusal with a message.
+1. Explained how to continue when the schema setup has already run, and replaced its silent refusal with a message. [BUG-147](../../BUGS.md#bug-147--e29-repeating-schema-setup-failed-silently)
 
 ### 1.2.6 · Updated 2026-12-09 20:15 UTC+01:00
 
-1. Explained why the receiver fetches the partner change and why baseline deployment uses a separate clone.
+1. Explained why the receiver fetches the partner change and why baseline deployment uses a separate clone. [BUG-146](../../BUGS.md#bug-146--e29-the-walkthrough-made-fetch-and-clone-look-interchangeable)
 
 ### 1.2.5 · Updated 2026-12-09 20:11 UTC+01:00
 
-1. Cloned the partner directly at the baseline tag in CLI mode and removed the redundant tag fetch.
+1. Cloned the partner directly at the baseline tag in CLI mode and removed the redundant tag fetch. [BUG-145](../../BUGS.md#bug-145--e29-the-baseline-clone-repeated-tag-selection)
 
 ### 1.2.4 · Updated 2026-12-09 20:04 UTC+01:00
 
-1. Removed the standalone Bash setup block and created the private SQLcl folder during the schema setup.
-2. Reused the same read-only SQLcl checks in the deployment and browser exercises.
+1. Removed the standalone Bash setup block and created the private SQLcl folder during the schema setup. [BUG-143](../../BUGS.md#bug-143--e29-sqlcl-home-setup-was-a-separate-bash-exercise)
+2. Reused the same read-only SQLcl checks in the deployment and browser exercises. [BUG-144](../../BUGS.md#bug-144--e29-deployment-and-browser-examples-duplicated-read-only-sqlcl-checks)
 
 ### 1.2.3 · Updated 2026-12-09 18:38 UTC+01:00
 
-1. Put `PROJECT DEPLOY` directly in all seven release steps and shortened the baseline and Home page deployment blocks.
+1. Put `PROJECT DEPLOY` directly in all seven release steps and shortened the baseline and Home page deployment blocks. [BUG-142](../../BUGS.md#bug-142--e29-release-deployment-commands-were-buried-in-bash-scaffolding)
 
 ### 1.2.2 · Updated 2026-12-09 18:33 UTC+01:00
 
-1. Made the Bash provisioning action explicit, folded Chapter 4 SQL references, and showed the expected SQLcl connection confirmation.
+1. Made the Bash provisioning action explicit, folded Chapter 4 SQL references, and showed the expected SQLcl connection confirmation. [BUG-141](../../BUGS.md#bug-141--e29-schema-provisioning-mixed-reference-sql-and-learner-action)
 
 ### 1.2.1 · Updated 2026-12-09 18:31 UTC+01:00
 
-1. Showed the macOS PATH setup before the startup tool check and added a lab check immediately after cloning the progress checkout.
+1. Showed the macOS PATH setup before the startup tool check and added a lab check immediately after cloning the progress checkout. [BUG-140](../../BUGS.md#bug-140--e29-tool-path-and-lab-checks-appeared-too-late)
 
 ### 1.2.0 · Updated 2026-12-09 18:22 UTC+01:00
 
-1. Added one startup tool check for CLI and VS Code before cloning, with numbered PATH and version results and recovery through Foundation prerequisites.
-2. Used SQLcl directly from PATH for native commands.
+1. Added one startup tool check for CLI and VS Code before cloning, with numbered PATH and version results and recovery through Foundation prerequisites. [BUG-138](../../BUGS.md#bug-138--e29-required-tools-and-pinned-builds-were-not-validated-at-startup)
+2. Used SQLcl directly from PATH for native commands. [BUG-139](../../BUGS.md#bug-139--e29-native-examples-assumed-a-private-sqlcl-executable-path)
 
 ### 1.1.18 · Updated 2026-12-09 18:19 UTC+01:00
 
-1. Showed how to export the pinned tool cache path in a new Bash session before running the lab check.
+1. Showed how to export the pinned tool cache path in a new Bash session before running the lab check. [BUG-137](../../BUGS.md#bug-137--e29-the-lab-check-rejected-a-new-shell-before-reporting-tool-availability)
 
 ### 1.1.17 · Updated 2026-12-09 18:18 UTC+01:00
 
-1. Used the saved progress checkout path for the Chapter 4 lab check so it works from either exercise checkout or their parent.
+1. Used the saved progress checkout path for the Chapter 4 lab check so it works from either exercise checkout or their parent. [BUG-136](../../BUGS.md#bug-136--e29-the-lab-check-depended-on-the-wrong-relative-directory)
 
 ### 1.1.16 · Updated 2026-12-09 18:17 UTC+01:00
 
-1. Explained the purpose of each Chapter 4 step from release selection to the browser checkpoint.
+1. Explained the purpose of each Chapter 4 step from release selection to the browser checkpoint. [BUG-135](../../BUGS.md#bug-135--e29-chapter-4-steps-lacked-a-purpose)
 
 ### 1.1.15 · Updated 2026-12-09 18:14 UTC+01:00
 
-1. Explained why the exercise uses release ZIPs to deploy the Home page after the cherry-pick and PR.
+1. Explained why the exercise uses release ZIPs to deploy the Home page after the cherry-pick and PR. [BUG-134](../../BUGS.md#bug-134--e29-the-zip-deploy-looked-like-a-second-way-to-cherry-pick)
 
 ### 1.1.14 · Updated 2026-12-09 18:12 UTC+01:00
 
-1. Removed the optional pull after cloning the partner repository. The release steps fetch the tags they need.
+1. Removed the optional pull after cloning the partner repository. The release steps fetch the tags they need. [BUG-133](../../BUGS.md#bug-133--e29-the-partner-was-pulled-immediately-after-a-fresh-clone)
 
 ### 1.1.13 · Updated 2026-12-09 18:09 UTC+01:00
 
-1. Reduced the optional partner sync to one fast-forward pull.
+1. Reduced the optional partner sync to one fast-forward pull. [BUG-132](../../BUGS.md#bug-132--e29-optional-partner-synchronization-used-redundant-bash-tests)
 
 ### 1.1.12 · Updated 2026-12-09 16:57 UTC+01:00
 
-1. Wrapped the CLI partner clone command to show its URL and destination on separate lines.
+1. Wrapped the CLI partner clone command to show its URL and destination on separate lines. [BUG-131](../../BUGS.md#bug-131--e29-the-partner-clone-command-exceeded-the-terminal-block-width)
 
 ### 1.1.11 · Updated 2026-12-09 16:57 UTC+01:00
 
-1. Simplified the CLI merge command to pass the PR URL directly.
+1. Simplified the CLI merge command to pass the PR URL directly. [BUG-130](../../BUGS.md#bug-130--e29-the-merge-command-added-a-distracting-shell-guard)
 
 ### 1.1.10 · Updated 2026-12-09 16:56 UTC+01:00
 
-1. Run the CLI cherry-pick and PR steps from the receiver checkout, use `suffix` for both branch names, and load support files from the progress checkout.
+1. Run the CLI cherry-pick and PR steps from the receiver checkout, use `suffix` for both branch names, and load support files from the progress checkout. [BUG-129](../../BUGS.md#bug-129--e29-cli-transfer-instructions-ran-from-the-support-checkout)
 
 ### 1.1.9 · Updated 2026-12-09 16:52 UTC+01:00
 
-1. Named the shared branch suffix once and reused it in the CLI commands.
+1. Named the shared branch suffix once and reused it in the CLI commands. [BUG-128](../../BUGS.md#bug-128--e29-practice-branch-names-repeated-the-suffix-expression)
 
 ### 1.1.8 · Updated 2026-12-09 16:33 UTC+01:00
 
-1. Explained how the exercise folder suffix is used to name both PR branches.
+1. Explained how the exercise folder suffix is used to name both PR branches. [BUG-127](../../BUGS.md#bug-127--e29-practice-branch-isolation-lacked-an-explanation)
 
 ### 1.1.7 · Updated 2026-12-09 14:04 UTC+01:00
 
-1. Showed the full Conversation and Files changed pages from the same practice PR.
+1. Showed the full Conversation and Files changed pages from the same practice PR. [BUG-126](../../BUGS.md#bug-126--e29-pr-screenshots-omitted-the-full-review-context)
 
 ### 1.1.6 · Updated 2026-12-09 14:02 UTC+01:00
 
-1. Explained how to review the CLI exercise PR in GitHub’s web interface and added a Files changed screenshot.
+1. Explained how to review the CLI exercise PR in GitHub’s web interface and added a Files changed screenshot. [BUG-125](../../BUGS.md#bug-125--e29-the-cli-pr-review-omitted-the-github-web-interaction)
 
 ### 1.1.5 · Updated 2026-12-09 13:58 UTC+01:00
 
-1. Simplified the PR base push to use the lightweight baseline tag directly.
+1. Simplified the PR base push to use the lightweight baseline tag directly. [BUG-124](../../BUGS.md#bug-124--e29-the-pr-base-refspec-peeled-a-lightweight-tag-unnecessarily)
 
 ### 1.1.4 · Updated 2026-12-09 13:56 UTC+01:00
 
-1. Put the PR branch names directly in the CLI commands.
+1. Put the PR branch names directly in the CLI commands. [BUG-123](../../BUGS.md#bug-123--e29-pr-branch-aliases-obscured-the-names-github-would-show)
 
 ### 1.1.3 · Updated 2026-12-09 13:55 UTC+01:00
 
-1. Simplified the CLI PR pushes to use the receiver checkout path directly and report errors through Git.
+1. Simplified the CLI PR pushes to use the receiver checkout path directly and report errors through Git. [BUG-122](../../BUGS.md#bug-122--e29-pr-push-examples-masked-native-git-path-errors)
 
 ### 1.1.2 · Updated 2026-12-09 13:51 UTC+01:00
 
-1. Simplified the CLI PR setup by pushing the tagged commit directly as the trainee’s base branch.
+1. Simplified the CLI PR setup by pushing the tagged commit directly as the trainee’s base branch. [BUG-121](../../BUGS.md#bug-121--e29-pr-base-setup-introduced-unnecessary-local-branch-preparation)
 
 ### 1.1.1 · Updated 2026-12-09 13:43 UTC+01:00
 
-1. Replaced the receiving PR diagram with a draw.io export that uses the same visual style as E.28.
+1. Replaced the receiving PR diagram with a draw.io export that uses the same visual style as E.28. [BUG-120](../../BUGS.md#bug-120--e29-the-receiving-pr-diagram-did-not-follow-the-established-visual-model)
 
 ### 1.1.0 · Updated 2026-12-09 13:36 UTC+01:00
 
-1. Added an E.29 receiving PR diagram and a CLI exercise to publish, open, review, and merge the trainee’s own PR.
+1. Added an E.29 receiving PR diagram and a CLI exercise to publish, open, review, and merge the trainee’s own PR. [BUG-114](../../BUGS.md#bug-114--e29-cli-reviews-a-historical-pr-without-creating-a-trainee-pr)
 
 ### 1.0.9 · Updated 2026-12-09 13:23 UTC+01:00
 
-1. Streamlined the CLI transfer to the Git actions and the content review, removing the repeated branch, tag, and source comparisons.
+1. Streamlined the CLI transfer to the Git actions and the content review, removing the repeated branch, tag, and source comparisons. [BUG-119](../../BUGS.md#bug-119--e29-repeated-git-assertions-obscured-the-received-content)
 
 ### 1.0.8 · Updated 2026-12-09 13:21 UTC+01:00
 
-1. Removed the redundant commit-attribution check from the CLI route and renumbered its remaining transfer steps.
+1. Removed the redundant commit-attribution check from the CLI route and renumbered its remaining transfer steps. [BUG-118](../../BUGS.md#bug-118--e29-the-cli-required-a-redundant-cherry-pick-attribution-assertion)
 
 ### 1.0.7 · Updated 2026-12-09 13:17 UTC+01:00
 
-1. Split full-message and recent-history inspection into separate CLI steps and explained how to amend the pick or add a follow-up commit.
+1. Split full-message and recent-history inspection into separate CLI steps and explained how to amend the pick or add a follow-up commit. [BUG-117](../../BUGS.md#bug-117--e29-commit-inspection-and-message-editing-lacked-separate-steps)
 
 ### 1.0.6 · Updated 2026-12-09 12:59 UTC+01:00
 
-1. Explained that cherry-pick creates a local commit and showed how to read or edit its semantic message while preserving source attribution.
+1. Explained that cherry-pick creates a local commit and showed how to read or edit its semantic message while preserving source attribution. [BUG-116](../../BUGS.md#bug-116--e29-cherry-pick-hid-its-commit-and-semantic-message-behavior)
 
 ### 1.0.5 · Updated 2026-12-09 12:55 UTC+01:00
 
-1. Kept the terminal open when a command fails and made transfer commands select the receiver clone explicitly.
+1. Kept the terminal open when a command fails and made transfer commands select the receiver clone explicitly. [BUG-113](../../BUGS.md#bug-113--e29-can-fetch-from-the-wrong-checkout-and-close-the-training-shell)
 
 ### 1.0.4 · Updated 2026-12-09 12:50 UTC+01:00
 
-1. Split the CLI and VS Code partner transfer into separate actions and explained when to fetch, pull, and use the exercise tags.
+1. Split the CLI and VS Code partner transfer into separate actions and explained when to fetch, pull, and use the exercise tags. [BUG-112](../../BUGS.md#bug-112--e29-combines-distinct-partner-transfer-actions-in-one-step)
 
 ### 1.0.3 · Updated 2026-12-09 12:34 UTC+01:00
 
-1. Replaced the Python launchers for database work with direct SQLcl and SQL*Plus commands in both modes.
+1. Replaced the Python launchers for database work with direct SQLcl and SQL*Plus commands in both modes. [BUG-111](../../BUGS.md#bug-111--e29-routes-learner-sqlcl-commands-through-a-python-launcher)
 
 ### 1.0.2 · Updated 2026-12-09 12:28 UTC+01:00
 
-1. Clarified what setup creates, what the migration deploys, and how to open the app and sign in.
+1. Clarified what setup creates, what the migration deploys, and how to open the app and sign in. [BUG-115](../../BUGS.md#bug-115--e29-setup-jargon-obscured-the-learners-apex-sign-in)
 
 ### 1.0.1 · Updated 2026-12-09
 
-1. Clarified the two ways to start the exercise and the completed-app shortcut.
-2. Moved package links to the deployment steps and removed internal project records from the introduction.
+1. Clarified the two ways to start the exercise and the completed-app shortcut. [BUG-107](../../BUGS.md#bug-107--e29-learner-introduction-includes-sprint-evidence-and-credential-history) · [BUG-108](../../BUGS.md#bug-108--e29-shortcut-uses-an-unclear-retained-app-label)
+2. Moved package links to the deployment steps and removed internal project records from the introduction. [BUG-106](../../BUGS.md#bug-106--e29-introduction-exposes-design-and-acceptance-records) · [BUG-109](../../BUGS.md#bug-109--e29-receiving-pull-request-explanation-ends-with-a-detached-e28-link) · [BUG-110](../../BUGS.md#bug-110--e29-leads-with-internal-bug-releases-and-verification-history)
 
 ### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
 
-1. Linked both modes to Foundation desktop and Podman prerequisites.
-2. Added the shared lab readiness check before the migration and browser target writes.
+1. Linked both modes to Foundation desktop and Podman prerequisites. [BUG-105](../../BUGS.md#bug-105--e29-and-e30-assume-a-preprovisioned-learner-desktop)
+2. Added the shared lab readiness check before the migration and browser target writes. [BUG-105](../../BUGS.md#bug-105--e29-and-e30-assume-a-preprovisioned-learner-desktop)

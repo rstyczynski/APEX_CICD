@@ -221,3 +221,809 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
 - **Symptom and cause.** A standalone BUG-69 section lists five releases, contract versions and internal verification before setup. The preceding example cites an older page package, so the learner sees competing deployment references before the relevant steps.
 - **Fix and verification.** Placed package links in the installation chapters and retained the expected contract checks. All five release assets resolve and all 78 command and SQL blocks match the live baseline. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
+
+## BUG-61 — Progress checkout omits the required evidence branch
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** A default checkout lacks the native helper. The setup names only the repository. [Original setup](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L38)
+- **Fix and verification.** Both entry routes now clone the named evidence branch, select the required paths and establish the progress working directory. Fresh checkouts supplied the native helper and SQL. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-62 — Migration commands continue after an unexpected interruption result
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** A plain Bash shell continues after false or a missing marker and can reach deployment after a failed check. [Original interruption block](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L354)
+- **Fix and verification.** The grouped Bash blocks require the expected interruption marker and propagate traffic, recovery and deployment failures. All twelve shell scenarios passed. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-63 — VS Code readers cannot see the required native commands
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** The selector hides the CLI blocks referenced by the integrated-terminal instructions. The graphical setup leaves shell paths undefined. [Original VS Code instructions](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L207)
+- **Fix and verification.** Both rendered modes now expose the working-directory setup, qualified tool setup and native commands. Browser mode switching and actual native readbacks passed. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-64 — Retained browser case invites a second submission
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** The chapter 9 shortcut points at a completed app while instructing readers to capture its original state and submit again. [Original chapter 9](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L483)
+- **Fix and verification.** The retained route now uses read-only assertions. The fresh route checks the original state before permitting a write. Both installed targets refused the fresh-target guards. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-65 — Partner checkout is early in CLI and absent in VS Code
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** The transfer needs only the receiver clone and the partner remote. The CLI clones the partner early and the graphical route assumes it exists later. [Original clone order](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L44) · [Original tag selection](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L171)
+- **Fix and verification.** The transfer now clones the receiver, fetches the GitHub sender inside it, and delays the partner checkout until release inspection. Fresh CLI and VS Code replays produced the accepted source tree. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-66 — VS Code operations lack adjacent screenshots
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** The source provides representative pictures for grouped operations. Remote setup, fetch, branch and pick controls are among the uncovered steps. [Original graphical walkthrough](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L57)
+- **Fix and verification.** The VS Code instructions now place real dark-theme captures beside the operations. All 68 figures visible in the live VS Code mode loaded successfully. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+- **FR-14 follow-up.** Added the actual evidence checkout, Bash profile selection and initialized terminal, and the Dark Modern receiver folder chooser. Chromium checked all 72 visible figures and the mode switch in the local and published editions. [Local walkthrough](progress/E.29/sprint_E.29_user_manual.html?mode=vscode) · [Published walkthrough](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode) · [FR-14 verification receipt](progress/E.29/tests/fr14-walkthrough-coverage.json).
+
+## BUG-67 — Standalone chapter 9 uses an undefined checkout path
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** The last assertion uses E29_WORK from chapter 1 after the chapter 9 setup defines only E29_UI_WORK. [Original independent assertion](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/sprint_E.29_lesson.md#L625)
+- **Fix and verification.** Chapter 9 now acquires its own progress and tagged application checkouts. Both read-only assertions passed in a separate fresh exercise directory. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-68 — Two gallery links target a retired requirement heading
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** Both login captures retain the pending R29-2 fragment after the heading changed to verified. [Original gallery links](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/progress/E.29/screenshots/captures.json#L16)
+- **Fix and verification.** Both gallery evidence links now point to the current R29-2 fragment. The published gallery entries and destination heading were verified. [Verification record](progress/E.29/tests/post-closure-manual-verification.md)
+
+## BUG-70 — Native deployment accepts a directory without project metadata at preflight
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure validation
+- **Symptom and cause.** Source inspection found that native.py checks the project version only when the metadata file exists. Missing metadata permits execution to proceed to credential lookup. [Native preflight](https://github.com/rstyczynski/APEX_CICD/blob/51a1327cb3142cca5fba2e1de77aafe88408c71a/sprint-work/E.29/native.py#L16)
+- **Fix.** Require the selected checkout to declare SQLcl 25.4.1.0 in readable project metadata before launching SQLcl or looking up credentials. Keep the executable release and build check. [Published helper](https://github.com/rstyczynski/APEX_CICD/blob/b37dc35c5613aec0e73d3236e5bfaa4ebf6bf1b5/sprint-work/E.29/native.py)
+- **Verification.** Regression tests covered missing, invalid, incomplete and incompatible metadata and a wrong executable build. All five release tags used by the lesson declare the qualified release. Matching metadata passed a connection-free invocation with the pinned executable. [Verification record](progress/E.29/sprint_E.29_manual_publication.md#deployment-preflight-and-reviewed-release-introduction)
+
+## BUG-71 — E.29 walkthrough screenshots render too large
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 HTML user manual
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure Product Owner review
+
+- **Symptom.** The published walkthrough makes screenshots too large to read comfortably in sequence. In VS Code mode, the narrow built-in Git extension capture fills the same column width as the wide Show Extensions capture above it and takes up more than a screen. [Cropped Product Owner screenshot](progress/bugs/BUG-71-e29-oversized-screenshots.png)
+- **Root cause.** The manual applies `width: 100%` to every inline screenshot. This scales the 600 × 850 Git capture to the same display width as the 1204 × 356 Show Extensions capture. [Manual HTML](progress/E.29/sprint_E.29_user_manual.html)
+- **Fix.** Regular screenshots use up to two-thirds of the lesson column. Menus and cropped panels use a proportional share based on the width of a regular capture. Inline images retain their aspect ratio, stay within 65% of the viewport height and 34rem, and shrink when space is limited. Each preview opens the original image on click. [Lesson source](progress/E.29/sprint_E.29_lesson.md) · [Local manual](progress/E.29/sprint_E.29_user_manual.html)
+- **Verification.** Chrome 158 checked all 10 CLI and 74 VS Code screenshot placements at 1440 × 900, 390 × 844, and 320 × 568. All visible images loaded and fit within their width and height limits without cropping, distortion, upscaling, or page overflow. The built-in Git preview measured 304 × 431 CSS pixels on desktop and 90 × 128 at 390 pixels. Mode switching and opening and closing the original-image viewer passed at all three sizes. The 74 embedded image payloads match the pre-fix manual byte for byte.
+
+## BUG-74 — E.29 manual lacks an introduction to the reviewed release path
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, Hello/World partner transfer manual
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure documentation audit
+
+- **Symptom.** The published CLI and VS Code editions give a lesson summary and replay routes before setup. They leave the reader to piece together how the receiving PR, required check, release tag and downloadable artifact relate to the Home-page change. [Published manual](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode)
+- **Root cause.** The lesson introduces PR evidence during candidate review and release identities during the deployment exercise. The opening describes the lab and chapter sequence. [Manual source](progress/E.29/sprint_E.29_user_manual.md#1-prepare-the-exact-application-and-toolchain)
+- **Fix.** Publish a shared introduction before setup. It links to E.28 for PR basics and explains how the receiving check, reviewed merge, release tag and native package lead to the verified greeting. [FR-17](docs/srs.md#fr-17--introduce-git-and-github-concepts-in-foundation-manuals)
+- **Verification.** Chrome passed both modes on the local and prepared editions. Both live mode URLs served the prepared HTML byte for byte, and the linked E.28 introduction was confirmed live. [Verification record](progress/E.29/sprint_E.29_manual_publication.md#deployment-preflight-and-reviewed-release-introduction)
+
+## BUG-82 — E.29 page replay and migration still disable automatic tag following
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, page transfer and migration walkthrough, Markdown demo and demonstration deck
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure tag-fetch audit
+
+- **Symptom.** The published walkthrough contains eleven uses of `--no-tags` in CLI mode and eight in VS Code mode. The Markdown demo contains eleven and the published deck contains two. The flag appears in the page transfer, its source-attribution check and the corrected BUG-69 migration replay setup. [Published CLI walkthrough](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli) · [Published VS Code walkthrough](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode) · [Markdown demo](progress/E.29/sprint_E.29_increment_demo.md) · [Published deck](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/sprint_E.29_increment_demo.pptx)
+- **Root cause.** The transfer and native replay setup combine explicit tag selection with automatic tag suppression, including when fetching a release tag from `origin`. [Lesson source](progress/E.29/sprint_E.29_lesson.md#replay-selection-from-the-recorded-receiving-main)
+- **Fix.** The walkthrough, Markdown demo and deck use default Git fetch behavior. The page replay and corrected migration still explicitly fetch the named training tags. [FR-20](docs/srs.md#fr-20--preserve-tag-identity-during-cross-repository-fetches)
+- **Verification.** A fresh page replay preserved the receiver’s existing tags and matched the accepted pick’s source tree and attribution. All five corrected release tags fetched with default Git behavior matched their published `SOURCE_SHA` and recorded ZIP digest. Both published modes and the deck matched the revised files byte for byte. [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48097645341)
+
+## BUG-92 — E.29 fresh Git clone cannot commit the page transfer without a configured identity
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, page transfer walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** With global and system Git configuration disabled, the historical page cherry-pick fails with `fatal: no email was given and auto-detection is disabled`. The walkthrough assumes a configured committer before the CLI cherry-pick and the VS Code Graph cherry-pick and amend.
+- **Fix and verification.** The shared setup now sets a synthetic identity in the exercise clone. With global and system Git configuration disabled, the replay produced the expected source trailer, baseline parent and complete receiving source diff. [Replay evidence](progress/E.29/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-93 — E.29 fresh browser replay starts after the required baseline deployment
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, fresh before-and-after browser walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The fresh route starts with a baseline observation that expects the legacy app, seed history and optional choices. The independent chapter setup only clones the receiver, and chapter 4 installs into the separate migration app. A newly provisioned visual target has none of the required objects.
+- **Fix and verification.** Added fresh provisioning, verification and installation of the immutable partner baseline under the visual mapping. Authenticated Chrome confirmed the before/after controls and one exact greeting after refresh. Independent SQL confirmed the original row and both configurations. [Replay evidence](progress/E.29/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-94 — E.29 cleanup can delete its checkout before using the cleanup helper
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, tutorial cleanup
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** Accepting the first removal prompt removes the progress checkout and the only generated role input before the Oracle cleanup commands. The later block requests all historical profiles, and an independent chapter 9 sparse checkout excludes the helper. The appended cleanup exists only in generated Markdown and is lost on regeneration.
+- **Fix and verification.** Moved cleanup into the lesson source and limited it to fresh targets with a role file created in the exercise. The clone-removal block refused before database cleanup. Both Oracle targets and their private role files and application clones were removed, and both progress checkouts remained. [Replay evidence](progress/E.29/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-95 — E.29 failed target preparation leaves an unusable role file
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, fresh target preparation
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The previous provisioning attempt returned ORA-20401 for an occupied schema. The helper writes its newly generated password before Oracle accepts the target, so the file survives the refusal and the next attempt on the same path fails with `FileExistsError`.
+- **Fix and verification.** Kept exclusive reservation and removed the reserved file on provisioning failure. Two live refusals on the same path both reached Oracle and left the path absent. An existing file remained intact. [Replay evidence](progress/E.29/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-111 — E.29 routes learner SQLcl commands through a Python launcher
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner execution of the native Oracle and SQLcl workflow
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the trainee walkthrough
+- **Symptom and cause.** The CLI and VS Code learner instructions ask trainees to invoke `native.py` for native deploy, migration, and verification steps. They describe the runner's internals instead of showing the actual SQLcl entry point and arguments.
+- **Fix.** Both modes now show direct SQLcl calls for deployment, migration, and verification and direct SQL*Plus calls for provisioning and cleanup. SQLcl saves connections in the exercise’s private directory. Each deploy checks for a successful Liquibase update because the pinned client can exit zero after rejecting command arguments. The deployment SQL quotes both paths.
+- **Verification.** Rebuilt the Markdown and HTML and checked the Bash blocks for syntax and launcher regressions. On the local Podman lab, a disposable workspace schema passed direct provisioning, duplicate refusal, concurrent SQLcl sign-in, the 36-changeset baseline deployment with spaces in both input paths, the expected Hello rollback, and SQL*Plus cleanup. The browser and full migration sequence were outside this verification run. [E.29 learner source](progress/E.29/sprint_E.29_lesson.md)
+
+## BUG-112 — E.29 combines distinct partner transfer actions in one step
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner partner transfer and receiving review
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the trainee walkthrough
+- **Symptom and cause.** The transfer block combines remote registration, fetching, branch creation, cherry-picking and verification. Learners have no checkpoint between updating their view of partner history and selecting the tagged change.
+- **Fix and verification.** Split the CLI and VS Code replay into numbered steps with checkpoints. Fetching partner history, fetching the fixed tags, creating the branch, cherry-picking and reviewing each have their own instructions. The optional pull runs only on a clean partner checkout on main. In two fresh receiver clones, the CLI blocks and the Git equivalents of the VS Code actions produced the reviewed two-file source tree, historical parent and full source attribution. The optional pull fast-forwarded the separate partner clone, left the receiver branch unchanged and refused a dirty partner checkout. The rebuilt manual passed static checks.
+
+## BUG-113 — E.29 can fetch from the wrong checkout and close the training shell
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, partner transfer and learner terminal
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner replay
+- **Symptom and cause.** The partner remote and fetch appeared in the progress checkout. Git could not fetch the receiving baseline tag from the progress repository's origin. The walkthrough's persistent Bash error-exit setting closed the terminal on that failure.
+- **Fix and verification.** The commands select the receiver path directly. Explicit failure checks stop dependent operations inside their block. Reproduced a missing tag from the progress directory and confirmed that the shell stayed open. Fetched the published baseline tag successfully in the learner’s actual receiver clone, which remains on main.
+
+## BUG-114 — E.29 CLI reviews a historical PR without creating a trainee PR
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner receiving pull request
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the trainee walkthrough
+- **Symptom and cause.** The CLI exercise ends the trainee’s work at a local cherry-pick, then opens the already-merged PR #1. The receiver’s shared main already includes the transferred change.
+- **Fix and verification.** The CLI trainee publishes a run-specific base from the recorded baseline and a head containing their cherry-pick, then opens, reviews, and merges their own PR. The introduction diagrams the transfer and PR direction. The real receiver accepts merge commits and its native workflow filters for the shared main. Exact push commands succeeded on a disposable Git remote, producing the expected two-file comparison and a local merge without changing shared main. GitHub CLI arguments were checked with a test double. Hosted PR creation remains the trainee’s action. [E.29 learner source](progress/E.29/sprint_E.29_lesson.md)
+
+## BUG-115 — E.29 setup jargon obscured the learner's APEX sign-in
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The introduction exposed internal schema names before explaining what the learner installs or signs in to.
+- **Fix.** Explained what prerequisites create, what the exercise deploys, and which user opens the app. Recorded in walkthrough 1.0.2. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-116 — E.29 cherry-pick hid its commit and semantic message behavior
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The learner was asked to cherry-pick without knowing Git creates a commit immediately or reuses the source message.
+- **Fix.** Explained the default message, source attribution and how to edit the subject. Recorded in walkthrough 1.0.6. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-117 — E.29 commit inspection and message editing lacked separate steps
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Full message, recent history and editing were treated as one action, obscuring when amend is safe.
+- **Fix.** Separated message and history, and placed amend and follow-up guidance after a successful pick. Recorded in walkthrough 1.0.7. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-118 — E.29 the CLI required a redundant cherry-pick attribution assertion
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The learner had to run a shell comparison of Git's source trailer after inspecting the commit.
+- **Fix.** Removed the extra assertion from the CLI route. Recorded in walkthrough 1.0.8. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-119 — E.29 repeated Git assertions obscured the received content
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Parent, tag and tree comparisons repeated guarantees Git already supplies in the learner sequence.
+- **Fix.** Kept the native transfer steps and the meaningful content review. Recorded in walkthrough 1.0.9. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-120 — E.29 the receiving PR diagram did not follow the established visual model
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The new exercise's diagram used a different visual structure from E.28.
+- **Fix.** Replaced it with a draw.io export aligned with the E.28 model. Recorded in walkthrough 1.1.1. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-121 — E.29 pR base setup introduced unnecessary local branch preparation
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The historical starting point already existed as a tag, but the practice base used extra setup.
+- **Fix.** Pushed the tagged commit directly to the practice base. Recorded in walkthrough 1.1.2. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-122 — E.29 pR push examples masked native Git path errors
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The CLI wrapped receiver path setup and failure behavior in shell substitutions.
+- **Fix.** Passed the receiver path directly and let Git report errors. Recorded in walkthrough 1.1.3. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-123 — E.29 pR branch aliases obscured the names GitHub would show
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Multiple variables hid the two actual practice branch names.
+- **Fix.** Put both branch names in the Git commands. Recorded in walkthrough 1.1.4. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-124 — E.29 the PR base refspec peeled a lightweight tag unnecessarily
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The extra commit dereference complicated a direct push from the exercise tag.
+- **Fix.** Used the lightweight tag directly while retaining the branch destination. Recorded in walkthrough 1.1.5. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-125 — E.29 the CLI PR review omitted the GitHub web interaction
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The learner could create a PR without knowing where to review the diff in GitHub.
+- **Fix.** Showed the native browser-opening command and the Files changed view. Recorded in walkthrough 1.1.6. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-126 — E.29 pR screenshots omitted the full review context
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A partial view did not show how the Conversation and Files changed pages related to the same PR.
+- **Fix.** Published both full-page views from the same practice PR. Recorded in walkthrough 1.1.7. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-127 — E.29 practice branch isolation lacked an explanation
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The branch names included an opaque suffix derived from the exercise directory.
+- **Fix.** Explained how that suffix gives each learner a separate head and base. Recorded in walkthrough 1.1.8. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-128 — E.29 practice branch names repeated the suffix expression
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The two branch names duplicated shell parameter expansion and made it hard to see the shared value.
+- **Fix.** Assigned the suffix once and reused it. Recorded in walkthrough 1.1.9. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-129 — E.29 cLI transfer instructions ran from the support checkout
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The learner's working directory was the progress repository, so Git examples repeatedly redirected to the receiver.
+- **Fix.** Moved the CLI transfer and PR work into the receiver and used the progress checkout for support files. Recorded in walkthrough 1.1.10. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-130 — E.29 the merge command added a distracting shell guard
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The saved PR URL was wrapped in a custom parameter error at a step where GitHub CLI handles invalid input.
+- **Fix.** Passed the URL variable directly to the merge command. Recorded in walkthrough 1.1.11. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-131 — E.29 the partner clone command exceeded the terminal block width
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Long URL and destination operands appeared on the same line.
+- **Fix.** Wrapped the clone command at its argument boundaries. Recorded in walkthrough 1.1.12. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-132 — E.29 optional partner synchronization used redundant Bash tests
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** An optional native pull was hidden behind several shell guards.
+- **Fix.** Reduced the step to a single fast-forward pull. The following edition removed the optional step entirely. Recorded in walkthrough 1.1.13. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-133 — E.29 the partner was pulled immediately after a fresh clone
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A new clone already had the required history and later release steps select fixed tags.
+- **Fix.** Removed the redundant pull. Recorded in walkthrough 1.1.14. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-134 — E.29 the ZIP deploy looked like a second way to cherry-pick
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The transition omitted the difference between selecting source and installing an application release.
+- **Fix.** Explained why the learner deploys a release ZIP after reviewing the source. Recorded in walkthrough 1.1.15. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-135 — E.29 chapter 4 steps lacked a purpose
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Checkout, tags, downloads and installs were shown before the learner knew what each one accomplishes.
+- **Fix.** Added purpose at each step from release selection to the browser checkpoint. Recorded in walkthrough 1.1.16. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-136 — E.29 the lab check depended on the wrong relative directory
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The documented relative path failed from the exercise parent directory.
+- **Fix.** Addressed the script through the recorded progress checkout. Recorded in walkthrough 1.1.17. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-137 — E.29 the lab check rejected a new shell before reporting tool availability
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A hidden tool-cache environment variable was assumed in a fresh shell.
+- **Fix.** Documented tool selection in that edition. Later editions put Java and SQLcl on PATH before a readable startup check. Recorded in walkthrough 1.1.18. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-138 — E.29 required tools and pinned builds were not validated at startup
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Learners reached deployment without knowing which tools were missing or mismatched.
+- **Fix.** Added one numbered read-only check for both modes before cloning, with installation guidance in the prerequisites. Recorded in walkthrough 1.2.0. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-139 — E.29 native examples assumed a private SQLcl executable path
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The walkthrough used a checkout-specific executable path after the learner had configured the shell.
+- **Fix.** Ran SQLcl from PATH using the pinned build. Recorded in walkthrough 1.2.0. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-140 — E.29 tool PATH and lab checks appeared too late
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A trainee could run the check before knowing where to select the pinned tools, and lab readiness was checked deeper in the exercise.
+- **Fix.** Put the macOS PATH instructions immediately before the tool check and moved the lab check beside progress checkout setup. Recorded in walkthrough 1.2.1. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-141 — E.29 schema provisioning mixed reference SQL and learner action
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The reader could not tell whether they should paste the SQL or run the Bash action, and success was unclear.
+- **Fix.** Identified the one action, folded reference SQL and showed the expected saved connection result. Recorded in walkthrough 1.2.2. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-142 — E.29 release deployment commands were buried in Bash scaffolding
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Repeated wrapper logic obscured the native command that the learner was meant to practice.
+- **Fix.** Exposed PROJECT DEPLOY directly at each native release step. Recorded in walkthrough 1.2.3. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-143 — E.29 sQLcl home setup was a separate Bash exercise
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Learners had to create private SQLcl directories and helper state by hand before provisioning.
+- **Fix.** Created the private SQLcl directory during target setup. Recorded in walkthrough 1.2.4. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-144 — E.29 deployment and browser examples duplicated read-only SQLcl checks
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Separate copies of tool and log checks added material the learner had to maintain in the shell.
+- **Fix.** Reused the same read-only checks beside the native commands. Recorded in walkthrough 1.2.4. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-145 — E.29 the baseline clone repeated tag selection
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The CLI cloned the partner, fetched the same tag and then selected it in separate operations.
+- **Fix.** Cloned the partner directly at the baseline tag. Recorded in walkthrough 1.2.5. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-146 — E.29 the walkthrough made fetch and clone look interchangeable
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Both actions took data from the same partner without explaining their different destinations.
+- **Fix.** Explained that fetch makes the partner commit available inside the receiver and clone provides a separate working copy for the release. Recorded in walkthrough 1.2.6. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-147 — E.29 repeating schema setup failed silently
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** An existing exercise marker caused an unexplained early return.
+- **Fix.** Explained the already-prepared state and the next step. Recorded in walkthrough 1.2.7. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-148 — E.29 the walkthrough pasted provisioning internals into the learner's shell
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Password generation, logging and schema setup dominated the learner action.
+- **Fix.** Put setup next to the repository SQL and showed one invocation with the expected connection name. Recorded in walkthrough 1.2.8. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-149 — E.29 the lab could fail after the learner had completed Git work
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Lab readiness and target setup first appeared alongside deployment.
+- **Fix.** Moved both to Chapter 1 before cloning application repositories. Recorded in walkthrough 1.2.9. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-150 — E.29 a retained app produced an unclear baseline refusal
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The error suggested an unrelated chapter when the learner already had a baseline or update.
+- **Fix.** Identified the resume point based on the installed Home page. Recorded in walkthrough 1.2.10. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-151 — E.29 the baseline step had no clear state check on rerun
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A learner could treat the initial installation as a repeat step on an existing app.
+- **Fix.** Added an explicit empty-target or resume route. Later versions expressed the route in the lesson instead of an inline SQL guard. Recorded in walkthrough 1.2.11. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-152 — E.29 the Home page update was prepared before learners confirmed the baseline
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The order made the clean install look like it required a previously installed package.
+- **Fix.** Ordered baseline download, deployment and confirmation before the update in both modes. Recorded in walkthrough 1.2.12. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The previously recorded Chapter 9 native browser replay exercised the baseline and update in sequence on the separate practice app. The tutorial now ends in Chapter 4.
+
+## BUG-153 — E.29 baseline deployment accumulated a custom state wrapper
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A shell case statement and SQL probes distracted from the native deploy.
+- **Fix.** Kept the version check and PROJECT DEPLOY and put resume guidance in prose. Recorded in walkthrough 1.2.13. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-154 — E.29 the baseline example omitted expected deployment output
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Learners could not tell an initial Liquibase run from a successful no-op repeat.
+- **Fix.** Published both expected outputs using the observed changeset counts. Recorded in walkthrough 1.2.14. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-155 — E.29 reset recovery omitted the saved SQLcl connection
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Removing the exercise target also removed the saved connection, leaving Unknown connection at deploy time.
+- **Fix.** Linked the error to the target setup and explained the saved connection lifecycle. Recorded in walkthrough 1.2.15. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-156 — E.29 a clean clone was missing three setup files
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The live guide was newer than the progress checkout and referenced files that existed only locally.
+- **Fix.** Published the setup shell file, adjacent SQL and read-only checks, and pinned every setup route to the matching walkthrough tag. Recorded in walkthrough 1.2.16. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Fresh tagged checkouts in both modes found the three setup files. Startup passed in Bash and the VS Code integrated terminal.
+
+## BUG-157 — E.29 baseline sign-in named the account without the password source
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The trainee saw LAB_USER at the prompt with no reminder of the setup password.
+- **Fix.** Put the password-manager and lab-operator routes beside baseline sign-in. Recorded in walkthrough 1.2.17. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The dated changelog records the correction. This backfill records the documented change and makes no additional runtime claim.
+
+## BUG-158 — E.29 instructions missed the saved password on the prepared Mac
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The instructor lab already had a local credential file, while the instructions described only the new-lab setup.
+- **Fix.** Added a command that prints only LAB_USER from the existing local file. Recorded in walkthrough 1.2.18. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The exact rendered command returned one value from the prepared Mac without recording the password in the HTML or verification output.
+
+## BUG-159 — E.29 chapter 4 asked learners to prepare data for a different exercise
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The extra choices and verification narrative belonged to the separate browser submission exercise.
+- **Fix.** Reduced Chapter 4 to a check of the actual updated Home page and linked the separate exercise at that time. Recorded in walkthrough 1.2.19. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The rendered Chapter 4 checkpoint contained no setup SQL. The separate Chapter 9 exercise still contained the choices SQL in that edition.
+
+## BUG-160 — E.29 the updated Home page check omitted its sign-in details
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** A learner returning to the app had to hunt for the username and password instructions.
+- **Fix.** Placed LAB_USER and the same password lookup at the update checkpoint. Recorded in walkthrough 1.2.20. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Both published modes showed LAB_USER and the local password lookup with the updated Home page.
+
+## BUG-161 — E.29 the updated Home page had no marked expected result
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The trainee had to infer which control changed from a text description alone.
+- **Fix.** Added a real app screenshot with the changed action outlined. Recorded in walkthrough 1.2.20. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The live desktop and narrow viewport checks confirmed the visible outline aligns with the updated button.
+
+## BUG-162 — E.29 the page-transfer lesson continued past its intended finish
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The learner had already fetched, picked, reviewed, and deployed the change but still faced several new chapters.
+- **Fix.** Ended the core lesson at Save partner greeting. Recorded in walkthrough 2.0.0. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The published CLI and VS Code modes were checked for exactly four numbered chapters and the marked final checkpoint.
+
+## BUG-163 — E.29 the advanced migration had no separate exercise or backlog item
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129 and PBI-134, page transfer and advanced migration exercise
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** Foundation and consumer cutovers were embedded in the page-transfer lesson with no distinct learning goal or handoff.
+- **Fix.** Moved Chapters 5–8 to the PBI-134 exercise draft and design. Recorded in walkthrough 2.0.0. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The [exercise draft](docs/training/advanced-foundation-migration/exercise.md) contains the four moved sections and links to the [design](docs/training/advanced-foundation-migration/design.md). A new learner replay of the advanced draft remains planned.
+
+## BUG-164 — E.29 cleanup and the historical browser replay extended the core finish
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, E.29 learner walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review or replay, recorded retrospectively
+- **Symptom and cause.** The post-deployment inspection and cleanup read like required chapters for all learners.
+- **Fix.** Made cleanup optional and kept the former browser replay at the historical source tag. Recorded in walkthrough 2.0.0. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** The new published lesson contains optional cleanup and links to the [historical walkthrough source](https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v1.2.20/progress/E.29/sprint_E.29_lesson.md#resume-the-prepared-before-and-after-browser-case).
+
+## BUG-165 — E.29 baseline check has no marked screenshot
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, baseline APEX checkpoint
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the Chapter 4 baseline checkpoint
+- **Symptom and cause.** The baseline checkpoint described the expected Home page in text only. The partner update already had a screenshot with the changed action marked.
+- **Fix.** Added the captured baseline Home page with **Create greeting** outlined using the same presentation as the partner update. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Rebuilt the shared walkthrough and checked the two images and their annotations for both learner modes.
+
+## BUG-166 — E.29 cleanup is missing from chapter navigation
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner cleanup
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the shortened walkthrough
+- **Symptom and cause.** Optional cleanup was moved into a collapsible block under Chapter 4 and lost its entry in the table of contents.
+- **Fix.** Restored Cleanup as an unnumbered chapter-level section while keeping it optional. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Rebuilt the shared walkthrough and verified the Cleanup heading and its table-of-contents link. The existing cleanup commands are unchanged.
+
+## BUG-167 — E.29 introduction does not explain the two deployments
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner overview and deployment sequence
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the Chapter 4 handoff
+- **Symptom and cause.** The opening names a baseline and an update in passing. It does not explain that the learner first installs the original app and then applies the partner update to the same target.
+- **Fix.** Added a numbered overview in both modes that names the before and after buttons, ZIP versions and the same app ID. The PR step describes the action for each mode. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Rebuilt the shared walkthrough and checked the overview, both mode-specific PR actions and the version footer.
+
+## BUG-168 — E.29 VS Code learners do not create their own PR
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner receiving PR
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of CLI and VS Code parity
+- **Symptom and cause.** The CLI path creates and merges a learner PR, while the VS Code path ends its practice at the cherry-pick and switches to an already merged example.
+- **Fix.** Share the practice PR commands in both modes and run them in integrated Bash for VS Code. The common head push works from either exercise branch. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Ran the updated PR commands in VS Code integrated Bash. The [practice PR](https://github.com/rstyczynski/APEX_CICD_E.29/pull/7) contained the two expected APEX file changes and merged into its practice base. Compared the shared main ref before and after the replay.

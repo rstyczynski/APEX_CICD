@@ -12,18 +12,18 @@ figure img {
 /* Text roles: narrative, executable examples, checkpoints, and references. */
 p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5em 0;padding:4px 20px;border-left:4px solid #6c94b2;background:#f1f6fa}p.checkpoint{padding:16px 20px;border-left:4px solid #278166;background:#eef8f3;border-radius:0 6px 6px 0}p.alternative{padding:12px 18px;border-left:4px solid #467ea5;background:#edf5fb}div.sourceCode{margin:1.5em 0;border-radius:8px;overflow:hidden;background:#102739}div.sourceCode::before{display:block;padding:7px 20px;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#1a3b50;color:#d9ecf7}div.sourceCode:has(code.bash)::before{content:'Terminal · Bash'}div.sourceCode:has(code.sql)::before{content:'SQL · Reference source'}div.sourceCode pre{margin:0;border-radius:0}pre code{white-space:pre;overflow-wrap:normal}section#reference-receiving-sql-and-real-validation{margin-top:4rem;border-top:4px solid #91adc2}section#published-source-identities p{font-size:.92em;overflow-wrap:anywhere}@media print{div.sourceCode{break-inside:avoid}pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere}p.checkpoint{break-inside:avoid}div.sourceCode::before{color:#172b3b;background:#e4edf3}}
 
-.e29-home-update p {
+.e29-home-checkpoint p {
   position: relative;
   margin: 1rem 0;
 }
 
-.e29-home-update img {
+.e29-home-checkpoint img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.e29-update-outline {
+.e29-control-outline {
   position: absolute;
   top: 31.7%;
   left: 31.4%;
@@ -33,4 +33,11 @@ p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5e
   border: 3px solid #b21f2d;
   border-radius: 6px;
   pointer-events: none;
+}
+
+.e29-home-baseline .e29-control-outline {
+  top: 30%;
+  left: 8.7%;
+  width: 11.3%;
+  height: 11.2%;
 }
