@@ -1068,3 +1068,11 @@ Provide a graphical walkthrough of the E.27 Foundation partner transfers in Micr
 Test: Follow the illustrated walkthrough in fresh training clones, demonstrate one fix transferred from 1.x to 2.x and three dependent changes transferred back with diagnostics excluded, verify source attribution and before/after comparisons, and confirm screenshots show the actual VS Code execution, match the written steps, contain only the intended application window and disclose no sensitive information in images, chat/tool output or retained artifacts.
 
 Status: Done
+
+### PBI-134. Teach the staged Foundation upgrade as an advanced exercise
+
+Provide a separate advanced exercise for learners who have completed the E.29 page transfer. Show how to upgrade the shared Foundation database API and migrate Hello and World independently while preserving greeting history and configuration. Give CLI and VS Code learners a way to verify that the other component remains available during each maintenance window.
+
+Test: Replay both modes from the E.29 handoff and demonstrate mixed-version operation, successful reads and writes by the active component during each window, rollback and retry, and intact history and configuration after both migrations.
+
+Status: Proposed
