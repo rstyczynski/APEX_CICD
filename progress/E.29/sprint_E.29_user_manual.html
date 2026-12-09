@@ -317,7 +317,7 @@ access to the E.29 receiver. Choose a new exercise folder for each
 replay.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e29-lesson.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--filter</span><span class="op">=</span>blob:none <span class="at">--sparse</span> <span class="dt">\</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v1.2.16 <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v1.2.17 <span class="dt">\</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set <span class="at">--no-cone</span> <span class="st">&#39;/sprint-work/E.29/&#39;</span> <span class="st">&#39;/progress/E.29/tests/&#39;</span> <span class="st">&#39;/docs/training/scripts/&#39;</span> <span class="kw">&amp;&amp;</span></span>
@@ -1173,8 +1173,12 @@ were already applied. Continue to the baseline check.</p>
 <section id="confirm-the-baseline" class="level3">
 <h3>Confirm the baseline</h3>
 <p>Open <a href="http://127.0.0.1:8080/ords/f?p=829003:1">app 829003</a>
-as <code>LAB_USER</code>. Confirm that the Home page title is
-<strong>APEX Delivery Laboratory</strong> and the button reads
+and sign in as <code>LAB_USER</code>. Use the password from your
+password manager that you entered at the <strong>New LAB_USER
+password</strong> prompt during <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">Foundation
+lab setup</a>. If someone set up the lab for you, ask your lab operator
+for the <code>LAB_USER</code> password. Confirm that the Home page title
+is <strong>APEX Delivery Laboratory</strong> and the button reads
 <strong>Create greeting</strong> before preparing the update.</p>
 </section>
 <section id="download-and-verify-the-home-page-update" class="level3">
@@ -2531,7 +2535,7 @@ shell before cloning. The setup also creates a private SQLcl home and
 loads the same two read-only checks used in chapter 4.</p>
 <div class="sourceCode" id="cb91"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e29-inspect.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--filter</span><span class="op">=</span>blob:none <span class="at">--sparse</span> <span class="dt">\</span></span>
-<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v1.2.16 <span class="dt">\</span></span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v1.2.17 <span class="dt">\</span></span>
 <span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set <span class="at">--no-cone</span> <span class="st">&#39;/sprint-work/E.29/&#39;</span> <span class="st">&#39;/progress/E.29/tests/&#39;</span> <span class="st">&#39;/docs/training/scripts/&#39;</span> <span class="kw">&amp;&amp;</span></span>
@@ -2990,7 +2994,7 @@ lesson · E.30 Partner branches and releases (CLI)</a></p>
 lesson · E.30 Partner branches and releases (VS Code)</a></p>
 </div>
 </section>
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.29/sprint_E.29_lesson.md#version-history">1.2.16</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.29/sprint_E.29_lesson.md#version-history">1.2.17</a></footer>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }

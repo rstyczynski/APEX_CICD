@@ -176,7 +176,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.16 \
+  --branch training/e29/walkthrough-v1.2.17 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -971,7 +971,7 @@ On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. C
 
 ### Confirm the baseline
 
-Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) as `LAB_USER`. Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
+Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) and sign in as `LAB_USER`. Use the password from your password manager that you entered at the **New LAB_USER password** prompt during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If someone set up the lab for you, ask your lab operator for the `LAB_USER` password. Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
 
 ### Download and verify the Home page update
 
@@ -2258,7 +2258,7 @@ For either chapter 9 route, open a new Bash session and acquire the evidence che
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.16 \
+  --branch training/e29/walkthrough-v1.2.17 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -2750,6 +2750,10 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 1.2.17 · Updated 2026-12-09 21:51 UTC+01:00
+
+1. Explained where to get the `LAB_USER` password at the baseline sign-in.
 
 ### 1.2.16 · Updated 2026-12-09 21:40 UTC+01:00
 
