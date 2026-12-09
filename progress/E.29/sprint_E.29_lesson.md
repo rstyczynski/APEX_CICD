@@ -138,7 +138,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.17 \
+  --branch training/e29/walkthrough-v1.2.18 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -901,7 +901,16 @@ On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. C
 
 ### Confirm the baseline
 
-Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) and sign in as `LAB_USER`. Use the password from your password manager that you entered at the **New LAB_USER password** prompt during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If someone set up the lab for you, ask your lab operator for the `LAB_USER` password. Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
+Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) and sign in as `LAB_USER`. If you are using the already prepared lab with `~/projects/APEX_CICD/.local-apex/e1-secrets.json`, run this in a private terminal to display the saved `LAB_USER` password.
+
+```bash
+cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+```
+
+If you provisioned a new lab, use the password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your lab, use the password they gave you.
+
+Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
 
 ### Download and verify the Home page update
 
@@ -1653,7 +1662,7 @@ For either chapter 9 route, open a new Bash session and acquire the evidence che
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.17 \
+  --branch training/e29/walkthrough-v1.2.18 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -1995,6 +2004,10 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 1.2.18 · Updated 2026-12-09 21:57 UTC+01:00
+
+1. Added a command to display the saved `LAB_USER` password on the prepared lab Mac.
 
 ### 1.2.17 · Updated 2026-12-09 21:51 UTC+01:00
 
