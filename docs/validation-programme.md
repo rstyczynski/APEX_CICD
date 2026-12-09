@@ -13,6 +13,8 @@ execution status. [README](../README.md) and [ROADMAP](../ROADMAP.md) provide
 orientation. The [laboratory SRS](srs.md), [architecture](architecture.md) and
 [test profile](test-profile.md) retain their respective authority.
 
+For tutorials that teach these capabilities, use the [tutorial quality guide](tutorial-quality-guide.md) to plan learner replays, verify the live edition and record acceptance evidence.
+
 ## Capability sequence
 
 ### E.5 — Validate a testable backend behind APEX pages

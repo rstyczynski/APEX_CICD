@@ -54,6 +54,10 @@ Codex does not natively register the submodule's Claude slash commands. An expli
 
 The submodule’s instructions describe the adopted delivery method. They do not authorize unrelated actions such as remote pushes, copying submodule policies wholesale, or changing project scope without a Product Owner request.
 
+## Required tutorial quality guide
+
+Read and apply the [tutorial quality guide](docs/tutorial-quality-guide.md) before creating, revising, validating or publishing any project tutorial. Use its release checklist to plan and record the applicable learner replay, functional checks, cleanup and live publication verification. Trace evidence to the tutorial’s backlog items and applicable SRS requirements. Fix failed required checks and rerun affected steps before publishing the tutorial.
+
 ## Environment configuration and temporary files
 
 By explicit Product Owner instruction, `.local-apex/` is disposable scratch only:
