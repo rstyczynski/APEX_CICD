@@ -1,0 +1,66 @@
+<style>
+.chapter-with-copy-link { position: relative; }
+.chapter-copy-link {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-end: .25rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  color: inherit;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.chapter-copy-link:hover, .chapter-copy-link:focus-visible { background: #e5eef5; }
+@media (min-width: 701px) {
+  .chapter-copy-link {
+    position: absolute;
+    inset-inline-start: -2.25rem;
+    inset-block-start: 1.2rem;
+  }
+}
+@media print { .chapter-copy-link { display: none } }
+</style>
+<script>
+(() => {
+  document.querySelectorAll('h2').forEach(heading => {
+    const anchor = heading.id || heading.parentElement.closest('section[id]')?.id;
+    if (!anchor) return;
+
+    const button = document.createElement('button');
+    const chapter = heading.textContent.trim().replace(/\s+/g, ' ');
+    const label = `Copy link to ${chapter}`;
+    button.type = 'button';
+    button.className = 'chapter-copy-link';
+    const linkIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3.8-3.8a4 4 0 0 0-5.7-5.7l-2.2 2.2"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3.8 3.8a4 4 0 0 0 5.7 5.7l2.2-2.2"/></svg>';
+    const copiedIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+    button.innerHTML = linkIcon;
+    button.title = 'Copy chapter link';
+    button.setAttribute('aria-label', label);
+
+    button.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('mode', document.documentElement.dataset.mode);
+      url.hash = anchor;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        button.innerHTML = copiedIcon;
+        button.title = 'Copied';
+        button.setAttribute('aria-label', `Copied link to ${chapter}`);
+      } catch {
+        window.prompt('Copy this chapter link', url.href);
+      }
+    });
+    button.addEventListener('blur', () => {
+      button.innerHTML = linkIcon;
+      button.title = 'Copy chapter link';
+      button.setAttribute('aria-label', label);
+    });
+    heading.classList.add('chapter-with-copy-link');
+    heading.prepend(button);
+  });
+})();
+</script>

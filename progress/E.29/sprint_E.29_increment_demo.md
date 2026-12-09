@@ -76,17 +76,17 @@ Use the BUG-69 replay releases below for any new deployment. They descend from t
 
 The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff uses the merged [1.x receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) and [2.x source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
 
-This replay uses the prepared Oracle 23.26.3/APEX 24.2 host, Java 21 and qualified SQLcl **25.4.1.0, build 25.4.1.022.0618**. The selected Git state's `.dbtools/project.config.json` must agree with the executing release. Read the actual release/build before every native operation. A newer executable or manually edited version field does not qualify it. [Oracle PROJECT documentation](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) defines native export, stage, verify, release, packaging and deployment. Use slashless staging branches because this pinned client has an observed slash-path verification defect.
+Native replay uses the local Oracle 23.26.3/APEX 24.2 host, Java 21 and qualified SQLcl **25.4.1.0, build 25.4.1.022.0618**. The selected Git state's `.dbtools/project.config.json` must agree with the executing release. Read the actual release/build before every native operation. A newer executable or manually edited version field does not qualify it. [Oracle PROJECT documentation](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) defines native export, stage, verify, release, packaging and deployment. Use slashless staging branches because this pinned client has an observed slash-path verification defect.
 
 The original app's E1 release-authority initialization hook and VERIFIER-only restriction were removed only in the isolated copy. The task owns E29_AUTHOR, target E29_QUALIFIED and app 829003 in the existing E1_DEV_C workspace. Earlier installations remain intact. The original app's displayed build label, whole PROJECT artifact version and independently installed component contract versions are separate identities. Inspect the component registry for Hello/World 1.1.0 or 2.0.0.
 
 ### Explain the single-invocation helper
 
-`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It requires compatible `.dbtools/project.config.json` in the selected checkout and verifies the pinned executable before reading transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout. It creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. The prepared host's transient file is not a new-host provisioning guide or production credential store. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
+`sprint-work/E.29/native.py` performs one visible SQLcl invocation. It requires compatible `.dbtools/project.config.json` in the selected checkout and verifies the pinned executable before reading transient role credentials from the operator-supplied `E29_TRANSIENT_INPUT` outside the checkout. It creates a private temporary script/home, connects the selected role, runs the displayed SQL and saves redacted stdout/stderr. Native error diagnostics, nonzero summaries and timeouts refuse acceptance even when SQLcl itself exits zero. It removes its temporary files. It does not sequence a release or replace SQLcl PROJECT. Positional `--sql-argument` values go to SQLcl's native script parameters. GitHub jobs use declared repository secrets and RUNNER_TEMP instead.
 
 ### Get the progress checkout
 
-Use a Bash shell with Git, GitHub CLI, Python 3 and a Git committer identity. The optional prepared-host SQL checks also require the qualified Java and SQLcl installations. Keep this Bash session open through chapter 8. The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The sparse checkout below retrieves the operating files without the archived chat. Choose a new exercise folder for each replay.
+Complete the [Foundation prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/) for Bash, Git, GitHub CLI, Python 3 and Podman in either mode. Keep this Bash session open through chapter 8. The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The sparse checkout below retrieves the operating files without the archived chat. Choose a new exercise folder for each replay.
 
 ```bash
 set -e
@@ -94,7 +94,7 @@ E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX")
 git clone --depth 1 --filter=blob:none --sparse --branch main \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress"
 cd "$E29_WORK/progress"
-git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/'
+git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/'
 E29_PROGRESS=$(git rev-parse --show-toplevel)
 printf 'Exercise folder: %s\n' "$E29_WORK"
 ```
@@ -191,6 +191,13 @@ Check that Explorer shows **APEX_CICD_E.29**.
 ![The freshly cloned 1.x receiver in Explorer.](screenshots/steps/receiver-open.png){style="--preview-width: 27.78%"}
 
 :::
+
+In either mode, set a synthetic committer identity in the exercise clone. This applies to the cherry-pick and amend without changing your personal Git configuration.
+
+```bash
+git -C "$E29_WORK/APEX_CICD_E.29" config --local user.name 'Foundation training'
+git -C "$E29_WORK/APEX_CICD_E.29" config --local user.email 'foundation-training@example.invalid'
+```
 
 **Checkpoint:** source capture and delivery use the selected state's qualified native client. Fetching a partner history changes no target application.
 
@@ -428,7 +435,15 @@ python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-legacy "$out/
 
 ### Prepare a fresh Oracle and APEX training target
 
-The Git exercises require no database. For native replay, bring a dedicated Oracle Free 23.26.3/APEX 24.2 laboratory with a `FREEPDB1` PDB, its `E1_DEV_C` training workspace, an authorized ordinary APEX workspace login, and loopback Oracle and ORDS listeners. The supported lab topology uses a Podman connection named `apex-cicd` with an Oracle container named `apex-db`. Supply those platform prerequisites through the lab operator. Use an empty target belonging to the training run.
+### Prepare the native toolchain for database checks
+
+Complete [Foundation prerequisites · Provision the local Oracle and APEX lab](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) before native replay. Use the tool cache path exported there in this terminal. From the progress checkout root, check the lab before creating the exercise role.
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --check
+```
+
+Continue when you see `APEX_TRAINING_LAB_READY`. If the check refuses, return to the [shared lab readiness instructions](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-check). The native helper also checks the selected checkout's SQLcl metadata before accessing the exercise role input.
 
 The preparation helper checks that the target schema and application ID are unused and that the workspace exists. It uses the container’s local SYSDBA interface for platform provisioning only, grants the new schema the limited object privileges for the exercise and adds that schema to the workspace. It generates a password for the new role and writes it to a new mode-0600 file outside the checkout. Native operations then connect as that role. The helper exits on an existing target or input file. Provision from the progress checkout root after obtaining the operating files in chapter 1.
 
@@ -439,25 +454,8 @@ export E29_TRANSIENT_INPUT="$E29_WORK/private/replay-role.json"
 python3 sprint-work/E.29/prepare_replay.py e29-migration
 ```
 
-For the separate browser route, use `e29-browser` with its own new private input file. E.30 uses `e30-patch` or `e30-migration` with one new private input per target. The defaults match the mappings printed in the relevant chapters. The optional schema and application-ID flags are for separately qualified mappings and assertions. After a provisioning interruption, have the lab operator inspect the named schema and app ID before retrying.
+For the separate browser route, use `e29-browser` with its own new private input file. E.30 uses `e30-patch` or `e30-migration` with one new private input per target. The defaults match the mappings printed in the relevant chapters. The optional schema and application-ID flags are for separately qualified mappings and assertions. If provisioning fails, the helper removes its new role-file reservation. After a provisioning interruption, have the lab operator inspect the named schema and app ID before retrying.
 
-### Prepare the native toolchain for database checks
-
-Install Java 21 and unpack the [qualified SQLcl ZIP](https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip) to your own tools directory. Check the ZIP SHA-256 `b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9` before unpacking. Set `E29_PREPARED_TOOLS` to that directory. The qualified macOS layout is `jdk-21.0.12.1+1/Contents/Home/bin/java` and `sqlcl-25.4.1.022.0618/sqlcl/bin/sql` under that directory. The helper checks both the selected checkout's SQLcl metadata and the client release and build before reading the private role input.
-
-```bash
-: "${E29_PREPARED_TOOLS:?Set the absolute path to the qualified tool caches}"
-: "${E29_TRANSIENT_INPUT:?Set the private task input path}"
-export E29_TRANSIENT_INPUT
-test -x "$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin/sql"
-test -x "$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home/bin/java"
-mkdir -p .local-apex/tools
-for tool in sqlcl-25.4.1.022.0618 jdk-21.0.12.1+1; do
-  if ! test -e ".local-apex/tools/$tool"; then
-    ln -s "$E29_PREPARED_TOOLS/$tool" ".local-apex/tools/$tool"
-  fi
-done
-```
 
 ### Explain native deployment before invoking it
 
@@ -1414,7 +1412,7 @@ After chapter 9, carry the receiving tag, artifact and independent component rel
 
 ### Retained apps — read-only inspection
 
-App **829004 / E29_VISUAL** already contains the submitted greeting. For the completed case, open [the retained app](http://127.0.0.1:8080/ords/f?p=829004:1) using the prepared lab login and choose **Greeting history** in the application menu. Refresh the report. Compare ID 21, **Hello E29 World review**, with original ID 1, **Hello World**. Keep the saved action count at one. The captures follow the order of the original execution.
+If an instructor retained the completed apps, app **829004 / E29_VISUAL** contains the submitted greeting. On a clean lab, skip to [Separate fresh-target browser replay](#separate-fresh-target-browser-replay). For the completed case, open [the retained app](http://127.0.0.1:8080/ords/f?p=829004:1) using the prepared lab login and choose **Greeting history** in the application menu. Refresh the report. Compare ID 21, **Hello E29 World review**, with original ID 1, **Hello World**. Keep the saved action count at one. The captures follow the order of the original execution.
 
 ![Original Home with Create greeting.](screenshots/original-home.png)
 
@@ -1440,7 +1438,7 @@ On the separate migration app **829003**, inspect Installed components, Hello co
 
 ### Run the read-only assertions independently
 
-From a new Bash session, acquire the evidence checkout and tagged receiver using the following block. The variables are local to this chapter. The verified release contains the SQLcl project metadata needed for both read-only checks. Run the [native toolchain setup](#prepare-the-native-toolchain-for-database-checks) in this shell after cloning. The operator supplies the existing private connection file. Role **visual_target** reads 829004 and role **target** reads 829003.
+For either chapter 9 route, open a new Bash session and acquire the evidence checkout and tagged receiver using the following block. The variables are local to this chapter. The verified release contains the SQLcl project metadata needed for both read-only checks. Run the [native toolchain setup](#prepare-the-native-toolchain-for-database-checks) in this shell after cloning. The operator supplies the existing private connection file. Role **visual_target** reads 829004 and role **target** reads 829003.
 
 ```bash
 set -e
@@ -1448,14 +1446,14 @@ E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX")
 git clone --depth 1 --filter=blob:none --sparse --branch main \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress"
 cd "$E29_WORK/progress"
-git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/'
+git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/'
 E29_PROGRESS=$(git rev-parse --show-toplevel)
 printf 'Exercise folder: %s\n' "$E29_WORK"
 E29_UI_WORK=$E29_WORK
 git clone --branch training-bug69-page --single-branch https://github.com/rstyczynski/APEX_CICD_E.29.git "$E29_UI_WORK/receiver"
 ```
 
-The first assertion tests the exact submitted text, count of two rows, original greeting and both complete configuration snapshots.
+Continue with these two assertions only for retained apps. The first assertion tests the exact submitted text, count of two rows, original greeting and both complete configuration snapshots.
 
 ```sql
 -- Prepared assertion: run only after one actual browser submission and history refresh.
@@ -1507,7 +1505,54 @@ Expect **E29_FINAL_CONFIG_EQUALITY_READONLY_PASS**. This completes the retained 
 
 ### Separate fresh-target browser replay
 
-Use this route only on a separately prepared visual lab with the corrected partner `training-bug69-legacy` installed under E29_VISUAL, app ID 829004, the original one-row history and the optional entries created with the chapter 4 preparation SQL. Its role and mapping must point to that fresh lab. Start with the chapter 9 checkout and toolchain setup above. Before any write, the following observation must confirm the original control, all three 1.1.0 contracts and a single seed row.
+Use the independent chapter 9 checkout from [above](#run-the-read-only-assertions-independently). Run the same [lab readiness check](#prepare-the-native-toolchain-for-database-checks) from the independent progress checkout before creating the browser target. The run creates an empty E29_VISUAL schema for app 829004, downloads the immutable 2.x legacy ZIP, then installs it with the visual mapping. The preparation helper uses the same workspace and safeguards as chapter 4. The tag, source commit, checksum and archive inventory checks bind the ZIP to the partner checkout before native PROJECT deploys it.
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --check
+mkdir -p "$E29_UI_WORK/private"
+chmod 700 "$E29_UI_WORK/private"
+export E29_TRANSIENT_INPUT="$E29_UI_WORK/private/visual-role.json"
+python3 sprint-work/E.29/prepare_replay.py e29-browser
+```
+
+The native deployment SQL uses the 829004 mapping and the qualified legacy checkout here.
+
+```sql
+set define on
+-- Positional parameters are supplied by the single SQLcl invocation.
+define DEFAULTS_FILE = '&1'
+project deploy -file &2
+```
+
+```bash
+baseline="$E29_UI_WORK/baseline"
+archive="$baseline/artifact/e29-baseline-bug69-1.1.4.zip"
+git clone --branch training-bug69-legacy --single-branch https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git "$baseline"
+mkdir -p "$baseline/artifact"
+gh release download training-bug69-legacy --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$baseline/artifact"
+test "$(cat "$baseline/artifact/SOURCE_SHA")" = "$(git -C "$baseline" rev-parse 'training-bug69-legacy^{commit}')"
+(cd "$baseline/artifact" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.29/verify_artifact.py "$baseline" training-bug69-legacy "$archive" "$E29_UI_WORK/legacy-receipt.json"
+python3 sprint-work/E.29/native.py "$baseline" progress/E.29/tests/native-deploy.sql "$E29_UI_WORK/baseline-deploy.log" --role visual_target --sql-argument "$E29_PROGRESS/progress/E.29/tests/visual-mapping.properties" --sql-argument "$archive"
+```
+
+Run the chapter 4 choice SQL on the new visual schema. It adds the two exercise inputs and preserves both saved defaults.
+
+```sql
+set serveroutput on
+insert into hello_entries(entry_text) values('Hello E29');
+insert into world_entries(entry_text) values('World review');
+commit;
+select entry_id,entry_text from hello_entries where entry_text='Hello E29';
+select entry_id,entry_text from world_entries where entry_text='World review';
+select count(*) existing_matching_greetings from greeting_history where greeting_text='Hello E29 World review';
+```
+
+```bash
+python3 sprint-work/E.29/native.py "$baseline" progress/E.29/tests/prepare-browser-choices.sql "$E29_UI_WORK/visual-choices.log" --role visual_target
+```
+
+Check the original control, all three 1.1.0 contracts and a single seed row before updating the app.
 
 ```sql
 set serveroutput on
@@ -1538,7 +1583,11 @@ end;
 /
 ```
 
-Capture Home and the original history. Preserve the baseline once on the fresh target with the snapshot SQL below. It creates three comparison tables and fails if the tables already exist.
+```bash
+python3 sprint-work/E.29/native.py "$baseline" progress/E.29/tests/visual-baseline-observe.sql "$E29_UI_WORK/before.log" --role visual_target
+```
+
+Sign in to [app 829004](http://127.0.0.1:8080/ords/f?p=829004:1) as `LAB_USER` with the password you set in the shared prerequisites. Observe **Create greeting** on Home and the one **Hello World** row in Greeting history. Preserve the baseline once on the fresh target with the snapshot SQL below. It creates three comparison tables and fails if the tables already exist.
 
 ```sql
 set serveroutput on
@@ -1582,10 +1631,11 @@ end;
   set -eu
   repo="$E29_UI_WORK/receiver"
   test -f "$repo/.dbtools/project.config.json"
-  python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-baseline-observe.sql "$E29_UI_WORK/before.log" --role visual_target
   mkdir -p "$repo/artifact"
   git -C "$repo" fetch origin tag training-bug69-page
   gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$repo/artifact"
+  test "$(cat "$repo/artifact/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-page^{commit}')"
+  (cd "$repo/artifact" && shasum -a 256 -c SHA256SUMS)
   python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-page "$repo/artifact/e29-page-bug69-1.2.1.zip" "$E29_UI_WORK/page-receipt.json"
   python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/visual-preserve-before.sql "$E29_UI_WORK/snapshot.log" --role visual_target
   python3 sprint-work/E.29/native.py "$repo" progress/E.29/tests/native-deploy.sql "$E29_UI_WORK/deploy.log" --role visual_target --sql-argument "$E29_PROGRESS/progress/E.29/tests/visual-mapping.properties" --sql-argument artifact/e29-page-bug69-1.2.1.zip
@@ -1593,9 +1643,124 @@ end;
 )
 ```
 
-After the metadata check passes, refresh Home, select **Hello E29** and **World review**, and press **Save partner greeting** once. Refresh the Greeting history report and run the visual readback above. Compare the exact text and one new row. The sequence-generated ID on a fresh lab can differ from 21.
+After the metadata check passes, refresh Home, select **Hello E29** and **World review**, and press **Save partner greeting** once. Refresh the Greeting history report and run the same readback used for the retained app. It checks the original and new greeting and compares both saved configurations. Compare the exact text and one new row. The sequence-generated ID on a fresh lab can differ from 21.
+
+```sql
+-- Prepared assertion: run only after one actual browser submission and history refresh.
+set serveroutput on
+select greeting_id,greeting_text from greeting_history order by greeting_id;
+declare n number;begin
+ select count(*) into n from greeting_history where greeting_text='Hello E29 World review';
+ if n<>1 then raise_application_error(-20392,'expected one exact browser greeting');end if;
+ select count(*) into n from greeting_history;
+ if n<>2 then raise_application_error(-20393,'visual browser history count mismatch');end if;
+ select count(*) into n from (select * from e29_visual_preserved_history minus select * from greeting_history);
+ if n<>0 then raise_application_error(-20394,'visual original history changed');end if;
+ select count(*) into n from ((select * from e29_visual_preserved_hello_cfg minus select * from hello_config) union all(select * from hello_config minus select * from e29_visual_preserved_hello_cfg));
+ if n<>0 then raise_application_error(-20395,'visual Hello configuration changed');end if;
+ select count(*) into n from ((select * from e29_visual_preserved_world_cfg minus select * from world_config) union all(select * from world_config minus select * from e29_visual_preserved_world_cfg));
+ if n<>0 then raise_application_error(-20396,'visual World configuration changed');end if;
+ dbms_output.put_line('E29_VISUAL_SINGLE_BROWSER_GREETING_AND_PRESERVATION_PASS');
+end;
+/
+```
+
+```bash
+python3 sprint-work/E.29/native.py "$E29_UI_WORK/receiver" progress/E.29/tests/visual-browser-readback.sql "$E29_UI_WORK/visual-readback.log" --role visual_target
+```
 
 ### Finish the exercise
+
+::: {.vscode}
+
+Save any notes you want to keep. In each exercise window open the Command Palette and choose **Workspaces: Close Workspace**. The shared terminal below can run in the original shell.
+
+![Close the exercise folder in VS Code.](screenshots/steps/close-folder.png){style="--preview-width: 55.74%"}
+
+:::
+
+## Cleanup: remove this tutorial's training targets
+
+Run this section in each shell used for a fresh replay, after finishing its checks. Close the app and save any nonsecret logs first. The helper uses local SYSDBA to remove the allowlisted app and schema and verify both are absent. It checks application ownership and workspace membership before it changes Oracle. The Bash block selects the profile by the private file generated in this exercise. An inspection-only run skips Oracle cleanup.
+
+```sql
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+set echo off verify off serveroutput on
+alter session set container=FREEPDB1;
+set serveroutput on
+declare
+  target_schema varchar2(30) := '&1';
+  target_app number := &2;
+  n number;
+begin
+  if not ((target_schema='E29_TARGET2' and target_app=829002)
+       or (target_schema='E29_QUALIFIED' and target_app=829003)
+       or (target_schema='E29_VISUAL' and target_app=829004)
+       or (target_schema='E30_AUTHOR_REPLAY' and target_app=830003)
+       or (target_schema='E30_PATCH' and target_app=830001)
+       or (target_schema='E30_MIGRATION' and target_app=830002)) then
+    raise_application_error(-20420,'Target is not an allowed tutorial app/schema pair');
+  end if;
+  select count(*) into n from apex_applications
+   where (application_id=target_app and (owner<>target_schema or workspace<>'E1_DEV_C'))
+      or (owner=target_schema and application_id<>target_app);
+  if n<>0 then raise_application_error(-20421,'Unexpected application ownership; cleanup refused'); end if;
+  select count(*) into n from apex_workspace_schemas
+   where schema=target_schema and workspace_name<>'E1_DEV_C';
+  if n<>0 then raise_application_error(-20422,'Schema belongs to another workspace'); end if;
+  select count(*) into n from apex_applications where application_id=target_app;
+  if n=1 then apex_instance_admin.remove_application(p_application_id=>target_app); end if;
+  select count(*) into n from apex_workspace_schemas
+   where schema=target_schema and workspace_name='E1_DEV_C';
+  if n>0 then apex_instance_admin.remove_schema(p_workspace=>'E1_DEV_C',p_schema=>target_schema); end if;
+  select count(*) into n from dba_users where username=target_schema;
+  if n=1 then execute immediate 'drop user '||dbms_assert.simple_sql_name(target_schema)||' cascade'; end if;
+  select count(*) into n from dba_users where username=target_schema;
+  if n<>0 then raise_application_error(-20423,'Schema remains after cleanup'); end if;
+  select count(*) into n from apex_applications where application_id=target_app;
+  if n<>0 then raise_application_error(-20424,'Application remains after cleanup'); end if;
+  dbms_output.put_line('TUTORIAL_TARGET_REMOVED '||target_schema||' '||target_app);
+end;
+/
+exit success
+```
+
+```bash
+(
+  set -eu
+  test "$(git -C "$E29_PROGRESS" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git
+  cd "$E29_PROGRESS"
+  case "$(basename "$E29_WORK")" in
+    e29-lesson.??????) profile=e29-migration; role_file="$E29_WORK/private/replay-role.json" ;;
+    e29-inspect.??????) profile=e29-browser; role_file="$E29_WORK/private/visual-role.json" ;;
+    *) printf '%s\n' 'Refusing cleanup outside a generated E.29 exercise directory' >&2; exit 1 ;;
+  esac
+  if test -f "$role_file"; then
+    python3 docs/training/scripts/cleanup_target.py "$profile"
+    rm -f -- "$role_file"
+  fi
+)
+```
+
+Each selected profile prints **TUTORIAL_TARGET_REMOVED**. Then discard this exercise's application clones, retaining the progress checkout for E.30 and any replay logs. From the same exercise shell, confirm that you want to delete those clones.
+
+```bash
+(
+  set -eu
+  test "$(git -C "$E29_WORK/progress" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git
+  case "$(basename "$E29_WORK")" in
+    e29-lesson.??????) set -- "$E29_WORK/APEX_CICD_E.29" "$E29_WORK/APEX_CICD_E.29_Foundation_2x" ;;
+    e29-inspect.??????) set -- "$E29_WORK/receiver" "$E29_WORK/baseline" ;;
+    *) exit 1 ;;
+  esac
+  test ! -f "$E29_WORK/private/replay-role.json"
+  test ! -f "$E29_WORK/private/visual-role.json"
+  printf 'Remove the two application clones from %s? [y/N] ' "$E29_WORK"
+  read -r answer
+  if [ "$answer" = y ]; then rm -rf -- "$@"; fi
+)
+```
 
 ::: {.cli}
 
@@ -1609,24 +1774,9 @@ After the metadata check passes, refresh Home, select **Hello E29** and **World 
 
 :::
 
-::: {.vscode}
+## Version history
 
-Save any notes you want to keep. In each exercise window open the Command Palette and choose **Workspaces: Close Workspace**. The shared terminal below can run in the original shell.
+### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
 
-![Close the exercise folder in VS Code.](screenshots/steps/close-folder.png){style="--preview-width: 55.74%"}
-
-:::
-
-To discard a completed exercise, copy out the logs you intend to retain, then run this block in the Bash session that created its temporary directory. It checks the generated directory name and the progress repository origin before requesting removal. The clone and downloaded artifacts belong to this exercise. Repeat in the separate inspection shell if you also followed chapter 9 independently.
-
-```bash
-(
-  set -eu
-  case "$(basename "$E29_WORK")" in e29-lesson.??????|e29-inspect.??????) ;; *) exit 1 ;; esac
-  test "$(git -C "$E29_WORK/progress" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git
-  cd "$(dirname "$E29_WORK")"
-  printf 'Remove the disposable exercise directory %s? [y/N] ' "$E29_WORK"
-  read -r answer
-  if [ "$answer" = y ]; then rm -rf -- "$E29_WORK"; fi
-)
-```
+1. Linked both modes to Foundation desktop and Podman prerequisites.
+2. Added the shared lab readiness check before the migration and browser target writes.

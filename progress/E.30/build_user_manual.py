@@ -113,7 +113,7 @@ for line in [1,2]:
   for p in sorted((folder/part).glob('*.sql')):
    s+='\n#### '+part+'/'+p.name+'\n\n```sql\n'+p.read_text().rstrip()+'\n```\n'
  s+=f'''\n### Explain the line {line} fixture invocation\n\nThe helper preserves the displayed fixture bodies and substitutes only its owned disposable schema name in ci.sql. Oracle exceptions fail acceptance. The independent database session checks preserved baseline/configuration, injected transaction rollback and selected formatter boundaries. After success, inspect its PASS markers and cleanup log.\n\n```bash\npython3 sprint-work/E.30/run_fixture.py .local-apex/e30/foundation{line} --line {line}\n```\n'''
-s+='\n'+(r/'sprint_E.30_cleanup.md').read_text()+'\n'
+s+='\n'+(r/'sprint_E.30_cleanup.md').read_text()+'\n'+(r/'sprint_E.30_version_history.md').read_text()
 m.write_text('\n'.join(x.rstrip() for x in s.splitlines()).rstrip()+'\n')
 # E.30 owns its reviewed local assets; rebuilding must not consume modified prior-sprint files.
 css=r/'sprint_E.30_user_manual.css';assert css.exists()

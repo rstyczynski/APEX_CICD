@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
-source .local-apex/credentials.env
+source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
 # Avoid SQL*Plus ACCEPT ... HIDE: it does not reliably read piped stdin.
 # Generated passwords contain only letters, digits, underscore and # (no SQL quotes).
 {

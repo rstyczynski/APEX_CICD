@@ -6,7 +6,7 @@ checkout in Bash. The [main manual](sprint_E.30_user_manual.html) describes the
 shared story and the [provisioner](../../sprint-work/E.30/prepare_author_replay.py)
 creates the clone, account and Git-ignored credentials. Native SQLcl PROJECT
 owns export, staging, verification, release and packaging; Git owns commits.
-The prepared tools must be SQLcl 25.4.1.0/build 25.4.1.022.0618 and Java 21.
+Complete the [shared local APEX lab prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) and export the tool cache path in this terminal.
 
 ## Prepare
 
@@ -17,6 +17,7 @@ in the main manual before invoking it. It refuses existing accounts or targets.
 
 ```bash
 set -e
+bash docs/training/scripts/setup-apex-lab.sh --check
 E30_AUTHOR_CLONE="$(mktemp -d "${TMPDIR:-/tmp}/e30-author-lesson.XXXXXX")/foundation1"
 python3 sprint-work/E.30/prepare_author_replay.py --directory "$E30_AUTHOR_CLONE"
 export E29_TRANSIENT_INPUT="$E30_AUTHOR_CLONE/.tutorial-local/role-input.json"
@@ -210,3 +211,9 @@ unset E29_TRANSIENT_INPUT E30_AUTHOR_CLONE
 ```
 
 No remote push, PR or release publication is performed by this local replay.
+
+## Version history
+
+### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
+
+1. Linked the authoring replay to the shared local lab setup and added its readiness check before creating an author.

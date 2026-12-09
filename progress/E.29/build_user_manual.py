@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess
 root=Path(__file__).resolve().parent;project=root.parents[1]
-subprocess.run(['pandoc',str(root/'sprint_E.29_user_manual.md'),'--from=markdown-smart','--to=html5','--standalone','--embed-resources','--resource-path='+str(root),'--section-divs','--toc','--toc-depth=2','--syntax-highlighting=zenburn','--css='+str(root/'sprint_E.29_user_manual.css'),'--include-after-body='+str(root/'manual-copy.html'),'--include-after-body='+str(root/'manual-mode.html'),'--metadata=title=Transfer and run the Hello/World partner update','--output='+str(root/'sprint_E.29_user_manual.html')],check=True)
+subprocess.run(['pandoc',str(root/'sprint_E.29_user_manual.md'),'--from=markdown-smart','--to=html5','--standalone','--embed-resources','--resource-path='+str(root),'--section-divs','--toc','--toc-depth=2','--syntax-highlighting=zenburn','--css='+str(root/'sprint_E.29_user_manual.css'),'--include-before-body='+str(project/'docs/training/manual-index-link.html'),'--include-after-body='+str(project/'docs/training/manual-copy.html'),'--include-after-body='+str(root/'manual-mode.html'),'--include-after-body='+str(project/'docs/training/manual-chapter-links.html'),'--metadata=title=E.29 · APEX page transfer and migration','--output='+str(root/'sprint_E.29_user_manual.html')],check=True)
 
 page=root/'sprint_E.29_user_manual.html'
 import re

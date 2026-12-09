@@ -38,8 +38,10 @@ for p in files:
   if u.fragment and q.suffix in ('.html','.md') and unquote(u.fragment) not in ids(q):errors.append(f'{p.relative_to(ROOT)}: missing fragment {link}')
 # Full displayed SQL is generated from the exact executable source, before use.
 lesson=(SPRINT/'sprint_E.29_lesson.md').read_text();manual=(SPRINT/'sprint_E.29_user_manual.md').read_text()
-for kind,name in re.findall(r'\{\{(SQL|PROJECT_SQL):([^}]+)\}\}',lesson):
- p=SPRINT/'tests'/name if kind=='SQL' else ROOT/'sprint-work/E.29'/name
+sql_directories={'SQL':SPRINT/'tests','PROJECT_SQL':ROOT/'sprint-work/E.29','TRAINING_SQL':ROOT/'docs/training/scripts'}
+sql_expansions=re.findall(r'\{\{(SQL|PROJECT_SQL|TRAINING_SQL):([^}]+)\}\}',lesson)
+for kind,name in sql_expansions:
+ p=sql_directories[kind]/name
  assert '```sql\n'+p.read_text().rstrip()+'\n```' in manual,name
 assert manual in (SPRINT/'sprint_E.29_increment_demo.md').read_text(),'Standalone walkthrough lacks complete operating sequence'
 page=Page((SPRINT/'sprint_E.29_user_manual.html').read_text())
@@ -55,5 +57,5 @@ with tempfile.TemporaryDirectory(prefix='e29-js-') as tmp:
  for i,s in enumerate(page.scripts+gallery.scripts+prepared_scripts):
   f=Path(tmp)/f'script-{i}.js';f.write_text(s);subprocess.run([node,'--check',str(f)],check=True,capture_output=True)
 assert not errors,'\n'.join(errors)
-out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'static_links_checked':count,'documents_checked':len(files),'manual_sql_expansions':len(re.findall(r'\{\{(?:SQL|PROJECT_SQL):',lesson)),'embedded_javascript_blocks_syntax_checked':len(page.scripts)+len(gallery.scripts)+len(prepared_scripts),'prepared_pages_javascript_blocks':len(prepared_scripts),'static_checks':'PASS','browser_render_mode_navigation_capture_and_submission':'NOT ASSESSED BY STATIC VALIDATOR; actual evidence in browser-results.json and manual-gallery-ui.md'}
+out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'static_links_checked':count,'documents_checked':len(files),'manual_sql_expansions':len(sql_expansions),'embedded_javascript_blocks_syntax_checked':len(page.scripts)+len(gallery.scripts)+len(prepared_scripts),'prepared_pages_javascript_blocks':len(prepared_scripts),'static_checks':'PASS','browser_render_mode_navigation_capture_and_submission':'NOT ASSESSED BY STATIC VALIDATOR; actual evidence in browser-results.json and manual-gallery-ui.md'}
 (SPRINT/'tests/document-static-check.json').write_text(json.dumps(out,indent=2)+'\n');print('PASS static links, fragments, SQL synchronization, standalone sequence and JavaScript syntax; actual browser evidence is separate')

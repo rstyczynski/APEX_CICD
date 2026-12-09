@@ -32,7 +32,7 @@ Training tags `v1.0.0`, `v1.0.1` and `v1.1.0` are repository versions. Native SQ
 
 ## Prepare one isolated training workspace
 
-Prerequisites are Git, authenticated GitHub CLI access to the named training repositories, Bash and VS Code's `code` command on PATH. The native maintainer additionally needs the prepared Oracle/APEX host, Java21 and approved SQLcl **25.4.1.0/build25.4.1.022.0618**. The project metadata must require the same release before every native operation. Automated setup pins the download URL and SHA-256 in the repository workflow. Never edit the metadata version to make an incompatible client pass.
+Complete the [Foundation prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/) in either mode. Use its [local APEX lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) before native maintainer or browser work. The project metadata must match the pinned SQLcl release before every native operation. Automated setup pins the download URL and SHA-256 in the repository workflow.
 
 ::: {.vscode}
 
@@ -218,7 +218,7 @@ Native CI restages a frozen candidate through SQLcl PROJECT before its stage-dif
 
 <div id="deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-The prepared E.30 application is [830001, E30-PATCH](http://127.0.0.1:8080/ords/f?p=830001:1). It is reachable only on the prepared local host. Sign in with the retained laboratory account through ordinary APEX authentication. Do not capture the password or session-bearing browser address bar. This guide's application images retain only the application viewport.
+The prepared E.30 application is [830001, E30-PATCH](http://127.0.0.1:8080/ords/f?p=830001:1). It is reachable only on the prepared local host. On a fresh target, sign in as `LAB_USER` with the password you set in the shared prerequisites. For a retained target, use its assigned training login. Do not capture the password or session-bearing browser address bar. This guide's application images retain only the application viewport.
 
 Before the update, the actual legacy deployment shows **Create greeting**, configured defaults and a sole history row **ID1 / Hello World**.
 
@@ -353,7 +353,7 @@ Keep Terminal A in `foundation1`. In the same VS Code window, open the Command P
 
 :::
 
-In Terminal B, identify the prepared APEX_CICD progress checkout before creating any replay files. Paste the block, then enter the absolute checkout path at the prompt.
+In Terminal B, identify the APEX_CICD progress checkout before creating any replay files. Paste the block, then enter the absolute checkout path at the prompt. You can use the setup checkout created in the Foundation prerequisites. Its default path is `$HOME/apex-cicd-training-progress`. Enter the expanded path.
 
 ```bash
 read -r -p 'Absolute path to the APEX_CICD progress checkout: ' E30_PROGRESS_CHECKOUT
@@ -361,7 +361,7 @@ read -r -p 'Absolute path to the APEX_CICD progress checkout: ' E30_PROGRESS_CHE
 
 The next block checks the origin and prints the expected project name. If it refuses the path, select the progress checkout in Terminal B.
 
-Use **Terminal B in the prepared APEX_CICD progress checkout** for the native operations below. Begin with repository discovery rather than a hard-coded home path. If this is the sparse progress checkout acquired in E.29, expand it to include the E.30 helpers and SQL inputs before continuing; the file checks below verify that acquisition. The current prepared tools are disposable download caches. The fresh replay creates a private directory outside the progress checkout for role inputs and logs. Never copy that file or the retained e1 record into scratch, logs, screenshots or GitHub jobs. GitHub uses its declared repository secret and generated `RUNNER_TEMP` files instead.
+Use **Terminal B in the APEX_CICD progress checkout** for the native operations below. Begin with repository discovery rather than a hard-coded home path. If this is the sparse progress checkout acquired in E.29, expand it to include the E.30 helpers and SQL inputs before continuing; the file checks below verify that acquisition. The fresh replay creates a private directory outside the progress checkout for role inputs and logs. Never copy that file or the retained e1 record into scratch, logs, screenshots or GitHub jobs. GitHub uses its declared repository secret and generated `RUNNER_TEMP` files instead.
 
 ```bash
 set -e
@@ -390,19 +390,13 @@ mkdir "$E30_RUN/logs"
 printf '%s\n' "$E30_ROOT" > "$E30_RUN/progress-root"
 ```
 
-Install the qualified Java 21 and SQLcl caches using the versions and checksum in [E.29](../E.29/sprint_E.29_user_manual.html#prepare-the-native-toolchain-for-database-checks). Set `E29_PREPARED_TOOLS` to the absolute path of that tool directory. The following links give the native helper access to those downloads. Fresh role inputs are created by the selected route.
+With the tool cache path exported in Terminal B, check the lab from the progress checkout before provisioning any target.
 
 ```bash
-: "${E29_PREPARED_TOOLS:?Set the absolute path to the qualified tool caches}"
-test -x "$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin/sql"
-test -x "$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home/bin/java"
-mkdir -p .local-apex/tools
-for tool in sqlcl-25.4.1.022.0618 jdk-21.0.12.1+1; do
-  if ! test -e ".local-apex/tools/$tool"; then
-    ln -s "$E29_PREPARED_TOOLS/$tool" ".local-apex/tools/$tool"
-  fi
-done
+bash docs/training/scripts/setup-apex-lab.sh --check
 ```
+
+Continue when you see `APEX_TRAINING_LAB_READY`. If the check refuses, use the [shared lab readiness instructions](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-check). Each native route creates its own private role input.
 
 The one-invocation helper verifies SQLcl's actual release/build and `.dbtools` metadata, opens one private SQLcl script/home, connects the selected role, executes the displayed SQL and records redacted output. It refuses native diagnostics and removes its transient files. It does not sequence a delivery pipeline. GitHub Actions shows job/step dependencies and SQLcl PROJECT performs the native operations. The following source is synchronized with the executed files. Existing completed targets should use the read-only inspection commands, not repeat one-time seeds or fixed request IDs.
 
@@ -480,7 +474,7 @@ The companion’s preparation block invokes this provisioner once and sets the e
 
 ## Prepare the recorded native inputs on this prepared host
 
-Use Terminal B in the prepared APEX_CICD checkout. Verify the [E.29 lab prerequisites](../E.29/sprint_E.29_user_manual.html?mode=cli#prepare-a-fresh-oracle-and-apex-training-target). Complete one route and clean up its app and schema before provisioning the other. If APEX import reports ORA-12954, stop and retain the failing log. Clean up only the owned fresh target, then use an authorized lab with sufficient capacity for a new replay.
+Use Terminal B in the APEX_CICD progress checkout after the shared lab readiness check above. Complete one route and clean up its app and schema before provisioning the other. If APEX import reports ORA-12954, stop and retain the failing log. Clean up only the owned fresh target, then use an authorized lab with sufficient capacity for a new replay.
 
 The acquisition block creates the scratch checkout used in the original authoring examples and separate checkouts at the corrected patch, minor, baseline and migration tags. GitHub release downloads contain the native ZIP, checksum and source marker. The verifier checks the complete ZIP inventory and bytes against the tag. Run this in a fresh progress checkout, with project setup and no existing scratch clones or downloaded copies at these paths.
 
@@ -1692,3 +1686,10 @@ checkout and the separate replay logs remain available.
   if [ "$answer" = y ]; then rm -rf -- .local-apex/e30; fi
 )
 ```
+
+## Version history
+
+### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
+
+1. Linked both modes to the shared Foundation desktop and Podman prerequisites.
+2. Added a shared read-only lab readiness check before authoring, deployment or migration provisioning.

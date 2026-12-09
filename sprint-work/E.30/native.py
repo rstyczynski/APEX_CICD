@@ -7,8 +7,9 @@ import argparse,json,os,re,subprocess,tempfile
 from pathlib import Path
 from assert_native import check
 ROOT=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())
-TOOL=ROOT/'.local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql'
-ENV=os.environ.copy();ENV['JAVA_HOME']=str(ROOT/'.local-apex/tools/jdk-21.0.12.1+1/Contents/Home');ENV.pop('JAVA_TOOL_OPTIONS',None)
+TOOLS = Path(os.environ.get('E29_PREPARED_TOOLS', str(ROOT/'.local-apex/tools'))).resolve()
+TOOL=TOOLS/'sqlcl-25.4.1.022.0618/sqlcl/bin/sql'
+ENV=os.environ.copy();ENV['JAVA_HOME']=str(TOOLS/'jdk-21.0.12.1+1/Contents/Home');ENV.pop('JAVA_TOOL_OPTIONS',None)
 def invoke(directory,sql,log,role='author',arguments=()):
  cfg=Path(directory)/'.dbtools/project.config.json'
  try:

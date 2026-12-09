@@ -162,6 +162,8 @@ SQL</a></li>
 <li><a href="#cleanup-remove-this-tutorials-training-targets"
 id="toc-cleanup-remove-this-tutorials-training-targets">Cleanup: remove
 this tutorial's training targets</a></li>
+<li><a href="#version-history" id="toc-version-history">Version
+history</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -244,14 +246,14 @@ interchangeable.</p>
 </section>
 <section id="prepare-one-isolated-training-workspace" class="level2">
 <h2>Prepare one isolated training workspace</h2>
-<p>Prerequisites are Git, authenticated GitHub CLI access to the named
-training repositories, Bash and VS Code's <code>code</code> command on
-PATH. The native maintainer additionally needs the prepared Oracle/APEX
-host, Java21 and approved SQLcl
-<strong>25.4.1.0/build25.4.1.022.0618</strong>. The project metadata
-must require the same release before every native operation. Automated
-setup pins the download URL and SHA-256 in the repository workflow.
-Never edit the metadata version to make an incompatible client pass.</p>
+<p>Complete the <a
+href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/">Foundation
+prerequisites</a> in either mode. Use its <a
+href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">local
+APEX lab setup</a> before native maintainer or browser work. The project
+metadata must match the pinned SQLcl release before every native
+operation. Automated setup pins the download URL and SHA-256 in the
+repository workflow.</p>
 <div class="vscode">
 <p>Follow the <a
 href="https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises">shared
@@ -597,10 +599,11 @@ class="level2">
 </div>
 <p>The prepared E.30 application is <a
 href="http://127.0.0.1:8080/ords/f?p=830001:1">830001, E30-PATCH</a>. It
-is reachable only on the prepared local host. Sign in with the retained
-laboratory account through ordinary APEX authentication. Do not capture
-the password or session-bearing browser address bar. This guide's
-application images retain only the application viewport.</p>
+is reachable only on the prepared local host. On a fresh target, sign in
+as <code>LAB_USER</code> with the password you set in the shared
+prerequisites. For a retained target, use its assigned training login.
+Do not capture the password or session-bearing browser address bar. This
+guide's application images retain only the application viewport.</p>
 <p>Before the update, the actual legacy deployment shows <strong>Create
 greeting</strong>, configured defaults and a sole history row
 <strong>ID1 / Hello World</strong>.</p>
@@ -924,25 +927,27 @@ label it <code>E30 Native</code> if both terminals are listed as Bash.
 An untouched full or sparse APEX_CICD progress checkout can be used
 here.</p>
 </div>
-<p>In Terminal B, identify the prepared APEX_CICD progress checkout
-before creating any replay files. Paste the block, then enter the
-absolute checkout path at the prompt.</p>
+<p>In Terminal B, identify the APEX_CICD progress checkout before
+creating any replay files. Paste the block, then enter the absolute
+checkout path at the prompt. You can use the setup checkout created in
+the Foundation prerequisites. Its default path is
+<code>$HOME/apex-cicd-training-progress</code>. Enter the expanded
+path.</p>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Absolute path to the APEX_CICD progress checkout: &#39;</span> <span class="va">E30_PROGRESS_CHECKOUT</span></span></code></pre></div>
 <p>The next block checks the origin and prints the expected project
 name. If it refuses the path, select the progress checkout in Terminal
 B.</p>
-<p>Use <strong>Terminal B in the prepared APEX_CICD progress
-checkout</strong> for the native operations below. Begin with repository
-discovery rather than a hard-coded home path. If this is the sparse
-progress checkout acquired in E.29, expand it to include the E.30
-helpers and SQL inputs before continuing; the file checks below verify
-that acquisition. The current prepared tools are disposable download
-caches. The fresh replay creates a private directory outside the
-progress checkout for role inputs and logs. Never copy that file or the
-retained e1 record into scratch, logs, screenshots or GitHub jobs.
-GitHub uses its declared repository secret and generated
-<code>RUNNER_TEMP</code> files instead.</p>
+<p>Use <strong>Terminal B in the APEX_CICD progress checkout</strong>
+for the native operations below. Begin with repository discovery rather
+than a hard-coded home path. If this is the sparse progress checkout
+acquired in E.29, expand it to include the E.30 helpers and SQL inputs
+before continuing; the file checks below verify that acquisition. The
+fresh replay creates a private directory outside the progress checkout
+for role inputs and logs. Never copy that file or the retained e1 record
+into scratch, logs, screenshots or GitHub jobs. GitHub uses its declared
+repository secret and generated <code>RUNNER_TEMP</code> files
+instead.</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_ROOT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E30_PROGRESS_CHECKOUT</span><span class="op">:?</span>Select the APEX_CICD progress checkout<span class="va">}</span><span class="st">&quot;</span> rev-parse <span class="at">--show-toplevel</span><span class="va">)</span><span class="st">&quot;</span></span>
@@ -968,22 +973,15 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 <span class="st">&quot;</span><span class="va">$E30_RUN</span><span class="st">&quot;</span></span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="st">&quot;</span><span class="va">$E30_RUN</span><span class="st">/logs&quot;</span></span>
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_ROOT</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$E30_RUN</span><span class="st">/progress-root&quot;</span></span></code></pre></div>
-<p>Install the qualified Java 21 and SQLcl caches using the versions and
-checksum in <a
-href="../E.29/sprint_E.29_user_manual.html#prepare-the-native-toolchain-for-database-checks">E.29</a>.
-Set <code>E29_PREPARED_TOOLS</code> to the absolute path of that tool
-directory. The following links give the native helper access to those
-downloads. Fresh role inputs are created by the selected route.</p>
+<p>With the tool cache path exported in Terminal B, check the lab from
+the progress checkout before provisioning any target.</p>
 <div class="sourceCode" id="cb9"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">:</span> <span class="st">&quot;</span><span class="va">${E29_PREPARED_TOOLS</span><span class="op">:?</span>Set the absolute path to the qualified tool caches<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-x</span> <span class="st">&quot;</span><span class="va">$E29_PREPARED_TOOLS</span><span class="st">/sqlcl-25.4.1.022.0618/sqlcl/bin/sql&quot;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-x</span> <span class="st">&quot;</span><span class="va">$E29_PREPARED_TOOLS</span><span class="st">/jdk-21.0.12.1+1/Contents/Home/bin/java&quot;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .local-apex/tools</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tool <span class="kw">in</span> sqlcl-25.4.1.022.0618 jdk-21.0.12.1+1<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="ot">! </span><span class="bu">test</span> <span class="at">-e</span> <span class="st">&quot;.local-apex/tools/</span><span class="va">$tool</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ln</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$E29_PREPARED_TOOLS</span><span class="st">/</span><span class="va">$tool</span><span class="st">&quot;</span> <span class="st">&quot;.local-apex/tools/</span><span class="va">$tool</span><span class="st">&quot;</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> docs/training/scripts/setup-apex-lab.sh <span class="at">--check</span></span></code></pre></div>
+<p>Continue when you see <code>APEX_TRAINING_LAB_READY</code>. If the
+check refuses, use the <a
+href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-check">shared
+lab readiness instructions</a>. Each native route creates its own
+private role input.</p>
 <p>The one-invocation helper verifies SQLcl's actual release/build and
 <code>.dbtools</code> metadata, opens one private SQLcl script/home,
 connects the selected role, executes the displayed SQL and records
@@ -1077,9 +1075,8 @@ verified.</p>
 <section id="prepare-the-recorded-native-inputs-on-this-prepared-host"
 class="level2">
 <h2>Prepare the recorded native inputs on this prepared host</h2>
-<p>Use Terminal B in the prepared APEX_CICD checkout. Verify the <a
-href="../E.29/sprint_E.29_user_manual.html?mode=cli#prepare-a-fresh-oracle-and-apex-training-target">E.29
-lab prerequisites</a>. Complete one route and clean up its app and
+<p>Use Terminal B in the APEX_CICD progress checkout after the shared
+lab readiness check above. Complete one route and clean up its app and
 schema before provisioning the other. If APEX import reports ORA-12954,
 stop and retain the failing log. Clean up only the owned fresh target,
 then use an authorized lab with sufficient capacity for a new
@@ -2281,6 +2278,18 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb87-1"><a href=
 <span id="cb87-9"><a href="#cb87-9" aria-hidden="true" tabindex="-1"></a>  <span class="bu">read</span> <span class="at">-r</span> <span class="va">answer</span></span>
 <span id="cb87-10"><a href="#cb87-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> <span class="st">&quot;</span><span class="va">$answer</span><span class="st">&quot;</span> <span class="ot">=</span> y <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span> <span class="fu">rm</span> <span class="at">-rf</span> <span class="at">--</span> .local-apex/e30<span class="kw">;</span> <span class="cf">fi</span></span>
 <span id="cb87-11"><a href="#cb87-11" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+</section>
+</section>
+<section id="version-history" class="level2">
+<h2>Version history</h2>
+<section id="updated-2026-12-09-1155-utc0100" class="level3">
+<h3>1.0.0 · Updated 2026-12-09 11:55 UTC+01:00</h3>
+<ol type="1">
+<li>Linked both modes to the shared Foundation desktop and Podman
+prerequisites.</li>
+<li>Added a shared read-only lab readiness check before authoring,
+deployment or migration provisioning.</li>
+</ol>
 </section>
 </section>
 </section>
