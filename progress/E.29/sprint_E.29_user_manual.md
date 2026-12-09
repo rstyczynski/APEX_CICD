@@ -138,7 +138,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.18 \
+  --branch training/e29/walkthrough-v1.2.19 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -886,7 +886,7 @@ Use the fresh lab and the `e29_target` connection from [Chapter 1 setup](#create
 E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"
 ```
 
-Run this once on the empty schema from Chapter 1 to install the 1.1.4 ZIP. If SQLcl reports `Unknown connection e29_target`, finish [schema and connection setup](#create-the-migration-schema-and-save-its-sqlcl-connection) in this Bash session, then retry the deploy. If your app already shows **Create greeting**, go to [Confirm the baseline](#confirm-the-baseline). If it shows **Save partner greeting**, pick up at [Prepare distinct browser input](#prepare-distinct-browser-input-without-changing-defaults).
+Run this once on the empty schema from Chapter 1 to install the 1.1.4 ZIP. If SQLcl reports `Unknown connection e29_target`, finish [schema and connection setup](#create-the-migration-schema-and-save-its-sqlcl-connection) in this Bash session, then retry the deploy. If your app already shows **Create greeting**, go to [Confirm the baseline](#confirm-the-baseline). If it shows **Save partner greeting**, pick up at [Confirm the Home page update](#confirm-the-home-page-update).
 
 ```bash
 (
@@ -1005,7 +1005,7 @@ git -C "$E29_WORK/APEX_CICD_E.29" switch --detach training-bug69-page
 
 ### Deploy the Home page update
 
-Deploy 1.2.1 to the same app. Continue after SQLcl reports `Liquibase: Update has been successful`. Reload the app and look for **Save partner greeting**.
+Deploy 1.2.1 to the same app. Continue after SQLcl reports `Liquibase: Update has been successful`.
 
 ```bash
 (
@@ -1022,46 +1022,11 @@ SQL
 )
 ```
 
-### Prepare distinct browser input without changing defaults
+### Confirm the Home page update
 
-Add optional choices so you can tell a newly submitted greeting apart from the baseline data. The SQL preserves the default choices. Run it once on your exercise target. If a choice already exists, inspect the prior run before retrying.
+Reload [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1). Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**. Then continue to Chapter 5.
 
-<details>
-<summary>View the browser choices SQL</summary>
-
-```sql
-set serveroutput on
-insert into hello_entries(entry_text) values('Hello E29');
-insert into world_entries(entry_text) values('World review');
-commit;
-select entry_id,entry_text from hello_entries where entry_text='Hello E29';
-select entry_id,entry_text from world_entries where entry_text='World review';
-select count(*) existing_matching_greetings from greeting_history where greeting_text='Hello E29 World review';
-```
-
-</details>
-
-```bash
-(
-  cd "$E29_WORK/APEX_CICD_E.29" && e29_check_project || exit 1
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target \
-    > "$E29_WORK/browser-choices.log" 2>&1 <<SQL || { cat "$E29_WORK/browser-choices.log"; exit 1; }
-set echo off verify off define off
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-@"$E29_PROGRESS/progress/E.29/tests/prepare-browser-choices.sql"
-prompt E29_NATIVE_COMPLETE
-exit success
-SQL
-  e29_check_log "$E29_WORK/browser-choices.log"
-)
-```
-
-### Shared browser checkpoint — verified controlled replay
-
-Use the browser checkpoint to see how a submission becomes a row in Greeting history. Chapter 9 shows the full baseline, deployment, submission, and refresh sequence on app 829004. Its original Home shows **Create greeting**. After receiving v1.2.0, the browser title is **Hello/World - partner update** and the actual control is **Save partner greeting**. Selecting **Hello E29** and **World review**, submitting once and reloading Greeting history produces exact **Hello E29 World review**, actual greeting ID21, exactly once beside original ID1. The breadcrumb H1 remains unchanged. [Actual browser/native record](tests/browser-acceptance.md) and [independent readback](tests/visual-browser-readback.log) preserve the result.
-
-Qualified829003 remains the migration evidence target; it is not reset or given another browser greeting for this replay. Native before/after inventories support metadata/data checks but do not replace the actual browser observation. Both targets are already exercised: do not replay completed write-bearing steps merely to refresh evidence. Chapter9 provides the complete controlled sequence, actual captures and read-only recheck.
+To submit a greeting and see it in Greeting history, follow the [separate browser exercise in Chapter 9](#separate-fresh-target-browser-replay).
 
 ## 5. Preserve the baseline and upgrade the real Foundation
 
@@ -2229,7 +2194,7 @@ For either chapter 9 route, open a new Bash session and acquire the evidence che
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.18 \
+  --branch training/e29/walkthrough-v1.2.19 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -2721,6 +2686,10 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 1.2.19 · Updated 2026-12-09 22:00 UTC+01:00
+
+1. Replaced the extra greeting setup and prior test results in Chapter 4 with a browser check of the deployed Home page.
 
 ### 1.2.18 · Updated 2026-12-09 21:57 UTC+01:00
 
