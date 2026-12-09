@@ -51,7 +51,9 @@ A failed required check blocks release of the affected edition. Record the exact
 
 ## Version every tutorial change
 
-Every change to a tutorial must be documented and must bump its tutorial version. This includes changes to text, commands, prerequisites, screenshots, navigation, shared assets that affect the lesson, and cleanup. Use one `MAJOR.MINOR.PATCH` version for the tutorial and its CLI and VS Code modes. Track it separately from application, release package, Git tag and tool versions. Start an unversioned completed tutorial at `1.0.0` and record that baseline. Preserve any existing tutorial version history.
+Apply versioning when a new tutorial is first published or when an existing tutorial is next updated. An already published tutorial can stay as it is until that next update. Give an existing unversioned tutorial version `1.0.0` at its next update and document the changes included in that update. Preserve any existing tutorial version history.
+
+Every subsequent change to a versioned tutorial must be documented and must bump its tutorial version. This includes changes to text, commands, prerequisites, screenshots, navigation, shared assets that affect the lesson, and cleanup. Use one `MAJOR.MINOR.PATCH` version for the tutorial and its CLI and VS Code modes. Track it separately from application, release package, Git tag and tool versions.
 
 | Bump | When to use it |
 | --- | --- |
