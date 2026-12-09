@@ -1,38 +1,26 @@
 # Transfer and run the Hello/World partner update
 
-**Verified execution: native delivery, separate migration windows and exact browser greeting.** This lesson continues the [E.28 receiving-PR manual](https://rstyczynski.github.io/APEX_CICD/repo_interchange_e28/) and the [E.27/E.27.1 transfer lesson](https://rstyczynski.github.io/APEX_CICD/repo_interchange/). It carries the real project [Hello/World application](../../apex/f810001/install.sql) through a partner page transfer, native receiving release and separate Hello/World migration windows. [PBI-129](../../BACKLOG.md#pbi-129-replay-the-foundation-migration-across-partner-repositories) and [PLAN E.29](../../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app) own acceptance. [Design](sprint_E.29_design.md) owns implementation choices. [Tests](sprint_E.29_tests.md) and [requirements](sprint_E.29_requirements_evidence.md) distinguish real observations from pending work.
+Bring a Hello/World Home page update from the 2.x partner repository into the 1.x receiver. Review the change, deploy the receiver’s SQLcl PROJECT package, and confirm the new greeting in APEX. Then upgrade Foundation and move Hello and World to the new API in separate maintenance windows.
 
-Switch between [CLI](sprint_E.29_user_manual.html?mode=cli) and [VS Code](sprint_E.29_user_manual.html?mode=vscode) at shared checkpoints. Use the [demonstration](sprint_E.29_increment_demo.md), [handover](sprint_E.29_handover.md), [screenshot gallery](screenshots/index.html) and [chat archive](chat/index.html). The original gallery contains 39 captures, including the original/updated Home, one submit/success, exact refreshed greeting and migrated versions/configuration/original history. The [authenticated execution record](tests/browser-acceptance.md) and independent SQL logs qualify the application behavior. The user completed the earlier password change and updated the existing local record; no agent credential change or authentication bypass occurred. The original [graphical execution record](tests/vscode-graphical-replay.md) documents the receiving pick. The illustrated steps below follow the fresh post-closure replay.
-
-**Choose your route.** Chapters 1–3 replay the transfer locally. Chapters 4–7 identify and verify five native release packages. Database-changing blocks in chapters 4–8 are for a separate, freshly provisioned lab with the sprint’s roles, IDs and mappings. The retained migration app 829003 and browser app 829004 already contain the results. For those apps, start with the read-only inspection in chapter 9.
+Use the mode switch to choose CLI or VS Code. For a fresh lab, start at chapter 1. If your instructor has already deployed the two training apps, use chapter 9 to inspect the results without changing the apps.
 
 ::: {.cli}
 
-[Go to the retained-app inspection in CLI mode](sprint_E.29_user_manual.html?mode=cli#resume-the-prepared-before-and-after-browser-case).
+[Inspect the completed lab apps](sprint_E.29_user_manual.html?mode=cli#resume-the-prepared-before-and-after-browser-case)
 
 :::
 
 ::: {.vscode}
 
-[Go to the retained-app inspection in VS Code mode](sprint_E.29_user_manual.html?mode=vscode#resume-the-prepared-before-and-after-browser-case).
+[Inspect the completed lab apps](sprint_E.29_user_manual.html?mode=vscode#resume-the-prepared-before-and-after-browser-case)
 
 :::
 
 ## From partner pull request to running app {#reviewed-release-path}
 
-In E.28, the receiving team reviewed a SQL change before merging it into its own `main`. Here you use the same process for the Hello/World Home page. Cherry-pick the 2.x page change onto a branch in the 1.x repository and open a **receiving pull request** into 1.x `main`. The diff shows the proposed page change, and the required **receiving-native** check verifies the current merge candidate with SQLcl PROJECT. After the check passes and the maintainer reviews the candidate, the merge puts the approved change on the receiver’s `main`. [E.28 introduction to receiving pull requests](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/#receiving-pr-introduction)
+Cherry-pick the 2.x Home page change onto a branch in the 1.x repository and open a **receiving pull request** into 1.x `main`. The diff shows the proposed page change, and the required **receiving-native** check verifies the current merge candidate with SQLcl PROJECT. After the check passes and the maintainer approves the candidate, merge the pull request to put the reviewed change on the receiver’s `main`.
 
-A **Git tag** gives a specific commit a release name. Here `v1.2.0` identifies the receiving release commit on 1.x `main` that contains the reviewed Home-page change. A **GitHub release** publishes downloadable assets for that tag, including the native SQLcl PROJECT package `e29-1.2.0.zip`. You verify that the downloaded package comes from the tagged revision, deploy it through SQLcl, then use **Save partner greeting** and refresh Greeting history to confirm the exact text. That completes the path from the proposed change to the running app.
-
-Use the BUG-69 replay releases below for any new deployment. They descend from the original sprint releases and add native changesets that use the ID returned by the history insert. Existing release tags and original browser screenshots identify the sprint run. The new packages have their own Git tags and verification receipts.
-
-- Unchanged Home and legacy contract: [`training-bug69-legacy`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy), native version 1.1.4.
-- Reviewed Home update: [`training-bug69-page`](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-page), native version 1.2.1.
-- Foundation expansion: [`training-bug69-foundation`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-foundation), native version 2.0.2.
-- Hello cutover: [`training-bug69-hello`](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-hello), native version 2.0.1.
-- World cutover: [`training-bug69-world`](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-world), native version 2.0.3.
-
-[BUG-69 verification](sprint_E.29_tests.md#bug-69-greeting-identity-verification) records qualification. The Foundation, Hello and World contract versions remain 1.1.0 or 2.0.0 as shown in the individual migration checkpoints.
+A **Git tag** names a specific commit. A **GitHub release** publishes downloadable assets for that tag, including the SQLcl PROJECT package. In chapter 4, verify the downloaded package against the tagged revision, deploy it through SQLcl, then use **Save partner greeting** and refresh Greeting history to confirm the exact text.
 
 ## 1. Prepare the exact application and toolchain
 
@@ -318,7 +306,7 @@ Open [PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) directly in C
 
 ## 4. Deploy the reviewed page and verify its greeting
 
-For a fresh deployment, use `training-bug69-legacy` for the unchanged Home and `training-bug69-page` for the reviewed update. The original qualification used partner `v1.1.3` and receiver `v1.2.0`. [Original baseline receipt](tests/qualified-baseline-artifact.json) · [Original page receipt](tests/page-artifact.json). Both early consumer contracts are 1.1.0.
+In a fresh lab, install the [1.1.4 baseline package](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy) to start with the original Home page. Then install the [1.2.1 Home page update](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-page). Hello and World both use contract 1.1.0 during this exercise.
 
 ::: {.cli}
 
@@ -505,7 +493,7 @@ The [E.14 journey](../E.14/sprint_E.14_increment_demo.md) supplied the separate-
 
 ### Establish the actual 1.1 contract boundary
 
-The accepted baseline is the corrected partner **training-bug69-legacy** (superseding v1.1.3 for new replay). The first 1.1.2/target-829002 migration attempt only characterized caller switches and did not perform the inherited Foundation schema/API transition. It cannot qualify R29-3/4. The corrected target 829003 starts with a real arbitrary-text legacy overload and no Foundation 2 schema/template implementation. The complete baseline bridge is:
+Start with the 1.1.4 baseline from chapter 4. Foundation, Hello and World use contract 1.1.0. The baseline uses the legacy API to save greetings from free-form text.
 
 The runtime package preserves the APEX-facing text function and exposes the inserted history ID to the legacy and typed writers.
 
@@ -776,7 +764,7 @@ The actual capture retained four original rows and both default configurations: 
 
 ### Explain the native Foundation 2 expansion
 
-Partner tag **training-bug69-foundation**, **e29-foundation-bug69-2.0.2.zip**, supplies the actual Foundation 2 schema and API. Its [original artifact receipt](tests/foundation-artifact.json) records the original v2.0.1 release. Full changed-source verification precedes freezing against the previous baseline; frozen structure/snapshot validation uses the recorded accepted-source branch. These corrective experimental tags live on disclosed branches of the same named partner repository. The page receiving PR still targets main, and the independent Hello/World releases retain their reviewed main lineage.
+Install the [2.0.2 Foundation package](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-foundation) to add the Foundation 2 schema and template API. Both consumers continue to use contract 1.1.0 until their own cutovers.
 
 Native PROJECT installs a new JSON-backed representation, a native insert trigger and the real template/structured-entry-parameter writer. Legacy callers remain unchanged. The backfill fills only missing representation rows, then activates Foundation 2.0.0. It preserves the transferred Home page rather than reimporting an older page. The complete domain SQL and backfill are:
 
@@ -936,7 +924,7 @@ python3 sprint-work/E.29/verify_artifact.py "$repo" training-bug69-foundation "$
 
 ## 6. Migrate Hello while World remains active
 
-The 1.x native **training-bug69-hello** release supplies Hello's template-API procedure and guarded cutover DML. Its source first enters main through [PR #3](https://github.com/rstyczynski/APEX_CICD_E.29/pull/3), then [PR #4](https://github.com/rstyczynski/APEX_CICD_E.29/pull/4) records the native release. A premature branch-only release failed final source-diff verification and was rejected. Removing one generated terminal blank line fixed a separate whitespace check, followed by fresh local/hosted native verification. Neither failure is counted as a pass.
+Install the [2.0.1 Hello package](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-hello) during the Hello maintenance window. It moves Hello to the template API while World continues using its legacy contract.
 
 ### Explain the Hello window
 
@@ -1156,7 +1144,7 @@ python3 sprint-work/E.29/native.py "$E29_WORK/APEX_CICD_E.29" progress/E.29/test
 
 ## 7. Migrate World while Hello remains active
 
-The partner's independently produced **training-bug69-world** supplies **e29-world-bug69-2.0.3.zip**, with its own immutable [original artifact receipt](tests/world-artifact.json). It shares the accepted baseline history, so native changesets do not recreate or overwrite existing data. World changes to the template API while Hello's earlier installed release remains in place. Record both input repositories and hashes; identical version strings do not mean identical archives.
+Install the partner’s [2.0.3 World package](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-world) during the World maintenance window. World moves to the template API while Hello stays active. The native changesets build on the installed baseline and preserve existing data.
 
 ### Explain the second window and recovery
 
@@ -1372,7 +1360,7 @@ After chapter 9, carry the receiving tag, artifact and independent component rel
 
 ## 9. Inspect the completed browser case {#resume-the-prepared-before-and-after-browser-case}
 
-### Retained apps — read-only inspection
+### Inspect apps your instructor has already deployed
 
 If an instructor retained the completed apps, app **829004 / E29_VISUAL** contains the submitted greeting. On a clean lab, skip to [Separate fresh-target browser replay](#separate-fresh-target-browser-replay). For the completed case, open [the retained app](http://127.0.0.1:8080/ords/f?p=829004:1) using the prepared lab login and choose **Greeting history** in the application menu. Refresh the report. Compare ID 21, **Hello E29 World review**, with original ID 1, **Hello World**. Keep the saved action count at one. The captures follow the order of the original execution.
 
@@ -1737,6 +1725,11 @@ Each selected profile prints **TUTORIAL_TARGET_REMOVED**. Then discard this exer
 :::
 
 ## Version history
+
+### 1.0.1 · Updated 2026-12-09
+
+1. Clarified the two ways to start the exercise and the completed-app shortcut.
+2. Moved package links to the deployment steps and removed internal project records from the introduction.
 
 ### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
 

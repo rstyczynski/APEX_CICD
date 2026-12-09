@@ -6,9 +6,15 @@ subprocess.run(['pandoc',str(root/'sprint_E.29_user_manual.md'),'--from=markdown
 
 page=root/'sprint_E.29_user_manual.html'
 import re
-page.write_text(re.sub(r'<header id="title-block-header">.*?</header>','',page.read_text(),flags=re.S))
+rendered=re.sub(r'<header id="title-block-header">.*?</header>','',page.read_text(),flags=re.S)
+history=re.compile(r'<section id="version-history" class="level2">\n<h2>Version history</h2>\n<section[^>]*>\n<h3>([0-9.]+) · .*?</h3>.*?</section>\n</section>\n(?=</section>\n<style>)',re.S)
+history_url='https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.29/sprint_E.29_lesson.md#version-history'
+rendered,history_count=history.subn(lambda match: f'<footer id="version-history"><a href="{history_url}">{match[1]}</a></footer>\n',rendered)
+if history_count != 1:
+    raise ValueError('Expected one version history section at the end of the lesson')
+rendered=re.sub(r'<li><a href="#version-history" id="toc-version-history">Version\s+history</a></li>\n','',rendered)
 
-page.write_text("\n".join(line.rstrip() for line in page.read_text().splitlines())+"\n")
+page.write_text("\n".join(line.rstrip() for line in rendered.splitlines())+"\n")
 
 # Keep the canonical presentation walkthrough self-contained and source-synchronized.
 demo=root/'sprint_E.29_increment_demo.md'

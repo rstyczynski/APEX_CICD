@@ -171,3 +171,53 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Verification, 2026-12-09.** The shared check passed on the local Podman lab with SQLcl 25.4.1.0 build 25.4.1.022.0618. Cached APEX, Java and SQLcl archives matched their pinned checksums. The installer rejected the occupied lab and an in-checkout credential path, and the readiness check rejected a missing tool cache. The workspace SQL created a disposable workspace and unlocked ordinary account in Oracle, refused a duplicate, and the audit removed its workspace and schema. The E.29 migration and browser profiles and E.30 patch and migration profiles each created a disposable schema and mode-0600 role input, connected with the pinned SQLcl and passed cleanup. Both rebuilt HTML manuals passed their static checks. Local browser replay in CLI and VS Code modes verified the prerequisite link, readiness command before provisioning, and version footer.
 - **Fresh-VM startup finding.** On an Apple M4 Pro running macOS 26.7.3, the first boot of the newly initialized Podman 6.0.0 VM exited with krunkit 1.1.1 status 2. The retained VM was restored and its preflight inventory matched. The prerequisite page now documents how to build and use the checksum-pinned krunkit 1.3.2 helper with the standalone Apple Command Line Tools.
 - **Fresh VM acceptance, 2026-12-09.** A new 4 CPU, 6 GiB RAM, 30 GiB Podman VM started empty after the documented helper recovery. Fresh APEX, Java and SQLcl downloads and both pinned container images passed verification. Oracle Free, APEX 24.2 and ORDS 25.3 installed before the bootstrap created the workspace, private platform credentials and an ordinary browser account. SQLcl 25.4.1.0 build 25.4.1.022.0618 deployed the verified legacy ZIP in a fresh E29_VISUAL schema with 36 changesets. Oracle verified app 829004, the three 1.1.0 components, the original control and the single seed row. Chrome signed in with the newly entered password and displayed the authenticated Home as lab_user with Create greeting. The optional browser navigation to Greeting history timed out, so the seed row was verified through Oracle. The original VM was restored and its running containers, container IDs, named volumes, database identity, APEX application inventory and global Podman connections matched the preflight. This was an empty Podman VM on the existing Apple Silicon Mac with the standalone Command Line Tools selected for the rehearsal.
+
+## BUG-106 — E.29 introduction exposes design and acceptance records
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, Foundation page transfer and migration tutorial
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
+- **Symptom and cause.** The opening paragraph includes links to the backlog, sprint plan, design, tests and requirements evidence because delivery records were included in the learner introduction.
+- **Fix and verification.** Replaced the opening with the learner’s task and verified the introduction in both rendered modes. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
+
+## BUG-107 — E.29 learner introduction includes sprint evidence and credential history
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, Foundation page transfer and migration tutorial
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
+- **Symptom and cause.** The text beside the mode instructions describes the demo, handover, gallery inventory, chat archive, credential handling and previous replay because the introduction doubled as a handover summary.
+- **Fix and verification.** Removed the handover summary and verified that the illustrated lesson still loads a chapter 9 screenshot. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
+
+## BUG-108 — E.29 shortcut uses an unclear retained-app label
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, completed lab entry point
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
+- **Symptom and cause.** The retained-app inspection link uses sprint terminology and does not clearly say who can use the completed lab route.
+- **Fix and verification.** Renamed the shortcut to explain that it opens the completed lab apps. Both modes reached chapter 9 and preserved the selected mode. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
+
+## BUG-109 — E.29 receiving pull request explanation ends with a detached E.28 link
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, receiving pull request introduction
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
+- **Symptom and cause.** A standalone E.28 introduction link follows the E.29 receiving pull request explanation without giving the learner a reason to follow it.
+- **Fix and verification.** Removed the detached link and kept the E.29 explanation of the receiving pull request, native check and release. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
+
+## BUG-110 — E.29 leads with internal bug releases and verification history
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, native package selection and migration checkpoints
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, Product Owner review of the published CLI tutorial
+- **Symptom and cause.** A standalone BUG-69 section lists five releases, contract versions and internal verification before setup. The preceding example cites an older page package, so the learner sees competing deployment references before the relevant steps.
+- **Fix and verification.** Placed package links in the installation chapters and retained the expected contract checks. All five release assets resolve and all 78 command and SQL blocks match the live baseline. [Verification](progress/E.29/sprint_E.29_manual_publication.md#tutorial-101-validation-corrections--2026-12-09)
