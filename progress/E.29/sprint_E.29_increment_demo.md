@@ -176,7 +176,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.19 \
+  --branch training/e29/walkthrough-v1.2.20 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -1062,9 +1062,22 @@ SQL
 
 ### Confirm the Home page update
 
-Reload [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1). Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**. Then continue to Chapter 5.
+Reload [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1). If prompted, sign in as `LAB_USER` with the password you used for [the baseline](#confirm-the-baseline). On the prepared lab Mac, run this in a private terminal to display it.
 
-To submit a greeting and see it in Greeting history, follow the [separate browser exercise in Chapter 9](#separate-fresh-target-browser-replay).
+```bash
+cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+```
+
+If you set up your own lab, use the `LAB_USER` password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup).
+
+Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**.
+
+::: {.e29-home-update}
+![Updated APEX Home page with the Save partner greeting button outlined.](screenshots/updated-home.png)<span class="e29-update-outline" aria-hidden="true"></span>
+:::
+
+Then continue to Chapter 5. To submit a greeting and see it in Greeting history, follow the [separate browser exercise in Chapter 9](#separate-fresh-target-browser-replay).
 
 ## 5. Preserve the baseline and upgrade the real Foundation
 
@@ -2232,7 +2245,7 @@ For either chapter 9 route, open a new Bash session and acquire the evidence che
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-inspect.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v1.2.19 \
+  --branch training/e29/walkthrough-v1.2.20 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -2724,6 +2737,11 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 1.2.20 · Updated 2026-12-09 22:01 UTC+01:00
+
+1. Put the `LAB_USER` sign-in instructions and saved password command at the Home page update check.
+2. Added an annotated screenshot showing the updated Home page button.
 
 ### 1.2.19 · Updated 2026-12-09 22:00 UTC+01:00
 
