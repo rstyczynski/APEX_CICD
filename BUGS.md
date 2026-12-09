@@ -54,3 +54,107 @@ Defects found after sprint closure are registered here under [local RUP policy P
 ## Sprint bug logs
 
 [E.1](progress/E.1/sprint_E.1_bugs.md) · [E.3](progress/E.3/sprint_E.3_bugs.md) · [E.6](progress/E.6/sprint_E.6_bugs.md) · [E.12](progress/E.12/sprint_E.12_bugs.md) · [E.13](progress/E.13/sprint_E.13_bugs.md) · [E.14](progress/E.14/sprint_E.14_bugs.md) · [E.15](progress/E.15/sprint_E.15_bugs.md) · [E.16](progress/E.16/sprint_E.16_bugs.md) · [E.17](progress/E.17/sprint_E.17_bugs.md) · [E.18](progress/E.18/sprint_E.18_bugs.md) · [E.19](progress/E.19/sprint_E.19_bugs.md) · [E.20](progress/E.20/sprint_E.20_bugs.md) · [E.21](progress/E.21/sprint_E.21_bugs.md) · [E.22](progress/E.22/sprint_E.22_bugs.md) · [E.24](progress/E.24/sprint_E.24_bugs.md)
+
+
+## BUG-91 — E.30 native staging can omit uncommitted exports
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, local authoring tutorial
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, actual local Podman replay
+
+- **Symptom.** Export, stage, verify, release and packaging returned success, but the generated ZIP lacked the new formatter/limit SQL. Actual archive-content assertions failed.
+- **Root cause.** The appendix omitted committing exported source before PROJECT staged Git changes. The first new function remained untracked.
+- **Fix.** Add explicit source review/add/commit before both stage invocations, prepare committed source baselines in the author provisioner and document the runnable local replay.
+- **Verification.** Repeated both sequences from a freshly provisioned author. The 1.2.1 ZIP now contains its changed formatter and the 1.3.0 ZIP contains the formatter and prerequisite; native verify passed. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md).
+
+## BUG-96 — E.30 native setup leaves out E.29 inputs in a sparse progress checkout
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, fresh native replay
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The sparse-checkout expansion selects only the E.30 helpers and SQL. The fresh author and target provisioners require `sprint-work/E.29`, and the migration steps read `progress/E.29/tests`. The setup also requires an existing role file before a learner can reach the fresh-target preparation.
+- **Fix and verification.** The setup now acquires and checks both sprints’ required inputs before provisioning. The exact setup block passed in fresh cone and non-cone sparse checkouts with no role file selected. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-97 — E.30 fresh patch and minor replay omits the native minor deployment command
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, native patch and minor walkthrough
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The patch snapshot follows patch deployment in the command sequence, and the minor SQL is invoked without a corresponding copyable deployment command. Historical authoring and fresh deployment instructions are interleaved.
+- **Fix and verification.** Reordered the fresh route and added the verified minor deployment command. On fresh app 830001 the pre-deployment check failed with ORA-06550. After the deployment, the 80/81 boundary, exact browser greeting and configuration preservation checks passed. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-98 — E.30 migration commands can complete without traffic overlapping cutover
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, E.29 migration regression
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** Traffic commands block the walkthrough shell. Executing the published blocks sequentially starts deployment after the traffic stream exits. Successful writes alone do not prove availability during either native cutover.
+- **Fix and verification.** Grouped the traffic and native deploy commands and joined the two processes before continuing. Each Hello and World live stream showed 3 maintenance and 37 recovered samples, and the final preservation and zero-changeset repeat passed. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-99 — E.30 cleanup targets both profiles even when only one was provisioned
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, tutorial cleanup
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The copyable block invokes both destructive profiles, while provisioning asks learners to select only one. The next block deletes any currently selected role path. Clone removal then accepts any Git checkout with a matching scratch subdirectory.
+- **Fix and verification.** The cleanup now chooses the profile matching this run’s exact role file and requires the scratch ownership marker before deleting clones. The guard refused an unrelated input. Both actual target cleanups passed and an independent Oracle inventory confirmed removal. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-100 — E.30 replay does not account for the prepared Oracle Free capacity limit
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, fresh native replay
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The fresh patch import failed partway through APEX page metadata with ORA-12954, the Oracle Free 12 GB limit. It occurred with three disposable replay targets provisioned on the same lab. The guide omitted capacity recovery.
+- **Fix and verification.** Documented sequential targets and ORA-12954 recovery. Retrying the same verified patch after releasing the other task-owned targets succeeded. The minor and separate migration completed on the same host, with cleanup between routes. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-101 — E.30 transfer inspection omits the complete receiving diffs
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, partner transfers
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The transfer commands list the reverse commits and current SQL filenames. They never display the full receiving diff in either direction, so the learner cannot verify actual file changes as in E.27 and E.28.
+- **Fix and verification.** Added full receiving diffs for both directions. Verified the PR scopes against Git merge trees, replayed both ordered selections locally, and confirmed the unrelated diagnostic was absent. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-102 — E.30 receiving fixture leaves copied SQL in the Oracle container
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, Oracle receiving fixture
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-08, post-closure replay
+- **Symptom and cause.** The fixture removes its database schema, while the uniquely named container directory holding staged SQL is left behind on pass and failure.
+- **Fix and verification.** The fixture now removes its allocated container scratch directory on exit. The historical failing feature and both passing receivers left the scratch inventory unchanged. [Replay evidence](progress/E.30/tests/post-closure-replay-2026-12-08.md)
+
+## BUG-103 — E.30 receiving walkthrough pauses in the integrated terminal pager
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, VS Code review and transfer walkthrough
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, VS Code replay on PA27JCV
+- **Symptom and cause.** The receiving history stopped at the pager prompt in a clean VS Code integrated terminal. Its remaining attribution lines and the two receiving diffs stayed pending until the pager closed. The earlier redirected CLI replay did not use an interactive pager.
+- **Fix and verification.** Set Git and GitHub CLI pager output to `cat` in the dedicated review shell. A second fresh clone in VS Code completed both receiving diffs and all checked release and ancestry blocks without pager input. [Desktop replay evidence](progress/E.30/tests/vscode-replay-2026-12-09.md)
+
+## BUG-104 — E.30 VS Code walkthrough omits the switch to its native operations terminal
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, VS Code handoff to native maintainer operations
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-09, VS Code walkthrough audit
+- **Symptom and cause.** The VS Code setup opens one terminal in the exercise folder and then enters the primary companion clone. Only CLI mode explains that native commands start in a different terminal and repository. Running native repository discovery from the terminal that VS Code mode has prepared selects the companion clone.
+- **Fix and verification.** Added the second-terminal profile, rename and checkout-origin instructions to VS Code mode. The live integrated terminal refused the companion origin before native setup and accepted the prepared progress checkout. [Desktop replay evidence](progress/E.30/tests/vscode-replay-2026-12-09.md)

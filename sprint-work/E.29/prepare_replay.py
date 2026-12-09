@@ -76,10 +76,14 @@ def main():
     password = secrets.token_urlsafe(27)
     # Reserve the private output before provisioning so retries cannot overwrite a role file.
     descriptor = os.open(private, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    with os.fdopen(descriptor, 'w') as handle:
-        json.dump({role: {'user': schema, 'password': password}}, handle)
-        handle.write('\n')
-    provision(args.connection, args.container, workspace, schema, app_id, password)
+    try:
+        with os.fdopen(descriptor, 'w') as handle:
+            provision(args.connection, args.container, workspace, schema, app_id, password)
+            json.dump({role: {'user': schema, 'password': password}}, handle)
+            handle.write('\n')
+    except BaseException:
+        private.unlink(missing_ok=True)
+        raise
     print(f'Prepared {schema} for app {app_id} in {workspace}; use role {role}.')
 
 

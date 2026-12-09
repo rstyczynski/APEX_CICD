@@ -19,18 +19,21 @@ document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
 document.documentElement.dataset.mode = initialMode;
+function headingForFragment(selector) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target?.classList.contains('chapter-anchor-alias')) return target.previousElementSibling;
+  return target?.matches(selector) ? target : target?.querySelector(selector);
+}
 // The toolbar is inserted after native fragment positioning. Re-align the
 // named shared heading after embedded images finish loading.
 if (location.hash) window.addEventListener('load', () => {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const heading = target?.matches('h2,h3') ? target : target?.querySelector('h2,h3');
+  const heading = headingForFragment('h2,h3');
   heading?.scrollIntoView({behavior: 'instant', block: 'start'});
 }, {once: true});
 select.addEventListener('change', () => {
   const firstHeading = document.querySelector('h2');
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const sharedHeading = anchor?.matches('h2') ? anchor : anchor?.querySelector('h2');
+  const sharedHeading = headingForFragment('h2');
   const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
   document.documentElement.dataset.mode = select.value;
   pageUrl.hash = location.hash;
@@ -49,12 +52,28 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
 </script>
 
 <style>
+.chapter-with-copy-link { position: relative; }
 .chapter-copy-link {
-  margin-inline-start: .7em;
-  padding: .2em .55em;
-  font: normal .8rem system-ui, sans-serif;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline-end: .25rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  color: inherit;
+  background: transparent;
   vertical-align: middle;
   cursor: pointer;
+}
+.chapter-copy-link:hover, .chapter-copy-link:focus-visible { background: #e5eef5; }
+@media (min-width: 701px) {
+  .chapter-copy-link {
+    position: absolute;
+    inset-inline-start: -2.25rem;
+    inset-block-start: 1.2rem;
+  }
 }
 @media print { .chapter-copy-link { display: none } }
 </style>
@@ -69,7 +88,10 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
     const label = `Copy link to ${chapter}`;
     button.type = 'button';
     button.className = 'chapter-copy-link';
-    button.textContent = 'Copy link';
+    const linkIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3.8-3.8a4 4 0 0 0-5.7-5.7l-2.2 2.2"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3.8 3.8a4 4 0 0 0 5.7 5.7l2.2-2.2"/></svg>';
+    const copiedIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+    button.innerHTML = linkIcon;
+    button.title = 'Copy chapter link';
     button.setAttribute('aria-label', label);
 
     button.addEventListener('click', async () => {
@@ -78,17 +100,20 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
       url.hash = anchor;
       try {
         await navigator.clipboard.writeText(url.href);
-        button.textContent = 'Copied';
+        button.innerHTML = copiedIcon;
+        button.title = 'Copied';
         button.setAttribute('aria-label', `Copied link to ${chapter}`);
       } catch {
         window.prompt('Copy this chapter link', url.href);
       }
     });
     button.addEventListener('blur', () => {
-      button.textContent = 'Copy link';
+      button.innerHTML = linkIcon;
+      button.title = 'Copy chapter link';
       button.setAttribute('aria-label', label);
     });
-    heading.append(button);
+    heading.classList.add('chapter-with-copy-link');
+    heading.prepend(button);
   });
 })();
 </script>

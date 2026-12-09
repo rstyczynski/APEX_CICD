@@ -7,8 +7,14 @@ with tempfile.TemporaryDirectory(prefix='e30-receiving-') as name:
  d=Path(name)
  for part in ['sql','tests']:shutil.copytree(a.repository/part,d/part)
  f=d/'tests/ci.sql';f.write_text(f.read_text().replace('E27_CI',schema));target='/tmp/e30-receiving-'+a.line+'-'+uuid.uuid4().hex[:8]
- for args in [['exec','apex-db','mkdir','-p',target],['cp',str(d)+'/sql','apex-db:'+target+'/sql'],['cp',str(d)+'/tests','apex-db:'+target+'/tests']]:subprocess.run(['podman','--connection','apex-cicd',*args],check=True,capture_output=True)
- result=subprocess.run(['podman','--connection','apex-cicd','exec','--user','oracle','apex-db','bash','-lc',f'cd {target} && sqlplus -s / as sysdba @tests/ci.sql'],capture_output=True,text=True)
+ podman=['podman','--connection','apex-cicd']
+ subprocess.run([*podman,'exec','apex-db','mkdir',target],check=True,capture_output=True)
+ try:
+  for part in ('sql','tests'):
+   subprocess.run([*podman,'cp',str(d/part),'apex-db:'+target+'/'+part],check=True,capture_output=True)
+  result=subprocess.run([*podman,'exec','--user','oracle','apex-db','bash','-lc',f'cd {target} && sqlplus -s / as sysdba @tests/ci.sql'],capture_output=True,text=True)
+ finally:
+  subprocess.run([*podman,'exec','apex-db','rm','-rf','--',target],check=True,capture_output=True)
  out=result.stdout+result.stderr;log.write_text(out)
  if 'User created.' in out:
   clean=subprocess.run(['podman','--connection','apex-cicd','exec','-i','--user','oracle','apex-db','sqlplus','-s','/','as','sysdba'],input=f'whenever sqlerror exit failure rollback\nalter session set container=FREEPDB1;\ndrop user {schema} cascade;\nexit\n',text=True,capture_output=True)

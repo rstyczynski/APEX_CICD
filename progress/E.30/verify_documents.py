@@ -18,6 +18,7 @@ def anchors(p):
   if p.suffix=='.html':d=Doc();d.feed(p.read_text());cache[p]=d.ids
   elif p.suffix=='.md':
    text=p.read_text();ids=set(re.findall(r'id=[\"\']([^\"\']+)',text))
+   ids.update(re.findall(r'^#{1,6}\s+.*?\{#([^\s}]+)[^}]*\}\s*$',text,re.M))
    for h in re.findall(r'^#{1,6}\s+(.+)$',text,re.M):ids.add(re.sub(r'[^\w\- ]','',h.lower()).strip().replace(' ','-'))
    cache[p]=ids
   else:cache[p]=set()
