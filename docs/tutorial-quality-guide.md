@@ -10,7 +10,7 @@ Use this guide to design, rehearse, review and publish project tutorials. A lear
 | Fresh learner replay | Run the exact displayed blocks or GUI operations in order, from an empty directory and an isolated profile. Exercise every claimed entry point, direction, mode and recovery path. Record the repository, ref, tool build, relevant settings and result. |
 | Functional qualification | Check the actual receiving Git tree, current GitHub check, native artifact or Oracle/APEX state as appropriate. Record expected failure and corrected results on the tested revisions. |
 | Cleanup and repeat | Remove only run-owned resources in the specified order. Check that shared state remains and that a second run can start. Verify non-destructive repeat deployment when the lesson promises it. |
-| Local and live lesson | Compare generated Markdown, HTML, and any deck or gallery with the tested commands. Verify the deployed revision, both modes, assets, index navigation, chapter links and clipboard behavior. |
+| Local and live lesson | Compare generated Markdown, HTML, and any deck or gallery with the tested commands. Verify the deployed revision, both modes, assets, index navigation, chapter links and clipboard behavior. Check the end of the lesson for the bumped tutorial version, update time and numbered changelist. |
 | Handover | Record passes, limits, and open defects with links to exact evidence. Re-run affected downstream checks after a fix. Use the existing approval and publishing process. |
 
 A failed required check blocks release of the affected edition. Record the exact failure, register a defect where applicable, fix the source, regenerate affected outputs and rerun the failing and downstream checks. Record separately when an old hosted action was inspected, reproduced locally, simulated, or repeated on the real service. Tie each receipt to what actually ran. [RUP P8/P9/P15/P16](../RUP_patch.md) · [Bug register](../BUGS.md)
@@ -48,6 +48,29 @@ A failed required check blocks release of the affected edition. Record the exact
 - **Live navigation.** Publish a single completed HTML walkthrough with direct mode URLs, shared milestones and a labeled top link back to the master index. Maintain sprint order, previous/next lesson links, the shared E.27/E.27.1 entry and preparation labels when applicable. Test every chapter’s unique anchor and mode-aware link copying in both modes, including the fallback when clipboard permission is unavailable. Reopen copied URLs in fresh tabs and test old URLs after titles or chapter structure change. Verify the mode switch keeps the active chapter. Follow the master index links and back links. Inspect images and diagrams at their actual size and test zoom controls. Verify companion downloads when released with the lesson.
 - **Deployment receipt.** Rebuild the relevant outputs and compare live HTML and assets to the deployed commit. HTTP 200 and exact bytes establish delivery. Browser interaction establishes visibility, navigation, copy and rendering. Treat these checks as complementary. Run them on the canonical URL and any supported alias. Preserve concurrent changes to the site by applying a scoped publication on the latest Pages branch. Record the source commit, Pages commit and successful deployment run. [E.30 publication record](../progress/E.30/sprint_E.30_manual_publication.md)
 - **Handover.** Keep a standalone walkthrough with complete commands, expected observations and repeat/stop conditions. If a deck is part of the handover, preserve the agenda, dividers, slide map and closing slide. Inspect each slide after rendering and confirm the deck also uses the current tags, commands, captures and evidence. Record authorized readable conversation or tools archives only within their actual coverage and privacy limits. [RUP P9](../RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) · [Presentation preferences](../USER_PREFERENCES.md#presentation-agenda-and-section-headers--2026-11-05)
+
+## Version every tutorial change
+
+Every change to a tutorial must be documented and must bump its tutorial version. This includes changes to text, commands, prerequisites, screenshots, navigation, shared assets that affect the lesson, and cleanup. Use one `MAJOR.MINOR.PATCH` version for the tutorial and its CLI and VS Code modes. Track it separately from application, release package, Git tag and tool versions. Start an unversioned completed tutorial at `1.0.0` and record that baseline. Preserve any existing tutorial version history.
+
+| Bump | When to use it |
+| --- | --- |
+| `MAJOR` | A breaking change to the learner contract, such as a replacement workflow, required new starting state, or an incompatible prerequisite that prevents continuation from the previous edition. |
+| `MINOR` | A compatible addition, such as an optional exercise, a new supported mode, or a new checkpoint that preserves existing paths. |
+| `PATCH` | A compatible correction, such as a command repair, typo, screenshot update or broken link fix. |
+
+Choose the highest applicable bump for the changes in an update and reset lower components to zero as appropriate. Record each change as its own numbered item. Describe the affected step or mode and what changed for the reader. Include a bug or verification link where it helps the reader trace the change.
+
+End the tutorial with a **Version history** section visible in both modes. Keep the latest version first and retain earlier entries. For each version, show the update date and time with a time zone or UTC offset, followed by its numbered changelist. Generate this section from the shared tutorial source. Before publishing, verify that both rendered modes and all supported live aliases show the same latest version, update time and numbered entries at the end of the lesson.
+
+```markdown
+## Version history
+
+### 1.2.1 · Updated YYYY-MM-DD HH:MM UTC±HH:MM
+
+1. Fixed the receiving diff command so it completes in the VS Code terminal.
+2. Updated the cleanup screenshot to show the current command.
+```
 
 ## Plan targeted repeat validation
 
