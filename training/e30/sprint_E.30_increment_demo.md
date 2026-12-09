@@ -23,11 +23,27 @@ The prepared host supplies loopback Oracle/APEX, authenticated LAB_USER access, 
 
 ## Complete shared operating journey
 
-# Partner branches, receiving reviews and native releases
+# Partner branches and releases {#partner-branches-receiving-reviews-and-native-releases}
+
+**Tutorial lifecycle:** Create the isolated training target during setup and remove it with the final cleanup commands after use. On 2026-12-08 the previously retained tutorial targets were removed by Product Owner instruction. Screenshots and earlier observed IDs describe historical runs; rerun setup and deployment before using their application links. Shared workspace and login accounts remain.
 
 Execution edition for Sprint E.30. The final acceptance state is recorded in the [handover](sprint_E.30_handover.md), with the [requirement checklist](sprint_E.30_requirements_evidence.md) and [test record](sprint_E.30_tests.md). Read [E.28 receiving review](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=cli), then [E.29 application and migration](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli), then this lesson. Return to the [Foundation training index](../../docs/training/index.html).
 
+::: {.cli}
+
+[Previous lesson · E.29 APEX page transfer and migration (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli)
+
+:::
+
+::: {.vscode}
+
+[Previous lesson · E.29 APEX page transfer and migration (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode)
+
+:::
+
 ## Understand the Git and GitHub features in this lesson
+
+<div id="model" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 A branch names a Git commit. A feature branch gives a selected change its own history while `develop` collects tested changes. `release` holds the candidate being qualified for delivery. `main` records the delivered history. Here both `develop` and `release` originally point at the same `v1.0.0` baseline as `main`. The complete branch relationships appear in the [branching overview](branching-model.png).
 
@@ -45,7 +61,7 @@ Prerequisites are Git, authenticated GitHub CLI access to the named training rep
 
 ::: {.vscode}
 
-Follow the [shared illustrated empty-profile setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises). Create an empty profile named **E30 Training**, then open an empty temporary training folder outside any existing repository. This lesson uses VS Code's built-in terminal, so it requires no additional extension. Keep unrelated windows, settings and accounts out of captures.
+Follow the [shared illustrated empty-profile setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/?mode=vscode#prepare-vs-code-for-the-exercises). Create an empty profile named **E30 Training**, or use **Profiles: New Window with Temporary Profile** for one isolated run. Open a temporary training folder outside any existing repository. This lesson uses VS Code's built-in terminal, so it requires no additional extension. Keep unrelated windows, settings and accounts out of captures.
 
 Open the Command Palette with **Cmd+Shift+P** on macOS, or **Ctrl+Shift+P** on Windows/Linux. Select **Preferences: Color Theme**, type **Dark Modern** and confirm that entry.
 
@@ -59,7 +75,7 @@ If VS Code asks to trust the folder, confirm only the empty folder you created f
 
 ![Trust only the owned empty training folder.](screenshots/vscode-owned-workspace-trust.png)
 
-Use the integrated terminal for the commands below. Each shared checkpoint is the same in both modes. On Windows, select a Bash-compatible terminal. Commands shown with GitHub CLI use your existing authorized sign-in; keep credentials out of the terminal and screenshots.
+Use this integrated terminal as **Terminal A** for repository inspection. If it is not running Bash, use **Terminal: Create New Terminal (With Profile)** and select a Bash-compatible profile. Commands shown with GitHub CLI use your existing authorized sign-in; keep credentials out of the terminal and screenshots.
 
 :::
 
@@ -71,11 +87,15 @@ Open a Bash terminal in a new empty training directory. Keep this as **Terminal 
 
 ## Acquire the actual repositories and inspect the baseline
 
+<div id="baseline" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 ### Explain acquisition before running it
 
-`git clone` copies the real hosted repository and history into `foundation1`. This is an inspection checkout, separate from the disposable implementer checkouts recorded in the evidence. It does not create a new PR or deploy anything.
+The first block sends Git and GitHub CLI output directly to this terminal’s scrollback. This keeps the later history, diffs and checks moving through a pasted block. If a pager is already open from an earlier attempt, press **q** before pasting. `git clone` copies the real hosted repository and history into `foundation1`. This is an inspection checkout, separate from the disposable implementer checkouts recorded in the evidence. It does not create a new PR or deploy anything.
 
 ```bash
+set -e
+export GIT_PAGER=cat GH_PAGER=cat
 git clone https://github.com/rstyczynski/APEX_CICD_E.30.git foundation1
 cd foundation1
 git fetch origin --tags
@@ -146,35 +166,50 @@ git tag --list v1.0.0 partner/v1.0.0
 
 The last command lists both local names. Git can also follow other tags on fetched history under their original names.
 
+::: {.vscode}
+
+Run the commands in the integrated terminal. The tag listing shows the remote name before fetch and both distinct local names after fetch.
+
+![The VS Code terminal shows the partner refspec and the two distinct local tags.](screenshots/vscode-partner-tags.png)
+
+:::
+
 ## Follow both linked transfers and their selected order
+
+<div id="partner" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 ### Explain fetching and attribution
 
 Complete [Map partner tags to avoid name collisions](#map-partner-tags) in the primary clone before inspecting the transfers.
 
-Fetch `training/e30/receive-name-limit-base` from `origin` and use it as the fixed starting point. The tag identifies the feature PR #1 merge that preceded the receiving changes. The range lists the three SQL commits up to the fetched `origin/receive-name-limit` branch tip, even after PR #3 merged them into `develop`. [Receiving base verification](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_tests.md#receiving-base-verification){#find-receiving-base}.
+Fetch `training/e30/receive-name-limit-base` from `origin` and use it as the fixed starting point. The tag identifies the feature PR #1 merge that preceded the receiving changes. The range lists the three SQL commits up to the fetched `origin/receive-name-limit` branch tip, even after PR #3 merged them into `develop`. [Receiving base verification](sprint_E.30_tests.md#receiving-base-verification){#find-receiving-base}.
 
 ```bash
 git fetch origin tag training/e30/receive-name-limit-base
 git log --reverse --format='%h %s%n%b' training/e30/receive-name-limit-base..origin/receive-name-limit -- sql
 git ls-tree -r --name-only origin/develop -- sql
+# Show the full receiving PR diffs in both directions.
+gh pr diff 1 -R rstyczynski/APEX_CICD_E.30_Foundation_2x
+gh pr diff 3 -R rstyczynski/APEX_CICD_E.30
 ```
 
 ::: {.vscode}
 
-Run the receiving-history and file-list commands in the same integrated terminal. Read the prerequisite before its dependent formatter. The source-attribution lines retain the upstream E.28 and E.30 chain.
+Run the receiving-history and file-list commands in the same integrated terminal. Read the prerequisite before its dependent formatter. Finish by inspecting both receiving PR diffs for unintended files. The source-attribution lines retain the upstream E.28 and E.30 chain.
 
-![The ordered attributed selection and receiving SQL inventory exclude the partner diagnostic.](screenshots/vscode-selected-sql-and-exclusion.png)
+![The VS Code terminal shows the tagged base, all three ordered picks and a receiving SQL inventory without diagnostics.](screenshots/vscode-tagged-selected-sql.png)
 
 :::
 
-The forward transfer links the [primary source PR #1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1) to the [partner receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1). The reverse transfer links the [partner source PR #2](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2) to the [primary receiving PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3). Read the reverse selection in dependency order: the shared limit prerequisite, the formatter that enforces the limit, then the installer-order correction. The unrelated `sql/partner_diagnostic.sql` remains on the partner side. [Transfer verification](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_tests.md#receiving-base-verification) records the source and receiving commit IDs.
+The forward transfer links the [primary source PR #1](https://github.com/rstyczynski/APEX_CICD_E.30/pull/1) to the [partner receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/1). The reverse transfer links the [partner source PR #2](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/2) to the [primary receiving PR #3](https://github.com/rstyczynski/APEX_CICD_E.30/pull/3). Read the reverse selection in dependency order: the shared limit prerequisite, the formatter that enforces the limit, then the installer-order correction. The unrelated `sql/partner_diagnostic.sql` remains on the partner side. [Transfer verification](sprint_E.30_tests.md#receiving-base-verification) records the source and receiving commit IDs.
 
 The initial companion seed accidentally used the 1.x fixture API. Its early line1 successes do not prove a 2.x contract. Partner [PR3](https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x/pull/3) restores the authoritative E.28 `template_write` API and invalid-template rejection, retaining the selected formatter/limit. Its fresh real Oracle results and [local line2 receipt](tests/local-line2-receiving.log) establish the corrected receiving contract. This correction preserves the historical seed and records its limit rather than rewriting the tag.
 
 **Checkpoint:** the receiver's own correct contract, selected diff, prerequisite order and passing checks are all present. A source-repository success cannot stand in for the receiving check.
 
 ## Promote a patch through release to tagged main
+
+<div id="patch" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The primary path uses separately checked PRs: feature **1**, `develop` to `release` **2**, original `release` to `main` **4**, native release preparation **5**, and checked native `release` to `main` **6**. The native preparation exports the selected trim function, stages it, verifies it and freezes package `1.2.1`. Both required Actions jobs pass before the resulting main commit receives tag `v1.0.1`.
 
@@ -205,6 +240,8 @@ Run the tag and checks inspection commands in the integrated terminal. The captu
 Native CI restages a frozen candidate through SQLcl PROJECT before its stage-diff verification. It requires the source and tool metadata to remain unchanged by qualification. The original frozen distribution supplies the artifact; regenerated CI qualification files are discarded. Native staging uses an unprotected temporary branch name because SQLcl correctly refuses staging on its protected `main` name. GitHub branch protection and SQLcl metadata protections remain enabled.
 
 ## Observe the actual application and saved greeting
+
+<div id="deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 The prepared E.30 application is [830001, E30-PATCH](http://127.0.0.1:8080/ords/f?p=830001:1). It is reachable only on the prepared local host. Sign in with the retained laboratory account through ordinary APEX authentication. Do not capture the password or session-bearing browser address bar. This guide's application images retain only the application viewport.
 
@@ -254,6 +291,8 @@ Run the ancestry and history commands in the integrated terminal. Inspect the re
 
 ## Validate the native minor candidate
 
+<div id="minor" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 The next actual branch **feature-native-name-limit** starts after PR8. SQLcl exports `GREETING_LIMIT` and the dependent `FORMAT_MESSAGE`, stages against current `develop`, verifies the source/distribution and freezes native package **1.3.0**. Its [feature PR9](https://github.com/rstyczynski/APEX_CICD_E.30/pull/9) passes separate fixture and native checks. A fresh integrated `develop` run precedes the checked release and main promotion chain in the [hosted receipt](tests/hosted-evidence.json).
 
 The actual native candidate deployment applies the prerequisite before the formatter. [Native boundary assertions](tests/minor-readback.log) require **80 characters accepted**, **81 rejected with -20106**, the trim result and unchanged original/browser histories and configurations. These are native deployed functions, separate from the receiving fixture's assertions. The checked chain is [feature PR #9](https://github.com/rstyczynski/APEX_CICD_E.30/pull/9), [release PR #10](https://github.com/rstyczynski/APEX_CICD_E.30/pull/10), [main promotion PR #11](https://github.com/rstyczynski/APEX_CICD_E.30/pull/11) and [return to develop PR #12](https://github.com/rstyczynski/APEX_CICD_E.30/pull/12). The published [`v1.1.0` release](https://github.com/rstyczynski/APEX_CICD_E.30/releases/tag/v1.1.0) identifies the promoted main revision. The independently downloaded [published ZIP receipt](tests/published-minor-artifact.json) records the exact source commit and SHA-256 checksum and verifies that all 51 files match the tag.
@@ -285,6 +324,8 @@ Enter the final inspection commands in the same terminal. Both ancestry commands
 
 This separate prepared target is [830002, E30-MIGRATION](http://127.0.0.1:8080/ords/f?p=830002:1). It begins from the byte-verified E.29 legacy `v1.1.3` package with Foundation/Hello/World1.1.0, four original rows including arbitrary legacy text, both configurations preserved, and the new schema/API absent. It does not reuse the completed E.29 target or replay its fixed request IDs there.
 
+The preserved screenshots and counts below describe the original regression. For a fresh run, the maintainer setup downloads its BUG-69 successor packages. The new legacy archive retains arbitrary-text writes, and the corrected Foundation and consumer packages associate each successful request with its own generated greeting ID. The component contract versions and migration-window checks are the same.
+
 SQLcl deploys the original independently produced Foundation2.0.1, Hello2.0.0 and World2.0.0 native packages, each checked against its own source tag. Foundation expansion runs with80 successful legacy operations and yields84 matching history/representation rows while both callers remain old. The structured-parameter probe renders **Hola Mundo**, preserves its typed representation and rejects an unknown template without a write.
 
 Hello and World use separate maintenance windows. Each affected caller refuses requests during its window. An interrupted child transaction rolls back its partial version/journal, then native deployment recovers it. The unaffected caller completes100 writes/readbacks per window plus40 writes overlapping native deployment. In each overlap, six observations occur during maintenance and34 after recovery. Hello2/World1 mixed operation passes between windows. These are finite workloads with timestamps, not an unlimited availability guarantee.
@@ -313,7 +354,9 @@ The `help project` convenience call opened SQLcl's help pager and reached its bo
 
 ## Cleanup and the retained handover
 
-Close browser report tabs without another form submission. In VS Code, close the integrated terminal with its trash control, then open the Command Palette and choose **Workspaces: Close Workspace** (the observed label in this VS Code build). Close its Welcome tab if it opens. Preserve the owned Oracle/APEX targets and their test records for inspection. Do not drop shared schemas, remove the retained credential record, delete the existing private transient input or clean another sprint's artifacts. The clone is disposable only after you confirm it has no unpushed work; deleting it is unnecessary for this lesson.
+<div id="cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
+
+Close browser report tabs without another form submission. In VS Code, keep Terminal B open through [target cleanup](#run-target-cleanup) after each fresh native replay. When finished, close the integrated terminals with their trash controls. Open the Command Palette and choose **Workspaces: Close Workspace**. Close its Welcome tab if it opens. Do not drop shared schemas, remove the retained credential record or clean another sprint's artifacts. The clone is disposable only after you confirm it has no unpushed work; deleting it is unnecessary for this lesson.
 
 ::: {.vscode}
 
@@ -329,125 +372,205 @@ The [offline gallery](screenshots/index.html) links observations to requirements
 
 ## Maintainer native sequence and complete SQL source
 
-Use **Terminal B in the prepared APEX_CICD progress checkout** for the native operations below. Begin with repository discovery rather than a hard-coded home path. The current prepared tools are disposable download caches. The operator supplies `E29_TRANSIENT_INPUT` as the existing private role-input path outside all checkouts. Never copy that file or the retained e1 record into scratch, logs, screenshots or GitHub jobs. GitHub uses its declared repository secret and generated `RUNNER_TEMP` files instead.
+::: {.vscode}
+
+Keep Terminal A in `foundation1`. In the same VS Code window, open the Command Palette and choose **Terminal: Create New Terminal (With Profile)**. Select Bash and use the new terminal as **Terminal B**. Use **Terminal: Rename** to label it `E30 Native` if both terminals are listed as Bash. An untouched full or sparse APEX_CICD progress checkout can be used here.
+
+:::
+
+In Terminal B, identify the prepared APEX_CICD progress checkout before creating any replay files. Paste the block, then enter the absolute checkout path at the prompt.
 
 ```bash
-cd "$(git rev-parse --show-toplevel)"
-: "${E29_TRANSIENT_INPUT:?Select the existing private role input outside the checkout}"
+read -r -p 'Absolute path to the APEX_CICD progress checkout: ' E30_PROGRESS_CHECKOUT
+```
+
+The next block checks the origin and prints the expected project name. If it refuses the path, select the progress checkout in Terminal B.
+
+Use **Terminal B in the prepared APEX_CICD progress checkout** for the native operations below. Begin with repository discovery rather than a hard-coded home path. If this is the sparse progress checkout acquired in E.29, expand it to include the E.30 helpers and SQL inputs before continuing; the file checks below verify that acquisition. The current prepared tools are disposable download caches. The fresh replay creates a private directory outside the progress checkout for role inputs and logs. Never copy that file or the retained e1 record into scratch, logs, screenshots or GitHub jobs. GitHub uses its declared repository secret and generated `RUNNER_TEMP` files instead.
+
+```bash
+set -e
+E30_ROOT="$(git -C "${E30_PROGRESS_CHECKOUT:?Select the APEX_CICD progress checkout}" rev-parse --show-toplevel)"
+E30_ORIGIN="$(git -C "$E30_ROOT" remote get-url origin)"
+case "${E30_ORIGIN%.git}" in
+  https://github.com/rstyczynski/APEX_CICD|git@github.com:rstyczynski/APEX_CICD) printf '%s\n' 'Verified APEX_CICD progress checkout' ;;
+  *) printf '%s\n' 'Open the APEX_CICD progress checkout in Terminal B' >&2; exit 1 ;;
+esac
+cd "$E30_ROOT"
+if test "$(git config --bool core.sparseCheckout)" = true; then
+  if test "$(git config --bool core.sparseCheckoutCone)" = true; then
+    git sparse-checkout add sprint-work/E.29 sprint-work/E.30 progress/E.29/tests progress/E.30/tests docs/training/scripts
+  else
+    git sparse-checkout add '/sprint-work/E.29/' '/sprint-work/E.30/' '/progress/E.29/tests/' '/progress/E.30/tests/' '/docs/training/scripts/'
+  fi
+fi
+test -f sprint-work/E.29/prepare_replay.py
+test -f sprint-work/E.30/native.py
+test -f progress/E.29/tests/qualified-foundation-traffic.sql
+test -f progress/E.30/tests/deploy.sql
+test -f docs/training/scripts/cleanup_target.py
+E30_RUN="$(mktemp -d "${TMPDIR:-/tmp}/e30-lesson.XXXXXX")"
+chmod 700 "$E30_RUN"
+mkdir "$E30_RUN/logs"
+printf '%s\n' "$E30_ROOT" > "$E30_RUN/progress-root"
+```
+
+Install the qualified Java 21 and SQLcl caches using the versions and checksum in [E.29](../E.29/sprint_E.29_user_manual.html#prepare-the-native-toolchain-for-database-checks). Set `E29_PREPARED_TOOLS` to the absolute path of that tool directory. The following links give the native helper access to those downloads. Fresh role inputs are created by the selected route.
+
+```bash
+: "${E29_PREPARED_TOOLS:?Set the absolute path to the qualified tool caches}"
+test -x "$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin/sql"
+test -x "$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home/bin/java"
+mkdir -p .local-apex/tools
+for tool in sqlcl-25.4.1.022.0618 jdk-21.0.12.1+1; do
+  if ! test -e ".local-apex/tools/$tool"; then
+    ln -s "$E29_PREPARED_TOOLS/$tool" ".local-apex/tools/$tool"
+  fi
+done
 ```
 
 The one-invocation helper verifies SQLcl's actual release/build and `.dbtools` metadata, opens one private SQLcl script/home, connects the selected role, executes the displayed SQL and records redacted output. It refuses native diagnostics and removes its transient files. It does not sequence a delivery pipeline. GitHub Actions shows job/step dependencies and SQLcl PROJECT performs the native operations. The following source is synchronized with the executed files. Existing completed targets should use the read-only inspection commands, not repeat one-time seeds or fixed request IDs.
 
+## Provision a local Podman authoring clone
+
+For the runnable export, stage, verify, release and package sequence, follow the [local authoring replay](sprint_E.30_author_replay.html). It uses app 830003 and its own temporary clone. Complete its cleanup before starting either deployment route below so the Oracle Free lab can reuse capacity.
+
+For the complete reproducible command order, follow the [local authoring replay](sprint_E.30_author_replay.html). It includes source commits before native staging and final cleanup.
+
+The authoring replay provisioner creates a disposable E30_AUTHOR_REPLAY schema
+and app 830003 in the existing E1_DEV_C workspace on apex-cicd/apex-db. It
+leaves the original E29_AUTHOR account intact. It clones the immutable native
+baseline, verifies the release ZIP, selects the new schema in project metadata
+without changing the SQLcl pin, and deploys through native SQLcl PROJECT. It
+then verifies a real connection as the generated author account.
+
+The provisioner generates the password itself. Its clone-local
+`.tutorial-local/role-input.json` is mode 0600 under a mode-0700 directory and
+excluded through that clone's `.git/info/exclude`; it must never be committed.
+This clone-local transient input location is explicitly authorized by the
+Product Owner and is not the retired `.local-apex` settings/credential store.
+The script prints paths and nonsecret identity results, never the password.
+It refuses schema/application collisions rather than resetting an account.
+The complete provisioning SQL is the existing E.29 `provision` function; the
+one-invocation deploy wrapper and connection check are native SQLcl calls.
+
+The provisioner executes this complete platform-provisioning SQL using its fixed replay schema/application, existing workspace and generated password. Braced names are substitutions made in memory; no password is supplied in the terminal. The preflight rejects existing users/apps before creation.
+
+```sql
+set echo off verify off heading off feedback off
+whenever sqlerror exit failure rollback
+alter session set container=FREEPDB1;
+declare
+    matches number;
+begin
+    select count(*) into matches from dba_users where username = '{schema}';
+    if matches <> 0 then raise_application_error(-20401, 'Training schema already exists'); end if;
+    select count(*) into matches from apex_applications where application_id = {app_id};
+    if matches <> 0 then raise_application_error(-20402, 'Training application already exists'); end if;
+    select count(*) into matches from apex_workspaces where workspace = '{workspace}';
+    if matches <> 1 then raise_application_error(-20403, 'Expected training workspace unavailable'); end if;
+end;
+/
+create user {schema} identified by "{password}" quota 200m on users;
+grant create session, create table, create view, create sequence, create procedure,
+      create trigger, create type, create synonym to {schema};
+grant execute on sys.dbms_lock to {schema};
+begin apex_instance_admin.add_schema(p_workspace => '{workspace}', p_schema => '{schema}'); end;
+/
+prompt FRESH_TRAINING_TARGET_PREPARED
+exit
+```
+
+The deploy wrapper then executes the native package installation, followed by the identity check below. The helper supplies the nonsecret mapping and verified ZIP as positional arguments.
+
+```sql
+set define on
+define DEFAULTS_FILE = '&1'
+project deploy -file &2
+```
+
+```sql
+set serveroutput on
+begin
+  if user <> 'E30_AUTHOR_REPLAY' then
+    raise_application_error(-20460, 'Wrong author schema');
+  end if;
+  dbms_output.put_line('E30_AUTHOR_CONNECTION_PASS');
+end;
+/
+select application_id,owner from apex_applications where application_id=830003;
+```
+
+The companion’s preparation block invokes this provisioner once and sets the exact role input it generated. The companion uses `E30_AUTHOR_REPLAY` for native export. It also supplies the matching cleanup command after both authoring archives have been verified.
+
 ## Prepare the recorded native inputs on this prepared host
 
-The primary and companion repositories already contain immutable source tags. The following acquisition is for a new empty scratch checkout; existing completed checkouts use `git fetch` and inspection instead. It stages original release ZIPs, not an invented source distribution. Keep the approved Java21 and SQLcl download cache described above. The existing private input supplies already prepared roles; new-host credential sourcing remains outside this prepared-host experiment.
+Use Terminal B in the prepared APEX_CICD checkout. Verify the [E.29 lab prerequisites](../E.29/sprint_E.29_user_manual.html?mode=cli#prepare-a-fresh-oracle-and-apex-training-target). Complete one route and clean up its app and schema before provisioning the other. If APEX import reports ORA-12954, stop and retain the failing log. Clean up only the owned fresh target, then use an authorized lab with sufficient capacity for a new replay.
+
+The acquisition block creates the scratch checkout used in the original authoring examples and separate checkouts at the corrected patch, minor, baseline and migration tags. GitHub release downloads contain the native ZIP, checksum and source marker. The verifier checks the complete ZIP inventory and bytes against the tag. Run this in a fresh progress checkout, with project setup and no existing scratch clones or downloaded copies at these paths.
 
 ```bash
 E30_ROOT="$(git rev-parse --show-toplevel)"
-mkdir -p .local-apex/e30/downloaded/baseline .local-apex/e30/downloaded/foundation .local-apex/e30/downloaded/hello .local-apex/e30/downloaded/world
-git clone https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git .local-apex/e30/partner-baseline
-git clone https://github.com/rstyczynski/APEX_CICD_E.29.git .local-apex/e30/baseline
-git -C .local-apex/e30/partner-baseline worktree add --detach ../native-baseline v1.1.3
-git -C .local-apex/e30/partner-baseline worktree add --detach ../regression-foundation v2.0.1
-git -C .local-apex/e30/partner-baseline worktree add --detach ../regression-world v2.0.0
-git -C .local-apex/e30/baseline worktree add --detach ../regression-hello v2.0.0
-gh release download v1.1.3 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-1.1.3.zip -D .local-apex/e30/downloaded/baseline
-gh release download v2.0.1 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-foundation-2.0.1.zip -D .local-apex/e30/downloaded/foundation
-gh release download v2.0.0 -R rstyczynski/APEX_CICD_E.29 -p e29-hello-2.0.0.zip -D .local-apex/e30/downloaded/hello
-gh release download v2.0.0 -R rstyczynski/APEX_CICD_E.29_Foundation_2x -p e29-world-2.0.0.zip -D .local-apex/e30/downloaded/world
+cd "$E30_ROOT"
+mkdir -p .local-apex
+mkdir .local-apex/e30
+printf '%s\n' "$E30_RUN" > .local-apex/e30/.e30-replay-owner
+mkdir .local-apex/e30/downloaded
+git clone https://github.com/rstyczynski/APEX_CICD_E.30.git .local-apex/e30/foundation1
+git clone https://github.com/rstyczynski/APEX_CICD_E.30_Foundation_2x.git .local-apex/e30/foundation2
+
+git clone --branch training-bug69-patch --single-branch "https://github.com/rstyczynski/APEX_CICD_E.30.git" ".local-apex/e30/patch-release"
+gh release download training-bug69-patch -R rstyczynski/APEX_CICD_E.30 -D ".local-apex/e30/downloaded/patch"
+test "$(cat ".local-apex/e30/downloaded/patch/SOURCE_SHA")" = "$(git -C ".local-apex/e30/patch-release" rev-parse 'training-bug69-patch^{commit}')"
+(cd ".local-apex/e30/downloaded/patch" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/patch-release" training-bug69-patch ".local-apex/e30/downloaded/patch/e30-patch-bug69-1.2.2.zip" ".local-apex/e30/downloaded/patch/verified.json"
+
+git clone --branch training-bug69-minor --single-branch "https://github.com/rstyczynski/APEX_CICD_E.30.git" ".local-apex/e30/minor-release"
+gh release download training-bug69-minor -R rstyczynski/APEX_CICD_E.30 -D ".local-apex/e30/downloaded/minor"
+test "$(cat ".local-apex/e30/downloaded/minor/SOURCE_SHA")" = "$(git -C ".local-apex/e30/minor-release" rev-parse 'training-bug69-minor^{commit}')"
+(cd ".local-apex/e30/downloaded/minor" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/minor-release" training-bug69-minor ".local-apex/e30/downloaded/minor/e30-minor-bug69-1.3.1.zip" ".local-apex/e30/downloaded/minor/verified.json"
+
+git clone --branch training-bug69-legacy --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/native-baseline"
+gh release download training-bug69-legacy -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/baseline"
+test "$(cat ".local-apex/e30/downloaded/baseline/SOURCE_SHA")" = "$(git -C ".local-apex/e30/native-baseline" rev-parse 'training-bug69-legacy^{commit}')"
+(cd ".local-apex/e30/downloaded/baseline" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/native-baseline" training-bug69-legacy ".local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip" ".local-apex/e30/downloaded/baseline/verified.json"
+
+git clone --branch training-bug69-foundation --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/regression-foundation"
+gh release download training-bug69-foundation -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/foundation"
+test "$(cat ".local-apex/e30/downloaded/foundation/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-foundation" rev-parse 'training-bug69-foundation^{commit}')"
+(cd ".local-apex/e30/downloaded/foundation" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-foundation" training-bug69-foundation ".local-apex/e30/downloaded/foundation/e29-foundation-bug69-2.0.2.zip" ".local-apex/e30/downloaded/foundation/verified.json"
+
+git clone --branch training-bug69-hello --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29.git" ".local-apex/e30/regression-hello"
+gh release download training-bug69-hello -R rstyczynski/APEX_CICD_E.29 -D ".local-apex/e30/downloaded/hello"
+test "$(cat ".local-apex/e30/downloaded/hello/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-hello" rev-parse 'training-bug69-hello^{commit}')"
+(cd ".local-apex/e30/downloaded/hello" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-hello" training-bug69-hello ".local-apex/e30/downloaded/hello/e29-hello-bug69-2.0.1.zip" ".local-apex/e30/downloaded/hello/verified.json"
+
+git clone --branch training-bug69-world --single-branch "https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git" ".local-apex/e30/regression-world"
+gh release download training-bug69-world -R rstyczynski/APEX_CICD_E.29_Foundation_2x -D ".local-apex/e30/downloaded/world"
+test "$(cat ".local-apex/e30/downloaded/world/SOURCE_SHA")" = "$(git -C ".local-apex/e30/regression-world" rev-parse 'training-bug69-world^{commit}')"
+(cd ".local-apex/e30/downloaded/world" && shasum -a 256 -c SHA256SUMS)
+python3 sprint-work/E.30/verify_artifact.py ".local-apex/e30/regression-world" training-bug69-world ".local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip" ".local-apex/e30/downloaded/world/verified.json"
 ```
 
 ### Explain target preparation and baseline deployment
 
-The preparation helper's SQL checks `DBA_USERS` and APEX application IDs before creating only absent E30_PATCH/830001 and E30_MIGRATION/830002. It grants the limited laboratory object privileges, DBMS_LOCK for traffic timing and 200m quota, and maps the schemas into the existing workspace. The generated passwords go only into the already selected private input outside checkout, mode0600. It never replaces existing roles or targets. This is authorized platform provisioning through the prepared container's local SYSDBA interface; routine native deploys use their dedicated schema roles. [Complete provisioning source](../../sprint-work/E.30/prepare_targets.py) records the generated SQL template; its credential expression must not be copied into a published literal SQL script. Completed targets need no preparation or baseline deployment.
+The E.29 preparation helper checks for an unused schema and application ID before creating a dedicated role in the training workspace. Its default `e30-patch` and `e30-migration` profiles match the two mappings printed below. For a fresh replay choose only the target for the selected route. The baseline invocation uses native PROJECT with the checksum-verified E.29 legacy ZIP and its matching tag checkout. Keep the two targets and private input paths separate.
 
-For this completed run, preparation receipts are `prepare-e30_patch.log` and `prepare-e30_migration.log`. The complete deploy SQL and both credential-free mappings appear below before their deployment invocation. The original verified legacy archive initializes each fresh owned target. Immediately after that baseline, take the patch snapshot before native update, or run migration-prepare before Foundation expansion. Each snapshot/seed is one-time. The recorded sequence is:
+The native deployment uses the nonsecret mapping and verified ZIP. Choose [Fresh patch and minor replay](#fresh-patch-and-minor-replay) or [Fresh migration regression](#fresh-migration-regression-sql-in-execution-order). Each route provisions a dedicated role, deploys its baseline and then runs its own checks.
 
-1. Prepare absent owned roles using the provisioning helper and existing private input.
-2. Verify legacy v1.1.3 and deploy it using deploy.sql, the proper mapping and dedicated target role.
-3. For E30_PATCH, run patch-preserve.sql, then install patch1.2.1, prepare choices, perform one browser save and assert readback. Install minor1.3.0 and assert its boundaries/preservation.
-4. For E30_MIGRATION, run migration-prepare.sql and follow the Foundation, Hello and World source sequence below, including independent concurrent sessions, rollback assertions and the final no-op repeat.
 
-The source appendix is grouped by responsibility, so its patch-preserve reference must be executed at step3 before the update even though the deployment reference precedes it on the page. It is not a single script to run from top to bottom. Original acquisition, source identity and fresh target operations were executed during E.30; re-acquisition commands require empty destinations. Inspection on the retained targets is safe and preferred for handover.
 
 <!-- GENERATED EXECUTION SOURCE -->
 
-## Native patch source and observed deployment
+## Native deployment mappings and SQL
 
-These operations created the selected native trim function, staged/verified it and froze package1.2.1. The repository branch and candidate commit are tracked in the hosted receipts. Before staging, compare to the actual selected release ref; before minor staging, refresh local develop from its verified origin revision.
+<div id="native-deployment-mapping-and-package-identity" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-### Source: author-trim-export.sql
-
-This is the complete executed SQL file `progress/E.30/tests/author-trim-export.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-create or replace function format_message(p_name varchar2) return varchar2 is
-begin
-return 'Hello '||trim(p_name);
-end;
-/
-project export -objects FORMAT_MESSAGE -schemas E29_AUTHOR
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/author-trim-export.sql progress/E.30/tests/native-patch-export.log --role author
-```
-
-### Source: stage-native-patch.sql
-
-This is the complete executed SQL file `progress/E.30/tests/stage-native-patch.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project stage -branch-name release
-project verify -compared-branch-name release -verbose
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/stage-native-patch.sql progress/E.30/tests/native-patch-stage-verify.log --role author
-```
-
-### Source: release-native-patch.sql
-
-This is the complete executed SQL file `progress/E.30/tests/release-native-patch.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project release -version 1.2.1
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/release-native-patch.sql progress/E.30/tests/native-patch-release.log --role author
-```
-
-### Source: package-native-patch.sql
-
-This is the complete executed SQL file `progress/E.30/tests/package-native-patch.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project gen-artifact -name e30-patch -version 1.2.1 -format zip
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/package-native-patch.sql progress/E.30/tests/native-patch-package.log --role author
-```
-## Native deployment mapping and package identity
-
-The mappings choose only owned lab schemas, workspace and application IDs. They contain no credentials. Keep the two targets distinct. `DEFAULTS_FILE` selects the exact mapping for SQLcl PROJECT. The ZIP byte verifier compares its full native distribution inventory and every file with the selected immutable Git tag.
+The two mappings select different training owners and application IDs. Native PROJECT applies each verified ZIP using the selected mapping. The complete generic SQL and both mappings are shown here before their use.
 
 ### patch-mapping.properties
 
@@ -476,17 +599,22 @@ set define on
 define DEFAULTS_FILE = '&1'
 project deploy -file &2
 ```
+## Fresh patch and minor replay
 
-### Explain the patch identity check and deployment
+<div id="native-patch-source-and-observed-deployment" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Start this shell in the progress checkout root. Repository discovery supplies absolute positional paths to SQLcl without a developer-specific home path. The verifier reads the published tag and native archive. PROJECT deploy performs the actual migration/APEX installation. Only the fresh E30_PATCH target receives this one-time sequence. The completed target already contains the browser result and should use the readback assertion below.
+Provision only the selected target in this shell. The E.29 preparation helper
+checks the schema, application ID and workspace, then writes this run’s role
+input. Native PROJECT installs the verified baseline using the corresponding
+mapping. Read the [provisioning SQL in E.29](../E.29/sprint_E.29_user_manual.html#prepare-a-fresh-oracle-and-apex-training-target).
 
 ```bash
-export E29_TRANSIENT_INPUT
-E30_ROOT="$(git rev-parse --show-toplevel)"
-python3 sprint-work/E.30/verify_artifact.py .local-apex/e30/foundation1 v1.0.1 .local-apex/e30/foundation1/artifact/e30-patch-1.2.1.zip progress/E.30/tests/patch-artifact.json
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/deploy.sql progress/E.30/tests/native-patch-candidate-deploy.log --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/foundation1/artifact/e30-patch-1.2.1.zip"
+export E29_TRANSIENT_INPUT="$E30_RUN/patch.json"
+python3 sprint-work/E.29/prepare_replay.py e30-patch
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/deploy.sql "$E30_RUN/logs/patch-baseline.log" --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip"
 ```
+
+Open app 830001 and observe **Create greeting** and the original **Hello World** row. Save the original history and both configurations before the update. These one-time snapshots define the comparisons after both releases.
 
 ### Source: patch-preserve.sql
 
@@ -503,15 +631,19 @@ select label from apex_application_page_buttons where application_id=830001 and 
 select greeting_id,greeting_text from greeting_history order by greeting_id;
 ```
 
-Take this snapshot immediately after baseline installation and before any update. Its CREATE TABLE statements intentionally refuse repeated creation.
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `e30_patch` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_patch`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/patch-preserve.sql progress/E.30/tests/patch-preserve-before.log --role e30_patch
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/patch-preserve.sql "$E30_RUN/logs/patch-preserve-before.log" --role e30_patch
 ```
+
+Deploy the verified patch package with the displayed patch mapping and SQL.
+
+```bash
+python3 sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/deploy.sql "$E30_RUN/logs/native-patch-candidate-deploy.log" --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/patch/e30-patch-bug69-1.2.2.zip"
+```
+
+Prepare the optional entries once without changing the configured defaults.
 
 ### Source: patch-choices.sql
 
@@ -527,15 +659,13 @@ select entry_id,entry_text from world_entries order by entry_id;
 select format_message(' World ') native_trim_result from dual;
 ```
 
-Prepare the optional entries once after native update and before the browser save. They do not change either configured default.
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `e30_patch` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_patch`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/patch-choices.sql progress/E.30/tests/patch-choices.log --role e30_patch
+python3 sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/patch-choices.sql "$E30_RUN/logs/patch-choices.log" --role e30_patch
 ```
+
+Follow [the application walkthrough](#observe-the-actual-application-and-saved-greeting) in app 830001. Submit **Hello E30 World release** once and refresh Greeting history. Then run the read-only check below.
 
 ### Source: patch-browser-readback.sql
 
@@ -563,95 +693,20 @@ end;
 /
 ```
 
-Run only after the actual single browser save and report refresh. This is a safe repeatable read-only acceptance check.
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `e30_patch` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_patch`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/patch-browser-readback.sql progress/E.30/tests/patch-browser-readback.log --role e30_patch
-```
-## Native minor source and boundaries
-
-The source below exports the selected prerequisite and dependent function, uses native staging order and freezes package1.3.0. The archive is generated by PROJECT; use the same deployment SQL/mapping above with `e30-minor-1.3.0.zip` after verifying its final tag receipt. No custom release archive replaces the native ZIP.
-
-### Source: author-minor-export.sql
-
-This is the complete executed SQL file `progress/E.30/tests/author-minor-export.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-create or replace function greeting_limit return number is
-begin
-return 80;
-end;
-/
-
-create or replace function format_message(p_name varchar2) return varchar2 is
-begin
-if length(trim(p_name))>greeting_limit then raise_application_error(-20106,'name too long'); end if;
-return 'Hello '||trim(p_name);
-end;
-/
-
-project export -objects GREETING_LIMIT,FORMAT_MESSAGE -schemas E29_AUTHOR
+python3 sprint-work/E.30/native.py .local-apex/e30/patch-release progress/E.30/tests/patch-browser-readback.sql "$E30_RUN/logs/patch-browser-readback.log" --role e30_patch
 ```
 
-### Explain this invocation
+### Deploy and verify the minor
 
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+<div id="native-minor-source-and-boundaries" class="chapter-anchor-alias" aria-hidden="true"></div>
+
+Apply the verified minor ZIP to the same patch target. Native PROJECT installs the prerequisite and dependent formatter. Check the 80/81 character boundary, original and browser history, and both configurations.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/author-minor-export.sql progress/E.30/tests/native-minor-export.log --role author
-```
-
-### Source: stage-native-minor.sql
-
-This is the complete executed SQL file `progress/E.30/tests/stage-native-minor.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project stage -branch-name develop
-project verify -compared-branch-name develop -verbose
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/stage-native-minor.sql progress/E.30/tests/native-minor-stage-current-develop.log --role author
-```
-
-### Source: release-native-minor.sql
-
-This is the complete executed SQL file `progress/E.30/tests/release-native-minor.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project release -version 1.3.0
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/release-native-minor.sql progress/E.30/tests/native-minor-release.log --role author
-```
-
-### Source: package-native-minor.sql
-
-This is the complete executed SQL file `progress/E.30/tests/package-native-minor.sql`. Native SQLcl exits here terminate its child session, never the outer terminal.
-
-```sql
-project gen-artifact -name e30-minor -version 1.3.0 -format zip
-```
-
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `author` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/package-native-minor.sql progress/E.30/tests/native-minor-package.log --role author
+python3 sprint-work/E.30/native.py .local-apex/e30/minor-release progress/E.30/tests/deploy.sql "$E30_RUN/logs/native-minor-candidate-deploy.log" --role e30_patch --sql-argument "$E30_ROOT/progress/E.30/tests/patch-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/minor/e30-minor-bug69-1.3.1.zip"
 ```
 
 ### Source: minor-readback.sql
@@ -690,18 +745,28 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/foundation1` as the prepared `e30_patch` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_patch`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/foundation1 progress/E.30/tests/minor-readback.sql progress/E.30/tests/minor-readback.log --role e30_patch
+python3 sprint-work/E.30/native.py .local-apex/e30/minor-release progress/E.30/tests/minor-readback.sql "$E30_RUN/logs/minor-readback.log" --role e30_patch
 ```
+
+Run [target cleanup](#run-target-cleanup) after the minor check before provisioning the migration target. Keep the verified downloads for the migration.
+
 ## Fresh migration regression SQL in execution order
 
-Acquire the named E.29 release ZIPs from their original repositories and verify each against its immutable source tag before deployment. The staged worktrees are `.local-apex/e30/native-baseline` at partner v1.1.3, `regression-foundation` at partner v2.0.1, `regression-hello` at primary v2.0.0, and `regression-world` at partner v2.0.0. The artifact receipts record exact SHAs/hashes. Cache directories are disposable inputs, not environment/credential authorities.
+Use the already verified E.29 baseline, Foundation, Hello and World packages. Run the independent maintenance windows in order. A background SQLcl invocation sends traffic during each native deployment. The checks require completion of both processes and pre- and post-cutover samples in each consumer window.
 
-Install the verified legacy baseline on the fresh migration target with the displayed deploy SQL and migration mapping. Then run the following sources once in order. Foundation traffic runs in another SQLcl session while PROJECT deploys the Foundation package. After each interruption, require the rollback assertion before native retry. During each child deployment, run both unaffected-traffic sources in separate sessions and retain all their readbacks. The two maintenance windows remain sequential.
+Provision only the selected target in this shell. The E.29 preparation helper
+checks the schema, application ID and workspace, then writes this run’s role
+input. Native PROJECT installs the verified baseline using the corresponding
+mapping. Read the [provisioning SQL in E.29](../E.29/sprint_E.29_user_manual.html#prepare-a-fresh-oracle-and-apex-training-target).
+
+```bash
+export E29_TRANSIENT_INPUT="$E30_RUN/migration.json"
+python3 sprint-work/E.29/prepare_replay.py e30-migration
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/deploy.sql "$E30_RUN/logs/migration-baseline.log" --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/baseline/e29-baseline-bug69-1.1.4.zip"
+```
 
 ### Source: migration-prepare.sql
 
@@ -749,12 +814,10 @@ select * from e29_preserved_hello_config;
 select * from e29_preserved_world_config;
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/native-baseline` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/migration-prepare.sql progress/E.30/tests/migration-prepare.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.30/tests/migration-prepare.sql "$E30_RUN/logs/migration-prepare.log" --role e30_migration
 ```
 
 ### Source: qualified-foundation-traffic.sql
@@ -775,20 +838,22 @@ end;
 /
 ```
 
-### Explain this invocation
+### Run traffic during the native foundation deployment
 
-Run the displayed SQL in `.local-apex/e30/native-baseline` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.29/tests/qualified-foundation-traffic.sql progress/E.30/tests/migration-foundation-traffic.log --role e30_migration
-```
-
-### Explain the concurrent native foundation deployment
-
-While the independent traffic session runs, PROJECT deploys the byte-verified foundation artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
+Start the displayed SQL in a background SQLcl invocation. In parallel use
+PROJECT and the displayed migration mapping to apply the verified foundation
+archive. Join the traffic process before continuing. Inspect both logs on failure.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.30/tests/deploy.sql progress/E.30/tests/migration-foundation-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/foundation/e29-foundation-2.0.1.zip"
+(
+  set -e
+  python3 sprint-work/E.30/native.py .local-apex/e30/native-baseline progress/E.29/tests/qualified-foundation-traffic.sql "$E30_RUN/logs/migration-foundation-traffic.log" --role e30_migration &
+  traffic_pid=$!
+  deploy_status=0
+  python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.30/tests/deploy.sql "$E30_RUN/logs/migration-foundation-deploy.log" --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/foundation/e29-foundation-bug69-2.0.2.zip" || deploy_status=$?
+  wait "$traffic_pid"
+  test "$deploy_status" -eq 0
+)
 ```
 
 ### Source: qualified-foundation-observe.sql
@@ -817,12 +882,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/qualified-foundation-observe.sql progress/E.30/tests/migration-foundation-observe.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/qualified-foundation-observe.sql "$E30_RUN/logs/migration-foundation-observe.log" --role e30_migration
 ```
 
 ### Source: qualified-typed-params.sql
@@ -852,12 +915,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/qualified-typed-params.sql progress/E.30/tests/migration-typed-params.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/qualified-typed-params.sql "$E30_RUN/logs/migration-typed-params.log" --role e30_migration
 ```
 
 ### Source: hello-window-start.sql
@@ -877,12 +938,10 @@ begin begin hello_consumer('must-be-rejected-hello'); raise_application_error(-2
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/hello-window-start.sql progress/E.30/tests/migration-hello-window-start.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/hello-window-start.sql "$E30_RUN/logs/migration-hello-window-start.log" --role e30_migration
 ```
 
 ### Source: hello-interrupt.sql
@@ -896,12 +955,10 @@ prompt E29_EXPECTED_HELLO_INTERRUPTION
 exit failure rollback
 ```
 
-### Explain the expected interruption
-
-This file intentionally exits its child SQLcl session with rollback. The one-step expected-interruption helper requires that exact refusal marker and rejects an unexpected success or Oracle error. It does not declare recovery; the following recovery SQL checks the actual retained route/journal before native retry.
+The child SQLcl invocation must exit with its intentional interruption marker. Then run the independent rollback assertion.
 
 ```bash
-python3 sprint-work/E.30/expected_interrupt.py hello
+python3 sprint-work/E.30/expected_interrupt.py hello --log "$E30_RUN/logs/migration-hello-interruption.log"
 ```
 
 ### Source: hello-recovery.sql
@@ -920,12 +977,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/hello-recovery.sql progress/E.30/tests/migration-hello-rollback.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/hello-recovery.sql "$E30_RUN/logs/migration-hello-rollback.log" --role e30_migration
 ```
 
 ### Source: traffic-during-hello.sql
@@ -946,12 +1001,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/traffic-during-hello.sql progress/E.30/tests/migration-hello-traffic.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/traffic-during-hello.sql "$E30_RUN/logs/migration-hello-traffic.log" --role e30_migration
 ```
 
 ### Source: traffic-native-hello.sql
@@ -975,20 +1028,24 @@ end;
 /
 ```
 
-### Explain this invocation
+### Run traffic during the native hello deployment
 
-Run the displayed SQL in `.local-apex/e30/regression-foundation` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/traffic-native-hello.sql progress/E.30/tests/migration-native-hello-traffic.log --role e30_migration
-```
-
-### Explain the concurrent native hello deployment
-
-While the independent traffic session runs, PROJECT deploys the byte-verified hello artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
+Start the displayed SQL in a background SQLcl invocation. In parallel use
+PROJECT and the displayed migration mapping to apply the verified hello
+archive. Join the traffic process before continuing. Inspect both logs on failure.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/deploy.sql progress/E.30/tests/migration-hello-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/hello/e29-hello-2.0.0.zip"
+(
+  set -e
+  python3 sprint-work/E.30/native.py .local-apex/e30/regression-foundation progress/E.29/tests/traffic-native-hello.sql "$E30_RUN/logs/migration-native-hello-traffic.log" --role e30_migration &
+  traffic_pid=$!
+  deploy_status=0
+  python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/deploy.sql "$E30_RUN/logs/migration-hello-deploy.log" --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/hello/e29-hello-bug69-2.0.1.zip" || deploy_status=$?
+  wait "$traffic_pid"
+  test "$deploy_status" -eq 0
+  grep -Eq '^NATIVE_OVERLAP:World:[0-9]+:1:1[.]1[.]0:' "$E30_RUN/logs/migration-native-hello-traffic.log"
+  grep -Eq '^NATIVE_OVERLAP:World:[0-9]+:0:2[.]0[.]0:' "$E30_RUN/logs/migration-native-hello-traffic.log"
+)
 ```
 
 ### Source: migration-mixed-world-window.sql
@@ -1021,12 +1078,10 @@ begin begin world_consumer('must-be-rejected-world'); raise_application_error(-2
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-hello` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/migration-mixed-world-window.sql progress/E.30/tests/migration-mixed-world-window.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.30/tests/migration-mixed-world-window.sql "$E30_RUN/logs/migration-mixed-world-window.log" --role e30_migration
 ```
 
 ### Source: world-interrupt.sql
@@ -1040,12 +1095,10 @@ prompt E29_EXPECTED_WORLD_INTERRUPTION
 exit failure rollback
 ```
 
-### Explain the expected interruption
-
-This file intentionally exits its child SQLcl session with rollback. The one-step expected-interruption helper requires that exact refusal marker and rejects an unexpected success or Oracle error. It does not declare recovery; the following recovery SQL checks the actual retained route/journal before native retry.
+The child SQLcl invocation must exit with its intentional interruption marker. Then run the independent rollback assertion.
 
 ```bash
-python3 sprint-work/E.30/expected_interrupt.py world
+python3 sprint-work/E.30/expected_interrupt.py world --log "$E30_RUN/logs/migration-world-interruption.log"
 ```
 
 ### Source: world-recovery.sql
@@ -1064,12 +1117,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-hello` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/world-recovery.sql progress/E.30/tests/migration-world-rollback.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/world-recovery.sql "$E30_RUN/logs/migration-world-rollback.log" --role e30_migration
 ```
 
 ### Source: traffic-during-world.sql
@@ -1090,12 +1141,10 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-hello` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/traffic-during-world.sql progress/E.30/tests/migration-world-traffic.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/traffic-during-world.sql "$E30_RUN/logs/migration-world-traffic.log" --role e30_migration
 ```
 
 ### Source: traffic-native-world.sql
@@ -1119,20 +1168,24 @@ end;
 /
 ```
 
-### Explain this invocation
+### Run traffic during the native world deployment
 
-Run the displayed SQL in `.local-apex/e30/regression-hello` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
-
-```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/traffic-native-world.sql progress/E.30/tests/migration-native-world-traffic.log --role e30_migration
-```
-
-### Explain the concurrent native world deployment
-
-While the independent traffic session runs, PROJECT deploys the byte-verified world artifact to E30_MIGRATION. The command below uses the already displayed native deployment SQL, now with the migration mapping and this specific archive. Wait for both sessions and inspect their logs before continuing.
+Start the displayed SQL in a background SQLcl invocation. In parallel use
+PROJECT and the displayed migration mapping to apply the verified world
+archive. Join the traffic process before continuing. Inspect both logs on failure.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-2.0.0.zip"
+(
+  set -e
+  python3 sprint-work/E.30/native.py .local-apex/e30/regression-hello progress/E.29/tests/traffic-native-world.sql "$E30_RUN/logs/migration-native-world-traffic.log" --role e30_migration &
+  traffic_pid=$!
+  deploy_status=0
+  python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql "$E30_RUN/logs/migration-world-deploy.log" --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip" || deploy_status=$?
+  wait "$traffic_pid"
+  test "$deploy_status" -eq 0
+  grep -Eq '^NATIVE_OVERLAP:Hello:[0-9]+:1:1[.]1[.]0:' "$E30_RUN/logs/migration-native-world-traffic.log"
+  grep -Eq '^NATIVE_OVERLAP:Hello:[0-9]+:0:2[.]0[.]0:' "$E30_RUN/logs/migration-native-world-traffic.log"
+)
 ```
 
 ### Source: qualified-final-preservation.sql
@@ -1180,20 +1233,17 @@ select count(*) history_rows from greeting_history;
 select count(*) successful_request_ids from e29_requests;
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-world` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.29/tests/qualified-final-preservation.sql progress/E.30/tests/migration-final-preservation.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.29/tests/qualified-final-preservation.sql "$E30_RUN/logs/migration-final-preservation.log" --role e30_migration
 ```
 
-### Explain the no-op repeat
-
-Repeat only the already installed World native package on this completed target. PROJECT should report zero changesets. Then run the final repeat observation below. The package and mapping are unchanged.
+Repeat only the already installed World package. Require zero changesets before the repeat observation.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql progress/E.30/tests/migration-world-repeat-deploy.log --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-2.0.0.zip"
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.30/tests/deploy.sql "$E30_RUN/logs/migration-world-repeat-deploy.log" --role e30_migration --sql-argument "$E30_ROOT/progress/E.30/tests/migration-mapping.properties" --sql-argument "$E30_ROOT/.local-apex/e30/downloaded/world/e29-world-bug69-2.0.3.zip"
+grep -Eq '^Run:[[:space:]]+0$' "$E30_RUN/logs/migration-world-repeat-deploy.log"
 ```
 
 ### Source: qualified-repeat-observe.sql
@@ -1221,16 +1271,14 @@ end;
 /
 ```
 
-### Explain this invocation
-
-Run the displayed SQL in `.local-apex/e30/regression-world` as the prepared `e30_migration` role. The helper performs one native SQLcl invocation with version/build preflight and redacted logging. The source above defines its writes, checks and failure behavior. This is the recorded sequence for a fresh owned scenario; completed targets use read-only inspection instead of repeating seeds or fixed request IDs.
+Run the displayed SQL as `e30_migration`. Inspect the result before continuing.
 
 ```bash
-python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.29/tests/qualified-repeat-observe.sql progress/E.30/tests/migration-repeat-preservation.log --role e30_migration
+python3 sprint-work/E.30/native.py .local-apex/e30/regression-world progress/E.29/tests/qualified-repeat-observe.sql "$E30_RUN/logs/migration-repeat-preservation.log" --role e30_migration
 ```
 ## Complete receiving fixture SQL
 
-The real Oracle fixture is a separate contract probe. The helper copies current files into a unique container directory, creates one non-authenticating disposable schema, runs the SQL assertions and removes only the schema it created. This does not deploy an APEX app. The 1.x fixture uses legacy_write; the corrected 2.x fixture uses template_write and explicitly rejects an invalid template. All common and line-specific SQL appears below before the invocation.
+The real Oracle fixture is a separate contract probe. The helper copies current files into a unique container directory, creates one non-authenticating disposable schema, runs the SQL assertions and removes its temporary directory and the schema it created. This does not deploy an APEX app. The 1.x fixture uses legacy_write; the corrected 2.x fixture uses template_write and explicitly rejects an invalid template. All common and line-specific SQL appears below before the invocation.
 
 ### Fixture line 1
 
@@ -1559,4 +1607,113 @@ The helper preserves the displayed fixture bodies and substitutes only its owned
 
 ```bash
 python3 sprint-work/E.30/run_fixture.py .local-apex/e30/foundation2 --line 2
+```
+
+## Cleanup: remove this tutorial's training targets
+
+Run cleanup after completing the final checks and before ending the tutorial.
+This removes the training application's data as well as its schema. Save any
+nonsecret results you want to keep first. Close the application and database
+sessions for the target. Shared workspaces, LAB_USER, authoring schemas and
+other tutorials are preserved.
+
+From the progress checkout root, the helper selects an allowlisted app/schema
+pair, checks that the app and workspace belong to that pair, removes the APEX
+application through APEX_INSTANCE_ADMIN, unregisters the workspace schema,
+and drops the database user CASCADE. SQLPlus errors fail cleanup. It checks
+that both the app and schema are absent, prints TUTORIAL_TARGET_REMOVED and
+can be repeated when they are already absent. It uses only the prepared
+container's local SYSDBA interface; it does not read or print passwords.
+The complete SQL below receives its two parameters from the helper's fixed
+profile mapping, not arbitrary user input.
+
+```sql
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+set echo off verify off serveroutput on
+alter session set container=FREEPDB1;
+set serveroutput on
+declare
+  target_schema varchar2(30) := '&1';
+  target_app number := &2;
+  n number;
+begin
+  if not ((target_schema='E29_TARGET2' and target_app=829002)
+       or (target_schema='E29_QUALIFIED' and target_app=829003)
+       or (target_schema='E29_VISUAL' and target_app=829004)
+       or (target_schema='E30_AUTHOR_REPLAY' and target_app=830003)
+       or (target_schema='E30_PATCH' and target_app=830001)
+       or (target_schema='E30_MIGRATION' and target_app=830002)) then
+    raise_application_error(-20420,'Target is not an allowed tutorial app/schema pair');
+  end if;
+  select count(*) into n from apex_applications
+   where (application_id=target_app and (owner<>target_schema or workspace<>'E1_DEV_C'))
+      or (owner=target_schema and application_id<>target_app);
+  if n<>0 then raise_application_error(-20421,'Unexpected application ownership; cleanup refused'); end if;
+  select count(*) into n from apex_workspace_schemas
+   where schema=target_schema and workspace_name<>'E1_DEV_C';
+  if n<>0 then raise_application_error(-20422,'Schema belongs to another workspace'); end if;
+  select count(*) into n from apex_applications where application_id=target_app;
+  if n=1 then apex_instance_admin.remove_application(p_application_id=>target_app); end if;
+  select count(*) into n from apex_workspace_schemas
+   where schema=target_schema and workspace_name='E1_DEV_C';
+  if n>0 then apex_instance_admin.remove_schema(p_workspace=>'E1_DEV_C',p_schema=>target_schema); end if;
+  select count(*) into n from dba_users where username=target_schema;
+  if n=1 then execute immediate 'drop user '||dbms_assert.simple_sql_name(target_schema)||' cascade'; end if;
+  select count(*) into n from dba_users where username=target_schema;
+  if n<>0 then raise_application_error(-20423,'Schema remains after cleanup'); end if;
+  select count(*) into n from apex_applications where application_id=target_app;
+  if n<>0 then raise_application_error(-20424,'Application remains after cleanup'); end if;
+  dbms_output.put_line('TUTORIAL_TARGET_REMOVED '||target_schema||' '||target_app);
+end;
+/
+exit success
+```
+
+### Run target cleanup
+
+Close the app and preserve nonsecret receipts before cleanup. Run this in the
+same Terminal B as the completed fresh route. The selected role file must
+match the exact path generated for that route. The other route and any retained
+credentials remain available.
+
+```bash
+(
+  set -eu
+  test "$(cat "$E30_RUN/progress-root")" = "$E30_ROOT"
+  cd "$E30_ROOT"
+  case "${E29_TRANSIENT_INPUT:-}" in
+    "$E30_RUN/patch.json") profile=e30-patch ;;
+    "$E30_RUN/migration.json") profile=e30-migration ;;
+    *) printf '%s\n' 'Select the role file from this fresh E.30 route' >&2; exit 1 ;;
+  esac
+  if test -f "$E29_TRANSIENT_INPUT"; then
+    python3 docs/training/scripts/cleanup_target.py "$profile"
+    rm -f -- "$E29_TRANSIENT_INPUT"
+  fi
+)
+unset E29_TRANSIENT_INPUT
+```
+
+Require **TUTORIAL_TARGET_REMOVED** for the selected route. If continuing with
+the other route, keep this shell and the verified downloads.
+
+### Remove the disposable local clones and downloads
+
+After both role files are absent, optionally remove the scratch tree created
+by this run. The ownership marker must identify this exact run. The progress
+checkout and the separate replay logs remain available.
+
+```bash
+(
+  set -eu
+  test "$(cat "$E30_RUN/progress-root")" = "$E30_ROOT"
+  cd "$E30_ROOT"
+  test "$(cat .local-apex/e30/.e30-replay-owner)" = "$E30_RUN"
+  test ! -f "$E30_RUN/patch.json"
+  test ! -f "$E30_RUN/migration.json"
+  printf 'Remove this run’s E.30 scratch clones and downloads? [y/N] '
+  read -r answer
+  if [ "$answer" = y ]; then rm -rf -- .local-apex/e30; fi
+)
 ```
