@@ -1082,3 +1082,14 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The trainee merges a Home page change into a practice branch. Chapter 4 deploys a previously published update ZIP whose source comes from a different branch. The learner's merge does not contribute to the installed application.
 - **Fix.** Start the practice PR at the 1.1.4 baseline tag so it inherits the mapped installer. In both modes, check out the PR merge, generate the 1.2.1 ZIP with native SQLcl PROJECT, and deploy that ZIP to the app installed from 1.1.4. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Replayed two merges with source matching hosted practice PRs, installed the baseline on a fresh isolated target each time, built and deployed both updates, and confirmed the button change as `LAB_USER`. The two local HTML modes exposed the same commands. [Replay evidence](progress/E.29/sprint_E.29_tests.md#e29-300-practice-pr-package-replay)
+
+## BUG-174 — E.29 displays the entire startup tool check
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, CLI and VS Code startup instructions
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-10, Product Owner review of the Chapter 1 tool check
+- **Symptom and cause.** Both modes display the full Bash implementation of the tool check. The trainee needs only the command and its results.
+- **Fix.** Put the check in the progress checkout and show one Bash invocation after the checkout. The VS Code integrated terminal sets the checkout path before calling the same script. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Ran the displayed command with the pinned tools and received eleven numbered OK results. In an isolated PATH, an incompatible Java, missing SQLcl and missing GitHub sign-in were reported together, with an unsuccessful exit and a pointer to the prerequisites.

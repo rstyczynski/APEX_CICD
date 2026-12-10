@@ -26,9 +26,24 @@ Native replay uses the local Oracle 23.26.3/APEX 24.2 host, Java 21 and qualifie
 
 The [shared lab prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) create the `E1_DEV_C` APEX workspace and your `LAB_USER` sign-in account. The exercise creates a separate database schema called `E29_QUALIFIED` and deploys app `829003` to that workspace. After deployment, open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) in your browser and sign in as `LAB_USER` with the password you chose during setup. The training release was built from the application in the original author's `E29_AUTHOR` schema.
 
-### Check the tools before you start
+### Get the progress checkout
 
-On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, Podman, and the pinned Java and SQLcl builds. Complete the local lab setup before continuing.
+On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, Podman, and the pinned Java and SQLcl builds. Complete the local lab setup before continuing. Open Bash and use Git to get the progress checkout.
+
+The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
+
+```bash
+E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
+git clone --depth 1 --filter=blob:none --sparse \
+  --branch training/e29/walkthrough-v3.0.2 \
+  https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
+cd "$E29_WORK/progress" &&
+git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
+E29_PROGRESS=$(git rev-parse --show-toplevel) &&
+printf 'Exercise folder: %s\n' "$E29_WORK"
+```
+
+### Check the tools before you start
 
 In the Bash session you’ll use for the lesson, put the pinned Java and SQLcl on PATH. The first line uses the default setup checkout from the prerequisites. If you installed the lab in a different checkout, change that line to point to its `.local-apex/tools` directory.
 
@@ -42,103 +57,15 @@ Run the check below. It checks your GitHub CLI sign-in and uses `java` and `sql`
 
 ::: {.vscode}
 
-Open VS Code first. In **Extensions**, search for `@builtin git` and confirm **Git — Git SCM Integration** is enabled. If you plan to open VS Code from Bash, follow the prerequisites to enable and check the launcher.
+If you use VS Code, open it before continuing. In **Extensions**, search for `@builtin git` and confirm **Git — Git SCM Integration** is enabled. If you plan to open VS Code from Bash, follow the prerequisites to enable and check the launcher.
 
 :::
 
 ```bash
-(
-  [[ -n ${BASH_VERSION:-} ]] || { printf '%s\n' 'Open Bash and rerun this check.'; exit 1; }
-  item=0
-  failed=0
-  report() {
-    item=$((item + 1))
-    printf '%2d. %-22s %s\n' "$item" "$1" "$2"
-    [[ $2 == OK ]] || failed=1
-  }
-  check() {
-    local name=$1 failure=$2
-    shift 2
-    if "$@" >/dev/null 2>&1; then
-      report "$name" OK
-    else
-      report "$name" "$failure"
-    fi
-  }
-
-  java_build() {
-    local version
-    version=$(java -version 2>&1) && [[ $version == *'21.0.12.1+1'* ]]
-  }
-  sqlcl_build() {
-    local version
-    version=$(sql -noupdates -version) &&
-      [[ $version == *'Release 25.4.1.0 '* && $version == *'Build: 25.4.1.022.0618' ]]
-  }
-
-  if command -v java >/dev/null; then
-    check 'Java 21.0.12.1+1' 'WRONG BUILD OR CANNOT RUN' java_build
-  else
-    report 'Java (java)' 'MISSING FROM PATH'
-  fi
-  if command -v sql >/dev/null; then
-    check 'SQLcl 25.4.1.022.0618' 'WRONG BUILD OR CANNOT RUN' sqlcl_build
-  else
-    report 'SQLcl (sql)' 'MISSING FROM PATH'
-  fi
-  if [[ -n ${JAVA_HOME:-} ]]; then
-    check 'JAVA_HOME' 'POINTS TO A DIFFERENT JAVA' \
-      test "$JAVA_HOME/bin/java" -ef "$(command -v java)"
-  fi
-
-  git_switch() {
-    local commands
-    commands=$(git --list-cmds=main) &&
-      [[ $'\n'"$commands"$'\n' == *$'\nswitch\n'* ]]
-  }
-  check 'Git (with git switch)' 'MISSING OR TOO OLD' git_switch
-  check 'GitHub CLI' MISSING gh --version
-  check 'GitHub sign-in' 'SIGN-IN REQUIRED' gh api --hostname github.com user --jq .login
-  check 'Python 3.10 or later' 'MISSING OR TOO OLD' python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'
-  check 'Podman' MISSING podman --version
-  for tool in curl openssl; do
-    check "$tool" MISSING command -v "$tool"
-  done
-
-  missing=
-  for tool in bash mktemp dirname basename cat chmod grep mkdir rm touch; do
-    command -v "$tool" >/dev/null || missing="$missing $tool"
-  done
-  if [[ -n $missing ]]; then
-    report 'System utilities' "MISSING:$missing"
-  else
-    report 'System utilities' OK
-  fi
-
-  if [[ $failed != 0 ]]; then
-    printf '\n%s\n' 'Before continuing, complete the listed items in Foundation prerequisites and rerun the check.'
-    exit 1
-  fi
-  printf '%s\n' 'E29_TOOLCHAIN_READY'
-)
+bash "$E29_PROGRESS/sprint-work/E.29/check-tools.sh"
 ```
 
-Continue when you see `E29_TOOLCHAIN_READY`. Keep this Bash session open through Chapter 4. If you switch to another terminal, run the check there too.
-
-### Get the progress checkout
-
-The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
-
-```bash
-E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
-git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.0.1 \
-  https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
-cd "$E29_WORK/progress" &&
-git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
-E29_PROGRESS=$(git rev-parse --show-toplevel) &&
-printf 'Exercise folder: %s\n' "$E29_WORK"
-```
+Continue when you see `E29_TOOLCHAIN_READY`. Keep this Bash session open through Chapter 4.
 
 ::: {.vscode}
 
@@ -180,7 +107,7 @@ In the progress window, open the Command Palette, choose **Create New Terminal (
 
 ![The terminal profile picker shows the selected Bash profile.](screenshots/steps/e29-bash-profile.png)
 
-In that terminal, set PATH and rerun the [startup tool check](#check-the-tools-before-you-start). Then run the setup below. The printed path confirms that you’re in the progress checkout.
+Run the setup below in that terminal. The printed path confirms that you’re in the progress checkout.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)" &&
@@ -189,6 +116,8 @@ E29_PROGRESS=$PWD &&
 E29_WORK=$(dirname "$E29_PROGRESS") &&
 printf '%s\n' "$E29_PROGRESS"
 ```
+
+Set PATH and rerun the [startup tool check](#check-the-tools-before-you-start) in the integrated terminal before continuing.
 
 ![The actual integrated Bash terminal shows the progress-root check and resulting checkout path.](screenshots/steps/e29-bash-ready.png)
 
@@ -1056,6 +985,10 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 3.0.2 · Updated 2026-12-10 13:28 UTC+01:00
+
+1. Replaced the inline tool-check script with one command in both modes. The progress checkout comes first so the script is available. [BUG-174](../../BUGS.md#bug-174--e29-displays-the-entire-startup-tool-check)
 
 ### 3.0.1 · Updated 2026-12-10 13:11 UTC+01:00
 
