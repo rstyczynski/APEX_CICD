@@ -46,10 +46,12 @@ for p in r.glob('*.md'):
   if not q.exists():fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing Markdown target'})
   elif u.fragment and q.suffix in ['.md','.html'] and unquote(u.fragment) not in anchors(q):fail.append({'source':str(p.relative_to(project)),'link':link,'reason':'missing Markdown anchor'})
 
-# Complete displayed SQL is synchronized with each referenced execution file.
-s=(r/'sprint_E.30_user_manual.md').read_text();sql_sources=re.findall(r'This is the complete executed SQL file `([^`]+)`.*?```sql\n(.*?)\n```',s,re.S)
-for name,body in sql_sources:
- if (project/name).read_text().rstrip()!=body.rstrip():fail.append({'source':name,'reason':'displayed SQL differs'})
+# The displayed SQL must match the exact file run in the release chapter.
+manual=(r/'sprint_E.30_user_manual.md').read_text()
+check=project/'sprint-work/E.30/name-limit/check-release.sql'
+sql_sources=re.findall(r'<summary>View the complete verification SQL</summary>\s+```sql\n(.*?)\n```',manual,re.S)
+if sql_sources != [check.read_text().rstrip()]:
+ fail.append({'source':str(check.relative_to(project)),'reason':'displayed verification SQL is missing or differs'})
 ledger=json.loads((r/'screenshots/captures.json').read_text())
 for x in ledger:
  if not (r/'screenshots'/x['file']).exists():fail.append({'source':'capture ledger','reason':'missing image','link':x['file']})

@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Name-limit edition 2.0.0
+
+The [shared 2.0.0 lesson](sprint_E.30_user_manual.html) was checked in CLI and VS Code modes on the staged Pages routes. The protected hosted PR replay, released ZIP, user-selected E.29 PDB route and integrated VS Code replay are documented in the [validation record](tests/name-limit-replay.md). The release uses both existing E.30 Pages addresses. The entries below document earlier deployments.
+
 ## Current execution edition
 
 The completed guide is available in [CLI mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli) and [VS Code mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode). The existing [E.30 alias](https://rstyczynski.github.io/APEX_CICD/training/e30/) remains supported. The [series index](https://rstyczynski.github.io/APEX_CICD/training/foundation/) lists the four manuals in order, labels E.30 Execution and handover edition, and links both modes. Existing source-repository README links to /training/ are supported by a small static redirect to this canonical index.
@@ -32,9 +36,3 @@ The closure-bookkeeping publication is `9b6aa49f2f0d5699f2967b632e017bcdba1d0ebe
 ## BUG-69 replay releases
 
 The [seven release receipts](../E.29/tests/bug69-release-verification.json) identify the native ZIPs, immutable tags, source commits and SHA-256 digests for corrected E.29 and E.30 replays. SQLcl PROJECT staged, verified, froze and packaged the additive correction with build 25.4.1.022.0618. Fresh isolated lab targets preserved the original greeting and configuration through both browser journeys. The migration rerun passed separate Hello and World windows, resumption after both interruptions, mixed contracts, unique request-to-history equality and the zero-changeset repeat. The E.30 minor accepted 80 characters and rejected 81. Older sprint release tags and their original evidence identify the historical exercises.
-
-## Validated replay update — 2026-12-09
-
-Source commits `4ccdf03db93eab413dc6de0239721f758be81a46` and `0828f6683813adc8ae8c6571468cacdb926effd0` publish the validated replay instructions, helpers and compatibility anchors. GitHub Pages deployed `4727498987a903d335cf902c3b0c8ffdd5fa845a` successfully. The commit updates the canonical E.30 route and its existing alias. [Deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48260472337)
-
-The live CLI and VS Code modes selected the correct content on both routes. Changing modes kept the chapter fragment and displayed the corresponding instructions. All visible images loaded. The canonical page copied the complete pager setup command and copied the fresh patch chapter link with the correct mode in both directions. The legacy native minor link resolved to **Deploy and verify the minor**. Sixty-four live HTML, CSS, image and companion resources returned HTTP 200 and matched the deployed Git bytes. [Exact-byte receipt](tests/live-replay-publication-2026-12-09.json)

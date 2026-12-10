@@ -1,8 +1,15 @@
 """Overlay only reviewed E.30 delivery and its existing master-index entry in a clean Pages clone."""
+from argparse import ArgumentParser
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import re,html,shutil,json
-r=Path(__file__).resolve().parent;root=r.parents[1];pages=root/'.local-apex/e30/pages-final'
+r=Path(__file__).resolve().parent
+root=r.parents[1]
+parser=ArgumentParser(description=__doc__)
+parser.add_argument('--pages-dir', type=Path, default=root/'.local-apex/e30/pages-final')
+pages=parser.parse_args().pages_dir.resolve()
+if not (pages/'training/foundation/index.html').is_file():
+ raise SystemExit('Select a Pages checkout containing the Foundation index.')
 canonical={'E.27':'selective-sql-transfers','E.27.1':'selective-sql-transfers','E.28':'receiving-pull-requests','E.29':'apex-page-transfer-and-migration'}
 def rewrite(s,source):
  def link(m):
@@ -23,7 +30,7 @@ def rewrite(s,source):
 for relative in ['training/e30','training/foundation/branch-and-release-workflow']:
  dest=pages/relative;dest.mkdir(parents=True,exist_ok=True)
  for p in r.iterdir():
-  if p.is_file() and not p.name.startswith('~$') and p.suffix in ['.md','.html','.css','.png','.pptx']:
+  if p.is_file() and not p.name.startswith('~$') and p.suffix in ['.md','.html','.css','.png','.jpg','.jpeg','.pptx']:
    (dest/p.name).write_text(rewrite(p.read_text(),p)) if p.suffix=='.html' else shutil.copy2(p,dest/p.name)
  shutil.copytree(r/'tests',dest/'tests',dirs_exist_ok=True)
  (dest/'screenshots').mkdir(exist_ok=True)

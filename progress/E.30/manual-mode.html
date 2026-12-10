@@ -18,10 +18,23 @@ toolbar.innerHTML = '<label>Follow this lesson in <select><option value="cli">CL
 document.body.prepend(toolbar);
 const select = toolbar.querySelector('select');
 select.value = initialMode;
-document.documentElement.dataset.mode = initialMode;
+const chapterLinks = [...document.querySelectorAll('a[href^="#"]')]
+  .map(link => [link, link.getAttribute('href')]);
+function setLessonMode(mode) {
+  document.documentElement.dataset.mode = mode;
+  for (const [link, fragment] of chapterLinks) {
+    const url = new URL(location.href);
+    url.searchParams.set('mode', mode);
+    url.hash = fragment;
+    link.href = url.href;
+  }
+}
+setLessonMode(initialMode);
 function headingForFragment(selector) {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target?.classList.contains('chapter-anchor-alias')) return target.previousElementSibling;
+  if (target?.classList.contains('chapter-anchor-alias')) {
+    return target.closest('section.level2')?.querySelector(':scope > h2');
+  }
   return target?.matches(selector) ? target : target?.querySelector(selector);
 }
 // The toolbar is inserted after native fragment positioning. Re-align the
@@ -35,7 +48,7 @@ select.addEventListener('change', () => {
   const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
   const sharedHeading = headingForFragment('h2');
   const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
-  document.documentElement.dataset.mode = select.value;
+  setLessonMode(select.value);
   pageUrl.hash = location.hash;
   pageUrl.searchParams.set('mode', select.value);
   try { history.replaceState(null, '', pageUrl); } catch { /* Local file readers can restrict history updates. */ }

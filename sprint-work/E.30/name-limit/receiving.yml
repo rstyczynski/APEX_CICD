@@ -1,0 +1,85 @@
+name: E30 receiving checks
+on:
+  pull_request:
+    branches: [develop, release, main]
+permissions:
+  contents: read
+jobs:
+  receiving-native:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.3-slim-faststart
+        env:
+          ORACLE_PASSWORD: ${{ secrets.E30_ORACLE_PASSWORD }}
+          APP_USER: E29_AUTHOR
+          APP_USER_PASSWORD: ${{ secrets.E30_ORACLE_PASSWORD }}
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Select and record the GitHub merge candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD^1)" = "$BASE_SHA"
+          test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
+          echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
+          echo "TESTED_BASE=$BASE_SHA"
+          echo "TESTED_HEAD=$HEAD_SHA"
+          git -c core.whitespace=-blank-at-eof diff --check "$BASE_SHA" HEAD
+          git diff --stat "$BASE_SHA" HEAD
+          git log --reverse --format='%H %s%n%b' "$BASE_SHA..$HEAD_SHA"
+          git branch -f receiving-base "$BASE_SHA"
+          git switch -c native-review-candidate
+      - name: Install qualified SQLcl
+        env:
+          SQLCL_URL: https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip
+          SQLCL_SHA256: b717d83aa1a7ada2ca38e7c8be5b369ea6a2f9f50c5fdb55e18d263b471ecab9
+        run: |
+          curl --fail --location --retry 3 "$SQLCL_URL" -o "$RUNNER_TEMP/sqlcl.zip"
+          echo "$SQLCL_SHA256  $RUNNER_TEMP/sqlcl.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sqlcl.zip" -d "$RUNNER_TEMP/native-tools"
+          chmod +x "$RUNNER_TEMP/native-tools/sqlcl/bin/sql"
+          echo "$RUNNER_TEMP/native-tools/sqlcl/bin" >> "$GITHUB_PATH"
+      - name: Refuse incompatible metadata and client build
+        run: |
+          test "$(jq -r '.sqlcl.version' .dbtools/project.config.json)" = '25.4.1.0'
+          sql -version | tee "$RUNNER_TEMP/version.log"
+          grep -F '25.4.1.0' "$RUNNER_TEMP/version.log"
+          grep -F '25.4.1.022.0618' "$RUNNER_TEMP/version.log"
+      - name: Native PROJECT source and distribution verification
+        env:
+          E29_PASSWORD: ${{ secrets.E30_ORACLE_PASSWORD }}
+        run: |
+          mkdir -p result
+          umask 077
+          printf 'set echo off verify off\nwhenever sqlerror exit failure rollback\nconnect E29_AUTHOR/"%s"@//127.0.0.1:1521/FREEPDB1\n' "$E29_PASSWORD" > "$RUNNER_TEMP/verify.sql"
+          printf 'project stage -branch-name receiving-base\nproject verify -compared-branch-name receiving-base -verbose\nprompt E29_VERIFY_COMPLETE\nexit\n' >> "$RUNNER_TEMP/verify.sql"
+          sql -nohistory -noupdates -home "$RUNNER_TEMP/native-home" -S /nolog @"$RUNNER_TEMP/verify.sql" | tee result/native-verify.log
+          python3 support/assert_native.py result/native-verify.log
+          grep -F 'E29_VERIFY_COMPLETE' result/native-verify.log
+          grep -E 'Errors: *0' result/native-verify.log
+          git diff --exit-code -- src .dbtools
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: receiving-native-evidence
+          path: result
+      - name: Clean transient tools and generated paths
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/native-tools" "$RUNNER_TEMP/native-home"
+          rm -f "$RUNNER_TEMP/sqlcl.zip" "$RUNNER_TEMP/verify.sql" "$RUNNER_TEMP/version.log"
