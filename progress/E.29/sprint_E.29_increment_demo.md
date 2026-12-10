@@ -73,7 +73,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.0.4 \
+  --branch training/e29/walkthrough-v3.0.5 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -884,7 +884,16 @@ Stage processing completed, please review and commit your changes to repository
 Your artifact has been generated e29-page-1.2.1.zip
 ```
 
-The generated release files and ZIP stay in your local exercise checkout.
+### Commit the generated release locally
+
+The build changes the project’s release metadata and generates files under `dist/releases`. That is why `git status` shows changes after SQLcl finishes. Commit those files on `build-page-update` in the receiver checkout. The ZIP stays in the ignored `artifact` directory for deployment.
+
+```bash
+git add -- .dbtools/project.config.json dist/releases &&
+  git commit -m "build: record the 1.2.1 Home page release"
+```
+
+In a fresh exercise, `git status --short` now prints nothing. Keep this release commit on your local build branch and continue to deployment.
 
 ### Deploy the Home page update
 
@@ -946,6 +955,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.0.5 · Updated 2026-12-10 15:44 UTC+01:00
+
+1. Added the local commit step for the SQLcl-generated release files in both modes. The deployment ZIP stays in `artifact`. [BUG-175](../../BUGS.md#bug-175--e29-leaves-the-generated-release-uncommitted)
 
 ### 3.0.4 · Updated 2026-12-10 14:38 UTC+01:00
 

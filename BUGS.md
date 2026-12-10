@@ -1093,3 +1093,14 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** Both modes display the full Bash implementation of the tool check. The trainee needs only the command and its results.
 - **Fix.** Put the check in the progress checkout and show one Bash invocation after the checkout. The VS Code integrated terminal sets the checkout path before calling the same script. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Ran the displayed command with the pinned tools and received eleven numbered OK results. In an isolated PATH, an incompatible Java, missing SQLcl and missing GitHub sign-in were reported together, with an unsuccessful exit and a pointer to the prerequisites.
+
+## BUG-175 — E.29 leaves the generated release uncommitted
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, CLI and VS Code update build
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-10, Product Owner review of the receiver working tree
+- **Symptom and cause.** SQLcl writes release metadata and changelogs during the build. The tutorial shows SQLcl asking for a commit, then goes straight to deployment and leaves those changes unstaged.
+- **Fix.** Explain the generated files and commit them on the local build branch before deployment. Keep the ZIP in the ignored artifact directory. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Ran the documented step in the disposable receiver from the baseline-first replay. It committed only the generated release metadata and files, left a clean working tree, and preserved the generated ZIP byte for byte.
