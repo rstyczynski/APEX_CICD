@@ -64,6 +64,17 @@ Native replay uses the local Oracle 23.26.3/APEX 24.2 host, Java 21 and qualifie
 
 The [shared lab prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) create the `E1_DEV_C` APEX workspace and your `LAB_USER` sign-in account. The exercise creates a separate database schema called `E29_QUALIFIED` and deploys app `829003` to that workspace. After deployment, open the app URL printed when you prepare the schema and sign in as `LAB_USER`. The training release was built from the application in the original author's `E29_AUTHOR` schema.
 
+### Select the database {#check-the-local-lab}
+
+Run this in your lab’s Bash terminal. Use these values for the local Podman lab, or replace them with the Oracle service and ORDS URL for your own training PDB. Use private loopback forwarding if your PDB is hosted elsewhere.
+
+```bash
+export E29_DB_CONNECT="//127.0.0.1:1521/FREEPDB1"
+export E29_ORDS_URL="http://127.0.0.1:8080/ords/"
+```
+
+Set both values again if you open a new terminal. [Existing PDB prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database)
+
 ### Get the progress checkout
 
 On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, and the pinned Java and SQLcl builds. Prepare the local Podman lab or an [existing Oracle PDB](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database). Open Bash and use Git to get the progress checkout.
@@ -73,19 +84,13 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.1.0 \
+  --branch training/e29/walkthrough-v3.1.1 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
 E29_PROGRESS=$(git rev-parse --show-toplevel) &&
 printf 'Exercise folder: %s\n' "$E29_WORK"
 ```
-
-### Select the database {#check-the-local-lab}
-
-The local Podman lab uses Oracle service `//127.0.0.1:1521/FREEPDB1` and ORDS at `http://127.0.0.1:8080/ords/`. To use your own training PDB, set `APEX_TRAINING_TARGET` in this Bash session to the configuration file from the [existing Oracle setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-configure). With your own PDB selected, the tool check skips Podman. Set the same configuration in the integrated terminal if you switch to one.
-
-The replay covered the default service and forwarded ports to the local lab. A separately hosted PDB is available for validation.
 
 ### Check the tools before you start
 
@@ -161,7 +166,7 @@ E29_WORK=$(dirname "$E29_PROGRESS") &&
 printf '%s\n' "$E29_PROGRESS"
 ```
 
-Set PATH and rerun the [startup tool check](#check-the-tools-before-you-start) in the integrated terminal before continuing.
+[Select the same database](#check-the-local-lab), set PATH, and rerun the [startup tool check](#check-the-tools-before-you-start) in the integrated terminal before continuing.
 
 ![The actual integrated Bash terminal shows the progress-root check and resulting checkout path.](screenshots/steps/e29-bash-ready.png)
 
@@ -169,7 +174,7 @@ Set PATH and rerun the [startup tool check](#check-the-tools-before-you-start) i
 
 ### Create the migration schema and save its SQLcl connection
 
-**Run the command below once.** The helper connects to the selected PDB with SQLcl, checks the database identity, APEX workspace and ORDS, and then creates `E29_QUALIFIED` for app `829003`. Enter the training database’s **SYS password** at the hidden prompt. For a local lab installed with the Foundation installer, use the `ORACLE_PASSWORD` in [the platform credentials file](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). For your own PDB, use the SYS password from its operator. SQLcl saves the separate exercise connection as `e29_target` for both deployments.
+**Run the command below once.** The helper connects with SQLcl, records the database and PDB, checks the APEX workspace and ORDS, and then creates `E29_QUALIFIED` for app `829003`. Enter the training database’s **SYS password** at the hidden prompt. For a local lab installed with the Foundation installer, use the `ORACLE_PASSWORD` in [the platform credentials file](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). For your own PDB, use the SYS password from its operator. SQLcl saves the separate exercise connection as `e29_target` for both deployments.
 
 Each exercise folder has its own saved connection. If you already saved `e29_target` for this exercise, continue to the baseline steps below. The SQL reference is optional.
 
@@ -216,7 +221,7 @@ exit success
 source "$E29_PROGRESS/progress/E.29/tests/create-training-target.sh"
 ```
 
-Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target for E29_QUALIFIED.` If the schema was created but the connection could not be saved, run [Cleanup](#cleanup) with the same database configuration before retrying.
+Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target for E29_QUALIFIED.` If the schema was created but the connection could not be saved, run [Cleanup](#cleanup) with the same two endpoint values before retrying.
 
 ### Get the baseline ready
 
@@ -933,7 +938,7 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run this with the same database configuration selected if you want to remove the app and schema created by this exercise. Enter the training database’s SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
+Run this with the same two endpoint values if you want to remove the app and schema created by this exercise. Enter the training database’s SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
 
 ```bash
 cd "$E29_WORK/.." &&
@@ -953,6 +958,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.1.1 · Updated 2026-12-10 17:13 UTC+01:00
+
+1. Added a two-line Bash step at the start of both modes to set the Oracle service and ORDS URL. The example uses the local Podman endpoints and learners can substitute their own training endpoints.
 
 ### 3.1.0 · Updated 2026-12-10 16:43 UTC+01:00
 

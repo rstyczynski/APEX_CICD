@@ -17,6 +17,18 @@ SQLCL_BUILD = '25.4.1.022.0618'
 SQLCL_RELEASE = '25.4.1.0'
 IDENTIFIER = r'[A-Z][A-Z0-9_]{0,29}'
 DB_ERRORS = r'(?im)^\s*(?:ORA-|PLS-|SP2-|Error(?:\s|:)|Not connected|Warning:.*compilation)'
+ENDPOINTS = {
+    'service': r'//127\.0\.0\.1:([1-9][0-9]{0,4})/[A-Za-z0-9][A-Za-z0-9._-]*',
+    'ords': r'http://127\.0\.0\.1:([1-9][0-9]{0,4})/ords/',
+}
+
+
+def validate_endpoints(target):
+    for key, pattern in ENDPOINTS.items():
+        value = target.get(key)
+        match = re.fullmatch(pattern, value) if isinstance(value, str) else None
+        if not match or int(match[1]) > 65535:
+            raise SystemExit('Use loopback Oracle and ORDS endpoints with valid local ports')
 
 
 def configured_target():
@@ -26,22 +38,14 @@ def configured_target():
         target = json.loads(Path(os.environ[TARGET_ENV]).read_text())
     except (OSError, ValueError):
         raise SystemExit(f'Cannot read {TARGET_ENV}; select the existing database configuration') from None
-    fields = {
-        'service': r'//127\.0\.0\.1:[1-9][0-9]{0,4}/[A-Za-z0-9][A-Za-z0-9._-]*',
-        'database': IDENTIFIER,
-        'pdb': IDENTIFIER,
-        'ords': r'http://127\.0\.0\.1:[1-9][0-9]{0,4}/ords/',
-    }
-    if not isinstance(target, dict) or target.keys() != fields.keys() or any(
-        not isinstance(target[key], str) or not re.fullmatch(pattern, target[key])
-        for key, pattern in fields.items()
+    if not isinstance(target, dict) or target.keys() != {'service', 'ords', 'database', 'pdb'} or any(
+        not isinstance(target[key], str) or not re.fullmatch(IDENTIFIER, target[key])
+        for key in ('database', 'pdb')
     ):
-        raise SystemExit('Use loopback Oracle and ORDS endpoints and uppercase database and PDB names')
-    if target['pdb'] in {'CDB_ROOT', 'PDB_SEED'} or any(
-        int(target[key].split('127.0.0.1:')[1].split('/')[0]) > 65535
-        for key in ('service', 'ords')
-    ):
-        raise SystemExit('Select a disposable PDB and valid local ports')
+        raise SystemExit('Supply Oracle and ORDS endpoints and uppercase database and PDB names')
+    validate_endpoints(target)
+    if target['pdb'] in {'CDB_ROOT', 'PDB_SEED'}:
+        raise SystemExit('Select a disposable PDB')
     return target
 
 
@@ -56,7 +60,7 @@ end;
 """
 
 
-def connection_sql(target, account, sysdba=False, *, save_as=None):
+def connection_sql(target, account, sysdba=False, *, save_as=None, verify_identity=True):
     user, password = account['user'], account['password']
     if not re.fullmatch(IDENTIFIER, user) or not re.fullmatch(r'[^"\r\n\x00]+', password):
         raise SystemExit('Invalid SQLcl training account')
@@ -64,7 +68,8 @@ def connection_sql(target, account, sysdba=False, *, save_as=None):
     if save_as is not None and (sysdba or not re.fullmatch(r'[a-z][a-z0-9_]*', save_as)):
         raise SystemExit('Use a valid saved exercise connection name')
     save = f'-save {save_as} -savepwd ' if save_as is not None else ''
-    return f'connect {save}{user}/"{password}"@{target["service"]}{privilege}\n' + identity_sql(target, user)
+    connect = f'connect {save}{user}/"{password}"@{target["service"]}{privilege}\n'
+    return connect + (identity_sql(target, user) if verify_identity else '')
 
 
 def verify_binding(target, private):
@@ -101,7 +106,7 @@ def qualified_sqlcl(project=None, *, from_path=False):
 
 
 def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, redact=(),
-            sqlcl_home=None, save_as=None):
+            sqlcl_home=None, save_as=None, verify_identity=True):
     tool, env = toolchain
     with TemporaryDirectory(prefix='foundation-target-') as home:
         script = Path(home) / 'invoke.sql'
@@ -109,7 +114,7 @@ def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, 
         script.write_text(
             'set echo off verify off define off\n'
             'whenever sqlerror exit failure rollback\nwhenever oserror exit failure rollback\n'
-            + connection_sql(target, account, sysdba, save_as=save_as) + sql
+            + connection_sql(target, account, sysdba, save_as=save_as, verify_identity=verify_identity) + sql
             + f'\nprompt {marker}\nexit success\n'
         )
         try:

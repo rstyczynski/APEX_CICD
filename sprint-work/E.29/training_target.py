@@ -4,25 +4,41 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'docs/training/scripts'))
-from existing_target import administrator, check_apex, configured_target, qualified_sqlcl, run_sql
+from existing_target import IDENTIFIER, administrator, check_apex, qualified_sqlcl, run_sql, validate_endpoints
 
 
-LOCAL_TARGET = {
-    'service': '//127.0.0.1:1521/FREEPDB1',
-    'database': 'FREE',
-    'pdb': 'FREEPDB1',
-    'ords': 'http://127.0.0.1:8080/ords/',
-}
 SCHEMA = 'E29_QUALIFIED'
 APP = 829003
 READY = 'FRESH_TRAINING_TARGET_PREPARED'
 REMOVED = f'TUTORIAL_TARGET_REMOVED {SCHEMA} {APP}'
 OWNER_PREFIX = 'E29_OWNER_ID='
+
+def selected_endpoints():
+    endpoints = {'service': os.environ.get('E29_DB_CONNECT'), 'ords': os.environ.get('E29_ORDS_URL')}
+    if not all(endpoints.values()):
+        raise SystemExit('Set E29_DB_CONNECT and E29_ORDS_URL as shown in Select the database')
+    validate_endpoints(endpoints)
+    return endpoints
+
+
+def identify_pdb(toolchain, endpoints, admin):
+    sql = """select 'E29_PDB=' || upper(sys_context('USERENV','DB_UNIQUE_NAME')) || ':' ||
+  upper(sys_context('USERENV','CON_NAME')) from dual
+  where to_number(sys_context('USERENV','CON_ID')) > 2
+    and sys_context('USERENV','SESSION_USER') = 'SYS';"""
+    output = run_sql(toolchain, endpoints, admin, sql, 'E29_IDENTITY_READ',
+                     sysdba=True, verify_identity=False)
+    identities = re.findall(rf'^\s*E29_PDB=({IDENTIFIER}):({IDENTIFIER})\s*$', output, re.M)
+    if len(identities) != 1:
+        raise SystemExit('The Oracle service must connect SYS to a training PDB')
+    database, pdb = identities[0]
+    return {**endpoints, 'database': database, 'pdb': pdb}
 
 
 def pdb_script(path, marker=None):
@@ -34,7 +50,7 @@ def pdb_script(path, marker=None):
     return sql
 
 
-def prepare(work, target):
+def prepare(work, endpoints):
     private = work / 'private'
     marker = private / f'{SCHEMA}.owned'
     sqlcl_home = private / 'sqlcl'
@@ -45,6 +61,7 @@ def prepare(work, target):
 
     toolchain = qualified_sqlcl(from_path=True)
     admin = administrator()
+    target = identify_pdb(toolchain, endpoints, admin)
     check_apex(toolchain, target, admin)
     print('APEX_TRAINING_LAB_READY')
     account = {'user': SCHEMA, 'password': 'Aa1_' + secrets.token_hex(18)}
@@ -71,16 +88,20 @@ def prepare(work, target):
     print(f'Saved SQLcl connection e29_target for {SCHEMA}.')
 
 
-def remove(work, target):
+def remove(work, endpoints):
     marker = work / 'private' / f'{SCHEMA}.owned'
     try:
         binding = json.loads(marker.read_text())
-        prepared_target, owner_id = binding['target'], binding['owner_id']
+        target, owner_id = binding['target'], binding['owner_id']
         if type(owner_id) is not int or owner_id <= 0:
             raise ValueError('Invalid schema identity')
+        for key in ('database', 'pdb'):
+            if not isinstance(target[key], str) or not re.fullmatch(IDENTIFIER, target[key]):
+                raise ValueError('Invalid PDB identity')
+        prepared_endpoints = {key: target[key] for key in ('service', 'ords')}
     except (OSError, ValueError, TypeError, KeyError):
         raise SystemExit('Cannot read the exercise database binding. Keep the exercise folder and inspect its marker.') from None
-    if target != prepared_target:
+    if endpoints != prepared_endpoints:
         raise SystemExit('Select the same training database used to create this exercise before running cleanup.')
     sql = pdb_script(ROOT / 'docs/training/scripts/cleanup_target.sql')
     sql = sql.replace("'&1'", f"'{SCHEMA}'").replace('&2', str(APP))
@@ -106,13 +127,13 @@ def main():
     parser.add_argument('work', type=Path)
     args = parser.parse_args()
     os.umask(0o077)
-    target = configured_target() or LOCAL_TARGET
+    endpoints = selected_endpoints()
     if args.action == 'prepare':
-        print(f'Oracle service: {target["service"]}')
-        prepare(args.work, target)
-        print(f'APEX app after deployment: {target["ords"]}f?p={APP}:1')
+        print(f'Oracle service: {endpoints["service"]}')
+        prepare(args.work, endpoints)
+        print(f'APEX app after deployment: {endpoints["ords"]}f?p={APP}:1')
     else:
-        remove(args.work, target)
+        remove(args.work, endpoints)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Report the required tools and pinned builds for the E.29 walkthrough.
 
+if [[ -z ${E29_DB_CONNECT:-} || -z ${E29_ORDS_URL:-} ]]; then
+  printf '%s\n' 'Set E29_DB_CONNECT and E29_ORDS_URL as shown in Select the database.' >&2
+  exit 1
+fi
+
 item=0
 failed=0
 report() {
@@ -52,9 +57,6 @@ check 'Git (with git switch)' 'MISSING OR TOO OLD' git_switch
 check 'GitHub CLI' MISSING gh --version
 check 'GitHub sign-in' 'SIGN-IN REQUIRED' gh api --hostname github.com user --jq .login
 check 'Python 3.10 or later' 'MISSING OR TOO OLD' python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'
-if [[ ! ${APEX_TRAINING_TARGET+x} ]]; then
-  check 'Podman' MISSING podman --version
-fi
 for tool in curl openssl; do
   check "$tool" MISSING command -v "$tool"
 done

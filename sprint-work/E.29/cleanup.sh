@@ -7,6 +7,10 @@ if [[ $# != 1 ]]; then
   printf 'Usage: bash cleanup.sh EXERCISE_DIRECTORY\n' >&2
   exit 1
 fi
+if [[ -z ${E29_DB_CONNECT:-} || -z ${E29_ORDS_URL:-} ]]; then
+  printf '%s\n' 'Set E29_DB_CONNECT and E29_ORDS_URL to the values used for this exercise.' >&2
+  exit 1
+fi
 
 work=$(cd -- "$1" && pwd -P) || exit 1
 progress=$(cd -- "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) || exit 1
@@ -29,10 +33,12 @@ if [[ -f $marker ]]; then
     umask 077
     if [[ -s $marker ]]; then
       python3 "$progress/sprint-work/E.29/training_target.py" remove "$work"
-    elif [[ ${APEX_TRAINING_TARGET+x} ]]; then
+    elif [[ $E29_DB_CONNECT != //127.0.0.1:1521/FREEPDB1 ||
+            $E29_ORDS_URL != http://127.0.0.1:8080/ords/ ]]; then
       printf 'This older exercise has no database binding. Select its original local Podman lab.\n' >&2
       exit 1
     else
+      unset APEX_TRAINING_TARGET
       python3 "$progress/docs/training/scripts/cleanup_target.py" e29-migration
     fi
   ) > "$log" 2>&1 && grep -Fx 'TUTORIAL_TARGET_REMOVED E29_QUALIFIED 829003' "$log" || {

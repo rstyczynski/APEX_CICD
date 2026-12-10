@@ -27,7 +27,12 @@ files.extend((SPRINT/'chat').glob('*.html'))
 @cache
 def ids(p):
  if p.suffix=='.html':return Page(p.read_text()).ids
- return {re.sub(r'[^\w\- ]','',x.lower()).replace(' ','-') for x in re.findall(r'^#+\s+(.+)$',p.read_text(),re.M)}
+ headings = re.findall(r'^#+\s+(.+)$', p.read_text(), re.M)
+ anchors = set()
+ for heading in headings:
+  explicit = re.search(r'\{#([\w-]+)(?:\s+[^}]*)?\}\s*$', heading)
+  anchors.add(explicit[1] if explicit else re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-'))
+ return anchors
 for p in files:
  s=p.read_text();links=Page(s).links if p.suffix=='.html' else re.findall(r'(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)',s)
  for link in links:
