@@ -14,7 +14,7 @@ Choose CLI or VS Code with the mode switch and start at Chapter 1.
 
 A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the partner’s 1.1.4 baseline tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
 
-![E.29 receiving PR flow. Fetch training/e29/page from the 2.x partner, cherry-pick it onto the local receiving branch, and push it as the PR head. Publish the 1.1.4 baseline as the PR base. Open, review, and merge the PR into that run’s base.](receiving-pr-workflow.png)
+![E.29 branching diagram. Fetch the 1.1.4 baseline and Home page tags from the partner. Push the baseline as the PR base and the cherry-picked commit as the PR head. Review and merge the PR, then build 1.2.1 from the merge commit.](receiving-pr-workflow.png)
 
 A **Git tag** names a specific commit. The partner’s **GitHub release** provides the prebuilt baseline ZIP. Your practice PR supplies the source for the update ZIP you build in Chapter 4. SQLcl PROJECT deploys both to the same app so you can see exactly what your merge changed.
 
@@ -132,7 +132,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.0.0 \
+  --branch training/e29/walkthrough-v3.0.1 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -983,6 +983,10 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 3.0.1 · Updated 2026-12-10 13:11 UTC+01:00
+
+1. Restored the branching diagram in both modes using the project’s Draw.io style and labeled the merge that produces the 1.2.1 package.
 
 ### 3.0.0 · Updated 2026-12-10 10:08 UTC+01:00
 

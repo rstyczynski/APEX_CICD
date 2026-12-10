@@ -35,8 +35,14 @@
         <mxCell id="picked" value="P" style="ellipse;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=3;fontColor=#16a34a;fontSize=13;fontStyle=1;fontSize=19;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="588" y="410" width="60" height="60" />
         </mxCell>
+        <mxCell id="partner-baseline" value="&lt;code&gt;training-bug69-legacy&lt;/code&gt;" style="rounded=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeColor=#666666;fillColor=#f5f5f5;fontColor=#333333;verticalAlign=middle;spacingBottom=5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="218" y="778" width="220" height="39" />
+        </mxCell>
         <mxCell id="branch-tag" value="&lt;code&gt;training/e29/page&lt;/code&gt;" style="rounded=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeColor=#666666;fillColor=#f5f5f5;fontColor=#333333;verticalAlign=middle;spacingBottom=5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="512" y="778" width="212" height="39" />
+        </mxCell>
+        <mxCell id="fetched-baseline" value="&lt;code&gt;training-bug69-legacy&lt;/code&gt;" style="rounded=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeColor=#666666;fillColor=#f5f5f5;fontColor=#333333;verticalAlign=middle;spacingBottom=5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="218" y="591" width="220" height="45" />
         </mxCell>
         <mxCell id="fetched" value="&lt;code&gt;training/e29/page&lt;/code&gt;" style="rounded=1;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontStyle=1;strokeColor=#666666;fillColor=#f5f5f5;fontColor=#333333;verticalAlign=middle;spacingBottom=5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="512" y="591" width="212" height="45" />
@@ -44,7 +50,7 @@
         <mxCell id="baseline-caption" value="&lt;code&gt;training-bug69-legacy&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="356" y="158" width="220" height="28" />
         </mxCell>
-        <mxCell id="merge-caption" value="Merged Home page change" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="merge-caption" value="Build 1.2.1 from this merge" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="600" y="158" width="226" height="28" />
         </mxCell>
         <mxCell id="local-caption" value="Local &lt;code&gt;rehearse-page&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
@@ -81,12 +87,12 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="pr-caption" value="Pull request" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="791" y="293" width="120" height="21" />
+          <mxGeometry as="geometry" x="791" y="329" width="120" height="21" />
         </mxCell>
         <mxCell id="publish-base" value="" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#475569;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;" edge="1" parent="1" source="baseline" target="merge">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="create-branch" value="Create local branch" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#475569;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="baseline" target="local-base">
+        <mxCell id="create-branch" value="Push PR base" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#475569;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="local-base" target="baseline">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="offset" x="-5" y="0" />
           </mxGeometry>
@@ -104,7 +110,7 @@
             <mxPoint as="offset" x="0" y="0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="fetch" value="Fetch the partner tag" style="edgeStyle=none;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#1e40af;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="branch-tag" target="fetched">
+        <mxCell id="fetch" value="Fetch the Home page tag" style="edgeStyle=none;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#1e40af;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="branch-tag" target="fetched">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="offset" x="0" y="0" />
           </mxGeometry>
@@ -112,6 +118,16 @@
         <mxCell id="cherry-pick" value="Cherry-pick the tagged commit" style="edgeStyle=none;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#1e40af;labelBackgroundColor=#ffffff;exitX=0.85;exitY=0;entryX=0.88;entryY=0.85;" edge="1" parent="1" source="fetched" target="picked">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="offset" x="70" y="-7" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fetch-baseline" value="Fetch the 1.1.4 tag" style="edgeStyle=none;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#1e40af;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="partner-baseline" target="fetched-baseline">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="start-at-baseline" value="Start at the baseline" style="edgeStyle=none;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=13;fontColor=#1e40af;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="fetched-baseline" target="local-base">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="0" />
           </mxGeometry>
         </mxCell>
       </root>
