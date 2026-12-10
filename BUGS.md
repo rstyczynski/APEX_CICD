@@ -1049,3 +1049,14 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** After editing the commit message and choosing **Commit**, VS Code asks whether to save the changes to COMMIT_EDITMSG. The save instruction was separated from the commit action by the example screenshots. Choosing **Don't Save** loses the attribution.
 - **Fix.** Moved the **Save** instruction directly after the **Commit** action and kept the screenshot of the prompt. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Chose **Save** in the actual dialog, then verified the original partner commit ID in the amended commit and matched the two received files against the reference tag. [Replay receipt](progress/E.29/tests/vscode-published-2.1.0-replay.md)
+
+## BUG-171 — E.29 asks learners to requalify published ZIPs
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, baseline and Home page deployment instructions
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-10, Product Owner review of the Chapter 4 deployment goal
+- **Symptom and cause.** The learner downloaded checksum and source identity files and ran a custom comparison script for both already published ZIPs. Release qualification interrupted the lesson’s native application deployment.
+- **Fix.** Download only the two named ZIPs and select the release tags for their SQLcl project configuration. Keep release qualification in the existing maintainer evidence. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Rebuilt the shared walkthrough and exercised the exact two release download commands against GitHub from an empty directory.

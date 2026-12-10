@@ -16,7 +16,7 @@ A **pull request (PR)** proposes merging changes from a **head branch** into a *
 
 ![E.29 receiving PR flow. Fetch training/e29/page from the 2.x partner, cherry-pick it onto the local receiving branch, and push it as the PR head. Publish the original receiver baseline as the PR base. Open, review, and merge the PR into that run’s base.](receiving-pr-workflow.png)
 
-A **Git tag** names a specific commit. A **GitHub release** publishes downloadable assets for that tag, including the SQLcl PROJECT package. In chapter 4, verify the downloaded package against the tagged revision, deploy it through SQLcl, then confirm that the Home page shows **Save partner greeting**.
+A **Git tag** names a specific commit. A **GitHub release** publishes downloadable assets for that tag, including the SQLcl PROJECT package. In Chapter 4, download the published packages, deploy them through SQLcl PROJECT, and confirm that the Home page shows **Save partner greeting**.
 
 ## 1. Prepare the exact application and toolchain
 
@@ -101,7 +101,7 @@ Open VS Code first. In **Extensions**, search for `@builtin git` and confirm **G
   check 'GitHub sign-in' 'SIGN-IN REQUIRED' gh api --hostname github.com user --jq .login
   check 'Python 3.10 or later' 'MISSING OR TOO OLD' python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'
   check 'Podman' MISSING podman --version
-  for tool in curl openssl shasum; do
+  for tool in curl openssl; do
     check "$tool" MISSING command -v "$tool"
   done
 
@@ -132,7 +132,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v2.1.1 \
+  --branch training/e29/walkthrough-v2.1.2 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -720,7 +720,7 @@ In a fresh lab, install the [1.1.4 baseline package](https://github.com/rstyczyn
 
 ### Acquire the partner checkout for the baseline release
 
-Clone the partner to get a separate working checkout of its release files and SQLcl project configuration. A release build uses those files to create a deployment ZIP. Here you use the baseline checkout to verify and deploy the published ZIP. This command clones the partner and selects the baseline tag in one step.
+Clone the partner at the baseline tag so SQLcl uses the project configuration that goes with the 1.1.4 release.
 
 ```bash
 git clone --branch training-bug69-legacy \
@@ -734,7 +734,7 @@ git clone --branch training-bug69-legacy \
 
 ### Clone the partner for the baseline
 
-Use **Git: Clone** to get a separate checkout of the partner’s release files and SQLcl project configuration. Those files are the inputs for a release build. Here you use the checkout to verify and deploy the published baseline ZIP.
+Use **Git: Clone** to get the partner’s project configuration for the 1.1.4 baseline deployment.
 
 ![Clone the release repository at its first use.](screenshots/steps/partner-clone-command.png){style="--preview-width: 55.74%"}
 
@@ -752,35 +752,20 @@ Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
 
 :::
 
-### Download and verify the baseline ZIP
+### Download the baseline ZIP {#download-and-verify-the-baseline-zip}
 
-Use the partner’s baseline tag to verify the package before installing it. Start with an empty artifact directory.
-
-#### Download the partner baseline ZIP
-
-The partner clone already has `training-bug69-legacy`. Download the 1.1.4 ZIP and its verification files from that release into the partner’s `artifact` directory. This is the first package you’ll install.
+Download the published 1.1.4 package to the partner checkout’s `artifact` directory.
 
 ```bash
-repo="$E29_WORK/APEX_CICD_E.29_Foundation_2x"
-out="$repo/artifact"
-mkdir -p "$out" &&
-  gh release download training-bug69-legacy \
-    --repo rstyczynski/APEX_CICD_E.29_Foundation_2x --dir "$out"
-```
-
-#### Verify the partner baseline ZIP
-
-Check that `SOURCE_SHA` matches the tag and that the downloaded files match `SHA256SUMS`. The comparison script then checks the ZIP’s file list and contents against the tag’s `dist` directory. Continue only after all three checks pass.
-
-```bash
-test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-legacy^{commit}')" &&
-(cd "$out" && shasum -a 256 -c SHA256SUMS) &&
-python3 "$E29_PROGRESS/sprint-work/E.29/verify_artifact.py" "$repo" training-bug69-legacy "$out/e29-baseline-bug69-1.1.4.zip" "$out/verified.json"
+gh release download training-bug69-legacy \
+  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
+  --pattern e29-baseline-bug69-1.1.4.zip \
+  --dir "$E29_WORK/APEX_CICD_E.29_Foundation_2x/artifact"
 ```
 
 ::: {.vscode}
 
-### Select the verified partner baseline
+### Select the partner baseline release {#select-the-verified-partner-baseline}
 
 Check out the partner’s baseline tag so the first installation uses the baseline’s own project configuration and SQLcl version.
 
@@ -860,58 +845,24 @@ Confirm that the Home page title is **APEX Delivery Laboratory** and the button 
 ![Baseline APEX Home page with the Create greeting button outlined.](screenshots/original-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
 :::
 
-### Download and verify the Home page update
+### Download the Home page update {#download-and-verify-the-home-page-update}
 
-Use the receiver’s 1.2.1 release to update the baseline you just confirmed. If you already downloaded and verified this ZIP, go to [Deploy the Home page update](#deploy-the-home-page-update).
-
-::: {.vscode}
-
-#### Inspect the original receiver release in VS Code
-
-Use the original sprint tag in the screenshots to find the receiver’s SQLcl project configuration. The commands below use the updated training tag to prepare the ZIP.
-
-In the receiver status bar click the branch name. Type **v1.2.0** and select that release tag.
-
-![Receiving page release v1.2.0.](screenshots/steps/receiver-tag.png){style="--preview-width: 55.74%"}
-
-Open Quick Open (⌘P or Ctrl+P), enter **.dbtools/project.config.json**, and select the file to see the SQLcl version recorded by the receiver release.
-
-![The selected project configuration file.](screenshots/steps/metadata-picker.png){style="--preview-width: 55.74%"}
-
-![The tagged receiver project metadata.](screenshots/steps/receiver-metadata.png){style="--preview-width: 61.30%"}
-
-:::
-
-#### Fetch the receiving update tag
-
-Fetch `training-bug69-page` so Git can identify the exact revision that produced the Home page update. Create an `artifact` directory in the receiver for the download.
+Download the published 1.2.1 package to the receiver checkout’s `artifact` directory.
 
 ```bash
-repo="$E29_WORK/APEX_CICD_E.29" &&
-out="$repo/artifact" &&
-mkdir -p "$out" &&
-git -C "$repo" fetch origin tag training-bug69-page
+gh release download training-bug69-page \
+  --repo rstyczynski/APEX_CICD_E.29 \
+  --pattern e29-page-bug69-1.2.1.zip \
+  --dir "$E29_WORK/APEX_CICD_E.29/artifact"
 ```
 
-#### Download the receiving update ZIP
+### Select the receiving release {#select-the-verified-receiving-release}
 
-Download the 1.2.1 ZIP and its source commit and checksum files from the receiver’s GitHub release. The ZIP is the input to the update deployment.
+Fetch the release tag so SQLcl can use the project configuration for this package.
 
 ```bash
-gh release download training-bug69-page --repo rstyczynski/APEX_CICD_E.29 --dir "$out"
+git -C "$E29_WORK/APEX_CICD_E.29" fetch origin tag training-bug69-page
 ```
-
-#### Verify the receiving update ZIP
-
-Repeat the commit, checksum, and ZIP contents checks against the receiver’s update tag before installing it.
-
-```bash
-test "$(cat "$out/SOURCE_SHA")" = "$(git -C "$repo" rev-parse 'training-bug69-page^{commit}')" &&
-(cd "$out" && shasum -a 256 -c SHA256SUMS) &&
-python3 "$E29_PROGRESS/sprint-work/E.29/verify_artifact.py" "$repo" training-bug69-page "$out/e29-page-bug69-1.2.1.zip" "$out/verified.json"
-```
-
-### Select the verified receiving release
 
 Check out the exact update release so SQLcl runs with its project configuration. `--detach` selects the tagged commit and leaves your practice branch at its current commit.
 
@@ -1021,6 +972,11 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 2.1.2 · Updated 2026-12-10 08:16 UTC+01:00
+
+1. Removed ZIP verification from the learner deployment steps in both modes. Download only the published ZIP for each release. [BUG-171](../../BUGS.md#bug-171--e29-asks-learners-to-requalify-published-zips)
+2. Removed the old receiver release inspection and explained that the tagged checkouts provide the SQLcl project configuration.
 
 ### 2.1.1 · Updated 2026-12-09 23:05 UTC+01:00
 
