@@ -152,9 +152,12 @@ sql -noupdates -version</code></pre>
     <p>If you stopped the lab, start the named machine with <code>podman machine start apex-cicd</code> when needed. From the setup checkout run <code>bash scripts/apex-start.sh</code>, then repeat the readiness check. If setup reports existing containers, volumes or credentials, preserve them. Check an existing lab with <code>--check</code>. For an interrupted installation, inspect only the named lab resources and the reported stage before deciding how to recover. Consult the <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/deploy.md#fresh-walkthrough-infrastructure-sequence">native infrastructure notes</a> for diagnostics.</p>
     <p><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/selective-sql-transfers/?mode=cli#prepare-a-training-area">Continue to Selective SQL transfers in CLI mode</a>.</p>
     <h2 id="existing-oracle-database">Use an existing Oracle database</h2>
+    <p>For E.29 page transfer, set the Oracle service and ORDS URL in <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/#check-the-local-lab">Chapter 1 of the walkthrough</a>. Then continue in the lab.</p>
     <p>This route is available in the source checkout for validation. It still needs a full learner replay on a separately hosted disposable PDB before it is qualified. Use the same database stack as the local lab for that replay. For SQL-only E.27 and E.28 fixtures, the exercise needs Oracle and the pinned client. For APEX work, the operator prepares the dedicated <code>E1_DEV_C</code> workspace, an unlocked ordinary <code>LAB_USER</code>, a <code>USERS</code> tablespace, and the ORDS endpoint for the same PDB. Reserve the tutorial schema names and app IDs. Use one learner at a time per PDB for these fixed IDs.</p>
 
     <h3 id="existing-oracle-configure">Select your PDB and pin the client</h3>
+    <details>
+      <summary>Configure a target file for the other Foundation labs</summary>
     <p>Choose a disposable PDB dedicated to training. Enter its database unique name and PDB name as reported by Oracle. Set local listener ports and the service name provided by the lab operator. For a database hosted elsewhere, the operator supplies private forwarding for both ports, bound to <code>127.0.0.1</code>. Save a new file under your private training directory. This file holds connection addresses and names only.</p>
     <pre><code>umask 077
 TRAINING_PRIVATE=$(mktemp -d "${TMPDIR:-/tmp}/foundation-oracle.XXXXXX")
@@ -167,7 +170,9 @@ cat &gt; "$APEX_TRAINING_TARGET" &lt;&lt;'JSON'
   "ords": "http://127.0.0.1:18080/ords/"
 }
 JSON</code></pre>
-    <p>Replace the sample values with your target before checking. The SQL-only fixture commands leave the ORDS endpoint unused. In the Foundation progress checkout on Apple Silicon macOS, the tools-only setup verifies the pinned Java and SQLcl download checksums and extracts the clients. It uses the setup checkout's tool cache.</p>
+    <p>Replace the sample values with your target before checking. The SQL-only fixture commands leave the ORDS endpoint unused.</p>
+    </details>
+    <p>In the Foundation progress checkout on Apple Silicon macOS, the tools-only setup verifies the pinned Java and SQLcl download checksums and extracts the clients. It uses the setup checkout's tool cache.</p>
     <pre><code>(
   set -eu
   cd "$(git rev-parse --show-toplevel)"
@@ -238,7 +243,6 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e27</code
 python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code></pre>
 
     <h3 id="existing-oracle-native">Replay E.29 and E.30 native operations</h3>
-    <p>For the E.29 page transfer, keep <code>APEX_TRAINING_TARGET</code> set and follow <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/#check-the-local-lab">the walkthrough’s database setup</a>. It connects to the configured PDB, or the default Podman service <code>//127.0.0.1:1521/FREEPDB1</code> when you leave the configuration unset. The same setup prints the app URL and saves the exercise connection for both deployments.</p>
     <p>For the separate migration, browser replay and E.30 routes below, use the matching provisioning command after the manual sets the private role path. The helper checks the release checkout's SQLcl metadata and the selected PDB before provisioning. The operator enters the SYS password at the hidden prompt. Deployment and observations use the generated exercise role.</p>
     <p>For E.29 migration, use the partner checkout already cloned by the walkthrough.</p>
     <pre><code>python3 sprint-work/E.29/prepare_replay.py e29-migration \
@@ -261,6 +265,10 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
+    <h3>1.2.1 · Updated 2026-12-10 17:13 UTC+01:00</h3>
+    <ol>
+      <li>Linked to the two Bash exports in E.29 and folded the target-file setup for the other Foundation labs.</li>
+    </ol>
     <h3>1.2.0 · Updated 2026-12-10 16:43 UTC+01:00</h3>
     <ol>
       <li>Linked the E.29 page-transfer walkthrough to the shared Oracle target configuration and documented its default Podman connection string.</li>
