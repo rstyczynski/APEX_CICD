@@ -12,8 +12,10 @@ if [[ $# -ne 1 || ( $1 != --install && $1 != --rebuild && $1 != --check && $1 !=
 fi
 unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS
 unset APEX_REUSE_SHARED_RESOURCES
+workspace_secrets=${APEX_LAB_SECRETS_FILE:-}
 if [[ $1 == --rebuild ]]; then
   export APEX_REUSE_SHARED_RESOURCES=1
+  workspace_secrets=${workspace_secrets:-$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json}
 fi
 
 fetch_checked() {
@@ -142,7 +144,9 @@ if [[ $1 == --rebuild ]]; then
     fail 'Rebuild requires the retained apex-net network and apex-images volume. For a fresh lab use --install.'
 fi
 
-[[ -t 0 ]] || fail 'Run setup from a private interactive terminal for the LAB_USER password prompts.'
+if [[ -z $workspace_secrets && ! -t 0 ]]; then
+  fail 'Run setup from a private interactive terminal for the LAB_USER password prompts.'
+fi
 for port in 1521 8080; do
   if nc -z 127.0.0.1 "$port"; then fail "Local port $port is already in use."; fi
 done
@@ -181,6 +185,10 @@ with subprocess.Popen(['bash', 'scripts/cicd-walkthrough-apex-init.sh'], stdout=
         print(line, end='', flush=True)
     raise SystemExit(installer.wait())
 PY
-python3 docs/training/scripts/provision-apex-workspace.py
+if [[ -n $workspace_secrets ]]; then
+  python3 docs/training/scripts/provision-apex-workspace.py --secrets-file "$workspace_secrets"
+else
+  python3 docs/training/scripts/provision-apex-workspace.py
+fi
 check_lab
 printf 'From this checkout, set E29_PREPARED_TOOLS to: %s\n' "$E29_PREPARED_TOOLS"
