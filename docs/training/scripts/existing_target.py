@@ -147,6 +147,11 @@ end;
 /
 """
     run_sql(toolchain, target, admin, sql, 'APEX_TRAINING_WORKSPACE_READY', sysdba=True)
+
+    check_ords(target)
+
+
+def check_ords(target):
     subprocess.run(
         ['curl', '-fsS', '--noproxy', '127.0.0.1', '--max-time', '10', '-o', os.devnull, target['ords']],
         check=True,

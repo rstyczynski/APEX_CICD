@@ -1,6 +1,7 @@
 """Prepare and clean the E.29 APEX target through its Oracle PDB service."""
 
 import argparse
+from getpass import getpass
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'docs/training/scripts'))
-from existing_target import IDENTIFIER, administrator, check_apex, qualified_sqlcl, run_sql, validate_endpoints
+from existing_target import (
+    IDENTIFIER, administrator, check_apex, check_ords, qualified_sqlcl, run_sql, validate_endpoints,
+)
 
 
 SCHEMA = 'E29_QUALIFIED'
@@ -50,6 +53,39 @@ def pdb_script(path, marker=None):
     return sql
 
 
+def prepare_workspace(toolchain, target, admin):
+    check_ords(target)
+    sql = f"""set serveroutput on
+declare
+  matches number;
+begin
+  select count(*) into matches from apex_release where version_no like '24.2.%';
+  if matches <> 1 then raise_application_error(-20441, 'Expected APEX 24.2'); end if;
+  select count(*) into matches from dba_tablespaces where tablespace_name = 'USERS';
+  if matches <> 1 then raise_application_error(-20443, 'Expected the USERS tablespace'); end if;
+  select count(*) into matches from dba_users where username = '{SCHEMA}';
+  if matches <> 0 then raise_application_error(-20401, 'Training schema already exists'); end if;
+  select count(*) into matches from apex_applications where application_id = {APP};
+  if matches <> 0 then raise_application_error(-20402, 'Training application already exists'); end if;
+  select count(*) into matches from apex_workspaces where workspace = 'E1_DEV_C';
+  if matches = 0 then dbms_output.put_line('E29_WORKSPACE_MISSING'); end if;
+end;
+/
+"""
+    output = run_sql(toolchain, target, admin, sql, 'E29_WORKSPACE_CHECKED', sysdba=True)
+    if 'E29_WORKSPACE_MISSING' in output.split():
+        password = getpass('New LAB_USER password from your password manager: ')
+        if not re.fullmatch(r'[A-Za-z0-9_#!-]{16,64}', password):
+            raise SystemExit('Choose 16–64 characters using letters, digits, or _#!-.')
+        if getpass('Confirm the LAB_USER password: ') != password:
+            raise SystemExit('Passwords differ. No workspace was created.')
+        marker = 'APEX_TRAINING_WORKSPACE_READY'
+        sql = pdb_script(ROOT / 'docs/training/scripts/provision-apex-workspace.sql', marker)
+        run_sql(toolchain, target, admin, sql.replace('__LAB_PASSWORD__', password),
+                marker, sysdba=True, redact=(password,))
+    check_apex(toolchain, target, admin)
+
+
 def prepare(work, endpoints):
     private = work / 'private'
     marker = private / f'{SCHEMA}.owned'
@@ -62,7 +98,7 @@ def prepare(work, endpoints):
     toolchain = qualified_sqlcl(from_path=True)
     admin = administrator()
     target = identify_pdb(toolchain, endpoints, admin)
-    check_apex(toolchain, target, admin)
+    prepare_workspace(toolchain, target, admin)
     print('APEX_TRAINING_LAB_READY')
     account = {'user': SCHEMA, 'password': 'Aa1_' + secrets.token_hex(18)}
     sqlcl_home.mkdir(parents=True, mode=0o700, exist_ok=True)

@@ -210,14 +210,11 @@ field does not qualify it. <a href="https://docs.oracle.com/en/database/oracle/s
 PROJECT documentation</a> defines native export, stage, verify, release,
 packaging and deployment. Use slashless staging branches because this
 pinned client has an observed slash-path verification defect.</p>
-<p>The <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">shared
-lab prerequisites</a> create the <code>E1_DEV_C</code> APEX workspace
-and your <code>LAB_USER</code> sign-in account. The exercise creates a
-separate database schema called <code>E29_QUALIFIED</code> and deploys
-app <code>829003</code> to that workspace. After deployment, open the
-app URL printed when you prepare the schema and sign in as
-<code>LAB_USER</code>. The training release was built from the
-application in the original author&#39;s <code>E29_AUTHOR</code> schema.</p>
+<p>Use the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">local
+Podman lab</a> or your own disposable Oracle PDB with APEX 24.2, a
+<code>USERS</code> tablespace, and ORDS serving the same PDB. The
+Chapter 1 setup command prepares the workspace and exercise schema. The
+baseline ZIP installs app <code>829003</code> and its lab data.</p>
 <section id="check-the-local-lab" class="level3">
 <h3>Select the database</h3>
 <p>Run this in your lab’s Bash terminal. Use these values for the local
@@ -226,15 +223,17 @@ your own training PDB. Use private loopback forwarding if your PDB is
 hosted elsewhere.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">E29_DB_CONNECT</span><span class="op">=</span><span class="st">&quot;//127.0.0.1:1521/FREEPDB1&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">E29_ORDS_URL</span><span class="op">=</span><span class="st">&quot;http://127.0.0.1:8080/ords/&quot;</span></span></code></pre></div>
-<p>Set both values again if you open a new terminal. <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database">Existing
+<p>Set both values again if you open a new terminal. The <a href="#create-the-migration-schema-and-save-its-sqlcl-connection">setup
+command</a> prints the browser link for app <code>829003</code> using
+this ORDS base URL. <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database">Existing
 PDB prerequisites</a></p>
 </section>
 <section id="get-the-progress-checkout" class="level3">
 <h3>Get the progress checkout</h3>
 <p>On macOS, follow the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools">Foundation
 installation steps</a> for Git, GitHub CLI, Python, and the pinned Java
-and SQLcl builds. Prepare the local Podman lab or an <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database">existing
-Oracle PDB</a>. Open Bash and use Git to get the progress checkout.</p>
+and SQLcl builds. Open Bash and use Git to get the progress
+checkout.</p>
 <p>The progress repository supplies the SQL and validation helpers. The
 two Foundation repositories supply the application sources. The
 walkthrough tag pins the scripts to this edition. The sparse checkout
@@ -243,7 +242,7 @@ request exercise, sign in with a GitHub account that has write access to
 the E.29 receiver. Choose a new exercise folder for each replay.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e29-lesson.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--filter</span><span class="op">=</span>blob:none <span class="at">--sparse</span> <span class="dt">\</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v3.1.1 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v3.2.0 <span class="dt">\</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set <span class="at">--no-cone</span> <span class="st">&#39;/sprint-work/E.29/&#39;</span> <span class="st">&#39;/progress/E.29/tests/&#39;</span> <span class="st">&#39;/docs/training/scripts/&#39;</span> <span class="kw">&amp;&amp;</span></span>
@@ -369,58 +368,91 @@ the progress-root check and resulting checkout path.</figcaption>
 </figure>
 </section>
 <section id="create-the-migration-schema-and-save-its-sqlcl-connection" class="level3">
-<h3>Create the migration schema and save its SQLcl connection</h3>
-<p><strong>Run the command below once.</strong> The helper connects with
-SQLcl, records the database and PDB, checks the APEX workspace and ORDS,
-and then creates <code>E29_QUALIFIED</code> for app <code>829003</code>.
-Enter the training database’s <strong>SYS password</strong> at the
-hidden prompt. For a local lab installed with the Foundation installer,
-use the <code>ORACLE_PASSWORD</code> in <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">the
-platform credentials file</a>. For your own PDB, use the SYS password
-from its operator. SQLcl saves the separate exercise connection as
-<code>e29_target</code> for both deployments.</p>
-<p>Each exercise folder has its own saved connection. If you already
-saved <code>e29_target</code> for this exercise, continue to the
-baseline steps below. The SQL reference is optional.</p>
+<h3>Initialize the training database</h3>
+<p>Run this once in your lab’s Bash terminal. Enter the selected PDB’s
+<strong>SYS password</strong> at the hidden prompt. For local Podman,
+use the <code>ORACLE_PASSWORD</code> in the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">platform
+credentials file</a>.</p>
+<p>The script checks APEX and ORDS and prepares the
+<code>E1_DEV_C</code> workspace. If the workspace is missing, choose and
+save the new <code>LAB_USER</code> password when prompted. On a prepared
+workspace, use its existing <code>LAB_USER</code> password. Setup
+creates the <code>E29_QUALIFIED</code> schema and saves the SQLcl
+connection for both deployments.</p>
 <details>
 <summary>
-View the schema creation SQL
+View the initialization SQL
 </summary>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> echo <span class="kw">off</span> verify <span class="kw">off</span> heading <span class="kw">off</span> feedback <span class="kw">off</span></span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> oserror exit failure <span class="kw">rollback</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> sqlerror exit failure <span class="kw">rollback</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> oserror exit failure <span class="kw">rollback</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> echo <span class="kw">off</span> verify <span class="kw">off</span> define <span class="kw">off</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">alter</span> <span class="kw">session</span> <span class="kw">set</span> <span class="kw">container</span><span class="op">=</span>FREEPDB1;</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  matches <span class="dt">number</span>;</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">not</span> ((<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_QUALIFIED&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829003</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_VISUAL&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829004</span>)) <span class="cf">then</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20404</span>, <span class="st">&#39;Select an E.29 tutorial schema and app ID pair&#39;</span>);</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> dba_users <span class="kw">where</span> username <span class="op">=</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>;</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20401</span>, <span class="st">&#39;Training schema already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id <span class="op">=</span> <span class="ch">&amp;e29_app</span>;</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20402</span>, <span class="st">&#39;Training application already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_workspaces <span class="kw">where</span> workspace <span class="op">=</span> <span class="st">&#39;E1_DEV_C&#39;</span>;</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20403</span>, <span class="st">&#39;Expected training workspace unavailable&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="fu">user</span> <span class="ch">&amp;e29_schema</span> <span class="kw">identified</span> <span class="kw">by</span> <span class="ot">&quot;&amp;e29_password&quot;</span> <span class="kw">quota</span> <span class="dv">200</span>m <span class="kw">on</span> users;</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">create</span> <span class="kw">session</span>, <span class="kw">create</span> <span class="kw">table</span>, <span class="kw">create</span> <span class="kw">view</span>, <span class="kw">create</span> <span class="kw">sequence</span>, <span class="kw">create</span> <span class="kw">procedure</span>,</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>      <span class="kw">create</span> <span class="kw">trigger</span>, <span class="kw">create</span> <span class="kw">type</span>, <span class="kw">create</span> <span class="kw">synonym</span> <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">execute</span> <span class="kw">on</span> sys.dbms_lock <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  apex_instance_admin.add_schema(p_workspace <span class="op">=&gt;</span> <span class="st">&#39;E1_DEV_C&#39;</span>, p_schema <span class="op">=&gt;</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>);</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>undefine e29_password</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>prompt FRESH_TRAINING_TARGET_PREPARED</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  matches <span class="dt">number</span>;</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_workspaces <span class="kw">where</span> workspace <span class="op">=</span> <span class="st">&#39;E1_DEV_C&#39;</span>;</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20430</span>, <span class="st">&#39;E1_DEV_C already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> dba_users <span class="kw">where</span> username <span class="op">=</span> <span class="st">&#39;APEX_TRAINING_OWNER&#39;</span>;</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20431</span>, <span class="st">&#39;Training workspace owner already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="fu">user</span> APEX_TRAINING_OWNER <span class="kw">no</span> authentication;</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  apex_instance_admin.add_workspace(p_workspace <span class="op">=&gt;</span> <span class="st">&#39;E1_DEV_C&#39;</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>                                    p_primary_schema <span class="op">=&gt;</span> <span class="st">&#39;APEX_TRAINING_OWNER&#39;</span>);</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  apex_util.set_security_group_id(apex_util.find_security_group_id(<span class="st">&#39;E1_DEV_C&#39;</span>));</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  apex_util.create_user(p_user_name <span class="op">=&gt;</span> <span class="st">&#39;LAB_USER&#39;</span>,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>                        p_web_password <span class="op">=&gt;</span> <span class="st">&#39;__LAB_PASSWORD__&#39;</span>,</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>                        p_developer_privs <span class="op">=&gt;</span> <span class="kw">null</span>,</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>                        p_default_schema <span class="op">=&gt;</span> <span class="st">&#39;APEX_TRAINING_OWNER&#39;</span>,</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>                        p_change_password_on_first_use <span class="op">=&gt;</span> <span class="st">&#39;N&#39;</span>);</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">commit</span>;</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> apex_util.is_username_unique(<span class="st">&#39;LAB_USER&#39;</span>) <span class="cf">then</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20432</span>, <span class="st">&#39;Training browser user is missing&#39;</span>);</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>prompt APEX_TRAINING_WORKSPACE_READY</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> echo <span class="kw">off</span> verify <span class="kw">off</span> heading <span class="kw">off</span> feedback <span class="kw">off</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> sqlerror exit failure <span class="kw">rollback</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> oserror exit failure <span class="kw">rollback</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">alter</span> <span class="kw">session</span> <span class="kw">set</span> <span class="kw">container</span><span class="op">=</span>FREEPDB1;</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  matches <span class="dt">number</span>;</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">not</span> ((<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_QUALIFIED&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829003</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_VISUAL&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829004</span>)) <span class="cf">then</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20404</span>, <span class="st">&#39;Select an E.29 tutorial schema and app ID pair&#39;</span>);</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> dba_users <span class="kw">where</span> username <span class="op">=</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>;</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20401</span>, <span class="st">&#39;Training schema already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id <span class="op">=</span> <span class="ch">&amp;e29_app</span>;</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20402</span>, <span class="st">&#39;Training application already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_workspaces <span class="kw">where</span> workspace <span class="op">=</span> <span class="st">&#39;E1_DEV_C&#39;</span>;</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20403</span>, <span class="st">&#39;Expected training workspace unavailable&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="fu">user</span> <span class="ch">&amp;e29_schema</span> <span class="kw">identified</span> <span class="kw">by</span> <span class="ot">&quot;&amp;e29_password&quot;</span> <span class="kw">quota</span> <span class="dv">200</span>m <span class="kw">on</span> users;</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">create</span> <span class="kw">session</span>, <span class="kw">create</span> <span class="kw">table</span>, <span class="kw">create</span> <span class="kw">view</span>, <span class="kw">create</span> <span class="kw">sequence</span>, <span class="kw">create</span> <span class="kw">procedure</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>      <span class="kw">create</span> <span class="kw">trigger</span>, <span class="kw">create</span> <span class="kw">type</span>, <span class="kw">create</span> <span class="kw">synonym</span> <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">execute</span> <span class="kw">on</span> sys.dbms_lock <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  apex_instance_admin.add_schema(p_workspace <span class="op">=&gt;</span> <span class="st">&#39;E1_DEV_C&#39;</span>, p_schema <span class="op">=&gt;</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>);</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>undefine e29_password</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>prompt FRESH_TRAINING_TARGET_PREPARED</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
 </details>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/progress/E.29/tests/create-training-target.sh&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/progress/E.29/tests/create-training-target.sh&quot;</span></span></code></pre></div>
 <p>Continue when you see <code>APEX_TRAINING_LAB_READY</code> and
-<code>Saved SQLcl connection e29_target for E29_QUALIFIED.</code> If the
+<code>Saved SQLcl connection e29_target for E29_QUALIFIED.</code> If you
+already ran setup for this exercise, continue to the baseline. If the
 schema was created but the connection could not be saved, run <a href="#cleanup">Cleanup</a> with the same two endpoint values before
 retrying.</p>
 </section>
@@ -428,7 +460,7 @@ retrying.</p>
 <h3>Get the baseline ready</h3>
 <p>Set the mapping for both deployments. It sends the package to the
 training workspace and app <code>829003</code>.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/progress/E.29/tests/qualified-mapping.properties&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/progress/E.29/tests/qualified-mapping.properties&quot;</span></span></code></pre></div>
 <p>On an empty target, install the partner’s prebuilt 1.1.4 ZIP. If your
 exercise target already has the baseline, skip the partner clone,
 download, and install steps and go to <a href="#confirm-the-baseline">Confirm the baseline</a>. If the app
@@ -439,9 +471,9 @@ update</a>.</p>
 <h3>Acquire the partner checkout for the baseline release</h3>
 <p>Clone the partner at the baseline tag so SQLcl uses the project
 configuration that goes with the 1.1.4 release.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> training-bug69-legacy <span class="dt">\</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git <span class="dt">\</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> training-bug69-legacy <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span></span></code></pre></div>
 </section>
 <section id="clone-the-partner-for-the-baseline" class="level3 vscode">
 <h3>Clone the partner for the baseline</h3>
@@ -481,16 +513,16 @@ the <a href="https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/release
 release on GitHub</a>. Download the ZIP into the partner checkout’s
 <code>artifact</code> directory so SQLcl can install it in the
 deployment step.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download training-bug69-legacy <span class="dt">\</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x <span class="dt">\</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--pattern</span> e29-baseline-bug69-1.1.4.zip <span class="dt">\</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x/artifact&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> release download training-bug69-legacy <span class="dt">\</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--pattern</span> e29-baseline-bug69-1.1.4.zip <span class="dt">\</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--dir</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x/artifact&quot;</span></span></code></pre></div>
 </section>
 <section id="select-the-verified-partner-baseline" class="level3 vscode">
 <h3>Select the partner baseline release</h3>
 <p>Check out the partner’s baseline tag so the first installation uses
 the baseline’s own project configuration and SQLcl version.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span> switch <span class="at">--detach</span> training-bug69-legacy</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span> switch <span class="at">--detach</span> training-bug69-legacy</span></code></pre></div>
 </section>
 <section id="deploy-the-baseline-only-on-the-prepared-replay-target" class="level3">
 <h3>Deploy the baseline only on the prepared replay target</h3>
@@ -498,17 +530,17 @@ the baseline’s own project configuration and SQLcl version.</p>
 <code>Unknown connection e29_target</code>, finish <a href="#create-the-migration-schema-and-save-its-sqlcl-connection">schema
 and connection setup</a> in this Bash session, then retry the
 deploy.</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-baseline-bug69-1.1.4.zip</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29_Foundation_2x&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-baseline-bug69-1.1.4.zip</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
 <p><strong>Expected on a fresh install</strong></p>
 <pre class="text"><code>UPDATE SUMMARY
 Run:                         36
@@ -539,11 +571,12 @@ already prepared lab with
 <code>~/projects/APEX_CICD/.local-apex/e1-secrets.json</code>, run this
 in a private terminal to display the saved <code>LAB_USER</code>
 password.</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
-<p>If you provisioned a new lab, use the password you entered during <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">Foundation
-lab setup</a>. If a lab operator supplied your lab, use the password
-they gave you.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
+<p>Use the password you entered during <a href="#create-the-migration-schema-and-save-its-sqlcl-connection">lab
+initialization</a> or <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">Podman
+lab setup</a>. If a lab operator supplied your workspace, use the
+password they gave you.</p>
 <p>Confirm that the Home page title is <strong>APEX Delivery
 Laboratory</strong> and the button reads <strong>Create
 greeting</strong> before preparing the update.</p>
@@ -559,14 +592,14 @@ to receive the partner change.</p>
 <div class="cli">
 <section id="clone-the-1.x-receiver" class="level3">
 <h3>Clone the 1.x receiver</h3>
-<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.29.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/rstyczynski/APEX_CICD_E.29.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span></span></code></pre></div>
 </section>
 <section id="enter-the-receiver-checkout" class="level3">
 <h3>Enter the receiver checkout</h3>
 <p>From the progress checkout, enter the receiver and use this shell for
 the CLI steps. The support checkout is available at
 <code>../progress</code>.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../APEX_CICD_E.29</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../APEX_CICD_E.29</span></code></pre></div>
 </section>
 </div>
 <section id="clone-the-1.x-receiver-1" class="level3 vscode">
@@ -615,12 +648,12 @@ Explorer.</figcaption>
 clone. This applies to the cherry-pick and amend without changing your
 personal Git configuration.</p>
 <div class="cli">
-<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span></code></pre></div>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> config <span class="at">--local</span> user.name <span class="st">&#39;Foundation training&#39;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> config <span class="at">--local</span> user.email <span class="st">&#39;foundation-training@example.invalid&#39;</span></span></code></pre></div>
 </div>
 <p><strong>Checkpoint:</strong> source capture and delivery use the
 selected state&#39;s qualified native client. Fetching a partner history
@@ -652,8 +685,8 @@ names the receiver clone so it works from the progress checkout too.</p>
 <h4>1. Add the partner remote</h4>
 <p>Give the receiver a short name for the 2.x partner repository.</p>
 <div class="cli">
-<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner <span class="dt">\</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner <span class="dt">\</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git</span></code></pre></div>
 </div>
 <div class="vscode">
 <p>In the receiver window, select <strong>Git: Add Remote</strong> from
@@ -677,7 +710,7 @@ remote.</figcaption>
 </figure>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> remote get-url partner</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> remote get-url partner</span></code></pre></div>
 <p>Expect the 2.x URL you just entered.</p>
 </div>
 </section>
@@ -687,7 +720,7 @@ remote.</figcaption>
 you can cherry-pick the partner’s change onto your receiving branch.
 Your current branch and working files stay where they are.</p>
 <div class="cli">
-<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--no-tags</span> partner main</span></code></pre></div>
 </div>
 <div class="vscode">
 <p>Choose <strong>Git: Fetch From All Remotes</strong>. Git updates the
@@ -699,7 +732,7 @@ Code.</figcaption>
 </figure>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--oneline</span> partner/main</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--oneline</span> partner/main</span></code></pre></div>
 <p>This shows the newest commit you just fetched from the partner’s
 <code>main</code>.</p>
 </div>
@@ -710,10 +743,10 @@ Code.</figcaption>
 original Home page and the SQLcl installer that reads the lab’s mapping
 for both deployments.</p>
 <div class="cli">
-<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training-bug69-legacy</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training-bug69-legacy</span></code></pre></div>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch partner tag training-bug69-legacy</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch partner tag training-bug69-legacy</span></code></pre></div>
 </div>
 </section>
 <section id="fetch-the-tag-for-the-partners-home-page-change" class="level4">
@@ -722,10 +755,10 @@ for both deployments.</p>
 cherry-pick can select the exact Home page commit, even after the
 partner publishes newer changes.</p>
 <div class="cli">
-<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e29/page</span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e29/page</span></code></pre></div>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch partner tag training/e29/page</span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch partner tag training/e29/page</span></code></pre></div>
 </div>
 </section>
 <section id="create-the-receiving-exercise-branch" class="level4">
@@ -733,7 +766,7 @@ partner publishes newer changes.</p>
 <p>Start from <code>training-bug69-legacy</code> in your receiver
 checkout.</p>
 <div class="cli">
-<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> rehearse-page training-bug69-legacy</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> rehearse-page training-bug69-legacy</span></code></pre></div>
 </div>
 <div class="vscode">
 <p>Select <strong>Source Control: Focus on Graph View</strong>. In the
@@ -759,13 +792,13 @@ name.</figcaption>
 <p>Check the branch label on the baseline before picking.</p>
 </div>
 <div class="vscode">
-<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> branch <span class="at">--show-current</span></span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> branch <span class="at">--show-current</span></span></code></pre></div>
 <p>Expect <code>receive-partner-page</code>. Before continuing, confirm
 the branch points to the starting tag. A successful check prints
 nothing.</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="va">training_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">recorded_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training-bug69-legacy^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$training_start</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$recorded_start</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="va">training_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse HEAD<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">recorded_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training-bug69-legacy^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$training_start</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$recorded_start</span><span class="st">&quot;</span></span></code></pre></div>
 </div>
 </section>
 <section id="inspect-the-partner-commit" class="level4 vscode">
@@ -805,7 +838,7 @@ subject,
 already follows that rule. <a href="https://github.com/rstyczynski/RUPStrikesBack/blob/7294192089584bc4b6d8c5f411d58cb875f53aa6/rules/generic/GIT_RULES.md">Project
 Git rules</a></p>
 <div class="cli">
-<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e29/page</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e29/page</span></code></pre></div>
 <p>To edit the message before Git creates the commit, add
 <code>--edit</code> to that command before running it. Git opens your
 configured editor. Save the semantic subject and keep the source line
@@ -815,13 +848,13 @@ cherry-pick documentation</a></p>
 <h5>6a. Read the full commit message</h5>
 <p>Use the latest commit to read its subject, body, and the source line
 added by <code>-x</code>.</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
 </section>
 <section id="b.-view-recent-commit-history" class="level5">
 <h5>6b. View recent commit history</h5>
 <p>See up to ten commits on this branch, with a short ID and subject for
 each. The cherry-pick is the first entry.</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-10</span> <span class="at">--oneline</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-10</span> <span class="at">--oneline</span></span></code></pre></div>
 </section>
 <section id="c.-optionally-edit-the-commit-message" class="level5">
 <h5>6c. Optionally edit the commit message</h5>
@@ -829,7 +862,7 @@ each. The cherry-pick is the first entry.</p>
 branch, run this command to open its message in your editor. Keep the
 semantic subject format and the source line. Saving the message gives
 the commit a new ID.</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--only</span></span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--only</span></span></code></pre></div>
 <p>If you want to make changes of your own, open your PR in Chapter 3
 first. Then stage your edits with <code>git add</code> and use
 <code>git commit</code> with a semantic subject to record them in a
@@ -873,11 +906,11 @@ trailer.</figcaption>
 <figcaption aria-hidden="true">Save the amended message.</figcaption>
 </figure>
 <p>Read the full message of the new receiving commit.</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B</span></code></pre></div>
 <p>Check that the source line contains the exact partner commit ID.</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="va">source_commit</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training/e29/page^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B <span class="kw">|</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grep</span> <span class="at">-Fx</span> <span class="st">&quot;(cherry picked from commit </span><span class="va">${source_commit}</span><span class="st">)&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="va">source_commit</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training/e29/page^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%B <span class="kw">|</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grep</span> <span class="at">-Fx</span> <span class="st">&quot;(cherry picked from commit </span><span class="va">${source_commit}</span><span class="st">)&quot;</span></span></code></pre></div>
 </section>
 <section id="review-the-received-page" class="level4">
 <h4><span class="cli">7.</span><span class="vscode">9.</span> Review the
@@ -887,7 +920,7 @@ received page</h4>
 greeting process still calls
 <code>lab_runtime.record_greeting</code>.</p>
 <div class="cli">
-<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff training-bug69-legacy HEAD <span class="at">--</span> src</span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff training-bug69-legacy HEAD <span class="at">--</span> src</span></code></pre></div>
 </div>
 <div class="vscode">
 <p>In the Graph reference picker select
@@ -925,19 +958,19 @@ together.</figcaption>
 <h4>10. Verify the starting point</h4>
 <p>The parent of your cherry-picked commit should match the recorded
 receiving baseline.</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="va">training_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse HEAD^<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">recorded_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training-bug69-legacy^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$training_start</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$recorded_start</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="va">training_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse HEAD^<span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">recorded_start</span><span class="op">=</span><span class="va">$(</span><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> rev-parse <span class="st">&#39;training-bug69-legacy^{commit}&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">test</span> <span class="st">&quot;</span><span class="va">$training_start</span><span class="st">&quot;</span> = <span class="st">&quot;</span><span class="va">$recorded_start</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="verify-the-received-source" class="level4">
 <h4>11. Verify the received source</h4>
 <p>Fetch the reference pick that was reviewed in the receiving pull
 request.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch origin tag training/e29/page-pick</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> fetch origin tag training/e29/page-pick</span></code></pre></div>
 <p>Compare its APEX source with your exercise branch. A successful
 comparison prints nothing.</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> diff <span class="at">--exit-code</span> training/e29/page-pick HEAD <span class="at">--</span> <span class="dt">\</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    src/database/e29_author/apex_apps</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">${E29_WORK</span><span class="op">:?</span>Set the exercise folder<span class="va">}</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="at">--no-pager</span> diff <span class="at">--exit-code</span> training/e29/page-pick HEAD <span class="at">--</span> <span class="dt">\</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    src/database/e29_author/apex_apps</span></code></pre></div>
 </section>
 </div>
 <div class="cli">
@@ -950,17 +983,17 @@ comparison prints nothing.</p>
 <p>Continue in the Bash session you used in the previous chapters, with
 the receiving exercise branch checked out. In VS Code, run the commands
 below in the integrated Bash terminal.</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span></span></code></pre></div>
 <section id="push-the-pr-base" class="level3">
 <h3>1. Push the PR base</h3>
 <p>The receiver’s shared <code>main</code> already contains the Home
 page change. Push the commit tagged <code>training-bug69-legacy</code>
 as your PR base. The <code>refs/heads/</code> prefix tells Git to create
 a branch from the tag.</p>
-<div class="sourceCode" id="cb42"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="va">suffix</span><span class="op">=</span><span class="va">${E29_WORK</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="dt">\</span></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;training-bug69-legacy:refs/heads/main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="va">suffix</span><span class="op">=</span><span class="va">${E29_WORK</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="dt">\</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;training-bug69-legacy:refs/heads/main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
 <p><code>${E29_WORK##*.}</code> takes the part of the exercise folder
 path after the last dot and stores it in <code>suffix</code>. For a
 folder named <code>e29-lesson.BTrc2N</code>, both practice branches end
@@ -970,25 +1003,25 @@ in <code>BTrc2N</code>.</p>
 <h3>2. Push your cherry-pick as the PR head</h3>
 <p>From your receiving exercise branch, push its current commit to the
 PR head for this run.</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="dt">\</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;HEAD:refs/heads/receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="dt">\</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;HEAD:refs/heads/receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="create-your-receiving-pr" class="level3">
 <h3>3. Create your receiving PR</h3>
 <p>GitHub prints the URL of the PR you just created. Use that URL for
 the remaining steps.</p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="dt">\</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--head</span> <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive the Hello/World Home page update&#39;</span> <span class="dt">\</span></span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the tagged Home page change from the Foundation 2.x training partner.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="dt">\</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--head</span> <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive the Hello/World Home page update&#39;</span> <span class="dt">\</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the tagged Home page change from the Foundation 2.x training partner.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="review-your-pr-in-the-github-web-interface" class="level3">
 <h3>4. Review your PR in the GitHub web interface</h3>
 <p>Use GitHub’s web interface for the review. The <code>--web</code>
 option opens the PR you just created in your browser.</p>
-<div class="sourceCode" id="cb45"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--web</span></span></code></pre></div>
+<div class="sourceCode" id="cb46"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--web</span></span></code></pre></div>
 <p>GitHub opens your PR on the <strong>Conversation</strong> tab. Under
 the title, confirm the head branch starts with <code>receive-e29-</code>
 and the base branch starts with <code>main-e29-</code>. Your PR number
@@ -1017,7 +1050,7 @@ diff for review. The <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull
 <h3>5. Merge the reviewed practice PR</h3>
 <p>After reviewing the diff, merge your PR into the base for your run.
 GitHub advances your <code>main-e29-</code> branch.</p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--merge</span></span></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--merge</span></span></code></pre></div>
 <p>Chapter 4 checks out the merge commit from this PR. SQLcl PROJECT
 turns the reviewed Home page source at that commit into the update ZIP
 you deploy.</p>
@@ -1032,14 +1065,14 @@ app you confirmed in <a href="#confirm-the-baseline">Chapter 1</a>.</p>
 <p>Return to the receiver checkout. Fetch your practice base branch and
 start a local build branch at the exact merge commit reported by
 GitHub.</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> fetch origin <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">-c</span> build-page-update <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeCommit <span class="at">--jq</span> <span class="st">&#39;.mergeCommit.oid&#39;</span><span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> fetch origin <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">-c</span> build-page-update <span class="st">&quot;</span><span class="va">$(</span><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--json</span> mergeCommit <span class="at">--jq</span> <span class="st">&#39;.mergeCommit.oid&#39;</span><span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
 <p>Give SQLcl a local branch to compare against. It points to the 1.1.4
 tag you pushed as the PR base. If your PR used the starting tag from an
 earlier E.29 edition, use that edition to finish or start a fresh run in
 Chapter 1.</p>
-<div class="sourceCode" id="cb48"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch release-baseline training-bug69-legacy</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch release-baseline training-bug69-legacy</span></code></pre></div>
 </section>
 <section id="download-and-verify-the-home-page-update" class="level3">
 <h3>Build the 1.2.1 update ZIP</h3>
@@ -1049,15 +1082,15 @@ Chapter 1.</p>
 <code>project release</code> records it as version 1.2.1.
 <code>project gen-artifact</code> writes the ZIP into the receiver’s
 <code>artifact</code> directory.</p>
-<div class="sourceCode" id="cb49"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge-base <span class="at">--is-ancestor</span> training-bug69-legacy HEAD <span class="kw">&amp;&amp;</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name release-baseline</span></span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.2.1</span></span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e29-page -version 1.2.1 -format zip</span></span>
-<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge-base <span class="at">--is-ancestor</span> training-bug69-legacy HEAD <span class="kw">&amp;&amp;</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name release-baseline</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.2.1</span></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e29-page -version 1.2.1 -format zip</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <pre class="text"><code>Stage processing completed, please review and commit your changes to repository
 Your artifact has been generated e29-page-1.2.1.zip</code></pre>
 </section>
@@ -1068,8 +1101,8 @@ under <code>dist/releases</code>. That is why <code>git status</code>
 shows changes after SQLcl finishes. Commit those files on
 <code>build-page-update</code> in the receiver checkout. The ZIP stays
 in the ignored <code>artifact</code> directory for deployment.</p>
-<div class="sourceCode" id="cb51"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the 1.2.1 Home page release&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the 1.2.1 Home page release&quot;</span></span></code></pre></div>
 <p>In a fresh exercise, <code>git status --short</code> now prints
 nothing. Keep this release commit on your local build branch and
 continue to deployment.</p>
@@ -1079,29 +1112,28 @@ continue to deployment.</p>
 <p>Deploy the ZIP you just built to app <code>829003</code>. Continue
 after SQLcl reports
 <code>Liquibase: Update has been successful</code>.</p>
-<div class="sourceCode" id="cb52"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-page-1.2.1.zip</span></span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
-<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-page-1.2.1.zip</span></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
 </section>
 <section id="confirm-the-home-page-update" class="level3">
 <h3>Confirm the Home page update</h3>
 <p>Reload the same app you opened for the baseline. If prompted, sign in
 as <code>LAB_USER</code> with the password you used for <a href="#confirm-the-baseline">the baseline</a>. On the prepared lab Mac,
 run this in a private terminal to display it.</p>
-<div class="sourceCode" id="cb53"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
-<p>If you set up your own lab, use the <code>LAB_USER</code> password
-you entered during <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">Foundation
-lab setup</a>.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
+<p>Use the <code>LAB_USER</code> password you set during <a href="#create-the-migration-schema-and-save-its-sqlcl-connection">lab
+initialization</a> or received from your lab operator.</p>
 <p>Confirm the browser tab title is <strong>Hello/World - partner
 update</strong> and the Home page button reads <strong>Save partner
 greeting</strong>.</p>
@@ -1114,15 +1146,15 @@ finished E.29.</p>
 </section>
 <section id="cleanup" class="level2">
 <h2>Cleanup</h2>
-<p>Run this with the same two endpoint values if you want to remove the
-app and schema created by this exercise. Enter the training database’s
-SYS password at the hidden prompt. Keep the target if you plan to use it
-for the advanced exercise. After database cleanup, answer <code>y</code>
-to remove the entire exercise folder, including its checkouts and logs,
-or press Enter to keep it. Save any logs you need before choosing
-<code>y</code>.</p>
-<div class="sourceCode" id="cb54"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/..&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/sprint-work/E.29/cleanup.sh&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
+<p>Run this with the same two endpoint values to remove the exercise app
+and schema. The workspace and <code>LAB_USER</code> remain available for
+your next run. Enter the training database’s SYS password at the hidden
+prompt. Keep the target if you plan to use it for the advanced exercise.
+After database cleanup, answer <code>y</code> to remove the entire
+exercise folder, including its checkouts and logs, or press Enter to
+keep it. Save any logs you need before choosing <code>y</code>.</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/..&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/sprint-work/E.29/cleanup.sh&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
 <div class="cli">
 <p><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli">Next
 lesson · E.30 Partner branches and releases (CLI)</a></p>
@@ -1132,7 +1164,7 @@ lesson · E.30 Partner branches and releases (CLI)</a></p>
 lesson · E.30 Partner branches and releases (VS Code)</a></p>
 </div>
 </section>
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.29/sprint_E.29_lesson.md#version-history">3.1.1</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.29/sprint_E.29_lesson.md#version-history">3.2.0</a></footer>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }

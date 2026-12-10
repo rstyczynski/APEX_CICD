@@ -22,7 +22,7 @@ The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29);
 
 Native replay uses the local Oracle 23.26.3/APEX 24.2 host, Java 21 and qualified SQLcl **25.4.1.0, build 25.4.1.022.0618**. The selected Git state's `.dbtools/project.config.json` must agree with the executing release. Read the actual release/build before every native operation. A newer executable or manually edited version field does not qualify it. [Oracle PROJECT documentation](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) defines native export, stage, verify, release, packaging and deployment. Use slashless staging branches because this pinned client has an observed slash-path verification defect.
 
-The [shared lab prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) create the `E1_DEV_C` APEX workspace and your `LAB_USER` sign-in account. The exercise creates a separate database schema called `E29_QUALIFIED` and deploys app `829003` to that workspace. After deployment, open the app URL printed when you prepare the schema and sign in as `LAB_USER`. The training release was built from the application in the original author's `E29_AUTHOR` schema.
+Use the [local Podman lab](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) or your own disposable Oracle PDB with APEX 24.2, a `USERS` tablespace, and ORDS serving the same PDB. The Chapter 1 setup command prepares the workspace and exercise schema. The baseline ZIP installs app `829003` and its lab data.
 
 ### Select the database {#check-the-local-lab}
 
@@ -33,18 +33,18 @@ export E29_DB_CONNECT="//127.0.0.1:1521/FREEPDB1"
 export E29_ORDS_URL="http://127.0.0.1:8080/ords/"
 ```
 
-Set both values again if you open a new terminal. [Existing PDB prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database)
+Set both values again if you open a new terminal. The [setup command](#create-the-migration-schema-and-save-its-sqlcl-connection) prints the browser link for app `829003` using this ORDS base URL. [Existing PDB prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database)
 
 ### Get the progress checkout
 
-On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, and the pinned Java and SQLcl builds. Prepare the local Podman lab or an [existing Oracle PDB](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database). Open Bash and use Git to get the progress checkout.
+On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, and the pinned Java and SQLcl builds. Open Bash and use Git to get the progress checkout.
 
 The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
 
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.1.1 \
+  --branch training/e29/walkthrough-v3.2.0 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -132,14 +132,51 @@ printf '%s\n' "$E29_PROGRESS"
 
 :::
 
-### Create the migration schema and save its SQLcl connection
+### Initialize the training database {#create-the-migration-schema-and-save-its-sqlcl-connection}
 
-**Run the command below once.** The helper connects with SQLcl, records the database and PDB, checks the APEX workspace and ORDS, and then creates `E29_QUALIFIED` for app `829003`. Enter the training database’s **SYS password** at the hidden prompt. For a local lab installed with the Foundation installer, use the `ORACLE_PASSWORD` in [the platform credentials file](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). For your own PDB, use the SYS password from its operator. SQLcl saves the separate exercise connection as `e29_target` for both deployments.
+Run this once in your lab’s Bash terminal. Enter the selected PDB’s **SYS password** at the hidden prompt. For local Podman, use the `ORACLE_PASSWORD` in the [platform credentials file](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup).
 
-Each exercise folder has its own saved connection. If you already saved `e29_target` for this exercise, continue to the baseline steps below. The SQL reference is optional.
+The script checks APEX and ORDS and prepares the `E1_DEV_C` workspace. If the workspace is missing, choose and save the new `LAB_USER` password when prompted. On a prepared workspace, use its existing `LAB_USER` password. Setup creates the `E29_QUALIFIED` schema and saves the SQLcl connection for both deployments.
 
 <details>
-<summary>View the schema creation SQL</summary>
+<summary>View the initialization SQL</summary>
+
+```sql
+whenever oserror exit failure rollback
+whenever sqlerror exit failure rollback
+set echo off verify off define off
+alter session set container=FREEPDB1;
+set serveroutput on
+
+declare
+  matches number;
+begin
+  select count(*) into matches from apex_workspaces where workspace = 'E1_DEV_C';
+  if matches <> 0 then raise_application_error(-20430, 'E1_DEV_C already exists'); end if;
+  select count(*) into matches from dba_users where username = 'APEX_TRAINING_OWNER';
+  if matches <> 0 then raise_application_error(-20431, 'Training workspace owner already exists'); end if;
+end;
+/
+
+create user APEX_TRAINING_OWNER no authentication;
+begin
+  apex_instance_admin.add_workspace(p_workspace => 'E1_DEV_C',
+                                    p_primary_schema => 'APEX_TRAINING_OWNER');
+  apex_util.set_security_group_id(apex_util.find_security_group_id('E1_DEV_C'));
+  apex_util.create_user(p_user_name => 'LAB_USER',
+                        p_web_password => '__LAB_PASSWORD__',
+                        p_developer_privs => null,
+                        p_default_schema => 'APEX_TRAINING_OWNER',
+                        p_change_password_on_first_use => 'N');
+  commit;
+  if apex_util.is_username_unique('LAB_USER') then
+    raise_application_error(-20432, 'Training browser user is missing');
+  end if;
+end;
+/
+prompt APEX_TRAINING_WORKSPACE_READY
+exit success
+```
 
 ```sql
 set echo off verify off heading off feedback off
@@ -181,7 +218,7 @@ exit success
 source "$E29_PROGRESS/progress/E.29/tests/create-training-target.sh"
 ```
 
-Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target for E29_QUALIFIED.` If the schema was created but the connection could not be saved, run [Cleanup](#cleanup) with the same two endpoint values before retrying.
+Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target for E29_QUALIFIED.` If you already ran setup for this exercise, continue to the baseline. If the schema was created but the connection could not be saved, run [Cleanup](#cleanup) with the same two endpoint values before retrying.
 
 ### Get the baseline ready
 
@@ -308,7 +345,7 @@ cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
   python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
 ```
 
-If you provisioned a new lab, use the password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your lab, use the password they gave you.
+Use the password you entered during [lab initialization](#create-the-migration-schema-and-save-its-sqlcl-connection) or [Podman lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your workspace, use the password they gave you.
 
 Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
 
@@ -886,7 +923,7 @@ cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
   python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
 ```
 
-If you set up your own lab, use the `LAB_USER` password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup).
+Use the `LAB_USER` password you set during [lab initialization](#create-the-migration-schema-and-save-its-sqlcl-connection) or received from your lab operator.
 
 Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**.
 
@@ -898,7 +935,7 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run this with the same two endpoint values if you want to remove the app and schema created by this exercise. Enter the training database’s SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
+Run this with the same two endpoint values to remove the exercise app and schema. The workspace and `LAB_USER` remain available for your next run. Enter the training database’s SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
 
 ```bash
 cd "$E29_WORK/.." &&
@@ -918,6 +955,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.2.0 · Updated 2026-12-10
+
+1. Chapter 1 uses one setup command for both database routes. It creates the APEX workspace and browser account on an empty training PDB and prepares the exercise schema and SQLcl connection.
 
 ### 3.1.1 · Updated 2026-12-10 17:13 UTC+01:00
 

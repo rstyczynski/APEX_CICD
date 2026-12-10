@@ -1,5 +1,9 @@
 # E.29 manual publication and document checks
 
+## 3.1.1 publication — 2026-12-10
+
+Source `387558996ac67bd19655c9f7f090d9e38117d31e` is tagged `training/e29/walkthrough-v3.1.1`. A fresh GitHub sparse checkout supplied the setup and cleanup helpers. Pages deployed `60dc85d6890e7ba154addfc43b6fcef145edad11`. Chrome verified both modes show and copy the two exports before checkout, the version and changelog, the embedded images, and the prerequisite link with the other labs’ JSON block collapsed. [FR-23 evidence](sprint_E.29_requirements_evidence.md#fr-23--select-the-oracle-service-for-the-e29-apex-lab) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48593253242)
+
 The walkthrough is an execution review draft. [Switchable HTML](sprint_E.29_user_manual.html), [complete-source Markdown](sprint_E.29_user_manual.md), [standalone slide walkthrough](sprint_E.29_increment_demo.md) and [gallery](screenshots/index.html) link actual evidence and missing UI work. The current gallery contains actual native training-window captures, with dated navigation observations and explicit authenticated-app gaps.
 
 ## Publication scope
