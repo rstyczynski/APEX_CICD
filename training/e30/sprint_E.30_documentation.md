@@ -1,5 +1,11 @@
 # E.30 documentation validation
 
+## Name-limit edition
+
+[Partner branches and releases](sprint_E.30_user_manual.html) is the local 2.0.0 candidate. Its [trainer setup](sprint_E.30_name_limit_setup.md) and [validation record](tests/name-limit-replay.md) cover the new table and PL/SQL change. The earlier completed walkthrough, deck and capture ledger document the original sprint execution.
+
+## Original handover edition
+
 ## Beginner VS Code walkthrough requirement
 
 [FR-14](../../docs/srs.md#fr-14--beginner-vs-code-partner-walkthroughs) requires the isolated profile, Dark Modern, illustrated acquisition-through-cleanup operations and verification in local/published modes. The current guide uses VS Code's built-in Bash terminal; it does not depend on the preparation guide's GitHub Pull Requests extension or describe unillustrated Merge Editor/picker operations as completed. Shared illustrated profile setup is linked directly, as FR-14 permits. Actual sprint-specific theme, terminal, trust, clone, ref/PR/selected-order inspection, promotions/ancestry and cleanup have adjacent real dark-theme captures.

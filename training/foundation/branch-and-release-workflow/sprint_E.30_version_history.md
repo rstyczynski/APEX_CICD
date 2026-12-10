@@ -1,5 +1,12 @@
 ## Version history
 
+### 2.0.0 · Updated 2026-12-11 00:10 UTC+01:00
+
+1. Replaced the patch, minor, and migration itinerary with one partner change through a receiving feature PR and the develop, release, and main promotions.
+2. Reused the E.29 1.1.4 baseline, tool checks, app, and cleanup. Added a 1.3.0 native package and a rolled-back SQL check for the 80/81-character boundary.
+3. Kept the branching diagram and prior execution evidence, and refreshed the shared edition, mode links, copy controls, and footer to follow E.29.
+4. Added the protected hosted replay, the downloadable release, and new VS Code captures from source inspection through release return and cleanup. [Verification](tests/name-limit-replay.md)
+
 ### 1.0.0 · Updated 2026-12-09 11:55 UTC+01:00
 
 1. Linked both modes to the shared Foundation desktop and Podman prerequisites.

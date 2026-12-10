@@ -600,7 +600,7 @@ project deploy -file &2
 Provision only the selected target in this shell. The E.29 preparation helper
 checks the schema, application ID and workspace, then writes this run’s role
 input. Native PROJECT installs the verified baseline using the corresponding
-mapping. Read the [provisioning SQL in E.29](../E.29/sprint_E.29_user_manual.html#prepare-a-fresh-oracle-and-apex-training-target).
+mapping. Read the [provisioning SQL in the E.29 replay helper](../../sprint-work/E.29/prepare_replay.py).
 
 ```bash
 export E29_TRANSIENT_INPUT="$E30_RUN/patch.json"
@@ -754,7 +754,7 @@ Use the already verified E.29 baseline, Foundation, Hello and World packages. Ru
 Provision only the selected target in this shell. The E.29 preparation helper
 checks the schema, application ID and workspace, then writes this run’s role
 input. Native PROJECT installs the verified baseline using the corresponding
-mapping. Read the [provisioning SQL in E.29](../E.29/sprint_E.29_user_manual.html#prepare-a-fresh-oracle-and-apex-training-target).
+mapping. Read the [provisioning SQL in the E.29 replay helper](../../sprint-work/E.29/prepare_replay.py).
 
 ```bash
 export E29_TRANSIENT_INPUT="$E30_RUN/migration.json"
