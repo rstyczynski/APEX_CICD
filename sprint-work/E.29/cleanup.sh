@@ -45,8 +45,14 @@ if [[ -d $private/sqlcl ]]; then
   rm -rf -- "$private/sqlcl" || exit 1
 fi
 
-printf 'Remove the two application clones from %s? [y/N] ' "$work"
+printf 'Remove the entire exercise folder %s, including its checkouts and logs? [y/N] ' "$work"
 read -r answer || exit 0
 if [[ $answer == y ]]; then
-  rm -rf -- "$work/APEX_CICD_E.29" "$work/APEX_CICD_E.29_Foundation_2x"
+  case "$(pwd -P)/" in
+    "$work/"*)
+      printf 'Leave the exercise folder before removing it.\n' >&2
+      exit 1
+      ;;
+  esac
+  rm -rf -- "$work"
 fi

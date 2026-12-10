@@ -73,7 +73,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.0.3 \
+  --branch training/e29/walkthrough-v3.0.4 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -926,11 +926,11 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run this if you want to remove the app and schema created by this exercise. Keep the target if you plan to use it for the advanced exercise. The script asks separately whether to remove the two application clones and keeps the progress checkout and logs.
+Run this if you want to remove the app and schema created by this exercise. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
 
 ```bash
-cd "$E29_PROGRESS" &&
-  bash sprint-work/E.29/cleanup.sh "$E29_WORK"
+cd "$E29_WORK/.." &&
+  bash "$E29_PROGRESS/sprint-work/E.29/cleanup.sh" "$E29_WORK"
 ```
 
 ::: {.cli}
@@ -946,6 +946,10 @@ cd "$E29_PROGRESS" &&
 :::
 
 ## Version history
+
+### 3.0.4 · Updated 2026-12-10 14:38 UTC+01:00
+
+1. Optional cleanup now offers to remove the entire exercise folder after database cleanup.
 
 ### 3.0.3 · Updated 2026-12-10 14:02 UTC+01:00
 
