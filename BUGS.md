@@ -1060,3 +1060,25 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The learner downloaded checksum and source identity files and ran a custom comparison script for both already published ZIPs. Release qualification interrupted the lesson’s native application deployment.
 - **Fix.** Download only the two named ZIPs and select the release tags for their SQLcl project configuration. Keep release qualification in the existing maintainer evidence. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Rebuilt the shared walkthrough and exercised the exact two release download commands against GitHub from an empty directory.
+
+## BUG-172 — E.29 baseline download does not explain where the ZIP came from
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, baseline release download
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-10, Product Owner review of the Chapter 4 download
+- **Symptom and cause.** The step gives the download command without explaining that the partner built and uploaded the baseline ZIP before the exercise.
+- **Fix.** Explained the package’s origin and linked the exact GitHub release beside the shared download command. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Confirmed the published release contains the baseline ZIP and rebuilt the shared CLI and VS Code walkthrough.
+
+## BUG-173 — E.29 practice PR does not produce the deployed update
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, learner PR-to-package handoff
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-10, Product Owner review of Chapters 3 and 4
+- **Symptom and cause.** The trainee merges a Home page change into a practice branch. Chapter 4 deploys a previously published update ZIP whose source comes from a different branch. The learner's merge does not contribute to the installed application.
+- **Fix.** Start the practice PR at the 1.1.4 baseline tag so it inherits the mapped installer. In both modes, check out the PR merge, generate the 1.2.1 ZIP with native SQLcl PROJECT, and deploy that ZIP to the app installed from 1.1.4. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** Replayed two merges with source matching hosted practice PRs, installed the baseline on a fresh isolated target each time, built and deployed both updates, and confirmed the button change as `LAB_USER`. The two local HTML modes exposed the same commands. [Replay evidence](progress/E.29/sprint_E.29_tests.md#e29-300-practice-pr-package-replay)

@@ -104,3 +104,22 @@ The [seven release receipts](tests/bug69-release-verification.json) identify the
 - Receiver `v1.2.0`: `d3fd318357f26f078c11818c3c9d1e81889a68aa`. [Native artifact receipt](tests/page-artifact.json)
 
 The walkthrough resolves the source ID from the partner's training tag before verifying the attribution trailer. [Receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1)
+
+## E.29 3.0.0 practice PR package replay
+
+On 2026-12-10, the maintainer replayed the shared terminal steps for PBI-129, FR-14, FR-21 and NFR-5 from fresh receiver and partner clones. The previous PR base omitted the installer’s lab mapping. SQLcl reported success after deploying a trial update, but the mapped app still showed the baseline. The trial may have reimported the author app 829001. The revised walkthrough requires the mapped 1.1.4 baseline in the merge commit’s ancestry before staging.
+
+| Route | Reviewed change | Local replay merge on `training-bug69-legacy` |
+| --- | --- | --- |
+| Shared CLI commands | [Practice PR #7](https://github.com/rstyczynski/APEX_CICD_E.29/pull/7) | `3d9292474b5a76b50838580d1f8736eb493d917f` |
+| Shared VS Code commands | [Practice PR #8](https://github.com/rstyczynski/APEX_CICD_E.29/pull/8) | `d771516fdbbc621d2b5ca4861cdd81b0d977ebb5` |
+
+Both replay merges retained the exact reviewed APEX source. On each fresh run, SQLcl 25.4.1.0, build 25.4.1.022.0618, installed the 1.1.4 baseline with 36 changesets. Native `project stage`, `project release` and `project gen-artifact` built the 1.2.1 ZIP from the replay merge, and `project deploy` ran one APEX changeset and recognized the other 35. Chrome showed **Create greeting** before and **Save partner greeting** after as `LAB_USER` on the same disposable app 829004. Oracle readback confirmed the updated control. Cleanup removed the replay schema `E29_VISUAL` and app 829004 after each run.
+
+The local CLI and VS Code HTML checks passed for the shared checkout, build and deployment blocks and their copy buttons. Hosted PR creation on the new base, a fresh graphical VS Code replay and live GitHub Pages checks were outside this local replay.
+
+### Hosted PR replay before publication
+
+A fresh CLI run created and reviewed [practice PR #9](https://github.com/rstyczynski/APEX_CICD_E.29/pull/9) in GitHub’s web interface. GitHub merged it into `main-e29-8x0jfd`. The tutorial checked out the reported merge commit `bde41113108ba0b5d1442791cabb777f0009f9b3`, passed the 1.1.4 ancestry check, and generated `artifact/e29-page-1.2.1.zip` with SQLcl PROJECT. The ZIP SHA-256 was `91a557b9cc2eb33d485d994379b9372ff7da39e42495aa8f1cafbe4b043af50d`.
+
+The 1.1.4 installation showed **Create greeting**. Deploying the new ZIP applied one changeset. The same mapped app 829004 then showed **Save partner greeting** after a fresh `LAB_USER` sign-in, and Oracle readback confirmed the updated control. The owned schema and app were removed. The receiver’s shared main had the same commit before and after the replay.

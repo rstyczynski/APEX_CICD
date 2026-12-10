@@ -6,17 +6,17 @@ Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver.
 2. **Bring in the partner change.** Fetch the partner commit and cherry-pick the Home page change onto your receiving exercise branch.
 3. **Review the pull request.** Open your own practice PR, review the Home page diff in GitHub, and merge it into your exercise base branch.
 4. **Install the baseline with 1.1.4.** Deploy the original app with SQLcl PROJECT. Sign in as `LAB_USER` and confirm that app `829003` shows **Create greeting**. This is the before state.
-5. **Apply the partner update with 1.2.1.** Deploy the receiver’s published update ZIP to the same app `829003`. Reload it and confirm the button now says **Save partner greeting**.
+5. **Build and apply the partner update with 1.2.1.** Build a ZIP from your merged PR with SQLcl PROJECT. Deploy that ZIP to the same app `829003`. Reload it and confirm the button now says **Save partner greeting**.
 
 Choose CLI or VS Code with the mode switch and start at Chapter 1.
 
 ## From partner pull request to running app {#reviewed-release-path}
 
-A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the receiver’s original training tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
+A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the partner’s 1.1.4 baseline tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
 
-![E.29 receiving PR flow. Fetch training/e29/page from the 2.x partner, cherry-pick it onto the local receiving branch, and push it as the PR head. Publish the original receiver baseline as the PR base. Open, review, and merge the PR into that run’s base.](receiving-pr-workflow.png)
+![E.29 receiving PR flow. Fetch training/e29/page from the 2.x partner, cherry-pick it onto the local receiving branch, and push it as the PR head. Publish the 1.1.4 baseline as the PR base. Open, review, and merge the PR into that run’s base.](receiving-pr-workflow.png)
 
-A **Git tag** names a specific commit. A **GitHub release** publishes downloadable assets for that tag, including the SQLcl PROJECT package. In Chapter 4, download the published packages, deploy them through SQLcl PROJECT, and confirm that the Home page shows **Save partner greeting**.
+A **Git tag** names a specific commit. The partner’s **GitHub release** provides the prebuilt baseline ZIP. Your practice PR supplies the source for the update ZIP you build in Chapter 4. SQLcl PROJECT deploys both to the same app so you can see exactly what your merge changed.
 
 ## 1. Prepare the exact application and toolchain
 
@@ -132,7 +132,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v2.1.2 \
+  --branch training/e29/walkthrough-v3.0.0 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -388,14 +388,14 @@ This shows the newest commit you just fetched from the partner’s `main`.
 
 :::
 
-#### 3. Fetch the receiver’s starting tag
+#### 3. Fetch the 1.1.4 baseline tag
 
-Fetch the tag for the point where the receiving work started. If the fetch fails, check that the receiver’s `origin` ends in `APEX_CICD_E.29.git` before retrying.
+Fetch the partner’s baseline tag into the receiver. It contains the original Home page and the SQLcl installer that reads the lab’s mapping in Chapter 4.
 
 ::: {.cli}
 
 ```bash
-git fetch origin tag training/e29/page-base
+git fetch partner tag training-bug69-legacy
 ```
 
 :::
@@ -403,7 +403,7 @@ git fetch origin tag training/e29/page-base
 ::: {.vscode}
 
 ```bash
-git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" fetch origin tag training/e29/page-base
+git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" fetch partner tag training-bug69-legacy
 ```
 
 :::
@@ -430,25 +430,24 @@ git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" fetch partner tag t
 
 #### 5. Create the receiving exercise branch
 
-Start from the receiver’s `training/e29/page-base` tag.
+Start from `training-bug69-legacy` in your receiver checkout.
 
 ::: {.cli}
 
 ```bash
-git switch -c rehearse-page training/e29/page-base
+git switch -c rehearse-page training-bug69-legacy
 ```
 
 :::
 
 ::: {.vscode}
 
-Select **Source Control: Focus on Graph View**. Locate the receiving baseline row, **ci: verify receiving candidates with the qualified native PROJECT toolchain**.
+Select **Source Control: Focus on Graph View**. In the Graph reference picker, select the tag **training-bug69-legacy**. Locate **build: freeze native BUG-69 legacy release 1.1.4**.
 
 ![The built-in Source Control Graph command.](screenshots/steps/graph-command.png){style="--preview-width: 55.74%"}
 
-Select the baseline row and open its context menu (Shift+F10 or right-click). Confirm that the row carries the `training/e29/page-base` tag. On that same row select **Create Branch…**.
+Select the baseline row and open its context menu (Shift+F10 or right-click). Confirm that the row carries the `training-bug69-legacy` tag. On that same row select **Create Branch…**.
 
-![Commit-specific Graph menu with Copy Commit Hash and Create Branch.](screenshots/steps/baseline-actions.png){style="--preview-width: 25.09%"}
 
 Name the branch **receive-partner-page** and press Enter.
 
@@ -456,7 +455,6 @@ Name the branch **receive-partner-page** and press Enter.
 
 Check the branch label on the baseline before picking.
 
-![The receiving branch at the historical baseline.](screenshots/steps/receiving-branch.png)
 
 :::
 
@@ -470,7 +468,7 @@ Expect `receive-partner-page`. Before continuing, confirm the branch points to t
 
 ```bash
 training_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse HEAD) &&
-  recorded_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse 'training/e29/page-base^{commit}') &&
+  recorded_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse 'training-bug69-legacy^{commit}') &&
   test "$training_start" = "$recorded_start"
 ```
 
@@ -580,7 +578,7 @@ Expect two source files. Look for the changed Home title and **Save partner gree
 ::: {.cli}
 
 ```bash
-git --no-pager diff training/e29/page-base HEAD -- src
+git --no-pager diff training-bug69-legacy HEAD -- src
 ```
 
 :::
@@ -613,7 +611,7 @@ The parent of your cherry-picked commit should match the recorded receiving base
 
 ```bash
 training_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse HEAD^) &&
-  recorded_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse 'training/e29/page-base^{commit}') &&
+  recorded_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse 'training-bug69-legacy^{commit}') &&
   test "$training_start" = "$recorded_start"
 ```
 
@@ -625,10 +623,11 @@ Fetch the reference pick that was reviewed in the receiving pull request.
 git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" fetch origin tag training/e29/page-pick
 ```
 
-Compare its source tree with your exercise branch. A successful comparison prints nothing.
+Compare its APEX source with your exercise branch. A successful comparison prints nothing.
 
 ```bash
-git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" --no-pager diff --exit-code training/e29/page-pick HEAD -- src
+git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" --no-pager diff --exit-code training/e29/page-pick HEAD -- \
+    src/database/e29_author/apex_apps
 ```
 
 :::
@@ -649,13 +648,13 @@ cd "$E29_WORK/APEX_CICD_E.29"
 
 ### 1. Push the PR base
 
-The receiver’s shared `main` already contains the Home page change. Push the commit tagged `training/e29/page-base` as your PR base. The `refs/heads/` prefix tells Git to create a branch from the tag.
+The receiver’s shared `main` already contains the Home page change. Push the commit tagged `training-bug69-legacy` as your PR base. The `refs/heads/` prefix tells Git to create a branch from the tag.
 
 ```bash
 suffix=${E29_WORK##*.}
 
 git push origin \
-  "training/e29/page-base:refs/heads/main-e29-$suffix"
+  "training-bug69-legacy:refs/heads/main-e29-$suffix"
 ```
 
 `${E29_WORK##*.}` takes the part of the exercise folder path after the last dot and stores it in `suffix`. For a folder named `e29-lesson.BTrc2N`, both practice branches end in `BTrc2N`.
@@ -708,13 +707,11 @@ After reviewing the diff, merge your PR into the base for your run. GitHub advan
 gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge
 ```
 
-Chapter 4 uses the published training ZIPs to deploy the reviewed Home page change.
+Chapter 4 checks out the merge commit from this PR. SQLcl PROJECT turns the reviewed Home page source at that commit into the update ZIP you deploy.
 
 ## 4. Deploy the baseline and Home page update {#deploy-the-reviewed-page-and-verify-its-greeting}
 
-In chapters 2 and 3, you cherry-picked the Home page source change and reviewed it in a PR. Chapter 1 gave you the schema and connection. Here you use SQLcl PROJECT to install and confirm the original app, then deploy the reviewed Home page update.
-
-In a fresh lab, install the [1.1.4 baseline package](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy) to start with the original Home page. Then install the [1.2.1 Home page update](https://github.com/rstyczynski/APEX_CICD_E.29/releases/tag/training-bug69-page). Hello and World both use contract 1.1.0 during this exercise.
+Install the partner’s prebuilt 1.1.4 baseline to see the original Home page. Then use the same schema and SQLcl connection from Chapter 1 to build the 1.2.1 update from your merged PR and deploy it to that app. Hello and World both use contract 1.1.0 during this exercise.
 
 ::: {.cli}
 
@@ -754,7 +751,7 @@ Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
 
 ### Download the baseline ZIP {#download-and-verify-the-baseline-zip}
 
-Download the published 1.1.4 package to the partner checkout’s `artifact` directory.
+The partner already built the 1.1.4 baseline ZIP and attached it to the [`training-bug69-legacy` release on GitHub](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy). Download the ZIP into the partner checkout’s `artifact` directory so SQLcl can install it in the deployment step.
 
 ```bash
 gh release download training-bug69-legacy \
@@ -845,34 +842,48 @@ Confirm that the Home page title is **APEX Delivery Laboratory** and the button 
 ![Baseline APEX Home page with the Create greeting button outlined.](screenshots/original-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
 :::
 
-### Download the Home page update {#download-and-verify-the-home-page-update}
+### Check out your merged PR {#select-the-verified-receiving-release}
 
-Download the published 1.2.1 package to the receiver checkout’s `artifact` directory.
-
-```bash
-gh release download training-bug69-page \
-  --repo rstyczynski/APEX_CICD_E.29 \
-  --pattern e29-page-bug69-1.2.1.zip \
-  --dir "$E29_WORK/APEX_CICD_E.29/artifact"
-```
-
-### Select the receiving release {#select-the-verified-receiving-release}
-
-Fetch the release tag so SQLcl can use the project configuration for this package.
+Return to the receiver checkout. Fetch your practice base branch and start a local build branch at the exact merge commit reported by GitHub.
 
 ```bash
-git -C "$E29_WORK/APEX_CICD_E.29" fetch origin tag training-bug69-page
+cd "$E29_WORK/APEX_CICD_E.29" &&
+  git fetch origin "main-e29-$suffix" &&
+  git switch -c build-page-update "$(gh pr view "$E29_PR_URL" --json mergeCommit --jq '.mergeCommit.oid')"
 ```
 
-Check out the exact update release so SQLcl runs with its project configuration. `--detach` selects the tagged commit and leaves your practice branch at its current commit.
+Give SQLcl a local branch to compare against. It points to the 1.1.4 tag you pushed as the PR base. If your PR used the starting tag from an earlier E.29 edition, use that edition to finish or start a fresh run in Chapter 1.
 
 ```bash
-git -C "$E29_WORK/APEX_CICD_E.29" switch --detach training-bug69-page
+git branch release-baseline training-bug69-legacy
 ```
+
+### Build the 1.2.1 update ZIP {#download-and-verify-the-home-page-update}
+
+Run this in the receiver checkout after confirming the baseline. `project stage` compares the PR merge with `release-baseline` and stages the Home page change. `project release` records it as version 1.2.1. `project gen-artifact` writes the ZIP into the receiver’s `artifact` directory.
+
+```bash
+git merge-base --is-ancestor training-bug69-legacy HEAD &&
+  e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+whenever sqlerror exit failure rollback
+project stage -branch-name release-baseline
+project release -version 1.2.1
+project gen-artifact -name e29-page -version 1.2.1 -format zip
+exit
+SQL
+```
+
+```text
+Stage processing completed, please review and commit your changes to repository
+Your artifact has been generated e29-page-1.2.1.zip
+```
+
+The generated release files and ZIP stay in your local exercise checkout.
 
 ### Deploy the Home page update
 
-Deploy 1.2.1 to the same app. Continue after SQLcl reports `Liquibase: Update has been successful`.
+Deploy the ZIP you just built to app `829003`. Continue after SQLcl reports `Liquibase: Update has been successful`.
 
 ```bash
 (
@@ -883,7 +894,7 @@ whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
 set define on
 define DEFAULTS_FILE = '"$E29_MAPPING"'
-project deploy -file artifact/e29-page-bug69-1.2.1.zip
+project deploy -file artifact/e29-page-1.2.1.zip
 exit
 SQL
 )
@@ -972,6 +983,14 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 3.0.0 · Updated 2026-12-10 10:08 UTC+01:00
+
+1. Both modes now build the 1.2.1 update from the learner’s own merged PR with SQLcl PROJECT and deploy the resulting ZIP to the app installed from the prebuilt 1.1.4 baseline. [BUG-173](../../BUGS.md#bug-173--e29-practice-pr-does-not-produce-the-deployed-update)
+
+### 2.1.3 · Updated 2026-12-10 10:02 UTC+01:00
+
+1. Explained that the partner built and published the baseline ZIP before the exercise. [BUG-172](../../BUGS.md#bug-172--e29-baseline-download-does-not-explain-where-the-zip-came-from)
 
 ### 2.1.2 · Updated 2026-12-10 08:16 UTC+01:00
 
