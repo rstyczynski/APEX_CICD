@@ -8,17 +8,24 @@ if p container exists apex-db; then
   echo 'apex-db already exists. Use podman start for a restart, or the documented full reset.' >&2
   exit 1
 fi
-p network create apex-net
+images_mount=apex-images:/opt/apex-images:z
+if [[ ${APEX_REUSE_SHARED_RESOURCES:-} == 1 ]]; then
+  p network exists apex-net
+  p volume exists apex-images
+  images_mount=apex-images:/opt/apex-images:ro
+else
+  p network create apex-net
+  p volume create apex-images
+fi
 p volume create apex-data
 p volume create apex-ords-config
-p volume create apex-images
 printf '%s' "$ORACLE_PASSWORD" | p secret create apex-db-password -
 p run -d --name apex-db --network apex-net \
   -p 127.0.0.1:1521:1521 \
   --secret apex-db-password \
   -e ORACLE_PASSWORD_FILE=/run/secrets/apex-db-password \
   -v apex-data:/opt/oracle/oradata \
-  -v apex-images:/opt/apex-images:z "$DB_IMAGE"
+  -v "$images_mount" "$DB_IMAGE"
 for ((attempt=0; attempt<180; attempt++)); do
   if p exec apex-db healthcheck.sh >/dev/null 2>&1; then
     echo 'Database ready.'

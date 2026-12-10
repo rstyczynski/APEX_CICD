@@ -5,7 +5,9 @@ source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
 source scripts/apex-images.env
 p() { podman --connection apex-cicd "$@"; }
 # Keep matching static files in a named volume in the same VM.
-p exec --user root apex-db bash -c 'cp -r /tmp/apex/images/. /opt/apex-images/ && chmod -R a+rX /opt/apex-images'
+if [[ ${APEX_REUSE_SHARED_RESOURCES:-} != 1 ]]; then
+  p exec --user root apex-db bash -c 'cp -r /tmp/apex/images/. /opt/apex-images/ && chmod -R a+rX /opt/apex-images'
+fi
 # Install as the normal image user, so wallet/config permissions match serving.
 # Podman populates this new volume with the image directory's oracle ownership.
 printf '%s\n%s\n' "$ORACLE_PASSWORD" "$ORDS_PASSWORD" |

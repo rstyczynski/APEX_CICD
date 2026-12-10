@@ -6,7 +6,11 @@ cd "$ROOT"
 [ "$#" -eq 0 ] || { echo 'Usage: bash scripts/cicd-walkthrough-apex-init.sh' >&2; exit 2; }
 p() { printf 'OPERATION: podman --connection apex-cicd'; printf ' %q' "$@"; printf '\n'; podman --connection apex-cicd "$@"; }
 podman --connection apex-cicd info >/dev/null
-for resource in apex-data apex-ords-config apex-images; do
+volumes=(apex-data apex-ords-config)
+if [[ ${APEX_REUSE_SHARED_RESOURCES:-} != 1 ]]; then
+ volumes+=(apex-images)
+fi
+for resource in "${volumes[@]}"; do
  if podman --connection apex-cicd volume exists "$resource"; then echo "ERROR: $resource exists; complete explicit cleanup first." >&2; exit 1; fi
 done
 for container in apex-db apex-ords; do

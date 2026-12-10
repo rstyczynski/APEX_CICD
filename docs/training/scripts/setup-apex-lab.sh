@@ -7,10 +7,14 @@ umask 077
 p() { podman --connection apex-cicd "$@"; }
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 
-if [[ $# -ne 1 || ( $1 != --install && $1 != --check && $1 != --tools ) ]]; then
-  fail 'Usage: bash docs/training/scripts/setup-apex-lab.sh --install|--check|--tools'
+if [[ $# -ne 1 || ( $1 != --install && $1 != --rebuild && $1 != --check && $1 != --tools ) ]]; then
+  fail 'Usage: bash docs/training/scripts/setup-apex-lab.sh --install|--rebuild|--check|--tools'
 fi
 unset JAVA_TOOL_OPTIONS JDK_JAVA_OPTIONS _JAVA_OPTIONS
+unset APEX_REUSE_SHARED_RESOURCES
+if [[ $1 == --rebuild ]]; then
+  export APEX_REUSE_SHARED_RESOURCES=1
+fi
 
 fetch_checked() {
   local file=$1 url=$2 hash=$3
@@ -124,11 +128,18 @@ p info >/dev/null
 for container in apex-db apex-ords; do
   if p container exists "$container"; then fail "Existing $container. This installer only creates an empty owned lab."; fi
 done
-for volume in apex-data apex-ords-config apex-images; do
+for volume in apex-data apex-ords-config; do
   if p volume exists "$volume"; then fail "Existing $volume. Inspect the partial lab before retrying."; fi
 done
-if p network exists apex-net || p secret inspect apex-db-password >/dev/null 2>&1; then
-  fail 'Existing lab network or database secret. Inspect the partial lab before retrying.'
+if p secret inspect apex-db-password >/dev/null 2>&1; then
+  fail 'Existing database secret. Inspect the partial lab before retrying.'
+fi
+if [[ $1 == --install ]] && { p network exists apex-net || p volume exists apex-images; }; then
+  fail 'Existing lab network or APEX static files. Use --rebuild after the database and ORDS resources have been removed.'
+fi
+if [[ $1 == --rebuild ]]; then
+  p network exists apex-net && p volume exists apex-images ||
+    fail 'Rebuild requires the retained apex-net network and apex-images volume. For a fresh lab use --install.'
 fi
 
 [[ -t 0 ]] || fail 'Run setup from a private interactive terminal for the LAB_USER password prompts.'
@@ -144,6 +155,12 @@ fetch_checked .local-apex/apex_24.2.zip \
 source scripts/apex-images.env
 p pull "$DB_IMAGE"
 p pull "$ORDS_IMAGE"
+if [[ $1 == --rebuild ]]; then
+  p run --rm --pull=never --network none --entrypoint /bin/sh \
+    -v apex-images:/opt/oracle/apex/images:ro "$ORDS_IMAGE" \
+    -c 'grep -Fq 24.2 /opt/oracle/apex/images/apex_version.txt' ||
+    fail 'The retained apex-images volume must contain APEX 24.2 static files.'
+fi
 state_dir=$(dirname "$APEX_CREDENTIALS_FILE")
 mkdir -p "$(dirname "$state_dir")"
 mkdir -m 700 "$state_dir"
