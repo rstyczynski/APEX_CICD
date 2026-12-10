@@ -1,5 +1,9 @@
 # E.29 manual publication and document checks
 
+## 3.2.0 publication — 2026-12-10
+
+Source `0c5cec4a2d5f4003e26a61d46a21aec4984c32f8` is tagged `training/e29/walkthrough-v3.2.0`. A fresh GitHub sparse checkout supplied the initializer, workspace SQL, exercise SQL and cleanup. Pages deployed `681189b214254abc01ab4903a67de084e9516def`. Chrome verified the live CLI and VS Code modes, the two copied endpoint exports, the single copied initialization command, the prerequisites, and the pinned version and changelog. Workspace provisioning and both deployment paths passed local native verification. [FR-23 evidence](sprint_E.29_requirements_evidence.md#fr-23--select-the-oracle-service-for-the-e29-apex-lab) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48596326173)
+
 ## 3.1.1 publication — 2026-12-10
 
 Source `387558996ac67bd19655c9f7f090d9e38117d31e` is tagged `training/e29/walkthrough-v3.1.1`. A fresh GitHub sparse checkout supplied the setup and cleanup helpers. Pages deployed `60dc85d6890e7ba154addfc43b6fcef145edad11`. Chrome verified both modes show and copy the two exports before checkout, the version and changelog, the embedded images, and the prerequisite link with the other labs’ JSON block collapsed. [FR-23 evidence](sprint_E.29_requirements_evidence.md#fr-23--select-the-oracle-service-for-the-e29-apex-lab) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48593253242)
