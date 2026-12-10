@@ -2,7 +2,11 @@
 
 ## Name-limit edition 2.0.0
 
-The [shared 2.0.0 lesson](sprint_E.30_user_manual.html) was checked in CLI and VS Code modes on the staged Pages routes. The protected hosted PR replay, released ZIP, user-selected E.29 PDB route and integrated VS Code replay are documented in the [validation record](tests/name-limit-replay.md). The release uses both existing E.30 Pages addresses. The entries below document earlier deployments.
+Edition **2.0.0** is live in [CLI mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli) and [VS Code mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode). The [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48670224050) published `3c0105f5eb5cd668caeeca366cb185bda7e74728` from source `4c159c1303700a6fa0869198bbc755d8f56880dc`.
+
+The live receipt matches 25 resources to the deployed content. Browser checks passed in both modes on the canonical and compatibility routes. They covered mode switching with the chapter preserved, command and chapter copy confirmations, diagram zoom, visible images without horizontal overflow, the legacy chapter anchor and the two links on the training index. The footer’s GitHub link resolves to the 2.0.0 changelog. [Live verification receipt](tests/name-limit-live.json)
+
+The protected hosted PR replay, released ZIP, user-selected E.29 PDB route and integrated VS Code replay are documented in the [validation record](tests/name-limit-replay.md). The entries below document earlier deployments.
 
 ## Current execution edition
 

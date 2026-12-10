@@ -1,0 +1,153 @@
+{
+  "version": "2.0.0",
+  "source": "4c159c1303700a6fa0869198bbc755d8f56880dc",
+  "pages": "3c0105f5eb5cd668caeeca366cb185bda7e74728",
+  "deployment": "https://github.com/rstyczynski/APEX_CICD/actions/runs/48670224050",
+  "resources": [
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/",
+      "sha256": "d46f13563c9cbd2b7dfc6142186a7ac56206c015623e3daaaedf6878e177fb78",
+      "bytes": 3292
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/sprint_E.30_user_manual.html",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/sprint_E.30_name_limit_setup.md",
+      "sha256": "41ba0b72e65c9c4bb9e4833968d1eb159bee2c9a33b50ebc5425bc7c40d85c54",
+      "bytes": 5790
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-return.png",
+      "sha256": "2d4845097beb3b0a1fd968eef173ee42a707d2e2aac9f29c2a81a9fb82c05f5e",
+      "bytes": 108757
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-delivery.png",
+      "sha256": "8c4b07fe12c0fd8a634d6bd15bbae45ec0b1e8ca2678a9fd6de9ee69fae6d670",
+      "bytes": 191517
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-hosted-prs.png",
+      "sha256": "0c333be2cb8676d7b583bc465aadd2cd688759a02ea6c4bdaf4c35a7c3aa990f",
+      "bytes": 206264
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-stage.png",
+      "sha256": "3a612853af6f276305ddfe06642ce6065391856ae23203b0ab637ba8e9ee7eee",
+      "bytes": 177985
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-receive.png",
+      "sha256": "a38b28a609a3c14ad50c87018fe3d74698e184ecfe9a8450c3cddd9a74105fa1",
+      "bytes": 149138
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-greeting-history.png",
+      "sha256": "cca1c46ffc26abd67efbf2db51627d0bce59a54fdc2b4e6c7e0555464303a48f",
+      "bytes": 13924
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-vscode-source.png",
+      "sha256": "88acd6a5e0719e100c0dd09133c21adad3d15c3087fa8f6bfc44067da0dffe0b",
+      "bytes": 243183
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/name-limit-hosted-pr-review.jpg",
+      "sha256": "9972b13e91eebff6ee5dab4012d9878ecff2e5839ddd1f562a6388ee581ca1f2",
+      "bytes": 147001
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/?mode=cli",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/?mode=vscode",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/sprint_E.30_user_manual.html",
+      "sha256": "aad5aaed4b243092529f40263d2bfd5968bcea64fa3f4518c50a6d8b7fe1fb27",
+      "bytes": 2250116
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/sprint_E.30_name_limit_setup.md",
+      "sha256": "41ba0b72e65c9c4bb9e4833968d1eb159bee2c9a33b50ebc5425bc7c40d85c54",
+      "bytes": 5790
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-return.png",
+      "sha256": "2d4845097beb3b0a1fd968eef173ee42a707d2e2aac9f29c2a81a9fb82c05f5e",
+      "bytes": 108757
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-delivery.png",
+      "sha256": "8c4b07fe12c0fd8a634d6bd15bbae45ec0b1e8ca2678a9fd6de9ee69fae6d670",
+      "bytes": 191517
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-hosted-prs.png",
+      "sha256": "0c333be2cb8676d7b583bc465aadd2cd688759a02ea6c4bdaf4c35a7c3aa990f",
+      "bytes": 206264
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-stage.png",
+      "sha256": "3a612853af6f276305ddfe06642ce6065391856ae23203b0ab637ba8e9ee7eee",
+      "bytes": 177985
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-receive.png",
+      "sha256": "a38b28a609a3c14ad50c87018fe3d74698e184ecfe9a8450c3cddd9a74105fa1",
+      "bytes": 149138
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-greeting-history.png",
+      "sha256": "cca1c46ffc26abd67efbf2db51627d0bce59a54fdc2b4e6c7e0555464303a48f",
+      "bytes": 13924
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-vscode-source.png",
+      "sha256": "88acd6a5e0719e100c0dd09133c21adad3d15c3087fa8f6bfc44067da0dffe0b",
+      "bytes": 243183
+    },
+    {
+      "url": "https://rstyczynski.github.io/APEX_CICD/training/e30/name-limit-hosted-pr-review.jpg",
+      "sha256": "9972b13e91eebff6ee5dab4012d9878ecff2e5839ddd1f562a6388ee581ca1f2",
+      "bytes": 147001
+    }
+  ],
+  "browser": {
+    "client": "ChatGPT in-app browser",
+    "endpoints": [
+      "canonical CLI",
+      "canonical VS Code",
+      "compatibility CLI",
+      "compatibility VS Code"
+    ],
+    "verified": [
+      "Initial CLI and VS Code rendering and visible image loads",
+      "Only version 2.0.0 in the footer and expected GitHub changelog link",
+      "Mode switch retained the promotion chapter",
+      "Command and chapter link controls reported successful copying",
+      "Diagram zoom opens and closes",
+      "Training index links to both canonical modes",
+      "Legacy chapter ID resolves in both modes",
+      "Canonical desktop previews fit at the observed 1180px and 1280px widths"
+    ],
+    "clipboard_readback": "The in-app clipboard bridge did not expose the site\u2019s clipboard payload. Earlier local Chrome checks verified exact copy contents."
+  }
+}
