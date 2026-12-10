@@ -35,11 +35,15 @@ exit success
     else:
         if not sys.stdin.isatty():
             raise SystemExit('Run from a private interactive terminal to enter the browser password.')
-        password = getpass('New LAB_USER password from your password manager: ')
-        if not re.fullmatch(r'[A-Za-z0-9_#!-]{16,64}', password):
-            raise SystemExit('Choose 16–64 characters using letters, digits, or _#!-.')
-        if getpass('Confirm the LAB_USER password: ') != password:
-            raise SystemExit('Passwords differ. No workspace was created.')
+        print('Choose 16–64 characters using letters, digits, or _#!-.')
+        while True:
+            password = getpass('New LAB_USER password from your password manager: ')
+            if not re.fullmatch(r'[A-Za-z0-9_#!-]{16,64}', password):
+                print('Use 16–64 characters from the allowed set. Try again.', file=sys.stderr)
+                continue
+            if getpass('Confirm the LAB_USER password: ') == password:
+                break
+            print('Passwords differ. Try again.', file=sys.stderr)
         sql = Path(__file__).with_suffix('.sql').read_text().replace('__LAB_PASSWORD__', password)
 
     result = subprocess.run(
