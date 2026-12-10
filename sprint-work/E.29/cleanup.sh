@@ -27,12 +27,15 @@ fi
 if [[ -f $marker ]]; then
   (
     umask 077
-    {
-      printf 'set define on verify off\n'
-      printf 'define 1 = E29_QUALIFIED\ndefine 2 = 829003\n'
-      cat "$progress/docs/training/scripts/cleanup_target.sql"
-    } | podman --connection apex-cicd exec -i --user oracle apex-db sqlplus -s / as sysdba > "$log" 2>&1
-  ) && grep -Fx 'TUTORIAL_TARGET_REMOVED E29_QUALIFIED 829003' "$log" || {
+    if [[ -s $marker ]]; then
+      python3 "$progress/sprint-work/E.29/training_target.py" remove "$work"
+    elif [[ ${APEX_TRAINING_TARGET+x} ]]; then
+      printf 'This older exercise has no database binding. Select its original local Podman lab.\n' >&2
+      exit 1
+    else
+      python3 "$progress/docs/training/scripts/cleanup_target.py" e29-migration
+    fi
+  ) > "$log" 2>&1 && grep -Fx 'TUTORIAL_TARGET_REMOVED E29_QUALIFIED 829003' "$log" || {
     printf 'Target cleanup did not complete. See %s\n' "$log" >&2
     exit 1
   }

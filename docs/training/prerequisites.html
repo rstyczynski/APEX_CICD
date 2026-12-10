@@ -176,7 +176,7 @@ JSON</code></pre>
 export E29_PREPARED_TOOLS="$(git rev-parse --show-toplevel)/.local-apex/tools"
 export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
 export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"</code></pre>
-    <p>For E.29 and E.30, run the common readiness check in each lesson terminal. It verifies the SQLcl build, inspects the session identity, checks APEX 24.2 and the ordinary browser account, and checks the loopback ORDS response. The lab operator enters the PDB's SYS password at the hidden prompt. For fixtures alone, the fixture command performs the SQLcl and Oracle identity checks.</p>
+    <p>The E.29 page-transfer setup runs the readiness check before creating its schema. For the other APEX routes, run the common check in the lesson terminal. It verifies the SQLcl build, inspects the session identity, checks APEX 24.2 and the ordinary browser account, and checks the loopback ORDS response. The lab operator enters the PDB's SYS password at the hidden prompt. For fixtures alone, the fixture command performs the SQLcl and Oracle identity checks.</p>
     <details>
       <summary>Read the readiness SQL</summary>
       <pre><code>begin
@@ -238,7 +238,8 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e27</code
 python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code></pre>
 
     <h3 id="existing-oracle-native">Replay E.29 and E.30 native operations</h3>
-    <p>Follow the fresh routes in the manuals. Use the target environment in the Bash terminal with the tools export. Keep the published schemas, app IDs, mappings and verified artifacts. For provisioning, use the matching command below in place of the manual's provisioning command after it sets the private role path. The helper checks the release checkout's SQLcl metadata before accessing the PDB. It then uses the published provisioning SQL in the manual, connected directly to the chosen PDB after the identity checks above. The operator enters the SYS password at the hidden prompt. Deployment and observations use the generated exercise role.</p>
+    <p>For the E.29 page transfer, keep <code>APEX_TRAINING_TARGET</code> set and follow <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/#check-the-local-lab">the walkthrough’s database setup</a>. It connects to the configured PDB, or the default Podman service <code>//127.0.0.1:1521/FREEPDB1</code> when you leave the configuration unset. The same setup prints the app URL and saves the exercise connection for both deployments.</p>
+    <p>For the separate migration, browser replay and E.30 routes below, use the matching provisioning command after the manual sets the private role path. The helper checks the release checkout's SQLcl metadata and the selected PDB before provisioning. The operator enters the SYS password at the hidden prompt. Deployment and observations use the generated exercise role.</p>
     <p>For E.29 migration, use the partner checkout already cloned by the walkthrough.</p>
     <pre><code>python3 sprint-work/E.29/prepare_replay.py e29-migration \
   --project "$E29_WORK/APEX_CICD_E.29_Foundation_2x"</code></pre>
@@ -260,6 +261,10 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
+    <h3>1.2.0 · Updated 2026-12-10 16:43 UTC+01:00</h3>
+    <ol>
+      <li>Linked the E.29 page-transfer walkthrough to the shared Oracle target configuration and documented its default Podman connection string.</li>
+    </ol>
     <h3>1.1.0 · Updated 2026-12-09 12:13 UTC+01:00</h3>
     <ol>
       <li>Added the existing disposable Oracle PDB route for qualification, including SQL fixtures, native operations, browser access and cleanup.</li>

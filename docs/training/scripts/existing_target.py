@@ -5,6 +5,7 @@ from getpass import getpass
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -55,12 +56,15 @@ end;
 """
 
 
-def connection_sql(target, account, sysdba=False):
+def connection_sql(target, account, sysdba=False, *, save_as=None):
     user, password = account['user'], account['password']
     if not re.fullmatch(IDENTIFIER, user) or not re.fullmatch(r'[^"\r\n\x00]+', password):
         raise SystemExit('Invalid SQLcl training account')
     privilege = ' as sysdba' if sysdba else ''
-    return f'connect {user}/"{password}"@{target["service"]}{privilege}\n' + identity_sql(target, user)
+    if save_as is not None and (sysdba or not re.fullmatch(r'[a-z][a-z0-9_]*', save_as)):
+        raise SystemExit('Use a valid saved exercise connection name')
+    save = f'-save {save_as} -savepwd ' if save_as is not None else ''
+    return f'connect {save}{user}/"{password}"@{target["service"]}{privilege}\n' + identity_sql(target, user)
 
 
 def verify_binding(target, private):
@@ -74,7 +78,7 @@ def administrator():
     return {'user': 'SYS', 'password': getpass('Training PDB SYS password: ')}
 
 
-def qualified_sqlcl(project=None):
+def qualified_sqlcl(project=None, *, from_path=False):
     if project is not None:
         try:
             version = json.loads((project / '.dbtools/project.config.json').read_text())['sqlcl']['version']
@@ -83,7 +87,9 @@ def qualified_sqlcl(project=None):
         if version != SQLCL_RELEASE:
             raise SystemExit(f'Selected project must require SQLcl {SQLCL_RELEASE}')
     tools = Path(os.environ.get('E29_PREPARED_TOOLS', ROOT / '.local-apex/tools')).resolve()
-    tool = tools / f'sqlcl-{SQLCL_BUILD}/sqlcl/bin/sql'
+    tool = shutil.which('sql') if from_path else tools / f'sqlcl-{SQLCL_BUILD}/sqlcl/bin/sql'
+    if not tool:
+        raise SystemExit('Put the pinned SQLcl on PATH before selecting a training database')
     env = os.environ.copy()
     env['JAVA_HOME'] = os.environ.get('JAVA_HOME') or str(tools / 'jdk-21.0.12.1+1/Contents/Home')
     for key in ('JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', '_JAVA_OPTIONS', 'SQLPATH'):
@@ -94,7 +100,8 @@ def qualified_sqlcl(project=None):
     return tool, env
 
 
-def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, redact=()):
+def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, redact=(),
+            sqlcl_home=None, save_as=None):
     tool, env = toolchain
     with TemporaryDirectory(prefix='foundation-target-') as home:
         script = Path(home) / 'invoke.sql'
@@ -102,12 +109,13 @@ def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, 
         script.write_text(
             'set echo off verify off define off\n'
             'whenever sqlerror exit failure rollback\nwhenever oserror exit failure rollback\n'
-            + connection_sql(target, account, sysdba) + sql
+            + connection_sql(target, account, sysdba, save_as=save_as) + sql
             + f'\nprompt {marker}\nexit success\n'
         )
         try:
             result = subprocess.run(
-                [str(tool), '-nohistory', '-noupdates', '-home', home, '-S', '-L', '/nolog', '@' + str(script)],
+                [str(tool), '-nohistory', '-noupdates', '-home', str(sqlcl_home or home),
+                 '-S', '-L', '/nolog', '@' + str(script)],
                 env=env, cwd=cwd or home, text=True, capture_output=True, timeout=90,
             )
         except subprocess.TimeoutExpired:

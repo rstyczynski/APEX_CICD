@@ -52,7 +52,9 @@ check 'Git (with git switch)' 'MISSING OR TOO OLD' git_switch
 check 'GitHub CLI' MISSING gh --version
 check 'GitHub sign-in' 'SIGN-IN REQUIRED' gh api --hostname github.com user --jq .login
 check 'Python 3.10 or later' 'MISSING OR TOO OLD' python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'
-check 'Podman' MISSING podman --version
+if [[ ! ${APEX_TRAINING_TARGET+x} ]]; then
+  check 'Podman' MISSING podman --version
+fi
 for tool in curl openssl; do
   check "$tool" MISSING command -v "$tool"
 done
