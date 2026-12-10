@@ -40,13 +40,11 @@ The final deck uses actual application captures, editable text/native bullets an
 
 # Transfer and run the Hello/World partner update
 
-Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver. You deploy twice so you can see the page before and after the change on the same APEX app.
+Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver.
 
-1. **Prepare the lab.** Set up the training target for app `829003`.
-2. **Bring in the partner change.** Fetch the partner commit and cherry-pick the Home page change onto your receiving exercise branch.
-3. **Review the pull request.** Open your own practice PR, review the Home page diff in GitHub, and merge it into your exercise base branch.
-4. **Install the baseline with 1.1.4.** Deploy the original app with SQLcl PROJECT. Sign in as `LAB_USER` and confirm that app `829003` shows **Create greeting**. This is the before state.
-5. **Build and apply the partner update with 1.2.1.** Build a ZIP from your merged PR with SQLcl PROJECT. Deploy that ZIP to the same app `829003`. Reload it and confirm the button now says **Save partner greeting**.
+1. **Install the baseline.** On a fresh target, deploy the prebuilt **1.1.4 ZIP**. Sign in as `LAB_USER` and confirm app `829003` shows **Create greeting**. If the baseline is already installed on your exercise target, go straight to the browser check.
+2. **Receive the change.** Fetch the partner’s commit, cherry-pick it, then open, review, and merge your practice PR.
+3. **Build and deploy the update.** Use SQLcl PROJECT to build **1.2.1** from your exact PR merge commit. Deploy that ZIP to the same app and confirm it now shows **Save partner greeting**.
 
 Choose CLI or VS Code with the mode switch and start at Chapter 1.
 
@@ -58,7 +56,7 @@ A **pull request (PR)** proposes merging changes from a **head branch** into a *
 
 A **Git tag** names a specific commit. The partner’s **GitHub release** provides the prebuilt baseline ZIP. Your practice PR supplies the source for the update ZIP you build in Chapter 4. SQLcl PROJECT deploys both to the same app so you can see exactly what your merge changed.
 
-## 1. Prepare the exact application and toolchain
+## 1. Prepare the lab and install the baseline {#prepare-the-exact-application-and-toolchain}
 
 The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff uses the merged [1.x receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) and [2.x source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
 
@@ -75,7 +73,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.0.2 \
+  --branch training/e29/walkthrough-v3.0.3 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -175,7 +173,7 @@ bash "$E29_PROGRESS/docs/training/scripts/setup-apex-lab.sh" --check
 
 **Run the command below once.** [create-training-target.sh](tests/create-training-target.sh) runs the adjacent [create-training-target.sql](tests/create-training-target.sql) through SQL*Plus in Podman. It checks that the schema and app ID are available, creates `E29_QUALIFIED` for app `829003`, and saves the private `e29_target` connection. Run it with `source` so this Bash session keeps the connection folder and [read-only checks](../../sprint-work/E.29/checks.sh) for deployment.
 
-Each exercise folder has its own saved connection. After a reset, run schema setup for the new exercise. If you already saved `e29_target` for this exercise, continue to the receiver clone below. The SQL reference is optional.
+Each exercise folder has its own saved connection. After a reset, run schema setup for the new exercise. If you already saved `e29_target` for this exercise, continue to the baseline steps below. The SQL reference is optional.
 
 <details>
 <summary>View the schema creation SQL</summary>
@@ -221,6 +219,143 @@ source "$E29_PROGRESS/progress/E.29/tests/create-training-target.sh"
 ```
 
 Continue when you see `Saved SQLcl connection e29_target for E29_QUALIFIED.` If provisioning stops, keep the setup log private and check whether the schema was created before retrying.
+
+### Get the baseline ready
+
+Set the mapping for both deployments. It sends the package to the training workspace and app `829003`.
+
+```bash
+E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"
+```
+
+On an empty target, install the partner’s prebuilt 1.1.4 ZIP. If your exercise target already has the baseline, skip the partner clone, download, and install steps and go to [Confirm the baseline](#confirm-the-baseline). If the app already shows **Save partner greeting**, go to [Confirm the Home page update](#confirm-the-home-page-update).
+
+::: {.cli}
+
+### Acquire the partner checkout for the baseline release
+
+Clone the partner at the baseline tag so SQLcl uses the project configuration that goes with the 1.1.4 release.
+
+```bash
+git clone --branch training-bug69-legacy \
+  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git \
+  "$E29_WORK/APEX_CICD_E.29_Foundation_2x"
+```
+
+:::
+
+::: {.vscode}
+
+### Clone the partner for the baseline
+
+Use **Git: Clone** to get the partner’s project configuration for the 1.1.4 baseline deployment.
+
+![Clone the release repository at its first use.](screenshots/steps/partner-clone-command.png){style="--preview-width: 55.74%"}
+
+Enter `https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git`.
+
+![Partner repository to clone for the baseline release.](screenshots/steps/partner-clone-url.png){style="--preview-width: 55.74%"}
+
+Select the exercise folder as the parent so the partner clone sits beside the progress checkout.
+
+![Destination for the partner release checkout.](screenshots/steps/partner-destination.png){style="--preview-width: 55.74%"}
+
+Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
+
+![Explorer shows the partner release checkout.](screenshots/steps/partner-open.png){style="--preview-width: 27.78%"}
+
+:::
+
+### Download the baseline ZIP {#download-and-verify-the-baseline-zip}
+
+The partner already built the 1.1.4 baseline ZIP and attached it to the [`training-bug69-legacy` release on GitHub](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy). Download the ZIP into the partner checkout’s `artifact` directory so SQLcl can install it in the deployment step.
+
+```bash
+gh release download training-bug69-legacy \
+  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
+  --pattern e29-baseline-bug69-1.1.4.zip \
+  --dir "$E29_WORK/APEX_CICD_E.29_Foundation_2x/artifact"
+```
+
+::: {.vscode}
+
+### Select the partner baseline release {#select-the-verified-partner-baseline}
+
+Check out the partner’s baseline tag so the first installation uses the baseline’s own project configuration and SQLcl version.
+
+```bash
+git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-legacy
+```
+
+:::
+
+### Deploy the baseline only on the prepared replay target
+
+Run this once on the empty training schema. If SQLcl reports `Unknown connection e29_target`, finish [schema and connection setup](#create-the-migration-schema-and-save-its-sqlcl-connection) in this Bash session, then retry the deploy.
+
+```bash
+(
+  cd "$E29_WORK/APEX_CICD_E.29_Foundation_2x" &&
+  e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
+whenever sqlerror exit failure rollback
+set define on
+define DEFAULTS_FILE = '"$E29_MAPPING"'
+project deploy -file artifact/e29-baseline-bug69-1.1.4.zip
+exit
+SQL
+)
+```
+
+**Expected on a fresh install**
+
+```text
+UPDATE SUMMARY
+Run:                         36
+Previously run:               0
+Filtered out:                 0
+Total change sets:           36
+
+Liquibase: Update has been successful. Rows affected: 0
+Operation completed successfully.
+```
+
+**Expected if you run the same baseline ZIP again**
+
+```text
+Database is up to date, no changesets to execute
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:              36
+Filtered out:                 0
+Total change sets:           36
+
+Operation completed successfully.
+```
+
+On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. Continue to the baseline check.
+
+### Confirm the baseline
+
+Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) and sign in as `LAB_USER`. If you are using the already prepared lab with `~/projects/APEX_CICD/.local-apex/e1-secrets.json`, run this in a private terminal to display the saved `LAB_USER` password.
+
+```bash
+cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+```
+
+If you provisioned a new lab, use the password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your lab, use the password they gave you.
+
+Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
+
+::: {.e29-home-checkpoint .e29-home-baseline}
+![Baseline APEX Home page with the Create greeting button outlined.](screenshots/original-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
+:::
+
+Once you see **Create greeting**, continue to Chapter 2 to receive the partner change.
+
+## 2. Select the actual Home-page change
 
 ::: {.cli}
 
@@ -289,8 +424,6 @@ git -C "$E29_WORK/APEX_CICD_E.29" config --local user.email 'foundation-training
 :::
 
 **Checkpoint:** source capture and delivery use the selected state's qualified native client. Fetching a partner history changes no target application.
-
-## 2. Select the actual Home-page change
 
 On the 2.x sender, `training/e29/page` changes the Home title to **Hello/World - partner update** and the submit control from **Create greeting** to **Save partner greeting**. The classic source and readable YAML change together. The underlying Save greeting snapshot PL/SQL process still calls `lab_runtime.record_greeting` and writes the actual immutable Greeting history. Review that process, rather than assuming a button-label change proves persistence.
 
@@ -391,7 +524,7 @@ This shows the newest commit you just fetched from the partner’s `main`.
 
 #### 3. Fetch the 1.1.4 baseline tag
 
-Fetch the partner’s baseline tag into the receiver. It contains the original Home page and the SQLcl installer that reads the lab’s mapping in Chapter 4.
+Fetch the partner’s baseline tag into the receiver. It contains the original Home page and the SQLcl installer that reads the lab’s mapping for both deployments.
 
 ::: {.cli}
 
@@ -710,138 +843,9 @@ gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge
 
 Chapter 4 checks out the merge commit from this PR. SQLcl PROJECT turns the reviewed Home page source at that commit into the update ZIP you deploy.
 
-## 4. Deploy the baseline and Home page update {#deploy-the-reviewed-page-and-verify-its-greeting}
+## 4. Build and deploy the Home page update {#deploy-the-reviewed-page-and-verify-its-greeting}
 
-Install the partner’s prebuilt 1.1.4 baseline to see the original Home page. Then use the same schema and SQLcl connection from Chapter 1 to build the 1.2.1 update from your merged PR and deploy it to that app. Hello and World both use contract 1.1.0 during this exercise.
-
-::: {.cli}
-
-### Acquire the partner checkout for the baseline release
-
-Clone the partner at the baseline tag so SQLcl uses the project configuration that goes with the 1.1.4 release.
-
-```bash
-git clone --branch training-bug69-legacy \
-  https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git \
-  "$E29_WORK/APEX_CICD_E.29_Foundation_2x"
-```
-
-:::
-
-::: {.vscode}
-
-### Clone the partner for the baseline
-
-Use **Git: Clone** to get the partner’s project configuration for the 1.1.4 baseline deployment.
-
-![Clone the release repository at its first use.](screenshots/steps/partner-clone-command.png){style="--preview-width: 55.74%"}
-
-Enter `https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x.git`.
-
-![Partner repository to clone for the baseline release.](screenshots/steps/partner-clone-url.png){style="--preview-width: 55.74%"}
-
-Select the same exercise parent so both release checkouts sit beside progress.
-
-![Destination for the partner release checkout.](screenshots/steps/partner-destination.png){style="--preview-width: 55.74%"}
-
-Open the cloned folder. Confirm **APEX_CICD_E.29_Foundation_2x** in Explorer.
-
-![Explorer shows the partner release checkout.](screenshots/steps/partner-open.png){style="--preview-width: 27.78%"}
-
-:::
-
-### Download the baseline ZIP {#download-and-verify-the-baseline-zip}
-
-The partner already built the 1.1.4 baseline ZIP and attached it to the [`training-bug69-legacy` release on GitHub](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x/releases/tag/training-bug69-legacy). Download the ZIP into the partner checkout’s `artifact` directory so SQLcl can install it in the deployment step.
-
-```bash
-gh release download training-bug69-legacy \
-  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
-  --pattern e29-baseline-bug69-1.1.4.zip \
-  --dir "$E29_WORK/APEX_CICD_E.29_Foundation_2x/artifact"
-```
-
-::: {.vscode}
-
-### Select the partner baseline release {#select-the-verified-partner-baseline}
-
-Check out the partner’s baseline tag so the first installation uses the baseline’s own project configuration and SQLcl version.
-
-```bash
-git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-legacy
-```
-
-:::
-
-### Deploy the baseline only on the prepared replay target
-
-Use the fresh lab and the `e29_target` connection from [Chapter 1 setup](#create-the-migration-schema-and-save-its-sqlcl-connection). The mapping tells the package to install into the training workspace and use app ID `829003`. Keep the absolute path so the installer can find the mapping while it unpacks the ZIP.
-
-```bash
-E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"
-```
-
-Run this once on the empty schema from Chapter 1 to install the 1.1.4 ZIP. If SQLcl reports `Unknown connection e29_target`, finish [schema and connection setup](#create-the-migration-schema-and-save-its-sqlcl-connection) in this Bash session, then retry the deploy. If your app already shows **Create greeting**, go to [Confirm the baseline](#confirm-the-baseline). If it shows **Save partner greeting**, pick up at [Confirm the Home page update](#confirm-the-home-page-update).
-
-```bash
-(
-  cd "$E29_WORK/APEX_CICD_E.29_Foundation_2x" &&
-  e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
-whenever sqlerror exit failure rollback
-set define on
-define DEFAULTS_FILE = '"$E29_MAPPING"'
-project deploy -file artifact/e29-baseline-bug69-1.1.4.zip
-exit
-SQL
-)
-```
-
-**Expected on a fresh install**
-
-```text
-UPDATE SUMMARY
-Run:                         36
-Previously run:               0
-Filtered out:                 0
-Total change sets:           36
-
-Liquibase: Update has been successful. Rows affected: 0
-Operation completed successfully.
-```
-
-**Expected if you run the same baseline ZIP again**
-
-```text
-Database is up to date, no changesets to execute
-
-UPDATE SUMMARY
-Run:                          0
-Previously run:              36
-Filtered out:                 0
-Total change sets:           36
-
-Operation completed successfully.
-```
-
-On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. Continue to the baseline check.
-
-### Confirm the baseline
-
-Open [app 829003](http://127.0.0.1:8080/ords/f?p=829003:1) and sign in as `LAB_USER`. If you are using the already prepared lab with `~/projects/APEX_CICD/.local-apex/e1-secrets.json`, run this in a private terminal to display the saved `LAB_USER` password.
-
-```bash
-cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
-  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
-```
-
-If you provisioned a new lab, use the password you entered during [Foundation lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your lab, use the password they gave you.
-
-Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
-
-::: {.e29-home-checkpoint .e29-home-baseline}
-![Baseline APEX Home page with the Create greeting button outlined.](screenshots/original-home.png)<span class="e29-control-outline" aria-hidden="true"></span>
-:::
+Use the PR merge commit to build the 1.2.1 ZIP. Deploy it to the same app you confirmed in [Chapter 1](#confirm-the-baseline).
 
 ### Check out your merged PR {#select-the-verified-receiving-release}
 
@@ -922,94 +926,11 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run these commands after finishing if you want to remove the lab app and schema created by this exercise. Keep the target if you plan to use it for the advanced exercise. Close the app and save any nonsecret logs first. The SQL below checks app ownership and workspace membership before removing the exercise app and schema. Podman runs that SQL using the local database administrator. The Bash block selects the app and schema by the ownership marker created during this exercise.
-
-```sql
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-set echo off verify off serveroutput on
-alter session set container=FREEPDB1;
-set serveroutput on
-declare
-  target_schema varchar2(30) := '&1';
-  target_app number := &2;
-  n number;
-begin
-  if not ((target_schema='E29_TARGET2' and target_app=829002)
-       or (target_schema='E29_QUALIFIED' and target_app=829003)
-       or (target_schema='E29_VISUAL' and target_app=829004)
-       or (target_schema='E30_AUTHOR_REPLAY' and target_app=830003)
-       or (target_schema='E30_PATCH' and target_app=830001)
-       or (target_schema='E30_MIGRATION' and target_app=830002)) then
-    raise_application_error(-20420,'Target is not an allowed tutorial app/schema pair');
-  end if;
-  select count(*) into n from apex_applications
-   where (application_id=target_app and (owner<>target_schema or workspace<>'E1_DEV_C'))
-      or (owner=target_schema and application_id<>target_app);
-  if n<>0 then raise_application_error(-20421,'Unexpected application ownership; cleanup refused'); end if;
-  select count(*) into n from apex_workspace_schemas
-   where schema=target_schema and workspace_name<>'E1_DEV_C';
-  if n<>0 then raise_application_error(-20422,'Schema belongs to another workspace'); end if;
-  select count(*) into n from apex_applications where application_id=target_app;
-  if n=1 then apex_instance_admin.remove_application(p_application_id=>target_app); end if;
-  select count(*) into n from apex_workspace_schemas
-   where schema=target_schema and workspace_name='E1_DEV_C';
-  if n>0 then apex_instance_admin.remove_schema(p_workspace=>'E1_DEV_C',p_schema=>target_schema); end if;
-  select count(*) into n from dba_users where username=target_schema;
-  if n=1 then execute immediate 'drop user '||dbms_assert.simple_sql_name(target_schema)||' cascade'; end if;
-  select count(*) into n from dba_users where username=target_schema;
-  if n<>0 then raise_application_error(-20423,'Schema remains after cleanup'); end if;
-  select count(*) into n from apex_applications where application_id=target_app;
-  if n<>0 then raise_application_error(-20424,'Application remains after cleanup'); end if;
-  dbms_output.put_line('TUTORIAL_TARGET_REMOVED '||target_schema||' '||target_app);
-end;
-/
-exit success
-```
+Run this if you want to remove the app and schema created by this exercise. Keep the target if you plan to use it for the advanced exercise. The script asks separately whether to remove the two application clones and keeps the progress checkout and logs.
 
 ```bash
-(
-  set -u
-  test "$(git -C "$E29_PROGRESS" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git || exit 1
-  cd "$E29_PROGRESS" || exit 1
-  case "$(basename "$E29_WORK")" in
-    e29-lesson.??????) schema=E29_QUALIFIED; app=829003 ;;
-    *) printf '%s\n' 'Refusing cleanup outside a generated E.29 exercise directory' >&2; exit 1 ;;
-  esac
-  marker="$E29_WORK/private/$schema.owned"
-  if test -f "$marker"; then
-    set -o pipefail
-    {
-      printf 'set define on verify off\n'
-      printf 'define 1 = %s\n' "$schema"
-      printf 'define 2 = %s\n' "$app"
-      cat docs/training/scripts/cleanup_target.sql
-    } | podman --connection apex-cicd exec -i --user oracle apex-db sqlplus -s / as sysdba \
-      > "$E29_WORK/private/cleanup.log" 2>&1 || exit 1
-    grep -Fx "TUTORIAL_TARGET_REMOVED $schema $app" "$E29_WORK/private/cleanup.log" || exit 1
-    rm -f -- "$marker" || exit 1
-  fi
-  if test -d "$E29_WORK/private/sqlcl"; then
-    rm -rf -- "$E29_WORK/private/sqlcl"
-  fi
-)
-```
-
-Cleanup prints **TUTORIAL_TARGET_REMOVED**. Then discard this exercise's application clones, retaining the progress checkout for E.30 and any replay logs. From the same exercise shell, return to the progress checkout before deleting the application clones.
-
-```bash
-cd "$E29_PROGRESS" && (
-  set -u
-  test "$(git -C "$E29_WORK/progress" remote get-url origin)" = https://github.com/rstyczynski/APEX_CICD.git || exit 1
-  case "$(basename "$E29_WORK")" in
-    e29-lesson.??????) set -- "$E29_WORK/APEX_CICD_E.29" "$E29_WORK/APEX_CICD_E.29_Foundation_2x" ;;
-    *) exit 1 ;;
-  esac
-  test ! -f "$E29_WORK/private/E29_QUALIFIED.owned" || exit 1
-  printf 'Remove the two application clones from %s? [y/N] ' "$E29_WORK"
-  read -r answer || exit 1
-  if [ "$answer" = y ]; then rm -rf -- "$@"; fi
-)
+cd "$E29_PROGRESS" &&
+  bash sprint-work/E.29/cleanup.sh "$E29_WORK"
 ```
 
 ::: {.cli}
@@ -1025,6 +946,11 @@ cd "$E29_PROGRESS" && (
 :::
 
 ## Version history
+
+### 3.0.3 · Updated 2026-12-10 14:02 UTC+01:00
+
+1. Reordered both modes to install and confirm 1.1.4 in Chapter 1, receive the change in Chapters 2 and 3, then build and deploy 1.2.1 from the merge in Chapter 4.
+2. Replaced the inline Bash and SQL in optional cleanup with one script invocation.
 
 ### 3.0.2 · Updated 2026-12-10 13:28 UTC+01:00
 

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Remove the resources belonging to one E.29 exercise.
+set -u
+set -o pipefail
+
+if [[ $# != 1 ]]; then
+  printf 'Usage: bash cleanup.sh EXERCISE_DIRECTORY\n' >&2
+  exit 1
+fi
+
+work=$(cd -- "$1" && pwd -P) || exit 1
+progress=$(cd -- "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) || exit 1
+if [[ ${work##*/} != e29-lesson.?????? || $progress != "$work/progress" ]] ||
+   [[ $(git -C "$progress" remote get-url origin) != https://github.com/rstyczynski/APEX_CICD.git ]]; then
+  printf 'Refusing cleanup outside a generated E.29 exercise directory.\n' >&2
+  exit 1
+fi
+
+private="$work/private"
+marker="$private/E29_QUALIFIED.owned"
+log="$private/cleanup.log"
+if [[ -L $private || -L $marker || -L $log ]]; then
+  printf 'Refusing cleanup through a symlink in the private cleanup paths.\n' >&2
+  exit 1
+fi
+
+if [[ -f $marker ]]; then
+  (
+    umask 077
+    {
+      printf 'set define on verify off\n'
+      printf 'define 1 = E29_QUALIFIED\ndefine 2 = 829003\n'
+      cat "$progress/docs/training/scripts/cleanup_target.sql"
+    } | podman --connection apex-cicd exec -i --user oracle apex-db sqlplus -s / as sysdba > "$log" 2>&1
+  ) && grep -Fx 'TUTORIAL_TARGET_REMOVED E29_QUALIFIED 829003' "$log" || {
+    printf 'Target cleanup did not complete. See %s\n' "$log" >&2
+    exit 1
+  }
+  rm -f -- "$marker" || exit 1
+else
+  printf 'This exercise folder has no recorded training target.\n'
+fi
+
+if [[ -d $private/sqlcl ]]; then
+  rm -rf -- "$private/sqlcl" || exit 1
+fi
+
+printf 'Remove the two application clones from %s? [y/N] ' "$work"
+read -r answer || exit 0
+if [[ $answer == y ]]; then
+  rm -rf -- "$work/APEX_CICD_E.29" "$work/APEX_CICD_E.29_Foundation_2x"
+fi

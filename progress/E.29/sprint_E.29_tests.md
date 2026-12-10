@@ -123,3 +123,9 @@ The local CLI and VS Code HTML checks passed for the shared checkout, build and 
 A fresh CLI run created and reviewed [practice PR #9](https://github.com/rstyczynski/APEX_CICD_E.29/pull/9) in GitHub’s web interface. GitHub merged it into `main-e29-8x0jfd`. The tutorial checked out the reported merge commit `bde41113108ba0b5d1442791cabb777f0009f9b3`, passed the 1.1.4 ancestry check, and generated `artifact/e29-page-1.2.1.zip` with SQLcl PROJECT. The ZIP SHA-256 was `91a557b9cc2eb33d485d994379b9372ff7da39e42495aa8f1cafbe4b043af50d`.
 
 The 1.1.4 installation showed **Create greeting**. Deploying the new ZIP applied one changeset. The same mapped app 829004 then showed **Save partner greeting** after a fresh `LAB_USER` sign-in, and Oracle readback confirmed the updated control. The owned schema and app were removed. The receiver’s shared main had the same commit before and after the replay.
+
+## E.29 3.0.3 baseline-first replay
+
+For PBI-129, installed 1.1.4 on a fresh isolated target and confirmed **Create greeting** in Oracle before cloning the receiver. Fetched the partner tags and reproduced the reviewed Home page source locally. Checked out the exact hosted PR #9 merge `bde41113108ba0b5d1442791cabb777f0009f9b3`, built 1.2.1 with SQLcl PROJECT, and applied one APEX changeset. Oracle confirmed **Save partner greeting** on the same disposable app 829004. The shared cleanup SQL removed the isolated target.
+
+Shell checks for the new cleanup invocation used a temporary exercise directory and a Podman test double. They covered database failure and retry, ownership-marker and connection cleanup on success, the clone-removal prompt, and refusal of unrelated or symlinked paths. The shared HTML has the original chapter anchors and shows the baseline before the receive steps. A new hosted PR, full graphical VS Code replay and Pages publication were outside this local verification.
