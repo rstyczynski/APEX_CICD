@@ -1,10 +1,10 @@
 # Partner branches and releases {#partner-branches-receiving-reviews-and-native-releases}
 
-You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and updates the `WORLD_ENTRIES_GUARD` trigger to check a name when it is saved in **World entries**. You will cherry-pick the partner change, adapt its default to five characters for the receiving team, and promote both commits in one feature PR. Then you will confirm the deployed rule in the same app where you installed the baseline.
+You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and updates the `WORLD_ENTRIES_GUARD` trigger to check a name when it is saved in **World entries**. You will cherry-pick the partner change, adapt its default to five characters for the receiving team, and fast-forward both commits into develop. Then you will confirm the deployed rule in the same app where you installed the baseline.
 
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
-3. Merge the checked feature PR into `develop`, then promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
+3. Fast-forward `develop` to your feature branch, then open a PR to promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
 4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default.
 
 ## From partner change to running app {#reviewed-release-path}
@@ -15,17 +15,17 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 
 <ol class="branch-flow" aria-label="Branch promotion">
   <li><strong>Feature</strong><span>Cherry-pick the rule and commit the local fix.</span></li>
-  <li><strong>Develop</strong><span>Merge the checked feature PR.</span></li>
+  <li><strong>Develop</strong><span>Fast-forward to the feature branch.</span></li>
   <li><strong>Release</strong><span>Freeze the files and build the ZIP.</span></li>
   <li><strong>Main</strong><span>Merge the release PR and tag the commit.</span></li>
   <li><strong>APEX</strong><span>Deploy the ZIP and test World entries.</span></li>
 </ol>
 
-![E.30 branching diagram. The partner rule and local fix enter develop through the feature PR. Promote to release and build the ZIP, then merge the PR to main. Deploy the same ZIP and test World entries in APEX.](branching-model.png){style="--preview-width: 100%"}
+![E.30 branching diagram. Fast-forward develop to the feature branch with the partner rule and local fix. Promote to release and build the ZIP, then merge the PR to main. Deploy the same ZIP and test World entries in APEX.](branching-model.png){style="--preview-width: 100%"}
 
 The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/2) contains the policy table and World entries trigger.
 
-As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next PR promotes it to `release`, and the final PR delivers the source and build records to `main`. Deploy the release ZIP and test the app.
+As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Fast-forward `develop` to the feature branch. A PR promotes it to `release`, and the final PR delivers the source and build records to `main`. Deploy the release ZIP and test the app.
 
 Build and freeze the deployable ZIP on your `release` branch. After the branch is created at baseline, GitHub accepts updates to `main` only through a PR. The approved `main` commit records what was delivered.
 
@@ -226,7 +226,7 @@ git --no-pager diff v1.0.0...training/e30/world-entry-limit -- src
 
 ### Create your practice branches {#start-from-the-baseline-on-develop}
 
-The suffix comes from the fresh exercise folder. Each run has its own feature branch and its own three PR bases. The shared `develop`, `release`, and `main` branches remain available as the completed example. This clone uses the GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.
+The suffix comes from the fresh exercise folder. Each run has its own feature, develop, release, and main branches. The shared `develop`, `release`, and `main` branches remain available as the completed example. This clone uses the GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.
 
 ```bash
 E30_SUFFIX=${E29_WORK##*.}
@@ -303,56 +303,24 @@ git add src/database/e29_author/triggers/world_entries_guard.sql &&
 <div id="promote-a-patch-through-release-to-tagged-main" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="native-minor-source-and-boundaries" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-### Push your practice bases
+### Integrate the feature into develop
 
-Publish the three baseline branches before opening the feature PR. This creates your practice main branch. Later updates go through the release-to-main PR.
-
-```bash
-git push --atomic origin "$E30_DEVELOP" "$E30_RELEASE" "$E30_MAIN"
-```
-
-### Push your feature
+Fast-forward your local `develop` branch to the two feature commits. Then publish it with the practice `release` and `main` branches, which still point to the baseline. Later updates to `main` go through the release-to-main PR.
 
 ```bash
-git push -u origin "$E30_FEATURE"
+git switch "$E30_DEVELOP" &&
+  git merge --ff-only "$E30_FEATURE" &&
+  git push --atomic origin "$E30_DEVELOP" "$E30_RELEASE" "$E30_MAIN"
 ```
-
-### Open the receiving PR
-
-Link the original partner PR. In **Commits**, reviewers can inspect the cherry-pick and the separate local rule change.
-
-```bash
-E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base "$E30_DEVELOP" --head "$E30_FEATURE" \
-  --title "Receive the partner World-name limit ($E30_SUFFIX)" \
-  --body "Partner source: $E30_SOURCE_PR. Review the cherry-picked rule and the separate fix to the five-character default.") &&
-  gh pr view "$E30_FEATURE_PR" --web
-```
-
-In **Files changed**, confirm the policy table and the trigger under `src/database/e29_author`. The trigger defaults to five when the policy table is empty. The [earlier receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16/changes) shows the original partner transfer.
-
-Wait for the receiving check on your PR and merge the reviewed candidate with a merge commit. If GitHub is still scheduling the check, refresh the PR and rerun the block when the check appears.
-
-```bash
-gh pr checks "$E30_FEATURE_PR" --watch &&
-  gh pr merge "$E30_FEATURE_PR" --merge \
-    --subject "feat: receive World name validation"
-```
-
-::: {.vscode}
-
-![Completed protected replay showing the feature PR merged to develop and the next promotion PR.](name-limit-vscode-hosted-prs.png){style="--preview-width: 100%"}
-
-:::
 
 ### Promote develop to release
 
-The release PR takes your merged develop tree to your release branch. Open the PR, confirm both suffixes, and wait for its own receiving check.
+Open the PR from develop to release and confirm both branch suffixes. In **Commits**, review the cherry-pick and the local fix. In **Files changed**, check that the trigger uses five when the policy table is empty. Wait for the receiving check.
 
 ```bash
 E30_RELEASE_PR=$(gh pr create --repo "$E30_RECEIVER" \
   --base "$E30_RELEASE" --head "$E30_DEVELOP" --title "Promote the 1.3.1 candidate ($E30_SUFFIX)" \
-  --body "Receiving review: $E30_FEATURE_PR.") &&
+  --body "Partner source: $E30_SOURCE_PR. Review the cherry-picked rule and the separate five-character default.") &&
   gh pr view "$E30_RELEASE_PR" --web
 ```
 

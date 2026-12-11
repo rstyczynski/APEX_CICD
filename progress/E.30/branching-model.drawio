@@ -38,7 +38,7 @@
         <mxCell id="base-develop-to-limit" source="base-develop" target="limit" style="html=1;rounded=0;strokeColor=#7e22ce;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="limit-to-minor-dev" source="limit" target="feature-pr-34" style="html=1;rounded=0;strokeColor=#7e22ce;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1">
+        <mxCell id="limit-to-minor-dev" source="limit" target="minor-dev" style="html=1;rounded=0;strokeColor=#7e22ce;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="minor-dev-to-minor-rel" source="minor-dev" target="release-pr-34" style="html=1;rounded=0;strokeColor=#16803c;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1">
@@ -83,8 +83,8 @@
         <mxCell id="limit-branch" value="&lt;code&gt;feature/name-limit&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="447" y="470" width="300" height="19" />
         </mxCell>
-        <mxCell id="minor-feature-pr" value="Feature PR" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="380" y="388" width="90" height="19" />
+        <mxCell id="minor-feature-pr" value="Fast-forward" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="453" y="391" width="90" height="19" />
         </mxCell>
         <mxCell id="minor-release-pr" value="Release PR" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="559" y="271" width="94" height="19" />
@@ -109,36 +109,6 @@
         </mxCell>
         <mxCell id="partner-branch" value="&lt;code&gt;feature/name-limit&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=14;fontColor=#334155;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="276" y="627" width="240" height="19" />
-        </mxCell>
-        <mxCell id="feature-pr-32" connectable="0" parent="1" style="group;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="40" width="60" x="482" y="405" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-33" connectable="0" parent="feature-pr-32" style="group;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="40" width="60" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-34" parent="feature-pr-33" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="40" width="60" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-35" connectable="0" parent="feature-pr-33" style="group;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="19" width="15" x="22.5" y="6.5" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-36" parent="feature-pr-35" style="ellipse;aspect=fixed;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=2;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="4" width="4" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-37" parent="feature-pr-35" style="ellipse;aspect=fixed;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=2;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="4" width="4" x="11" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-38" parent="feature-pr-35" style="ellipse;aspect=fixed;fillColor=#ffffff;strokeColor=#16a34a;strokeWidth=2;fontSize=13;" value="" vertex="1">
-          <mxGeometry height="4" width="4" x="11" y="15" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-39" edge="1" parent="feature-pr-35" source="feature-pr-37" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;endSize=4;strokeColor=#16a34a;strokeWidth=2;fontSize=13;" target="feature-pr-38">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-40" edge="1" parent="feature-pr-35" source="feature-pr-36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endSize=4;strokeColor=#16a34a;strokeWidth=2;fontSize=13;" target="feature-pr-38">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="feature-pr-merge" source="feature-pr-34" target="minor-dev" style="html=1;rounded=0;strokeColor=#7e22ce;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="release-pr-32" connectable="0" parent="1" style="group;fontSize=13;" value="" vertex="1">
           <mxGeometry height="40" width="60" x="667" y="290" as="geometry" />
