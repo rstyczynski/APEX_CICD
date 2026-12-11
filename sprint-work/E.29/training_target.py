@@ -1,6 +1,7 @@
 """Prepare and clean the E.29 APEX target through its Oracle PDB service."""
 
 import argparse
+from functools import partial
 from getpass import getpass
 import json
 import os
@@ -12,7 +13,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'docs/training/scripts'))
 from existing_target import (
-    IDENTIFIER, administrator, check_apex, check_ords, qualified_sqlcl, run_sql, validate_endpoints,
+    IDENTIFIER, administrator, check_apex_with, check_ords, qualified_sqlcl, run_podman_sql, run_sql, validate_endpoints,
+    identity_sql,
 )
 
 
@@ -20,6 +22,8 @@ SCHEMA = 'E29_QUALIFIED'
 APP = 829003
 READY = 'FRESH_TRAINING_TARGET_PREPARED'
 OWNER_PREFIX = 'E29_OWNER_ID='
+PODMAN_ENDPOINTS = {'service': '//127.0.0.1:1521/FREEPDB1',
+                    'ords': 'http://127.0.0.1:8080/ords/'}
 
 def selected_endpoints():
     endpoints = {'service': os.environ.get('E29_DB_CONNECT'), 'ords': os.environ.get('E29_ORDS_URL')}
@@ -29,13 +33,21 @@ def selected_endpoints():
     return endpoints
 
 
-def identify_pdb(toolchain, endpoints, admin):
+def admin_runner(toolchain, endpoints, get_admin=administrator):
+    route = os.environ.get('E29_DB_ROUTE', '')
+    if route not in ('', 'existing'):
+        raise SystemExit('Set E29_DB_ROUTE=existing for your own PDB, or unset it for local Podman')
+    if get_admin is administrator and not route and endpoints == PODMAN_ENDPOINTS:
+        return run_podman_sql
+    return partial(run_sql, toolchain, endpoints, get_admin(), sysdba=True, verify_identity=False)
+
+
+def identify_pdb(execute, endpoints):
     sql = """select 'E29_PDB=' || upper(sys_context('USERENV','DB_UNIQUE_NAME')) || ':' ||
   upper(sys_context('USERENV','CON_NAME')) from dual
   where to_number(sys_context('USERENV','CON_ID')) > 2
     and sys_context('USERENV','SESSION_USER') = 'SYS';"""
-    output = run_sql(toolchain, endpoints, admin, sql, 'E29_IDENTITY_READ',
-                     sysdba=True, verify_identity=False)
+    output = execute(sql, 'E29_IDENTITY_READ')
     identities = re.findall(rf'^\s*E29_PDB=({IDENTIFIER}):({IDENTIFIER})\s*$', output, re.M)
     if len(identities) != 1:
         raise SystemExit('The Oracle service must connect SYS to a training PDB')
@@ -52,7 +64,14 @@ def pdb_script(path, marker=None):
     return sql
 
 
-def prepare_workspace(toolchain, target, admin, schema=SCHEMA, app=APP):
+def bound_admin(admin, target):
+    def execute(sql, marker, **kwargs):
+        return admin(identity_sql(target, 'SYS') + sql, marker, **kwargs)
+
+    return execute
+
+
+def prepare_workspace(execute, target, local, schema, app):
     check_ords(target)
     sql = f"""set serveroutput on
 declare
@@ -71,8 +90,10 @@ begin
 end;
 /
 """
-    output = run_sql(toolchain, target, admin, sql, 'E29_WORKSPACE_CHECKED', sysdba=True)
+    output = execute(sql, 'E29_WORKSPACE_CHECKED')
     if 'E29_WORKSPACE_MISSING' in output.split():
+        if local:
+            raise SystemExit('Complete the local Podman lab setup to create E1_DEV_C and LAB_USER, then retry.')
         password = getpass('New LAB_USER password from your password manager: ')
         if not re.fullmatch(r'[A-Za-z0-9_#!-]{16,64}', password):
             raise SystemExit('Choose 16–64 characters using letters, digits, or _#!-.')
@@ -80,9 +101,8 @@ end;
             raise SystemExit('Passwords differ. No workspace was created.')
         marker = 'APEX_TRAINING_WORKSPACE_READY'
         sql = pdb_script(ROOT / 'docs/training/scripts/provision-apex-workspace.sql', marker)
-        run_sql(toolchain, target, admin, sql.replace('__LAB_PASSWORD__', password),
-                marker, sysdba=True, redact=(password,))
-    check_apex(toolchain, target, admin)
+        execute(sql.replace('__LAB_PASSWORD__', password), marker, redact=(password,))
+    check_apex_with(execute)
 
 
 def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator):
@@ -95,9 +115,10 @@ def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator)
         raise SystemExit('This exercise already has a target. Use its saved connection or run Cleanup before retrying.')
 
     toolchain = qualified_sqlcl(from_path=True)
-    admin = get_admin()
-    target = identify_pdb(toolchain, endpoints, admin)
-    prepare_workspace(toolchain, target, admin, schema, app)
+    admin = admin_runner(toolchain, endpoints, get_admin)
+    target = identify_pdb(admin, endpoints)
+    execute = bound_admin(admin, target)
+    prepare_workspace(execute, target, admin is run_podman_sql, schema, app)
     print('APEX_TRAINING_LAB_READY')
     account = {'user': schema, 'password': 'Aa1_' + secrets.token_hex(18)}
     sqlcl_home.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -109,14 +130,14 @@ def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator)
     owner_query = (
         f"\nselect '{OWNER_PREFIX}' || user_id from dba_users where username = '{schema}';\n"
     )
-    output = run_sql(toolchain, target, admin, definitions + sql + owner_query, READY,
-                     sysdba=True, redact=(account['password'],))
+    output = execute(definitions + sql + owner_query, READY, redact=(account['password'],))
     ids = [line.strip().removeprefix(OWNER_PREFIX) for line in output.splitlines()
            if line.strip().startswith(OWNER_PREFIX)]
     if len(ids) != 1 or not ids[0].isdigit():
         raise SystemExit('Oracle did not report the exercise schema identity')
     with marker.open('x') as output:
-        json.dump({'target': target, 'owner_id': int(ids[0])}, output)
+        json.dump({'target': target, 'owner_id': int(ids[0]),
+                   'local_podman': admin is run_podman_sql}, output)
         output.write('\n')
     run_sql(toolchain, target, account, '', 'E29_CONNECTION_SAVED',
             sqlcl_home=sqlcl_home, save_as='e29_target')
@@ -149,8 +170,11 @@ begin
 end;
 /
 """
-    output = run_sql(qualified_sqlcl(from_path=True), target, get_admin(), guard + sql,
-                     'E29_CLEANUP_COMPLETE', sysdba=True)
+    local_podman = get_admin is administrator and not os.environ.get('E29_DB_ROUTE') and endpoints == PODMAN_ENDPOINTS
+    if 'local_podman' in binding and binding['local_podman'] is not local_podman:
+        raise SystemExit('Use the same database route that created this exercise before running cleanup.')
+    admin = admin_runner(qualified_sqlcl(from_path=True), endpoints, get_admin)
+    output = bound_admin(admin, target)(guard + sql, 'E29_CLEANUP_COMPLETE')
     removed = f'TUTORIAL_TARGET_REMOVED {schema} {app}'
     if removed not in output.splitlines():
         raise SystemExit('Oracle did not confirm removal of the exercise target')

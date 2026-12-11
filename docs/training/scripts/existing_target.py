@@ -83,6 +83,29 @@ def administrator():
     return {'user': 'SYS', 'password': getpass('Training PDB SYS password: ')}
 
 
+def run_podman_sql(sql, marker, *, connection='apex-cicd', container='apex-db', redact=()):
+    """Run guarded setup SQL in the local lab using Oracle OS authentication."""
+    script = (
+        'set echo off verify off heading off feedback off define off\n'
+        'whenever oserror exit failure rollback\nwhenever sqlerror exit failure rollback\n'
+        'alter session set container=FREEPDB1;\n' + sql + f'\nprompt {marker}\nexit success\n'
+    )
+    try:
+        result = subprocess.run(
+            ['podman', '--connection', connection, 'exec', '-i', '--user', 'oracle',
+             container, 'sqlplus', '-s', '/', 'as', 'sysdba'],
+            input=script, text=True, capture_output=True, timeout=90,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        raise SystemExit('Cannot administer the local Podman lab. Check that apex-db is running on apex-cicd.') from None
+    output = result.stdout + result.stderr
+    for secret in redact:
+        output = output.replace(secret, '[REDACTED]')
+    if result.returncode or marker not in output.split() or re.search(DB_ERRORS, output):
+        raise SystemExit(output.strip() or 'Oracle refused the local training operation')
+    return output
+
+
 def qualified_sqlcl(project=None, *, from_path=False):
     if project is not None:
         try:
@@ -134,6 +157,14 @@ def run_sql(toolchain, target, account, sql, marker, *, sysdba=False, cwd=None, 
 
 
 def check_apex(toolchain, target, admin):
+    def execute(sql, marker):
+        return run_sql(toolchain, target, admin, sql, marker, sysdba=True)
+
+    check_apex_with(execute)
+    check_ords(target)
+
+
+def check_apex_with(execute):
     sql = """declare
   matches number;
 begin
@@ -146,9 +177,7 @@ begin
 end;
 /
 """
-    run_sql(toolchain, target, admin, sql, 'APEX_TRAINING_WORKSPACE_READY', sysdba=True)
-
-    check_ords(target)
+    execute(sql, 'APEX_TRAINING_WORKSPACE_READY')
 
 
 def check_ords(target):

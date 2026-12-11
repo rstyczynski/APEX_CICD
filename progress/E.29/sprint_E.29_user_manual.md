@@ -44,7 +44,7 @@ The progress repository supplies the SQL and validation helpers. The two Foundat
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.2.0 \
+  --branch training/e29/walkthrough-v3.2.1 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -134,9 +134,11 @@ printf '%s\n' "$E29_PROGRESS"
 
 ### Initialize the training database {#create-the-migration-schema-and-save-its-sqlcl-connection}
 
-Run this once in your lab’s Bash terminal. Enter the selected PDB’s **SYS password** at the hidden prompt. For local Podman, use the `ORACLE_PASSWORD` in the [platform credentials file](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup).
+Run this once in your lab’s Bash terminal. With the default local Podman URLs, the script uses Oracle OS authentication inside the running `apex-db` container. It uses the `E1_DEV_C` workspace and `LAB_USER` from local lab setup.
 
-The script checks APEX and ORDS and prepares the `E1_DEV_C` workspace. If the workspace is missing, choose and save the new `LAB_USER` password when prompted. On a prepared workspace, use its existing `LAB_USER` password. Setup creates the `E29_QUALIFIED` schema and saves the SQLcl connection for both deployments.
+For your own Oracle PDB, enter the SYS password from your lab operator at the hidden prompt. If your own PDB uses **both** of the sample loopback URLs, first run `export E29_DB_ROUTE=existing`. If its workspace is missing, choose and save the new `LAB_USER` password when prompted.
+
+Setup creates the `E29_QUALIFIED` schema and saves the SQLcl connection for both deployments.
 
 <details>
 <summary>View the initialization SQL</summary>
@@ -935,7 +937,7 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run this with the same two endpoint values to remove the exercise app and schema. The workspace and `LAB_USER` remain available for your next run. Enter the training database’s SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
+Run this with the same two endpoint values to remove the exercise app and schema. The workspace and `LAB_USER` remain available for your next run. Cleanup uses the database route selected during initialization. For your own PDB, enter its SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
 
 ```bash
 cd "$E29_WORK/.." &&
@@ -955,6 +957,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.2.1 · Local Podman administration
+
+1. Initialization and cleanup use Oracle OS authentication inside the local Podman container. An external training PDB uses the SYS password supplied by its operator. [BUG-182](../../BUGS.md#bug-182--e29-prompts-for-sys-on-the-local-podman-lab)
 
 ### 3.2.0 · Updated 2026-12-10
 

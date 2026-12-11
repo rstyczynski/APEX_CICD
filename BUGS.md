@@ -1163,3 +1163,13 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** A new exercise folder reached baseline installation after ORA-20401 stopped provisioning on the occupied E.30 schema. The folder had no saved connection and SQLcl reported an unknown connection.
 - **Fix.** Explain how to find and reopen the exercise that owns the target. Check for the current exercise’s ownership marker before baseline download.
 - **Verification.** Confirmed the symptom against the learner’s recorded ownership metadata without changing the app or checkout. Exercised the exact displayed baseline block with owned and unowned fixtures and verified download is skipped for an unowned folder.
+
+## BUG-182 — E.29 prompts for SYS on the local Podman lab
+
+- **Item** PBI-129, CLI and VS Code initialization and cleanup
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-11, learner replay of walkthrough 3.2.0
+- **Symptom and cause.** The pinned 3.2.0 helper always selected the external PDB administrator prompt, including for the stock Podman endpoints.
+- **Fix.** Share E.30’s local SQL administration method. For the stock endpoints, initialize and clean up via the Oracle OS account inside the Podman database container. Keep the hidden SYS prompt for an external PDB. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
+- **Verification.** On the running local Podman lab, verified the workspace and ORDS, created a disposable `E29_VISUAL` schema, saved its SQLcl connection, removed it, and confirmed the existing `E29_QUALIFIED` schema remained. The test rejected any attempt to prompt for SYS. Verified external route selection separately with a test double.
