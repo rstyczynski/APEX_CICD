@@ -2,6 +2,8 @@
 
 ## Known repositories edition 2.1.0
 
+Edition **2.1.1** is live. It preserves the original clone, fetch and branch setup bookmarks. [Pages deployment 48754929966](https://github.com/rstyczynski/APEX_CICD/actions/runs/48754929966) published `d73c67aea8a445c17b94698aef6c9d6e3efec231` from source `9d9127ee8ad67a22eb33b8047831b9c0c2222201`. Both modes passed on the canonical and compatibility routes. The browser confirmed the known repositories, the pinned materials, the absence of the input prompts, copy confirmation and preservation of the clone anchor when switching modes. Twenty-seven live resources matched the committed bytes.
+
 The [learner replay](tests/known-repositories-replay.md) identifies the pinned inputs, four checked practice PRs, and native ZIP built and deployed from the learner’s own merge. The standard path uses the documented repositories and isolates each learner’s branches by suffix.
 
 ## Name-limit edition 2.0.0
