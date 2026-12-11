@@ -1,5 +1,9 @@
 # E.29 manual publication and document checks
 
+## 3.2.1 publication — 2026-12-11
+
+Source `94d976205efa8aade0a37c40a37784f94a95b2dd` is tagged `training/e29/walkthrough-v3.2.1`. A fresh sparse checkout supplied the shared initialization and cleanup helpers. Live Podman qualification created and removed the spare E.29 target without a SYS password prompt and confirmed the existing training schema remained. The external route and E.30 credential callback were checked separately with test inputs. Chrome confirmed both modes served the exact Pages artifact, displayed the correct version and setup instructions, and preserved the legacy VS Code redirect. The replay covered the changed database administration steps. [BUG-182](../../BUGS.md#bug-182--e29-prompts-for-sys-on-the-local-podman-lab) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48817205424)
+
 ## 3.2.0 publication — 2026-12-10
 
 Source `0c5cec4a2d5f4003e26a61d46a21aec4984c32f8` is tagged `training/e29/walkthrough-v3.2.0`. A fresh GitHub sparse checkout supplied the initializer, workspace SQL, exercise SQL and cleanup. Pages deployed `681189b214254abc01ab4903a67de084e9516def`. Chrome verified the live CLI and VS Code modes, the two copied endpoint exports, the single copied initialization command, the prerequisites, and the pinned version and changelog. Workspace provisioning and both deployment paths passed local native verification. [FR-23 evidence](sprint_E.29_requirements_evidence.md#fr-23--select-the-oracle-service-for-the-e29-apex-lab) · [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48596326173)
