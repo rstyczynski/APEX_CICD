@@ -37,7 +37,7 @@ E.29 transferred a page in the Hello/World app. Here you’ll receive a World-na
 
 ### Clone the receiver {#clone-your-receiver}
 
-If you already started E.30 on this PDB, [reopen the owning exercise](#reopen-owning-exercise) before creating another folder. A new terminal leaves the earlier app and schema in place.
+Start a fresh exercise even if you have earlier runs on this PDB. To continue a particular run, [reopen its saved connection](#reopen-owning-exercise).
 
 The checkout contains the current exercise’s setup and native project. Its baseline tag identifies the starting tree for your PRs.
 
@@ -46,7 +46,7 @@ Start in a new Bash terminal.
 ```bash
 E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e30-lesson.XXXXXX") &&
-  git clone --branch training/e30/standalone-baseline-v4 \
+  git clone --branch training/e30/standalone-baseline-v5 \
     "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
   cd "$E29_WORK/receiver" &&
   printf 'Exercise folder: %s\n' "$E29_WORK"
@@ -86,16 +86,17 @@ fi
 
 The tool check verifies Java, SQLcl and your GitHub CLI sign-in. On the local Podman lab, setup reads `ORACLE_PASSWORD` from the newest dated `~/.config/apex-cicd-training-*-*/platform.env`. If no dated state file exists, it uses the standard `~/.config/apex-cicd-training/platform.env`. The local route supplies the password directly to provisioning. For a separate training PDB, enter the SYS password from your lab operator at the hidden prompt.
 
-Setup checks APEX and ORDS, creates `E30_LEARNER`, reserves app `830016`, and saves the exercise’s SQLcl connection. It reuses the shared training workspace when it already exists. If setup asks for a new `LAB_USER` password, save it for the browser step.
+Setup checks APEX and ORDS, selects a free app ID and matching schema for this exercise, and saves its own SQLcl connection, mapping and app URL. Existing exercise targets remain available. It uses the shared training workspace and keeps each run’s app and schema separate. If setup asks for a new `LAB_USER` password, save it for the browser step.
 
 <details>
-<summary>Resume a local run paused at the older SYS prompt</summary>
+<summary>Restart a failed setup in the same folder</summary>
 
-Press **Ctrl+C** at the prompt. Use the upgrade below if you are still at the starting checkout and have created no target or practice branches. Select the new starting tag, then repeat **Select the lab and tools** before provisioning.
+If an earlier starting tag stopped at `ORA-20401` or at the older SYS prompt, you can reuse the failed run’s checkout. End any running setup with **Ctrl+C** first. Run this in the failed run’s receiver if it has no ownership record or practice branches. Then repeat **Select the lab and tools** and provision a fresh target.
 
 ```bash
-git fetch origin tag training/e30/standalone-baseline-v4 &&
-  git switch --detach training/e30/standalone-baseline-v4
+git fetch origin tag training/e30/standalone-baseline-v5 &&
+  git switch --detach training/e30/standalone-baseline-v5 &&
+  E29_WORK=$(cd .. && pwd -P)
 ```
 
 </details>
@@ -151,7 +152,8 @@ declare
 begin
   if not (('&e29_schema' = 'E29_QUALIFIED' and &e29_app = 829003)
        or ('&e29_schema' = 'E29_VISUAL' and &e29_app = 829004)
-       or ('&e29_schema' = 'E30_LEARNER' and &e29_app = 830016)) then
+       or ('&e29_schema' = 'E30_LEARNER' and &e29_app = 830016)
+       or ('&e29_schema' = 'E30_RUN_' || to_char(&e29_app) and &e29_app between 830100 and 830199)) then
     raise_application_error(-20404, 'Select a supported training schema and app ID pair');
   end if;
   select count(*) into matches from dba_users where username = '&e29_schema';
@@ -179,16 +181,14 @@ exit success
 
 ```bash
 E29_SQL_HOME="$E29_WORK/private/sqlcl"
-E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+E29_MAPPING="$E29_WORK/private/e30-mapping.properties"
 
 bash sprint-work/E.29/check-tools.sh &&
   source sprint-work/E.29/checks.sh &&
   python3 sprint-work/E.30/training_target.py prepare "$E29_WORK"
 ```
 
-Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
-
-> **If setup reports ORA-20401.** The selected PDB already has an E.30 schema. The folder you just created has no saved connection. Open the earlier exercise that owns the schema and resume there. To start over, run [Cleanup](#cleanup) from the owning exercise first.
+Continue when you see `Saved SQLcl connection e29_target` and the app URL. The URL and mapping are stored in the exercise folder’s `private` directory.
 
 <div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true"></div>
 
@@ -199,7 +199,7 @@ This lists exercise folders with a recorded E.30 target in the default location.
 
 ```bash
 for work in "${TMPDIR:-/tmp}"/e30-lesson.*; do
-  if [[ -s "$work/private/E30_LEARNER.owned" ]]; then
+  if [[ -s "$work/private/e30-mapping.properties" || -s "$work/private/E30_LEARNER.owned" ]]; then
     printf '%s\n' "$work"
   fi
 done
@@ -210,20 +210,23 @@ Open that receiver in Bash and use the same lab settings as the original run. Re
 ```bash
 E29_WORK=$(cd .. && pwd -P)
 E29_SQL_HOME="$E29_WORK/private/sqlcl"
-E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+E29_MAPPING="$E29_WORK/private/e30-mapping.properties"
+if [[ ! -s $E29_MAPPING && -s "$E29_WORK/private/E30_LEARNER.owned" ]]; then
+  E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+fi
 source sprint-work/E.29/checks.sh
 ```
 
-If SQLcl reports **Unknown connection e29_target**, check that `E29_SQL_HOME` points to the original exercise’s `private/sqlcl` directory. If the owning exercise has no usable connection, use its recorded target for [Cleanup](#cleanup) before starting a fresh run.
+If an older run used the fixed app ID, use its original URL printed during setup. If SQLcl reports **Unknown connection e29_target**, check that `E29_SQL_HOME` points to the original exercise’s `private/sqlcl` directory. If the owning exercise has no usable connection, use its recorded target for [Cleanup](#cleanup) before starting a fresh run.
 
 </details>
 
-### Install and confirm the 1.1.4 baseline
+### Install and confirm the 1.1.4 baseline {#install-and-confirm-the-baseline}
 
 Download the original E.29 baseline ZIP. SQLcl installs it in the E.30 app using the local project metadata and the E.30 mapping. A fresh install applies 36 changesets.
 
 ```bash
-{ test -s "$E29_WORK/private/E30_LEARNER.owned" || {
+{ test -s "$E29_MAPPING" && test -d "$E29_SQL_HOME" || {
     printf 'Prepare this E.30 target or reopen the owning exercise before installing the baseline.\n' >&2
     false
   }; } &&
@@ -241,7 +244,13 @@ exit
 SQL
 ```
 
-Open [the local E.30 app](http://127.0.0.1:8080/ords/f?p=830016:1), or use the URL printed by setup for your training PDB. Sign in as `LAB_USER` with the password you set during provisioning or received from your lab operator. Confirm that Home shows **Create greeting** and **Greeting history** contains **Hello World**.
+Open the app URL printed by setup. To show it again, run this in the same Bash session.
+
+```bash
+cat "$E29_WORK/private/e30-app-url"
+```
+
+Sign in as `LAB_USER` with the password you set during provisioning or received from your lab operator. Confirm that Home shows **Create greeting** and **Greeting history** contains **Hello World**.
 
 ## 2. Receive the partner’s name-limit change {#partner}
 
@@ -298,9 +307,9 @@ git config user.name "Foundation Training" &&
 ```
 
 ```bash
-git branch "$E30_DEVELOP" training/e30/standalone-baseline-v4 &&
-  git branch "$E30_RELEASE" training/e30/standalone-baseline-v4 &&
-  git branch "$E30_MAIN" training/e30/standalone-baseline-v4 &&
+git branch "$E30_DEVELOP" training/e30/standalone-baseline-v5 &&
+  git branch "$E30_RELEASE" training/e30/standalone-baseline-v5 &&
+  git branch "$E30_MAIN" training/e30/standalone-baseline-v5 &&
   git switch -c "$E30_FEATURE" "$E30_DEVELOP"
 ```
 
@@ -508,7 +517,7 @@ SQL
 
 ### Confirm the greeting and the new limit
 
-Reload [the same APEX app](http://127.0.0.1:8080/ords/f?p=830016:1). If prompted, sign in as `LAB_USER` with the password you used for the baseline. On the prepared lab Mac, run this in a private Bash terminal to display it.
+Reload [your exercise app](#install-and-confirm-the-baseline). If prompted, sign in as `LAB_USER` with the password you used for the baseline. On the prepared lab Mac, run this in a private Bash terminal to display it.
 
 ```bash
 cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
@@ -710,7 +719,8 @@ begin
        or (target_schema='E30_AUTHOR_REPLAY' and target_app=830003)
        or (target_schema='E30_PATCH' and target_app=830001)
        or (target_schema='E30_MIGRATION' and target_app=830002)
-       or (target_schema='E30_LEARNER' and target_app=830016)) then
+       or (target_schema='E30_LEARNER' and target_app=830016)
+       or (target_schema='E30_RUN_' || to_char(target_app) and target_app between 830100 and 830199)) then
     raise_application_error(-20420,'Target is not an allowed tutorial app/schema pair');
   end if;
   select count(*) into n from apex_applications
@@ -753,4 +763,4 @@ python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">4.0.0</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">4.0.1</a></footer>

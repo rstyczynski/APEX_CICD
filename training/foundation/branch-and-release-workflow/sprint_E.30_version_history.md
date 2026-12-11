@@ -1,5 +1,9 @@
 ## Version history
 
+### 4.0.1 · Updated 2026-12-11 23:32 UTC+01:00
+
+1. Allocate a separate training schema, APEX app, saved connection, and deployment mapping for each fresh run. The new receiver tag keeps the existing native baseline and SQLcl build. [BUG-189](../../BUGS.md#bug-189--e30-fresh-runs-compete-for-one-training-schema)
+
 ### 4.0.0 · Updated 2026-12-11 22:50 UTC+01:00
 
 1. Make E.30 terminal-only. Remove the editor walkthrough, mode selector and E.30 VS Code link from the training index. Keep the existing terminal workflow and pinned SQLcl build.
