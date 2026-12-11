@@ -1,11 +1,11 @@
 # Partner branches and releases {#partner-branches-receiving-reviews-and-native-releases}
 
-You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and makes `LAB_RUNTIME` read it before saving a greeting. You will receive both changes in one feature PR, promote the checked release, and confirm the limit in the same app where you installed the baseline.
+You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and updates the `WORLD_ENTRIES_GUARD` trigger to check a name when it is saved in **World entries**. You will receive both changes in one feature PR, promote the checked release, and confirm the limit in the same app where you installed the baseline.
 
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
 3. Stage and verify the source with SQLcl PROJECT. Review and merge the feature PR, then promote `develop` → `release` → `main`.
-4. Package native version 1.3.0 from the tagged `main` commit, deploy it, and verify that an 80-character name is saved, an 81-character name is refused, and the original greeting is preserved.
+4. Package native version 1.3.1 from the tagged `main` commit, deploy it, then use **World entries** to see `World` save and `World!` be rejected under a five-character demo limit. The verification SQL also checks the default 80-character boundary and preserves the original greeting.
 
 ## From partner change to running app {#reviewed-release-path}
 
@@ -15,11 +15,11 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 
 ![The partner feature enters the receiver through a feature PR, advances through develop, release and main, and returns to develop.](branching-model.png){style="--preview-width: 100%"}
 
-The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/1) contains the table and package change.
+The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/2) contains the policy table and World entries trigger.
 
 As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next two PRs promote that tree to your main branch, and the return PR brings the released history back to your develop branch.
 
-The diagram uses the branch roles. The shared [protected replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pulls?q=is%3Apr+is%3Amerged) and [published 1.3.0 ZIP](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/releases/tag/v1.1.0) use the shared branch names and tag `v1.1.0`. In your practice run, the same native package version is built from your own merged main branch.
+The diagram shows each branch’s role. In your practice run, build the native ZIP from your own merged main branch.
 
 ::: {.cli}
 
@@ -77,7 +77,7 @@ Clone the fixed materials tag into the exercise folder. The sparse checkout brin
 ```bash
 test -d "$E29_WORK" && test -d "$E29_SQL_HOME" && test -r "$E29_MAPPING" &&
   git clone --depth 1 --filter=blob:none --sparse \
-    --branch training/e30/name-limit-materials-v1 \
+    --branch training/e30/name-limit-materials-v2 \
     https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/e30-materials" &&
   git -C "$E29_WORK/e30-materials" sparse-checkout set --no-cone \
     '/sprint-work/E.30/name-limit/check-release.sql'
@@ -90,7 +90,7 @@ This URL is shared by every run. Your branches will start from the training base
 ```bash
 E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
 E30_PARTNER=rstyczynski/APEX_CICD_E.30_Name_Limit_Partner
-E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/1"
+E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/2"
 E30_CHECK="$E29_WORK/e30-materials/sprint-work/E.30/name-limit/check-release.sql"
 
 test -r "$E30_CHECK" &&
@@ -123,16 +123,16 @@ git remote add partner "https://github.com/$E30_PARTNER.git"
 Fetch the fixed tag that selects the commit from the source PR.
 
 ```bash
-git fetch partner tag training/e30/name-limit
+git fetch partner tag training/e30/world-entry-limit
 ```
 
 ### Compare the source before applying it
 
-The list contains one commit. Its diff adds `tables/world_name_policy.sql` and updates `package_bodies/lab_runtime.sql`. The table can hold one override. The package uses 80 when the table is empty and checks the trimmed World entry before inserting history.
+The list contains one commit. Its diff adds `tables/world_name_policy.sql` and updates `triggers/world_entries_guard.sql`. The table can hold one override. The trigger uses 80 when the table is empty and checks a trimmed name when an entry is created or renamed.
 
 ```bash
-git --no-pager log --oneline v1.0.0..training/e30/name-limit
-git --no-pager diff v1.0.0...training/e30/name-limit -- src
+git --no-pager log --oneline v1.0.0..training/e30/world-entry-limit
+git --no-pager diff v1.0.0...training/e30/world-entry-limit -- src
 ```
 
 ### Create your practice branches {#start-from-the-baseline-on-develop}
@@ -145,7 +145,7 @@ E30_DEVELOP="develop-e30-$E30_SUFFIX"
 E30_RELEASE="release-e30-$E30_SUFFIX"
 E30_MAIN="main-e30-$E30_SUFFIX"
 E30_FEATURE="feature-name-limit-e30-$E30_SUFFIX"
-E30_TAG="v1.1.0-e30-$E30_SUFFIX"
+E30_TAG="v1.1.1-e30-$E30_SUFFIX"
 
 git config user.name "Foundation Training" &&
   git config user.email foundation-training@example.invalid &&
@@ -162,16 +162,10 @@ git config user.name "Foundation Training" &&
 `-x` includes the partner commit’s identity in the new commit. Compare the complete result with `develop` before generating any release files.
 
 ```bash
-git cherry-pick -x training/e30/name-limit &&
+git cherry-pick -x training/e30/world-entry-limit &&
   git --no-pager log -1 &&
   git --no-pager diff "$E30_DEVELOP"...HEAD
 ```
-
-::: {.vscode}
-
-![The VS Code Bash terminal shows the partner commit attribution and both received source files.](name-limit-vscode-receive.png){style="--preview-width: 100%"}
-
-:::
 
 ## 3. Review and promote the release {#patch}
 
@@ -193,32 +187,26 @@ exit
 SQL
 ```
 
-Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/<your-feature-branch>/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `package_bodies/lab_runtime.sql`. SQLcl places the table change before the package that reads it.
+Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/<your-feature-branch>/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `triggers/world_entries_guard.sql`. The trigger references the policy table.
 
-::: {.vscode}
+### Freeze the 1.3.1 candidate
 
-![The VS Code Bash terminal shows the 36 baseline changesets, zero verification errors, and the table before the package in the staged changelog.](name-limit-vscode-stage.png){style="--preview-width: 100%"}
-
-:::
-
-### Freeze the 1.3.0 candidate
-
-Record the staged distribution as native release 1.3.0. Commit the generated files on your feature branch so the same distribution travels through all three PRs.
+Record the staged distribution as native release 1.3.1. Commit the generated files on your feature branch so the same distribution travels through all three PRs.
 
 ```bash
 e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
 whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
-project release -version 1.3.0
+project release -version 1.3.1
 exit
 SQL
 ```
 
 ```bash
-test -f dist/releases/1.3.0/release.changelog.xml &&
+test -f dist/releases/1.3.1/release.changelog.xml &&
   git add -- .dbtools/project.config.json dist/releases &&
-  git commit -m "build: freeze World name-limit release 1.3.0"
+  git commit -m "build: freeze World name-limit release 1.3.1"
 ```
 
 ### Push your practice bases
@@ -247,13 +235,7 @@ E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
   gh pr view "$E30_FEATURE_PR" --web
 ```
 
-In **Files changed**, review the two source objects and the generated change order. The [example receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/1/changes) shows both under `src/database/e29_author`. Your PR number and branch suffix will differ.
-
-::: {.vscode}
-
-![The real receiving PR’s file tree shows world_name_policy.sql and lab_runtime.sql under the source tree, with the frozen distribution above them.](name-limit-hosted-pr-review.jpg){style="--preview-width: 100%"}
-
-:::
+In **Files changed**, review the two source objects and the generated change order. The table and trigger are under `src/database/e29_author`. Compare them with the [verified receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/13/changes).
 
 Wait for the receiving check on your PR and merge the reviewed candidate with a merge commit. If GitHub is still scheduling the check, refresh the PR and rerun the block when the check appears.
 
@@ -274,7 +256,7 @@ The release PR takes your merged develop tree to your release branch. Open the P
 
 ```bash
 E30_RELEASE_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base "$E30_RELEASE" --head "$E30_DEVELOP" --title "Promote the 1.3.0 candidate ($E30_SUFFIX)" \
+  --base "$E30_RELEASE" --head "$E30_DEVELOP" --title "Promote the 1.3.1 candidate ($E30_SUFFIX)" \
   --body "Receiving review: $E30_FEATURE_PR.") &&
   gh pr view "$E30_RELEASE_PR" --web
 ```
@@ -315,7 +297,7 @@ The packaging block below finds the release-to-main PR that produced your curren
 
 ### Generate the native ZIP from the tag
 
-Run this in the receiver’s Bash terminal. The block verifies that your practice main on GitHub points to the PR merge commit, creates or verifies your local tag, and packages that revision with SQLcl. Continue when SQLcl reports `Your artifact has been generated e30-name-limit-1.3.0.zip`.
+Run this in the receiver’s Bash terminal. The block verifies that your practice main on GitHub points to the PR merge commit, creates or verifies your local tag, and packages that revision with SQLcl. Continue when SQLcl reports `Your artifact has been generated e30-name-limit-1.3.1.zip`.
 
 ```bash
 git fetch origin "$E30_MAIN" &&
@@ -341,7 +323,7 @@ git fetch origin "$E30_MAIN" &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
 whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
-project gen-artifact -name e30-name-limit -version 1.3.0 -format zip
+project gen-artifact -name e30-name-limit -version 1.3.1 -format zip
 exit
 SQL
 ```
@@ -357,7 +339,7 @@ whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
 set define on
 define DEFAULTS_FILE = '"$E29_MAPPING"'
-project deploy -file artifact/e30-name-limit-1.3.0.zip
+project deploy -file artifact/e30-name-limit-1.3.1.zip
 exit
 SQL
 ```
@@ -375,9 +357,45 @@ If you set the password during E.29 lab initialization or received it from your 
 
 Select **Create greeting** with the default entries, then open **Greeting history** from the navigation menu and check the latest row. If the menu is collapsed, open the navigation menu first. The original row remains below the new one. Greeting IDs vary by run.
 
-![Greeting history after the 1.3.0 deployment. The new Hello World row belongs to the lab user and the original row remains below it.](name-limit-greeting-history.png){style="--preview-width: 100%"}
+![Greeting history after deployment. The new Hello World row belongs to the lab user and the original row remains below it.](name-limit-greeting-history.png){style="--preview-width: 100%"}
 
-The verification SQL exercises the same PL/SQL used to save a greeting. It saves an 80-character World name, checks the exact history row, and requires error `-20305` for an 81-character name. It also checks that a temporary 79-character override rejects the 80-character name. It rolls back the two SQL-only test entries and the inserted test history. Your browser submission and the baseline greeting remain.
+### See the rejection in World entries
+
+Run this in the receiver’s Bash terminal against your exercise app. It inserts and commits a five-character policy override so the browser session can see it. If an override already exists, the insert fails and leaves it in place.
+
+```bash
+e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+insert into world_name_policy (policy_id, name_limit) values (1, 5);
+commit;
+exit
+SQL
+```
+
+1. In APEX, open **World entries** and select **Create**.
+2. Enter `World!` in **Entry Text**, enter `Y` in **Active**, then select **Create** in the form. Look for **World name exceeds the configured character limit**. The form stays open.
+3. Replace the text with `World` and select **Create** again. The form closes and the entry appears in the list. The Home page uses saved entries in its dropdown.
+
+![The World entry form keeps World! open and shows ORA-20305 above the Create button.](world-entry-rejected.png){style="--preview-width: 100%"}
+
+Restore the default before continuing. This deletes the five-character override created by the demo and leaves the saved World entry in place.
+
+```bash
+e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+delete from world_name_policy where policy_id = 1 and name_limit = 5;
+commit;
+exit
+SQL
+```
+
+### Verify the boundary and the configurable limit
+
+The verification SQL checks the same trigger through inserts and an update. With the default limit, an 80-character entry saves and an 81-character entry raises `-20305`. Under a temporary limit of five, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. The script rolls back its entries and override, and checks that greeting history is unchanged.
 
 <details>
 <summary>View the complete verification SQL</summary>
@@ -388,45 +406,36 @@ whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
 
 declare
-    override_count number;
-    original_id greeting_history.greeting_id%type;
-    accepted_id world_entries.entry_id%type;
-    rejected_id world_entries.entry_id%type;
-    saved_id greeting_history.greeting_id%type;
-    saved_text greeting_history.greeting_text%type;
+    baseline_id greeting_history.greeting_id%type;
+    entry_id_to_check world_entries.entry_id%type;
+    saved_name world_entries.entry_text%type;
+    entry_count number;
+    history_count number;
     matches number;
-    before_count number;
 begin
-    select count(*) into override_count from world_name_policy;
-    if override_count <> 0 then
-        raise_application_error(-20430, 'Expected a fresh policy table without an override');
+    select count(*) into matches from world_name_policy;
+    if matches <> 0 then
+        raise_application_error(-20430, 'Restore the default World limit before running this check');
     end if;
 
-    select min(greeting_id) into original_id
-      from greeting_history where greeting_text = 'Hello World';
-    if original_id is null then
-        raise_application_error(-20431, 'The baseline Hello World row is missing');
+    select min(greeting_id), count(*) into baseline_id, history_count
+      from greeting_history;
+    if baseline_id is null then
+        raise_application_error(-20431, 'The baseline greeting is missing');
     end if;
-
-    select count(*) into before_count from greeting_history;
-    savepoint before_boundary;
+    select count(*) into entry_count from world_entries;
+    savepoint before_entry_checks;
 
     insert into world_entries (entry_text) values (rpad('A', 80, 'A'))
-        returning entry_id into accepted_id;
-    insert into world_entries (entry_text) values (rpad('B', 81, 'B'))
-        returning entry_id into rejected_id;
-
-    lab_runtime.record_greeting_with_id(saved_text, saved_id, p_world_id => accepted_id);
-    select count(*) into matches from greeting_history
-     where greeting_id = saved_id and world_entry_id = accepted_id
-       and world_text = rpad('A', 80, 'A');
-    if matches <> 1 then
-        raise_application_error(-20432, 'The 80-character name did not produce its exact history row');
+        returning entry_id into entry_id_to_check;
+    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
+    if saved_name <> rpad('A', 80, 'A') then
+        raise_application_error(-20432, 'The accepted 80-character World name changed');
     end if;
 
     begin
-        lab_runtime.record_greeting_with_id(saved_text, saved_id, p_world_id => rejected_id);
-        raise_application_error(-20433, 'The 81-character name was accepted');
+        insert into world_entries (entry_text) values (rpad('B', 81, 'B'));
+        raise_application_error(-20433, 'The 81-character World name was accepted');
     exception
         when others then
             if sqlcode <> -20305 then
@@ -434,28 +443,42 @@ begin
             end if;
     end;
 
-    select count(*) into matches from greeting_history;
-    if matches <> before_count + 1 then
-        raise_application_error(-20434, 'Rejection wrote unexpected greeting history');
-    end if;
-
-    insert into world_name_policy (policy_id, name_limit) values (1, 79);
+    insert into world_name_policy (policy_id, name_limit) values (1, 5);
+    insert into world_entries (entry_text) values ('World')
+        returning entry_id into entry_id_to_check;
     begin
-        lab_runtime.record_greeting_with_id(saved_text, saved_id, p_world_id => accepted_id);
-        raise_application_error(-20436, 'The package ignored the 79-character override');
+        insert into world_entries (entry_text) values ('World!');
+        raise_application_error(-20436, 'The five-character override accepted World!');
     exception
         when others then
             if sqlcode <> -20305 then
                 raise;
             end if;
     end;
-
-    rollback to before_boundary;
-    select count(*) into matches from greeting_history;
-    if matches <> before_count then
-        raise_application_error(-20435, 'The boundary check left greeting history behind');
+    begin
+        update world_entries set entry_text = 'World!' where entry_id = entry_id_to_check;
+        raise_application_error(-20437, 'The five-character override accepted a rename to World!');
+    exception
+        when others then
+            if sqlcode <> -20305 then
+                raise;
+            end if;
+    end;
+    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
+    if saved_name <> 'World' then
+        raise_application_error(-20438, 'The refused rename changed World');
     end if;
-    dbms_output.put_line('E30_NAME_LIMIT_PASS: 80 saved, 81 refused, boundary rows rolled back');
+
+    rollback to before_entry_checks;
+    select count(*) into matches from world_entries;
+    if matches <> entry_count then
+        raise_application_error(-20435, 'The verification left World entries behind');
+    end if;
+    select count(*) into matches from greeting_history;
+    if matches <> history_count then
+        raise_application_error(-20439, 'The verification changed greeting history');
+    end if;
+    dbms_output.put_line('E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back');
 end;
 /
 exit success
@@ -469,14 +492,8 @@ e29_check_project &&
 ```
 
 ```text
-E30_NAME_LIMIT_PASS: 80 saved, 81 refused, boundary rows rolled back
+E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back
 ```
-
-::: {.vscode}
-
-![Integrated Bash confirms package generation, the two applied changesets and the passing 80/81 check.](name-limit-vscode-delivery.png){style="--preview-width: 100%"}
-
-:::
 
 ## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
 
@@ -484,7 +501,7 @@ Create and review a return PR from your practice main to your practice develop. 
 
 ```bash
 E30_RETURN_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base "$E30_DEVELOP" --head "$E30_MAIN" --title "Return the 1.3.0 release ($E30_SUFFIX)" \
+  --base "$E30_DEVELOP" --head "$E30_MAIN" --title "Return the 1.3.1 release ($E30_SUFFIX)" \
   --body "Delivered through $E30_MAIN_PR with local tag $E30_TAG.") &&
   gh pr view "$E30_RETURN_PR" --web
 ```
@@ -497,7 +514,7 @@ gh pr checks "$E30_RETURN_PR" --watch &&
   printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"
 ```
 
-E.30 is complete when the app can save a normal greeting, SQL confirms both boundary cases, and the released tag is an ancestor of your develop branch.
+E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, the verification SQL passes, and the released tag is an ancestor of your develop branch.
 
 ## Cleanup {#cleanup}
 
@@ -535,4 +552,4 @@ Close the app and use E.29’s cleanup chapter to remove this run’s app and sc
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.1.4</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.2.0</a></footer>

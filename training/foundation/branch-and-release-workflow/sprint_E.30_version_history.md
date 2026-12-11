@@ -1,5 +1,10 @@
 ## Version history
 
+### 2.2.0 · Updated 2026-12-11 11:47 UTC+01:00
+
+1. Moved length validation to **World entries**. Native release 1.3.1 uses the World entries guard when creating or renaming an entry.
+2. Added an APEX demonstration in which a temporary five-character limit accepts `World` and refuses `World!`. The verification SQL also checks the default 80-character boundary and a refused rename. [BUG-178](../../BUGS.md#bug-178--e30-demonstrated-name-validation-after-the-entry-was-saved) · [Verification](tests/world-entry-validation.md)
+
 ### 2.1.4 · Updated 2026-12-11 11:25 UTC+01:00
 
 1. Reused the E.29 Bash block for the prepared Mac’s saved `LAB_USER` password at the post-deployment greeting check. [BUG-177](../../BUGS.md#bug-177--e30-greeting-check-omits-the-prepared-lab-password-command)
