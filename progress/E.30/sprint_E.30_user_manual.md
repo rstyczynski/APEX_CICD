@@ -84,14 +84,47 @@ code --new-window .
 
 ### Prepare the E.30 database target
 
-The tool check verifies the pinned Java and SQLcl builds and your GitHub CLI sign-in. The provisioning command connects to the selected PDB as SYS and checks APEX and ORDS. It creates `E30_LEARNER`, reserves app `830016`, and saves the SQLcl connection in this exercise folder. It uses the shared training workspace when it already exists. At the hidden prompt, enter the SYS password for your lab. If setup asks for a new `LAB_USER` password, save it for the browser step.
+The tool check verifies the pinned Java and SQLcl builds and your GitHub CLI sign-in. The provisioning command connects to the selected PDB as SYS and checks APEX and ORDS. It creates `E30_LEARNER`, reserves app `830016`, and saves the SQLcl connection in this exercise folder. It uses the shared training workspace when it already exists. If setup asks for a new `LAB_USER` password, save it for the browser step.
 
-For a prepared local Podman lab, get the SYS password in a private terminal if you need it.
+#### Get the SYS password for local Podman {#copy-the-local-sys-password}
+
+Use the same `ORACLE_PASSWORD` as in E.29. Run this in a private Bash terminal. If you rebuilt the lab and see several files, choose the one from the successful setup of the running lab. For a separate training PDB, use the SYS password from your lab operator.
 
 ```bash
-sed -n 's/^ORACLE_PASSWORD=//p' \
-  "${APEX_TRAINING_STATE_DIR:-$HOME/.config/apex-cicd-training}/platform.env"
+(
+  file=
+  if [[ -n ${APEX_TRAINING_STATE_DIR:-} ]]; then
+    file="$APEX_TRAINING_STATE_DIR/platform.env"
+  else
+    files=()
+    for candidate in "$HOME"/.config/apex-cicd-training{,-*}/platform.env; do
+      [[ -r $candidate ]] && files+=("$candidate")
+    done
+    case ${#files[@]} in
+      0)
+        printf '%s\n' 'No lab state file found. Set APEX_TRAINING_STATE_DIR to the directory used for your lab setup.' >&2
+        exit 1
+        ;;
+      1) file=${files[0]} ;;
+      *)
+        PS3='Select the state file for the running lab > '
+        select file in "${files[@]}"; do
+          [[ -n $file ]] && break
+        done
+        ;;
+    esac
+  fi
+  if [[ -z ${file:-} || ! -r $file ]] || ! grep -q '^ORACLE_PASSWORD=.' "$file"; then
+    printf '%s\n' 'The selected lab state file has no readable ORACLE_PASSWORD.' >&2
+    exit 1
+  fi
+  sed -n 's/^ORACLE_PASSWORD=//p' "$file"
+)
 ```
+
+#### Run provisioning
+
+At the hidden **Training PDB SYS password** prompt, enter the password from the previous step. If the prompt is already open, enter it there and continue.
 
 <details>
 <summary>View the provisioning SQL</summary>
@@ -617,7 +650,7 @@ E.30 is complete when the app saves a normal greeting, World entries shows the e
 <div id="cleanup-remove-this-tutorials-training-targets" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="run-target-cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Close the app. In the receiver’s Bash terminal, use the Oracle service and ORDS URL from Chapter 1. The cleanup command verifies the recorded PDB and schema ownership, then removes the E.30 app and schema. Enter the lab’s SYS password at the hidden prompt. Keep the exercise folder and PRs if you want to review the run.
+Close the app. In the receiver’s Bash terminal, use the Oracle service and ORDS URL from Chapter 1. The cleanup command verifies the recorded PDB and schema ownership, then removes the E.30 app and schema. Enter the lab’s SYS password at the hidden prompt. For local Podman, use [Get the SYS password](#copy-the-local-sys-password). Keep the exercise folder and PRs if you want to review the run.
 
 <details>
 <summary>View the cleanup SQL</summary>
@@ -688,4 +721,4 @@ python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.3.0</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.3.1</a></footer>

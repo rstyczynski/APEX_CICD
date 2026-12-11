@@ -247,13 +247,49 @@ GitHub CLI sign-in. The provisioning command connects to the selected
 PDB as SYS and checks APEX and ORDS. It creates
 <code>E30_LEARNER</code>, reserves app <code>830016</code>, and saves
 the SQLcl connection in this exercise folder. It uses the shared
-training workspace when it already exists. At the hidden prompt, enter
-the SYS password for your lab. If setup asks for a new
+training workspace when it already exists. If setup asks for a new
 <code>LAB_USER</code> password, save it for the browser step.</p>
-<p>For a prepared local Podman lab, get the SYS password in a private
-terminal if you need it.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sed</span> <span class="at">-n</span> <span class="st">&#39;s/^ORACLE_PASSWORD=//p&#39;</span> <span class="dt">\</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="va">${APEX_TRAINING_STATE_DIR</span><span class="op">:-</span><span class="va">$HOME</span>/.config/apex-cicd-training<span class="va">}</span><span class="st">/platform.env&quot;</span></span></code></pre></div>
+<section id="copy-the-local-sys-password" class="level4">
+<h4>Get the SYS password for local Podman</h4>
+<p>Use the same <code>ORACLE_PASSWORD</code> as in E.29. Run this in a
+private Bash terminal. If you rebuilt the lab and see several files,
+choose the one from the successful setup of the running lab. For a
+separate training PDB, use the SYS password from your lab operator.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">file</span><span class="op">=</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-n</span> <span class="va">${APEX_TRAINING_STATE_DIR</span><span class="op">:-</span><span class="va">}</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">file</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$APEX_TRAINING_STATE_DIR</span><span class="st">/platform.env&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">files</span><span class="op">=</span><span class="va">()</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> candidate <span class="kw">in</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">&quot;</span>/.config/apex-cicd-training<span class="dt">{</span><span class="op">,</span><span class="dt">-</span><span class="pp">*</span><span class="dt">}</span>/platform.env<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="kw">[[</span> <span class="ot">-r</span> <span class="va">$candidate</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="va">files</span><span class="op">+=</span><span class="va">(</span><span class="st">&quot;</span><span class="va">$candidate</span><span class="st">&quot;</span><span class="va">)</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">done</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="va">${</span><span class="op">#</span><span class="va">files</span><span class="op">[@]</span><span class="va">}</span> <span class="kw">in</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      <span class="ss">0</span><span class="kw">)</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&#39;No lab state file found. Set APEX_TRAINING_STATE_DIR to the directory used for your lab setup.&#39;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">exit</span> 1</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">;;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>      <span class="ss">1</span><span class="kw">)</span> <span class="va">file</span><span class="op">=</span><span class="va">${files</span><span class="op">[</span><span class="dv">0</span><span class="op">]</span><span class="va">}</span> <span class="cf">;;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      <span class="pp">*</span><span class="kw">)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="va">PS3</span><span class="op">=</span><span class="st">&#39;Select the state file for the running lab &gt; &#39;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">select</span> file <span class="kw">in</span> <span class="st">&quot;</span><span class="va">${files</span><span class="op">[@]</span><span class="va">}</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>          <span class="kw">[[</span> <span class="ot">-n</span> <span class="va">$file</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="cf">break</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">done</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">;;</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">esac</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-z</span> <span class="va">${file</span><span class="op">:-</span><span class="va">}</span> <span class="kw">||</span> <span class="ot">!</span> <span class="ot">-r</span> <span class="va">$file</span> <span class="kw">]]</span> <span class="kw">||</span> <span class="ot">! </span><span class="fu">grep</span> <span class="at">-q</span> <span class="st">&#39;^ORACLE_PASSWORD=.&#39;</span> <span class="st">&quot;</span><span class="va">$file</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&#39;The selected lab state file has no readable ORACLE_PASSWORD.&#39;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sed</span> <span class="at">-n</span> <span class="st">&#39;s/^ORACLE_PASSWORD=//p&#39;</span> <span class="st">&quot;</span><span class="va">$file</span><span class="st">&quot;</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+</section>
+<section id="run-provisioning" class="level4">
+<h4>Run provisioning</h4>
+<p>At the hidden <strong>Training PDB SYS password</strong> prompt,
+enter the password from the previous step. If the prompt is already
+open, enter it there and continue.</p>
 <details>
 <summary>
 View the provisioning SQL
@@ -334,6 +370,7 @@ View the provisioning SQL
 <p>Continue when you see
 <code>Saved SQLcl connection e29_target for E30_LEARNER.</code> Setup
 prints the browser URL for your lab.</p>
+</section>
 </section>
 <section id="install-and-confirm-the-1.1.4-baseline" class="level3">
 <h3>Install and confirm the 1.1.4 baseline</h3>
@@ -802,8 +839,9 @@ passes, and the released tag is an ancestor of your develop branch.</p>
 <p>Close the app. In the receiver’s Bash terminal, use the Oracle
 service and ORDS URL from Chapter 1. The cleanup command verifies the
 recorded PDB and schema ownership, then removes the E.30 app and schema.
-Enter the lab’s SYS password at the hidden prompt. Keep the exercise
-folder and PRs if you want to review the run.</p>
+Enter the lab’s SYS password at the hidden prompt. For local Podman, use
+<a href="#copy-the-local-sys-password">Get the SYS password</a>. Keep
+the exercise folder and PRs if you want to review the run.</p>
 <details>
 <summary>
 View the cleanup SQL
@@ -882,7 +920,7 @@ four PRs, return ancestry and scoped target cleanup.</figcaption>
 <p><a href="sprint_E.30_increment_demo.md#complete-shared-operating-journey">Historical
 E.30 maintainer replay and evidence</a></p>
 <footer id="version-history">
-<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.3.0</a>
+<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.3.1</a>
 </footer>
 </section>
 </section>

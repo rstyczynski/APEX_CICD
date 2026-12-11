@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.3.1 · Updated 2026-12-11 14:37 UTC+01:00
+
+1. Show how to find the running Podman lab’s SYS password file from a new terminal, including labs rebuilt into timestamped state directories. Use the same hidden provisioning prompt as E.29. [BUG-180](../../BUGS.md#bug-180--e30-sys-password-lookup-misses-rebuilt-labs)
+
 ### 2.3.0 · Updated 2026-12-11 13:15 UTC+01:00
 
 1. Start E.30 in a new Bash terminal. Clone the receiver, create the E.30 app and install the same 1.1.4 baseline used in E.29 without a previous exercise directory or shell session. [FR-25](../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal)
