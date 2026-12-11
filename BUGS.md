@@ -1114,3 +1114,13 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** GitHub retains a merged promotion PR after the target branch is restored. The packaging block rejects the branch pair when a subsequent promotion leaves two merged PR records.
 - **Fix.** Match the fetched main commit to the merge commit of the corresponding release-to-main PR. Direct the learner to finish the promotion when there is no match.
 - **Verification.** Verified the restored baseline against live GitHub and exercised the exact displayed Bash block with controlled PR lists in an isolated clone. [Verification](progress/E.30/tests/packaging-resume.md#matching-the-current-main-commit)
+
+## BUG-177 — E.30 greeting check omits the prepared lab password command
+
+- **Item** PBI-130, CLI and VS Code post-deployment greeting check
+- **Severity** low
+- **Status** fixed
+- **Discovered** 2026-12-11, learner review of the sign-in instructions
+- **Symptom and cause.** The sign-in instructions refer back to the baseline password without showing how to look up the prepared Mac’s saved password.
+- **Fix.** Reuse the E.29 Bash block at the post-deployment sign-in and keep the initialization or lab-operator password instructions.
+- **Verification.** Compared the displayed block byte for byte with E.29 and ran it against a synthetic prepared-lab file. The command returned only the `LAB_USER` entry.

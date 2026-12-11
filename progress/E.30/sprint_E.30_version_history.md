@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.1.4 · Updated 2026-12-11 11:25 UTC+01:00
+
+1. Reused the E.29 Bash block for the prepared Mac’s saved `LAB_USER` password at the post-deployment greeting check. [BUG-177](../../BUGS.md#bug-177--e30-greeting-check-omits-the-prepared-lab-password-command)
+
 ### 2.1.3 · Updated 2026-12-11 11:20 UTC+01:00
 
 1. Match the practice main commit to its merged release-to-main PR so an older PR record cannot block packaging. Point learners to the promotion step when main is still at its baseline. [BUG-176](../../BUGS.md#bug-176--e30-packaging-assumes-one-merged-promotion-pr-per-branch-pair) · [Verification](tests/packaging-resume.md#matching-the-current-main-commit)
