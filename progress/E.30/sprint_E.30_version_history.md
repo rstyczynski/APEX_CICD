@@ -5,6 +5,7 @@
 1. Normal setup from a fresh receiver automatically replaces an occupied E.30 target in the single-user Podman lab and recreates its SQLcl connection.
 2. Keep the partner cherry-pick and the receiving team’s five-character World-name rule as separate semantic commits. Both changes go through the feature PR to develop and ship in the ZIP built on release.
 3. Confirm the released limit in APEX. The boundary SQL remains available for maintainer regression tests.
+4. End the lab after the release PR merges, the ZIP is deployed, and the app passes the World entries test.
 
 ### 2.4.2 · Updated 2026-12-11 15:16 UTC+01:00
 

@@ -14,15 +14,16 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 <div id="recover-from-the-observed-failures" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 <ol class="branch-flow" aria-label="Branch promotion">
-  <li><strong>Feature</strong><span>Cherry-pick the partner change.</span></li>
+  <li><strong>Feature</strong><span>Cherry-pick the rule and commit the local fix.</span></li>
   <li><strong>Develop</strong><span>Merge the checked feature PR.</span></li>
   <li><strong>Release</strong><span>Freeze the files and build the ZIP.</span></li>
-  <li><strong>Main</strong><span>Merge the release PR, then tag the approved revision.</span></li>
+  <li><strong>Main</strong><span>Merge the release PR and tag the commit.</span></li>
+  <li><strong>APEX</strong><span>Deploy the ZIP and test World entries.</span></li>
 </ol>
 
 The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/2) contains the policy table and World entries trigger.
 
-As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next PR promotes it to `release`, and the final PR delivers the source and build records to `main`, and the return PR brings the released history back to your develop branch.
+As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next PR promotes it to `release`, and the final PR delivers the source and build records to `main`. Deploy the release ZIP and test the app.
 
 Build and freeze the deployable ZIP on your `release` branch. After the branch is created at baseline, GitHub accepts updates to `main` only through a PR. The approved `main` commit records what was delivered.
 
@@ -521,29 +522,11 @@ The ZIP includes the local rule change you committed before merging to develop. 
 
 ![The World entry form keeps World! open and shows ORA-20305 above the Create button.](world-entry-rejected.png){style="--preview-width: 100%"}
 
-## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
+<div id="return-the-released-state-before-the-next-native-feature" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Create and review a return PR from your practice main to your practice develop. It brings back the released merge history even if the source tree already matches.
+**Lab complete.** The release PR is merged to main, the ZIP is deployed, and APEX saves `World` and rejects `World!`.
 
-```bash
-E30_RETURN_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base "$E30_DEVELOP" --head "$E30_MAIN" --title "Return the 1.3.1 release ($E30_SUFFIX)" \
-  --body "Delivered through $E30_MAIN_PR with local tag $E30_TAG.") &&
-  gh pr view "$E30_RETURN_PR" --web
-```
-
-```bash
-gh pr checks "$E30_RETURN_PR" --watch &&
-  gh pr merge "$E30_RETURN_PR" --merge \
-    --subject "chore: return the 1.3.1 release to develop" &&
-  git fetch origin &&
-  git merge-base --is-ancestor "$E30_TAG" "origin/$E30_DEVELOP" &&
-  printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"
-```
-
-E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, and the released tag is an ancestor of your develop branch.
-
-## Cleanup {#cleanup}
+## Optional cleanup {#cleanup}
 
 <div id="cleanup-and-the-retained-handover" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="cleanup-remove-this-tutorials-training-targets" class="chapter-anchor-alias" aria-hidden="true"></div>
@@ -569,11 +552,5 @@ python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
 <div id="fresh-migration-regression-sql-in-execution-order" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="regress-the-independent-foundation-and-consumer-migration" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="complete-receiving-fixture-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
-
-::: {.vscode}
-
-![Completed protected replay showing the four PRs, return ancestry and scoped target cleanup.](name-limit-vscode-return.png){style="--preview-width: 100%"}
-
-:::
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
