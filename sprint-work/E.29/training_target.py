@@ -19,7 +19,6 @@ from existing_target import (
 SCHEMA = 'E29_QUALIFIED'
 APP = 829003
 READY = 'FRESH_TRAINING_TARGET_PREPARED'
-REMOVED = f'TUTORIAL_TARGET_REMOVED {SCHEMA} {APP}'
 OWNER_PREFIX = 'E29_OWNER_ID='
 
 def selected_endpoints():
@@ -53,7 +52,7 @@ def pdb_script(path, marker=None):
     return sql
 
 
-def prepare_workspace(toolchain, target, admin):
+def prepare_workspace(toolchain, target, admin, schema=SCHEMA, app=APP):
     check_ords(target)
     sql = f"""set serveroutput on
 declare
@@ -63,9 +62,9 @@ begin
   if matches <> 1 then raise_application_error(-20441, 'Expected APEX 24.2'); end if;
   select count(*) into matches from dba_tablespaces where tablespace_name = 'USERS';
   if matches <> 1 then raise_application_error(-20443, 'Expected the USERS tablespace'); end if;
-  select count(*) into matches from dba_users where username = '{SCHEMA}';
+  select count(*) into matches from dba_users where username = '{schema}';
   if matches <> 0 then raise_application_error(-20401, 'Training schema already exists'); end if;
-  select count(*) into matches from apex_applications where application_id = {APP};
+  select count(*) into matches from apex_applications where application_id = {app};
   if matches <> 0 then raise_application_error(-20402, 'Training application already exists'); end if;
   select count(*) into matches from apex_workspaces where workspace = 'E1_DEV_C';
   if matches = 0 then dbms_output.put_line('E29_WORKSPACE_MISSING'); end if;
@@ -86,9 +85,9 @@ end;
     check_apex(toolchain, target, admin)
 
 
-def prepare(work, endpoints):
+def prepare(work, endpoints, schema=SCHEMA, app=APP):
     private = work / 'private'
-    marker = private / f'{SCHEMA}.owned'
+    marker = private / f'{schema}.owned'
     sqlcl_home = private / 'sqlcl'
     if any(path.is_symlink() for path in (private, marker, sqlcl_home)):
         raise SystemExit('Choose an exercise folder with a private SQLcl directory')
@@ -98,17 +97,17 @@ def prepare(work, endpoints):
     toolchain = qualified_sqlcl(from_path=True)
     admin = administrator()
     target = identify_pdb(toolchain, endpoints, admin)
-    prepare_workspace(toolchain, target, admin)
+    prepare_workspace(toolchain, target, admin, schema, app)
     print('APEX_TRAINING_LAB_READY')
-    account = {'user': SCHEMA, 'password': 'Aa1_' + secrets.token_hex(18)}
+    account = {'user': schema, 'password': 'Aa1_' + secrets.token_hex(18)}
     sqlcl_home.mkdir(parents=True, mode=0o700, exist_ok=True)
     sql = pdb_script(ROOT / 'progress/E.29/tests/create-training-target.sql', READY)
     definitions = (
-        f'set define on\ndefine e29_schema = {SCHEMA}\ndefine e29_app = {APP}\n'
+        f'set define on\ndefine e29_schema = {schema}\ndefine e29_app = {app}\n'
         f'define e29_password = {account["password"]}\n'
     )
     owner_query = (
-        f"\nselect '{OWNER_PREFIX}' || user_id from dba_users where username = '{SCHEMA}';\n"
+        f"\nselect '{OWNER_PREFIX}' || user_id from dba_users where username = '{schema}';\n"
     )
     output = run_sql(toolchain, target, admin, definitions + sql + owner_query, READY,
                      sysdba=True, redact=(account['password'],))
@@ -121,11 +120,11 @@ def prepare(work, endpoints):
         output.write('\n')
     run_sql(toolchain, target, account, '', 'E29_CONNECTION_SAVED',
             sqlcl_home=sqlcl_home, save_as='e29_target')
-    print(f'Saved SQLcl connection e29_target for {SCHEMA}.')
+    print(f'Saved SQLcl connection e29_target for {schema}.')
 
 
-def remove(work, endpoints):
-    marker = work / 'private' / f'{SCHEMA}.owned'
+def remove(work, endpoints, schema=SCHEMA, app=APP):
+    marker = work / 'private' / f'{schema}.owned'
     try:
         binding = json.loads(marker.read_text())
         target, owner_id = binding['target'], binding['owner_id']
@@ -140,24 +139,25 @@ def remove(work, endpoints):
     if endpoints != prepared_endpoints:
         raise SystemExit('Select the same training database used to create this exercise before running cleanup.')
     sql = pdb_script(ROOT / 'docs/training/scripts/cleanup_target.sql')
-    sql = sql.replace("'&1'", f"'{SCHEMA}'").replace('&2', str(APP))
+    sql = sql.replace("'&1'", f"'{schema}'").replace('&2', str(app))
     guard = f"""declare
   matches number;
 begin
   select count(*) into matches from dba_users
-    where username = '{SCHEMA}' and user_id <> {owner_id};
+    where username = '{schema}' and user_id <> {owner_id};
   if matches <> 0 then raise_application_error(-20444, 'The exercise schema has been replaced'); end if;
 end;
 /
 """
     output = run_sql(qualified_sqlcl(from_path=True), target, administrator(), guard + sql,
                      'E29_CLEANUP_COMPLETE', sysdba=True)
-    if REMOVED not in output.splitlines():
+    removed = f'TUTORIAL_TARGET_REMOVED {schema} {app}'
+    if removed not in output.splitlines():
         raise SystemExit('Oracle did not confirm removal of the exercise target')
-    print(REMOVED)
+    print(removed)
 
 
-def main():
+def main(schema=SCHEMA, app=APP):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare', 'remove'))
     parser.add_argument('work', type=Path)
@@ -166,10 +166,10 @@ def main():
     endpoints = selected_endpoints()
     if args.action == 'prepare':
         print(f'Oracle service: {endpoints["service"]}')
-        prepare(args.work, endpoints)
-        print(f'APEX app after deployment: {endpoints["ords"]}f?p={APP}:1')
+        prepare(args.work, endpoints, schema, app)
+        print(f'APEX app after deployment: {endpoints["ords"]}f?p={app}:1')
     else:
-        remove(args.work, endpoints)
+        remove(args.work, endpoints, schema, app)
 
 
 if __name__ == '__main__':

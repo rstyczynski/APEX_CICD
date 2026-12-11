@@ -7,8 +7,9 @@ declare
   matches number;
 begin
   if not (('&e29_schema' = 'E29_QUALIFIED' and &e29_app = 829003)
-       or ('&e29_schema' = 'E29_VISUAL' and &e29_app = 829004)) then
-    raise_application_error(-20404, 'Select an E.29 tutorial schema and app ID pair');
+       or ('&e29_schema' = 'E29_VISUAL' and &e29_app = 829004)
+       or ('&e29_schema' = 'E30_LEARNER' and &e29_app = 830016)) then
+    raise_application_error(-20404, 'Select a supported training schema and app ID pair');
   end if;
   select count(*) into matches from dba_users where username = '&e29_schema';
   if matches <> 0 then raise_application_error(-20401, 'Training schema already exists'); end if;

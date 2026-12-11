@@ -13,7 +13,8 @@ begin
        or (target_schema='E29_VISUAL' and target_app=829004)
        or (target_schema='E30_AUTHOR_REPLAY' and target_app=830003)
        or (target_schema='E30_PATCH' and target_app=830001)
-       or (target_schema='E30_MIGRATION' and target_app=830002)) then
+       or (target_schema='E30_MIGRATION' and target_app=830002)
+       or (target_schema='E30_LEARNER' and target_app=830016)) then
     raise_application_error(-20420,'Target is not an allowed tutorial app/schema pair');
   end if;
   select count(*) into n from apex_applications

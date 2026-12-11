@@ -1,0 +1,7 @@
+# E.30 standalone start
+
+[FR-25](../../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal) governs fresh-shell startup in both modes. E.30 continues the Hello/World learning path from E.29 and installs the same 1.1.4 baseline in its own schema and app. It requires the shared Foundation tools and a running training PDB and ORDS.
+
+In a Bash process started without profiles, an empty temporary exercise directory, no E.29 or E.30 variables, and no inherited Java home, the displayed startup blocks restored the documented pinned tools and cloned the [standalone baseline](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/tree/training/e30/standalone-baseline) at `24ddf83`. The receiver checkout and app were created for this exercise. The hosted 1.1.4 ZIP installed all 36 changesets through SQLcl 25.4.1.022.0618. The saved connection verified the session user `E30_LEARNER` and the baseline history row `Hello World`. Cleanup then removed the E.30 schema and app 830016.
+
+The new starting tag preserves the previous native project and distribution. The pinned partner commit cherry-picked onto it and changed exactly the World policy table and World entries trigger. The CLI and VS Code modes use the same startup commands. This check covers the local Podman route on a prepared Foundation platform. The earlier [World entries replay](world-entry-validation.md) covers the update release and browser behavior.

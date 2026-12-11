@@ -405,6 +405,12 @@ In both E.29 modes, Chapter 1 must show a copyable Bash block setting `E29_DB_CO
 
 For acceptance, provision the training schema and install the baseline and update over the default service, then repeat with a separately configured service and ORDS base. Verify the app page, the saved connection, and cleanup. Prove setup refuses a root or seed container and cleanup refuses changed endpoints or a mismatched recorded database or PDB before writes. [E.29 requirement evidence](../progress/E.29/sprint_E.29_requirements_evidence.md#fr-23--select-the-oracle-service-for-the-e29-apex-lab) · [E.29 lab setup](../progress/E.29/sprint_E.29_user_manual.html#check-the-local-lab)
 
+### FR-25 — Start each Foundation lesson in a new terminal
+
+Each Foundation lesson must start in a new instance of its documented shell, in every supported mode. A lesson that continues an earlier exercise may require its documented files, saved connections and running services. It must show how to open or select that exercise and initialize the current terminal from that saved state. Learners can close the earlier terminal without losing the ability to start the next lesson. When multiple exercises are available, the learner selects the intended one before any writes.
+
+For acceptance, close the previous terminal and start with no exercise variables or shell functions. Follow only the published startup instructions and verify that the first repository or lab operation uses the correct exercise and target. Where a previous exercise is required, check the missing-state and multiple-exercise paths as well. [Tutorial quality guide](tutorial-quality-guide.md#design-the-learners-starting-state) · [E.30 acceptance evidence](../progress/E.30/tests/standalone-start.md)
+
 ## Quality requirements and initial release
 
 **NFR-1 — Safety and access.** Keep services on loopback and secrets outside Git, artifacts and logs. Routine deployment uses dedicated schema credentials; SYSDBA is restricted to explicit platform provisioning/assessment. Use APEX authentication for the shared lab user role, authorization on page processes, server validation and escaped output. Fine-grained administrator/user roles, public registration and production authentication are excluded.

@@ -11,6 +11,13 @@ source = (lesson / 'sprint_E.30_lesson.md').read_text()
 check = (project / 'sprint-work/E.30/name-limit/check-release.sql').read_text().rstrip()
 if source.count('{{CHECK_RELEASE_SQL}}') != 1:
     raise ValueError('Expected exactly one verification SQL placeholder')
+for token, path in {
+    'WORKSPACE_SQL': 'docs/training/scripts/provision-apex-workspace.sql',
+    'CREATE_TARGET_SQL': 'progress/E.29/tests/create-training-target.sql',
+    'CLEANUP_TARGET_SQL': 'docs/training/scripts/cleanup_target.sql',
+}.items():
+    sql = (project / path).read_text().rstrip()
+    source = source.replace('{{' + token + '}}', f'```sql\n{sql}\n```')
 history = (lesson / 'sprint_E.30_version_history.md').read_text()
 version = re.search(r'^### (\d+\.\d+\.\d+) · ', history, re.M)[1]
 history_url = (

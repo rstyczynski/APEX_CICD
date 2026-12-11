@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.3.0 · Updated 2026-12-11 13:15 UTC+01:00
+
+1. Start E.30 in a new Bash terminal. Clone the receiver, create the E.30 app and install the same 1.1.4 baseline used in E.29 without a previous exercise directory or shell session. [FR-25](../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal)
+
 ### 2.2.1 · Updated 2026-12-11 12:37 UTC+01:00
 
 1. Put the complete verification SQL in its Chapter 4 Bash block. Chapter 2 now starts with the receiver clone. [BUG-179](../../BUGS.md#bug-179--e30-requires-a-separate-checkout-for-one-sql-file)
