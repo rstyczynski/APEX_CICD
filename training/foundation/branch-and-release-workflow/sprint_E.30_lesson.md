@@ -364,7 +364,16 @@ SQL
 
 ### Confirm the greeting and the new limit
 
-Reload [the same APEX app](http://127.0.0.1:8080/ords/f?p=829003:1). If prompted, sign in as `LAB_USER` with the password from the baseline step. Select **Create greeting** with the default entries, then open **Greeting history** from the navigation menu and check the latest row. If the menu is collapsed, open the navigation menu first. The original row remains below the new one. Greeting IDs vary by run.
+Reload [the same APEX app](http://127.0.0.1:8080/ords/f?p=829003:1). If prompted, sign in as `LAB_USER` with the password you used for the baseline. On the prepared lab Mac, run this in a private Bash terminal to display it.
+
+```bash
+cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
+  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+```
+
+If you set the password during E.29 lab initialization or received it from your lab operator, use that password.
+
+Select **Create greeting** with the default entries, then open **Greeting history** from the navigation menu and check the latest row. If the menu is collapsed, open the navigation menu first. The original row remains below the new one. Greeting IDs vary by run.
 
 ![Greeting history after the 1.3.0 deployment. The new Hello World row belongs to the lab user and the original row remains below it.](name-limit-greeting-history.png){style="--preview-width: 100%"}
 
