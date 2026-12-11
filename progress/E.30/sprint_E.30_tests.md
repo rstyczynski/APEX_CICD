@@ -85,6 +85,6 @@ Replayed the review and release journey and native authoring and migration in th
 
 ## Local restart without the earlier exercise folder
 
-Simulated the Oracle responses for a fresh local target and an occupied target using a new exercise folder. Both paths reached the creation of a new ownership marker and a save request for `e29_target`. An operator route and a different PDB refused local restart. A cleanup ownership error stopped setup before provisioning. The rendered Bash blocks passed syntax checks, and both tutorial modes share the restart commands and synchronized SQL.
+Simulated the Oracle responses for a fresh local target and an occupied target using a new exercise folder. Both paths reached the creation of a new ownership marker and a save request for `e29_target`. Only the occupied local path called cleanup. The operator route kept its existing collision refusal and a different PDB refused replacement. A cleanup ownership error stopped setup before provisioning. The rendered Bash blocks passed syntax checks, and both tutorial modes share the restart commands and synchronized SQL.
 
 A disposable Oracle and APEX replay is pending. The live edition stays at the previous revision until the new target can be restarted and its baseline verified through SQLcl and the browser.

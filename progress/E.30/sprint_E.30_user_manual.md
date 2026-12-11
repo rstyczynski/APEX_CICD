@@ -67,7 +67,7 @@ done
 
 ### Clone the receiver {#clone-your-receiver}
 
-To continue an exercise in a new terminal, [reopen its receiver](#reopen-owning-exercise). To start again, clone a fresh receiver below. The local lab can [restart from the baseline](#restart-the-local-lab) even if the previous exercise folder is gone.
+To continue an exercise in a new terminal, [reopen its receiver](#reopen-owning-exercise). To start again, clone a fresh receiver below. The normal setup step starts the local exercise from the baseline even if the previous exercise folder is gone.
 
 The checkout contains the current exercise’s setup and native project. Its baseline tag identifies the starting tree for your PRs.
 
@@ -98,6 +98,8 @@ code --new-window .
 The tool check verifies Java, SQLcl and your GitHub CLI sign-in. On the local Podman lab, setup reads `ORACLE_PASSWORD` from the newest dated `~/.config/apex-cicd-training-*-*/platform.env`. If no dated state file exists, it uses the standard `~/.config/apex-cicd-training/platform.env`. The local route supplies the password directly to provisioning. For a separate training PDB, enter the SYS password from your lab operator at the hidden prompt.
 
 Setup checks APEX and ORDS, creates `E30_LEARNER`, reserves app `830016`, and saves the exercise’s SQLcl connection. It reuses the shared training workspace when it already exists. If setup asks for a new `LAB_USER` password, save it for the browser step.
+
+**Starting over on the local Podman lab.** When you run this step from a fresh receiver and the reserved E.30 target already exists, setup automatically replaces its app and schema, including the previous greeting data. The shared workspace and `LAB_USER` remain available. On a separately managed training PDB, resume from the original receiver or ask the operator for an available target.
 
 <details>
 <summary>Resume a local run paused at the older SYS prompt</summary>
@@ -188,25 +190,10 @@ exit success
 
 </details>
 
-```bash
-E29_SQL_HOME="$E29_WORK/private/sqlcl"
-E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
-
-bash sprint-work/E.29/check-tools.sh &&
-  source sprint-work/E.29/checks.sh &&
-  python3 sprint-work/E.30/training_target.py prepare "$E29_WORK"
-```
-
-Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
-
-### Restart the local lab {#restart-the-local-lab}
-
-If the local setup reports that the E.30 target already exists and you want to restart from Chapter 1, use the fresh receiver you just cloned. Each local Podman database has one E.30 target. This action removes the old E.30 app and schema, including its greeting data, and creates a fresh target and SQLcl connection. The shared workspace and `LAB_USER` remain available. On a separately managed training PDB, use the original receiver to resume or ask the operator for an available target.
-
 <details>
-<summary>View the restart SQL</summary>
+<summary>View the local replacement SQL</summary>
 
-The restart preflight checks APEX and the tablespace. The [cleanup SQL](#cleanup) verifies the app and schema association before removing the target. The provisioning SQL above then creates the replacement.
+When setup finds an existing local target, the preflight checks APEX and the tablespace. The [cleanup SQL](#cleanup) verifies the app and schema association before removing the target. The provisioning SQL above then creates the replacement.
 
 ```sql
 declare
@@ -223,16 +210,17 @@ end;
 </details>
 
 ```bash
-E29_WORK=$(cd .. && pwd -P)
 E29_SQL_HOME="$E29_WORK/private/sqlcl"
 E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
 
 bash sprint-work/E.29/check-tools.sh &&
   source sprint-work/E.29/checks.sh &&
-  python3 sprint-work/E.30/training_target.py restart-local "$E29_WORK"
+  python3 sprint-work/E.30/training_target.py prepare "$E29_WORK"
 ```
 
-When the connection is saved, continue with **Install and confirm the 1.1.4 baseline**.
+Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
+
+<div id="restart-the-local-lab" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 <div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true"></div>
 
@@ -249,7 +237,7 @@ bash sprint-work/E.29/check-tools.sh &&
   source sprint-work/E.29/checks.sh
 ```
 
-If SQLcl reports **Unknown connection e29_target**, check the receiver and its SQLcl profile path. If the receiver or saved connection is gone, use the local restart step above to start again from the baseline.
+If SQLcl reports **Unknown connection e29_target**, check the receiver and its SQLcl profile path. If the receiver or saved connection is gone, clone a fresh receiver and run the normal setup step to start again from the baseline.
 
 </details>
 

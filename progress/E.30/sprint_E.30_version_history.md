@@ -2,7 +2,7 @@
 
 ### 2.4.3 · Updated 2026-12-11 15:26 UTC+01:00
 
-1. Restart the single-user Podman lab from a new receiver after losing the previous exercise folder. Setup removes only the reserved E.30 target and recreates its SQLcl connection.
+1. Normal setup from a fresh receiver automatically replaces an occupied E.30 target in the single-user Podman lab and recreates its SQLcl connection.
 
 ### 2.4.2 · Updated 2026-12-11 15:16 UTC+01:00
 
