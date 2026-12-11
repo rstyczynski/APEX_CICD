@@ -33,6 +33,7 @@ for relative in ['training/e30','training/foundation/branch-and-release-workflow
   if p.is_file() and not p.name.startswith('~$') and p.suffix in ['.md','.html','.css','.png','.jpg','.jpeg','.pptx']:
    (dest/p.name).write_text(rewrite(p.read_text(),p)) if p.suffix=='.html' else shutil.copy2(p,dest/p.name)
  shutil.copytree(r/'tests',dest/'tests',dirs_exist_ok=True)
+ shutil.copytree(r/'vscode-steps',dest/'vscode-steps',dirs_exist_ok=True)
  (dest/'screenshots').mkdir(exist_ok=True)
  for item in json.loads((r/'screenshots/captures.json').read_text()):shutil.copy2(r/'screenshots'/item['file'],dest/'screenshots'/item['file'])
  for item in json.loads((r/'screenshots/captures.json').read_text()):

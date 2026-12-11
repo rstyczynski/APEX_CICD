@@ -9,8 +9,17 @@ lesson = Path(__file__).resolve().parent
 project = lesson.parents[1]
 source = (lesson / 'sprint_E.30_lesson.md').read_text()
 check = (project / 'sprint-work/E.30/name-limit/check-release.sql').read_text().rstrip()
-if source.count('{{CHECK_RELEASE_SQL}}') != 1:
-    raise ValueError('Expected exactly one verification SQL placeholder')
+worksheet_check = '\n'.join(
+    line for line in check.splitlines()
+    if not line.startswith('whenever ') and line != 'exit success'
+)
+for placeholder, sql in {
+    '{{CHECK_RELEASE_SQL}}': check,
+    '{{CHECK_RELEASE_WORKSHEET_SQL}}': worksheet_check,
+}.items():
+    if source.count(placeholder) != 1:
+        raise ValueError(f'Expected exactly one {placeholder} placeholder')
+    source = source.replace(placeholder, sql)
 for token, path in {
     'WORKSPACE_SQL': 'docs/training/scripts/provision-apex-workspace.sql',
     'CREATE_TARGET_SQL': 'progress/E.29/tests/create-training-target.sql',
@@ -26,7 +35,7 @@ history_url = (
 )
 markdown = lesson / 'sprint_E.30_user_manual.md'
 markdown.write_text(
-    source.replace('{{CHECK_RELEASE_SQL}}', check).rstrip()
+    source.rstrip()
     + f'\n\n<footer id="version-history"><a href="{history_url}">{version}</a></footer>\n'
 )
 

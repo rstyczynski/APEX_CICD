@@ -1173,3 +1173,27 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The pinned 3.2.0 helper always selected the external PDB administrator prompt, including for the stock Podman endpoints.
 - **Fix.** Share E.30’s local SQL administration method. For the stock endpoints, initialize and clean up via the Oracle OS account inside the Podman database container. Keep the hidden SYS prompt for an external PDB. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** On the running local Podman lab, verified the workspace and ORDS, created a disposable `E29_VISUAL` schema, saved its SQLcl connection, removed it, and confirmed the existing `E29_QUALIFIED` schema remained. The test rejected any attempt to prompt for SYS. Verified external route selection separately with a test double.
+
+## BUG-185 — E.30 tagging repeats the release-to-main review
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, E.30 tagging and deployment in CLI and VS Code modes
+- **Severity** medium
+- **Status** locally corrected
+- **Discovered** 2026-12-11, Product Owner review
+
+- **Symptom and cause.** The tag step repeats the preceding PR review with shell queries, commit comparisons and tag recovery logic.
+- **Fix.** Tag practice main after the merge using Git directly. Use a single checksum comparison before deploying the ZIP from release. [E.30 changelog](progress/E.30/sprint_E.30_version_history.md#version-history)
+
+- **Verification, 2026-12-11.** In disposable Git repositories, the displayed commands tagged and checked out the release-to-main merge. Git refused duplicate tag creation, and the checkout command resumed successfully. The deployment block reached the SQLcl invocation with matching fixture bytes and stopped with changed bytes. The local browser showed and copied all three changed Bash blocks in both modes and displayed version 2.4.3. This replay covered PBI-130 and the Git and document parts of FR-5, FR-8, FR-14, and FR-15. Hosted promotion, Oracle deployment, and live publication were outside this replay.
+
+## BUG-186 — E.30 VS Code mode lacks adjacent editor walkthrough captures
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, VS Code mode under FR-14
+- **Severity** high
+- **Status** corrected in edition 3.1.0.
+- **Discovered** 2026-12-11, Product Owner review
+
+- **Symptom.** The VS Code mode relies on shared command blocks and a few overview captures. Learners lack adjacent editor views for cloning, review, branch creation, cherry-pick, release, and cleanup.
+- **Fix and replay.** Rebuilt the editor route with the built-in Git and Source Control Graph, GitHub inside the integrated browser, and Oracle SQL Developer for VS Code. Captured the connected SQLcl panel for native PROJECT operations and SQL Worksheet for query and script results. [Git and PR rehearsal](progress/E.30/tests/vscode-release-rehearsal.md), [hosted CI and extension replay](progress/E.30/tests/sqlcl-25.4.2-qualification.md#hosted-ci-and-oracle-sql-developer-replay)

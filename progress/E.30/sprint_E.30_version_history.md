@@ -1,5 +1,26 @@
 ## Version history
 
+### 3.1.0 · Updated 2026-12-11 21:04 UTC+01:00
+
+1. Replayed E.30 in Oracle SQL Developer for VS Code 25.4.1 and added the actual extension, connection, PROJECT and SQL Worksheet captures to the VS Code walkthrough.
+2. Used the extension’s connected SQLcl panel for the baseline, stage, verify, freeze, ZIP and deployment steps. Used SQL Worksheet for the greeting query, policy override and boundary verification.
+3. Published the v4 receiver tag on SQLcl 25.4.2 and passed the hosted receiving check against the partner change. [Qualification](tests/sqlcl-25.4.2-qualification.md)
+
+### 3.0.0 · Updated 2026-12-11 20:24 UTC+01:00
+
+1. Moved new E.30 exercises to the v4 receiver baseline and SQLcl 25.4.2.0 build 25.4.2.37.1654. The learner and the receiving workflow use the build bundled with Oracle SQL Developer for VS Code 25.4.1. [Native qualification](tests/sqlcl-25.4.2-qualification.md)
+
+### 2.5.0 · Updated 2026-12-11 19:45 UTC+01:00
+
+1. Rebuilt the VS Code route around a temporary Dark Modern profile, built-in Git and Source Control Graph. Added captures of the receiver clone, baseline, partner diff, branch creation, cherry-pick and source attribution.
+2. Added the actual feature, release, main and return PR views in the VS Code integrated browser, alongside instructions for reviewing and merging each PR.
+3. Illustrated native setup, baseline deployment, stage and verify, the frozen changelog and ZIP, main tag checkout, deployment, return ancestry and cleanup in the VS Code window. [VS Code replay](tests/vscode-release-rehearsal.md)
+
+### 2.4.3 · Updated 2026-12-11 18:58 UTC+01:00
+
+1. After the release-to-main PR merges, fetch practice main and create the tag with Git. Resume at checkout if the tag already exists. [BUG-185](../../BUGS.md#bug-185--e30-tagging-repeats-the-release-to-main-review)
+2. Compare the ZIP with the reviewed checksum directly before native deployment.
+
 ### 2.4.2 · Updated 2026-12-11 15:16 UTC+01:00
 
 1. Explain how to resume the owning exercise after ORA-20401 or an unknown SQLcl connection. Stop the baseline step before download when the current exercise has no recorded target.
