@@ -1,11 +1,11 @@
 # Partner branches and releases {#partner-branches-receiving-reviews-and-native-releases}
 
-You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and updates the `WORLD_ENTRIES_GUARD` trigger to check a name when it is saved in **World entries**. You will receive both changes in one feature PR, promote the checked release, and confirm the limit in the same app where you installed the baseline.
+You maintain the receiving team’s Hello/World app. A partner adds an 80-character World-name limit. The change adds a `WORLD_NAME_POLICY` table and updates the `WORLD_ENTRIES_GUARD` trigger to check a name when it is saved in **World entries**. You will cherry-pick the partner change, adapt its default to five characters for the receiving team, and promote both commits in one feature PR. Then you will confirm the deployed rule in the same app where you installed the baseline.
 
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
 3. Merge the checked feature PR into `develop`, then promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
-4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under a five-character demo limit. The verification SQL also checks the default 80-character boundary and preserves the original greeting.
+4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default. The verification SQL also checks that the policy table can override the default and preserves the original greeting.
 
 ## From partner change to running app {#reviewed-release-path}
 
@@ -245,12 +245,54 @@ git config user.name "Foundation Training" &&
 
 ### Cherry-pick the change
 
-`-x` includes the partner commit’s identity in the new commit. Compare the complete result with `develop` before generating any release files.
+`-x` records the partner commit’s identity. The partner subject needs a `feat:` prefix. Update the receiving subject and keep its body, including the source line. Compare the result with `develop` before generating release files.
 
 ```bash
 git cherry-pick -x training/e30/world-entry-limit &&
+  git commit --amend --only \
+    -m "feat: validate World names when saving entries" \
+    -m "$(git log -1 --format=%b)" &&
   git --no-pager log -1 &&
   git --no-pager diff "$E30_DEVELOP"...HEAD
+```
+
+### Adapt the partner rule before merging to develop {#adapt-the-partner-rule}
+
+The cherry-pick brought in the partner’s rule with an 80-character default. The receiving team wants a five-character default, so make that adjustment as a separate local commit on your feature branch. The policy table can still override the default.
+
+In `src/database/e29_author/triggers/world_entries_guard.sql`, change the fallback in `coalesce(max(p.name_limit), 80)` from `80` to `5`. Leave the policy lookup and the validation error in place.
+
+::: {.cli}
+
+Apply the one-line change to the trigger source.
+
+```bash
+python3 - <<'PYTHON'
+from pathlib import Path
+
+trigger = Path('src/database/e29_author/triggers/world_entries_guard.sql')
+source = trigger.read_text()
+old = '\n                80\n'
+if source.count(old) != 1:
+    raise SystemExit('Expected the partner trigger with an 80-character default.')
+trigger.write_text(source.replace(old, '\n                5\n', 1))
+PYTHON
+```
+
+:::
+
+::: {.vscode}
+
+Open `world_entries_guard.sql` in Explorer. Change the `80` in the `coalesce` expression to `5`, save the file, and inspect its diff in **Source Control**.
+
+:::
+
+Commit the local rule change separately. The log shows your receiving-team fix above the cherry-picked partner change.
+
+```bash
+git add src/database/e29_author/triggers/world_entries_guard.sql &&
+  git commit -m "fix: apply the receiving team's five-character World limit" &&
+  git --no-pager log -2 --oneline
 ```
 
 ## 3. Review and promote the release {#patch}
@@ -274,23 +316,24 @@ git push -u origin "$E30_FEATURE"
 
 ### Open the receiving PR
 
-Link the original partner PR so reviewers can compare the source with the received diff and the native receiving check.
+Link the original partner PR. In **Commits**, reviewers can inspect the cherry-pick and the separate local rule change.
 
 ```bash
 E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
   --base "$E30_DEVELOP" --head "$E30_FEATURE" \
   --title "Receive the partner World-name limit ($E30_SUFFIX)" \
-  --body "Partner source: $E30_SOURCE_PR. Review the policy table and World entries trigger.") &&
+  --body "Partner source: $E30_SOURCE_PR. Review the cherry-picked rule and the separate fix to the five-character default.") &&
   gh pr view "$E30_FEATURE_PR" --web
 ```
 
-In **Files changed**, review the two source objects. The table and trigger are under `src/database/e29_author`. Compare them with the [verified receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16/changes).
+In **Files changed**, confirm the policy table and the trigger under `src/database/e29_author`. The trigger defaults to five when the policy table is empty. The [earlier receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16/changes) shows the original partner transfer.
 
 Wait for the receiving check on your PR and merge the reviewed candidate with a merge commit. If GitHub is still scheduling the check, refresh the PR and rerun the block when the check appears.
 
 ```bash
 gh pr checks "$E30_FEATURE_PR" --watch &&
-  gh pr merge "$E30_FEATURE_PR" --merge
+  gh pr merge "$E30_FEATURE_PR" --merge \
+    --subject "feat: receive World name validation"
 ```
 
 ::: {.vscode}
@@ -312,7 +355,8 @@ E30_RELEASE_PR=$(gh pr create --repo "$E30_RECEIVER" \
 
 ```bash
 gh pr checks "$E30_RELEASE_PR" --watch &&
-  gh pr merge "$E30_RELEASE_PR" --merge
+  gh pr merge "$E30_RELEASE_PR" --merge \
+    --subject "build: promote the 1.3.1 release candidate"
 ```
 
 ### Open the release branch locally
@@ -405,7 +449,8 @@ E30_MAIN_PR=$(gh pr create --repo "$E30_RECEIVER" \
 
 ```bash
 gh pr checks "$E30_MAIN_PR" --watch &&
-  gh pr merge "$E30_MAIN_PR" --merge
+  gh pr merge "$E30_MAIN_PR" --merge \
+    --subject "build: deliver the World name-limit release 1.3.1"
 ```
 
 Fetch your practice main branch after the release PR has merged.
@@ -465,18 +510,7 @@ Select **Create greeting** with the default entries, then open **Greeting histor
 
 ### See the rejection in World entries
 
-Run this in the receiver’s Bash terminal against your exercise app. It inserts and commits a five-character policy override so the browser session can see it. If an override already exists, the insert fails and leaves it in place.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-insert into world_name_policy (policy_id, name_limit) values (1, 5);
-commit;
-exit
-SQL
-```
+The ZIP includes the local rule change you committed before merging to develop. With no override in the policy table, the deployed trigger uses five characters. Test it directly in APEX.
 
 1. In APEX, open **World entries** and select **Create**.
 2. Enter `World!` in **Entry Text**, enter `Y` in **Active**, then select **Create** in the form. Look for **World name exceeds the configured character limit**. The form stays open.
@@ -484,24 +518,11 @@ SQL
 
 ![The World entry form keeps World! open and shows ORA-20305 above the Create button.](world-entry-rejected.png){style="--preview-width: 100%"}
 
-Restore the default before continuing. This deletes the five-character override created by the demo and leaves the saved World entry in place.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-delete from world_name_policy where policy_id = 1 and name_limit = 5;
-commit;
-exit
-SQL
-```
-
 ### Verify the boundary and the configurable limit
 
 <div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Run this block in the receiver’s Bash terminal after removing the demo override. The verification SQL checks the same trigger through inserts and an update. With the default limit, an 80-character entry saves and an 81-character entry raises `-20305`. Under a temporary limit of five, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. The script rolls back its entries and override, and checks that greeting history is unchanged.
+Run this block in the receiver’s Bash terminal. With the released five-character default, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. With a temporary policy override of 80, an 80-character entry saves and an 81-character entry raises `-20305`. The script rolls back its entries and override and checks that greeting history is unchanged.
 
 ```bash
 e29_check_project &&
@@ -511,7 +532,7 @@ SQL
 ```
 
 ```text
-E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back
+E30_NAME_LIMIT_PASS: World saved, World! refused, 80 override saved, 81 refused, changes rolled back
 ```
 
 ## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
@@ -527,7 +548,8 @@ E30_RETURN_PR=$(gh pr create --repo "$E30_RECEIVER" \
 
 ```bash
 gh pr checks "$E30_RETURN_PR" --watch &&
-  gh pr merge "$E30_RETURN_PR" --merge &&
+  gh pr merge "$E30_RETURN_PR" --merge \
+    --subject "chore: return the 1.3.1 release to develop" &&
   git fetch origin &&
   git merge-base --is-ancestor "$E30_TAG" "origin/$E30_DEVELOP" &&
   printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"

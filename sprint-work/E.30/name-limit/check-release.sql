@@ -12,7 +12,7 @@ declare
 begin
     select count(*) into matches from world_name_policy;
     if matches <> 0 then
-        raise_application_error(-20430, 'Restore the default World limit before running this check');
+        raise_application_error(-20430, 'Run this check on the released five-character default without a policy override');
     end if;
 
     select min(greeting_id), count(*) into baseline_id, history_count
@@ -23,6 +23,32 @@ begin
     select count(*) into entry_count from world_entries;
     savepoint before_entry_checks;
 
+    insert into world_entries (entry_text) values ('World')
+        returning entry_id into entry_id_to_check;
+    begin
+        insert into world_entries (entry_text) values ('World!');
+        raise_application_error(-20436, 'The five-character default accepted World!');
+    exception
+        when others then
+            if sqlcode <> -20305 then
+                raise;
+            end if;
+    end;
+    begin
+        update world_entries set entry_text = 'World!' where entry_id = entry_id_to_check;
+        raise_application_error(-20437, 'The five-character default accepted a rename to World!');
+    exception
+        when others then
+            if sqlcode <> -20305 then
+                raise;
+            end if;
+    end;
+    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
+    if saved_name <> 'World' then
+        raise_application_error(-20438, 'The refused rename changed World');
+    end if;
+
+    insert into world_name_policy (policy_id, name_limit) values (1, 80);
     insert into world_entries (entry_text) values (rpad('A', 80, 'A'))
         returning entry_id into entry_id_to_check;
     select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
@@ -40,32 +66,6 @@ begin
             end if;
     end;
 
-    insert into world_name_policy (policy_id, name_limit) values (1, 5);
-    insert into world_entries (entry_text) values ('World')
-        returning entry_id into entry_id_to_check;
-    begin
-        insert into world_entries (entry_text) values ('World!');
-        raise_application_error(-20436, 'The five-character override accepted World!');
-    exception
-        when others then
-            if sqlcode <> -20305 then
-                raise;
-            end if;
-    end;
-    begin
-        update world_entries set entry_text = 'World!' where entry_id = entry_id_to_check;
-        raise_application_error(-20437, 'The five-character override accepted a rename to World!');
-    exception
-        when others then
-            if sqlcode <> -20305 then
-                raise;
-            end if;
-    end;
-    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
-    if saved_name <> 'World' then
-        raise_application_error(-20438, 'The refused rename changed World');
-    end if;
-
     rollback to before_entry_checks;
     select count(*) into matches from world_entries;
     if matches <> entry_count then
@@ -75,7 +75,7 @@ begin
     if matches <> history_count then
         raise_application_error(-20439, 'The verification changed greeting history');
     end if;
-    dbms_output.put_line('E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back');
+    dbms_output.put_line('E30_NAME_LIMIT_PASS: World saved, World! refused, 80 override saved, 81 refused, changes rolled back');
 end;
 /
 exit success

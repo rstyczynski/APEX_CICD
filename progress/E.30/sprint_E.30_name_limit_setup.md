@@ -27,7 +27,7 @@ git switch -c main &&
   git config user.email foundation-training@example.invalid &&
   cp "$E30_FIXTURE/receiving.yml" .github/workflows/receiving.yml &&
   git add .github/workflows/receiving.yml &&
-  git commit -m "Seed the E.30 native receiving check" &&
+  git commit -m "ci: seed the E.30 native receiving check" &&
   git branch develop &&
   git branch release &&
   git tag -a v1.0.0 -m "E.30 baseline from E.29 package 1.1.4"
@@ -57,7 +57,7 @@ git switch -c feature/name-limit v1.0.0 &&
   cp "$E30_FIXTURE/world_name_policy.sql" src/database/e29_author/tables/ &&
   cp "$E30_FIXTURE/lab_runtime.sql" src/database/e29_author/package_bodies/ &&
   git add src/database/e29_author &&
-  git commit -m "Enforce the configured World name limit when saving a greeting" &&
+  git commit -m "feat: enforce the World name limit when saving a greeting" &&
   git push partner feature/name-limit
 ```
 

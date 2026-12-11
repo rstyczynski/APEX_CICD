@@ -878,7 +878,8 @@ The current `receiving-native` workflow runs on PRs targeting the shared `main`.
 After reviewing the diff, merge your PR into the base for your run. GitHub advances your `main-e29-` branch.
 
 ```bash
-gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge
+gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge \
+  --subject "feat: receive the Hello/World Home page update"
 ```
 
 Chapter 4 checks out the merge commit from this PR. SQLcl PROJECT turns the reviewed Home page source at that commit into the update ZIP you deploy.

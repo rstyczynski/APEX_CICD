@@ -22,7 +22,7 @@ Use Git, authenticated GitHub CLI and VS Code with the `code` command available.
 
 Start in an APEX_CICD checkout. If you finished E.27 using only its two disposable receiver clones, open Bash in a new training directory and run `git clone https://github.com/rstyczynski/APEX_CICD.git` followed by `cd APEX_CICD`. Keep that project checkout for both directions.
 
-Each cherry-pick creates a commit and needs a committer identity. Set a synthetic identity inside each disposable E.28 receiver after cloning and before the first pick. Use an external Bash terminal in either mode and change to the receiver directory you opened. These local Git settings apply only to that clone.
+Each cherry-pick creates a commit and needs a committer identity. The tagged source subjects already use `type: description`. Keep those subjects and the source trailers when receiving the changes. Set a synthetic identity inside each disposable E.28 receiver after cloning and before the first pick. Use an external Bash terminal in either mode and change to the receiver directory you opened. These local Git settings apply only to that clone.
 
 ```bash
 git config --local user.name 'Foundation training'
@@ -312,6 +312,8 @@ The contributor restored the exact original patch on [the forward receiving PR](
 
 ![The restored candidate passes and native GitHub offers merge. Capture 18 precedes the merge outcome in capture 19.](screenshots/18-forward-recovered-ready-to-merge.png)
 
+When merging a new reviewed forward PR in GitHub, choose **Create a merge commit**. Enter `fix: receive the greeting whitespace correction` as the commit subject, then select **Confirm merge**.
+
 ### Clean up the forward workflow
 
 :::: {.vscode}
@@ -542,6 +544,8 @@ In your browser, open the [actual reverse PR](https://github.com/rstyczynski/APE
 **Checkpoint:** [the reverse receiving PR](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) preserves the shared limit, formatter and installer order. Exactly three SQL files change. No diagnostics enter 1.x. The [developer log](tests/reverse-developer.log) passes common, 1.x and transfer contracts, including 80-character acceptance and 81-character refusal, in an isolated Oracle schema with cleanup. Check the [final transfer receipt](tests/transfers.json) and [test record](sprint_E.28_tests.md) for merged identities and independent qualification.
 
 ![Actual reverse PR shows three commits and three SQL files. Diagnostics are absent. Capture 20 supports the diff review.](screenshots/20-reverse-pr-three-files.png)
+
+When merging a new reviewed reverse PR in GitHub, choose **Create a merge commit**. Enter `feat: receive the shared greeting length limit` as the commit subject, then select **Confirm merge**.
 
 ### Clean up the reverse workflow
 

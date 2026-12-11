@@ -181,7 +181,7 @@ and run
 <code>git clone https://github.com/rstyczynski/APEX_CICD.git</code>
 followed by <code>cd APEX_CICD</code>. Keep that project checkout for
 both directions.</p>
-<p>Each cherry-pick creates a commit and needs a committer identity. Set
+<p>Each cherry-pick creates a commit and needs a committer identity. The tagged source subjects already use <code>type: description</code>. Keep those subjects and the source trailers when receiving the changes. Set
 a synthetic identity inside each disposable E.28 receiver after cloning
 and before the first pick. Use an external Bash terminal in either mode
 and change to the receiver directory you opened. These local Git
@@ -585,6 +585,7 @@ establish failure behavior.</figcaption>
 GitHub offers merge. Capture 18 precedes the merge outcome in capture
 19.</figcaption>
 </figure>
+<p>When merging a new reviewed forward PR in GitHub, choose <strong>Create a merge commit</strong>. Enter <code>fix: receive the greeting whitespace correction</code> as the commit subject, then select <strong>Confirm merge</strong>.</p>
 <section id="clean-up-the-forward-workflow" class="level3">
 <h3>Clean up the forward workflow</h3>
 <div class="vscode">
@@ -874,6 +875,7 @@ independent qualification.</p>
 three SQL files. Diagnostics are absent. Capture 20 supports the diff
 review.</figcaption>
 </figure>
+<p>When merging a new reviewed reverse PR in GitHub, choose <strong>Create a merge commit</strong>. Enter <code>feat: receive the shared greeting length limit</code> as the commit subject, then select <strong>Confirm merge</strong>.</p>
 <section id="clean-up-the-reverse-workflow" class="level3">
 <h3>Clean up the reverse workflow</h3>
 <div class="vscode">

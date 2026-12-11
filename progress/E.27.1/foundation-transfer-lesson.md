@@ -39,7 +39,7 @@ A **branch**, such as **main**, tracks the current commit in a line of work and 
 
 A **release** is a version published for others to use. In these repositories, each GitHub release is associated with a version tag, such as `v2.0.0`, and provides release notes and a downloadable SQL archive. The tag selects the source commit; the release makes that version available to users.
 
-A **diff** shows which lines differ. **cherry-pick** applies only the commit IDs you choose to your local main. Its **-x** option records each source ID in the new receiving commit. Receiving commit IDs can differ even when the SQL change is the same.
+A **diff** shows which lines differ. **cherry-pick** applies only the commit IDs you choose to your local main. Its **-x** option records each source ID in the new receiving commit. Receiving commit IDs can differ even when the SQL change is the same. Use `type: description` for new subjects. The published source commits already use this format, so the receiving picks keep their subjects and add source attribution.
 
 ![In the forward exercise, fetch updates the receiver’s local partner/main from the partner’s main on GitHub. Cherry-picking the whitespace fix creates S2 on the receiver’s local main, which started at S1.](../E.27/selective-transfer-workflow.png)
 
@@ -146,27 +146,27 @@ Open `sql/format_message.sql` from Explorer. Replace `return 'Hello '||p_name;` 
 
 ![Source Control shows the actual whitespace fix in the formatter diff.](../E.27.1/screenshots/04-whitespace-fix-diff.png)
 
-Select **Stage Changes (+)** for that file only, enter **Fix greeting whitespace**, and select **Commit**. Open Git Graph, right-click the new commit and choose **Add Tag…**. Name the local tag `e27-whitespace-fix` and leave any push option unchecked. The published tag for the recorded source is `training/e27/trim`.
+Select **Stage Changes (+)** for that file only, enter `fix: trim greeting name whitespace`, and select **Commit**. Open Git Graph, right-click the new commit and choose **Add Tag…**. Name the local tag `e27-whitespace-fix` and leave any push option unchecked. The published tag for the recorded source is `training/e27/trim`.
 
 ![Source Control shows a clean tree and the committed whitespace fix at the top of the graph.](../E.27.1/screenshots/05-source-fix-committed.png)
 
 For the reverse author exercise, continue in a separate Foundation 2.x clone after applying the forward whitespace fix. Use the same Source Control diff, stage, commit and Git Graph tagging steps after each edit. The [complete reverse SQL](#complete-sql-added-by-the-reverse-transfer) gives the bodies and installer order.
 
-1. In Explorer, create `sql/greeting_limit.sql` with the function that returns `80`. Save, stage only that file, commit **Define greeting name limit**, and tag `e27-define-limit`.
+1. In Explorer, create `sql/greeting_limit.sql` with the function that returns `80`. Save, stage only that file, commit with `feat: add shared greeting length limit prerequisite`, and tag `e27-define-limit`.
 
     ![The new greeting limit function is open in the VS Code editor.](../E.27.1/screenshots/15-reverse-prerequisite-sql-edit.png)
 
     ![The prerequisite is committed with no changes left to stage.](../E.27.1/screenshots/16-prerequisite-committed.png)
 
-2. Create and save `sql/diagnostics.sql` as a separate change. Stage only that file, commit **Add 2.x diagnostics**, and tag `e27-diagnostics-only`. This is the change to leave behind.
+2. Create and save `sql/diagnostics.sql` as a separate change. Stage only that file, commit with `feat: add 2.x diagnostics`, and tag `e27-diagnostics-only`. This is the change to leave behind.
 
     ![The separate diagnostics function is visible in the editor and Explorer.](../E.27.1/screenshots/20-unrelated-diagnostics-saved.png)
 
-3. Edit `sql/format_message.sql` to call the limit and reject an over-limit trimmed name. Inspect the diff, stage only the formatter, commit **Use greeting name limit**, and tag `e27-use-limit`.
+3. Edit `sql/format_message.sql` to call the limit and reject an over-limit trimmed name. Inspect the diff, stage only the formatter, commit with `feat: enforce shared greeting length limit`, and tag `e27-use-limit`.
 
     ![The formatter diff shows the dependency on the new greeting limit.](../E.27.1/screenshots/21-dependent-formatter-diff.png)
 
-4. Edit `sql/install.sql` so it installs `greeting_limit.sql` before `format_message.sql`. Inspect the diff, stage only the installer, commit **Install limit before formatter**, and tag `e27-install-limit`.
+4. Edit `sql/install.sql` so it installs `greeting_limit.sql` before `format_message.sql`. Inspect the diff, stage only the installer, commit with `fix: install greeting limit before dependent formatter`, and tag `e27-install-limit`.
 
     ![The installer diff adds the prerequisite above the dependent formatter.](../E.27.1/screenshots/22-installer-ordering-diff.png)
 

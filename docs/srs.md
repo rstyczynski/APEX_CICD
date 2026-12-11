@@ -411,6 +411,12 @@ Each Foundation lesson must start in a new instance of its documented shell, in 
 
 For acceptance, close the previous terminal and start with no exercise variables or shell functions. Follow only the published startup instructions and verify that the first repository or lab operation uses the correct exercise and target. Where a previous exercise is required, check the missing-state and multiple-exercise paths as well. [Tutorial quality guide](tutorial-quality-guide.md#design-the-learners-starting-state) · [E.30 acceptance evidence](../progress/E.30/tests/standalone-start.md)
 
+### FR-26 — Use semantic commit subjects in Foundation labs
+
+Every Foundation lab must teach and use the project’s `type: description` format for new commit subjects in CLI and VS Code. Only the change type appears before the colon. This applies to authored changes, receiving commits, release preparation, and pull request merge commits. A cherry-pick preserves a compliant source subject and its attribution. When the source subject needs correction, the receiving lab changes the subject before pushing and retains the original body and source attribution. Review-only steps explain the subject to use when performing the merge.
+
+For acceptance, follow the commit-producing steps in both modes and inspect the resulting Git subjects. Verify that a cherry-pick retains the source identity and that a protected PR merge records the specified subject. [Tutorial quality guide](tutorial-quality-guide.md#learner-first-review)
+
 ## Quality requirements and initial release
 
 **NFR-1 — Safety and access.** Keep services on loopback and secrets outside Git, artifacts and logs. Routine deployment uses dedicated schema credentials; SYSDBA is restricted to explicit platform provisioning/assessment. Use APEX authentication for the shared lab user role, authorization on page processes, server validation and escaped output. Fine-grained administrator/user roles, public registration and production authentication are excluded.
