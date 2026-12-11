@@ -311,22 +311,36 @@ gh pr checks "$E30_MAIN_PR" --watch &&
 
 ### Tag the reviewed main commit
 
-Fast-forward your local practice main to the merged PR, then give that commit a local practice tag.
-
-```bash
-git switch "$E30_MAIN" &&
-  git pull --ff-only origin "$E30_MAIN" &&
-  E30_MAIN_SHA=$(gh pr view "$E30_MAIN_PR" --json mergeCommit --jq .mergeCommit.oid) &&
-  test "$(git rev-parse HEAD)" = "$E30_MAIN_SHA" &&
-  git tag -a "$E30_TAG" -m "World name-limit training release"
-```
+The packaging block below finds your merged release-to-main PR and creates the practice tag if it is missing. If GitHub has no merged PR for these two branches, finish [Promote release to main](#promote-release-to-main) first.
 
 ### Generate the native ZIP from the tag
 
-SQLcl packages the frozen distribution on the checked-out revision. Continue when it reports `Your artifact has been generated e30-name-limit-1.3.0.zip`.
+Run this in the receiver’s Bash terminal. The block verifies that your practice main on GitHub points to the PR merge commit, creates or verifies your local tag, and packages that revision with SQLcl. Continue when SQLcl reports `Your artifact has been generated e30-name-limit-1.3.0.zip`.
 
 ```bash
-git switch --detach "$E30_TAG" &&
+E30_MAIN_PR=$(gh pr list --repo "$E30_RECEIVER" --state merged \
+  --base "$E30_MAIN" --head "$E30_RELEASE" --limit 2 --json url \
+  --jq 'if length == 1 then .[0].url else "" end') &&
+  { test -n "$E30_MAIN_PR" || {
+    printf 'Merge your release-to-main PR before packaging.\n' >&2
+    false
+  }; } &&
+  E30_MAIN_SHA=$(gh pr view "$E30_MAIN_PR" --json mergeCommit --jq .mergeCommit.oid) &&
+  git fetch origin "$E30_MAIN" &&
+  { test "$(git rev-parse FETCH_HEAD)" = "$E30_MAIN_SHA" || {
+    printf 'The practice main branch differs from the reviewed PR merge.\n' >&2
+    false
+  }; } &&
+  { if git show-ref --verify --quiet "refs/tags/$E30_TAG"; then
+      test "$(git rev-parse "refs/tags/$E30_TAG^{commit}")" = "$E30_MAIN_SHA" || {
+        printf 'The local practice tag points to a different commit.\n' >&2
+        false
+      }
+    else
+      git tag -a "$E30_TAG" "$E30_MAIN_SHA" -m "World name-limit training release"
+    fi
+  } &&
+  git switch --detach "refs/tags/$E30_TAG" &&
   e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
 whenever sqlerror exit failure rollback
@@ -516,4 +530,4 @@ Close the app and use E.29’s cleanup chapter to remove this run’s app and sc
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.1.1</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.1.2</a></footer>
