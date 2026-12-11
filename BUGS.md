@@ -1134,3 +1134,13 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** Home selects a World entry that already exists. The old release rejected the value only when that entry was used to save a greeting, after it was already selectable.
 - **Fix.** Check the length in the World entries guard on create or rename. The five-character demo shows a refused `World!` followed by a successful `World` in the same form.
 - **Verification.** Qualified the native ZIP and reproduced the form behavior on an isolated APEX app. [Verification](progress/E.30/tests/world-entry-validation.md)
+
+## BUG-179 — E.30 requires a separate checkout for one SQL file
+
+- **Item** PBI-130, CLI and VS Code learner setup
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-11, learner review of the Chapter 2 clone instructions
+- **Symptom and cause.** The lesson clones E.30 verification materials into a fixed folder for a single SQL file. An existing materials folder can stop the learner before cloning the receiver.
+- **Fix.** Clone the receiver directly and embed the versioned verification SQL in the Chapter 4 Bash block. Keep the earlier verification bookmark.
+- **Verification.** Cloned the hosted receiver in an isolated folder containing an existing materials directory, then ran the exact generated verification block on a separate native 1.3.1 deployment. SQLcl reported both boundary cases and both World values passed.

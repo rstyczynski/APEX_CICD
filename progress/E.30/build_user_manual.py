@@ -19,7 +19,7 @@ history_url = (
 )
 markdown = lesson / 'sprint_E.30_user_manual.md'
 markdown.write_text(
-    source.replace('{{CHECK_RELEASE_SQL}}', f'```sql\n{check}\n```').rstrip()
+    source.replace('{{CHECK_RELEASE_SQL}}', check).rstrip()
     + f'\n\n<footer id="version-history"><a href="{history_url}">{version}</a></footer>\n'
 )
 
