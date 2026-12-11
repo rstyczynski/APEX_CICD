@@ -1,0 +1,11 @@
+# E.30 release-branch build and main approval
+
+This isolated replay verifies the branch workflow taught under [FR-5](../../../docs/srs.md#functional-requirements). [The receiver ruleset](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/rules/29285206) covers shared main and practice main branches. A baseline branch can be created once. Updates require a merge PR with a successful `receiving-native` check. A direct update to the isolated practice main was refused with GitHub’s “Changes must be made through a pull request” error. The practice main SHA stayed at the baseline.
+
+[Feature PR #16](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16) received the two source objects, then [PR #17](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/17) promoted that source to the practice release branch. Both passed their own receiving check.
+
+On the practice release branch, SQLcl 25.4.1.022.0618 staged and verified the source against the local main baseline with zero errors. It froze the generated files in `947d3cb`, then generated the ZIP once. Both changed SQL files in the ZIP matched the frozen distribution. The next commit `d55a3a9` recorded SHA-256 `7b83448d76e289487a60ea5057b2c9bf20541fc01ccf61251cca559494b26920`.
+
+The exact ZIP applied two changesets on the isolated 1.1.4 target. The native verification passed for the 80/81-character boundary and the `World` and `World!` cases. [Main PR #18](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/18/files) included the generated files and checksum and passed its [required check](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/actions/runs/48798664350/job/150030469562). The accepted main tree `a81e5ab` matched the candidate tree. The published tag and deploy commands verified the local ZIP against the approved checksum and redeployed it successfully with zero changesets. Separate negative checks refused to deploy before checking out the main tag and refused a byte-modified ZIP.
+
+[Return PR #19](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/19) passed `receiving-native` and merged into develop. Git verified the approved main tag in develop’s ancestry and an identical final tree. Cleanup removed the isolated test app and schema.

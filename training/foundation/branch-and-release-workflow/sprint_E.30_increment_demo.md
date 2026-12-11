@@ -2,6 +2,8 @@
 
 ## Current demo · World entries accepts World and refuses World!
 
+First show the [release-branch ZIP build](sprint_E.30_user_manual.html#generate-the-native-zip-on-release) and the pull request that brings the generated files and checksum to main.
+
 Start in a disposable E.30 exercise with [native release 1.3.1 deployed](sprint_E.30_user_manual.html#deploy-to-the-baseline-app). In the APEX app, save a default **Hello World** greeting and verify that the original greeting is still in history.
 
 1. Follow [See the rejection in World entries](sprint_E.30_user_manual.html#see-the-rejection-in-world-entries) to set the five-character demo limit. In **World entries**, select **Create**, enter `World!` in **Entry Text** and `Y` in **Active**, then submit the form. Show the **World name exceeds the configured character limit** message while the form is open.

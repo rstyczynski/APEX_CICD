@@ -1,5 +1,10 @@
 ## Version history
 
+### 2.4.0 · Updated 2026-12-11 15:05 UTC+01:00
+
+1. Build, freeze and package on the practice release branch. The release-to-main PR reviews the generated files and ZIP checksum. Tag the approved main commit and deploy the same ZIP.
+2. Require a pull request and the native receiving check to update main.
+
 ### 2.3.2 · Updated 2026-12-11 14:40 UTC+01:00
 
 1. Local Podman provisioning and cleanup use the SYS credential in the latest dated database installation state file. A separately managed PDB keeps its hidden operator prompt.

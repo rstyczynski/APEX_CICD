@@ -4,8 +4,8 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
-3. Stage and verify the source with SQLcl PROJECT. Review and merge the feature PR, then promote `develop` → `release` → `main`.
-4. Package native version 1.3.1 from the tagged `main` commit, deploy it, then use **World entries** to see `World` save and `World!` be rejected under a five-character demo limit. The verification SQL also checks the default 80-character boundary and preserves the original greeting.
+3. Merge the checked feature PR into `develop`, then promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
+4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under a five-character demo limit. The verification SQL also checks the default 80-character boundary and preserves the original greeting.
 
 ## From partner change to running app {#reviewed-release-path}
 
@@ -13,13 +13,18 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 <div id="understand-the-git-and-github-features-in-this-lesson" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="recover-from-the-observed-failures" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-![The partner feature enters the receiver through a feature PR, advances through develop, release and main, and returns to develop.](branching-model.png){style="--preview-width: 100%"}
+<ol class="branch-flow" aria-label="Branch promotion">
+  <li><strong>Feature</strong><span>Cherry-pick the partner change.</span></li>
+  <li><strong>Develop</strong><span>Merge the checked feature PR.</span></li>
+  <li><strong>Release</strong><span>Freeze the files and build the ZIP.</span></li>
+  <li><strong>Main</strong><span>Merge the release PR, then tag the approved revision.</span></li>
+</ol>
 
 The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/2) contains the policy table and World entries trigger.
 
-As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next two PRs promote that tree to your main branch, and the return PR brings the released history back to your develop branch.
+As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next PR promotes it to `release`, and the final PR delivers the source and build records to `main`, and the return PR brings the released history back to your develop branch.
 
-The diagram shows each branch’s role. In your practice run, build the native ZIP from your own merged main branch.
+Build and freeze the deployable ZIP on your `release` branch. After the branch is created at baseline, GitHub accepts updates to `main` only through a PR. The approved `main` commit records what was delivered.
 
 ::: {.cli}
 
@@ -283,46 +288,9 @@ git cherry-pick -x training/e30/world-entry-limit &&
 <div id="promote-a-patch-through-release-to-tagged-main" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="native-minor-source-and-boundaries" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-### Stage and verify the committed source
-
-The receiving feature name has no slash so the pinned SQLcl client can stage it directly. Stage your committed source against your local develop baseline.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-project stage -branch-name $E30_DEVELOP
-project verify -compared-branch-name $E30_DEVELOP -verbose
-exit
-SQL
-```
-
-Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/<your-feature-branch>/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `triggers/world_entries_guard.sql`. The trigger references the policy table.
-
-### Freeze the 1.3.1 candidate
-
-Record the staged distribution as native release 1.3.1. Commit the generated files on your feature branch so the same distribution travels through all three PRs.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-project release -version 1.3.1
-exit
-SQL
-```
-
-```bash
-test -f dist/releases/1.3.1/release.changelog.xml &&
-  git add -- .dbtools/project.config.json dist/releases &&
-  git commit -m "build: freeze World name-limit release 1.3.1"
-```
-
 ### Push your practice bases
 
-Publish the three bases before opening the feature PR.
+Publish the three baseline branches before opening the feature PR. This creates your practice main branch. Later updates go through the release-to-main PR.
 
 ```bash
 git push --atomic origin "$E30_DEVELOP" "$E30_RELEASE" "$E30_MAIN"
@@ -336,17 +304,17 @@ git push -u origin "$E30_FEATURE"
 
 ### Open the receiving PR
 
-Link the original partner PR so reviewers can compare the source, the received diff and the staged release.
+Link the original partner PR so reviewers can compare the source with the received diff and the native receiving check.
 
 ```bash
 E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
   --base "$E30_DEVELOP" --head "$E30_FEATURE" \
   --title "Receive the partner World-name limit ($E30_SUFFIX)" \
-  --body "Partner source: $E30_SOURCE_PR. Review the table, package body and frozen release.") &&
+  --body "Partner source: $E30_SOURCE_PR. Review the policy table and World entries trigger.") &&
   gh pr view "$E30_FEATURE_PR" --web
 ```
 
-In **Files changed**, review the two source objects and the generated change order. The table and trigger are under `src/database/e29_author`. Compare them with the [verified receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/13/changes).
+In **Files changed**, review the two source objects. The table and trigger are under `src/database/e29_author`. Compare them with the [verified receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16/changes).
 
 Wait for the receiving check on your PR and merge the reviewed candidate with a merge commit. If GitHub is still scheduling the check, refresh the PR and rerun the block when the check appears.
 
@@ -377,14 +345,89 @@ gh pr checks "$E30_RELEASE_PR" --watch &&
   gh pr merge "$E30_RELEASE_PR" --merge
 ```
 
+### Open the release branch locally
+
+After the develop-to-release PR merges, switch to your release branch and fast-forward to the reviewed source.
+
+```bash
+git switch "$E30_RELEASE" &&
+  git pull --ff-only origin "$E30_RELEASE"
+```
+
+### Stage and verify the committed source
+
+Run SQLcl on your practice release branch. Compare its promoted source with your local practice main, which is still at the original baseline so the generated distribution covers the complete release.
+
+```bash
+e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+project stage -branch-name $E30_MAIN
+project verify -compared-branch-name $E30_MAIN -verbose
+exit
+SQL
+```
+
+Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/<your-release-branch>/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `triggers/world_entries_guard.sql`. The trigger references the policy table.
+
+### Freeze the 1.3.1 candidate
+
+Freeze the staged distribution on `release`. The command writes the native release metadata and changelogs. Commit those generated files before packaging.
+
+```bash
+e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+project release -version 1.3.1
+exit
+SQL
+```
+
+```bash
+test -f dist/releases/1.3.1/release.changelog.xml &&
+  git add -- .dbtools/project.config.json dist/releases &&
+  git commit -m "build: freeze World name-limit release 1.3.1"
+```
+
+### Generate the native ZIP on release
+
+<div id="generate-the-native-zip-from-the-tag" class="chapter-anchor-alias" aria-hidden="true"></div>
+
+Generate the deployable ZIP once from the frozen release branch. Continue when SQLcl reports `Your artifact has been generated e30-name-limit-1.3.1.zip`.
+
+```bash
+e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+project gen-artifact -name e30-name-limit -version 1.3.1 -format zip
+exit
+SQL
+```
+
+Record the ZIP’s SHA-256 outside the native distribution. The PR will include the checksum and generated release files. Keep the ZIP in the receiver’s local `artifact` directory for deployment.
+
+```bash
+E30_ZIP=artifact/e30-name-limit-1.3.1.zip
+E30_CHECKSUM=support/e30-name-limit-1.3.1.sha256
+
+test -s "$E30_ZIP" &&
+  openssl dgst -sha256 -r "$E30_ZIP" > "$E30_CHECKSUM" &&
+  git add -- "$E30_CHECKSUM" &&
+  git commit -m "build: record the World name-limit ZIP checksum" &&
+  git push origin "$E30_RELEASE"
+```
+
 ### Promote release to main
 
-Review the release-to-main PR and merge after its own receiving check passes.
+In the release-to-main PR, review the native release files and ZIP checksum alongside the source. Merge after its receiving check passes. This PR is the only way to update your practice main branch.
 
 ```bash
 E30_MAIN_PR=$(gh pr create --repo "$E30_RECEIVER" \
   --base "$E30_MAIN" --head "$E30_RELEASE" --title "Deliver the World name-limit release ($E30_SUFFIX)" \
-  --body "Checked release candidate: $E30_RELEASE_PR.") &&
+  --body "Checked release candidate: $E30_RELEASE_PR. Review dist/releases/1.3.1 and $E30_CHECKSUM.") &&
   gh pr view "$E30_MAIN_PR" --web
 ```
 
@@ -393,7 +436,7 @@ gh pr checks "$E30_MAIN_PR" --watch &&
   gh pr merge "$E30_MAIN_PR" --merge
 ```
 
-## 4. Package, deploy and confirm the change {#deployment}
+## 4. Tag, deploy and confirm the change {#deployment}
 
 <div id="observe-the-actual-application-and-saved-greeting" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="validate-the-native-minor-candidate" class="chapter-anchor-alias" aria-hidden="true"></div>
@@ -404,11 +447,7 @@ gh pr checks "$E30_MAIN_PR" --watch &&
 
 ### Tag the reviewed main commit
 
-The packaging block below finds the release-to-main PR that produced your current main commit and creates the practice tag if it is missing. If your main branch is still at the baseline, finish [Promote release to main](#promote-release-to-main) first.
-
-### Generate the native ZIP from the tag
-
-Run this in the receiver’s Bash terminal. The block verifies that your practice main on GitHub points to the PR merge commit, creates or verifies your local tag, and packages that revision with SQLcl. Continue when SQLcl reports `Your artifact has been generated e30-name-limit-1.3.1.zip`.
+Confirm that the merged main tree matches the reviewed release tree, then tag the approved main commit. You’ll deploy the ZIP you already built on release.
 
 ```bash
 git fetch origin "$E30_MAIN" &&
@@ -420,6 +459,8 @@ git fetch origin "$E30_MAIN" &&
     printf 'Your current main commit needs a merged release-to-main PR. Finish Promote release to main first.\n' >&2
     false
   }; } &&
+  E30_APPROVED_RELEASE=$(gh pr view "$E30_MAIN_PR" --json headRefOid --jq .headRefOid) &&
+  git diff --exit-code "$E30_APPROVED_RELEASE" "$E30_MAIN_SHA" &&
   { if git show-ref --verify --quiet "refs/tags/$E30_TAG"; then
       test "$(git rev-parse "refs/tags/$E30_TAG^{commit}")" = "$E30_MAIN_SHA" || {
         printf 'The local practice tag points to a different commit.\n' >&2
@@ -429,28 +470,29 @@ git fetch origin "$E30_MAIN" &&
       git tag -a "$E30_TAG" "$E30_MAIN_SHA" -m "World name-limit training release"
     fi
   } &&
-  git switch --detach "refs/tags/$E30_TAG" &&
-  e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-project gen-artifact -name e30-name-limit -version 1.3.1 -format zip
-exit
-SQL
+  git switch --detach "refs/tags/$E30_TAG"
 ```
 
 ### Deploy to the baseline app
 
-Check that you installed the baseline in Chapter 1. This uses the E.30 mapping and saved connection to install the ZIP built from your merged PR. Look for `Liquibase: Update has been successful`.
+Check that you installed the baseline in Chapter 1. Verify the local ZIP against the checksum reviewed on main. SQLcl then installs those same bytes using the E.30 mapping and saved connection. Look for `Liquibase: Update has been successful`.
 
 ```bash
-e29_check_project &&
+{ test "$(git rev-parse HEAD)" = "$(git rev-parse --verify "refs/tags/$E30_TAG^{commit}" 2>/dev/null)" || {
+    printf 'Check out your approved main tag before deploying.\n' >&2
+    false
+  }; } &&
+  { openssl dgst -sha256 -r "$E30_ZIP" | cmp -s - "$E30_CHECKSUM" || {
+    printf 'The release ZIP is missing or differs from the approved checksum.\n' >&2
+    false
+  }; } &&
+  e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
 whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
 set define on
 define DEFAULTS_FILE = '"$E29_MAPPING"'
-project deploy -file artifact/e30-name-limit-1.3.1.zip
+project deploy -file "$E30_ZIP"
 exit
 SQL
 ```
@@ -699,4 +741,4 @@ python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.3.2</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.4.0</a></footer>
