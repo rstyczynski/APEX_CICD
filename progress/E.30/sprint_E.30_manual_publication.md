@@ -1,5 +1,11 @@
 # E.30 manual publication
 
+## Oracle SQL Developer for VS Code edition 3.1.0
+
+[Pages deployment 48867357640](https://github.com/rstyczynski/APEX_CICD/actions/runs/48867357640) published `c4bb7bab14d61b9ce935cb655f36b68b849d4630` from source `61c59ae0b01095c94acd4bc26e9bc1c09e1701b4`. Chrome verified the [canonical lab](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode) and [E.30 alias](https://rstyczynski.github.io/APEX_CICD/training/e30/?mode=vscode) in CLI and VS Code modes. It checked the footer, prior packaging bookmark, Oracle SQL copy control, capture zoom and all 51 walkthrough screenshots. The four live HTML responses and 102 screenshot responses matched the published bytes.
+
+The [v4 qualification and replay](tests/sqlcl-25.4.2-qualification.md#hosted-ci-and-oracle-sql-developer-replay) records the successful hosted receiving CI, Oracle SQLcl and SQL Worksheet replay, and disposal of the temporary database target. It covers PBI-130, the VS Code mode under FR-14, and NFR-5 toolchain compatibility.
+
 ## Restart guidance edition 2.4.2
 
 [Pages deployment 48800869277](https://github.com/rstyczynski/APEX_CICD/actions/runs/48800869277) published `1294cdc4c1ba6875637341b51a4b127c21749768` from source `eef80fe`. Both modes on both routes returned the expected page with the protected-main callout and the restart link before receiver cloning. The displayed baseline block stopped before download for an unowned fixture and invoked the expected tool sequence for an owned fixture. [BUG-181](../../BUGS.md#bug-181--e30-baseline-download-starts-after-provisioning-refuses-an-occupied-target)
