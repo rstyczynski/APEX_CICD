@@ -38,29 +38,101 @@ The diagram shows each branch’s role. In your practice run, build the native Z
 <div id="prepare-one-isolated-training-workspace" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="acquire-the-actual-repositories-and-inspect-the-baseline" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Use a fresh exercise folder. Follow E.29 through **Confirm the baseline**.
+E.29 transferred a page in the Hello/World app. Here you’ll receive a World-name rule and promote it through develop, release and main. Start in a new Bash terminal with the tools and Oracle/APEX lab from the [Foundation prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/). E.30 supplies its own exercise folder and app. It installs the same 1.1.4 baseline used in E.29.
 
-::: {.cli}
+### Select the lab and tools
 
-[E.29 Chapter 1 · Prepare the lab and install the baseline (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli#prepare-the-exact-application-and-toolchain)
+The defaults below use the local Podman lab. For an existing training PDB, use its Oracle service and ORDS base URL. If you installed the pinned tools in a custom checkout, set `E29_PREPARED_TOOLS` to that checkout’s tools folder before running the block.
 
-:::
+```bash
+export E29_DB_CONNECT="//127.0.0.1:1521/FREEPDB1"
+export E29_ORDS_URL="http://127.0.0.1:8080/ords/"
+
+for tools in "${E29_PREPARED_TOOLS:-$HOME/apex-cicd-training-progress/.local-apex/tools}" \
+  "$HOME"/apex-cicd-training-rebuild.*/.local-apex/tools; do
+  if [[ -x $tools/jdk-21.0.12.1+1/Contents/Home/bin/java &&
+        -x $tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql ]]; then
+    export JAVA_HOME="$tools/jdk-21.0.12.1+1/Contents/Home"
+    export PATH="$JAVA_HOME/bin:$tools/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"
+    break
+  fi
+done
+```
+
+### Clone the receiver {#clone-your-receiver}
+
+The checkout contains the current exercise’s setup and native project. Its baseline tag identifies the starting tree for your PRs.
+
+```bash
+E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
+E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e30-lesson.XXXXXX") &&
+  git clone --branch training/e30/standalone-baseline \
+    "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
+  cd "$E29_WORK/receiver" &&
+  printf 'Exercise folder: %s\n' "$E29_WORK"
+```
 
 ::: {.vscode}
 
-[E.29 Chapter 1 · Prepare the lab and install the baseline (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode#prepare-the-exact-application-and-toolchain)
+Use a Bash terminal in your Foundation training window. To open the receiver in its own VS Code window, run this from the checkout.
+
+```bash
+code --new-window .
+```
 
 :::
 
-E.29 supplies the tool check, PDB setup, saved connection `e29_target`, app `829003`, the target mapping and the exact 1.1.4 ZIP. Keep that Bash session open. If you already finished the E.29 page update, clean up that run in E.29 before starting a fresh baseline.
+### Prepare the E.30 database target
 
-On the local lab, open [Hello/World app 829003](http://127.0.0.1:8080/ords/f?p=829003:1). With your own PDB, use the app link E.29 initialization printed. Sign in as `LAB_USER` with the password you entered during the E.29 lab setup or received from your lab operator. Confirm that the Home page shows **Create greeting**, then check that Greeting history includes **Hello World**.
+The tool check verifies the pinned Java and SQLcl builds and your GitHub CLI sign-in. The provisioning command connects to the selected PDB as SYS and checks APEX and ORDS. It creates `E30_LEARNER`, reserves app `830016`, and saves the SQLcl connection in this exercise folder. It uses the shared training workspace when it already exists. At the hidden prompt, enter the SYS password for your lab. If setup asks for a new `LAB_USER` password, save it for the browser step.
 
-::: {.vscode}
+For a prepared local Podman lab, get the SYS password in a private terminal if you need it.
 
-Use the same isolated **Dark Modern** VS Code window and integrated Bash terminal from E.29. If you need a new window, follow [E.29’s training-window setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode#set-up-the-training-window) and the E.29 tool check in that terminal before initialization. Use Source Control to inspect the two SQL files. Run the Git, GitHub CLI and SQLcl commands below in the integrated terminal.
+```bash
+sed -n 's/^ORACLE_PASSWORD=//p' \
+  "${APEX_TRAINING_STATE_DIR:-$HOME/.config/apex-cicd-training}/platform.env"
+```
 
-:::
+<details>
+<summary>View the provisioning SQL</summary>
+
+{{WORKSPACE_SQL}}
+
+{{CREATE_TARGET_SQL}}
+
+</details>
+
+```bash
+E29_SQL_HOME="$E29_WORK/private/sqlcl"
+E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+
+bash sprint-work/E.29/check-tools.sh &&
+  source sprint-work/E.29/checks.sh &&
+  python3 sprint-work/E.30/training_target.py prepare "$E29_WORK"
+```
+
+Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
+
+### Install and confirm the 1.1.4 baseline
+
+Download the original E.29 baseline ZIP. SQLcl installs it in the E.30 app using the local project metadata and the E.30 mapping. A fresh install applies 36 changesets.
+
+```bash
+gh release download training-bug69-legacy \
+  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
+  --pattern e29-baseline-bug69-1.1.4.zip --dir artifact &&
+  e29_check_project &&
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+set define on
+define DEFAULTS_FILE = '"$E29_MAPPING"'
+project deploy -file artifact/e29-baseline-bug69-1.1.4.zip
+exit
+SQL
+```
+
+Open [the local E.30 app](http://127.0.0.1:8080/ords/f?p=830016:1), or use the URL printed by setup for your training PDB. Sign in as `LAB_USER` with the password you set during provisioning or received from your lab operator. Confirm that Home shows **Create greeting** and **Greeting history** contains **Hello World**.
 
 ## 2. Receive the partner’s name-limit change {#partner}
 
@@ -68,37 +140,13 @@ Use the same isolated **Dark Modern** VS Code window and integrated Bash termina
 <div id="map-partner-tags" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="follow-both-linked-transfers-and-their-selected-order" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Use the Bash session from Chapter 1. Sign in to GitHub CLI with an account that can push practice branches to the receiver, as in E.29.
-
-### Clone the receiver {#clone-your-receiver}
-
-This URL is shared by every run. Your branches will start from the training baseline tag in the clone.
-
-```bash
-E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
-E30_PARTNER=rstyczynski/APEX_CICD_E.30_Name_Limit_Partner
-E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/2"
-git clone "https://github.com/$E30_RECEIVER.git" "${E29_WORK:?Complete Chapter 1 first}/receiver" &&
-  cd "$E29_WORK/receiver"
-```
-
-::: {.vscode}
-
-With the `code` command on PATH, open the receiver in a separate editor window. Keep the original integrated Bash session open so it retains the E.29 connection and mapping variables. In Explorer, open `src/database/e29_author/tables/world_name_policy.sql` once the cherry-pick is complete.
-
-```bash
-code --new-window .
-```
-
-![Explorer shows the disposable receiver and the selected policy-table source.](name-limit-vscode-source.png){style="--preview-width: 100%"}
-
-:::
-
-Continue the terminal steps in the original Bash session in the receiver.
+Use the E.30 Bash terminal in the receiver. In VS Code, use the Source Control view to inspect the two SQL files after the cherry-pick.
 
 ### Add the partner remote
 
 ```bash
+E30_PARTNER=rstyczynski/APEX_CICD_E.30_Name_Limit_Partner
+E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/2"
 git remote add partner "https://github.com/$E30_PARTNER.git"
 ```
 
@@ -135,9 +183,9 @@ git config user.name "Foundation Training" &&
   git config user.email foundation-training@example.invalid &&
   git config --local --add credential.https://github.com.helper "" &&
   git config --local --add credential.https://github.com.helper '!gh auth git-credential' &&
-  git branch "$E30_DEVELOP" training/e30/learner-baseline &&
-  git branch "$E30_RELEASE" training/e30/learner-baseline &&
-  git branch "$E30_MAIN" training/e30/learner-baseline &&
+  git branch "$E30_DEVELOP" training/e30/standalone-baseline &&
+  git branch "$E30_RELEASE" training/e30/standalone-baseline &&
+  git branch "$E30_MAIN" training/e30/standalone-baseline &&
   git switch -c "$E30_FEATURE" "$E30_DEVELOP"
 ```
 
@@ -314,7 +362,7 @@ SQL
 
 ### Deploy to the baseline app
 
-Check that the E.29 initialization and baseline installation are complete. This uses the same mapping and saved connection, and installs the ZIP built from your merged PR. Look for `Liquibase: Update has been successful`.
+Check that you installed the baseline in Chapter 1. This uses the E.30 mapping and saved connection to install the ZIP built from your merged PR. Look for `Liquibase: Update has been successful`.
 
 ```bash
 e29_check_project &&
@@ -330,7 +378,7 @@ SQL
 
 ### Confirm the greeting and the new limit
 
-Reload [the same APEX app](http://127.0.0.1:8080/ords/f?p=829003:1). If prompted, sign in as `LAB_USER` with the password you used for the baseline. On the prepared lab Mac, run this in a private Bash terminal to display it.
+Reload [the same APEX app](http://127.0.0.1:8080/ords/f?p=830016:1). If prompted, sign in as `LAB_USER` with the password you used for the baseline. On the prepared lab Mac, run this in a private Bash terminal to display it.
 
 ```bash
 cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
@@ -421,19 +469,18 @@ E.30 is complete when the app saves a normal greeting, World entries shows the e
 <div id="cleanup-remove-this-tutorials-training-targets" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="run-target-cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Close the app and use E.29’s cleanup chapter to remove this run’s app and schema with the original database settings. If you choose to remove the exercise folder, that also removes the receiving clone. Your practice PRs remain available for review on GitHub.
+Close the app. In the receiver’s Bash terminal, use the Oracle service and ORDS URL from Chapter 1. The cleanup command verifies the recorded PDB and schema ownership, then removes the E.30 app and schema. Enter the lab’s SYS password at the hidden prompt. Keep the exercise folder and PRs if you want to review the run.
 
-::: {.cli}
+<details>
+<summary>View the cleanup SQL</summary>
 
-[E.29 Cleanup (CLI)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=cli#cleanup)
+{{CLEANUP_TARGET_SQL}}
 
-:::
+</details>
 
-::: {.vscode}
-
-[E.29 Cleanup (VS Code)](https://rstyczynski.github.io/APEX_CICD/training/foundation/apex-page-transfer-and-migration/?mode=vscode#cleanup)
-
-:::
+```bash
+python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
+```
 
 <div id="maintainer-native-sequence-and-complete-sql-source" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="provision-a-local-podman-authoring-clone" class="chapter-anchor-alias" aria-hidden="true"></div>
