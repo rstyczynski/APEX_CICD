@@ -242,7 +242,7 @@ request exercise, sign in with a GitHub account that has write access to
 the E.29 receiver. Choose a new exercise folder for each replay.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e29-lesson.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--filter</span><span class="op">=</span>blob:none <span class="at">--sparse</span> <span class="dt">\</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v3.2.0 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span> training/e29/walkthrough-v3.2.1 <span class="dt">\</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  https://github.com/rstyczynski/APEX_CICD.git <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/progress&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set <span class="at">--no-cone</span> <span class="st">&#39;/sprint-work/E.29/&#39;</span> <span class="st">&#39;/progress/E.29/tests/&#39;</span> <span class="st">&#39;/docs/training/scripts/&#39;</span> <span class="kw">&amp;&amp;</span></span>
@@ -369,16 +369,18 @@ the progress-root check and resulting checkout path.</figcaption>
 </section>
 <section id="create-the-migration-schema-and-save-its-sqlcl-connection" class="level3">
 <h3>Initialize the training database</h3>
-<p>Run this once in your lab’s Bash terminal. Enter the selected PDB’s
-<strong>SYS password</strong> at the hidden prompt. For local Podman,
-use the <code>ORACLE_PASSWORD</code> in the <a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup">platform
-credentials file</a>.</p>
-<p>The script checks APEX and ORDS and prepares the
-<code>E1_DEV_C</code> workspace. If the workspace is missing, choose and
-save the new <code>LAB_USER</code> password when prompted. On a prepared
-workspace, use its existing <code>LAB_USER</code> password. Setup
-creates the <code>E29_QUALIFIED</code> schema and saves the SQLcl
-connection for both deployments.</p>
+<p>Run this once in your lab’s Bash terminal. With the default local
+Podman URLs, the script uses Oracle OS authentication inside the running
+<code>apex-db</code> container. It uses the <code>E1_DEV_C</code>
+workspace and <code>LAB_USER</code> from local lab setup.</p>
+<p>For your own Oracle PDB, enter the SYS password from your lab
+operator at the hidden prompt. If your own PDB uses
+<strong>both</strong> of the sample loopback URLs, first run
+<code>export E29_DB_ROUTE=existing</code>. If its workspace is missing,
+choose and save the new <code>LAB_USER</code> password when
+prompted.</p>
+<p>Setup creates the <code>E29_QUALIFIED</code> schema and saves the
+SQLcl connection for both deployments.</p>
 <details>
 <summary>
 View the initialization SQL
@@ -1148,7 +1150,8 @@ finished E.29.</p>
 <h2>Cleanup</h2>
 <p>Run this with the same two endpoint values to remove the exercise app
 and schema. The workspace and <code>LAB_USER</code> remain available for
-your next run. Enter the training database’s SYS password at the hidden
+your next run. Cleanup uses the database route selected during
+initialization. For your own PDB, enter its SYS password at the hidden
 prompt. Keep the target if you plan to use it for the advanced exercise.
 After database cleanup, answer <code>y</code> to remove the entire
 exercise folder, including its checkouts and logs, or press Enter to
@@ -1164,7 +1167,7 @@ lesson · E.30 Partner branches and releases (CLI)</a></p>
 lesson · E.30 Partner branches and releases (VS Code)</a></p>
 </div>
 </section>
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/0c5cec4a2d5f4003e26a61d46a21aec4984c32f8/progress/E.29/sprint_E.29_lesson.md#version-history">3.2.0</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v3.2.1/progress/E.29/sprint_E.29_lesson.md#version-history">3.2.1</a></footer>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }
