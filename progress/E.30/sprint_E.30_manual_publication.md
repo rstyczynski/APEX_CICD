@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Embedded verification edition 2.2.1
+
+[Pages deployment 48776256332](https://github.com/rstyczynski/APEX_CICD/actions/runs/48776256332) served `2ab2810fe9fb90a9cb84ca3eae609032afa81cf1` from source `ca80448`. In CLI and VS Code on both Pages routes, the browser verified the earlier verification bookmark, exact copy output for the receiver and verification commands, and copy feedback clear of the header. The generated clone block succeeded with an existing materials folder present. The exact generated verification block passed against a separate native 1.3.1 deployment and the test target was removed. [BUG-179](../../BUGS.md#bug-179--e30-requires-a-separate-checkout-for-one-sql-file)
+
 ## World entries edition 2.2.0
 
 [Pages deployment 48768375175](https://github.com/rstyczynski/APEX_CICD/actions/runs/48768375175) served `fc21662ce5d7c3a9cd3c7ed8ce9b1880adfed1d0` from source `a016d9f`. The browser confirmed the demo anchor, screenshot and exact copied setup command in CLI and VS Code on both Pages routes. The two isolated Oracle/APEX verification targets were removed after the [native and browser replay](tests/world-entry-validation.md).
