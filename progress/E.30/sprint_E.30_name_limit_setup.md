@@ -1,6 +1,8 @@
 # Prepare the E.30 name-limit exercise
 
-The trainer supplies a fresh receiving repository, a partner repository and the partner’s source PR URL. Use dedicated synthetic GitHub repositories with merge commits enabled. Each run uses its own receiver because the learner promotes the real `develop`, `release` and `main` branches and publishes `v1.1.0`.
+The standard lesson uses the [existing receiver](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay), [partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner), and [source PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/1). Each learner starts practice branches from `training/e30/learner-baseline`. The table and package change are fixed at the partner tag `training/e30/name-limit`.
+
+The following procedure is for maintainers preparing a separate pair for a protected release rehearsal.
 
 ## Seed both repositories from E.29
 
@@ -79,4 +81,4 @@ git --no-pager log --oneline v1.0.0..feature/name-limit
 
 Before proceeding, check that GitHub has queued the required workflow on the pull request. Open the PR’s **Checks** tab and compare the candidate reported by the workflow with the current PR. A rerun on another branch does not qualify the PR. If a check is missing, keep the PR open and resolve the workflow event with the trainer before merging.
 
-For the next learner, prepare a new receiver at the same seed. The completed receiver retains the PRs, its tags and the release asset.
+Keep the completed protected replay’s PRs, tags and release asset. Use the existing receiver and run-specific branches for the standard learner walkthrough.

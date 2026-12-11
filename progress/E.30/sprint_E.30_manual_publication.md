@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Known repositories edition 2.1.0
+
+The [learner replay](tests/known-repositories-replay.md) identifies the pinned inputs, four checked practice PRs, and native ZIP built and deployed from the learner’s own merge. The standard path uses the documented repositories and isolates each learner’s branches by suffix.
+
 ## Name-limit edition 2.0.0
 
 Edition **2.0.0** is live in [CLI mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli) and [VS Code mode](https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=vscode). The [Pages deployment](https://github.com/rstyczynski/APEX_CICD/actions/runs/48670224050) published `3c0105f5eb5cd668caeeca366cb185bda7e74728` from source `4c159c1303700a6fa0869198bbc755d8f56880dc`.

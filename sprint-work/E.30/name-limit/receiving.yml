@@ -1,7 +1,7 @@
 name: E30 receiving checks
 on:
   pull_request:
-    branches: [develop, release, main]
+    branches: [develop, release, main, 'develop-e30-*', 'release-e30-*', 'main-e30-*']
 permissions:
   contents: read
 jobs:

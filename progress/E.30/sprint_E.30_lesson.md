@@ -15,9 +15,11 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 
 ![The partner feature enters the receiver through a feature PR, advances through develop, release and main, and returns to develop.](branching-model.png){style="--preview-width: 100%"}
 
-The receiving `feature/name-limit` starts from `develop`. The feature PR checks the incoming change as a unit. The release PR checks the candidate on `release`. The main PR puts that tested source and its frozen distribution on `main`. The return PR brings the delivered history back to `develop`, so the next feature starts from the released state.
+The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/1) contains the table and package change.
 
-The practice receiver’s baseline and delivery tags are `v1.0.0` and `v1.1.0`. The matching SQLcl package versions are 1.1.4 and 1.3.0. These tags belong to the trainer’s exercise repositories. The package version identifies the native release inside the ZIP.
+As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next two PRs promote that tree to your main branch, and the return PR brings the released history back to your develop branch.
+
+The diagram uses the branch roles. The shared [protected replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pulls?q=is%3Apr+is%3Amerged) and [published 1.3.0 ZIP](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/releases/tag/v1.1.0) use the shared branch names and tag `v1.1.0`. In your practice run, the same native package version is built from your own merged main branch.
 
 ::: {.cli}
 
@@ -66,22 +68,33 @@ Use the same isolated **Dark Modern** VS Code window and integrated Bash termina
 <div id="map-partner-tags" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="follow-both-linked-transfers-and-their-selected-order" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Get the assigned receiving and partner repositories, the source PR URL, and the E.30 materials checkout from your trainer. The receiver is dedicated to your run. Its `main`, `release` and `develop` start at `v1.0.0`, which uses the unchanged E.29 project from `training-bug69-legacy` with the E.30 receiving workflow. The partner published the reviewed single-commit change on `feature/name-limit`. [Trainer preparation](sprint_E.30_name_limit_setup.md)
+Use the Bash session from Chapter 1. Sign in to GitHub CLI with an account that can push practice branches to the receiver, as in E.29.
 
-### Clone your receiver
+### Get the E.30 verification SQL
 
-Use the GitHub `owner/repository` for each repository. Give the absolute path to the checkout of the E.30 materials, where the trainer supplied the verification SQL.
+Clone the fixed materials tag into the exercise folder. The sparse checkout brings in the SQL used in Chapter 4.
 
 ```bash
-read -r -p "Receiving owner/repository: " E30_RECEIVER
-read -r -p "Partner owner/repository: " E30_PARTNER
-read -r -p "Partner source PR URL: " E30_SOURCE_PR
-read -r -p "E.30 materials checkout path: " E30_PROGRESS
-E30_CHECK="$E30_PROGRESS/sprint-work/E.30/name-limit/check-release.sql"
+test -d "$E29_WORK" && test -d "$E29_SQL_HOME" && test -r "$E29_MAPPING" &&
+  git clone --depth 1 --filter=blob:none --sparse \
+    --branch training/e30/name-limit-materials-v1 \
+    https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/e30-materials" &&
+  git -C "$E29_WORK/e30-materials" sparse-checkout set --no-cone \
+    '/sprint-work/E.30/name-limit/check-release.sql'
+```
 
-test -d "$E29_WORK" && test -d "$E29_SQL_HOME" &&
-  test -r "$E29_MAPPING" && test -r "$E30_CHECK" &&
-  gh repo clone "$E30_RECEIVER" "$E29_WORK/receiver" &&
+### Clone the receiver
+
+This URL is shared by every run. Your branches will start from the training baseline tag in the clone.
+
+```bash
+E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
+E30_PARTNER=rstyczynski/APEX_CICD_E.30_Name_Limit_Partner
+E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/1"
+E30_CHECK="$E29_WORK/e30-materials/sprint-work/E.30/name-limit/check-release.sql"
+
+test -r "$E30_CHECK" &&
+  git clone "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
   cd "$E29_WORK/receiver"
 ```
 
@@ -99,35 +112,49 @@ code --new-window .
 
 Continue the terminal steps in the original Bash session in the receiver.
 
-### Fetch the partner branch
-
-Run this in the receiver. The fetch writes the selected branch to a named remote-tracking ref. Normal Git tag following stays enabled.
+### Add the partner remote
 
 ```bash
-git remote add partner "https://github.com/$E30_PARTNER.git" &&
-  git fetch partner feature/name-limit
+git remote add partner "https://github.com/$E30_PARTNER.git"
+```
+
+### Fetch the selected partner change
+
+Fetch the fixed tag that selects the commit from the source PR.
+
+```bash
+git fetch partner tag training/e30/name-limit
 ```
 
 ### Compare the source before applying it
 
-The list should contain one commit and the diff should change `tables/world_name_policy.sql` and `package_bodies/lab_runtime.sql`. The table can hold one override. The package uses 80 when the table is empty and checks the trimmed World entry before inserting history.
+The list contains one commit. Its diff adds `tables/world_name_policy.sql` and updates `package_bodies/lab_runtime.sql`. The table can hold one override. The package uses 80 when the table is empty and checks the trimmed World entry before inserting history.
 
 ```bash
-git --no-pager log --oneline v1.0.0..partner/feature/name-limit
-git --no-pager diff v1.0.0...partner/feature/name-limit -- src
+git --no-pager log --oneline v1.0.0..training/e30/name-limit
+git --no-pager diff v1.0.0...training/e30/name-limit -- src
 ```
 
-### Start from the baseline on develop
+### Create your practice branches
 
-Set a repository-local training identity so the cherry-pick works on a fresh machine. The checks stop this practice run if the assigned receiver has already advanced.
+The suffix comes from the fresh exercise folder. Each run has its own feature branch and its own three PR bases. The shared `develop`, `release`, and `main` branches remain available as the completed example. This clone uses the GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.
 
 ```bash
+E30_SUFFIX=${E29_WORK##*.}
+E30_DEVELOP="develop-e30-$E30_SUFFIX"
+E30_RELEASE="release-e30-$E30_SUFFIX"
+E30_MAIN="main-e30-$E30_SUFFIX"
+E30_FEATURE="feature-name-limit-e30-$E30_SUFFIX"
+E30_TAG="v1.1.0-e30-$E30_SUFFIX"
+
 git config user.name "Foundation Training" &&
   git config user.email foundation-training@example.invalid &&
-  test "$(git rev-parse origin/develop origin/release origin/main | sort -u)" = \
-    "$(git rev-parse 'v1.0.0^{commit}')" &&
-  git switch -c develop --track origin/develop &&
-  git switch -c feature/name-limit
+  git config --local --add credential.https://github.com.helper "" &&
+  git config --local --add credential.https://github.com.helper '!gh auth git-credential' &&
+  git branch "$E30_DEVELOP" training/e30/learner-baseline &&
+  git branch "$E30_RELEASE" training/e30/learner-baseline &&
+  git branch "$E30_MAIN" training/e30/learner-baseline &&
+  git switch -c "$E30_FEATURE" "$E30_DEVELOP"
 ```
 
 ### Cherry-pick the change
@@ -135,9 +162,9 @@ git config user.name "Foundation Training" &&
 `-x` includes the partner commit’s identity in the new commit. Compare the complete result with `develop` before generating any release files.
 
 ```bash
-git cherry-pick -x partner/feature/name-limit &&
+git cherry-pick -x training/e30/name-limit &&
   git --no-pager log -1 &&
-  git --no-pager diff develop...HEAD
+  git --no-pager diff "$E30_DEVELOP"...HEAD
 ```
 
 ::: {.vscode}
@@ -153,21 +180,20 @@ git cherry-pick -x partner/feature/name-limit &&
 
 ### Stage and verify the committed source
 
-The slash in `feature/name-limit` is part of the published branch name. Use a short-lived, slashless local branch for SQLcl staging because the pinned client has a known slash-path issue. Stage the committed source against the local `develop` baseline, then check the candidate.
+The receiving feature name has no slash so the pinned SQLcl client can stage it directly. Stage your committed source against your local develop baseline.
 
 ```bash
 e29_check_project &&
-  git switch -c stage-name-limit &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
 whenever sqlerror exit failure rollback
 whenever oserror exit failure rollback
-project stage -branch-name develop
-project verify -compared-branch-name develop -verbose
+project stage -branch-name $E30_DEVELOP
+project verify -compared-branch-name $E30_DEVELOP -verbose
 exit
 SQL
 ```
 
-Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/stage-name-limit/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `package_bodies/lab_runtime.sql`. SQLcl places the table change before the package that reads it.
+Continue when PROJECT reports zero verification errors. Open `dist/releases/next/changes/<your-feature-branch>/stage.changelog.xml` and confirm `tables/world_name_policy.sql` precedes `package_bodies/lab_runtime.sql`. SQLcl places the table change before the package that reads it.
 
 ::: {.vscode}
 
@@ -177,7 +203,7 @@ Continue when PROJECT reports zero verification errors. Open `dist/releases/next
 
 ### Freeze the 1.3.0 candidate
 
-Record the staged distribution as native release 1.3.0. Commit the generated files, then advance your published feature branch to include that commit.
+Record the staged distribution as native release 1.3.0. Commit the generated files on your feature branch so the same distribution travels through all three PRs.
 
 ```bash
 e29_check_project &&
@@ -192,25 +218,36 @@ SQL
 ```bash
 test -f dist/releases/1.3.0/release.changelog.xml &&
   git add -- .dbtools/project.config.json dist/releases &&
-  git commit -m "build: freeze World name-limit release 1.3.0" &&
-  git switch feature/name-limit &&
-  git merge --ff-only stage-name-limit
+  git commit -m "build: freeze World name-limit release 1.3.0"
+```
+
+### Push your practice bases
+
+Publish the three bases before opening the feature PR.
+
+```bash
+git push --atomic origin "$E30_DEVELOP" "$E30_RELEASE" "$E30_MAIN"
+```
+
+### Push your feature
+
+```bash
+git push -u origin "$E30_FEATURE"
 ```
 
 ### Open the receiving PR
 
-Push only the feature branch to your assigned receiver. Link the original partner PR so reviewers can compare the source, the received diff and the staged release.
+Link the original partner PR so reviewers can compare the source, the received diff and the staged release.
 
 ```bash
-git push -u origin feature/name-limit &&
-  E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
-    --base develop --head feature/name-limit \
-    --title "Receive the partner World-name limit" \
-    --body "Partner source: $E30_SOURCE_PR. Review WORLD_NAME_POLICY, LAB_RUNTIME and the generated 1.3.0 release.") &&
+E30_FEATURE_PR=$(gh pr create --repo "$E30_RECEIVER" \
+  --base "$E30_DEVELOP" --head "$E30_FEATURE" \
+  --title "Receive the partner World-name limit ($E30_SUFFIX)" \
+  --body "Partner source: $E30_SOURCE_PR. Review the table, package body and frozen release.") &&
   gh pr view "$E30_FEATURE_PR" --web
 ```
 
-In **Files changed**, review the two source objects and the generated change order. The [example receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/1/changes) shows both under `src/database/e29_author`. Your PR number and receiver can differ.
+In **Files changed**, review the two source objects and the generated change order. The [example receiving PR](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/1/changes) shows both under `src/database/e29_author`. Your PR number and branch suffix will differ.
 
 ::: {.vscode}
 
@@ -218,48 +255,48 @@ In **Files changed**, review the two source objects and the generated change ord
 
 :::
 
-Wait for the required receiving check on this PR and merge the reviewed candidate with a merge commit. If GitHub has not started the check, ask the trainer to verify the PR’s workflow event before merging.
+Wait for the receiving check on your PR and merge the reviewed candidate with a merge commit. If GitHub is still scheduling the check, refresh the PR and rerun the block when the check appears.
 
 ```bash
-gh pr checks "$E30_FEATURE_PR" --required --watch &&
+gh pr checks "$E30_FEATURE_PR" --watch &&
   gh pr merge "$E30_FEATURE_PR" --merge
 ```
 
 ::: {.vscode}
 
-![Integrated Bash shows the feature PR merged to develop, the successful required check, and the next PR from develop to release.](name-limit-vscode-hosted-prs.png){style="--preview-width: 100%"}
+![Completed protected replay showing the feature PR merged to develop and the next promotion PR.](name-limit-vscode-hosted-prs.png){style="--preview-width: 100%"}
 
 :::
 
 ### Promote develop to release
 
-The release PR takes the accepted `develop` tree to `release`. Open the PR, confirm its source and target, and check its required result before merging.
+The release PR takes your merged develop tree to your release branch. Open the PR, confirm both suffixes, and wait for its own receiving check.
 
 ```bash
 E30_RELEASE_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base release --head develop --title "Promote the 1.3.0 candidate" \
+  --base "$E30_RELEASE" --head "$E30_DEVELOP" --title "Promote the 1.3.0 candidate ($E30_SUFFIX)" \
   --body "Receiving review: $E30_FEATURE_PR.") &&
   gh pr view "$E30_RELEASE_PR" --web
 ```
 
 ```bash
-gh pr checks "$E30_RELEASE_PR" --required --watch &&
+gh pr checks "$E30_RELEASE_PR" --watch &&
   gh pr merge "$E30_RELEASE_PR" --merge
 ```
 
 ### Promote release to main
 
-Review the release-to-main PR and merge after its own required check passes.
+Review the release-to-main PR and merge after its own receiving check passes.
 
 ```bash
 E30_MAIN_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base main --head release --title "Deliver the World name-limit release" \
+  --base "$E30_MAIN" --head "$E30_RELEASE" --title "Deliver the World name-limit release ($E30_SUFFIX)" \
   --body "Checked release candidate: $E30_RELEASE_PR.") &&
   gh pr view "$E30_MAIN_PR" --web
 ```
 
 ```bash
-gh pr checks "$E30_MAIN_PR" --required --watch &&
+gh pr checks "$E30_MAIN_PR" --watch &&
   gh pr merge "$E30_MAIN_PR" --merge
 ```
 
@@ -274,15 +311,14 @@ gh pr checks "$E30_MAIN_PR" --required --watch &&
 
 ### Tag the reviewed main commit
 
-Read the merge commit from the PR and confirm the remote tracking branch is still at that revision. Create the tag in the assigned receiver.
+Fast-forward your local practice main to the merged PR, then give that commit a local practice tag.
 
 ```bash
-git fetch origin &&
+git switch "$E30_MAIN" &&
+  git pull --ff-only origin "$E30_MAIN" &&
   E30_MAIN_SHA=$(gh pr view "$E30_MAIN_PR" --json mergeCommit --jq .mergeCommit.oid) &&
-  test "$(git rev-parse origin/main)" = "$E30_MAIN_SHA" &&
-  git switch --detach origin/main &&
-  git tag -a v1.1.0 -m "World name-limit training release" &&
-  git push origin refs/tags/v1.1.0
+  test "$(git rev-parse HEAD)" = "$E30_MAIN_SHA" &&
+  git tag -a "$E30_TAG" -m "World name-limit training release"
 ```
 
 ### Generate the native ZIP from the tag
@@ -290,7 +326,7 @@ git fetch origin &&
 SQLcl packages the frozen distribution on the checked-out revision. Continue when it reports `Your artifact has been generated e30-name-limit-1.3.0.zip`.
 
 ```bash
-git switch --detach v1.1.0 &&
+git switch --detach "$E30_TAG" &&
   e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
 whenever sqlerror exit failure rollback
@@ -300,17 +336,9 @@ exit
 SQL
 ```
 
-Attach the ZIP to a draft release so you can qualify the exact file before publishing.
-
-```bash
-gh release create v1.1.0 artifact/e30-name-limit-1.3.0.zip \
-  --repo "$E30_RECEIVER" --verify-tag --draft \
-  --title "World name-limit release" --notes "Promoted in $E30_MAIN_PR."
-```
-
 ### Deploy to the baseline app
 
-Check that the E.29 initialization and baseline installation are complete. This uses the same mapping and saved connection, and installs the ZIP you attached to the release. Look for `Liquibase: Update has been successful`.
+Check that the E.29 initialization and baseline installation are complete. This uses the same mapping and saved connection, and installs the ZIP built from your merged PR. Look for `Liquibase: Update has been successful`.
 
 ```bash
 e29_check_project &&
@@ -354,32 +382,26 @@ E30_NAME_LIMIT_PASS: 80 saved, 81 refused, boundary rows rolled back
 
 :::
 
-Publish the qualified release.
-
-```bash
-gh release edit v1.1.0 --repo "$E30_RECEIVER" --draft=false
-```
-
 ## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
 
-Create and review a return PR from `main` to `develop`. It brings back the released merge history even if the source tree already matches.
+Create and review a return PR from your practice main to your practice develop. It brings back the released merge history even if the source tree already matches.
 
 ```bash
 E30_RETURN_PR=$(gh pr create --repo "$E30_RECEIVER" \
-  --base develop --head main --title "Return the 1.3.0 release to develop" \
-  --body "Delivered as v1.1.0 through $E30_MAIN_PR.") &&
+  --base "$E30_DEVELOP" --head "$E30_MAIN" --title "Return the 1.3.0 release ($E30_SUFFIX)" \
+  --body "Delivered through $E30_MAIN_PR with local tag $E30_TAG.") &&
   gh pr view "$E30_RETURN_PR" --web
 ```
 
 ```bash
-gh pr checks "$E30_RETURN_PR" --required --watch &&
+gh pr checks "$E30_RETURN_PR" --watch &&
   gh pr merge "$E30_RETURN_PR" --merge &&
   git fetch origin &&
-  git merge-base --is-ancestor v1.1.0 origin/develop &&
-  printf 'Released v1.1.0 is in develop.\n'
+  git merge-base --is-ancestor "$E30_TAG" "origin/$E30_DEVELOP" &&
+  printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"
 ```
 
-E.30 is complete when the app can save a normal greeting, SQL confirms both boundary cases, and the released tag is an ancestor of `develop`.
+E.30 is complete when the app can save a normal greeting, SQL confirms both boundary cases, and the released tag is an ancestor of your develop branch.
 
 ## Cleanup {#cleanup}
 
@@ -387,7 +409,7 @@ E.30 is complete when the app can save a normal greeting, SQL confirms both boun
 <div id="cleanup-remove-this-tutorials-training-targets" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="run-target-cleanup" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-Close the app and use E.29’s cleanup chapter to remove this run’s app and schema with the original database settings. If you choose to remove the exercise folder, that also removes the receiving clone. The team’s published release stays in the assigned GitHub repository.
+Close the app and use E.29’s cleanup chapter to remove this run’s app and schema with the original database settings. If you choose to remove the exercise folder, that also removes the receiving clone. Your practice PRs remain available for review on GitHub.
 
 ::: {.cli}
 
@@ -411,7 +433,7 @@ Close the app and use E.29’s cleanup chapter to remove this run’s app and sc
 
 ::: {.vscode}
 
-![Integrated Bash confirms the four protected merges, the returned tag and the scoped cleanup of the replay target.](name-limit-vscode-return.png){style="--preview-width: 100%"}
+![Completed protected replay showing the four PRs, return ancestry and scoped target cleanup.](name-limit-vscode-return.png){style="--preview-width: 100%"}
 
 :::
 
