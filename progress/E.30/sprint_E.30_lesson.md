@@ -67,6 +67,8 @@ done
 
 ### Clone the receiver {#clone-your-receiver}
 
+If you already started E.30 on this PDB, [reopen the owning exercise](#reopen-owning-exercise) before creating another folder. A new terminal leaves the earlier app and schema in place.
+
 The checkout contains the current exercise’s setup and native project. Its baseline tag identifies the starting tree for your PRs.
 
 ```bash
@@ -130,6 +132,8 @@ bash sprint-work/E.29/check-tools.sh &&
 Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
 
 > **If setup reports ORA-20401.** The selected PDB already has an E.30 schema. The folder you just created has no saved connection. Open the earlier exercise that owns the schema and resume there. To start over, run [Cleanup](#cleanup) from the owning exercise first.
+
+<div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true"></div>
 
 <details>
 <summary>Find the owning exercise and reopen its connection</summary>
