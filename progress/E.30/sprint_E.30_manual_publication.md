@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Protected-main note edition 2.4.1
+
+[Pages deployment 48800180290](https://github.com/rstyczynski/APEX_CICD/actions/runs/48800180290) published `76da7449f91a1ec6e955fb461eb68a4e4c2e4238` from source `28b3607`. Both live routes returned the expected page with the protected-main callout before the PR commands. The generated Bash blocks matched 2.4.0, and the receiver ruleset covered shared and practice main branches.
+
 ## Release-branch build edition 2.4.0
 
 [Pages deployment 48799363565](https://github.com/rstyczynski/APEX_CICD/actions/runs/48799363565) published `7ed1ca7551242bc610b122fa354c8030fc96bd21` from source `7583d09`. The browser confirmed the branch diagram, release build command and earlier packaging bookmark in both modes on both Pages routes. The [release replay](tests/release-branch-build.md) records the generated release files, required main PR, identical ZIP deployment and return to develop.

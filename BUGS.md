@@ -1154,3 +1154,12 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The lookup assumed the default platform state directory when the earlier shell variable was absent. Podman rebuilds put the active file in a dated state directory.
 - **Fix.** Use the explicitly selected state directory when set. In a new shell, discover default and rebuilt locations and ask the learner to select the running lab when more than one file exists. Show only `ORACLE_PASSWORD`. Edition 2.3.2 instead reads the build credential from the most recent dated Foundation state file for local provisioning and cleanup.
 - **Verification.** Ran the earlier lookup with synthetic files in fresh Bash. Replayed 2.3.2 from a clean terminal with stdin closed against the real local lab and confirmed no SYS prompt and no password in the log.
+
+## BUG-181 — E.30 baseline download starts after provisioning refuses an occupied target
+
+- **Item** PBI-130 and FR-25, E.30 Chapter 1
+- **Status** fixed
+- **Discovered** 2026-12-11, learner restart
+- **Symptom and cause.** A new exercise folder reached baseline installation after ORA-20401 stopped provisioning on the occupied E.30 schema. The folder had no saved connection and SQLcl reported an unknown connection.
+- **Fix.** Explain how to find and reopen the exercise that owns the target. Check for the current exercise’s ownership marker before baseline download.
+- **Verification.** Confirmed the symptom against the learner’s recorded ownership metadata without changing the app or checkout. Exercised the exact displayed baseline block with owned and unowned fixtures and verified download is skipped for an unowned folder.

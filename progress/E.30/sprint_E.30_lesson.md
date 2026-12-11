@@ -129,14 +129,46 @@ bash sprint-work/E.29/check-tools.sh &&
 
 Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
 
+> **If setup reports ORA-20401.** The selected PDB already has an E.30 schema. The folder you just created has no saved connection. Open the earlier exercise that owns the schema and resume there. To start over, run [Cleanup](#cleanup) from the owning exercise first.
+
+<details>
+<summary>Find the owning exercise and reopen its connection</summary>
+
+This lists receivers with a recorded E.30 target in the default exercise location. Choose the receiver from your earlier run. If you used a different temporary directory, use the exercise path printed when you cloned it.
+
+```bash
+for work in "${TMPDIR:-/tmp}"/e30-lesson.*; do
+  if [[ -s "$work/private/E30_LEARNER.owned" ]]; then
+    printf '%s\n' "$work/receiver"
+  fi
+done
+```
+
+Open that receiver in Bash and use the same lab settings as the original run. Restore the original folder, SQLcl profile and mapping. Continue where you stopped. If you already froze release files on the feature branch, finish that run with the [2.3.2 workflow](https://github.com/rstyczynski/APEX_CICD/blob/f7f13a1/progress/E.30/sprint_E.30_user_manual.md#patch).
+
+```bash
+E29_WORK=$(cd .. && pwd -P)
+E29_SQL_HOME="$E29_WORK/private/sqlcl"
+E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+source sprint-work/E.29/checks.sh
+```
+
+If SQLcl reports **Unknown connection e29_target**, check that `E29_SQL_HOME` points to the original exercise’s `private/sqlcl` directory. If the owning exercise has no usable connection, use its recorded target for [Cleanup](#cleanup) before starting a fresh run.
+
+</details>
+
 ### Install and confirm the 1.1.4 baseline
 
 Download the original E.29 baseline ZIP. SQLcl installs it in the E.30 app using the local project metadata and the E.30 mapping. A fresh install applies 36 changesets.
 
 ```bash
-gh release download training-bug69-legacy \
-  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
-  --pattern e29-baseline-bug69-1.1.4.zip --dir artifact &&
+{ test -s "$E29_WORK/private/E30_LEARNER.owned" || {
+    printf 'Prepare this E.30 target or reopen the owning exercise before installing the baseline.\n' >&2
+    false
+  }; } &&
+  gh release download training-bug69-legacy \
+    --repo rstyczynski/APEX_CICD_E.29_Foundation_2x \
+    --pattern e29-baseline-bug69-1.1.4.zip --dir artifact --skip-existing &&
   e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
 whenever sqlerror exit failure rollback
