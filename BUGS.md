@@ -1152,5 +1152,5 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Status** fixed
 - **Discovered** 2026-12-11, learner replay in a new terminal
 - **Symptom and cause.** The lookup assumed the default platform state directory when the earlier shell variable was absent. Podman rebuilds put the active file in a dated state directory.
-- **Fix.** Use the explicitly selected state directory when set. In a new shell, discover default and rebuilt locations and ask the learner to select the running lab when more than one file exists. Show only `ORACLE_PASSWORD`.
-- **Verification.** Ran the exact rendered Bash block with synthetic files in fresh Bash, including no file, a single rebuild, multiple rebuilds, an explicit override and an empty selection.
+- **Fix.** Use the explicitly selected state directory when set. In a new shell, discover default and rebuilt locations and ask the learner to select the running lab when more than one file exists. Show only `ORACLE_PASSWORD`. Edition 2.3.2 instead reads the build credential from the most recent dated Foundation state file for local provisioning and cleanup.
+- **Verification.** Ran the earlier lookup with synthetic files in fresh Bash. Replayed 2.3.2 from a clean terminal with stdin closed against the real local lab and confirmed no SYS prompt and no password in the log.

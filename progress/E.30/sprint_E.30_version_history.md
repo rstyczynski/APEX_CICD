@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.3.2 · Updated 2026-12-11 14:40 UTC+01:00
+
+1. Local Podman provisioning and cleanup use the SYS credential in the latest dated database installation state file. A separately managed PDB keeps its hidden operator prompt.
+
 ### 2.3.1 · Updated 2026-12-11 14:37 UTC+01:00
 
 1. Show how to find the running Podman lab’s SYS password file from a new terminal, including labs rebuilt into timestamped state directories. Use the same hidden provisioning prompt as E.29. [BUG-180](../../BUGS.md#bug-180--e30-sys-password-lookup-misses-rebuilt-labs)
