@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.1.2 · Updated 2026-12-11 11:03 UTC+01:00
+
+1. Combined tag recovery and ZIP generation in one step. The block finds the merged release-to-main PR, checks its commit, and creates the local tag if needed. [Replay verification](tests/packaging-resume.md)
+
 ### 2.1.1 · Updated 2026-12-11 10:31 UTC+01:00
 
 1. Preserved the original clone, fetch and branch-setup addresses for bookmarks and copied links.
