@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Packaging recovery edition 2.1.2
+
+The [recovery verification](tests/packaging-resume.md) records the missing tag, the guarded recovery and the ZIP from the verified merge. [Pages deployment 48760358787](https://github.com/rstyczynski/APEX_CICD/actions/runs/48760358787) published `d9cfc5dffbb93e9c74b3cc8b5f18b94bcb6432a9` from source `31e8cef20332b4185673c554487a276d563c1eea`. Both modes and both Pages paths showed the new packaging block and copy confirmation. Twenty-seven live resources matched the committed bytes.
+
 ## Known repositories edition 2.1.0
 
 Edition **2.1.1** is live. It preserves the original clone, fetch and branch setup bookmarks. [Pages deployment 48754929966](https://github.com/rstyczynski/APEX_CICD/actions/runs/48754929966) published `d73c67aea8a445c17b94698aef6c9d6e3efec231` from source `9d9127ee8ad67a22eb33b8047831b9c0c2222201`. Both modes passed on the canonical and compatibility routes. The browser confirmed the known repositories, the pinned materials, the absence of the input prompts, copy confirmation and preservation of the clone anchor when switching modes. Twenty-seven live resources matched the committed bytes.
