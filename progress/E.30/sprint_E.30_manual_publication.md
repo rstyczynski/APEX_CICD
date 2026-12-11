@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## World entries edition 2.2.0
+
+[Pages deployment 48768375175](https://github.com/rstyczynski/APEX_CICD/actions/runs/48768375175) served `fc21662ce5d7c3a9cd3c7ed8ce9b1880adfed1d0` from source `a016d9f`. The browser confirmed the demo anchor, screenshot and exact copied setup command in CLI and VS Code on both Pages routes. The two isolated Oracle/APEX verification targets were removed after the [native and browser replay](tests/world-entry-validation.md).
+
 ## Prepared-lab sign-in edition 2.1.4
 
 [Pages deployment 48763659177](https://github.com/rstyczynski/APEX_CICD/actions/runs/48763659177) published `28b95f4e98851e12c7c1f55fde02b22653559d69` from source `6cc6713`. The browser confirmed the sign-in instructions and exact copied Bash block in CLI and VS Code modes on the canonical and compatibility routes. The block ran with a synthetic credential file and returned only the `LAB_USER` field. [BUG-177](../../BUGS.md#bug-177--e30-greeting-check-omits-the-prepared-lab-password-command)
