@@ -9,17 +9,9 @@ lesson = Path(__file__).resolve().parent
 project = lesson.parents[1]
 source = (lesson / 'sprint_E.30_lesson.md').read_text()
 check = (project / 'sprint-work/E.30/name-limit/check-release.sql').read_text().rstrip()
-worksheet_check = '\n'.join(
-    line for line in check.splitlines()
-    if not line.startswith('whenever ') and line != 'exit success'
-)
-for placeholder, sql in {
-    '{{CHECK_RELEASE_SQL}}': check,
-    '{{CHECK_RELEASE_WORKSHEET_SQL}}': worksheet_check,
-}.items():
-    if source.count(placeholder) != 1:
-        raise ValueError(f'Expected exactly one {placeholder} placeholder')
-    source = source.replace(placeholder, sql)
+if source.count('{{CHECK_RELEASE_SQL}}') != 1:
+    raise ValueError('Expected exactly one verification SQL placeholder')
+source = source.replace('{{CHECK_RELEASE_SQL}}', check)
 for token, path in {
     'WORKSPACE_SQL': 'docs/training/scripts/provision-apex-workspace.sql',
     'CREATE_TARGET_SQL': 'progress/E.29/tests/create-training-target.sql',

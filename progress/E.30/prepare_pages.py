@@ -41,7 +41,12 @@ for relative in ['training/e30','training/foundation/branch-and-release-workflow
    (dest/'screenshots/raw').mkdir(exist_ok=True);shutil.copy2(r/'screenshots'/raw,dest/'screenshots'/raw)
  (dest/'screenshots/index.html').write_text(rewrite((r/'screenshots/index.html').read_text(),r/'screenshots/index.html'))
  (dest/'index.html').write_text(rewrite((r/'sprint_E.30_user_manual.html').read_text(),r/'sprint_E.30_user_manual.html'))
-p=pages/'training/foundation/index.html';s=p.read_text().replace('<strong>Preparation guide.</strong> Rehearse partner transfers','<strong>Execution and handover edition.</strong> Follow verified partner transfers').replace('Branch and release preparation guide','Partner branches and releases');p.write_text(s)
+p=pages/'training/foundation/index.html'
+s=p.read_text().replace('<strong>Preparation guide.</strong> Rehearse partner transfers','<strong>Execution and handover edition.</strong> Follow verified partner transfers').replace('Branch and release preparation guide','Partner branches and releases')
+s=s.replace('Each walkthrough has CLI and VS Code modes.', 'The first three walkthroughs offer both CLI and VS Code. E.30 uses the terminal.')
+s=re.sub(r'^[ \t]*<a href="(?:[^"]*/)?branch-and-release-workflow/\?mode=vscode"[^>]*>[^<]*</a>\n', '', s, flags=re.M)
+s=s.replace('branch-and-release-workflow/?mode=cli"', 'branch-and-release-workflow/"')
+p.write_text(s)
 print('Prepared both existing E.30 aliases and updated only its master index entry')
 
 shutil.copy2(root/'docs/training/redirect.html',pages/'training/index.html')
