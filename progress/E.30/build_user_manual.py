@@ -8,9 +8,6 @@ import subprocess
 lesson = Path(__file__).resolve().parent
 project = lesson.parents[1]
 source = (lesson / 'sprint_E.30_lesson.md').read_text()
-check = (project / 'sprint-work/E.30/name-limit/check-release.sql').read_text().rstrip()
-if source.count('{{CHECK_RELEASE_SQL}}') != 1:
-    raise ValueError('Expected exactly one verification SQL placeholder')
 for token, path in {
     'WORKSPACE_SQL': 'docs/training/scripts/provision-apex-workspace.sql',
     'CREATE_TARGET_SQL': 'progress/E.29/tests/create-training-target.sql',
@@ -27,7 +24,7 @@ history_url = (
 )
 markdown = lesson / 'sprint_E.30_user_manual.md'
 markdown.write_text(
-    source.replace('{{CHECK_RELEASE_SQL}}', check).rstrip()
+    source.rstrip()
     + f'\n\n<footer id="version-history"><a href="{history_url}">{version}</a></footer>\n'
 )
 

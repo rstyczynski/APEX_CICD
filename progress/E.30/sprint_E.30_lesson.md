@@ -5,7 +5,7 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
 3. Merge the checked feature PR into `develop`, then promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
-4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default. The verification SQL also checks that the policy table can override the default and preserves the original greeting.
+4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default.
 
 ## From partner change to running app {#reviewed-release-path}
 
@@ -510,6 +510,9 @@ Select **Create greeting** with the default entries, then open **Greeting histor
 
 ### See the rejection in World entries
 
+<div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
+<div id="verify-the-boundary-and-the-configurable-limit" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 The ZIP includes the local rule change you committed before merging to develop. With no override in the policy table, the deployed trigger uses five characters. Test it directly in APEX.
 
 1. In APEX, open **World entries** and select **Create**.
@@ -517,23 +520,6 @@ The ZIP includes the local rule change you committed before merging to develop. 
 3. Replace the text with `World` and select **Create** again. The form closes and the entry appears in the list. The Home page uses saved entries in its dropdown.
 
 ![The World entry form keeps World! open and shows ORA-20305 above the Create button.](world-entry-rejected.png){style="--preview-width: 100%"}
-
-### Verify the boundary and the configurable limit
-
-<div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
-
-Run this block in the receiver’s Bash terminal. With the released five-character default, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. With a temporary policy override of 80, an 80-character entry saves and an 81-character entry raises `-20305`. The script rolls back its entries and override and checks that greeting history is unchanged.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-{{CHECK_RELEASE_SQL}}
-SQL
-```
-
-```text
-E30_NAME_LIMIT_PASS: World saved, World! refused, 80 override saved, 81 refused, changes rolled back
-```
 
 ## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
 
@@ -555,7 +541,7 @@ gh pr checks "$E30_RETURN_PR" --watch &&
   printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"
 ```
 
-E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, the verification SQL passes, and the released tag is an ancestor of your develop branch.
+E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, and the released tag is an ancestor of your develop branch.
 
 ## Cleanup {#cleanup}
 

@@ -5,7 +5,7 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
 1. Install the same 1.1.4 baseline used in E.29 and confirm it in APEX.
 2. Cherry-pick the partner’s table and PL/SQL change into a receiving feature branch.
 3. Merge the checked feature PR into `develop`, then promote the source to `release`. Build the native ZIP there and submit the release files and checksum to `main` for review.
-4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default. The verification SQL also checks that the policy table can override the default and preserves the original greeting.
+4. Tag the approved `main` commit and deploy the same 1.3.1 ZIP built on `release`, then use **World entries** to see `World` save and `World!` be rejected under the receiving team’s five-character default.
 
 ## From partner change to running app {#reviewed-release-path}
 
@@ -588,6 +588,9 @@ Select **Create greeting** with the default entries, then open **Greeting histor
 
 ### See the rejection in World entries
 
+<div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
+<div id="verify-the-boundary-and-the-configurable-limit" class="chapter-anchor-alias" aria-hidden="true"></div>
+
 The ZIP includes the local rule change you committed before merging to develop. With no override in the policy table, the deployed trigger uses five characters. Test it directly in APEX.
 
 1. In APEX, open **World entries** and select **Create**.
@@ -595,103 +598,6 @@ The ZIP includes the local rule change you committed before merging to develop. 
 3. Replace the text with `World` and select **Create** again. The form closes and the entry appears in the list. The Home page uses saved entries in its dropdown.
 
 ![The World entry form keeps World! open and shows ORA-20305 above the Create button.](world-entry-rejected.png){style="--preview-width: 100%"}
-
-### Verify the boundary and the configurable limit
-
-<div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
-
-Run this block in the receiver’s Bash terminal. With the released five-character default, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. With a temporary policy override of 80, an 80-character entry saves and an 81-character entry raises `-20305`. The script rolls back its entries and override and checks that greeting history is unchanged.
-
-```bash
-e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
-set serveroutput on
-whenever sqlerror exit failure rollback
-whenever oserror exit failure rollback
-
-declare
-    baseline_id greeting_history.greeting_id%type;
-    entry_id_to_check world_entries.entry_id%type;
-    saved_name world_entries.entry_text%type;
-    entry_count number;
-    history_count number;
-    matches number;
-begin
-    select count(*) into matches from world_name_policy;
-    if matches <> 0 then
-        raise_application_error(-20430, 'Run this check on the released five-character default without a policy override');
-    end if;
-
-    select min(greeting_id), count(*) into baseline_id, history_count
-      from greeting_history;
-    if baseline_id is null then
-        raise_application_error(-20431, 'The baseline greeting is missing');
-    end if;
-    select count(*) into entry_count from world_entries;
-    savepoint before_entry_checks;
-
-    insert into world_entries (entry_text) values ('World')
-        returning entry_id into entry_id_to_check;
-    begin
-        insert into world_entries (entry_text) values ('World!');
-        raise_application_error(-20436, 'The five-character default accepted World!');
-    exception
-        when others then
-            if sqlcode <> -20305 then
-                raise;
-            end if;
-    end;
-    begin
-        update world_entries set entry_text = 'World!' where entry_id = entry_id_to_check;
-        raise_application_error(-20437, 'The five-character default accepted a rename to World!');
-    exception
-        when others then
-            if sqlcode <> -20305 then
-                raise;
-            end if;
-    end;
-    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
-    if saved_name <> 'World' then
-        raise_application_error(-20438, 'The refused rename changed World');
-    end if;
-
-    insert into world_name_policy (policy_id, name_limit) values (1, 80);
-    insert into world_entries (entry_text) values (rpad('A', 80, 'A'))
-        returning entry_id into entry_id_to_check;
-    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;
-    if saved_name <> rpad('A', 80, 'A') then
-        raise_application_error(-20432, 'The accepted 80-character World name changed');
-    end if;
-
-    begin
-        insert into world_entries (entry_text) values (rpad('B', 81, 'B'));
-        raise_application_error(-20433, 'The 81-character World name was accepted');
-    exception
-        when others then
-            if sqlcode <> -20305 then
-                raise;
-            end if;
-    end;
-
-    rollback to before_entry_checks;
-    select count(*) into matches from world_entries;
-    if matches <> entry_count then
-        raise_application_error(-20435, 'The verification left World entries behind');
-    end if;
-    select count(*) into matches from greeting_history;
-    if matches <> history_count then
-        raise_application_error(-20439, 'The verification changed greeting history');
-    end if;
-    dbms_output.put_line('E30_NAME_LIMIT_PASS: World saved, World! refused, 80 override saved, 81 refused, changes rolled back');
-end;
-/
-exit success
-SQL
-```
-
-```text
-E30_NAME_LIMIT_PASS: World saved, World! refused, 80 override saved, 81 refused, changes rolled back
-```
 
 ## 5. Return the released history to develop {#return-the-released-state-before-the-next-native-feature}
 
@@ -713,7 +619,7 @@ gh pr checks "$E30_RETURN_PR" --watch &&
   printf 'Released tag %s is in %s.\n' "$E30_TAG" "$E30_DEVELOP"
 ```
 
-E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, the verification SQL passes, and the released tag is an ancestor of your develop branch.
+E.30 is complete when the app saves a normal greeting, World entries shows the expected acceptance and rejection, and the released tag is an ancestor of your develop branch.
 
 ## Cleanup {#cleanup}
 
