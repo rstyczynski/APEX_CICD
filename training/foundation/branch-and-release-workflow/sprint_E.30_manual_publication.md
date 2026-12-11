@@ -1,6 +1,44 @@
 # E.30 manual publication
 
+## Protected-main note edition 2.4.1
+
+[Pages deployment 48800180290](https://github.com/rstyczynski/APEX_CICD/actions/runs/48800180290) published `76da7449f91a1ec6e955fb461eb68a4e4c2e4238` from source `28b3607`. Both live routes returned the expected page with the protected-main callout before the PR commands. The generated Bash blocks matched 2.4.0, and the receiver ruleset covered shared and practice main branches.
+
+## Release-branch build edition 2.4.0
+
+[Pages deployment 48799363565](https://github.com/rstyczynski/APEX_CICD/actions/runs/48799363565) published `7ed1ca7551242bc610b122fa354c8030fc96bd21` from source `7583d09`. The browser confirmed the branch diagram, release build command and earlier packaging bookmark in both modes on both Pages routes. The [release replay](tests/release-branch-build.md) records the generated release files, required main PR, identical ZIP deployment and return to develop.
+
+## Automatic SYS lookup edition 2.3.2
+
+[Pages deployment 48795912854](https://github.com/rstyczynski/APEX_CICD/actions/runs/48795912854) served `5df85cf7ee245583677097f8ddbadd1a734d9396` from source `f7f13a1`. Both live routes returned the expected page bytes in CLI and VS Code. The [noninteractive replay](tests/standalone-start.md#automatic-sys-credential-lookup) verified the latest-installation lookup, native baseline and cleanup.
+
+## Fresh-terminal edition 2.3.0
+
+[Pages deployment 48785561844](https://github.com/rstyczynski/APEX_CICD/actions/runs/48785561844) published `e1179eee88ff377493bde69f77699feda15743ae` from source `f29d572`. The browser verified the startup chapter, the exact cloned command and the E.30 app link in CLI and VS Code on both Pages routes. The [standalone replay](tests/standalone-start.md) records the clean-shell setup, baseline deployment, app sign-in and cleanup. [FR-25](../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal) owns the startup requirement.
+
+## Embedded verification edition 2.2.1
+
+[Pages deployment 48776256332](https://github.com/rstyczynski/APEX_CICD/actions/runs/48776256332) served `2ab2810fe9fb90a9cb84ca3eae609032afa81cf1` from source `ca80448`. In CLI and VS Code on both Pages routes, the browser verified the earlier verification bookmark, exact copy output for the receiver and verification commands, and copy feedback clear of the header. The generated clone block succeeded with an existing materials folder present. The exact generated verification block passed against a separate native 1.3.1 deployment and the test target was removed. [BUG-179](../../BUGS.md#bug-179--e30-requires-a-separate-checkout-for-one-sql-file)
+
+## World entries edition 2.2.0
+
+[Pages deployment 48768375175](https://github.com/rstyczynski/APEX_CICD/actions/runs/48768375175) served `fc21662ce5d7c3a9cd3c7ed8ce9b1880adfed1d0` from source `a016d9f`. The browser confirmed the demo anchor, screenshot and exact copied setup command in CLI and VS Code on both Pages routes. The two isolated Oracle/APEX verification targets were removed after the [native and browser replay](tests/world-entry-validation.md).
+
+## Prepared-lab sign-in edition 2.1.4
+
+[Pages deployment 48763659177](https://github.com/rstyczynski/APEX_CICD/actions/runs/48763659177) published `28b95f4e98851e12c7c1f55fde02b22653559d69` from source `6cc6713`. The browser confirmed the sign-in instructions and exact copied Bash block in CLI and VS Code modes on the canonical and compatibility routes. The block ran with a synthetic credential file and returned only the `LAB_USER` field. [BUG-177](../../BUGS.md#bug-177--e30-greeting-check-omits-the-prepared-lab-password-command)
+
+## Reviewed main commit edition 2.1.3
+
+[Pages deployment 48762792687](https://github.com/rstyczynski/APEX_CICD/actions/runs/48762792687) published `cbf5015dc7ee1aedd748160a69b5130123db4cd0` from source `dc835de`. The browser confirmed the version, promotion-step anchor, and exact copied packaging block in CLI and VS Code modes on the canonical and compatibility routes. The [packaging verification](tests/packaging-resume.md#matching-the-current-main-commit) records the current-commit selection and retry checks.
+
+## Packaging recovery edition 2.1.2
+
+The [recovery verification](tests/packaging-resume.md) records the missing tag, the guarded recovery and the ZIP from the verified merge. [Pages deployment 48760358787](https://github.com/rstyczynski/APEX_CICD/actions/runs/48760358787) published `d9cfc5dffbb93e9c74b3cc8b5f18b94bcb6432a9` from source `31e8cef20332b4185673c554487a276d563c1eea`. Both modes and both Pages paths showed the new packaging block and copy confirmation. Twenty-seven live resources matched the committed bytes.
+
 ## Known repositories edition 2.1.0
+
+Edition **2.1.1** is live. It preserves the original clone, fetch and branch setup bookmarks. [Pages deployment 48754929966](https://github.com/rstyczynski/APEX_CICD/actions/runs/48754929966) published `d73c67aea8a445c17b94698aef6c9d6e3efec231` from source `9d9127ee8ad67a22eb33b8047831b9c0c2222201`. Both modes passed on the canonical and compatibility routes. The browser confirmed the known repositories, the pinned materials, the absence of the input prompts, copy confirmation and preservation of the clone anchor when switching modes. Twenty-seven live resources matched the committed bytes.
 
 The [learner replay](tests/known-repositories-replay.md) identifies the pinned inputs, four checked practice PRs, and native ZIP built and deployed from the learner’s own merge. The standard path uses the documented repositories and isolates each learner’s branches by suffix.
 

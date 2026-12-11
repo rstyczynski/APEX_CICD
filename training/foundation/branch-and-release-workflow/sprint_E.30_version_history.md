@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.4.2 · Updated 2026-12-11 15:16 UTC+01:00
+
+1. Explain how to resume the owning exercise after ORA-20401 or an unknown SQLcl connection. Stop the baseline step before download when the current exercise has no recorded target.
+
 ### 2.4.1 · Updated 2026-12-11 15:13 UTC+01:00
 
 1. Added a protected-main note at the release promotion step. A PR merge is the only way to update main after initial branch creation.
