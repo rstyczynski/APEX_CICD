@@ -21,6 +21,8 @@ You maintain the receiving team’s Hello/World app. A partner adds an 80-charac
   <li><strong>APEX</strong><span>Deploy the ZIP and test World entries.</span></li>
 </ol>
 
+![E.30 branching diagram. The partner rule and local fix enter develop through the feature PR. Promote to release and build the ZIP, then merge the PR to main. Deploy the same ZIP and test World entries in APEX.](branching-model.png){style="--preview-width: 100%"}
+
 The receiver is [APEX_CICD_E.30_Name_Limit_Replay](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay). The partner is [APEX_CICD_E.30_Name_Limit_Partner](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner). The partner’s [source pull request](https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Partner/pull/2) contains the policy table and World entries trigger.
 
 As in E.29, use branches with a suffix from your exercise folder. E.30 has a feature branch and three practice bases for `develop`, `release`, and `main`. The three bases start at the same 1.1.4 source. Your feature PR brings the change into your develop branch, the next PR promotes it to `release`, and the final PR delivers the source and build records to `main`. Deploy the release ZIP and test the app.
