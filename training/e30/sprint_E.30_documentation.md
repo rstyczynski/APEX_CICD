@@ -2,7 +2,8 @@
 
 ## Name-limit edition
 
-[Partner branches and releases](sprint_E.30_user_manual.html) is the local 2.0.0 candidate. Its [trainer setup](sprint_E.30_name_limit_setup.md) and [validation record](tests/name-limit-replay.md) cover the new table and PL/SQL change. The earlier completed walkthrough, deck and capture ledger document the original sprint execution.
+[Partner branches and releases](sprint_E.30_user_manual.html) uses the known E.30 repositories and fixed input refs. The learner creates run-specific branches and builds a native ZIP from their own promoted main commit. The [learner replay](tests/known-repositories-replay.md) verifies that route. The [protected replay](tests/name-limit-replay.md) records the shared release and the original VS Code captures.
+
 
 ## Original handover edition
 
