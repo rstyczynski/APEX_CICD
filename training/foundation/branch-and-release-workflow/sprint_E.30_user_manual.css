@@ -36,3 +36,12 @@ div.sourceCode.manual-code-copy-host:has(> .manual-code-copy[data-feedback])::be
 @media (max-width: 700px) {
   .branch-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Preserve legibility of cropped editor controls and full-window captures. */
+figure img[src^="vscode-steps/"] {
+  max-width: min(100%, var(--preview-width, 100%));
+}
+@media (max-width: 700px) {
+  figure img[src^="vscode-steps/"] { max-width: 100%; }
+}
+div.sourceCode:has(pre.sql.editor-input)::before{content:'Oracle SQL Developer'}
