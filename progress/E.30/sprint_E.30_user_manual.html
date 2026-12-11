@@ -232,15 +232,15 @@ prerequisites</a>. E.30 supplies its own exercise folder and app. It
 installs the same 1.1.4 baseline used in E.29.</p>
 <section id="clone-your-receiver" class="level3">
 <h3>Clone the receiver</h3>
-<p>If you already started E.30 on this PDB, <a href="#reopen-owning-exercise">reopen the owning exercise</a> before
-creating another folder. A new terminal leaves the earlier app and
-schema in place.</p>
+<p>Start a fresh exercise even if you have earlier runs on this PDB. To
+continue a particular run, <a href="#reopen-owning-exercise">reopen its
+saved connection</a>.</p>
 <p>The checkout contains the current exercise’s setup and native
 project. Its baseline tag identifies the starting tree for your PRs.</p>
 <p>Start in a new Bash terminal.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RECEIVER</span><span class="op">=</span>rstyczynski/APEX_CICD_E.30_Name_Limit_Replay</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e30-lesson.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> clone <span class="at">--branch</span> training/e30/standalone-baseline-v4 <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> clone <span class="at">--branch</span> training/e30/standalone-baseline-v5 <span class="dt">\</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://github.com/</span><span class="va">$E30_RECEIVER</span><span class="st">.git&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/receiver&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/receiver&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Exercise folder: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
@@ -293,21 +293,25 @@ If no dated state file exists, it uses the standard
 supplies the password directly to provisioning. For a separate training
 PDB, enter the SYS password from your lab operator at the hidden
 prompt.</p>
-<p>Setup checks APEX and ORDS, creates <code>E30_LEARNER</code>,
-reserves app <code>830016</code>, and saves the exercise’s SQLcl
-connection. It reuses the shared training workspace when it already
-exists. If setup asks for a new <code>LAB_USER</code> password, save it
-for the browser step.</p>
+<p>Setup checks APEX and ORDS, selects a free app ID and matching schema
+for this exercise, and saves its own SQLcl connection, mapping and app
+URL. Existing exercise targets remain available. It uses the shared
+training workspace and keeps each run’s app and schema separate. If
+setup asks for a new <code>LAB_USER</code> password, save it for the
+browser step.</p>
 <details>
 <summary>
-Resume a local run paused at the older SYS prompt
+Restart a failed setup in the same folder
 </summary>
-<p>Press <strong>Ctrl+C</strong> at the prompt. Use the upgrade below if
-you are still at the starting checkout and have created no target or
-practice branches. Select the new starting tag, then repeat
-<strong>Select the lab and tools</strong> before provisioning.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e30/standalone-baseline-v4 <span class="kw">&amp;&amp;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">--detach</span> training/e30/standalone-baseline-v4</span></code></pre></div>
+<p>If an earlier starting tag stopped at <code>ORA-20401</code> or at
+the older SYS prompt, you can reuse the failed run’s checkout. End any
+running setup with <strong>Ctrl+C</strong> first. Run this in the failed
+run’s receiver if it has no ownership record or practice branches. Then
+repeat <strong>Select the lab and tools</strong> and provision a fresh
+target.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e30/standalone-baseline-v5 <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">--detach</span> training/e30/standalone-baseline-v5 <span class="kw">&amp;&amp;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="bu">cd</span> .. <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span> <span class="at">-P</span><span class="va">)</span></span></code></pre></div>
 </details>
 <details>
 <summary>
@@ -357,45 +361,39 @@ View the provisioning SQL
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">not</span> ((<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_QUALIFIED&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829003</span>)</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E29_VISUAL&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">829004</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E30_LEARNER&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">830016</span>)) <span class="cf">then</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20404</span>, <span class="st">&#39;Select a supported training schema and app ID pair&#39;</span>);</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> dba_users <span class="kw">where</span> username <span class="op">=</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>;</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20401</span>, <span class="st">&#39;Training schema already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id <span class="op">=</span> <span class="ch">&amp;e29_app</span>;</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20402</span>, <span class="st">&#39;Training application already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_workspaces <span class="kw">where</span> workspace <span class="op">=</span> <span class="st">&#39;E1_DEV_C&#39;</span>;</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20403</span>, <span class="st">&#39;Expected training workspace unavailable&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="fu">user</span> <span class="ch">&amp;e29_schema</span> <span class="kw">identified</span> <span class="kw">by</span> <span class="ot">&quot;&amp;e29_password&quot;</span> <span class="kw">quota</span> <span class="dv">200</span>m <span class="kw">on</span> users;</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">create</span> <span class="kw">session</span>, <span class="kw">create</span> <span class="kw">table</span>, <span class="kw">create</span> <span class="kw">view</span>, <span class="kw">create</span> <span class="kw">sequence</span>, <span class="kw">create</span> <span class="kw">procedure</span>,</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>      <span class="kw">create</span> <span class="kw">trigger</span>, <span class="kw">create</span> <span class="kw">type</span>, <span class="kw">create</span> <span class="kw">synonym</span> <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">execute</span> <span class="kw">on</span> sys.dbms_lock <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  apex_instance_admin.add_schema(p_workspace <span class="op">=&gt;</span> <span class="st">&#39;E1_DEV_C&#39;</span>, p_schema <span class="op">=&gt;</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>);</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>undefine e29_password</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>prompt FRESH_TRAINING_TARGET_PREPARED</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E30_LEARNER&#39;</span> <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="op">=</span> <span class="dv">830016</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (<span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span> <span class="op">=</span> <span class="st">&#39;E30_RUN_&#39;</span> <span class="op">||</span> <span class="fu">to_char</span>(<span class="ch">&amp;e29_app</span>) <span class="kw">and</span> <span class="ch">&amp;e29_app</span> <span class="kw">between</span> <span class="dv">830100</span> <span class="kw">and</span> <span class="dv">830199</span>)) <span class="cf">then</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20404</span>, <span class="st">&#39;Select a supported training schema and app ID pair&#39;</span>);</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> dba_users <span class="kw">where</span> username <span class="op">=</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>;</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20401</span>, <span class="st">&#39;Training schema already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id <span class="op">=</span> <span class="ch">&amp;e29_app</span>;</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20402</span>, <span class="st">&#39;Training application already exists&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> matches <span class="kw">from</span> apex_workspaces <span class="kw">where</span> workspace <span class="op">=</span> <span class="st">&#39;E1_DEV_C&#39;</span>;</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> matches <span class="op">&lt;&gt;</span> <span class="dv">1</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20403</span>, <span class="st">&#39;Expected training workspace unavailable&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="fu">user</span> <span class="ch">&amp;e29_schema</span> <span class="kw">identified</span> <span class="kw">by</span> <span class="ot">&quot;&amp;e29_password&quot;</span> <span class="kw">quota</span> <span class="dv">200</span>m <span class="kw">on</span> users;</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">create</span> <span class="kw">session</span>, <span class="kw">create</span> <span class="kw">table</span>, <span class="kw">create</span> <span class="kw">view</span>, <span class="kw">create</span> <span class="kw">sequence</span>, <span class="kw">create</span> <span class="kw">procedure</span>,</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>      <span class="kw">create</span> <span class="kw">trigger</span>, <span class="kw">create</span> <span class="kw">type</span>, <span class="kw">create</span> <span class="kw">synonym</span> <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="kw">grant</span> <span class="kw">execute</span> <span class="kw">on</span> sys.dbms_lock <span class="kw">to</span> <span class="ch">&amp;e29_schema</span>;</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  apex_instance_admin.add_schema(p_workspace <span class="op">=&gt;</span> <span class="st">&#39;E1_DEV_C&#39;</span>, p_schema <span class="op">=&gt;</span> <span class="st">&#39;</span><span class="ch">&amp;e29_schema</span><span class="st">&#39;</span>);</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>undefine e29_password</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>prompt FRESH_TRAINING_TARGET_PREPARED</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
 </details>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_SQL_HOME</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/sqlcl&quot;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/sprint-work/E.30/learner-mapping.properties&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e30-mapping.properties&quot;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> sprint-work/E.29/check-tools.sh <span class="kw">&amp;&amp;</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">source</span> sprint-work/E.29/checks.sh <span class="kw">&amp;&amp;</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> sprint-work/E.30/training_target.py prepare <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
-<p>Continue when you see
-<code>Saved SQLcl connection e29_target for E30_LEARNER.</code> Setup
-prints the browser URL for your lab.</p>
-<blockquote>
-<p><strong>If setup reports ORA-20401.</strong> The selected PDB already
-has an E.30 schema. The folder you just created has no saved connection.
-Open the earlier exercise that owns the schema and resume there. To
-start over, run <a href="#cleanup">Cleanup</a> from the owning exercise
-first.</p>
-</blockquote>
+<p>Continue when you see <code>Saved SQLcl connection e29_target</code>
+and the app URL. The URL and mapping are stored in the exercise folder’s
+<code>private</code> directory.</p>
 <div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true">
 
 </div>
@@ -409,7 +407,7 @@ default location. Open the <code>receiver</code> or
 from your earlier run. If you used a different temporary directory, use
 the exercise path printed when you cloned it.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> work <span class="kw">in</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">&quot;</span>/e30-lesson.<span class="pp">*</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-s</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">/private/E30_LEARNER.owned&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-s</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">/private/e30-mapping.properties&quot;</span> <span class="kw">||</span> <span class="ot">-s</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">/private/E30_LEARNER.owned&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">&quot;</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
@@ -422,20 +420,24 @@ finish that run with the <a href="https://github.com/rstyczynski/APEX_CICD/blob/
 workflow</a>.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="bu">cd</span> .. <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span> <span class="at">-P</span><span class="va">)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_SQL_HOME</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/sqlcl&quot;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/sprint-work/E.30/learner-mapping.properties&quot;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> sprint-work/E.29/checks.sh</span></code></pre></div>
-<p>If SQLcl reports <strong>Unknown connection e29_target</strong>,
-check that <code>E29_SQL_HOME</code> points to the original exercise’s
-<code>private/sqlcl</code> directory. If the owning exercise has no
-usable connection, use its recorded target for <a href="#cleanup">Cleanup</a> before starting a fresh run.</p>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e30-mapping.properties&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">!</span> <span class="ot">-s</span> <span class="va">$E29_MAPPING</span> <span class="kw">&amp;&amp;</span> <span class="ot">-s</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/E30_LEARNER.owned&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">E29_MAPPING</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/sprint-work/E.30/learner-mapping.properties&quot;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> sprint-work/E.29/checks.sh</span></code></pre></div>
+<p>If an older run used the fixed app ID, use its original URL printed
+during setup. If SQLcl reports <strong>Unknown connection
+e29_target</strong>, check that <code>E29_SQL_HOME</code> points to the
+original exercise’s <code>private/sqlcl</code> directory. If the owning
+exercise has no usable connection, use its recorded target for <a href="#cleanup">Cleanup</a> before starting a fresh run.</p>
 </details>
 </section>
-<section id="install-and-confirm-the-1.1.4-baseline" class="level3">
+<section id="install-and-confirm-the-baseline" class="level3">
 <h3>Install and confirm the 1.1.4 baseline</h3>
 <p>Download the original E.29 baseline ZIP. SQLcl installs it in the
 E.30 app using the local project metadata and the E.30 mapping. A fresh
 install applies 36 changesets.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span> <span class="bu">test</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/E30_LEARNER.owned&quot;</span> <span class="kw">||</span> <span class="kw">{</span></span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span> <span class="bu">test</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="bu">test</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="kw">||</span> <span class="kw">{</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">printf</span> <span class="st">&#39;Prepare this E.30 target or reopen the owning exercise before installing the baseline.\n&#39;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">false</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">};</span> <span class="kw">}</span> <span class="kw">&amp;&amp;</span></span>
@@ -451,10 +453,11 @@ install applies 36 changesets.</p>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-baseline-bug69-1.1.4.zip</span></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
-<p>Open <a href="http://127.0.0.1:8080/ords/f?p=830016:1">the local E.30
-app</a>, or use the URL printed by setup for your training PDB. Sign in
-as <code>LAB_USER</code> with the password you set during provisioning
-or received from your lab operator. Confirm that Home shows
+<p>Open the app URL printed by setup. To show it again, run this in the
+same Bash session.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e30-app-url&quot;</span></span></code></pre></div>
+<p>Sign in as <code>LAB_USER</code> with the password you set during
+provisioning or received from your lab operator. Confirm that Home shows
 <strong>Create greeting</strong> and <strong>Greeting history</strong>
 contains <strong>Hello World</strong>.</p>
 </section>
@@ -474,14 +477,14 @@ contains <strong>Hello World</strong>.</p>
 commands that set variables or run SQLcl.</p>
 <section id="add-the-partner-remote" class="level3">
 <h3>Add the partner remote</h3>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_PARTNER</span><span class="op">=</span>rstyczynski/APEX_CICD_E.30_Name_Limit_Partner</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_SOURCE_PR</span><span class="op">=</span><span class="st">&quot;https://github.com/</span><span class="va">$E30_PARTNER</span><span class="st">/pull/2&quot;</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner <span class="st">&quot;https://github.com/</span><span class="va">$E30_PARTNER</span><span class="st">.git&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_PARTNER</span><span class="op">=</span>rstyczynski/APEX_CICD_E.30_Name_Limit_Partner</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_SOURCE_PR</span><span class="op">=</span><span class="st">&quot;https://github.com/</span><span class="va">$E30_PARTNER</span><span class="st">/pull/2&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner <span class="st">&quot;https://github.com/</span><span class="va">$E30_PARTNER</span><span class="st">.git&quot;</span></span></code></pre></div>
 </section>
 <section id="fetch-the-partner-branch" class="level3">
 <h3>Fetch the selected partner change</h3>
 <p>Fetch the fixed tag that selects the commit from the source PR.</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e30/world-entry-limit</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e30/world-entry-limit</span></code></pre></div>
 </section>
 <section id="compare-the-source-before-applying-it" class="level3">
 <h3>Compare the source before applying it</h3>
@@ -490,8 +493,8 @@ commands that set variables or run SQLcl.</p>
 <code>triggers/world_entries_guard.sql</code>. The table can hold one
 override. The trigger uses 80 when the table is empty and checks a
 trimmed name when an entry is created or renamed.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">--oneline</span> v1.0.0..training/e30/world-entry-limit</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff v1.0.0...training/e30/world-entry-limit <span class="at">--</span> src</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">--oneline</span> v1.0.0..training/e30/world-entry-limit</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff v1.0.0...training/e30/world-entry-limit <span class="at">--</span> src</span></code></pre></div>
 </section>
 <section id="start-from-the-baseline-on-develop" class="level3">
 <h3>Create your practice branches</h3>
@@ -500,21 +503,21 @@ feature branch and its own three PR bases. The shared
 <code>develop</code>, <code>release</code>, and <code>main</code>
 branches remain available as the completed example. This clone uses the
 GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_SUFFIX</span><span class="op">=</span><span class="va">${E29_WORK</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_DEVELOP</span><span class="op">=</span><span class="st">&quot;develop-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RELEASE</span><span class="op">=</span><span class="st">&quot;release-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="va">E30_MAIN</span><span class="op">=</span><span class="st">&quot;main-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="va">E30_FEATURE</span><span class="op">=</span><span class="st">&quot;feature-name-limit-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="va">E30_TAG</span><span class="op">=</span><span class="st">&quot;v1.1.1-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;Foundation Training&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config user.email foundation-training@example.invalid <span class="kw">&amp;&amp;</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&quot;&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&#39;!gh auth git-credential&#39;</span></span></code></pre></div>
-<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> training/e30/standalone-baseline-v4 <span class="kw">&amp;&amp;</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> training/e30/standalone-baseline-v4 <span class="kw">&amp;&amp;</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> training/e30/standalone-baseline-v4 <span class="kw">&amp;&amp;</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_SUFFIX</span><span class="op">=</span><span class="va">${E29_WORK</span><span class="op">##</span><span class="pp">*</span>.<span class="va">}</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_DEVELOP</span><span class="op">=</span><span class="st">&quot;develop-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RELEASE</span><span class="op">=</span><span class="st">&quot;release-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="va">E30_MAIN</span><span class="op">=</span><span class="st">&quot;main-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="va">E30_FEATURE</span><span class="op">=</span><span class="st">&quot;feature-name-limit-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="va">E30_TAG</span><span class="op">=</span><span class="st">&quot;v1.1.1-e30-</span><span class="va">$E30_SUFFIX</span><span class="st">&quot;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.name <span class="st">&quot;Foundation Training&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config user.email foundation-training@example.invalid <span class="kw">&amp;&amp;</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&quot;&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&#39;!gh auth git-credential&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> training/e30/standalone-baseline-v5 <span class="kw">&amp;&amp;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> training/e30/standalone-baseline-v5 <span class="kw">&amp;&amp;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> training/e30/standalone-baseline-v5 <span class="kw">&amp;&amp;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="cherry-pick-the-change" class="level3">
 <h3>Cherry-pick the change</h3>
@@ -522,9 +525,9 @@ GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.</p>
 received files before generating any release files.</p>
 <p>The <code>-x</code> option records the source commit
 automatically.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e30/world-entry-limit <span class="kw">&amp;&amp;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> <span class="at">--no-pager</span> diff <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span>...HEAD</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> training/e30/world-entry-limit <span class="kw">&amp;&amp;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">-1</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> <span class="at">--no-pager</span> diff <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span>...HEAD</span></code></pre></div>
 </section>
 </section>
 <section id="patch" class="level2">
@@ -540,21 +543,21 @@ automatically.</p>
 <p>Publish the three baseline branches before opening the feature PR.
 This creates your practice main branch. Later updates go through the
 release-to-main PR.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--atomic</span> origin <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--atomic</span> origin <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="push-your-feature" class="level3">
 <h3>Push your feature</h3>
-<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="open-the-receiving-pr" class="level3">
 <h3>Open the receiving PR</h3>
 <p>Link the original partner PR so reviewers can compare the source with
 the received diff and the native receiving check.</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_FEATURE_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&quot;Receive the partner World-name limit (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Partner source: </span><span class="va">$E30_SOURCE_PR</span><span class="st">. Review the policy table and World entries trigger.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_FEATURE_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&quot;Receive the partner World-name limit (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Partner source: </span><span class="va">$E30_SOURCE_PR</span><span class="st">. Review the policy table and World entries trigger.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span></span></code></pre></div>
 <p>Open the printed PR URL. In <strong>Files changed</strong>, review
 the two source objects. The table and trigger are under
 <code>src/database/e29_author</code>. Compare them with the <a href="https://github.com/rstyczynski/APEX_CICD_E.30_Name_Limit_Replay/pull/16/changes">verified
@@ -562,41 +565,41 @@ receiving PR</a>.</p>
 <p>Wait for the receiving check and merge with a merge commit. If GitHub
 is still scheduling the check, refresh the PR and retry when it
 appears.</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_FEATURE_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
 </section>
 <section id="promote-develop-to-release" class="level3">
 <h3>Promote develop to release</h3>
 <p>The release PR takes your merged develop tree to your release branch.
 Open the PR, confirm both suffixes, and wait for its own receiving
 check.</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RELEASE_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Promote the 1.3.1 candidate (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Receiving review: </span><span class="va">$E30_FEATURE_PR</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span></span></code></pre></div>
-<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RELEASE_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Promote the 1.3.1 candidate (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Receiving review: </span><span class="va">$E30_FEATURE_PR</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_RELEASE_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
 </section>
 <section id="open-the-release-branch-locally" class="level3">
 <h3>Open the release branch locally</h3>
 <p>After the develop-to-release PR merges, switch to your release branch
 and fast-forward to the reviewed source.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> pull <span class="at">--ff-only</span> origin <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> pull <span class="at">--ff-only</span> origin <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="stage-and-verify-the-committed-source" class="level3">
 <h3>Stage and verify the committed source</h3>
 <p>Run SQLcl on your practice release branch. Compare its promoted
 source with your local practice main, which is still at the original
 baseline so the generated distribution covers the complete release.</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name </span><span class="va">$E30_MAIN</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="st">project verify -compared-branch-name </span><span class="va">$E30_MAIN</span><span class="st"> -verbose</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name </span><span class="va">$E30_MAIN</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="st">project verify -compared-branch-name </span><span class="va">$E30_MAIN</span><span class="st"> -verbose</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <p>Continue when PROJECT reports zero verification errors. Open
 <code>dist/releases/next/changes/&lt;your-release-branch&gt;/stage.changelog.xml</code>
 and confirm <code>tables/world_name_policy.sql</code> precedes
@@ -608,16 +611,16 @@ the policy table.</p>
 <p>Freeze the staged distribution on <code>release</code>. The command
 writes the native release metadata and changelogs. Commit those
 generated files before packaging.</p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.3.1</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
-<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-f</span> dist/releases/1.3.1/release.changelog.xml <span class="kw">&amp;&amp;</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: freeze World name-limit release 1.3.1&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.3.1</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-f</span> dist/releases/1.3.1/release.changelog.xml <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: freeze World name-limit release 1.3.1&quot;</span></span></code></pre></div>
 </section>
 <section id="generate-the-native-zip-on-release" class="level3">
 <h3>Generate the native ZIP on release</h3>
@@ -627,24 +630,24 @@ generated files before packaging.</p>
 <p>Generate the deployable ZIP once from the frozen release branch.
 Continue when SQLcl reports
 <code>Your artifact has been generated e30-name-limit-1.3.1.zip</code>.</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e30-name-limit -version 1.3.1 -format zip</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e30-name-limit -version 1.3.1 -format zip</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <p>Record the ZIP’s SHA-256 outside the native distribution. The PR will
 include the checksum and generated release files. Keep the ZIP in the
 receiver’s local <code>artifact</code> directory for deployment.</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_ZIP</span><span class="op">=</span>artifact/e30-name-limit-1.3.1.zip</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_CHECKSUM</span><span class="op">=</span>support/e30-name-limit-1.3.1.sha256</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">openssl</span> dgst <span class="at">-sha256</span> <span class="at">-r</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> add <span class="at">--</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the World name-limit ZIP checksum&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> push origin <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_ZIP</span><span class="op">=</span>artifact/e30-name-limit-1.3.1.zip</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="va">E30_CHECKSUM</span><span class="op">=</span>support/e30-name-limit-1.3.1.sha256</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">openssl</span> dgst <span class="at">-sha256</span> <span class="at">-r</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> add <span class="at">--</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the World name-limit ZIP checksum&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> push origin <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="promote-release-to-main" class="level3">
 <h3>Promote release to main</h3>
@@ -657,12 +660,12 @@ In E.30, open that PR from <code>release</code> and merge after
 </blockquote>
 <p>Review the native release files and ZIP checksum alongside the source
 in <strong>Files changed</strong>.</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_MAIN_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Deliver the World name-limit release (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Checked release candidate: </span><span class="va">$E30_RELEASE_PR</span><span class="st">. Review dist/releases/1.3.1 and </span><span class="va">$E30_CHECKSUM</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span></span></code></pre></div>
-<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_MAIN_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Deliver the World name-limit release (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Checked release candidate: </span><span class="va">$E30_RELEASE_PR</span><span class="st">. Review dist/releases/1.3.1 and </span><span class="va">$E30_CHECKSUM</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_MAIN_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
 </section>
 </section>
 <section id="deployment" class="level2">
@@ -689,11 +692,11 @@ in <strong>Files changed</strong>.</p>
 <h3>Tag the reviewed main commit</h3>
 <p>After GitHub shows that your release-to-main PR has merged, fetch and
 tag your practice main in the receiver’s Bash terminal.</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> tag <span class="at">-a</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> FETCH_HEAD <span class="at">-m</span> <span class="st">&quot;World name-limit training release&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> tag <span class="at">-a</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> FETCH_HEAD <span class="at">-m</span> <span class="st">&quot;World name-limit training release&quot;</span></span></code></pre></div>
 <p>Check out the tag. If you already created it in this exercise, resume
 here.</p>
-<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> <span class="st">&quot;refs/tags/</span><span class="va">$E30_TAG</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> <span class="st">&quot;refs/tags/</span><span class="va">$E30_TAG</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="deploy-to-the-baseline-app" class="level3">
 <h3>Deploy to the baseline app</h3>
@@ -701,25 +704,25 @@ here.</p>
 ZIP against the checksum reviewed on main. SQLcl then installs those
 same bytes using the E.30 mapping and saved connection. Look for
 <code>Liquibase: Update has been successful</code>.</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> dgst <span class="at">-sha256</span> <span class="at">-r</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">cmp</span> <span class="at">-</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file &quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span></span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> dgst <span class="at">-sha256</span> <span class="at">-r</span> <span class="st">&quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">cmp</span> <span class="at">-</span> <span class="st">&quot;</span><span class="va">$E30_CHECKSUM</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file &quot;</span><span class="va">$E30_ZIP</span><span class="st">&quot;</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 </section>
 <section id="confirm-the-greeting-and-the-new-limit" class="level3">
 <h3>Confirm the greeting and the new limit</h3>
-<p>Reload <a href="http://127.0.0.1:8080/ords/f?p=830016:1">the same
-APEX app</a>. If prompted, sign in as <code>LAB_USER</code> with the
-password you used for the baseline. On the prepared lab Mac, run this in
-a private Bash terminal to display it.</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
+<p>Reload <a href="#install-and-confirm-the-baseline">your exercise
+app</a>. If prompted, sign in as <code>LAB_USER</code> with the password
+you used for the baseline. On the prepared lab Mac, run this in a
+private Bash terminal to display it.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/projects/APEX_CICD/.local-apex/e1-secrets.json&quot;</span> <span class="kw">|</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-c</span> <span class="st">&#39;import json, sys; print(json.load(sys.stdin)[&quot;LAB_USER&quot;])&#39;</span></span></code></pre></div>
 <p>If you set the password during E.29 lab initialization or received it
 from your lab operator, use that password.</p>
 <p>Select <strong>Create greeting</strong> with the default entries,
@@ -741,14 +744,14 @@ session can see it. If an override already exists, the insert fails and
 leaves it in place.</p>
 <p>Run this in the receiver’s Bash terminal against your exercise
 app.</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="st">insert into world_name_policy (policy_id, name_limit) values (1, 5);</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="st">commit;</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="st">insert into world_name_policy (policy_id, name_limit) values (1, 5);</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="st">commit;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <ol type="1">
 <li>In APEX, open <strong>World entries</strong> and select
 <strong>Create</strong>.</li>
@@ -768,14 +771,14 @@ and shows ORA-20305 above the Create button.</figcaption>
 <p>Restore the default before continuing. This deletes the
 five-character override created by the demo and leaves the saved World
 entry in place.</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="st">delete from world_name_policy where policy_id = 1 and name_limit = 5;</span></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="st">commit;</span></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="st">delete from world_name_policy where policy_id = 1 and name_limit = 5;</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="st">commit;</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 </section>
 <section id="verify-the-boundary-and-the-configurable-limit" class="level3">
 <h3>Verify the boundary and the configurable limit</h3>
@@ -791,90 +794,90 @@ saves, and both creating <code>World!</code> and renaming
 back its entries and override, and checks that greeting history is
 unchanged.</p>
 <p>Run this block in the receiver’s Bash terminal.</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="st">set serveroutput on</span></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="st">declare</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a><span class="st">    baseline_id greeting_history.greeting_id%type;</span></span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="st">    entry_id_to_check world_entries.entry_id%type;</span></span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="st">    saved_name world_entries.entry_text%type;</span></span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="st">    entry_count number;</span></span>
-<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="st">    history_count number;</span></span>
-<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a><span class="st">    matches number;</span></span>
-<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a><span class="st">begin</span></span>
-<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from world_name_policy;</span></span>
-<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; 0 then</span></span>
-<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20430, &#39;Restore the default World limit before running this check&#39;);</span></span>
-<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a><span class="st">    select min(greeting_id), count(*) into baseline_id, history_count</span></span>
-<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a><span class="st">      from greeting_history;</span></span>
-<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a><span class="st">    if baseline_id is null then</span></span>
-<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20431, &#39;The baseline greeting is missing&#39;);</span></span>
-<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-25"><a href="#cb37-25" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into entry_count from world_entries;</span></span>
-<span id="cb37-26"><a href="#cb37-26" aria-hidden="true" tabindex="-1"></a><span class="st">    savepoint before_entry_checks;</span></span>
-<span id="cb37-27"><a href="#cb37-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-28"><a href="#cb37-28" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_entries (entry_text) values (rpad(&#39;A&#39;, 80, &#39;A&#39;))</span></span>
-<span id="cb37-29"><a href="#cb37-29" aria-hidden="true" tabindex="-1"></a><span class="st">        returning entry_id into entry_id_to_check;</span></span>
-<span id="cb37-30"><a href="#cb37-30" aria-hidden="true" tabindex="-1"></a><span class="st">    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;</span></span>
-<span id="cb37-31"><a href="#cb37-31" aria-hidden="true" tabindex="-1"></a><span class="st">    if saved_name &lt;&gt; rpad(&#39;A&#39;, 80, &#39;A&#39;) then</span></span>
-<span id="cb37-32"><a href="#cb37-32" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20432, &#39;The accepted 80-character World name changed&#39;);</span></span>
-<span id="cb37-33"><a href="#cb37-33" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-34"><a href="#cb37-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-35"><a href="#cb37-35" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
-<span id="cb37-36"><a href="#cb37-36" aria-hidden="true" tabindex="-1"></a><span class="st">        insert into world_entries (entry_text) values (rpad(&#39;B&#39;, 81, &#39;B&#39;));</span></span>
-<span id="cb37-37"><a href="#cb37-37" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20433, &#39;The 81-character World name was accepted&#39;);</span></span>
-<span id="cb37-38"><a href="#cb37-38" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
-<span id="cb37-39"><a href="#cb37-39" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
-<span id="cb37-40"><a href="#cb37-40" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
-<span id="cb37-41"><a href="#cb37-41" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
-<span id="cb37-42"><a href="#cb37-42" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
-<span id="cb37-43"><a href="#cb37-43" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
-<span id="cb37-44"><a href="#cb37-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-45"><a href="#cb37-45" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_name_policy (policy_id, name_limit) values (1, 5);</span></span>
-<span id="cb37-46"><a href="#cb37-46" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_entries (entry_text) values (&#39;World&#39;)</span></span>
-<span id="cb37-47"><a href="#cb37-47" aria-hidden="true" tabindex="-1"></a><span class="st">        returning entry_id into entry_id_to_check;</span></span>
-<span id="cb37-48"><a href="#cb37-48" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
-<span id="cb37-49"><a href="#cb37-49" aria-hidden="true" tabindex="-1"></a><span class="st">        insert into world_entries (entry_text) values (&#39;World!&#39;);</span></span>
-<span id="cb37-50"><a href="#cb37-50" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20436, &#39;The five-character override accepted World!&#39;);</span></span>
-<span id="cb37-51"><a href="#cb37-51" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
-<span id="cb37-52"><a href="#cb37-52" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
-<span id="cb37-53"><a href="#cb37-53" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
-<span id="cb37-54"><a href="#cb37-54" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
-<span id="cb37-55"><a href="#cb37-55" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
-<span id="cb37-56"><a href="#cb37-56" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
-<span id="cb37-57"><a href="#cb37-57" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
-<span id="cb37-58"><a href="#cb37-58" aria-hidden="true" tabindex="-1"></a><span class="st">        update world_entries set entry_text = &#39;World!&#39; where entry_id = entry_id_to_check;</span></span>
-<span id="cb37-59"><a href="#cb37-59" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20437, &#39;The five-character override accepted a rename to World!&#39;);</span></span>
-<span id="cb37-60"><a href="#cb37-60" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
-<span id="cb37-61"><a href="#cb37-61" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
-<span id="cb37-62"><a href="#cb37-62" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
-<span id="cb37-63"><a href="#cb37-63" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
-<span id="cb37-64"><a href="#cb37-64" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
-<span id="cb37-65"><a href="#cb37-65" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
-<span id="cb37-66"><a href="#cb37-66" aria-hidden="true" tabindex="-1"></a><span class="st">    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;</span></span>
-<span id="cb37-67"><a href="#cb37-67" aria-hidden="true" tabindex="-1"></a><span class="st">    if saved_name &lt;&gt; &#39;World&#39; then</span></span>
-<span id="cb37-68"><a href="#cb37-68" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20438, &#39;The refused rename changed World&#39;);</span></span>
-<span id="cb37-69"><a href="#cb37-69" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-70"><a href="#cb37-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-71"><a href="#cb37-71" aria-hidden="true" tabindex="-1"></a><span class="st">    rollback to before_entry_checks;</span></span>
-<span id="cb37-72"><a href="#cb37-72" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from world_entries;</span></span>
-<span id="cb37-73"><a href="#cb37-73" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; entry_count then</span></span>
-<span id="cb37-74"><a href="#cb37-74" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20435, &#39;The verification left World entries behind&#39;);</span></span>
-<span id="cb37-75"><a href="#cb37-75" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-76"><a href="#cb37-76" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from greeting_history;</span></span>
-<span id="cb37-77"><a href="#cb37-77" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; history_count then</span></span>
-<span id="cb37-78"><a href="#cb37-78" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20439, &#39;The verification changed greeting history&#39;);</span></span>
-<span id="cb37-79"><a href="#cb37-79" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
-<span id="cb37-80"><a href="#cb37-80" aria-hidden="true" tabindex="-1"></a><span class="st">    dbms_output.put_line(&#39;E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back&#39;);</span></span>
-<span id="cb37-81"><a href="#cb37-81" aria-hidden="true" tabindex="-1"></a><span class="st">end;</span></span>
-<span id="cb37-82"><a href="#cb37-82" aria-hidden="true" tabindex="-1"></a><span class="st">/</span></span>
-<span id="cb37-83"><a href="#cb37-83" aria-hidden="true" tabindex="-1"></a><span class="st">exit success</span></span>
-<span id="cb37-84"><a href="#cb37-84" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;&#39;SQL&#39;</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="st">set serveroutput on</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="st">declare</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="st">    baseline_id greeting_history.greeting_id%type;</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a><span class="st">    entry_id_to_check world_entries.entry_id%type;</span></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="st">    saved_name world_entries.entry_text%type;</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="st">    entry_count number;</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="st">    history_count number;</span></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a><span class="st">    matches number;</span></span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="st">begin</span></span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from world_name_policy;</span></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; 0 then</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20430, &#39;Restore the default World limit before running this check&#39;);</span></span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a><span class="st">    select min(greeting_id), count(*) into baseline_id, history_count</span></span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a><span class="st">      from greeting_history;</span></span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a><span class="st">    if baseline_id is null then</span></span>
+<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20431, &#39;The baseline greeting is missing&#39;);</span></span>
+<span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-25"><a href="#cb38-25" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into entry_count from world_entries;</span></span>
+<span id="cb38-26"><a href="#cb38-26" aria-hidden="true" tabindex="-1"></a><span class="st">    savepoint before_entry_checks;</span></span>
+<span id="cb38-27"><a href="#cb38-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_entries (entry_text) values (rpad(&#39;A&#39;, 80, &#39;A&#39;))</span></span>
+<span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a><span class="st">        returning entry_id into entry_id_to_check;</span></span>
+<span id="cb38-30"><a href="#cb38-30" aria-hidden="true" tabindex="-1"></a><span class="st">    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;</span></span>
+<span id="cb38-31"><a href="#cb38-31" aria-hidden="true" tabindex="-1"></a><span class="st">    if saved_name &lt;&gt; rpad(&#39;A&#39;, 80, &#39;A&#39;) then</span></span>
+<span id="cb38-32"><a href="#cb38-32" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20432, &#39;The accepted 80-character World name changed&#39;);</span></span>
+<span id="cb38-33"><a href="#cb38-33" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-34"><a href="#cb38-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-35"><a href="#cb38-35" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
+<span id="cb38-36"><a href="#cb38-36" aria-hidden="true" tabindex="-1"></a><span class="st">        insert into world_entries (entry_text) values (rpad(&#39;B&#39;, 81, &#39;B&#39;));</span></span>
+<span id="cb38-37"><a href="#cb38-37" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20433, &#39;The 81-character World name was accepted&#39;);</span></span>
+<span id="cb38-38"><a href="#cb38-38" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
+<span id="cb38-39"><a href="#cb38-39" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
+<span id="cb38-40"><a href="#cb38-40" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
+<span id="cb38-41"><a href="#cb38-41" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
+<span id="cb38-42"><a href="#cb38-42" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
+<span id="cb38-43"><a href="#cb38-43" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
+<span id="cb38-44"><a href="#cb38-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-45"><a href="#cb38-45" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_name_policy (policy_id, name_limit) values (1, 5);</span></span>
+<span id="cb38-46"><a href="#cb38-46" aria-hidden="true" tabindex="-1"></a><span class="st">    insert into world_entries (entry_text) values (&#39;World&#39;)</span></span>
+<span id="cb38-47"><a href="#cb38-47" aria-hidden="true" tabindex="-1"></a><span class="st">        returning entry_id into entry_id_to_check;</span></span>
+<span id="cb38-48"><a href="#cb38-48" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
+<span id="cb38-49"><a href="#cb38-49" aria-hidden="true" tabindex="-1"></a><span class="st">        insert into world_entries (entry_text) values (&#39;World!&#39;);</span></span>
+<span id="cb38-50"><a href="#cb38-50" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20436, &#39;The five-character override accepted World!&#39;);</span></span>
+<span id="cb38-51"><a href="#cb38-51" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
+<span id="cb38-52"><a href="#cb38-52" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
+<span id="cb38-53"><a href="#cb38-53" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
+<span id="cb38-54"><a href="#cb38-54" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
+<span id="cb38-55"><a href="#cb38-55" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
+<span id="cb38-56"><a href="#cb38-56" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
+<span id="cb38-57"><a href="#cb38-57" aria-hidden="true" tabindex="-1"></a><span class="st">    begin</span></span>
+<span id="cb38-58"><a href="#cb38-58" aria-hidden="true" tabindex="-1"></a><span class="st">        update world_entries set entry_text = &#39;World!&#39; where entry_id = entry_id_to_check;</span></span>
+<span id="cb38-59"><a href="#cb38-59" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20437, &#39;The five-character override accepted a rename to World!&#39;);</span></span>
+<span id="cb38-60"><a href="#cb38-60" aria-hidden="true" tabindex="-1"></a><span class="st">    exception</span></span>
+<span id="cb38-61"><a href="#cb38-61" aria-hidden="true" tabindex="-1"></a><span class="st">        when others then</span></span>
+<span id="cb38-62"><a href="#cb38-62" aria-hidden="true" tabindex="-1"></a><span class="st">            if sqlcode &lt;&gt; -20305 then</span></span>
+<span id="cb38-63"><a href="#cb38-63" aria-hidden="true" tabindex="-1"></a><span class="st">                raise;</span></span>
+<span id="cb38-64"><a href="#cb38-64" aria-hidden="true" tabindex="-1"></a><span class="st">            end if;</span></span>
+<span id="cb38-65"><a href="#cb38-65" aria-hidden="true" tabindex="-1"></a><span class="st">    end;</span></span>
+<span id="cb38-66"><a href="#cb38-66" aria-hidden="true" tabindex="-1"></a><span class="st">    select entry_text into saved_name from world_entries where entry_id = entry_id_to_check;</span></span>
+<span id="cb38-67"><a href="#cb38-67" aria-hidden="true" tabindex="-1"></a><span class="st">    if saved_name &lt;&gt; &#39;World&#39; then</span></span>
+<span id="cb38-68"><a href="#cb38-68" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20438, &#39;The refused rename changed World&#39;);</span></span>
+<span id="cb38-69"><a href="#cb38-69" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-70"><a href="#cb38-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-71"><a href="#cb38-71" aria-hidden="true" tabindex="-1"></a><span class="st">    rollback to before_entry_checks;</span></span>
+<span id="cb38-72"><a href="#cb38-72" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from world_entries;</span></span>
+<span id="cb38-73"><a href="#cb38-73" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; entry_count then</span></span>
+<span id="cb38-74"><a href="#cb38-74" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20435, &#39;The verification left World entries behind&#39;);</span></span>
+<span id="cb38-75"><a href="#cb38-75" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-76"><a href="#cb38-76" aria-hidden="true" tabindex="-1"></a><span class="st">    select count(*) into matches from greeting_history;</span></span>
+<span id="cb38-77"><a href="#cb38-77" aria-hidden="true" tabindex="-1"></a><span class="st">    if matches &lt;&gt; history_count then</span></span>
+<span id="cb38-78"><a href="#cb38-78" aria-hidden="true" tabindex="-1"></a><span class="st">        raise_application_error(-20439, &#39;The verification changed greeting history&#39;);</span></span>
+<span id="cb38-79"><a href="#cb38-79" aria-hidden="true" tabindex="-1"></a><span class="st">    end if;</span></span>
+<span id="cb38-80"><a href="#cb38-80" aria-hidden="true" tabindex="-1"></a><span class="st">    dbms_output.put_line(&#39;E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back&#39;);</span></span>
+<span id="cb38-81"><a href="#cb38-81" aria-hidden="true" tabindex="-1"></a><span class="st">end;</span></span>
+<span id="cb38-82"><a href="#cb38-82" aria-hidden="true" tabindex="-1"></a><span class="st">/</span></span>
+<span id="cb38-83"><a href="#cb38-83" aria-hidden="true" tabindex="-1"></a><span class="st">exit success</span></span>
+<span id="cb38-84"><a href="#cb38-84" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <pre class="text"><code>E30_NAME_LIMIT_PASS: 80 saved, 81 refused, World saved, World! refused, changes rolled back</code></pre>
 </section>
 </section>
@@ -883,17 +886,17 @@ unchanged.</p>
 <p>Create and review a return PR from your practice main to your
 practice develop. It brings back the released merge history even if the
 source tree already matches.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RETURN_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Return the 1.3.1 release (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Delivered through </span><span class="va">$E30_MAIN_PR</span><span class="st"> with local tag </span><span class="va">$E30_TAG</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span></span></code></pre></div>
-<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RETURN_PR</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> <span class="st">&quot;</span><span class="va">$E30_RECEIVER</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="at">--head</span> <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> <span class="at">--title</span> <span class="st">&quot;Return the 1.3.1 release (</span><span class="va">$E30_SUFFIX</span><span class="st">)&quot;</span> <span class="dt">\</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&quot;Delivered through </span><span class="va">$E30_MAIN_PR</span><span class="st"> with local tag </span><span class="va">$E30_TAG</span><span class="st">.&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span> <span class="at">--watch</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E30_RETURN_PR</span><span class="st">&quot;</span> <span class="at">--merge</span></span></code></pre></div>
 <p>After the return PR merges, refresh the receiver and confirm the
 release tag is now in develop’s history.</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="kw">&amp;&amp;</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> merge-base <span class="at">--is-ancestor</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> <span class="st">&quot;origin/</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Released tag %s is in %s.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="kw">&amp;&amp;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> merge-base <span class="at">--is-ancestor</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> <span class="st">&quot;origin/</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Released tag %s is in %s.\n&#39;</span> <span class="st">&quot;</span><span class="va">$E30_TAG</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span></span></code></pre></div>
 <p>E.30 is complete when the app saves a normal greeting, World entries
 shows the expected acceptance and rejection, the verification SQL
 passes, and the released tag is an ancestor of your develop branch.</p>
@@ -920,49 +923,50 @@ run.</p>
 <summary>
 View the cleanup SQL
 </summary>
-<div class="sourceCode" id="cb42"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> sqlerror exit failure <span class="kw">rollback</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> oserror exit failure <span class="kw">rollback</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> echo <span class="kw">off</span> verify <span class="kw">off</span> serveroutput <span class="kw">on</span></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="kw">alter</span> <span class="kw">session</span> <span class="kw">set</span> <span class="kw">container</span><span class="op">=</span>FREEPDB1;</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span></span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  target_schema <span class="dt">varchar2</span>(<span class="dv">30</span>) <span class="op">:=</span> <span class="st">&#39;</span><span class="ch">&amp;1</span><span class="st">&#39;</span>;</span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  target_app <span class="dt">number</span> <span class="op">:=</span> <span class="ch">&amp;2</span>;</span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  n <span class="dt">number</span>;</span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">not</span> ((target_schema<span class="op">=</span><span class="st">&#39;E29_TARGET2&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829002</span>)</span>
-<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E29_QUALIFIED&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829003</span>)</span>
-<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E29_VISUAL&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829004</span>)</span>
-<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_AUTHOR_REPLAY&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830003</span>)</span>
-<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_PATCH&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830001</span>)</span>
-<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_MIGRATION&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830002</span>)</span>
-<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_LEARNER&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830016</span>)) <span class="cf">then</span></span>
-<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20420</span>,<span class="st">&#39;Target is not an allowed tutorial app/schema pair&#39;</span>);</span>
-<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications</span>
-<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> (application_id<span class="op">=</span>target_app <span class="kw">and</span> (owner<span class="op">&lt;&gt;</span>target_schema <span class="kw">or</span> workspace<span class="op">&lt;&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>))</span>
-<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>      <span class="kw">or</span> (owner<span class="op">=</span>target_schema <span class="kw">and</span> application_id<span class="op">&lt;&gt;</span>target_app);</span>
-<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20421</span>,<span class="st">&#39;Unexpected application ownership; cleanup refused&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_workspace_schemas</span>
-<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> <span class="kw">schema</span><span class="op">=</span>target_schema <span class="kw">and</span> workspace_name<span class="op">&lt;&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>;</span>
-<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20422</span>,<span class="st">&#39;Schema belongs to another workspace&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id<span class="op">=</span>target_app;</span>
-<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">=</span><span class="dv">1</span> <span class="cf">then</span> apex_instance_admin.remove_application(p_application_id<span class="op">=&gt;</span>target_app); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_workspace_schemas</span>
-<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> <span class="kw">schema</span><span class="op">=</span>target_schema <span class="kw">and</span> workspace_name<span class="op">=</span><span class="st">&#39;E1_DEV_C&#39;</span>;</span>
-<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">then</span> apex_instance_admin.remove_schema(p_workspace<span class="op">=&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>,p_schema<span class="op">=&gt;</span>target_schema); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> dba_users <span class="kw">where</span> username<span class="op">=</span>target_schema;</span>
-<span id="cb42-33"><a href="#cb42-33" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">=</span><span class="dv">1</span> <span class="cf">then</span> <span class="kw">execute</span> <span class="kw">immediate</span> <span class="st">&#39;drop user &#39;</span><span class="op">||</span>dbms_assert.simple_sql_name(target_schema)<span class="op">||</span><span class="st">&#39; cascade&#39;</span>; <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-34"><a href="#cb42-34" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> dba_users <span class="kw">where</span> username<span class="op">=</span>target_schema;</span>
-<span id="cb42-35"><a href="#cb42-35" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20423</span>,<span class="st">&#39;Schema remains after cleanup&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-36"><a href="#cb42-36" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id<span class="op">=</span>target_app;</span>
-<span id="cb42-37"><a href="#cb42-37" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20424</span>,<span class="st">&#39;Application remains after cleanup&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
-<span id="cb42-38"><a href="#cb42-38" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;TUTORIAL_TARGET_REMOVED &#39;</span><span class="op">||</span>target_schema<span class="op">||</span><span class="st">&#39; &#39;</span><span class="op">||</span>target_app);</span>
-<span id="cb42-39"><a href="#cb42-39" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
-<span id="cb42-40"><a href="#cb42-40" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
-<span id="cb42-41"><a href="#cb42-41" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> sqlerror exit failure <span class="kw">rollback</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="kw">whenever</span> oserror exit failure <span class="kw">rollback</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> echo <span class="kw">off</span> verify <span class="kw">off</span> serveroutput <span class="kw">on</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="kw">alter</span> <span class="kw">session</span> <span class="kw">set</span> <span class="kw">container</span><span class="op">=</span>FREEPDB1;</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> serveroutput <span class="kw">on</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="kw">declare</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  target_schema <span class="dt">varchar2</span>(<span class="dv">30</span>) <span class="op">:=</span> <span class="st">&#39;</span><span class="ch">&amp;1</span><span class="st">&#39;</span>;</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  target_app <span class="dt">number</span> <span class="op">:=</span> <span class="ch">&amp;2</span>;</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  n <span class="dt">number</span>;</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">not</span> ((target_schema<span class="op">=</span><span class="st">&#39;E29_TARGET2&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829002</span>)</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E29_QUALIFIED&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829003</span>)</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E29_VISUAL&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">829004</span>)</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_AUTHOR_REPLAY&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830003</span>)</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_PATCH&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830001</span>)</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_MIGRATION&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830002</span>)</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_LEARNER&#39;</span> <span class="kw">and</span> target_app<span class="op">=</span><span class="dv">830016</span>)</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>       <span class="kw">or</span> (target_schema<span class="op">=</span><span class="st">&#39;E30_RUN_&#39;</span> <span class="op">||</span> <span class="fu">to_char</span>(target_app) <span class="kw">and</span> target_app <span class="kw">between</span> <span class="dv">830100</span> <span class="kw">and</span> <span class="dv">830199</span>)) <span class="cf">then</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>    raise_application_error(<span class="op">-</span><span class="dv">20420</span>,<span class="st">&#39;Target is not an allowed tutorial app/schema pair&#39;</span>);</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications</span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> (application_id<span class="op">=</span>target_app <span class="kw">and</span> (owner<span class="op">&lt;&gt;</span>target_schema <span class="kw">or</span> workspace<span class="op">&lt;&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>))</span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>      <span class="kw">or</span> (owner<span class="op">=</span>target_schema <span class="kw">and</span> application_id<span class="op">&lt;&gt;</span>target_app);</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20421</span>,<span class="st">&#39;Unexpected application ownership; cleanup refused&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_workspace_schemas</span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> <span class="kw">schema</span><span class="op">=</span>target_schema <span class="kw">and</span> workspace_name<span class="op">&lt;&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>;</span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20422</span>,<span class="st">&#39;Schema belongs to another workspace&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id<span class="op">=</span>target_app;</span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">=</span><span class="dv">1</span> <span class="cf">then</span> apex_instance_admin.remove_application(p_application_id<span class="op">=&gt;</span>target_app); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_workspace_schemas</span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a>   <span class="kw">where</span> <span class="kw">schema</span><span class="op">=</span>target_schema <span class="kw">and</span> workspace_name<span class="op">=</span><span class="st">&#39;E1_DEV_C&#39;</span>;</span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&gt;</span><span class="dv">0</span> <span class="cf">then</span> apex_instance_admin.remove_schema(p_workspace<span class="op">=&gt;</span><span class="st">&#39;E1_DEV_C&#39;</span>,p_schema<span class="op">=&gt;</span>target_schema); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> dba_users <span class="kw">where</span> username<span class="op">=</span>target_schema;</span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">=</span><span class="dv">1</span> <span class="cf">then</span> <span class="kw">execute</span> <span class="kw">immediate</span> <span class="st">&#39;drop user &#39;</span><span class="op">||</span>dbms_assert.simple_sql_name(target_schema)<span class="op">||</span><span class="st">&#39; cascade&#39;</span>; <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> dba_users <span class="kw">where</span> username<span class="op">=</span>target_schema;</span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20423</span>,<span class="st">&#39;Schema remains after cleanup&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a>  <span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">into</span> n <span class="kw">from</span> apex_applications <span class="kw">where</span> application_id<span class="op">=</span>target_app;</span>
+<span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> n<span class="op">&lt;&gt;</span><span class="dv">0</span> <span class="cf">then</span> raise_application_error(<span class="op">-</span><span class="dv">20424</span>,<span class="st">&#39;Application remains after cleanup&#39;</span>); <span class="cf">end</span> <span class="cf">if</span>;</span>
+<span id="cb43-39"><a href="#cb43-39" aria-hidden="true" tabindex="-1"></a>  dbms_output.put_line(<span class="st">&#39;TUTORIAL_TARGET_REMOVED &#39;</span><span class="op">||</span>target_schema<span class="op">||</span><span class="st">&#39; &#39;</span><span class="op">||</span>target_app);</span>
+<span id="cb43-40"><a href="#cb43-40" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span>
+<span id="cb43-41"><a href="#cb43-41" aria-hidden="true" tabindex="-1"></a><span class="op">/</span></span>
+<span id="cb43-42"><a href="#cb43-42" aria-hidden="true" tabindex="-1"></a>exit success</span></code></pre></div>
 </details>
-<div class="sourceCode" id="cb43"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.30/training_target.py remove <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> sprint-work/E.30/training_target.py remove <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
 <div id="maintainer-native-sequence-and-complete-sql-source" class="chapter-anchor-alias" aria-hidden="true">
 
 </div>
@@ -987,7 +991,7 @@ View the cleanup SQL
 <p><a href="sprint_E.30_increment_demo.md#complete-shared-operating-journey">Historical
 E.30 maintainer replay and evidence</a></p>
 <footer id="version-history">
-<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">4.0.0</a>
+<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">4.0.1</a>
 </footer>
 </section>
 </section>
