@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Prepared-lab sign-in edition 2.1.4
+
+[Pages deployment 48763659177](https://github.com/rstyczynski/APEX_CICD/actions/runs/48763659177) published `28b95f4e98851e12c7c1f55fde02b22653559d69` from source `6cc6713`. The browser confirmed the sign-in instructions and exact copied Bash block in CLI and VS Code modes on the canonical and compatibility routes. The block ran with a synthetic credential file and returned only the `LAB_USER` field. [BUG-177](../../BUGS.md#bug-177--e30-greeting-check-omits-the-prepared-lab-password-command)
+
 ## Reviewed main commit edition 2.1.3
 
 [Pages deployment 48762792687](https://github.com/rstyczynski/APEX_CICD/actions/runs/48762792687) published `cbf5015dc7ee1aedd748160a69b5130123db4cd0` from source `dc835de`. The browser confirmed the version, promotion-step anchor, and exact copied packaging block in CLI and VS Code modes on the canonical and compatibility routes. The [packaging verification](tests/packaging-resume.md#matching-the-current-main-commit) records the current-commit selection and retry checks.
