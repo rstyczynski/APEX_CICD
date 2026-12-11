@@ -422,7 +422,9 @@ test -s "$E30_ZIP" &&
 
 ### Promote release to main
 
-In the release-to-main PR, review the native release files and ZIP checksum alongside the source. Merge after its receiving check passes. This PR is the only way to update your practice main branch.
+> **Protected `main`.** After the branch is created at the baseline, merging a pull request is the only way to update `main` or a practice `main-e30-*` branch. In E.30, open that PR from `release` and merge after `receiving-native` passes.
+
+Review the native release files and ZIP checksum alongside the source in **Files changed**.
 
 ```bash
 E30_MAIN_PR=$(gh pr create --repo "$E30_RECEIVER" \
@@ -741,4 +743,4 @@ python3 sprint-work/E.30/training_target.py remove "$E29_WORK"
 
 [Historical E.30 maintainer replay and evidence](sprint_E.30_increment_demo.md#complete-shared-operating-journey)
 
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.4.0</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.4.1</a></footer>

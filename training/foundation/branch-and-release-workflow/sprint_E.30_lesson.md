@@ -354,7 +354,9 @@ test -s "$E30_ZIP" &&
 
 ### Promote release to main
 
-In the release-to-main PR, review the native release files and ZIP checksum alongside the source. Merge after its receiving check passes. This PR is the only way to update your practice main branch.
+> **Protected `main`.** After the branch is created at the baseline, merging a pull request is the only way to update `main` or a practice `main-e30-*` branch. In E.30, open that PR from `release` and merge after `receiving-native` passes.
+
+Review the native release files and ZIP checksum alongside the source in **Files changed**.
 
 ```bash
 E30_MAIN_PR=$(gh pr create --repo "$E30_RECEIVER" \

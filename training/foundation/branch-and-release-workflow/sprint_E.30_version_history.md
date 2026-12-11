@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.4.1 · Updated 2026-12-11 15:13 UTC+01:00
+
+1. Added a protected-main note at the release promotion step. A PR merge is the only way to update main after initial branch creation.
+
 ### 2.4.0 · Updated 2026-12-11 15:05 UTC+01:00
 
 1. Build, freeze and package on the practice release branch. The release-to-main PR reviews the generated files and ZIP checksum. Tag the approved main commit and deploy the same ZIP.
