@@ -486,6 +486,12 @@ gh pr checks "$E30_MAIN_PR" --watch &&
   gh pr merge "$E30_MAIN_PR" --merge
 ```
 
+Fetch your practice main branch after the release PR has merged.
+
+```bash
+git fetch origin "$E30_MAIN"
+```
+
 ## 4. Tag, deploy and confirm the change {#deployment}
 
 <div id="observe-the-actual-application-and-saved-greeting" class="chapter-anchor-alias" aria-hidden="true"></div>
@@ -497,30 +503,10 @@ gh pr checks "$E30_MAIN_PR" --watch &&
 
 ### Tag the reviewed main commit
 
-Confirm that the merged main tree matches the reviewed release tree, then tag the approved main commit. You’ll deploy the ZIP you already built on release.
+Tag that commit locally.
 
 ```bash
-git fetch origin "$E30_MAIN" &&
-  E30_MAIN_SHA=$(git rev-parse FETCH_HEAD) &&
-  E30_MAIN_PR=$(gh pr list --repo "$E30_RECEIVER" --state merged \
-    --base "$E30_MAIN" --head "$E30_RELEASE" --limit 100 --json url,mergeCommit \
-    --jq ".[] | select(.mergeCommit.oid == \"$E30_MAIN_SHA\") | .url") &&
-  { test -n "$E30_MAIN_PR" || {
-    printf 'Your current main commit needs a merged release-to-main PR. Finish Promote release to main first.\n' >&2
-    false
-  }; } &&
-  E30_APPROVED_RELEASE=$(gh pr view "$E30_MAIN_PR" --json headRefOid --jq .headRefOid) &&
-  git diff --exit-code "$E30_APPROVED_RELEASE" "$E30_MAIN_SHA" &&
-  { if git show-ref --verify --quiet "refs/tags/$E30_TAG"; then
-      test "$(git rev-parse "refs/tags/$E30_TAG^{commit}")" = "$E30_MAIN_SHA" || {
-        printf 'The local practice tag points to a different commit.\n' >&2
-        false
-      }
-    else
-      git tag -a "$E30_TAG" "$E30_MAIN_SHA" -m "World name-limit training release"
-    fi
-  } &&
-  git switch --detach "refs/tags/$E30_TAG"
+git tag -a "$E30_TAG" "origin/$E30_MAIN" -m "World name-limit release"
 ```
 
 ### Deploy to the baseline app
@@ -528,10 +514,7 @@ git fetch origin "$E30_MAIN" &&
 Check that you installed the baseline in Chapter 1. Verify the local ZIP against the checksum reviewed on main. SQLcl then installs those same bytes using the E.30 mapping and saved connection. Look for `Liquibase: Update has been successful`.
 
 ```bash
-{ test "$(git rev-parse HEAD)" = "$(git rev-parse --verify "refs/tags/$E30_TAG^{commit}" 2>/dev/null)" || {
-    printf 'Check out your approved main tag before deploying.\n' >&2
-    false
-  }; } &&
+git switch --detach "refs/tags/$E30_TAG" &&
   { openssl dgst -sha256 -r "$E30_ZIP" | cmp -s - "$E30_CHECKSUM" || {
     printf 'The release ZIP is missing or differs from the approved checksum.\n' >&2
     false
