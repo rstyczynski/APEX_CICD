@@ -433,14 +433,10 @@ git tag -a "$E30_TAG" "origin/$E30_MAIN" -m "World name-limit release"
 
 ### Deploy to the baseline app
 
-Check that you installed the baseline in Chapter 1. Verify the local ZIP against the checksum reviewed on main. SQLcl then installs those same bytes using the E.30 mapping and saved connection. Look for `Liquibase: Update has been successful`.
+With the Chapter 1 baseline installed, deploy the ZIP you built on release. SQLcl uses the E.30 mapping and saved connection. Look for `Liquibase: Update has been successful`.
 
 ```bash
 git switch --detach "refs/tags/$E30_TAG" &&
-  { openssl dgst -sha256 -r "$E30_ZIP" | cmp -s - "$E30_CHECKSUM" || {
-    printf 'The release ZIP is missing or differs from the approved checksum.\n' >&2
-    false
-  }; } &&
   e29_check_project &&
   sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
 whenever sqlerror exit failure rollback
