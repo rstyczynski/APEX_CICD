@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Automatic SYS lookup edition 2.3.2
+
+[Pages deployment 48795912854](https://github.com/rstyczynski/APEX_CICD/actions/runs/48795912854) served `5df85cf7ee245583677097f8ddbadd1a734d9396` from source `f7f13a1`. Both live routes returned the expected page bytes in CLI and VS Code. The [noninteractive replay](tests/standalone-start.md#automatic-sys-credential-lookup) verified the latest-installation lookup, native baseline and cleanup.
+
 ## Fresh-terminal edition 2.3.0
 
 [Pages deployment 48785561844](https://github.com/rstyczynski/APEX_CICD/actions/runs/48785561844) published `e1179eee88ff377493bde69f77699feda15743ae` from source `f29d572`. The browser verified the startup chapter, the exact cloned command and the E.30 app link in CLI and VS Code on both Pages routes. The [standalone replay](tests/standalone-start.md) records the clean-shell setup, baseline deployment, app sign-in and cleanup. [FR-25](../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal) owns the startup requirement.
