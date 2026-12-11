@@ -67,14 +67,14 @@ done
 
 ### Clone the receiver {#clone-your-receiver}
 
-If you already started E.30 on this PDB, [reopen the owning exercise](#reopen-owning-exercise) before creating another folder. A new terminal leaves the earlier app and schema in place.
+To continue an exercise in a new terminal, [reopen its receiver](#reopen-owning-exercise). To start again, clone a fresh receiver below. The local lab can [restart from the baseline](#restart-the-local-lab) even if the previous exercise folder is gone.
 
 The checkout contains the current exercise’s setup and native project. Its baseline tag identifies the starting tree for your PRs.
 
 ```bash
 E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e30-lesson.XXXXXX") &&
-  git clone --branch training/e30/standalone-baseline-v3 \
+  git clone --branch training/e30/standalone-baseline-v4 \
     "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
   cd "$E29_WORK/receiver" &&
   printf 'Exercise folder: %s\n' "$E29_WORK"
@@ -105,8 +105,8 @@ Setup checks APEX and ORDS, creates `E30_LEARNER`, reserves app `830016`, and sa
 Press **Ctrl+C** at the prompt. In the existing receiver checkout, select the updated starting tag and run provisioning below.
 
 ```bash
-git fetch origin tag training/e30/standalone-baseline-v3 &&
-  git switch --detach training/e30/standalone-baseline-v3
+git fetch origin tag training/e30/standalone-baseline-v4 &&
+  git switch --detach training/e30/standalone-baseline-v4
 ```
 
 </details>
@@ -131,33 +131,47 @@ bash sprint-work/E.29/check-tools.sh &&
 
 Continue when you see `Saved SQLcl connection e29_target for E30_LEARNER.` Setup prints the browser URL for your lab.
 
-> **If setup reports ORA-20401.** The selected PDB already has an E.30 schema. The folder you just created has no saved connection. Open the earlier exercise that owns the schema and resume there. To start over, run [Cleanup](#cleanup) from the owning exercise first.
+### Restart the local lab {#restart-the-local-lab}
 
-<div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true"></div>
+If the local setup reports that the E.30 target already exists and you want to restart from Chapter 1, use the fresh receiver you just cloned. Each local Podman database has one E.30 target. This action removes the old E.30 app and schema, including its greeting data, and creates a fresh target and SQLcl connection. The shared workspace and `LAB_USER` remain available. On a separately managed training PDB, use the original receiver to resume or ask the operator for an available target.
 
 <details>
-<summary>Find the owning exercise and reopen its connection</summary>
+<summary>View the restart SQL</summary>
 
-This lists receivers with a recorded E.30 target in the default exercise location. Choose the receiver from your earlier run. If you used a different temporary directory, use the exercise path printed when you cloned it.
+The restart preflight checks APEX and the tablespace. The [cleanup SQL](#cleanup) verifies the app and schema association before removing the target. The provisioning SQL above then creates the replacement.
 
-```bash
-for work in "${TMPDIR:-/tmp}"/e30-lesson.*; do
-  if [[ -s "$work/private/E30_LEARNER.owned" ]]; then
-    printf '%s\n' "$work/receiver"
-  fi
-done
-```
+{{LOCAL_RESTART_SQL}}
 
-Open that receiver in Bash and use the same lab settings as the original run. Restore the original folder, SQLcl profile and mapping. Continue where you stopped. If you already froze release files on the feature branch, finish that run with the [2.3.2 workflow](https://github.com/rstyczynski/APEX_CICD/blob/f7f13a1/progress/E.30/sprint_E.30_user_manual.md#patch).
+</details>
 
 ```bash
 E29_WORK=$(cd .. && pwd -P)
 E29_SQL_HOME="$E29_WORK/private/sqlcl"
 E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
-source sprint-work/E.29/checks.sh
+
+bash sprint-work/E.29/check-tools.sh &&
+  source sprint-work/E.29/checks.sh &&
+  python3 sprint-work/E.30/training_target.py restart-local "$E29_WORK"
 ```
 
-If SQLcl reports **Unknown connection e29_target**, check that `E29_SQL_HOME` points to the original exercise’s `private/sqlcl` directory. If the owning exercise has no usable connection, use its recorded target for [Cleanup](#cleanup) before starting a fresh run.
+When the connection is saved, continue with **Install and confirm the 1.1.4 baseline**.
+
+<div id="reopen-owning-exercise" class="chapter-anchor-alias" aria-hidden="true"></div>
+
+<details>
+<summary>Continue an existing exercise in a new terminal</summary>
+
+Open the same receiver in Bash, run **Select the database** with the same settings, then restore the exercise paths and checks. Continue at the step you reached. If you already froze release files on the feature branch, finish that run with the [2.3.2 workflow](https://github.com/rstyczynski/APEX_CICD/blob/f7f13a1/progress/E.30/sprint_E.30_user_manual.md#patch).
+
+```bash
+E29_WORK=$(cd .. && pwd -P)
+E29_SQL_HOME="$E29_WORK/private/sqlcl"
+E29_MAPPING="$PWD/sprint-work/E.30/learner-mapping.properties"
+bash sprint-work/E.29/check-tools.sh &&
+  source sprint-work/E.29/checks.sh
+```
+
+If SQLcl reports **Unknown connection e29_target**, check the receiver and its SQLcl profile path. If the receiver or saved connection is gone, use the local restart step above to start again from the baseline.
 
 </details>
 
@@ -235,9 +249,9 @@ git config user.name "Foundation Training" &&
   git config user.email foundation-training@example.invalid &&
   git config --local --add credential.https://github.com.helper "" &&
   git config --local --add credential.https://github.com.helper '!gh auth git-credential' &&
-  git branch "$E30_DEVELOP" training/e30/standalone-baseline-v3 &&
-  git branch "$E30_RELEASE" training/e30/standalone-baseline-v3 &&
-  git branch "$E30_MAIN" training/e30/standalone-baseline-v3 &&
+  git branch "$E30_DEVELOP" training/e30/standalone-baseline-v4 &&
+  git branch "$E30_RELEASE" training/e30/standalone-baseline-v4 &&
+  git branch "$E30_MAIN" training/e30/standalone-baseline-v4 &&
   git switch -c "$E30_FEATURE" "$E30_DEVELOP"
 ```
 

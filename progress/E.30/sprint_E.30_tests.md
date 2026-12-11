@@ -82,3 +82,9 @@ Reproduced the historical failing feature in Oracle, replayed both ordered trans
 ## VS Code desktop replay on 2026-12-09
 
 Replayed the review and release journey and native authoring and migration in the real VS Code window on PA27JCV. Fixed and reran the integrated-terminal paging and native terminal handoff issues. Both receiving fixtures passed and the independent Oracle cleanup inventory was clear. [Desktop replay evidence](tests/vscode-replay-2026-12-09.md) · [BUG-103 and BUG-104](../../BUGS.md#bug-103--e30-receiving-walkthrough-pauses-in-the-integrated-terminal-pager)
+
+## Local restart without the earlier exercise folder
+
+Simulated the Oracle responses for a fresh local target and an occupied target using a new exercise folder. Both paths reached the creation of a new ownership marker and a save request for `e29_target`. An operator route and a different PDB refused local restart. A cleanup ownership error stopped setup before provisioning. The rendered Bash blocks passed syntax checks, and both tutorial modes share the restart commands and synchronized SQL.
+
+A disposable Oracle and APEX replay is pending. The live edition stays at the previous revision until the new target can be restarted and its baseline verified through SQLcl and the browser.

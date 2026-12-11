@@ -14,6 +14,7 @@ if source.count('{{CHECK_RELEASE_SQL}}') != 1:
 for token, path in {
     'WORKSPACE_SQL': 'docs/training/scripts/provision-apex-workspace.sql',
     'CREATE_TARGET_SQL': 'progress/E.29/tests/create-training-target.sql',
+    'LOCAL_RESTART_SQL': 'sprint-work/E.30/check-local-restart.sql',
     'CLEANUP_TARGET_SQL': 'docs/training/scripts/cleanup_target.sql',
 }.items():
     sql = (project / path).read_text().rstrip()

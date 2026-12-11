@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.4.3 · Updated 2026-12-11 15:26 UTC+01:00
+
+1. Restart the single-user Podman lab from a new receiver after losing the previous exercise folder. Setup removes only the reserved E.30 target and recreates its SQLcl connection.
+
 ### 2.4.2 · Updated 2026-12-11 15:16 UTC+01:00
 
 1. Explain how to resume the owning exercise after ORA-20401 or an unknown SQLcl connection. Stop the baseline step before download when the current exercise has no recorded target.
