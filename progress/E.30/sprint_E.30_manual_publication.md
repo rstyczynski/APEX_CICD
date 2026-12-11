@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Reviewed main commit edition 2.1.3
+
+[Pages deployment 48762792687](https://github.com/rstyczynski/APEX_CICD/actions/runs/48762792687) published `cbf5015dc7ee1aedd748160a69b5130123db4cd0` from source `dc835de`. The browser confirmed the version, promotion-step anchor, and exact copied packaging block in CLI and VS Code modes on the canonical and compatibility routes. The [packaging verification](tests/packaging-resume.md#matching-the-current-main-commit) records the current-commit selection and retry checks.
+
 ## Packaging recovery edition 2.1.2
 
 The [recovery verification](tests/packaging-resume.md) records the missing tag, the guarded recovery and the ZIP from the verified merge. [Pages deployment 48760358787](https://github.com/rstyczynski/APEX_CICD/actions/runs/48760358787) published `d9cfc5dffbb93e9c74b3cc8b5f18b94bcb6432a9` from source `31e8cef20332b4185673c554487a276d563c1eea`. Both modes and both Pages paths showed the new packaging block and copy confirmation. Twenty-seven live resources matched the committed bytes.
