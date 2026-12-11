@@ -1124,3 +1124,13 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The sign-in instructions refer back to the baseline password without showing how to look up the prepared Mac’s saved password.
 - **Fix.** Reuse the E.29 Bash block at the post-deployment sign-in and keep the initialization or lab-operator password instructions.
 - **Verification.** Compared the displayed block byte for byte with E.29 and ran it against a synthetic prepared-lab file. The command returned only the `LAB_USER` entry.
+
+## BUG-178 — E.30 demonstrated name validation after the entry was saved
+
+- **Item** PBI-130, CLI and VS Code post-deployment demo
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-11, learner review of the Home page dropdown demonstration
+- **Symptom and cause.** Home selects a World entry that already exists. The old release rejected the value only when that entry was used to save a greeting, after it was already selectable.
+- **Fix.** Check the length in the World entries guard on create or rename. The five-character demo shows a refused `World!` followed by a successful `World` in the same form.
+- **Verification.** Qualified the native ZIP and reproduced the form behavior on an isolated APEX app. [Verification](progress/E.30/tests/world-entry-validation.md)
