@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.1.3 · Updated 2026-12-11 11:20 UTC+01:00
+
+1. Match the practice main commit to its merged release-to-main PR so an older PR record cannot block packaging. Point learners to the promotion step when main is still at its baseline. [BUG-176](../../BUGS.md#bug-176--e30-packaging-assumes-one-merged-promotion-pr-per-branch-pair) · [Verification](tests/packaging-resume.md#matching-the-current-main-commit)
+
 ### 2.1.2 · Updated 2026-12-11 11:03 UTC+01:00
 
 1. Combined tag recovery and ZIP generation in one step. The block finds the merged release-to-main PR, checks its commit, and creates the local tag if needed. [Replay verification](tests/packaging-resume.md)

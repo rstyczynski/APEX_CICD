@@ -10,3 +10,7 @@ The 2.1.2 block checks for the exact merged practice PR before attempting to tag
 - A separate checkout refused a deliberately mismatched tag and preserved its commit. The same block generated the ZIP when the existing tag matched the PR merge.
 
 No ZIP was deployed by this recovery. The [earlier replay](known-repositories-replay.md#hosted-practice-and-native-deployment) records native deployment and boundary behavior.
+
+## Matching the current main commit
+
+For PBI-130's reviewed release and native packaging path, 2.1.3 fetches the practice main and selects a merged release-to-main PR whose merge commit equals the fetched tip. A read-only GitHub query against the restored baseline found only the older merged PR and no matching merge. The displayed Bash block was exercised in an isolated Git clone with controlled PR responses. It stopped before tagging when there was no matching PR, selected the matching merge when an older PR also existed, accepted a matching tag on retry, and preserved a tag at the wrong commit. The positive checks verified entry into the SQLcl command through a test stub. The native ZIP qualification above is from 2.1.2.
