@@ -13,3 +13,8 @@ figure img {
 p{margin:1em 0;overflow-wrap:break-word}li{margin:.35em 0}blockquote{margin:1.5em 0;padding:4px 20px;border-left:4px solid #6c94b2;background:#f1f6fa}p.checkpoint{padding:16px 20px;border-left:4px solid #278166;background:#eef8f3;border-radius:0 6px 6px 0}p.alternative{padding:12px 18px;border-left:4px solid #467ea5;background:#edf5fb}div.sourceCode{margin:1.5em 0;border-radius:8px;overflow:hidden;background:#102739}div.sourceCode::before{display:block;padding:7px 20px;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#1a3b50;color:#d9ecf7}div.sourceCode:has(code.bash)::before{content:'Terminal · Bash'}div.sourceCode:has(code.sql)::before{content:'SQL · Reference source'}div.sourceCode pre{margin:0;border-radius:0}pre code{white-space:pre;overflow-wrap:normal}section#reference-receiving-sql-and-real-validation{margin-top:4rem;border-top:4px solid #91adc2}section#published-source-identities p{font-size:.92em;overflow-wrap:anywhere}@media print{div.sourceCode{break-inside:avoid}pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere}p.checkpoint{break-inside:avoid}div.sourceCode::before{color:#172b3b;background:#e4edf3}}
 
 figure img{max-width:100%;max-height:none} pre code{font-size:.92em}
+
+/* The copy status temporarily takes the header label's place. */
+div.sourceCode.manual-code-copy-host:has(> .manual-code-copy[data-feedback])::before {
+  color: transparent;
+}

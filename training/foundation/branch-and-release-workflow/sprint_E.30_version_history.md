@@ -1,5 +1,10 @@
 ## Version history
 
+### 2.2.1 · Updated 2026-12-11 12:37 UTC+01:00
+
+1. Put the complete verification SQL in its Chapter 4 Bash block. Chapter 2 now starts with the receiver clone. [BUG-179](../../BUGS.md#bug-179--e30-requires-a-separate-checkout-for-one-sql-file)
+2. Kept copy confirmation and the code-block header from overlapping.
+
 ### 2.2.0 · Updated 2026-12-11 11:47 UTC+01:00
 
 1. Moved length validation to **World entries**. Native release 1.3.1 uses the World entries guard when creating or renaming an entry.

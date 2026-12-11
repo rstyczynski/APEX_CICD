@@ -70,19 +70,6 @@ Use the same isolated **Dark Modern** VS Code window and integrated Bash termina
 
 Use the Bash session from Chapter 1. Sign in to GitHub CLI with an account that can push practice branches to the receiver, as in E.29.
 
-### Get the E.30 verification SQL
-
-Clone the fixed materials tag into the exercise folder. The sparse checkout brings in the SQL used in Chapter 4.
-
-```bash
-test -d "$E29_WORK" && test -d "$E29_SQL_HOME" && test -r "$E29_MAPPING" &&
-  git clone --depth 1 --filter=blob:none --sparse \
-    --branch training/e30/name-limit-materials-v2 \
-    https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/e30-materials" &&
-  git -C "$E29_WORK/e30-materials" sparse-checkout set --no-cone \
-    '/sprint-work/E.30/name-limit/check-release.sql'
-```
-
 ### Clone the receiver {#clone-your-receiver}
 
 This URL is shared by every run. Your branches will start from the training baseline tag in the clone.
@@ -91,10 +78,7 @@ This URL is shared by every run. Your branches will start from the training base
 E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
 E30_PARTNER=rstyczynski/APEX_CICD_E.30_Name_Limit_Partner
 E30_SOURCE_PR="https://github.com/$E30_PARTNER/pull/2"
-E30_CHECK="$E29_WORK/e30-materials/sprint-work/E.30/name-limit/check-release.sql"
-
-test -r "$E30_CHECK" &&
-  git clone "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
+git clone "https://github.com/$E30_RECEIVER.git" "${E29_WORK:?Complete Chapter 1 first}/receiver" &&
   cd "$E29_WORK/receiver"
 ```
 
@@ -395,18 +379,15 @@ SQL
 
 ### Verify the boundary and the configurable limit
 
-The verification SQL checks the same trigger through inserts and an update. With the default limit, an 80-character entry saves and an 81-character entry raises `-20305`. Under a temporary limit of five, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. The script rolls back its entries and override, and checks that greeting history is unchanged.
+<div id="get-the-e30-verification-sql" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-<details>
-<summary>View the complete verification SQL</summary>
-
-{{CHECK_RELEASE_SQL}}
-
-</details>
+Run this block in the receiver’s Bash terminal after removing the demo override. The verification SQL checks the same trigger through inserts and an update. With the default limit, an 80-character entry saves and an 81-character entry raises `-20305`. Under a temporary limit of five, `World` saves, and both creating `World!` and renaming `World` to `World!` are refused. The script rolls back its entries and override, and checks that greeting history is unchanged.
 
 ```bash
 e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target @"$E30_CHECK"
+  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+{{CHECK_RELEASE_SQL}}
+SQL
 ```
 
 ```text
