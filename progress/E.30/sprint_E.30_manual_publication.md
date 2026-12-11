@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Release-branch build edition 2.4.0
+
+[Pages deployment 48799363565](https://github.com/rstyczynski/APEX_CICD/actions/runs/48799363565) published `7ed1ca7551242bc610b122fa354c8030fc96bd21` from source `7583d09`. The browser confirmed the branch diagram, release build command and earlier packaging bookmark in both modes on both Pages routes. The [release replay](tests/release-branch-build.md) records the generated release files, required main PR, identical ZIP deployment and return to develop.
+
 ## Automatic SYS lookup edition 2.3.2
 
 [Pages deployment 48795912854](https://github.com/rstyczynski/APEX_CICD/actions/runs/48795912854) served `5df85cf7ee245583677097f8ddbadd1a734d9396` from source `f7f13a1`. Both live routes returned the expected page bytes in CLI and VS Code. The [noninteractive replay](tests/standalone-start.md#automatic-sys-credential-lookup) verified the latest-installation lookup, native baseline and cleanup.
