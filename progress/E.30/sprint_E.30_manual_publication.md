@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Fresh-terminal edition 2.3.0
+
+[Pages deployment 48785561844](https://github.com/rstyczynski/APEX_CICD/actions/runs/48785561844) published `e1179eee88ff377493bde69f77699feda15743ae` from source `f29d572`. The browser verified the startup chapter, the exact cloned command and the E.30 app link in CLI and VS Code on both Pages routes. The [standalone replay](tests/standalone-start.md) records the clean-shell setup, baseline deployment, app sign-in and cleanup. [FR-25](../../docs/srs.md#fr-25--start-each-foundation-lesson-in-a-new-terminal) owns the startup requirement.
+
 ## Embedded verification edition 2.2.1
 
 [Pages deployment 48776256332](https://github.com/rstyczynski/APEX_CICD/actions/runs/48776256332) served `2ab2810fe9fb90a9cb84ca3eae609032afa81cf1` from source `ca80448`. In CLI and VS Code on both Pages routes, the browser verified the earlier verification bookmark, exact copy output for the receiver and verification commands, and copy feedback clear of the header. The generated clone block succeeded with an existing materials folder present. The exact generated verification block passed against a separate native 1.3.1 deployment and the test target was removed. [BUG-179](../../BUGS.md#bug-179--e30-requires-a-separate-checkout-for-one-sql-file)
