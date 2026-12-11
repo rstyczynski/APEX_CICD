@@ -67,7 +67,7 @@ The checkout contains the current exercise’s setup and native project. Its bas
 ```bash
 E30_RECEIVER=rstyczynski/APEX_CICD_E.30_Name_Limit_Replay
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e30-lesson.XXXXXX") &&
-  git clone --branch training/e30/standalone-baseline-v2 \
+  git clone --branch training/e30/standalone-baseline-v3 \
     "https://github.com/$E30_RECEIVER.git" "$E29_WORK/receiver" &&
   cd "$E29_WORK/receiver" &&
   printf 'Exercise folder: %s\n' "$E29_WORK"
@@ -88,7 +88,7 @@ code --new-window .
 <div id="copy-the-local-sys-password" class="chapter-anchor-alias" aria-hidden="true"></div>
 <div id="run-provisioning" class="chapter-anchor-alias" aria-hidden="true"></div>
 
-The tool check verifies Java, SQLcl and your GitHub CLI sign-in. On the local Podman lab, setup uses the SYS password that built the running `apex-db` container. For a separate training PDB, enter the SYS password from your lab operator at the hidden prompt.
+The tool check verifies Java, SQLcl and your GitHub CLI sign-in. On the local Podman lab, setup reads `ORACLE_PASSWORD` from the newest dated `~/.config/apex-cicd-training-*-*/platform.env`. If no dated state file exists, it uses the standard `~/.config/apex-cicd-training/platform.env`. The local route supplies the password directly to provisioning. For a separate training PDB, enter the SYS password from your lab operator at the hidden prompt.
 
 Setup checks APEX and ORDS, creates `E30_LEARNER`, reserves app `830016`, and saves the exercise’s SQLcl connection. It reuses the shared training workspace when it already exists. If setup asks for a new `LAB_USER` password, save it for the browser step.
 
@@ -98,8 +98,8 @@ Setup checks APEX and ORDS, creates `E30_LEARNER`, reserves app `830016`, and sa
 Press **Ctrl+C** at the prompt. In the existing receiver checkout, select the updated starting tag and run provisioning below.
 
 ```bash
-git fetch origin tag training/e30/standalone-baseline-v2 &&
-  git switch --detach training/e30/standalone-baseline-v2
+git fetch origin tag training/e30/standalone-baseline-v3 &&
+  git switch --detach training/e30/standalone-baseline-v3
 ```
 
 </details>
@@ -194,9 +194,9 @@ git config user.name "Foundation Training" &&
   git config user.email foundation-training@example.invalid &&
   git config --local --add credential.https://github.com.helper "" &&
   git config --local --add credential.https://github.com.helper '!gh auth git-credential' &&
-  git branch "$E30_DEVELOP" training/e30/standalone-baseline-v2 &&
-  git branch "$E30_RELEASE" training/e30/standalone-baseline-v2 &&
-  git branch "$E30_MAIN" training/e30/standalone-baseline-v2 &&
+  git branch "$E30_DEVELOP" training/e30/standalone-baseline-v3 &&
+  git branch "$E30_RELEASE" training/e30/standalone-baseline-v3 &&
+  git branch "$E30_MAIN" training/e30/standalone-baseline-v3 &&
   git switch -c "$E30_FEATURE" "$E30_DEVELOP"
 ```
 

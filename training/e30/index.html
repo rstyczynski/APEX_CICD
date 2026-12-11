@@ -232,7 +232,7 @@ checkout’s tools folder before running the block.</p>
 project. Its baseline tag identifies the starting tree for your PRs.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">E30_RECEIVER</span><span class="op">=</span>rstyczynski/APEX_CICD_E.30_Name_Limit_Replay</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">E29_WORK</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span> <span class="st">&quot;</span><span class="va">${TMPDIR</span><span class="op">:-</span>/tmp<span class="va">}</span><span class="st">/e30-lesson.XXXXXX&quot;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> clone <span class="at">--branch</span> training/e30/standalone-baseline-v2 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> clone <span class="at">--branch</span> training/e30/standalone-baseline-v3 <span class="dt">\</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://github.com/</span><span class="va">$E30_RECEIVER</span><span class="st">.git&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/receiver&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/receiver&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;Exercise folder: %s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
@@ -251,9 +251,13 @@ receiver in its own VS Code window, run this from the checkout.</p>
 
 </div>
 <p>The tool check verifies Java, SQLcl and your GitHub CLI sign-in. On
-the local Podman lab, setup uses the SYS password that built the running
-<code>apex-db</code> container. For a separate training PDB, enter the
-SYS password from your lab operator at the hidden prompt.</p>
+the local Podman lab, setup reads <code>ORACLE_PASSWORD</code> from the
+newest dated <code>~/.config/apex-cicd-training-*-*/platform.env</code>.
+If no dated state file exists, it uses the standard
+<code>~/.config/apex-cicd-training/platform.env</code>. The local route
+supplies the password directly to provisioning. For a separate training
+PDB, enter the SYS password from your lab operator at the hidden
+prompt.</p>
 <p>Setup checks APEX and ORDS, creates <code>E30_LEARNER</code>,
 reserves app <code>830016</code>, and saves the exercise’s SQLcl
 connection. It reuses the shared training workspace when it already
@@ -266,8 +270,8 @@ Resume a local run paused at the older SYS prompt
 <p>Press <strong>Ctrl+C</strong> at the prompt. In the existing receiver
 checkout, select the updated starting tag and run provisioning
 below.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e30/standalone-baseline-v2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">--detach</span> training/e30/standalone-baseline-v2</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e30/standalone-baseline-v3 <span class="kw">&amp;&amp;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">--detach</span> training/e30/standalone-baseline-v3</span></code></pre></div>
 </details>
 <details>
 <summary>
@@ -428,9 +432,9 @@ GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.</p>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config user.email foundation-training@example.invalid <span class="kw">&amp;&amp;</span></span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&quot;&quot;</span> <span class="kw">&amp;&amp;</span></span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> config <span class="at">--local</span> <span class="at">--add</span> credential.https://github.com.helper <span class="st">&#39;!gh auth git-credential&#39;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> training/e30/standalone-baseline-v2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> training/e30/standalone-baseline-v2 <span class="kw">&amp;&amp;</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> training/e30/standalone-baseline-v2 <span class="kw">&amp;&amp;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span> training/e30/standalone-baseline-v3 <span class="kw">&amp;&amp;</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_RELEASE</span><span class="st">&quot;</span> training/e30/standalone-baseline-v3 <span class="kw">&amp;&amp;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> branch <span class="st">&quot;</span><span class="va">$E30_MAIN</span><span class="st">&quot;</span> training/e30/standalone-baseline-v3 <span class="kw">&amp;&amp;</span></span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="at">-c</span> <span class="st">&quot;</span><span class="va">$E30_FEATURE</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$E30_DEVELOP</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="cherry-pick-the-change" class="level3">

@@ -2,7 +2,7 @@
 
 ### 2.3.2 · Updated 2026-12-11 14:40 UTC+01:00
 
-1. Local Podman provisioning and cleanup use the SYS credential mounted when the running database was built. A separately managed PDB keeps its hidden operator prompt.
+1. Local Podman provisioning and cleanup use the SYS credential in the latest dated database installation state file. A separately managed PDB keeps its hidden operator prompt.
 
 ### 2.3.1 · Updated 2026-12-11 14:37 UTC+01:00
 
