@@ -83,7 +83,7 @@ test -d "$E29_WORK" && test -d "$E29_SQL_HOME" && test -r "$E29_MAPPING" &&
     '/sprint-work/E.30/name-limit/check-release.sql'
 ```
 
-### Clone the receiver
+### Clone the receiver {#clone-your-receiver}
 
 This URL is shared by every run. Your branches will start from the training baseline tag in the clone.
 
@@ -118,7 +118,7 @@ Continue the terminal steps in the original Bash session in the receiver.
 git remote add partner "https://github.com/$E30_PARTNER.git"
 ```
 
-### Fetch the selected partner change
+### Fetch the selected partner change {#fetch-the-partner-branch}
 
 Fetch the fixed tag that selects the commit from the source PR.
 
@@ -135,7 +135,7 @@ git --no-pager log --oneline v1.0.0..training/e30/name-limit
 git --no-pager diff v1.0.0...training/e30/name-limit -- src
 ```
 
-### Create your practice branches
+### Create your practice branches {#start-from-the-baseline-on-develop}
 
 The suffix comes from the fresh exercise folder. Each run has its own feature branch and its own three PR bases. The shared `develop`, `release`, and `main` branches remain available as the completed example. This clone uses the GitHub CLI sign-in from Chapter 1 to authenticate Git pushes.
 

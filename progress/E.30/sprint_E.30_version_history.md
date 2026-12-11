@@ -1,5 +1,9 @@
 ## Version history
 
+### 2.1.1 · Updated 2026-12-11 10:31 UTC+01:00
+
+1. Preserved the original clone, fetch and branch-setup addresses for bookmarks and copied links.
+
 ### 2.1.0 · Updated 2026-12-11 10:22 UTC+01:00
 
 1. Filled in the E.30 receiver and partner repositories, the source PR, and the fixed refs for the change and verification SQL.

@@ -250,7 +250,7 @@ checkout brings in the SQL used in Chapter 4.</p>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/e30-materials&quot;</span> sparse-checkout set <span class="at">--no-cone</span> <span class="dt">\</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;/sprint-work/E.30/name-limit/check-release.sql&#39;</span></span></code></pre></div>
 </section>
-<section id="clone-the-receiver" class="level3">
+<section id="clone-your-receiver" class="level3">
 <h3>Clone the receiver</h3>
 <p>This URL is shared by every run. Your branches will start from the
 training baseline tag in the clone.</p>
@@ -282,7 +282,7 @@ receiver.</p>
 <h3>Add the partner remote</h3>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add partner <span class="st">&quot;https://github.com/</span><span class="va">$E30_PARTNER</span><span class="st">.git&quot;</span></span></code></pre></div>
 </section>
-<section id="fetch-the-selected-partner-change" class="level3">
+<section id="fetch-the-partner-branch" class="level3">
 <h3>Fetch the selected partner change</h3>
 <p>Fetch the fixed tag that selects the commit from the source PR.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch partner tag training/e30/name-limit</span></code></pre></div>
@@ -297,7 +297,7 @@ trimmed World entry before inserting history.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> log <span class="at">--oneline</span> v1.0.0..training/e30/name-limit</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--no-pager</span> diff v1.0.0...training/e30/name-limit <span class="at">--</span> src</span></code></pre></div>
 </section>
-<section id="create-your-practice-branches" class="level3">
+<section id="start-from-the-baseline-on-develop" class="level3">
 <h3>Create your practice branches</h3>
 <p>The suffix comes from the fresh exercise folder. Each run has its own
 feature branch and its own three PR bases. The shared
@@ -703,7 +703,7 @@ four PRs, return ancestry and scoped target cleanup.</figcaption>
 <p><a href="sprint_E.30_increment_demo.md#complete-shared-operating-journey">Historical
 E.30 maintainer replay and evidence</a></p>
 <footer id="version-history">
-<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.1.0</a>
+<a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.30/sprint_E.30_version_history.md#version-history">2.1.1</a>
 </footer>
 </section>
 </section>
