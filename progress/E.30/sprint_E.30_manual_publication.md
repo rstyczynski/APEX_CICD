@@ -1,5 +1,9 @@
 # E.30 manual publication
 
+## Restart guidance edition 2.4.2
+
+[Pages deployment 48800869277](https://github.com/rstyczynski/APEX_CICD/actions/runs/48800869277) published `1294cdc4c1ba6875637341b51a4b127c21749768` from source `eef80fe`. Both modes on both routes returned the expected page with the protected-main callout and the restart link before receiver cloning. The displayed baseline block stopped before download for an unowned fixture and invoked the expected tool sequence for an owned fixture. [BUG-181](../../BUGS.md#bug-181--e30-baseline-download-starts-after-provisioning-refuses-an-occupied-target)
+
 ## Protected-main note edition 2.4.1
 
 [Pages deployment 48800180290](https://github.com/rstyczynski/APEX_CICD/actions/runs/48800180290) published `76da7449f91a1ec6e955fb461eb68a4e4c2e4238` from source `28b3607`. Both live routes returned the expected page with the protected-main callout before the PR commands. The generated Bash blocks matched 2.4.0, and the receiver ruleset covered shared and practice main branches.
