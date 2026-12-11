@@ -1104,3 +1104,13 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** SQLcl writes release metadata and changelogs during the build. The tutorial shows SQLcl asking for a commit, then goes straight to deployment and leaves those changes unstaged.
 - **Fix.** Explain the generated files and commit them on the local build branch before deployment. Keep the ZIP in the ignored artifact directory. [E.29 changelog](progress/E.29/sprint_E.29_lesson.md#version-history)
 - **Verification.** Ran the documented step in the disposable receiver from the baseline-first replay. It committed only the generated release metadata and files, left a clean working tree, and preserved the generated ZIP byte for byte.
+
+## BUG-176 — E.30 packaging assumes one merged promotion PR per branch pair
+
+- **Item** PBI-130, CLI and VS Code packaging
+- **Severity** medium
+- **Status** fixed
+- **Discovered** 2026-12-11, learner-run rollback
+- **Symptom and cause.** GitHub retains a merged promotion PR after the target branch is restored. The packaging block rejects the branch pair when a subsequent promotion leaves two merged PR records.
+- **Fix.** Match the fetched main commit to the merge commit of the corresponding release-to-main PR. Direct the learner to finish the promotion when there is no match.
+- **Verification.** Verified the restored baseline against live GitHub and exercised the exact displayed Bash block with controlled PR lists in an isolated clone. [Verification](progress/E.30/tests/packaging-resume.md#matching-the-current-main-commit)
