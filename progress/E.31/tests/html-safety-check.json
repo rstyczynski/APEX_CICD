@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-12T12:32:26.650399+00:00",
+  "pages_checked": 13,
+  "result": "pass",
+  "proves": "No executable script/embed/event-handler or external src assets in actual generated HTML; parser/link checks are not a browser visual/navigation test."
+}

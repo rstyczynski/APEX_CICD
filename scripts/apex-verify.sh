@@ -8,7 +8,7 @@ p cp scripts/apex-db-verify.sql "$APEX_DB_CONTAINER:/tmp/apex-lab-verify.sql" >/
 p exec -i "$APEX_DB_CONTAINER" sqlplus -s / as sysdba @/tmp/apex-lab-verify.sql "$APEX_VERSION"
 # Password sent on stdin, never argv. Authentication traverses the published port.
 {
-  printf '%s\n' 'whenever oserror exit failure' 'whenever sqlerror exit failure' 'set echo off verify off heading off feedback off pages 0'
+  printf '%s\n' 'whenever oserror exit failure' 'whenever sqlerror exit failure' 'set echo off verify off heading off feedback off pages 0 define off'
   printf 'connect SYSTEM/"%s"@//host.containers.internal:%s/FREEPDB1\n' "$ORACLE_PASSWORD" "$APEX_DB_PORT"
   printf "select 'DATABASE_RELEASE=' || version_full from product_component_version where product like 'Oracle%%';\n"
   printf '%s\n' 'exit'

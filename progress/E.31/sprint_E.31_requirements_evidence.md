@@ -10,7 +10,7 @@ Acceptance authority: [PBI-136 definition and Test paragraph](../../BACKLOG.md#p
 - [ ] R4 — Initialization defaults to all-stack cleanup. Pending default-path replay.
 - [ ] R5 — Explicit preservation leaves two stacks usable, with separate connections and intact retained data. Pending real SQL checks before/after.
 - [ ] R6 — Existing installer installs and reports requested supported Oracle Database/APEX versions and compatible ORDS. Pending actual installed-version queries and ORDS build.
-- [ ] R7 — Both stacks expose working APEX through ORDS. Pending real browser/APEX checks, independently of SQL availability.
+- [ ] R7 — Both stacks expose working APEX through ORDS. Pending final native ORDS login-page/static-file readback and private APEX account verification. Rendered browser interaction is tracked separately under P3; native reachability alone does not establish that UI behavior.
 - [ ] R8 — Installer defaults are saved in a home-directory cache with mode 0600; working passwords verified privately. Manual password changes can be reflected in the cache. Pending permission, negative and private authentication tests.
 
 ## Mandatory delivery/process evidence

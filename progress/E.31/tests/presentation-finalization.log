@@ -1,0 +1,18 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /Users/rstyczynski/projects/APEX_CICD/.local-apex/e31/presentation/build/candidate.pptx.inspect.ndjson
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: EEXIST: file already exists, open '/Users/rstyczynski/projects/APEX_CICD/.local-apex/e31/presentation/validation.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async Object.writeFile (node:internal/fs/promises:1972:14)
+    at async finalizePresentation (file:///Users/rstyczynski/.codex/plugins/cache/openai-primary-runtime/presentations/26.1209.12334/skills/presentations/container_tools/artifact_tool_utils.mjs:1239:5)
+    at async file:///Users/rstyczynski/projects/APEX_CICD/.local-apex/e31/presentation/build/build_presentation.mjs:84:1 {
+  errno: -17,
+  code: 'EEXIST',
+  syscall: 'open',
+  path: '/Users/rstyczynski/projects/APEX_CICD/.local-apex/e31/presentation/validation.json'
+}
+
+Node.js v24.24.0

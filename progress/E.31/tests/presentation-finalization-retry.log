@@ -1,0 +1,3 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /Users/rstyczynski/projects/APEX_CICD/.local-apex/e31/presentation/build/candidate.pptx.inspect.ndjson
+Exported handover review material with 21 slides

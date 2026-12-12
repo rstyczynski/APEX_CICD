@@ -19,6 +19,7 @@
   <main>
     <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
     <h1>Foundation training prerequisites</h1>
+    <p><strong>Unpublished E.31 draft.</strong> The revised stack lifecycle instructions await final qualification and rendered-page review.</p>
     <p>Start here on a new desktop. Install the tools for your mode and verify GitHub access. For database exercises, choose the <a href="#apex-lab-setup">local Podman lab</a> or the <a href="#existing-oracle-database">existing Oracle database route</a>.</p>
 
     <h2 id="database-requirements">Which tutorials need a database?</h2>
@@ -85,13 +86,12 @@ git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundati
     <p>The qualified native setup uses Apple Silicon macOS, Podman, Oracle Free 23.26.3, the <code>FREEPDB1</code> service, APEX 24.2, ORDS 25.3, Java 21 and SQLcl <strong>25.4.1.0, build 25.4.1.022.0618</strong>. The same setup serves CLI and VS Code. For another host, use a qualified Apple Silicon lab environment for this native route. For the Podman VM, allow 4 CPUs, 6 GiB RAM and 30 GiB disk, plus room for the tool downloads and extracted caches. Have at least 10 GiB of free space on the filesystem where Podman stores the VM. Leave local ports 1521 and 8080 free. Allow downloads from GitHub, Oracle and the image registries.</p>
     <p>The bootstrap checks download SHA-256 values and uses image digests from <code>scripts/apex-images.env</code>. If Oracle Container Registry requires access, accept the image terms with your authorized account and sign in using <code>podman --connection apex-cicd login container-registry.oracle.com</code>. Use the registry prompt or your approved credential store. After signing in, inspect the lab with <code>python3 scripts/apex-lab.py list</code>. Plain <code>--install</code> deletes all owned stacks and data in the selected lab. To retain an existing stack, choose a new stack name and free ports with <code>--preserve-existing</code>, as shown below.</p>
     <p><strong>Default initialization deletes every owned Oracle/APEX stack and its persisted data in the selected lab.</strong> Inspect existing resources before running it. Use the explicit preservation option below when keeping two stacks. Choose an unused setup checkout. From a private interactive Bash terminal, run the following block. The setup creates or starts the <code>apex-cicd</code> Podman machine, then uses the repository's native installers to create the Oracle and ORDS containers and install APEX. The initializer generates separate Oracle, APEX ADMIN, APEX REST and ordinary LAB_USER defaults and saves them in the private home cache. Do not record password retrieval or enable shell tracing.</p>
-    <pre><code>set -e
-APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
-test ! -e "$APEX_TRAINING_CHECKOUT"
+    <pre><code>APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
+test ! -e "$APEX_TRAINING_CHECKOUT" &amp;&amp;
 git clone --depth 1 --filter=blob:none --sparse --branch main \
-  https://github.com/rstyczynski/APEX_CICD.git "$APEX_TRAINING_CHECKOUT"
-cd "$APEX_TRAINING_CHECKOUT"
-git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/'
+  https://github.com/rstyczynski/APEX_CICD.git "$APEX_TRAINING_CHECKOUT" &amp;&amp;
+cd "$APEX_TRAINING_CHECKOUT" &amp;&amp;
+git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/' &amp;&amp;
 bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
     <p>The setup saves generated defaults in <code>$HOME/.config/apex-cicd/passwords.json</code> with mode 0600 and a mode 0700 parent, outside Git. Keep that file private. At a private terminal, retrieve only the required account with <code>python3 scripts/apex-lab.py password --stack default get LAB_USER</code>. Retrieval refuses redirected output. After changing a server password, use <code>python3 scripts/apex-lab.py password --stack default update LAB_USER</code> at its hidden prompt, then run verification. The cache update changes no server password. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for its pinned tool cache.</p>
     <h3 id="preserve-second-stack">Keep a second Oracle/APEX stack</h3>
@@ -272,6 +272,11 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
+    <h3>1.3.0-draft · Updated 2026-12-12 13:33 UTC+01:00</h3>
+    <ol>
+      <li>Document default owned-stack/data replacement, explicit two-stack preservation, selected/all cleanup and the private home password cache.</li>
+      <li>Keep this edition unpublished until final native qualification and rendered-page checks pass.</li>
+    </ol>
     <h3>1.2.1 · Updated 2026-12-10 17:13 UTC+01:00</h3>
     <ol>
       <li>Linked to the two Bash exports in E.29 and folded the target-file setup for the other Foundation labs.</li>
@@ -295,6 +300,7 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
       <li>Documented how learners create and retain separate platform, browser and exercise credentials.</li>
       <li>Added recovery for the older Homebrew krunkit helper and the applicable Apple Command Line Tools requirement.</li>
     </ol>
+    <footer><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/training/prerequisites.html#version-history">1.3.0-draft</a></footer>
   </main>
 </body>
 </html>

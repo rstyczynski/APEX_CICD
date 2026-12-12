@@ -1,0 +1,8 @@
+{
+  "phase": "first",
+  "time": "2026-12-12T12:34:00.438736+00:00",
+  "result": "pass",
+  "retained_workspace_unchanged": true,
+  "type": "real Podman/Oracle execution",
+  "development_step_only": false
+}

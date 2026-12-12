@@ -35,7 +35,19 @@ Expected final success is three unit groups and two integration groups passing, 
 - [Failed beta selective cleanup](tests/dev-failed-beta-cleanup.log).
 - [Replacement beta native attempt](tests/dev-beta-26.1-install.log).
 
-Final timestamped A2/A3 gate logs, repeat results, current source identities and UI/publication inspection will be added when actually executed.
+
+- [A2 first candidate](test_run_A2_unit_20261212_120355.log).
+- [A2 corrected private-account candidate](test_run_A2_unit_20261212_132945.log).
+- [First formal A3 failure](test_run_A3_integration_20261212_120802.log).
+- [Fresh full A3 replay, currently running](test_run_A3_integration_20261212_133025.log).
+- [Candidate hashes and current gate results](tests/qualification-candidate.json).
+- [Native live alpha handover verification](tests/handover-live-alpha.log).
+- [Contemporaneous preserved-data readback](tests/handover-live-preserved-readback.log).
+- [Sparse checkout dependency and early-refusal check](tests/sparse-checkout.json).
+- [21-slide package/layout/import validation](tests/presentation-validation.json) and [individual visual inspection](tests/slide-inspection.json).
+- [Static HTML escaping and local-asset inspection](tests/html-safety-check.json).
+
+Browser/publication inspection remains pending and is not inferred from these records.
 
 ## Failed qualification and correction
 

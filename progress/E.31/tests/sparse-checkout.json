@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-12T12:34:26.148777+00:00",
+  "source_commit": "acc8a1781c5c98f81dd21173d30c7a3f4308039c",
+  "sparse_paths": [
+    "/scripts/",
+    "/docs/training/scripts/"
+  ],
+  "required_files": [
+    "scripts/apex-lab.py",
+    "scripts/apex-lab-common.sh",
+    "scripts/apex-install.sh",
+    "scripts/apex-images.env",
+    "scripts/apex-db-install.sql",
+    "scripts/apex-db-verify.sql",
+    "scripts/apex-db-start.sh",
+    "scripts/apex-configure.sh",
+    "scripts/apex-ords-install.sh",
+    "scripts/apex-start.sh",
+    "scripts/apex-verify.sh",
+    "docs/training/scripts/setup-apex-lab.sh",
+    "docs/training/scripts/provision-apex-workspace.py",
+    "docs/training/scripts/provision-apex-workspace.sql",
+    "docs/training/scripts/existing_target.py"
+  ],
+  "invalid_selection_refused_before_engine_or_cache": true,
+  "scope": "Fresh local sparse checkout dependency/early-refusal check. Not a new-desktop tools install, full native replay or published-source claim."
+}

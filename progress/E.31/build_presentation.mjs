@@ -27,9 +27,9 @@ function code(s,value,y=205,h=370,size=21){text(s,'Command listing',value,68,y,1
 function divider(head,value){let s=page(head);s.background.fill='#e4edf7';text(s,'Section emphasis',value,65,278,1120,180,35,{bold:true});notes(s,['Introduce the next part of the actual installer journey.']);}
 let s=deck.slides.add();s.background.fill=color.ink;
 text(s,'Cover title','Install or replace\na Foundation stack',68,150,1140,190,44,{bold:true,color:'#ffffff'});
-text(s,'Cover subtitle','Sprint E.31 handover working draft',72,390,1100,60,27,{color:'#c6deef'});
+text(s,'Cover subtitle','Sprint E.31 · handover review',72,390,1100,60,27,{color:'#c6deef'});
 text(s,'Cover scope','Native Oracle, APEX and ORDS on Podman\nExplicit preservation and private cached defaults',72,495,1110,92,23,{color:'#ffffff'});
-text(s,'Cover date','12 December 2026',72,625,1050,35,17,{color:'#c6deef',italic:true});notes(s,['Working draft: use the current evidence checklist for actual completion, not the existence of this deck.']);
+text(s,'Cover date','12 December 2026',72,625,1050,35,17,{color:'#c6deef',italic:true});notes(s,['Browser qualification and publication remain pending. The current evidence checklist defines actual completion.']);
 s=page('Agenda','Follow one installation, preservation and cleanup journey');
 text(s,'Agenda sequence','1. Goal and native responsibilities\n2. Select versions and initialize\n3. Keep a second stack and verify access\n4. Cleanup, failure and recovery\n5. Evidence, limits and next decisions',72,205,1130,400,27);notes(s,['The manual contains the complete project-authored SQL and explains each installer helper before invocation.']);
 divider('Goal and native responsibilities','Replace disposable stacks or explicitly retain their data');
@@ -45,13 +45,13 @@ text(s,'Expected inventory','Resource names and stack IDs precede READ_ONLY_INVE
 s=page('Default initialization discards owned stack data','The wrapper reuses the native installer and prepares E1_DEV_C and LAB_USER');
 code(s,'bash docs/training/scripts/setup-apex-lab.sh --install \\\n  --database-version 23.26.3 --apex-version 24.2',205,230,22);
 bullets(s,['Checks pins, ownership and ports before removing stacks.','Saves generated defaults before native installation.','Reports actual installed releases and private authentication results.'],455,22);notes(s,['The full project-authored SQL and account effects appear before this invocation in the manual. This is intentionally destructive in the selected lab.']);
-s=page('The first real stack passes native readback','Observed development execution on an isolated e31lab target');
-code(s,'Database release: 23.26.3.0.0\nAPEX registry: 24.2.0 VALID\nORDS: 25.3.0.r2671248\nAPEX_TRAINING_WORKSPACE_READY\nPRIVATE_PASSWORDS_OK\nSTACK_READY apex-cicd/e31lab/alpha',200,340,23);
+s=page('The real stack passes native readback','Observed Oracle/APEX/ORDS execution on an isolated e31lab target');
+code(s,'Database release: 23.26.3.0.0\nAPEX registry: 24.2.0 VALID\nORDS: 25.3.0.r2671248\nWorkspace: E1_DEV_C / LAB_USER ready\nPrivate cached account checks: passed\nStack: apex-cicd/e31lab/alpha ready',200,340,23);
 text(s,'Evidence boundary','The SQL sentinel and unrelated workload marker also pass.\nFormal final-candidate gates remain separate.',70,565,1140,85,23);notes(s,['This slide is the first development execution, not a claim that final acceptance is complete.'],['progress/E.31/tests/dev-first-install.log']);
 divider('Keep a second stack and verify access','Use a different name, independent volumes and free ports');
-s=page('Preservation requires an explicit option','Version selection for the second combination is under native qualification');
+s=page('Preservation requires an explicit option','Native 26.1 / ORDS 26.1.1 installation and private verification passed');
 code(s,'bash docs/training/scripts/setup-apex-lab.sh --install \\\n  --stack second --preserve-existing \\\n  --database-version 23.26.3 --apex-version 26.1 \\\n  --db-port 1522 --http-port 8081',205,300,21);
-text(s,'Separate connections','First: //127.0.0.1:1521/FREEPDB1 and HTTP 8080\nSecond: //127.0.0.1:1522/FREEPDB1 and HTTP 8081',70,560,1140,95,23);notes(s,['Draft: APEX 26.1/ORDS 26.1.1 qualification is pending. Do not treat this block as a verified example until the final manual and tests agree.']);
+text(s,'Separate connections','First: //127.0.0.1:1521/FREEPDB1 and HTTP 8080\nSecond: //127.0.0.1:1522/FREEPDB1 and HTTP 8081',70,560,1140,95,23);notes(s,['The native tests use e31lab/beta and high ports 31522/38081. This user example selects second and default-lab ports. The evidence records the exact executed commands; browser inspection remains pending.']);
 s=page('Verify privately before using the target','Cache updates follow a server-side password change');
 code(s,'python3 scripts/apex-lab.py verify --stack second\npython3 scripts/apex-lab.py password --stack second \\\n  update ORACLE_PASSWORD',205,225,22);
 bullets(s,['Hidden prompts update only the private cache.','Native verification checks actual passwords and release identity.','A removed stack retains historical defaults without claiming active service.'],450,22);notes(s,['Never expose the password get output in screenshots, logs or chat. The final live scenario changes SYSTEM, proves stale-cache failure, updates by private stdin and verifies recovery.']);
@@ -68,19 +68,22 @@ text(s,'Consequence and next test','Beta became INVALID. Alpha and unrelated dat
 divider('Evidence, limits and next decisions','Acceptance follows native results and the completed audits');
 s=page('Final acceptance checks every promised behavior','Unit checks do not replace the real Oracle and Podman sequence');
 bullets(s,['Real separate connections, installed versions and retained SQL sentinels.','Selective cleanup and default replacement with targeted data absent.','Standalone all cleanup against two populated stacks.','Private password mismatch, cache update and authentication recovery.','Readable gallery, transcript, manual and inspected slides.'],195,23);notes(s,['The full requirement checklist distinguishes mandatory outcomes from implementation choices. No regression suite is run by explicit PLAN direction.']);
-s=page('PBI-136 remains under construction','The current deck is a working draft until final qualification and reviews pass');
-bullets(s,['Verified development result: first stack and focused unit checks.','Open: revised second combination and complete final native sequence.','Open: direct application captures, publication and final handover audit.','PBI-137, PBI-138 and PBI-139 remain outside this sprint.'],210,24);notes(s,['Update these statuses from final evidence before handover. Never infer completion from a checkpoint or deck existence.'],['progress/E.31/sprint_E.31_requirements_evidence.md','BACKLOG.md']);
+s=page('UI handover and publication remain pending','Native evidence and final delivery checks are recorded separately');
+bullets(s,['Reviewed native installer, private account handling and passing unit checks.','Full native sequence: consult the timestamped final-candidate gate record.','Open: direct application captures, publication and final handover audit.','PBI-137, PBI-138 and PBI-139 remain outside this sprint.'],210,24);notes(s,['No closure is inferred from native checks alone. Browser rendering/navigation and affected-edition publication remain required.'],['progress/E.31/sprint_E.31_requirements_evidence.md','BACKLOG.md']);
 s=page('Adjacent proposals retain their existing status','No follow-up PBI was registered or assigned by this sprint','Source: existing Product Owner backlog context captured for E.31');
-bullets(s,['PBI-137, Proposed: repeatable CLI tool installation for Foundation lessons.','PBI-138, Proposed: check lesson readiness before native work.','PBI-139, Proposed: configure a learner-provided Oracle stack.'],210,24);notes(s,['These are pre-existing proposals outside E.31. Their verbatim definitions/statuses are captured in the linked scope context. PBI-136 remains the only assigned sprint item.'],['progress/E.31/backlog-scope-context.md']);
+bullets(s,['Repeatable CLI tool installation for Foundation lessons (PBI-137, Proposed).','Lesson readiness checks before native work (PBI-138, Proposed).','Learner-provided Oracle stack configuration (PBI-139, Proposed).'],210,24);notes(s,['These are pre-existing proposals outside E.31. Their verbatim definitions/statuses are captured in the linked scope context. PBI-136 remains the only assigned sprint item.'],['progress/E.31/backlog-scope-context.md']);
 s=page('Q&A','Review the actual outputs and remaining decisions');
-text(s,'Closing discussion','Inspect the requirement checklist, native logs and gallery.\nConfirm the supported version catalog and operating limits.\nResume any open acceptance check before sprint closure.',70,245,1140,240,30);notes(s,['Working draft. The manager must record actual review feedback and limits without inventing Product Owner satisfaction.']);
+text(s,'Closing discussion','Inspect the requirement checklist, native logs and gallery.\nConfirm the supported version catalog and operating limits.\nResume any open acceptance check before sprint closure.',70,245,1140,240,30);notes(s,['Record actual review feedback and limits without inventing Product Owner satisfaction.']);
 await fs.mkdir(path.join(work,'renders'),{recursive:true});
 for(const [i,slide] of deck.slides.items.entries()){
  let png=await deck.export({slide,format:'png',scale:1});
  await fs.writeFile(path.join(work,'renders',`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await png.arrayBuffer()));
 }
 const candidate=path.join(work,'build/candidate.pptx');await(await PresentationFile.exportPptx(deck)).save(candidate);
-const final=path.join(work,'output',`e31-${Date.now()}.pptx`);
-await finalizePresentation({workspaceDir:work,candidatePath:candidate,finalPath:final,pythonExecutable:process.env.RUNTIME_PYTHON||'python3',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry'],fontPolicy:{basis:'user_request',families:['Arial','Courier'],requestQuote:"Use Courier for directory trees, command listings and code blocks in this project's PPTX decks; keep the deck's existing typography for explanatory prose."},verifyArtifactToolImport:true,requiredNativeTableOwnerSlides:[],requiredNativeChartOwnerSlides:[],receiptPath:path.join(work,'validation.json')});
+const buildStamp=Date.now();
+const final=path.join(work,'output',`e31-${buildStamp}.pptx`);
+const receipt=path.join(work,`validation-${buildStamp}.json`);
+await finalizePresentation({workspaceDir:work,candidatePath:candidate,finalPath:final,pythonExecutable:process.env.RUNTIME_PYTHON||'python3',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry'],fontPolicy:{basis:'user_request',families:['Arial','Courier'],requestQuote:"Use Courier for directory trees, command listings and code blocks in this project's PPTX decks; keep the deck's existing typography for explanatory prose."},verifyArtifactToolImport:true,requiredNativeTableOwnerSlides:[],requiredNativeChartOwnerSlides:[],receiptPath:receipt});
 await fs.copyFile(final,path.join(root,'sprint_E.31_increment_demo.pptx'));
-console.log('Exported working draft with '+deck.slides.items.length+' slides');
+await fs.copyFile(receipt,path.join(root,'tests/presentation-validation.json'));
+console.log('Exported handover review material with '+deck.slides.items.length+' slides');

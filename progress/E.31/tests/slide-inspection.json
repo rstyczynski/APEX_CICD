@@ -1,0 +1,197 @@
+{
+  "time": "2026-12-12T12:37:25.426255+00:00",
+  "deck_sha256": "7a17000ef46755e016774ba34cd53b3ad16e4c65e8813826481cd0bb6f8212af",
+  "slides": [
+    {
+      "slide": 1,
+      "render_sha256": "81f0874352e390fa5643f7675f0199e29bac1dff519a6a226ac7e9433db608f7",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 2,
+      "render_sha256": "3fd098fd349c2d58f73869b33c90292431434b70239446c3219f25bd7e5f8e77",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 3,
+      "render_sha256": "9dfbd29387bf090100102622960927ad0f94507a5f77adf5dc74db84edb74473",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 4,
+      "render_sha256": "63a472182fdf814b62a81a8ec2834aa2b88bf428a3bdeb124188d05320633670",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 5,
+      "render_sha256": "5fb1d915c22d6ac29d4536aa2237ab15943d85f372b2a6643254c3c9655e7355",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 6,
+      "render_sha256": "ed7bd4d64132bb39bde4ea80843cf7aac7cf2c93af32a49ccb11b6bdc9eaaee6",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 7,
+      "render_sha256": "25eb57546c5bb49e7a3e347474710ba6ccd77e9a77ba56cf0221b61bbd40b1bd",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 8,
+      "render_sha256": "9b235548d4b81059775cd4f584194c57ca5634b1bee7fb8a88e9407174f847a5",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 9,
+      "render_sha256": "014f47217f5f954248b3e4916af409c6767d123525c773917f6b3aadb485ae03",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 10,
+      "render_sha256": "7ddbdd270e14a4076474baa2068488f1a3b107259264717fa37941e8d30e3372",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 11,
+      "render_sha256": "6a2a22501b468aa30a4cf54465c7755d76036301b5a3e311c015cf477323a761",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 12,
+      "render_sha256": "1a8a027774e6c7ffbafbf530419118a82ef91a8461666f753cdf50bc19ad4034",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 13,
+      "render_sha256": "ec2d5d2b77b42c1da26ed0c57ab0c7129d87d80472d9bf063603179443abe833",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 14,
+      "render_sha256": "4a75205ab97cca182e660925a42e53304b94f8f538ad7edf8d97fd48c4635ed0",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 15,
+      "render_sha256": "efa1c44b49d5904cbcf163e411e900c7538ebe2aa4d58551feeb17fac13cef0b",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 16,
+      "render_sha256": "8aeb24594b6a954726f432eef3df9b01605126963bbc4bb349fe012d9bf30c27",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 17,
+      "render_sha256": "7cea56eed8645db451508721e98286925165b1243eb9a704b1510581de162057",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 18,
+      "render_sha256": "39116ca917847b587ca52698bfa25381343d95375b1bfa174ab50ce62cb67cc0",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 19,
+      "render_sha256": "880924dd393d69cc4f23b7e2804c55507378bb956eff9ded1e4681ff439f1ff7",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    },
+    {
+      "slide": 20,
+      "render_sha256": "36d2fce315e201d9807608745c08cb239842227d857862a986707b4ec716ace8",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "Reworded item starts; visible native bullet markers now render correctly. Readable, no clipping/overlap."
+    },
+    {
+      "slide": 21,
+      "render_sha256": "ab0c314c8f232ac238f74aadb300a67ce86ab58450ae0173976fa1f4fdd4b4d8",
+      "inspected_pixels": [
+        1280,
+        720
+      ],
+      "result": "readable; no text clipping/overlap observed"
+    }
+  ],
+  "limits": "First-party artifact-tool rendering, not native PowerPoint execution. All 21 slides individually inspected. Slide 20 marker omission was corrected by rewording item starts and re-rendered/re-inspected; the other 20 PNG hashes are unchanged. Browser/application screenshots remain unavailable and are not replaced by these slides.",
+  "package_receipt": "presentation-validation.json"
+}
