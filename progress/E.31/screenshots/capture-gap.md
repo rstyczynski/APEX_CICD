@@ -1,0 +1,5 @@
+# E.31 capture availability
+
+The first real stack became available at http://127.0.0.1:38080/ords/apex_admin after native installation. At the initial graphical attempt, `cua.createBrowserTab('iab', ... visible:true)` returned `The browser access host is unavailable`. `cua.listBrowsers()` returned the same error. Native app inventory succeeded, but Chrome and Safari were already running. No unrelated browser content was opened or captured, and no desktop/monitor capture was taken. The request to reconnect browser access or prepare an isolated window is pending; independent native tests and documentation continue.
+
+This records an actual tool failure, not proof that APEX is unavailable. SQL/HTTP/private-authentication checks passed separately for the first stack. No mock or generated UI image is offered as a screenshot. There are currently no capture files to inspect or reuse. The gallery deliberately shows this gap until direct application-window/viewport evidence is available. See [chat history](../chat/index.md) for the actual tool attempts and [first native execution](../tests/dev-first-install.log) for platform evidence.

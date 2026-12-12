@@ -178,6 +178,24 @@ Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product 
 
 `rup-strikes-back` is the Codex method entry point. The submodule's `/rup-manager` is a Claude compatibility command, not a native Codex command. Managed mode remains the default: the agent pauses for Product Owner approval at the defined decision points.
 
+### P5.1 Independent phase review in YOLO sprints
+
+A YOLO sprint may declare a `Review: <Codex model ID> <reasoning effort>`
+field in `PLAN.md`. The manager validates and records the profile at sprint
+start alongside the mode and test parameters. Omission or `Review: none`
+keeps the normal phase sequence. Managed sprints use their existing approval
+procedure.
+
+When a profile is selected, the manager invokes the
+[YOLO phase-review skill](.agents/skills/rup-yolo-review/SKILL.md) after each
+executed phase, before advancing or closing the sprint. The skill uses the
+existing review-round record format and an independent reviewer configured
+with the declared model and reasoning effort. Resolve findings that affect
+the phase exit criteria and obtain an independent recheck of the corrections.
+The manager records the result and remains responsible for transitions. A
+time limit can stop execution, and an unavailable profile leaves the review
+pending. Existing test, handover, and external-action rules apply.
+
 ## P6. Refine prototype work into hierarchical sub-PBIs
 
 When an accepted Inception architecture identifies a prototype PBI that spans

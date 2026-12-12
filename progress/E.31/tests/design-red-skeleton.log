@@ -1,0 +1,10 @@
+RUN unit:test_apex_lab.sh:test_lab_selection
+RED: E.31 installer assertions not implemented yet
+FAIL test_lab_selection
+RUN unit:test_apex_lab.sh:test_lab_cache
+RED: E.31 installer assertions not implemented yet
+FAIL test_lab_cache
+RUN unit:test_apex_lab.sh:test_lab_ownership
+RED: E.31 installer assertions not implemented yet
+FAIL test_lab_ownership
+Tests: 3; failed: 3

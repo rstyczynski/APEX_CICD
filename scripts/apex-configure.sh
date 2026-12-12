@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
+source scripts/apex-lab-common.sh
 # Avoid SQL*Plus ACCEPT ... HIDE: it does not reliably read piped stdin.
 # Generated passwords contain only letters, digits, underscore and # (no SQL quotes).
 {
@@ -12,4 +13,4 @@ source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
   printf '%s\n' \
     'alter user ANONYMOUS account unlock;' \
     'alter user APEX_PUBLIC_USER account unlock;' 'exit'
-} | podman --connection apex-cicd exec -i --workdir /tmp/apex apex-db sqlplus -s / as sysdba
+} | p exec -i --workdir /tmp/apex ${APEX_DB_CONTAINER} sqlplus -s / as sysdba

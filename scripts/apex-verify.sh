@@ -2,27 +2,24 @@
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
-p() { podman --connection apex-cicd "$@"; }
-p exec -i apex-db sqlplus -s / as sysdba < scripts/apex-db-verify.sql
-# Connect back through the published host port, rather than OS authentication.
+source scripts/apex-lab-common.sh
+# Pass the requested release to native SQL*Plus; never count a hard-coded schema.
+p cp scripts/apex-db-verify.sql "$APEX_DB_CONTAINER:/tmp/apex-lab-verify.sql" >/dev/null
+p exec -i "$APEX_DB_CONTAINER" sqlplus -s / as sysdba @/tmp/apex-lab-verify.sql "$APEX_VERSION"
+# Password sent on stdin, never argv. Authentication traverses the published port.
 {
-  printf '%s\n' 'whenever oserror exit failure' 'whenever sqlerror exit failure'
-  printf 'connect SYSTEM/%s@//host.containers.internal:1521/FREEPDB1\n' "$ORACLE_PASSWORD"
-  printf '%s\n' "select user, sys_context('USERENV','CON_NAME') as pdb from dual;" 'exit'
-} | p exec -i apex-db sqlplus -s /nolog
-curl --fail --silent --show-error --location --output /dev/null \
-  --write-out 'ORDS landing: HTTP %{http_code}\n' http://127.0.0.1:8080/ords/
-# APEX needs a cookie jar when following its session redirects.
+  printf '%s\n' 'whenever oserror exit failure' 'whenever sqlerror exit failure' 'set echo off verify off heading off feedback off pages 0'
+  printf 'connect SYSTEM/"%s"@//host.containers.internal:%s/FREEPDB1\n' "$ORACLE_PASSWORD" "$APEX_DB_PORT"
+  printf "select 'DATABASE_RELEASE=' || version_full from product_component_version where product like 'Oracle%%';\n"
+  printf '%s\n' 'exit'
+} | p exec -i "$APEX_DB_CONTAINER" sqlplus -s /nolog
 umask 077
 verify_dir=$(mktemp -d "${TMPDIR:-/tmp}/apex-verify.XXXXXX")
 trap 'rm -r -- "$verify_dir"' EXIT
-curl --fail --silent --show-error --location \
-  --cookie-jar "$verify_dir/cookies.txt" --cookie "$verify_dir/cookies.txt" \
-  --output "$verify_dir/login.html" --write-out 'APEX login: HTTP %{http_code}\n' \
-  http://127.0.0.1:8080/ords/apex_admin
+base="http://127.0.0.1:$APEX_HTTP_PORT"
+curl -fsSL --max-time 30 --cookie-jar "$verify_dir/cookies" --cookie "$verify_dir/cookies" \
+  "$base/ords/apex_admin" -o "$verify_dir/login.html"
 grep -q 'Oracle APEX Administration Services' "$verify_dir/login.html"
-curl --fail --silent --show-error http://127.0.0.1:8080/i/apex_version.txt |
-  tee .local-apex/apex-version.txt
-grep -q '24\.2' .local-apex/apex-version.txt
-echo
-echo 'Database SQL, ORDS, APEX sign-in and static version checks passed.'
+curl -fsS --max-time 15 "$base/i/apex_version.txt" -o "$verify_dir/version.txt"
+grep -Fq "$APEX_VERSION" "$verify_dir/version.txt"
+echo "APEX_HTTP_READY $base/ords/apex_admin APEX=$APEX_VERSION"

@@ -1,0 +1,8 @@
+2026-12-12T11:41:01.120418+00:00
+e12-regression-db 0930d27d8bbc docker.io/gvenzl/oracle-free@sha256:c8a729fd791c17f34f7b2e5cd4673946f2503d8cbf10c394c1d4c11d52d02f48 Up 2 days
+e12-reg-ac7b3d41fe3c 7bdbd90f8167 container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de Exited (0) 292 years ago
+e12-reg-ad2632578c8a 5188fce1c4bc container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de Exited (137) 2 weeks ago
+e24-ords 3b4d2275e6f4 container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de Up 2 days
+e25-ords 840f2e478f2e container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de Up 2 days
+apex-db dff30a14db73 docker.io/gvenzl/oracle-free@sha256:c8a729fd791c17f34f7b2e5cd4673946f2503d8cbf10c394c1d4c11d52d02f48 Up 41 hours
+apex-ords 6e8fc73c8376 container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de Up 41 hours

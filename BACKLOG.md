@@ -1076,3 +1076,11 @@ Provide a separate advanced exercise for learners who have completed the E.29 pa
 Test: Replay both modes from the E.29 handoff and demonstrate mixed-version operation, successful reads and writes by the active component during each window, rollback and retry, and intact history and configuration after both migrations.
 
 Status: Proposed
+
+### PBI-136. Install selected Oracle Database and APEX versions on Podman
+
+Provide a standalone cleanup command that removes all Oracle/APEX stacks in the Podman lab or only the selected stacks, including the persisted data of each stack removed. Initialization defaults to all-stack cleanup, with an explicit option to preserve the existing stack and its data when two stacks are needed. Use the existing APEX_CICD installer to install and report the requested supported Oracle Database and APEX versions and a compatible ORDS version. Store installer-provided default passwords in a mode 0600 cache file in the user's home directory and let users who change a password manually update the cache to match.
+
+Test: Demonstrate selective cleanup, all-stack cleanup, and default initialization, verifying that targeted stacks and data are removed and untargeted stacks and unrelated Podman workloads remain, then verify that explicit preservation keeps both stacks usable at their requested versions with separate connections, intact retained data, APEX access through ORDS, and working passwords cached with mode 0600 and verified privately.
+
+Status: Proposed

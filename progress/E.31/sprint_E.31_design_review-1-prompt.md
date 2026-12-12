@@ -1,0 +1,5 @@
+# E.31 design review
+
+Round: E.31 design 1, prompt. Revision: ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b plus working design, skeletons and activation/setup. Reviewer: independent gpt-6.2-astra high, read-only. Scope: Phase 2 exit, not implementation acceptance. Inputs: sprint_E.31_design.md, sprint_E.31_requirements_evidence.md, completed setup/reviews, new_tests.manifest, tests/apex_lab*.py and shell/manifest skeletons, design-red-skeleton.log, affected existing installer scripts and Foundation setup wrapper. Authority: PBI-136 and PLAN E.31, RUP_patch P8/P15 and native responsibilities. No findings yet.
+
+Assess acceptance coverage, actual published entry paths, safety/native ownership/legacy cleanup boundary, version selection and private-cache design, focused selection and live proof. Report stable finding IDs with severity/location/impact/evidence/correction/acceptance check; distinguish risks from observations, state limits. No edits or external actions. Return exact report text to manager.

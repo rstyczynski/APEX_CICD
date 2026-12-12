@@ -1,0 +1,317 @@
+.local-apex/tools/java21.tar.gz: OK
+.local-apex/tools/sqlcl-25.4.1.022.0618.zip: OK
+PRESERVE_EXISTING
+NATIVE_INSTALL apex-cicd/e31lab/beta
+e31lab-beta-net
+e31lab-beta-images
+e31lab-beta-data
+e31lab-beta-ords-config
+e20f5eab10fc63288092cb0de
+6d8b1da8a689e7e0c3ca475e06fc399ed097871aae24ca11fe7bb32153e597a7
+Database ready.
+Installing APEX 26.1 in e31lab-beta-db (native apexins.sql).
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+...set_appun.sql
+...setting session environment
+
+PL/SQL procedure successfully completed.
+
+
+Procedure created.
+
+
+Session altered.
+
+
+Call completed.
+
+
+Call completed.
+
+
+Session altered.
+
+
+Procedure dropped.
+
+...create APEX_LISTENER and APEX_REST_PUBLIC_USER users
+
+PL/SQL procedure successfully completed.
+
+
+User altered.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+...grants for APEX_LISTENER and ORDS_METADATA user
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Session altered.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+User altered.
+
+
+User altered.
+
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:03:00Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:03:02 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services - Non-Interactive Install
+
+Retrieving information.
+The setting named: db.connectionType was set to: basic in configuration: default
+The setting named: db.hostname was set to: e31lab-beta-db in configuration: default
+The setting named: db.port was set to: 1521 in configuration: default
+The setting named: db.servicename was set to: FREEPDB1 in configuration: default
+The setting named: plsql.gateway.mode was set to: proxied in configuration: default
+The setting named: db.username was set to: ORDS_PUBLIC_USER in configuration: default
+The setting named: db.password was set to: ****** in configuration: default
+The setting named: feature.sdw was set to: true in configuration: default
+The global setting named: database.api.enabled was set to: true
+The setting named: restEnabledSql.active was set to: true in configuration: default
+The setting named: security.requestValidationFunction was set to: ords_util.authorize_plsql_gateway in configuration: default
+2026-12-12T12:03:03.110Z INFO        Created folder /opt/oracle/ords/logs
+2026-12-12T12:03:03.110Z INFO        The log file is defaulted to the current working directory located at /opt/oracle/ords/logs
+2026-12-12T12:03:03.166Z INFO        Installing Oracle REST Data Services version 26.1.1.r1321130 in FREEPDB1
+2026-12-12T12:03:04.196Z INFO        ... Verified database prerequisites
+2026-12-12T12:03:04.381Z INFO        ... Created Oracle REST Data Services proxy user
+2026-12-12T12:03:04.612Z INFO        ... Created Oracle REST Data Services schema
+2026-12-12T12:03:04.865Z INFO        ... Granted privileges to Oracle REST Data Services
+2026-12-12T12:03:06.885Z INFO        ... Created Oracle REST Data Services database objects
+2026-12-12T12:03:15.020Z INFO        Completed installation for Oracle REST Data Services version 26.1.1.r1321130. Elapsed time: 00:00:11.835 
+
+2026-12-12T12:03:15.054Z INFO        Completed configuring PL/SQL gateway user for Oracle REST Data Services version 26.1.1.r1321130. Elapsed time: 00:00:00.33 
+
+2026-12-12T12:03:15.055Z INFO        Log file written to /opt/oracle/ords/logs/ords_install_2026-12-12_120303_11084.log
+2026-12-12T12:03:15.061Z INFO        To run in standalone mode, use the ords serve command:
+2026-12-12T12:03:15.061Z INFO        ords --config /etc/ords/config serve
+2026-12-12T12:03:15.061Z INFO        Visit the ORDS Documentation to access tutorials, developer guides and more to help you get started with the new ORDS Command Line Interface (http://oracle.com/rest).
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:03:15Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:03:16 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+The global setting named: standalone.static.path was set to: /opt/oracle/apex/images
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:03:17Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:03:18 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+No updates required to setting named plsql.gateway.mode in default configuration because the values are the same.
+969ef37c06df2a97c97a009d376d870a465d91359817e8e3db0d7ff3708ed8a1
+APEX available at http://127.0.0.1:38081/ords/
+
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:03:29Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:03:30 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 26.1.1.r1321130
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/beta Database=23.26.3 APEX=26.1 ORDS=26.1.1 http://127.0.0.1:38081/ords/ //127.0.0.1:31522/FREEPDB1

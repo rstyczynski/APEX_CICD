@@ -1,0 +1,43 @@
+SQL_SENTINEL_PASS alpha
+EXECUTE bash scripts/apex-destroy.sh --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack alpha
+ERROR: Untargeted container uses selected network: e31-unrelated
+SQL_SENTINEL_PASS alpha
+UNRELATED_DATA_PASS
+EXECUTE python3 scripts/apex-lab.py list --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json
+alpha container e31lab-alpha-db
+alpha container e31lab-alpha-ords
+alpha network e31lab-alpha-net
+alpha volume e31lab-alpha-data
+alpha volume e31lab-alpha-images
+alpha volume e31lab-alpha-ords-config
+READ_ONLY_INVENTORY: 6 resources
+EXECUTE bash docs/training/scripts/setup-apex-lab.sh --install --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta --database-version 23.26.3 --apex-version 24.1 --db-port 31522 --http-port 38081 --preserve-existing
+.local-apex/tools/java21.tar.gz: OK
+.local-apex/tools/sqlcl-25.4.1.022.0618.zip: OK
+PRESERVE_EXISTING
+NATIVE_INSTALL apex-cicd/e31lab/beta
+e31lab-beta-net
+e31lab-beta-images
+e31lab-beta-data
+e31lab-beta-ords-config
+18b88b959449fdf0c99563f89
+2c4adfb7f98e9ee22dd3cd3653daf287d863d7e13f673cdd3ee1b17df68ed45e
+Database ready.
+Installing APEX 24.1 in e31lab-beta-db (native apexins.sql).
+9765:ORA-20001: MISSING GRANT: grant execute on "SYS"."RESOLVE_SYNONYM" to APEX_24010
+ERROR: native APEX installation failed.
+ERROR: Native install failed; cached defaults retained. Inspect selected resources before retrying.
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 159, in <module>
+    assert retained() == initial, 'Retained original workspace fingerprint changed.'
+                       ^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 121, in main
+    assert 'Untargeted container uses selected network' in output
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 39, in init
+    run(command)
+    ~~~^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 30, in run
+    assert (status == 0) == (expected == 0), 'Unexpected native command outcome'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected native command outcome

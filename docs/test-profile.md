@@ -499,3 +499,16 @@ The local [E.29 plan](../PLAN.md#sprint-e29---transfer-an-apex-page-update-and-d
 PLAN E.30 selects none/none for stock generated shell suites. Its mandatory real experiments are defined in the [accepted test specification](../progress/E.30/sprint_E.30_design.md#test-specification) and mapped in the [requirement checklist](../progress/E.30/sprint_E.30_requirements_evidence.md). Hosted receiving fixture/native jobs qualify each promotion candidate; local `python3 sprint-work/E.30/run_fixture.py .local-apex/e30/foundation1 --line 1` and its foundation2/line2 counterpart run real Oracle assertions and owned-schema cleanup. Native SQLcl operations and prepared-target preservation use the complete explained SQL in the [operating reference](../progress/E.30/sprint_E.30_user_manual.md). Retained completed targets use read-only checks, never repeated one-time seeds.
 
 `python3 progress/E.30/verify_documents.py` checks local artifact/image/evidence/navigation links and displayed SQL synchronization. `python3 progress/E.30/verify_publication.py` compares live reviewed resources byte for byte; native Chrome additionally verifies mode switching and navigation. The presentation finalizer checks package, geometry, font policy and editable bullets, while individual render/native-viewer inspection checks readability. [Tests](../progress/E.30/sprint_E.30_tests.md) states what each proves and what remains outside scope.
+
+## Foundation Podman stack installer (E.31)
+
+[FR-26](srs.md#fr-26--select-and-replace-local-oracleapex-stacks) / PBI-136 uses the focused `apex_lab` component and the exact sprint manifest. E.31 explicitly selects unit and integration testing with no regression runs. The [design](../progress/E.31/sprint_E.31_design.md) audits affected groups, source/pin/trust dependencies, costs, native target ownership and repeat triggers. Fast unit doubles establish selection, private-state handling, early refusal and routing; they never replace the real native acceptance scenario.
+
+From the Git checkout root, select the unit gate before integration:
+
+```bash
+bash tests/run.sh --unit --new-only progress/E.31/new_tests.manifest
+bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
+```
+
+The integration scenario requires the disposable e31lab namespace in the explicit apex-cicd engine, private home state and available loopback ports. It installs actual Oracle/APEX/ORDS stacks, verifies native versions and passwords, exercises retained sentinels, selected/default/all cleanup, unrelated workload preservation and refusal/recovery. The document selector checks the local delivery set; actual UI/slide inspection is separately recorded and cannot be inferred from link/file checks. Timestamped final-candidate logs and verification limits belong to [E.31 test results](../progress/E.31/sprint_E.31_tests.md). Never run this destructive qualification against a retained teaching lab or treat a development checkpoint as final acceptance.

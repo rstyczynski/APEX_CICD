@@ -1,5 +1,9 @@
 # Oracle APEX CI/CD Laboratory
 
+## Sprint E.31 Oracle/APEX stack installation (in progress)
+
+E.31 is executing PBI-136 in YOLO mode. The installer now selects pinned native versions, supports selected/all-stack cleanup and explicit preservation, and keeps generated defaults in a private home cache. Native development checks passed for Oracle 23.26.3 with APEX 24.2/ORDS 25.3 and APEX 26.1/ORDS 26.1.1; the 24.1 candidate failed and is excluded. Formal final integration and handover remain pending. [Evidence checklist](progress/E.31/sprint_E.31_requirements_evidence.md), [manual](progress/E.31/sprint_E.31_user_manual.md), [walkthrough](progress/E.31/sprint_E.31_increment_demo.md), [gallery](progress/E.31/screenshots/index.html), [handover](progress/E.31/sprint_E.31_handover.md) and [chat archive](progress/E.31/chat/index.html).
+
 ## Sprint E.30 partner branches and native releases
 
 Follow the [complete demonstration](progress/E.30/sprint_E.30_increment_demo.md), [editable 31-slide handover](progress/E.30/sprint_E.30_increment_demo.pptx) or [switchable CLI/VS Code manual](progress/E.30/sprint_E.30_user_manual.html). Real linked transfers and checked develop/release/main promotions produce native patch/minor releases whose ZIPs match the immutable main tags byte for byte. The actual browser greeting and fresh component migration preserve their original data and configurations. [Handover](progress/E.30/sprint_E.30_handover.md), [tests](progress/E.30/sprint_E.30_tests.md), [requirement evidence](progress/E.30/sprint_E.30_requirements_evidence.md), [53-capture offline gallery](progress/E.30/screenshots/index.html), [readable chat archive](progress/E.30/chat/index.html) and [closure](progress/E.30/sprint_E.30_closure.md) retain verification and limits. Open the [Foundation training index](docs/training/index.html) for the published reading sequence.

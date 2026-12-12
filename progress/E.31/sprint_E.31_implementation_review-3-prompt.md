@@ -1,0 +1,5 @@
+# E.31 construction recheck 3
+
+Round: E.31 Phase 3, 3, prompt. Revision: ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b plus current working source/docs/tests. Reviewer: independent gpt-6.2-astra high, read-only. Scope: remaining prior findings and construction readiness for formal gates; native acceptance/deck/gallery/publication still pending. Inputs: round-2 report and response, current source/tests from earlier prompts, revised design/implementation, tests/apex-24.1-compatibility-failure.md and dev logs as relevant. No private cache/credential reads, edits or external actions.
+
+Recheck R1-M1/M2/M5, R2-M1 and earlier verified findings against changed code. Also review the explicitly recorded catalog-candidate change: native 24.1 failed, 26.1 + required pinned ORDS 26.1.1 is being qualified through the same native installers. No fixed Product Owner version was changed and no internal workaround was applied. The actual final native sequence remains required. Report stable statuses, any source-backed findings, phase exit disposition and limits. Return exact text to manager.

@@ -1,0 +1,3 @@
+# E.31 construction recheck 4
+
+Round: E.31 Phase 3, 4, prompt. Revision: ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b plus working source/tests/docs. Reviewer: independent gpt-6.2-astra high, read-only. Scope: remaining construction findings and formal-gate readiness; no credential reads/edits/external actions. Inputs: round-3 report/response, changed scripts/apex-lab.py and tests/apex_lab.py, earlier current design/source as needed. Recheck R3-H1, R1-M2 (changed-label replacement) and R3-M1 plus consistency of previously verified findings. All three focused unit groups pass. Native 26.1 installation and final acceptance remain pending, as do UI/publication/final materials. Return exact report, stable statuses and verification limits.

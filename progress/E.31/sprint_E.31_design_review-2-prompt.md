@@ -1,0 +1,3 @@
+# E.31 design recheck
+
+Round: E.31 Phase 2, 2, prompt. Revision: ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b plus working revised design and skeletons. Reviewer: independent gpt-6.2-astra high. Scope: four prior findings and Phase 2 exit; read-only, no external actions. Inputs: sprint_E.31_design.md, sprint_E.31_design_review-1.md and -response.md, named installer/provisioning/verifier/prerequisites source, test manifests/red skeleton log. Findings R1-H1/H2/H3/M1 agreed, correction pending independent recheck. Assess explicit routing, changed retry/cache documentation/publication, legacy ownership, version verification and test coverage. Return exact report with IDs/status/limits; do not edit files.

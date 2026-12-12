@@ -92,3 +92,10 @@ progress/E.27.1/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 # Retain Pandoc CSS formatting in the reproducible Foundation tutorials.
 progress/E.27/sprint_E.27_user_manual.html whitespace=-blank-at-eol
 progress/E.27.1/sprint_E.27.1_user_manual.html whitespace=-blank-at-eol
+
+# E.31 retains actual native logs, independent reviewer text and chat exports.
+# Implementation source and maintained narrative retain strict whitespace checks.
+progress/E.31/tests/*.log whitespace=-blank-at-eol,-blank-at-eof
+progress/E.31/test_run_*.log whitespace=-blank-at-eol,-blank-at-eof
+progress/E.31/*_review-*.md whitespace=-blank-at-eol,-blank-at-eof
+progress/E.31/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

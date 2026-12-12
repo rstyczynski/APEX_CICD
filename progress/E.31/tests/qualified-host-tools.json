@@ -1,0 +1,27 @@
+{
+  "python": "Python 3.14.7",
+  "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin25.6.0)",
+  "podman": {
+    "Client": {
+      "APIVersion": "6.0.0",
+      "Version": "6.0.0",
+      "GoVersion": "go1.26.4",
+      "GitCommit": "",
+      "BuiltTime": "Wed Jun 24 16:28:09 2026",
+      "Built": 1782311289,
+      "BuildOrigin": "brew",
+      "OsArch": "darwin/arm64",
+      "Os": "darwin"
+    },
+    "Server": {
+      "APIVersion": "6.0.2",
+      "Version": "6.0.2",
+      "GoVersion": "go1.26.5-X:nodwarf5",
+      "GitCommit": "b28edb9ad70ce4317dc762ee9ce0a6d081d154e9",
+      "BuiltTime": "Tue Jul 21 02:00:00 2026",
+      "Built": 1784592000,
+      "OsArch": "linux/arm64",
+      "Os": "linux"
+    }
+  }
+}

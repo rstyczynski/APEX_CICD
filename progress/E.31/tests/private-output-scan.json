@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-12T12:11:56.957026+00:00",
+  "files_scanned": 81,
+  "current_cached_values_exposed": false,
+  "limits": "Checks current generated cache values. It does not claim exhaustive detection of arbitrary unknown secrets; execution redaction and archive token patterns are separate controls."
+}

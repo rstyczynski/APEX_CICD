@@ -1,0 +1,316 @@
+"""Focused E.31 assertions. Doubles here do not establish native integration."""
+import contextlib
+import copy
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('apex_lab', ROOT / 'scripts/apex-lab.py')
+lab = importlib.util.module_from_spec(spec); spec.loader.exec_module(lab)
+
+
+def refuses(call):
+    try: call()
+    except (ValueError, RuntimeError, SystemExit): return
+    raise AssertionError('Expected refusal')
+
+
+class FakePodman:
+    def __init__(self, objects): self.objects = copy.deepcopy(objects); self.mutations = []
+    def discovered(self, kind, name):
+        return [n for (k, n), obj in self.objects.items() if k == kind and lab.labels(k, obj).get(lab.LAB_LABEL) == name]
+    def inspect(self, kind, name): return self.objects.get((kind, name))
+    def run(self, *args, **kw):
+        if args[:2] == ('ps', '-a'):
+            return subprocess.CompletedProcess(args, 0, '\n'.join(n for (k, n) in self.objects if k == 'container'), '')
+        self.mutations.append(args)
+        if args[0] == 'stop': pass
+        elif args[1] == 'rm': del self.objects[args[0], args[2]]
+        else: raise AssertionError(args)
+        return subprocess.CompletedProcess(args, 0, '', '')
+
+
+def fixture(labname='e31test', stack='alpha', labelled=True):
+    out = {}; n = lab.names(labname, stack)
+    for kind, ns in n.items():
+        for name in ns:
+            ls = {lab.LAB_LABEL: labname, lab.STACK_LABEL: stack} if labelled else {'org.opencontainers.image.authors': 'synthetic'} if kind == 'container' else {}
+            out[kind, name] = {'Config': {'Labels': ls}, 'Mounts': [], 'NetworkSettings': {'Networks': {}}} if kind == 'container' else {'Spec': {'Labels': ls}} if kind == 'secret' else {'Labels': ls}
+    db = out['container', n['container'][0]]; ords = out['container', n['container'][1]]
+    db['ImageName'] = lab.DB_IMAGE; ords['ImageName'] = lab.ORDS_IMAGE
+    for obj, mounts in [(db, [(n['volume'][0], '/opt/oracle/oradata'), (n['volume'][2], '/opt/apex-images')]),
+                        (ords, [(n['volume'][1], '/etc/ords/config'), (n['volume'][2], '/opt/oracle/apex/images')])]:
+        obj['Mounts'] = [dict(Type='volume', Name=name, Destination=dest) for name, dest in mounts]
+        obj['NetworkSettings']['Networks'] = {n['network'][0]: {}}
+    db['Config']['Secrets'] = [{'Name': n['secret'][0]}]
+    for (kind, name), obj in out.items():
+        if kind == 'volume': obj.update(Name=name, CreatedAt='synthetic-initial', Mountpoint='/synthetic/'+name)
+        else: obj['Id'] = 'synthetic-' + name
+    return out
+
+
+def selection():
+    default = lab.parser().parse_args(['init'])
+    assert default.preserve_existing is False and default.database_version == '23.26.3' and default.apex_version == '24.2'
+    selected = lab.parser().parse_args(['init', '--lab', 'e31test', '--stack', 'beta', '--db-port', '31522', '--http-port', '38081', '--apex-version', '26.1', '--preserve-existing', '--workspace'])
+    env = lab.stack_env(selected)
+    assert env['DB_IMAGE']==lab.DB_IMAGE and env['ORDS_IMAGE']==lab.ORDS_CATALOG['26.1'][1]
+    assert env['APEX_DB_CONTAINER'] == 'e31test-beta-db' and env['APEX_HTTP_PORT'] == '38081' and env['APEX_VERSION'] == '26.1'
+    for bad in ('', '../apex', '-force', 'A', 'x;touch y', 'x' * 25): refuses(lambda: lab.identifier(bad))
+    for db, apex in [('latest', '24.2'), ('23.26.3', 'latest')]: refuses(lambda: lab.validate_versions(db, apex))
+    for apex in lab.APEX_PINS: lab.validate_versions('23.26.3', apex)
+    # Refusal occurs before archive download or any native call/cache lock.
+    with patch.object(lab, 'archive_file') as archive, patch.object(lab, 'Podman') as podman:
+        refuses(lambda: lab.main(['init', '--database-version', 'latest']))
+        archive.assert_not_called(); podman.assert_not_called()
+    # Execute real helper argument routing with a native subprocess double.
+    ws_spec = importlib.util.spec_from_file_location('workspace', ROOT / 'docs/training/scripts/provision-apex-workspace.py')
+    ws = importlib.util.module_from_spec(ws_spec); ws_spec.loader.exec_module(ws)
+    ok = subprocess.CompletedProcess([], 0, 'APEX_TRAINING_WORKSPACE_READY', '')
+    with patch.dict(os.environ, env), patch.object(sys, 'argv', ['provision-apex-workspace.py', '--check']), patch.object(ws.subprocess, 'run', return_value=ok) as run, contextlib.redirect_stdout(io.StringIO()):
+        ws.main()
+        command = run.call_args.args[0]
+        assert command[2] == selected.connection and 'e31test-beta-db' in command and 'apex-db' not in command
+    wrapper = (ROOT / 'docs/training/scripts/setup-apex-lab.sh').read_text()
+    assert 'exec python3 scripts/apex-lab.py init --workspace "$@"' in wrapper
+    assert 'exec python3 scripts/apex-lab.py verify --workspace "$@"' in wrapper
+    # A hostile/stale inherited image setting cannot cross the adapter boundary.
+    source = ROOT/'scripts/apex-images.env'
+    with patch.dict(os.environ, {'DB_IMAGE':'synthetic-foreign-db','ORDS_IMAGE':'synthetic-foreign-ords'}):
+        inherited=os.environ.copy();inherited.update(env)
+        checked=subprocess.run(['bash','-c','source "$1"; printf "%s\\n%s\\n" "$DB_IMAGE" "$ORDS_IMAGE"','image-boundary',str(source)],env=inherited,capture_output=True,text=True,check=True)
+        assert checked.stdout.splitlines()==[lab.DB_IMAGE,lab.ORDS_CATALOG['26.1'][1]]
+    verifier = (ROOT / 'scripts/apex-db-verify.sql').read_text()
+    assert "'&1'" in verifier and 'l_owner' in verifier and 'APEX_240200' not in verifier
+    no_workspace = dict(active=True, workspace=False)
+    require_workspace = lab.parser().parse_args(['verify','--workspace'])
+    with patch.object(lab,'credential_env') as native:
+        refuses(lambda:lab.verify(require_workspace,no_workspace));native.assert_not_called()
+    # Run the actual shell wrapper, intercepting only its delegated Python checker.
+    with tempfile.TemporaryDirectory() as temp:
+        temp = Path(temp); stub = temp/'python3'; calls = temp/'calls'
+        stub.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$E31_WRAPPER_CALLS"\n'); stub.chmod(0o700)
+        env = os.environ | {'PATH': str(temp)+os.pathsep+os.environ['PATH'], 'APEX_TRAINING_TARGET': str(temp/'synthetic-target.json'), 'E31_WRAPPER_CALLS': str(calls)}
+        check = subprocess.run(['bash', 'docs/training/scripts/setup-apex-lab.sh', '--check'], cwd=ROOT, env=env, capture_output=True)
+        assert check.returncode == 0 and calls.read_text().strip() == 'docs/training/scripts/existing_target.py'
+        calls.unlink()
+        install = subprocess.run(['bash', 'docs/training/scripts/setup-apex-lab.sh', '--install'], cwd=ROOT, env=env, capture_output=True)
+        assert install.returncode != 0 and not calls.exists()
+        # Client-only setup is allowed even with an external target selected.
+        # Intercept checks/downloads/extraction, not the actual wrapper dispatch.
+        fixture_root=temp/'empty-checkout';fixture_root.mkdir()
+        for name,body in {
+          'git':'printf "%s\\n" "$E31_EMPTY_CHECKOUT"',
+          'uname':'[ "$1" = -s ] && echo Darwin || echo arm64',
+          'shasum':'cat >/dev/null; echo synthetic-checksum-OK',
+          'curl':'while [ "$#" -gt 0 ]; do if [ "$1" = -o ]; then shift; printf synthetic-archive > "$1"; fi; shift; done',
+          'tar':'mkdir -p .local-apex/tools/jdk-21.0.12.1+1/Contents/Home/bin; touch .local-apex/tools/jdk-21.0.12.1+1/Contents/Home/bin/java; chmod u+x .local-apex/tools/jdk-21.0.12.1+1/Contents/Home/bin/java',
+          'unzip':'mkdir -p .local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin; touch .local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql',
+          'podman':'echo unexpected-podman >&2; exit 96'}.items():
+            executable=temp/name;executable.write_text('#!/bin/sh\n'+body+'\n');executable.chmod(0o700)
+        env['E31_EMPTY_CHECKOUT']=str(fixture_root)
+        clients=subprocess.run(['bash','docs/training/scripts/setup-apex-lab.sh','--tools'],cwd=ROOT,env=env,capture_output=True)
+        assert clients.returncode==0 and b'From this checkout' in clients.stdout and not calls.exists(),clients.stderr
+        assert (fixture_root/'.local-apex/tools/java21.tar.gz').exists() and (fixture_root/'.local-apex/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql').exists()
+        (temp/'git').unlink()
+        env.pop('APEX_TRAINING_TARGET')
+        rebuild = subprocess.run(['bash', 'docs/training/scripts/setup-apex-lab.sh', '--rebuild'], cwd=ROOT, env=env, capture_output=True)
+        assert rebuild.returncode != 0 and not calls.exists() and b'retired' in rebuild.stderr
+    for existing in (True, False):
+        fake = type('Engine', (), {'connection':'apex-cicd', 'run':lambda self,*a,**kw: subprocess.CompletedProcess(a, 0 if a == ('info',) and not kw else 1, '', '')})()
+        with patch.object(lab.sys, 'platform', 'darwin'), patch.object(lab.subprocess, 'run', side_effect=[subprocess.CompletedProcess([],0,'apex-cicd' if existing else '', ''), subprocess.CompletedProcess([],0,'','')]) as run:
+            lab.ensure_engine(fake)
+            assert run.call_args_list[1].args[0][2] == ('start' if existing else 'init')
+    print('UT-1 PASS: selection, early refusal, version expectations and nested selected-target routing')
+
+
+def cache_tests():
+    with tempfile.TemporaryDirectory() as temp:
+        home = Path(temp).resolve()
+        with patch.object(lab.Path, 'home', return_value=home):
+            old_umask=os.umask(0o022)
+            try:
+                engine=type('Info',(),{'run':lambda self,*a,**k:subprocess.CompletedProcess(a,0,json.dumps({'host':{'hostname':'fresh'},'store':{'graphRoot':'/synthetic'}}),'')})()
+                first=lab.lifecycle_state(engine,'foundation')
+                with first.lock():pass
+                default_cache=lab.Cache(home/'.config/apex-cicd/passwords.json')
+                with default_cache.lock():default_cache.write(default_cache.read())
+                assert default_cache.path.parent.stat().st_mode & 0o777==0o700
+                with first.lock(),default_cache.lock():pass
+            finally:os.umask(old_umask)
+            c = lab.Cache(home / 'private/passwords.json')
+            record = dict(active=True, database_version='23.26.3', apex_version='24.2', ords_version='25.3.0', db_port=1521, http_port=8080, workspace=True, passwords={k: 'Synthetic_TEST_123456' for k in lab.PASSWORD_KEYS})
+            with c.lock():
+                d = c.read(); d['stacks']['engine/lab/alpha'] = record; c.write(d)
+            assert c.path.stat().st_mode & 0o777 == 0o600 and c.path.parent.stat().st_mode & 0o777 == 0o700
+            with c.lock():
+                d = c.read(); d['stacks']['engine/lab/alpha']['passwords']['ORACLE_PASSWORD'] = 'Synthetic_UPDATED_123456'; c.write(d)
+            assert c.read()['stacks']['engine/lab/alpha']['passwords']['ORACLE_PASSWORD'] == 'Synthetic_UPDATED_123456'
+            c.path.chmod(0o644); refuses(c.read); c.path.chmod(0o600)
+            link = home / 'link'; link.symlink_to(c.path); refuses(lambda: lab.Cache(link))
+            outside = home / '../escaped.json'; refuses(lambda: lab.Cache(outside))
+            checkout = home / 'checkout'; checkout.mkdir(); (checkout / '.git').mkdir(); refuses(lambda: lab.Cache(checkout / 'cache.json'))
+            for damaged in ('account','port','active'):
+                broken=json.loads(json.dumps({'version':1,'stacks':{'engine/lab/alpha':record}}))
+                bad=broken['stacks']['engine/lab/alpha']
+                if damaged=='account':bad['passwords'].pop('LAB_USER')
+                elif damaged=='port':bad['db_port']='1521'
+                else:bad.pop('active')
+                c.write(broken);refuses(c.read)
+            c.path.write_text('{'); refuses(c.read)
+            c.path.write_text(json.dumps({'version': 1, 'stacks': {}}))
+            # A second descriptor cannot take the held lifecycle/cache lock.
+            with c.lock():
+                fd = os.open(c.path.with_suffix('.lock'), os.O_RDWR)
+                try:
+                    try: lab.fcntl.flock(fd, lab.fcntl.LOCK_EX | lab.fcntl.LOCK_NB)
+                    except BlockingIOError: pass
+                    else: raise AssertionError('Lock did not exclude a second owner')
+                finally: os.close(fd)
+    secret = 'Synthetic_SECRET_123456'
+    failed = subprocess.CompletedProcess([], 1, 'rejected ' + secret, '')
+    with patch.object(lab.subprocess, 'run', return_value=failed):
+        try: lab.private_run(['native'], {'test': secret})
+        except RuntimeError as err: assert secret not in str(err) and '[REDACTED]' in str(err)
+        else: raise AssertionError('Failed private command was accepted')
+    # Distinct private cache paths still share the canonical engine/lab lock.
+    with tempfile.TemporaryDirectory() as temp:
+        home = Path(temp).resolve()
+        engine = type('Info', (), {'run':lambda self,*a,**kw: subprocess.CompletedProcess(a,0,json.dumps({'host':{'hostname':'e31-unit-engine'},'store':{'graphRoot':'/synthetic/store'}}),'')})()
+        with patch.object(lab.Path,'home',return_value=home):
+            state = lab.lifecycle_state(engine,'lab')
+            code = '''import importlib.util,subprocess,json,os
+from pathlib import Path
+s=importlib.util.spec_from_file_location('lab',os.environ['E31_MODULE']);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+e=type('Info',(),{'run':lambda self,*a,**k:subprocess.CompletedProcess(a,0,json.dumps({'host':{'hostname':'e31-unit-engine'},'store':{'graphRoot':'/synthetic/store'}}),'')})()
+state=m.lifecycle_state(e,'lab');Path(os.environ['E31_READY']).write_text('attempting')
+with state.lock():
+ with m.Cache(Path.home()/'cache-b/passwords.json').lock(): Path(os.environ['E31_ENTERED']).write_text('entered inventory/mutation boundary')
+'''
+            ready=home/'ready';entered=home/'entered'
+            with state.lock(), lab.Cache(home/'cache-a/passwords.json').lock():
+                env=os.environ|{'HOME':str(home),'E31_MODULE':str(ROOT/'scripts/apex-lab.py'),'E31_READY':str(ready),'E31_ENTERED':str(entered)}
+                child=subprocess.Popen([sys.executable,'-c',code],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                deadline=time.monotonic()+10
+                while not ready.exists() and child.poll() is None and time.monotonic()<deadline: time.sleep(.02)
+                assert ready.exists();time.sleep(.1);assert child.poll() is None and not entered.exists()
+            output,error=child.communicate(timeout=10)
+            assert child.returncode==0 and entered.exists(),error
+    print('UT-2 PASS: home path, permissions, atomic update, symlink/Git/malformed refusal, lock exclusion, redaction')
+
+
+def ownership():
+    alpha = fixture(); beta = fixture(stack='beta'); unrelated = fixture('otherlab', 'unrelated')
+    p = FakePodman(alpha | beta | unrelated)
+    selected, _ = lab.cleanup_plan(p, 'e31test', {'beta'})
+    assert set(selected) == set(beta) and not p.mutations
+    with contextlib.redirect_stdout(io.StringIO()): lab.apply_cleanup(p, selected)
+    assert p.objects == alpha | unrelated
+    selected, _ = lab.cleanup_plan(p, 'e31test')
+    with contextlib.redirect_stdout(io.StringIO()): lab.apply_cleanup(p, selected)
+    assert p.objects == unrelated
+    # An unlabelled canonical object is never authority to delete it.
+    p = FakePodman({('volume', 'apex-data'): {'Labels': {}}})
+    refuses(lambda: lab.cleanup_plan(p, 'foundation')); assert p.mutations == []
+    p = FakePodman(fixture('foundation', 'default', labelled=False))
+    chosen, _ = lab.cleanup_plan(p, 'foundation'); assert len(chosen) == 7 and not p.mutations
+    foreign = fixture(); foreign['volume', 'wrong-name'] = foreign.pop(('volume', 'e31test-alpha-data'))
+    p = FakePodman(foreign); refuses(lambda: lab.cleanup_plan(p, 'e31test')); assert not p.mutations
+    # Untargeted resource consumers stop the complete plan before any mutation.
+    shared = fixture() | {('container', 'unrelated'): {'Config': {}, 'Mounts': [{'Name': 'e31test-alpha-data'}], 'NetworkSettings': {'Networks': {}}}}
+    p = FakePodman(shared); refuses(lambda: lab.cleanup_plan(p, 'e31test')); assert not p.mutations
+    shared['container', 'unrelated']['Mounts'] = []; shared['container', 'unrelated']['NetworkSettings']['Networks'] = {'e31test-alpha-net': {}}
+    p = FakePodman(shared); refuses(lambda: lab.cleanup_plan(p, 'e31test')); assert not p.mutations
+    p = FakePodman(fixture())
+    def fail(*args, **kw): p.mutations.append(args); raise RuntimeError('Native refusal')
+    p.run = fail
+    with contextlib.redirect_stdout(io.StringIO()): refuses(lambda: lab.apply_cleanup(p, p.objects))
+    assert len(p.mutations) == 1
+    for discrepancy in ('owner', 'bind'):
+        legacy = fixture('foundation', 'default', labelled=False)
+        if discrepancy == 'owner': legacy['volume', 'apex-data']['Labels']['owner'] = 'foreign'
+        else: legacy['container', 'apex-db']['Mounts'].append(dict(Type='bind', Source='/foreign', Destination='/foreign'))
+        p = FakePodman(legacy); refuses(lambda: lab.cleanup_plan(p, 'foundation')); assert not p.mutations
+    # Inventory ignores deletion-only consumers, while removal refuses them.
+    p = FakePodman(shared); inspected, _ = lab.cleanup_plan(p, 'e31test', removal=False)
+    assert len(inspected) == 7 and not p.mutations
+    # Identity receipt resumes a partial native cleanup but refuses a replacement.
+    objects = fixture('foundation', 'default', labelled=False)
+    receipt = {k+'/'+n: {'identity':lab.native_identity(k,o), 'stack':'default'} for (k,n),o in objects.items()}
+    del objects['container','apex-ords']
+    mismatch=FakePodman(objects)
+    refuses(lambda:lab.cleanup_plan(mismatch,'foundation',{'unrelated'},receipt=receipt))
+    assert not mismatch.mutations and len(mismatch.objects)==6
+    p = FakePodman(objects); pending, _ = lab.cleanup_plan(p, 'foundation', receipt=receipt)
+    assert len(pending) == 6 and not p.mutations
+    p.objects['volume','apex-data']['CreatedAt'] = 'replacement'
+    refuses(lambda: lab.cleanup_plan(p, 'foundation', receipt=receipt)); assert not p.mutations
+    # A replacement hidden by changed labels must still be inspected by receipt name.
+    objects=fixture();receipt={k+'/'+n:{'identity':lab.native_identity(k,o),'stack':'alpha'} for (k,n),o in objects.items()}
+    del objects['container','e31test-alpha-ords']
+    replacement=objects['volume','e31test-alpha-data'];replacement['CreatedAt']='new-foreign-identity';replacement['Labels']={'owner':'foreign'}
+    hidden=FakePodman(objects);saved=copy.deepcopy(receipt)
+    refuses(lambda:lab.cleanup_plan(hidden,'e31test',receipt=receipt))
+    assert not hidden.mutations and receipt==saved and hidden.objects==objects
+    # Inject a real planner/executor interruption after one successful removal.
+    p=FakePodman(fixture('foundation','default',labelled=False)); initial=copy.deepcopy(p.objects)
+    receipt={k+'/'+n:{'identity':lab.native_identity(k,o),'stack':'default'} for (k,n),o in initial.items()}
+    original=p.run
+    def interrupted(*a,**kw):
+        if a[0]=='stop' and a[-1]=='apex-db': raise RuntimeError('injected stop interruption after ORDS removal')
+        return original(*a,**kw)
+    p.run=interrupted
+    with contextlib.redirect_stdout(io.StringIO()): refuses(lambda:lab.apply_cleanup(p,initial))
+    assert ('container','apex-ords') not in p.objects and ('container','apex-db') in p.objects
+    p.run=original; resumed,stacks=lab.cleanup_plan(p,'foundation',receipt=receipt)
+    with contextlib.redirect_stdout(io.StringIO()):lab.apply_cleanup(p,resumed)
+    assert not p.objects
+    # Bookkeeping preserves passwords while deactivating only removed stack records.
+    a=lab.parser().parse_args(['cleanup','--lab','e31test','--all'])
+    data={'stacks':{'apex-cicd/e31test/alpha':{'active':True},'apex-cicd/e31test/beta':{'active':True}}}
+    lab.deactivate(data,a,{'alpha'});assert not data['stacks']['apex-cicd/e31test/alpha']['active'] and data['stacks']['apex-cicd/e31test/beta']['active']
+    fake_state=type('State',(),{'write':lambda self,value: (_ for _ in ()).throw(AssertionError('dry-run wrote state'))})()
+    p=FakePodman(fixture());chosen,stacks=lab.cleanup_plan(p,'e31test')
+    with contextlib.redirect_stdout(io.StringIO()):lab.cleanup_with_receipt(p,fake_state,{},chosen,stacks,True)
+    assert not p.mutations
+    # Command-path recovery retains the full receipt until cache bookkeeping commits.
+    with tempfile.TemporaryDirectory() as temp:
+        home=Path(temp).resolve()
+        with patch.object(lab.Path,'home',return_value=home):
+            c=lab.Cache(home/'private/passwords.json');state=lab.Cache(home/'canonical/state.json')
+            full=dict(active=True,database_version='23.26.3',apex_version='24.2',ords_version='25.3.0',db_port=1521,http_port=8080,workspace=True,passwords={k:'Synthetic_TEST_123456' for k in lab.PASSWORD_KEYS})
+            with c.lock():c.write({'version':1,'stacks':{'apex-cicd/foundation/default':full}})
+            p=FakePodman(fixture('foundation','default',labelled=False));native_run=p.run
+            def invoke(*a,**kw):
+                if a and a[0]=='info':return subprocess.CompletedProcess(a,0,'{}','')
+                return native_run(*a,**kw)
+            p.run=invoke
+            original_write=lab.Cache.write
+            def failing_write(self,value):
+                if self.path==c.path:raise OSError('injected credential-cache write failure')
+                return original_write(self,value)
+            argv=['cleanup','--all','--cache',str(c.path)]
+            with patch.object(lab,'Podman',return_value=p),patch.object(lab,'lifecycle_state',return_value=state),patch.object(lab.Cache,'write',failing_write),contextlib.redirect_stdout(io.StringIO()):
+                try:lab.main(argv)
+                except OSError:pass
+                else:raise AssertionError('Expected injected write failure')
+            assert not p.objects and state.read().get('cleanup_receipt') and c.read()['stacks']['apex-cicd/foundation/default']['active']
+            before=state.path.read_text();calls=len(p.mutations)
+            with patch.object(lab,'Podman',return_value=p),patch.object(lab,'lifecycle_state',return_value=state),contextlib.redirect_stdout(io.StringIO()):
+                refuses(lambda:lab.main(['cleanup','--stack','other','--cache',str(c.path)]))
+                assert state.path.read_text()==before and len(p.mutations)==calls
+                lab.main(argv)
+            assert not state.read().get('cleanup_receipt') and not c.read()['stacks']['apex-cicd/foundation/default']['active']
+    print('UT-3 PASS: selected/all isolation, legacy recognition/refusal, foreign collision, consumer guard and failure stop')
+
+
+if __name__ == '__main__':
+    {'selection': selection, 'cache': cache_tests, 'ownership': ownership}[sys.argv[1]]()

@@ -1,0 +1,7 @@
+REMOVE container e31lab-beta-db
+REMOVE volume e31lab-beta-ords-config
+REMOVE volume e31lab-beta-images
+REMOVE volume e31lab-beta-data
+REMOVE network e31lab-beta-net
+REMOVE secret e31lab-beta-db-password
+CLEANUP_PASS: 6 selected native resources; host history/password cache retained.

@@ -787,3 +787,17 @@ Backlog Items:
 * PBI-130. Demonstrate the partner repository branch and release workflow
 
 Closed on 2026-12-08 under the Product Owner's explicit YOLO completion authorization after the real hosted/native/application/migration experiments and completed manual handover pass. The preparation edition is superseded by the completed CLI/VS Code execution edition. [Closure](progress/E.30/sprint_E.30_closure.md), [handover](progress/E.30/sprint_E.30_handover.md), [requirement evidence](progress/E.30/sprint_E.30_requirements_evidence.md) and [publication](progress/E.30/sprint_E.30_manual_publication.md) record outcomes, limits and finalization.
+
+## Sprint E.31 - Install and replace Foundation Oracle/APEX stacks on Podman
+
+Status: Progress
+Mode: YOLO
+Review: gpt-6.2-astra high
+Test: unit, integration
+Regression: none
+
+Deliver and verify PBI-136, including the requested stack versions, selective and all-stack cleanup, the explicit two-stack preservation option, and the private password cache. By Product Owner direction, skip regression runs and use focused tests to verify the new behavior on disposable Podman lab targets.
+
+Backlog Items:
+
+* PBI-136. Install selected Oracle Database and APEX versions on Podman

@@ -1,0 +1,5 @@
+unit:test_apex_lab.sh:test_lab_selection
+unit:test_apex_lab.sh:test_lab_cache
+unit:test_apex_lab.sh:test_lab_ownership
+integration:test_apex_lab.sh:test_lab_lifecycle
+integration:test_apex_lab.sh:test_lab_documents

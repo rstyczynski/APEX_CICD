@@ -1,0 +1,528 @@
+#!/usr/bin/env python3
+"""Select, replace and verify owned Podman training stacks using native installers."""
+import argparse
+import contextlib
+import fcntl
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import socket
+import stat
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB_LABEL = 'io.apex-cicd.lab'
+STACK_LABEL = 'io.apex-cicd.stack'
+DB_IMAGE = 'docker.io/gvenzl/oracle-free@sha256:c8a729fd791c17f34f7b2e5cd4673946f2503d8cbf10c394c1d4c11d52d02f48'
+ORDS_IMAGE = 'container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a1e961ddbacf7d75262e686108b165d96c42542f0bae79e6de'
+APEX_PINS = {'24.2': 'a7ad0ba94f70b2d581f7dde97fe27cd07afc98c32ecc146d89fd70cce9b76456',
+             '26.1': '06df14e7c8465747ee45c36c5a0b09821bf2b244db0e201d3cc44abb0403f023'}
+ORDS_CATALOG = {'24.2': ('25.3.0', ORDS_IMAGE), '26.1': ('26.1.1', 'container-registry.oracle.com/database/ords@sha256:e5e8a592e9e1845681b79a99784d443fe788332c1471da3a631c91cb1ebef4b0')}
+PASSWORD_KEYS = ('ORACLE_PASSWORD', 'APEX_ADMIN_PASSWORD', 'ORDS_PASSWORD', 'LAB_USER')
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def identifier(value):
+    require(bool(re.fullmatch(r'[a-z][a-z0-9-]{0,23}', value)), 'Use a lowercase lab/stack ID of 1–24 letters, digits or hyphens, starting with a letter.')
+    return value
+
+
+def names(lab, stack):
+    identifier(lab); identifier(stack)
+    prefix = 'apex' if lab == 'foundation' and stack == 'default' else ('apex-' + stack if lab == 'foundation' else lab + '-' + stack)
+    return {'container': [prefix + '-db', prefix + '-ords'],
+            'volume': [prefix + '-data', prefix + '-ords-config', prefix + '-images'],
+            'network': [prefix + '-net'], 'secret': [prefix + '-db-password']}
+
+
+def stack_env(args):
+    n = names(args.lab, args.stack)
+    return dict(APEX_PODMAN_CONNECTION=args.connection, APEX_LAB_ID=args.lab, APEX_STACK_ID=args.stack,
+                APEX_DB_CONTAINER=n['container'][0], APEX_ORDS_CONTAINER=n['container'][1],
+                APEX_DATA_VOLUME=n['volume'][0], APEX_CONFIG_VOLUME=n['volume'][1], APEX_IMAGES_VOLUME=n['volume'][2],
+                APEX_NETWORK=n['network'][0], APEX_DB_SECRET=n['secret'][0], APEX_DB_PORT=str(args.db_port),
+                APEX_HTTP_PORT=str(args.http_port), APEX_VERSION=args.apex_version, APEX_DATABASE_VERSION=args.database_version,
+                DB_IMAGE=DB_IMAGE, ORDS_IMAGE=getattr(args, 'ords_image', ORDS_CATALOG.get(args.apex_version, ('25.3.0', ORDS_IMAGE))[1]), APEX_ORDS_VERSION=getattr(args, 'ords_version', '25.3.0'))
+
+
+def validate_versions(database, apex):
+    require(database == '23.26.3', 'Unsupported database version; qualified catalog: 23.26.3')
+    require(apex in APEX_PINS, 'Unsupported APEX version; qualified catalog: 24.2, 26.1')
+
+
+def safe_password(value):
+    require(bool(re.fullmatch(r'[A-Za-z0-9_#!-]{16,64}', value)), 'Password must have 16–64 letters, digits or _#!-. Cache update does not change the server password.')
+    return value
+
+
+class Cache:
+    def __init__(self, path):
+        self.path = Path(os.path.abspath(os.path.expanduser(path)))
+        home = Path.home().resolve()
+        require(self.path.is_relative_to(home), 'Password cache must be under your home directory.')
+        for p in (self.path, *self.path.parents):
+            require(not p.is_symlink(), 'Password cache path must not use symlinks.')
+            require(not (p / '.git').exists(), 'Password cache must be outside Git checkouts.')
+        require(not self.path.is_relative_to(ROOT), 'Password cache must be outside the checkout.')
+        self._check_file(self.path)
+
+    @staticmethod
+    def _check_file(path):
+        if path.exists() or path.is_symlink():
+            info = path.lstat()
+            require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o600 and info.st_nlink == 1,
+                    'Private cache/lock must be a regular, user-owned, single-link mode 0600 file.')
+
+    @contextlib.contextmanager
+    def lock(self):
+        # mkdir(parents=True) does not apply mode to intermediate directories.
+        missing = [p for p in (self.path.parent, *self.path.parent.parents) if not p.exists()]
+        for directory in reversed(missing): directory.mkdir(mode=0o700)
+        info = self.path.parent.stat()
+        require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700, 'Cache parent must be user-owned mode 0700.')
+        lockpath = self.path.with_suffix('.lock')
+        self._check_file(lockpath)
+        fd = os.open(lockpath, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self._check_file(self.path)
+            yield
+        finally:
+            os.close(fd)
+
+    def read(self):
+        self._check_file(self.path)
+        if not self.path.exists():
+            return {'version': 1, 'stacks': {}}
+        data = json.loads(self.path.read_text())
+        require(isinstance(data, dict) and data.get('version') == 1 and isinstance(data.get('stacks'), dict), 'Malformed password cache; inspect privately before retrying.')
+        for value in data['stacks'].values():
+            require(isinstance(value, dict) and isinstance(value.get('passwords'), dict), 'Malformed cache record.')
+            require(set(value['passwords']) == set(PASSWORD_KEYS), 'Cache record must contain every generated account.')
+            require(bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', str(value.get('database_version')))) and bool(re.fullmatch(r'[0-9]{2}\.[0-9]{1,2}', str(value.get('apex_version')))), 'Invalid historical cache version fields.')
+            require(bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+){2}', str(value.get('ords_version')))) and type(value.get('workspace')) is bool and type(value.get('active')) is bool, 'Invalid cache version/state fields.')
+            ports = [value.get('db_port'), value.get('http_port')]
+            require(all(type(port) is int and 1024 <= port <= 65535 for port in ports) and ports[0] != ports[1], 'Invalid cached endpoint ports.')
+            for k, v in value['passwords'].items():
+                require(k in PASSWORD_KEYS, 'Unknown cached account.')
+                safe_password(v)
+        return data
+
+    def write(self, data):
+        self._check_file(self.path)
+        fd, pending = tempfile.mkstemp(prefix='.passwords-', dir=self.path.parent)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                json.dump(data, stream, indent=2); stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
+            os.replace(pending, self.path)
+        finally:
+            if os.path.exists(pending): os.unlink(pending)
+
+
+class Podman:
+    def __init__(self, connection):
+        require(bool(re.fullmatch(r'[A-Za-z0-9_.-]+', connection)), 'Invalid Podman connection name.')
+        self.connection = connection
+
+    def run(self, *args, input=None, check=True):
+        result = subprocess.run(['podman', '--connection', self.connection, *args], input=input, text=True, capture_output=True)
+        if check and result.returncode:
+            # Native SQL can contain secret input on errors: callers privately verify it.
+            raise RuntimeError('Podman operation failed: ' + ' '.join(args[:3]) + '\n' + result.stderr.strip())
+        return result
+
+    def inspect(self, kind, name):
+        result = self.run(kind, 'inspect', name, check=False)
+        if result.returncode:
+            # Distinguish an absent resource from an unavailable engine.
+            self.run('info')
+            exists = self.run(kind, 'exists', name, check=False) if kind != 'secret' else self.run('secret', 'ls', '--format', '{{.Name}}')
+            if kind == 'secret':
+                require(name not in exists.stdout.splitlines(), 'Secret inspection failed for an existing object.')
+            else:
+                require(exists.returncode == 1, 'Resource inspection failed, not a confirmed missing object.')
+            return None
+        return json.loads(result.stdout)[0]
+
+    def discovered(self, kind, lab):
+        if kind == 'secret':
+            # This Podman release silently returns no secrets for label filters.
+            # Native list + native inspect still supplies the stored label authority.
+            candidates = self.run('secret', 'ls', '--format', '{{.Name}}').stdout.split()
+            return [name for name in candidates if labels('secret', self.inspect('secret', name)).get(LAB_LABEL) == lab]
+        command = ['ps', '-a'] if kind == 'container' else [kind, 'ls']
+        return self.run(*command, '--filter', 'label=' + LAB_LABEL + '=' + lab, '--format', '{{.Names}}' if kind == 'container' else '{{.Name}}').stdout.split()
+
+
+def labels(kind, obj):
+    if kind == 'container': return obj.get('Config', {}).get('Labels') or {}
+    if kind == 'secret': return obj.get('Spec', {}).get('Labels') or {}
+    return obj.get('Labels', obj.get('labels')) or {}
+
+
+def legacy_owned(objects):
+    """Recognize the full old installer topology, never a canonical name alone."""
+    expected = names('foundation', 'default')
+    require(all((kind, name) in objects for kind, ns in expected.items() for name in ns), 'Ambiguous partial legacy lab; inspect canonical-name objects before cleanup.')
+    db = objects['container', 'apex-db']; ords = objects['container', 'apex-ords']
+    require(db.get('ImageName') == DB_IMAGE and ords.get('ImageName') == ORDS_IMAGE, 'Legacy images do not match the qualified installer.')
+    for obj, mounts in [(db, {'apex-data': '/opt/oracle/oradata', 'apex-images': '/opt/apex-images'}),
+                        (ords, {'apex-ords-config': '/etc/ords/config', 'apex-images': '/opt/oracle/apex/images'})]:
+        require(all(v.get('Type') == 'volume' for v in obj.get('Mounts', [])), 'Unexpected legacy bind/tmpfs mount.')
+        actual = {v.get('Name'): v.get('Destination') for v in obj.get('Mounts', [])}
+        require(actual == mounts and set(obj.get('NetworkSettings', {}).get('Networks', {})) == {'apex-net'}, 'Legacy mount/network topology mismatch.')
+    require([v.get('Name') for v in db.get('Config', {}).get('Secrets', [])] == ['apex-db-password'], 'Legacy secret topology mismatch.')
+    inherited = {'io.buildah.version', 'maintainer'}
+    for (kind, name), obj in objects.items():
+        ls = labels(kind, obj)
+        allowed = {k for k in ls if k.startswith('org.opencontainers.image.') or k in inherited} if kind == 'container' else set()
+        require(set(ls) <= allowed, 'Unexpected legacy ownership metadata: ' + name)
+
+
+def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None):
+    """Read and validate the entire deletion set, including consumers, before writes."""
+    if receipt:
+        require(isinstance(receipt, dict) and all(isinstance(value, dict) and 'stack' in value and 'identity' in value for value in receipt.values()), 'Malformed cleanup receipt.')
+        pending_stacks = {value['stack'] for value in receipt.values()}
+        require(selected is None or set(selected) == pending_stacks, 'Pending cleanup has a different selection; resume --all or its complete original stack selection.')
+        # Discovery filters can hide a replacement with different labels. Inspect
+        # every original native name before allowing any further removal.
+        for original, value in receipt.items():
+            kind, separator, name = original.partition('/')
+            require(separator and kind in ('container','volume','network','secret'), 'Invalid native receipt key.')
+            expected = names(lab, value['stack'])[kind]
+            if kind == 'container': expected += [names(lab,value['stack'])['container'][1]+'-install',names(lab,value['stack'])['container'][1]+'-config']
+            require(name in expected, 'Receipt name does not match canonical stack ownership.')
+            current = podman.inspect(kind,name)
+            require(current is None or native_identity(kind,current) == value['identity'], 'Resource identity changed since cleanup began: ' + name)
+    objects = {}; stack_for = {}
+    for kind in ('container', 'volume', 'network', 'secret'):
+        for name in podman.discovered(kind, lab):
+            obj = podman.inspect(kind, name); ls = labels(kind, obj)
+            stack = identifier(ls.get(STACK_LABEL, ''))
+            require(ls.get(LAB_LABEL) == lab and name in (names(lab, stack)[kind] + ([names(lab, stack)['container'][1] + '-install', names(lab, stack)['container'][1] + '-config'] if kind == 'container' else [])), 'Label/name ownership mismatch: ' + name)
+            if selected is None or stack in selected:
+                objects[kind, name] = obj; stack_for[kind, name] = stack
+    if lab == 'foundation' and (selected is None or 'default' in selected):
+        legacy = {}
+        for kind, ns in names(lab, 'default').items():
+            for name in ns:
+                obj = podman.inspect(kind, name)
+                if obj is not None and not ({LAB_LABEL, STACK_LABEL} & labels(kind, obj).keys()): legacy[kind, name] = obj
+                elif obj is not None:
+                    require(labels(kind, obj).get(LAB_LABEL) == lab and labels(kind, obj).get(STACK_LABEL) == 'default', 'Foreign canonical-name object: ' + name)
+        if legacy:
+            if not receipt:
+                legacy_owned(legacy)
+            else:
+                require(all((k + '/' + n) in receipt for k, n in legacy), 'Unrecognized partial legacy resources.')
+            objects.update(legacy); stack_for.update({key: 'default' for key in legacy})
+    if receipt:
+        require(all((kind + '/' + name) in receipt for kind, name in objects), 'Finish the pending cleanup before selecting new resources.')
+        for (kind, name), obj in objects.items():
+            require(native_identity(kind, obj) == receipt[kind + '/' + name]['identity'], 'Resource identity changed since cleanup began: ' + name)
+    if not removal:
+        return objects, stack_for
+    targets = {name for kind, name in objects if kind == 'container'}
+    all_names = podman.run('ps', '-a', '--format', '{{.Names}}').stdout.split()
+    for name in all_names:
+        if name in targets: continue
+        obj = podman.inspect('container', name)
+        for mount in obj.get('Mounts', []):
+            require(('volume', mount.get('Name')) not in objects, 'Untargeted container uses selected volume: ' + name)
+        for network in obj.get('NetworkSettings', {}).get('Networks', {}):
+            require(('network', network) not in objects, 'Untargeted container uses selected network: ' + name)
+        for secret in obj.get('Config', {}).get('Secrets', []):
+            require(('secret', secret.get('Name')) not in objects, 'Untargeted container uses selected secret: ' + name)
+    return objects, stack_for
+
+
+def native_identity(kind, obj):
+    if kind == 'volume':
+        identity = {k: obj.get(k) for k in ('Name', 'CreatedAt', 'Mountpoint')}
+        require(identity['CreatedAt'] is not None, 'Volume creation identity unavailable.')
+    else:
+        value = obj.get('Id') or obj.get('ID') or obj.get('id')
+        require(value is not None, 'Native resource identity unavailable for ' + kind)
+        identity = {'id': value}
+    identity['labels_sha256'] = hashlib.sha256(json.dumps(labels(kind,obj),sort_keys=True).encode()).hexdigest()
+    return identity
+
+
+def lifecycle_state(podman, lab_id):
+    result = json.loads(podman.run('info', '--format', 'json').stdout)
+    host, store = result.get('host', {}), result.get('store', {})
+    identity = [host.get('hostname'), store.get('graphRoot'), lab_id]
+    require(all(identity), 'Native engine identity unavailable for lifecycle lock.')
+    digest = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+    return Cache(Path.home() / '.config/apex-cicd/lifecycle' / (digest + '.json'))
+
+
+def ensure_engine(podman):
+    if podman.run('info', check=False).returncode == 0: return
+    require(podman.connection == 'apex-cicd' and sys.platform == 'darwin', 'Start the configured Podman engine before retrying.')
+    machines = subprocess.run(['podman', 'machine', 'list', '--format', '{{.Name}}'], text=True, capture_output=True, check=True).stdout.split()
+    command = ['podman', 'machine', 'start', '--update-connection=false', 'apex-cicd'] if 'apex-cicd' in machines else ['podman', 'machine', 'init', '--cpus', '4', '--memory', '6144', '--disk-size', '30', '--now', '--update-connection=false', 'apex-cicd']
+    subprocess.run(command, check=True)
+    podman.run('info')
+
+
+def cleanup_with_receipt(podman, state, state_data, objects, stacks, dry_run=False):
+    if not dry_run and not state_data.get('cleanup_receipt'):
+        receipt = {kind + '/' + name: {'identity': native_identity(kind, obj), 'stack': stacks[kind, name]} for (kind, name), obj in objects.items()}
+        state_data['cleanup_receipt'] = receipt; state.write(state_data)
+    apply_cleanup(podman, objects, dry_run)
+
+
+def finish_cleanup(state, state_data):
+    # Call only after native absence and credential-cache bookkeeping are durable.
+    state_data.pop('cleanup_receipt', None); state.write(state_data)
+
+
+def deactivate(data, args, removed_stacks):
+    for stack in removed_stacks:
+        record = data['stacks'].get(args.connection + '/' + args.lab + '/' + stack)
+        if record is not None: record['active'] = False
+
+
+def apply_cleanup(podman, objects, dry_run=False):
+    for kind in ('container', 'volume', 'network', 'secret'):
+        # ORDS before DB; reverse name order suffices for canonical pairs.
+        for k, name in sorted(objects, reverse=True):
+            if k != kind: continue
+            print(('WOULD REMOVE' if dry_run else 'REMOVE') + ' ' + kind + ' ' + name, flush=True)
+            if dry_run: continue
+            if kind == 'container':
+                podman.run('stop', '--time', '120', name)
+            podman.run(kind, 'rm', name)
+    if not dry_run:
+        for kind, name in objects:
+            require(podman.inspect(kind, name) is None, 'Removed resource still exists: ' + name)
+    print('CLEANUP_' + ('PLAN' if dry_run else 'PASS') + ': ' + str(len(objects)) + ' selected native resources; host history/password cache retained.', flush=True)
+
+
+def archive_file(version):
+    target = ROOT / '.local-apex' / ('apex_' + version + '.zip')
+    target.parent.mkdir(exist_ok=True)
+    if not target.exists():
+        fd, temp = tempfile.mkstemp(prefix='apex-download-', dir=target.parent)
+        os.close(fd)
+        try:
+            print('Downloading Oracle APEX ' + version, flush=True)
+            urllib.request.urlretrieve('https://download.oracle.com/otn_software/apex/apex_' + version + '.zip', temp)
+            require(hashlib.file_digest(open(temp, 'rb'), 'sha256').hexdigest() == APEX_PINS[version], 'APEX archive checksum mismatch.')
+            os.replace(temp, target)
+        finally:
+            if os.path.exists(temp): os.unlink(temp)
+    with target.open('rb') as stream:
+        require(hashlib.file_digest(stream, 'sha256').hexdigest() == APEX_PINS[version], 'APEX archive checksum mismatch before cleanup.')
+    return target
+
+
+def key(args): return args.connection + '/' + args.lab + '/' + args.stack
+
+
+def private_run(command, passwords, **kwargs):
+    result = subprocess.run(command, capture_output=True, text=True, **kwargs)
+    output = result.stdout + result.stderr
+    for secret in passwords.values(): output = output.replace(secret, '[REDACTED]')
+    if result.returncode or re.search(r'(?m)^\s*(ORA|PLS|SP2)-', output):
+        raise RuntimeError('Private native check failed (secret input omitted).\n' + output)
+    return output
+
+
+@contextlib.contextmanager
+def credential_env(args, record):
+    env = os.environ.copy(); env.update(stack_env(args)); env.pop('APEX_REUSE_SHARED_RESOURCES', None)
+    with tempfile.TemporaryDirectory(prefix='apex-private-') as directory:
+        file = Path(directory) / 'credentials.env'
+        file.write_text(''.join(k + '=' + v + '\n' for k, v in record['passwords'].items()))
+        file.chmod(0o600); env['APEX_CREDENTIALS_FILE'] = str(file)
+        yield env
+
+
+def sql_private(args, record, sql, system=False, redact=()):
+    env = stack_env(args)
+    auth = ['/', 'as', 'sysdba']
+    if system:
+        auth = ['/nolog']
+        sql = 'connect SYSTEM/"' + record['passwords']['ORACLE_PASSWORD'] + '"@//host.containers.internal:' + str(args.db_port) + '/FREEPDB1\n' + sql
+    content = 'whenever oserror exit failure\nwhenever sqlerror exit failure rollback\nset echo off verify off heading off feedback off pages 0 serveroutput on define off\n' + sql + '\nexit\n'
+    return private_run(['podman', '--connection', args.connection, 'exec', '-i', env['APEX_DB_CONTAINER'], 'sqlplus', '-s', *auth], record['passwords'] | {str(i): value for i, value in enumerate(redact)}, input=content, timeout=120)
+
+
+def verify(args, record):
+    # Metadata selects expectations; all success claims come from native readback.
+    require(record['active'], 'Selected stack was removed; cached values are historical.')
+    require(not getattr(args, 'workspace', False) or record.get('workspace'), 'Selected stack has no Foundation workspace; initialize through the Foundation wrapper.')
+    args.db_port = record['db_port']; args.http_port = record['http_port']
+    expected_apex = getattr(args, 'expect_apex', None) or record['apex_version']
+    args.apex_version = expected_apex; args.database_version = record['database_version']; args.ords_version = record['ords_version']
+    with credential_env(args, record) as env:
+        result = private_run(['bash', 'scripts/apex-verify.sh'], record['passwords'], cwd=ROOT, env=env, timeout=180)
+        print(result.strip(), flush=True)
+    db = sql_private(args, record, "select version_full from product_component_version where product like 'Oracle%';", system=True)
+    require(record['database_version'] + '.' in db, 'Actual Oracle release differs from requested database version.')
+    checks = "alter session set container=FREEPDB1;\ndeclare valid_password boolean; begin\n apex_util.set_security_group_id(10);\n valid_password := apex_util.is_login_password_valid('ADMIN','" + record['passwords']['APEX_ADMIN_PASSWORD'] + "'); if valid_password is null or not valid_password then raise_application_error(-20450,'Cached APEX ADMIN password rejected'); end if;\nend;\n/\nprompt PRIVATE_ADMIN_OK"
+    require('PRIVATE_ADMIN_OK' in sql_private(args, record, checks), 'APEX ADMIN authentication not confirmed.')
+    # The ORDS-provided cache value configures APEX_LISTENER/APEX_REST_PUBLIC_USER.
+    for account in ('APEX_LISTENER', 'APEX_REST_PUBLIC_USER'):
+        command = 'connect ' + account + '/"' + record['passwords']['ORDS_PASSWORD'] + '"@//host.containers.internal:' + str(args.db_port) + '/FREEPDB1\nselect user from dual;'
+        output = private_run(['podman', '--connection', args.connection, 'exec', '-i', stack_env(args)['APEX_DB_CONTAINER'], 'sqlplus', '-s', '/nolog'], record['passwords'], input='whenever sqlerror exit failure\n' + command + '\nexit\n', timeout=60)
+        require(account in output, 'Cached REST account authentication not confirmed.')
+    if record.get('workspace'):
+        password = record['passwords']['LAB_USER']
+        sql = "alter session set container=FREEPDB1;\ndeclare valid_password boolean; begin\n apex_util.set_security_group_id(apex_util.find_security_group_id('E1_DEV_C'));\n valid_password := apex_util.is_login_password_valid('LAB_USER','" + password + "'); if valid_password is null or not valid_password then raise_application_error(-20451,'Cached LAB_USER password rejected'); end if;\nend;\n/\nprompt PRIVATE_USER_OK"
+        require('PRIVATE_USER_OK' in sql_private(args, record, sql), 'LAB_USER authentication not confirmed.')
+        with credential_env(args, record) as env:
+            print(private_run(['python3', 'docs/training/scripts/provision-apex-workspace.py', '--check'], record['passwords'], env=env, cwd=ROOT, timeout=120).strip())
+    ords = Podman(args.connection).run('exec', stack_env(args)['APEX_ORDS_CONTAINER'], 'ords', '--version').stdout
+    require(record['ords_version'] in ords, 'Expected compatible ORDS ' + record['ords_version'])
+    print('PRIVATE_PASSWORDS_OK (values omitted); ' + ords.strip())
+    if record.get('workspace'): print('APEX_TRAINING_LAB_READY')
+    print('STACK_READY ' + key(args) + ' Database=' + record['database_version'] + ' APEX=' + record['apex_version'] + ' ORDS=' + record['ords_version'] + ' http://127.0.0.1:' + str(args.http_port) + '/ords/ //127.0.0.1:' + str(args.db_port) + '/FREEPDB1', flush=True)
+
+
+def parser():
+    result = argparse.ArgumentParser(description=__doc__)
+    commands = result.add_subparsers(dest='command', required=True)
+    for command in ('init', 'cleanup', 'list', 'verify', 'password'):
+        p = commands.add_parser(command)
+        p.add_argument('--connection', default='apex-cicd')
+        p.add_argument('--lab', type=identifier, default='foundation')
+        p.add_argument('--cache', default=str(Path.home() / '.config/apex-cicd/passwords.json'))
+        if command in ('init', 'verify', 'password'): p.add_argument('--stack', type=identifier, default='default')
+        if command == 'init':
+            p.add_argument('--database-version', default='23.26.3')
+            p.add_argument('--apex-version', default='24.2')
+            p.add_argument('--db-port', type=int, default=1521)
+            p.add_argument('--http-port', type=int, default=8080)
+            p.add_argument('--preserve-existing', action='store_true')
+            p.add_argument('--workspace', action='store_true')
+        elif command == 'cleanup':
+            which = p.add_mutually_exclusive_group(required=True)
+            which.add_argument('--all', action='store_true')
+            which.add_argument('--stack', type=identifier, action='append')
+            p.add_argument('--dry-run', action='store_true')
+        elif command == 'verify':
+            p.add_argument('--expect-apex', choices=APEX_PINS)
+            p.add_argument('--workspace', action='store_true', help='Require the Foundation workspace/account.')
+        elif command == 'password':
+            p.add_argument('action', choices=('get', 'update'))
+            p.add_argument('account', choices=PASSWORD_KEYS)
+            p.add_argument('--stdin', action='store_true', help='Read one password from protected stdin (update only).')
+    return result
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    cache = Cache(args.cache)
+    if args.command == 'init':
+        validate_versions(args.database_version, args.apex_version)
+        args.ords_version, args.ords_image = ORDS_CATALOG[args.apex_version]
+        require(1024 <= args.db_port <= 65535 and 1024 <= args.http_port <= 65535 and args.db_port != args.http_port, 'Select distinct unprivileged ports 1024–65535.')
+        archive = archive_file(args.apex_version)
+    podman = Podman(args.connection)
+    if args.command == 'init': ensure_engine(podman)
+    elif args.command != 'password': podman.run('info')
+    # Canonical engine/lab lock is independent of every selectable credential cache.
+    state = lifecycle_state(podman, args.lab) if args.command != 'password' else None
+    with contextlib.ExitStack() as locks:
+        if state is not None: locks.enter_context(state.lock())
+        locks.enter_context(cache.lock())
+        state_data = state.read() if state is not None else None
+        receipt = state_data.get('cleanup_receipt') if state_data is not None else None
+        data = cache.read()
+        if args.command == 'password':
+            record = data['stacks'].get(key(args)); require(record is not None, 'No cached stack; select the correct connection/lab/stack.')
+            if not record['active']: print('Historical cache: selected stack was removed.', file=sys.stderr)
+            if args.action == 'get':
+                require(sys.stdout.isatty(), 'Password retrieval requires a private interactive terminal; never redirect into logs.')
+                print(record['passwords'][args.account]); return
+            require(record['active'], 'Cannot update a removed stack record.')
+            if args.stdin:
+                value = sys.stdin.readline().rstrip('\r\n')
+            else:
+                require(sys.stdin.isatty(), 'Use a private terminal for the hidden password prompt.')
+                value = getpass.getpass('New cached password (change the server password first): ')
+                require(value == getpass.getpass('Confirm: '), 'Passwords differ.')
+            record['passwords'][args.account] = safe_password(value); cache.write(data)
+            print('CACHE_UPDATED: server password unchanged; run verify privately.'); return
+        if args.command == 'verify':
+            record = data['stacks'].get(key(args)); require(record is not None, 'No cache record for this stack.')
+            verify(args, record); return
+        if args.command in ('list', 'cleanup'):
+            selected = set(args.stack) if args.command == 'cleanup' and args.stack else None
+            objects, stacks = cleanup_plan(podman, args.lab, selected, removal=args.command == 'cleanup', receipt=receipt)
+            if args.command == 'list':
+                for (kind, name), stack in sorted(stacks.items()): print(stack + ' ' + kind + ' ' + name)
+                print('READ_ONLY_INVENTORY: ' + str(len(objects)) + ' resources'); return
+            cleanup_with_receipt(podman, state, state_data, objects, stacks, args.dry_run)
+            if not args.dry_run:
+                removed = set(stacks.values()) | {value['stack'] for value in state_data.get('cleanup_receipt', {}).values()}
+                deactivate(data, args, removed); cache.write(data)
+                finish_cleanup(state, state_data)
+            return
+        all_objects, all_stacks = cleanup_plan(podman, args.lab, removal=not args.preserve_existing, receipt=receipt)
+        require(not (args.preserve_existing and receipt), 'Finish the pending cleanup before a preservation install.')
+        selected = {} if args.preserve_existing else all_objects
+        n = names(args.lab, args.stack)
+        n['container'] += [n['container'][1] + '-install', n['container'][1] + '-config']
+        for kind, ns in n.items():
+            for name in ns:
+                obj = podman.inspect(kind, name)
+                require(obj is None or (kind, name) in selected, 'Selected resource exists and is not scheduled for cleanup: ' + name)
+        # Existing published ports are allowed only when their container is selected.
+        released_ports = set()
+        for (kind, name), obj in selected.items():
+            if kind == 'container':
+                for bindings in (obj.get('HostConfig', {}).get('PortBindings') or {}).values():
+                    for binding in bindings or []: released_ports.add(int(binding['HostPort']))
+        for port in (args.db_port, args.http_port):
+            with socket.socket() as test:
+                occupied = test.connect_ex(('127.0.0.1', port)) == 0
+            require(not occupied or port in released_ports, 'Loopback port is in use by an untargeted workload: ' + str(port))
+        # Download/pull before destructive cleanup. Pins are immutable and verified.
+        podman.run('pull', DB_IMAGE); podman.run('pull', args.ords_image)
+        print('PRESERVE_EXISTING' if args.preserve_existing else 'DEFAULT_REPLACE_ALL: deleting owned stacks/data in ' + args.lab, flush=True)
+        if selected or receipt:
+            cleanup_with_receipt(podman, state, state_data, selected, all_stacks)
+            removed = set(all_stacks.values()) | {value['stack'] for value in state_data.get('cleanup_receipt', {}).values()}
+            deactivate(data, args, removed); cache.write(data)
+            finish_cleanup(state, state_data)
+        record = dict(active=True, database_version=args.database_version, apex_version=args.apex_version, ords_version=args.ords_version,
+                      db_port=args.db_port, http_port=args.http_port, workspace=args.workspace,
+                      passwords={k: 'Aa1_' + secrets.token_hex(18) for k in PASSWORD_KEYS})
+        data['stacks'][key(args)] = record; cache.write(data)
+        with credential_env(args, record) as env:
+            env['APEX_ARCHIVE'] = str(archive)
+            logdir = ROOT / '.local-apex' / 'install-logs'; logdir.mkdir(exist_ok=True)
+            env['APEX_INSTALL_LOG'] = str(logdir / (args.lab + '-' + args.stack + '-apex.log'))
+            print('NATIVE_INSTALL ' + key(args), flush=True)
+            with subprocess.Popen(['bash', 'scripts/apex-install.sh'], env=env, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as process:
+                for line in process.stdout:
+                    for password in record['passwords'].values(): line = line.replace(password, '[REDACTED]')
+                    print(line, end='', flush=True)
+                require(process.wait() == 0, 'Native install failed; cached defaults retained. Inspect selected resources before retrying.')
+            if args.workspace:
+                print(private_run(['python3', 'docs/training/scripts/provision-apex-workspace.py', '--password-stdin'], record['passwords'], input=record['passwords']['LAB_USER'] + '\n', env=env, cwd=ROOT, timeout=120).strip())
+        verify(args, record)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+        print('ERROR: ' + str(error), file=sys.stderr)
+        sys.exit(1)
