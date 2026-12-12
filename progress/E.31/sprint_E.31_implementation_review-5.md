@@ -1,0 +1,23 @@
+# E.31 quality-fix construction review, round 5
+
+**Round:** E.31 Phase 3 re-entry, round 5, independent review  
+**Revision:** Checkpoint `21ff5048b6415b05b79d6e622e769d23fcb1833a` compared with the current primary-checkout working files. The primary checkout’s HEAD is `ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b`.  
+**Reviewer:** Independent Codex, gpt-6.2-astra high, read-only  
+**Scope:** Account separation, special-character handling, cache compatibility, common-user rotation and archive-gate corrections  
+**Inputs:** [Round 5 prompt](sprint_E.31_implementation_review-5-prompt.md), [implementation record](sprint_E.31_implementation.md), [adapter](../../scripts/apex-lab.py), [native rotation evidence](tests/dev-private-account-rotation.log), [live fixture](../../tests/apex_lab_live.py), [archive method](chat/export-method.md).
+
+**Construction re-entry remains open.** The corrected fixture rotates SYSTEM from `CDB$ROOT` using `CONTAINER=ALL`. The recorded native run observed stale-cache refusal, recovery after updating SYSTEM, and successful authentication of the unchanged SYS and REST accounts. The missing archive-method page exists, and the structural check now accepts an explicitly documented capture gap. Three account-handling findings remain.
+
+| Finding | Severity | Status | Subject |
+|---|---|---|---|
+| R5-H1 | High | Open | Private native diagnostics can disclose transformed passwords and alter verification results. |
+| R5-H2 | High | Open | The six-field reader rejects valid four-field checkpoint caches, blocking cleanup and recovery. |
+| R5-M1 | Medium | Open | Direct initialization exposes a LAB_USER password for a workspace account it never creates. |
+
+**R5-H1 — Private diagnostic handling.** `scripts/apex-lab.py:339–345` replaces raw password strings in native output before detecting errors or returning data used for verification. The APEX checks at lines 380 and 388 deliberately double apostrophes for SQL. If native diagnostics echo the submitted line, the escaped spelling survives raw-string replacement. I reproduced this with synthetic output. I also reproduced disclosure of the distinguishing suffix when one updated password starts with another, loss of a success marker when a password matches part of it, and suppression of the native error-prefix check when a password matches that prefix. Evaluate native status, errors and expected results against private output. Expose only known-safe status markers, validated version fields and error codes. Keep echoed SQL and arbitrary native diagnostic lines private. Test all four synthetic cases and retain the precise stale-credential and version-mismatch checks.
+
+**R5-H2 — Checkpoint cache compatibility.** The checkpoint writes `version: 1` records with four password fields. `scripts/apex-lab.py:112–122` still accepts only version 1 but requires all six new fields in every record. `main` reads the whole cache before dispatch, so one valid historical record prevents list, selective cleanup, verification and account updates across that cache. The one-off correction to the disposable test cache does not repair other checkpoint-created files. Recognize the exact old layout under the existing private lock. Preserve known values, initialize separate entries from the prior shared values where appropriate, and permit private correction when earlier rotation made a sibling’s value uncertain. Test mixed active and historical records, selective cleanup and subsequent independent updates. Continue to refuse genuinely malformed records.
+
+**R5-M1 — Unprovisioned LAB_USER.** `scripts/apex-lab.py:450–463,508–525` generates and exposes a LAB_USER cache field even when direct initialization omits `--workspace`. That path never provisions LAB_USER and its verifier skips the account. A user can therefore retrieve or update an apparent credential that has no corresponding installed account. Make account availability follow the recorded workspace state and test the direct and Foundation entry points. Also correct the manual’s earlier statement that both REST users are verified using one ORDS cache value, which conflicts with its updated rotation instructions. [Operating manual](sprint_E.31_user_manual.md)
+
+**Verification limits.** I inspected the checkpoint schema and current source, read the sanitized rotation evidence and independently reproduced the diagnostic defects with in-memory synthetic data. I did not read private credentials, operate the native engine, execute formal gates or verify browser rendering. The complete affected native replay and browser checks remain pending.

@@ -31,9 +31,10 @@ def run(command, expected=0):
     return ''.join(lines)
 
 
-def init(stack, apex, preserve=False):
+def init(stack, apex, preserve=False, workspace=True):
     port = {'alpha': (31521, 38080), 'beta': (31522, 38081), 'gamma': (31523, 38082), 'delta': (31524, 38083)}[stack]
-    command = ['bash', 'docs/training/scripts/setup-apex-lab.sh', '--install', *BASE, '--stack', stack,
+    entry = ['bash','docs/training/scripts/setup-apex-lab.sh','--install'] if workspace else ['bash','scripts/cicd-walkthrough-apex-init.sh']
+    command = [*entry, *BASE, '--stack', stack,
                '--database-version', '23.26.3', '--apex-version', apex, '--db-port', str(port[0]), '--http-port', str(port[1])]
     if preserve: command += ['--preserve-existing']
     run(command)
@@ -47,15 +48,15 @@ def record(stack):
     return args, data
 
 
-def sql(stack, statement):
+def sql(stack, statement, expected_lines=()):
     a, r = record(stack)
-    return lab.sql_private(a, r, 'alter session set container=FREEPDB1;\n' + statement)
+    return lab.sql_private(a, r, 'alter session set container=FREEPDB1;\n' + statement, expected_lines=expected_lines)
 
 
 def sentinel(stack, create=False):
     if create:
         sql(stack, "create table system.e31_retained_data (message varchar2(100));\ninsert into system.e31_retained_data values ('retained-" + stack + "');\ncommit;")
-    assert 'retained-' + stack in sql(stack, 'select message from system.e31_retained_data;')
+    sql(stack, 'select message from system.e31_retained_data;', expected_lines=('retained-'+stack,))
     print('SQL_SENTINEL_PASS ' + stack, flush=True)
 
 
@@ -131,8 +132,8 @@ def main():
             mismatch = run(['python3', 'scripts/apex-lab.py', 'verify', *BASE, '--stack', 'beta', '--expect-apex', '24.2'], expected=1)
             assert 'Expected APEX 24.2 VALID' in mismatch
             # Actual manual SYSTEM password change, cache mismatch refusal, stdin update, recovery.
-            a, r = record('beta'); changed = 'Aa1_' + lab.secrets.token_hex(18)
-            lab.sql_private(a, r, 'alter session set container=FREEPDB1;\nalter user SYSTEM identified by "' + changed + '";', redact=(changed,))
+            a, r = record('beta'); changed = 'Aa1_' + lab.secrets.token_hex(12) + "$&'()"
+            lab.sql_private(a, r, 'alter session set container=CDB$ROOT;\nalter user SYSTEM identified by "' + changed + '" container=all;', redact=(changed,))
             stale = run(['python3', 'scripts/apex-lab.py', 'verify', *BASE, '--stack', 'beta'], expected=1)
             assert 'ORA-01017' in stale or 'ORA-01045' in stale
             result = subprocess.run(['python3', 'scripts/apex-lab.py', 'password', *BASE, '--stack', 'beta', 'update', 'ORACLE_PASSWORD', '--stdin'], input=changed+'\n', text=True, capture_output=True, cwd=ROOT)
@@ -147,9 +148,13 @@ def main():
             init('beta', '26.1', True); sentinel('beta', create=True)
         elif phase == 'default':
             old = {stack: P.inspect('volume', lab.names('e31lab', stack)['volume'][0])['CreatedAt'] for stack in ('alpha', 'beta')}
-            sentinel('alpha'); sentinel('beta'); init('gamma', '24.2')
+            sentinel('alpha'); sentinel('beta'); init('gamma', '24.2', workspace=False)
+            absent_user=run(['python3','scripts/apex-lab.py','password',*BASE,'--stack','gamma','get','LAB_USER'],expected=1)
+            assert 'not provisioned' in absent_user
+            needs_workspace=run(['bash','docs/training/scripts/setup-apex-lab.sh','--check',*BASE,'--stack','gamma'],expected=1)
+            assert 'no Foundation workspace' in needs_workspace
             absent('alpha'); absent('beta')
-            assert '0' in sql('gamma', "select count(*) from dba_tables where owner='SYSTEM' and table_name='E31_RETAINED_DATA';")
+            sql('gamma', "select count(*) from dba_tables where owner='SYSTEM' and table_name='E31_RETAINED_DATA';", expected_lines=('0',))
             sentinel('gamma', create=True); unrelated_check(); capture_pause('default')
         elif phase == 'all':
             init('delta', '26.1', True); sentinel('delta', create=True); sentinel('gamma')

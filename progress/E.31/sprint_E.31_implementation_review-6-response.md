@@ -1,0 +1,5 @@
+# E.31 round 6 engineering response and decisions
+
+Round: E.31 Phase 3 re-entry, 6, response/decision. Revision: 21ff5048b6415b05b79d6e622e769d23fcb1833a plus reviewed working fixes. Reviewer: manager. Scope: construction exit. Inputs: [independent review](sprint_E.31_implementation_review-6.md), [targeted native verification](tests/dev-private-safe-diagnostics.log), [candidate identity](tests/qualification-candidate.json).
+
+Accept the independent recheck. R5-H1/H2/M1 close for construction; full native qualification is a separate Phase 4 obligation. The targeted real beta verification after diagnostic tightening passed requested release, registry, HTTP and private SYSTEM/SYS/REST/ADMIN/LAB_USER checks without exposing arbitrary native lines. The focused A2 selector passed all three groups on the new hashed candidate. Corrected the manual’s earlier shared-REST statement to match separate account fields. Advance to fresh A3; no browser, publication, handover or sprint acceptance is inferred.

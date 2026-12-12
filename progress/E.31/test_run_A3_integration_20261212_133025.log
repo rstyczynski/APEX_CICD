@@ -1,0 +1,13 @@
+RUN integration:test_apex_lab.sh:test_lab_lifecycle
+EXECUTE bash docs/training/scripts/setup-apex-lab.sh --install --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack alpha --database-version 23.26.3 --apex-version 24.2 --db-port 31521 --http-port 38080
+.local-apex/tools/java21.tar.gz: OK
+.local-apex/tools/sqlcl-25.4.1.022.0618.zip: OK
+DEFAULT_REPLACE_ALL: deleting owned stacks/data in e31lab
+NATIVE_INSTALL apex-cicd/e31lab/alpha
+e31lab-alpha-net
+e31lab-alpha-images
+e31lab-alpha-data
+e31lab-alpha-ords-config
+8f855c4ab17b4bd1b8584ab81
+1572902efc999ae5bef9994e9ac20302d6ee56df934d01ee4354109febaf5f82
+Database ready.

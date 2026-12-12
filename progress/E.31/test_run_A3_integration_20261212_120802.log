@@ -321,3 +321,485 @@ STACK_READY apex-cicd/e31lab/alpha Database=23.26.3 APEX=24.2 ORDS=25.3.0 http:/
 SQL_SENTINEL_PASS alpha
 UNRELATED_DATA_PASS
 CAPTURE_READY first
+SQL_SENTINEL_PASS alpha
+EXECUTE bash scripts/cicd-walkthrough-apex-init.sh --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack collision --preserve-existing --db-port 31529 --http-port 38089
+ERROR: Selected resource exists and is not scheduled for cleanup: e31lab-collision-data
+EXECUTE bash scripts/apex-destroy.sh --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack alpha
+ERROR: Untargeted container uses selected network: e31-unrelated
+SQL_SENTINEL_PASS alpha
+UNRELATED_DATA_PASS
+EXECUTE python3 scripts/apex-lab.py list --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json
+alpha container e31lab-alpha-db
+alpha container e31lab-alpha-ords
+alpha network e31lab-alpha-net
+alpha secret e31lab-alpha-db-password
+alpha volume e31lab-alpha-data
+alpha volume e31lab-alpha-images
+alpha volume e31lab-alpha-ords-config
+READ_ONLY_INVENTORY: 7 resources
+EXECUTE bash docs/training/scripts/setup-apex-lab.sh --install --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta --database-version 23.26.3 --apex-version 26.1 --db-port 31522 --http-port 38081 --preserve-existing
+.local-apex/tools/java21.tar.gz: OK
+.local-apex/tools/sqlcl-25.4.1.022.0618.zip: OK
+PRESERVE_EXISTING
+NATIVE_INSTALL apex-cicd/e31lab/beta
+e31lab-beta-net
+e31lab-beta-images
+e31lab-beta-data
+e31lab-beta-ords-config
+6de9855eb4759e6cbe3029723
+0023c9e237e84b7cc87978e2ad9b5278d510e6ee82fdaa592e7cf4a4d995a717
+Database ready.
+Installing APEX 26.1 in e31lab-beta-db (native apexins.sql).
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+...set_appun.sql
+...setting session environment
+
+PL/SQL procedure successfully completed.
+
+
+Procedure created.
+
+
+Session altered.
+
+
+Call completed.
+
+
+Call completed.
+
+
+Session altered.
+
+
+Procedure dropped.
+
+...create APEX_LISTENER and APEX_REST_PUBLIC_USER users
+
+PL/SQL procedure successfully completed.
+
+
+User altered.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+...grants for APEX_LISTENER and ORDS_METADATA user
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Session altered.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+User altered.
+
+
+User altered.
+
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:16:07Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:16:08 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services - Non-Interactive Install
+
+Retrieving information.
+The setting named: db.connectionType was set to: basic in configuration: default
+The setting named: db.hostname was set to: e31lab-beta-db in configuration: default
+The setting named: db.port was set to: 1521 in configuration: default
+The setting named: db.servicename was set to: FREEPDB1 in configuration: default
+The setting named: plsql.gateway.mode was set to: proxied in configuration: default
+The setting named: db.username was set to: ORDS_PUBLIC_USER in configuration: default
+The setting named: db.password was set to: ****** in configuration: default
+The setting named: feature.sdw was set to: true in configuration: default
+The global setting named: database.api.enabled was set to: true
+The setting named: restEnabledSql.active was set to: true in configuration: default
+The setting named: security.requestValidationFunction was set to: ords_util.authorize_plsql_gateway in configuration: default
+2026-12-12T12:16:09.563Z INFO        Created folder /opt/oracle/ords/logs
+2026-12-12T12:16:09.563Z INFO        The log file is defaulted to the current working directory located at /opt/oracle/ords/logs
+2026-12-12T12:16:09.609Z INFO        Installing Oracle REST Data Services version 26.1.1.r1321130 in FREEPDB1
+2026-12-12T12:16:10.402Z INFO        ... Verified database prerequisites
+2026-12-12T12:16:10.569Z INFO        ... Created Oracle REST Data Services proxy user
+2026-12-12T12:16:10.740Z INFO        ... Created Oracle REST Data Services schema
+2026-12-12T12:16:11.192Z INFO        ... Granted privileges to Oracle REST Data Services
+2026-12-12T12:16:12.482Z INFO        ... Created Oracle REST Data Services database objects
+2026-12-12T12:16:18.058Z INFO        Completed installation for Oracle REST Data Services version 26.1.1.r1321130. Elapsed time: 00:00:08.429 
+
+2026-12-12T12:16:18.084Z INFO        Completed configuring PL/SQL gateway user for Oracle REST Data Services version 26.1.1.r1321130. Elapsed time: 00:00:00.26 
+
+2026-12-12T12:16:18.086Z INFO        Log file written to /opt/oracle/ords/logs/ords_install_2026-12-12_121609_56378.log
+2026-12-12T12:16:18.089Z INFO        To run in standalone mode, use the ords serve command:
+2026-12-12T12:16:18.089Z INFO        ords --config /etc/ords/config serve
+2026-12-12T12:16:18.089Z INFO        Visit the ORDS Documentation to access tutorials, developer guides and more to help you get started with the new ORDS Command Line Interface (http://oracle.com/rest).
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:16:18Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:16:19 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+The global setting named: standalone.static.path was set to: /opt/oracle/apex/images
+INFO : Running Oracle REST Data Services CLI command.
+2026-12-12T12:16:19Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:16:20 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+No updates required to setting named plsql.gateway.mode in default configuration because the values are the same.
+8dab0ffe119af324ef80159acaaee35c107a32bbe33a7e9a107073b154bf722f
+APEX available at http://127.0.0.1:38081/ords/
+
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:16:29Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:16:30 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 26.1.1.r1321130
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/beta Database=23.26.3 APEX=26.1 ORDS=26.1.1 http://127.0.0.1:38081/ords/ //127.0.0.1:31522/FREEPDB1
+SQL_SENTINEL_PASS alpha
+SQL_SENTINEL_PASS beta
+EXECUTE python3 scripts/apex-lab.py verify --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack alpha
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       24.2.0			      VALID
+APEX_240200
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+24.2.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38080/ords/apex_admin APEX=24.2
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:16:34Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 25.3 Production on Sat Dec 12 12:16:35 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 25.3.0.r2671248
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/alpha Database=23.26.3 APEX=24.2 ORDS=25.3.0 http://127.0.0.1:38080/ords/ //127.0.0.1:31521/FREEPDB1
+EXECUTE python3 scripts/apex-lab.py verify --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:16:37Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:16:39 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 26.1.1.r1321130
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/beta Database=23.26.3 APEX=26.1 ORDS=26.1.1 http://127.0.0.1:38081/ords/ //127.0.0.1:31522/FREEPDB1
+EXECUTE python3 scripts/apex-lab.py verify --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta --expect-apex 24.2
+ERROR: Private native check failed (secret input omitted).
+
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+declare
+*
+ERROR at line 1:
+ORA-20001: Expected APEX 24.2 VALID
+ORA-06512: at line 10
+
+
+
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 164, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/Users/rstyczynski/projects/APEX_CICD/tests/apex_lab_live.py", line 135, in main
+    lab.sql_private(a, r, 'alter session set container=FREEPDB1;\nalter user SYSTEM identified by "' + changed + '";', redact=(changed,))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/apex-lab.py", line 362, in sql_private
+    return private_run(['podman', '--connection', args.connection, 'exec', '-i', env['APEX_DB_CONTAINER'], 'sqlplus', '-s', *auth], record['passwords'] | {str(i): value for i, value in enumerate(redact)}, input=content, timeout=120)
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/apex-lab.py", line 341, in private_run
+    raise RuntimeError('Private native check failed (secret input omitted).\n' + output)
+RuntimeError: Private native check failed (secret input omitted).
+alter user SYSTEM identified by "[REDACTED]"
+*
+ERROR at line 1:
+ORA-65066: The specified changes must apply to all containers
+Help: https://docs.oracle.com/error-help/db/ora-65066/
+
+
+
+FAIL test_lab_lifecycle
+RUN integration:test_apex_lab.sh:test_lab_documents
+Traceback (most recent call last):
+  File "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/check_delivery.py", line 53, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/check_delivery.py", line 31, in main
+    assert target.exists(), str(page.relative_to(ROOT)) + ': missing local target ' + raw
+           ~~~~~~~~~~~~~^^
+AssertionError: chat/index.html: missing local target export-method.md
+FAIL test_lab_documents
+Tests: 2; failed: 2

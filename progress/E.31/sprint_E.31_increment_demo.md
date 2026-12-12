@@ -2,7 +2,7 @@
 
 Status: working walkthrough, final rehearsal and slide references pending qualification. Goal: install requested supported Oracle/APEX stacks, explicitly preserve two usable stacks, verify actual versions/private defaults and remove selected/all owned data. PBI-136 / [FR-26](../../docs/srs.md#fr-26--select-and-replace-local-oracleapex-stacks).
 
-The [manual](sprint_E.31_user_manual.md) explains the scripts, private input, complete project-authored SQL, prerequisites and recovery before invocation. Use it alongside this sequence. The [gallery](screenshots/index.html) contains only actual available captures and records gaps. The [20-slide working deck](sprint_E.31_increment_demo.pptx) follows the same sequence; it remains a draft until the final evidence and slide inspection agree.
+The [manual](sprint_E.31_user_manual.md) explains the scripts, private input, complete project-authored SQL, prerequisites and recovery before invocation. Use it alongside this sequence. The [gallery](screenshots/index.html) contains only actual available captures and records gaps. The [21-slide working deck](sprint_E.31_increment_demo.pptx) follows the same sequence; it remains a draft until the final evidence and slide inspection agree.
 
 ## 1. Start with a known lab (slides 6–7)
 
@@ -66,7 +66,7 @@ bash scripts/apex-destroy.sh --lab e31lab --stack beta \
 
 A native refusal stops the operation. If removal began, retry the entire original selection or --all so saved native identities can be checked; different selections and replacement objects refuse before further mutation. A stale password is repaired with a hidden cache update after the real server change, followed by verification, never destructive reinitialization. The [24.1 failure record](tests/apex-24.1-compatibility-failure.md) explains the rejected native candidate.
 
-## 5. Exercise default and all cleanup (slides 15, 17–20)
+## 5. Exercise default and all cleanup (slides 15, 17–21)
 
 Plain initialization always uses default all-stack cleanup in the selected lab. The final acceptance sequence recreates beta, then initializes gamma without preservation and verifies alpha/beta resources/data are absent. It preserves delta next, verifies independent sentinels on gamma/delta, then runs the standalone all cleanup below and checks both are gone while unrelated data remains.
 

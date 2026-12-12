@@ -1,0 +1,28 @@
+{
+  "type": "individual native slide-render inspection",
+  "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "size": "1280x720",
+  "observations": "All draft slides individually inspected. Readable titles, body and Courier commands; no visible clipping/overlap. Tight lower bullet frames to bound to canvas, clarify native readback line layout and failure recovery, then recheck changed/final status slides and closing. Draft factual status remains pending final native and UI outcomes.",
+  "application_UI_evidence": false
+}

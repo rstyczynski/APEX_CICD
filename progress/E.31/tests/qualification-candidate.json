@@ -1,8 +1,8 @@
 {
-  "time": "20261212_120355",
+  "time": "20261212_132945",
   "baseline": "ec5356ae909bbbd2c6c95e6c6856e53ab4a4fe4b",
   "working_files": {
-    "scripts/apex-lab.py": "265830c7e7d3b12d4fe759cb0743ba1c78e21779cdefad63f8f9dcb7d972aeab",
+    "scripts/apex-lab.py": "63cb467ea9d84c9e7d145b0546701a35aa3a4e30a87ae2553143189ed63322e3",
     "scripts/apex-lab-common.sh": "1d91b3002c284b6b2918fd5295796b9b7176f60540df1e1e41e3bc8631634ba8",
     "scripts/apex-install.sh": "219ef56b662fc0aba9fb1a2624b10900556377397233bbbf5484013f41a50e93",
     "scripts/apex-images.env": "aadba6f47c3bd128d121f0b35cde07147d897abe634fc9d19c7d995ac5b350e3",
@@ -10,16 +10,16 @@
     "scripts/apex-configure.sh": "543c38559e2f1677d3e1838167ae329c4d817ed9625178c32b6b6170dd325fc8",
     "scripts/apex-ords-install.sh": "a93f393d4cf1d07d2a19187b61d28b0c828c37a578503f40277fb3d593bb033a",
     "scripts/apex-start.sh": "e7b62a081e48f9793557d77d6d00ecaadb56ef55423756a75e47a8df28a67e3b",
-    "scripts/apex-verify.sh": "5401e28b610d5e4571d52658a3d8b44ad2d6ce67488a20252100a2c6992fbbfb",
+    "scripts/apex-verify.sh": "7b133ddc51b2f60563bbfce676f67f77266be9777ec0786a60ce1eac379665d3",
     "scripts/apex-db-verify.sql": "71aa8dfa71e39e1744c5aa739955e8559565e50d744ebd089ad1c7fe345390b7",
     "scripts/cicd-walkthrough-apex-init.sh": "0d05f43fdfa51b135fef186e300717d142be5423886dd0467f36cca305beb148",
     "scripts/apex-destroy.sh": "67de1370396a065b0046bbda3d722bf69307733816a6250477aaf793b68753ba",
     "docs/training/scripts/setup-apex-lab.sh": "af25c875a8c64d101f520b53085b8140bf365d2b66ce6ae41e374499207b053e",
     "docs/training/scripts/provision-apex-workspace.py": "fdd6fb6290e3b4213096da2cd5590945169cae2c8206e4aa00cfd0af2c9edf13",
-    "tests/apex_lab.py": "61de9ae727baf3c23156cdc1a6978b99a3b3dc0aef4ec5a65ff8a078bfdb12b8",
-    "tests/apex_lab_live.py": "ed41a7408fc21295ac1519f4f06508877f1f3b7a9dcff7fa5d97d3831b1ca989"
+    "tests/apex_lab.py": "f6c81c308d56ff3a96df1dd59270b1a310958c2b943815a36c68f1f538ff78f5",
+    "tests/apex_lab_live.py": "0d5b0d630c81afcde6ae03b2368c33301a5fc0e16a1b5d12938a0a032b18646e"
   },
-  "A2_log": "progress/E.31/test_run_A2_unit_20261212_120355.log",
+  "A2_log": "progress/E.31/test_run_A2_unit_20261212_132945.log",
   "A2_result": "pass",
   "A3_result": "pending"
 }

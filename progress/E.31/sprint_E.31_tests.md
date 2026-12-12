@@ -2,7 +2,7 @@
 
 ## Current outcome
 
-Formal quality gates are pending independent construction review. No regression suite is run, by the explicit E.31 plan. Development checks currently pass the three focused unit groups. The first actual Oracle/APEX/ORDS installation passed; the second 24.1 candidate failed native installation and has been selectively removed. Replacement native 26.1/ORDS 26.1.1 qualification is in progress. No partial result is acceptance of PBI-136.
+The first formal A3 failed in its fixture (SYSTEM rotation was attempted from the PDB and Oracle required CDB-wide scope) and its document check (missing archive-method link). Those failures and their corrections are retained. Construction review round 6 closes all three subsequent privacy/cache/account findings. A fresh complete A3 is running on the revised candidate; it is not yet a pass. No regression suite is run, by the explicit E.31 plan. Development checks currently pass the three focused unit groups. The first actual Oracle/APEX/ORDS installation passed; the second 24.1 candidate failed native installation and has been selectively removed. Replacement native 26.1/ORDS 26.1.1 qualification is in progress. No partial result is acceptance of PBI-136.
 
 ## What the checks prove
 
@@ -22,7 +22,7 @@ bash tests/run.sh --unit --new-only progress/E.31/new_tests.manifest
 bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
 ```
 
-Expected final success is three unit groups and two integration groups passing, with the live sequence reporting actual native acceptance. These final commands remain pending until construction review closes. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
+Expected final success is three unit groups and two integration groups passing, with the live sequence reporting actual native acceptance. The candidate identity and timestamped A2/A3 paths are maintained in [qualification-candidate.json](tests/qualification-candidate.json). A2 passes all three groups; A3 is pending the fresh full run. Earlier gate results do not qualify the revised source. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
 
 ## Artifacts
 
@@ -36,3 +36,9 @@ Expected final success is three unit groups and two integration groups passing, 
 - [Replacement beta native attempt](tests/dev-beta-26.1-install.log).
 
 Final timestamped A2/A3 gate logs, repeat results, current source identities and UI/publication inspection will be added when actually executed.
+
+## Failed qualification and correction
+
+[First formal A3](test_run_A3_integration_20261212_120802.log) failed 2/2 groups. It had already verified actual alpha 24.2 and preserved beta 26.1, separate connections/private accounts, retained SQL sentinels, foreign-name refusal, and unrelated-consumer refusal without deletion. SYSTEM is a common user: rotation now uses CDB$ROOT with CONTAINER=ALL. The native [rotation/recovery check](tests/dev-private-account-rotation.log) and [special-character recovery](tests/dev-private-special-password.log) passed. The [tightened safe-only diagnostic verifier](tests/dev-private-safe-diagnostics.log) also passed. The missing chat/export-method.md is fixed. The structural checker accepts a visible, evidenced capture gap rather than inventing a requirement that every run must produce a screenshot despite the PO’s explicit unavailable-capture accommodation.
+
+Round [5](sprint_E.31_implementation_review-5.md) identified diagnostic leakage from naive string replacement, old cache-layout incompatibility, and a nonprovisioned LAB_USER default. Round [6](sprint_E.31_implementation_review-6.md) independently verified all fixes. Private output is classified against raw results and only safe markers/error codes are returned; exact query results remain private. Old four-field caches migrate under lock, sibling account defaults remain separately correctable, and direct initialization exposes no unprovisioned account. These focused checks supplement, rather than replace, the repeated full native acceptance sequence.

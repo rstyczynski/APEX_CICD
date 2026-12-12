@@ -1,0 +1,119 @@
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:18:51Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:18:52 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 26.1.1.r1321130
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/beta Database=23.26.3 APEX=26.1 ORDS=26.1.1 http://127.0.0.1:38081/ords/ //127.0.0.1:31522/FREEPDB1
+EXECUTE python3 scripts/apex-lab.py verify --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta
+ERROR: Private native check failed (secret input omitted).
+
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+ERROR:
+ORA-01017: invalid credential or not authorized; logon denied
+Help: https://docs.oracle.com/error-help/db/ora-01017/
+
+
+
+EXECUTE python3 scripts/apex-lab.py verify --lab e31lab --connection apex-cicd --cache /Users/rstyczynski/.config/apex-cicd-e31/passwords.json --stack beta
+Session altered.
+
+
+CONTAINER_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FREEPDB1
+
+
+COMP_ID 		       VERSION			      STATUS
+------------------------------ ------------------------------ -----------
+SCHEMA
+--------------------------------------------------------------------------------------------------------------------------------
+APEX			       26.1.0			      VALID
+APEX_260100
+
+
+
+VERSION_NO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26.1.0
+
+
+PL/SQL procedure successfully completed.
+
+APEX_REGISTRY_VALID
+DATABASE_RELEASE=23.26.3.0.0
+APEX_HTTP_READY http://127.0.0.1:38081/ords/apex_admin APEX=26.1
+APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER
+PRIVATE_PASSWORDS_OK (values omitted); 2026-12-12T12:18:57Z INFO   ORDS has not detected the option '--config' and this will be set up to the default directory.
+
+ORDS: Release 26.1 Production on Sat Dec 12 12:18:58 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /etc/ords/config
+
+Oracle REST Data Services 26.1.1.r1321130
+APEX_TRAINING_LAB_READY
+STACK_READY apex-cicd/e31lab/beta Database=23.26.3 APEX=26.1 ORDS=26.1.1 http://127.0.0.1:38081/ords/ //127.0.0.1:31522/FREEPDB1
+SQL_SENTINEL_PASS alpha
+SQL_SENTINEL_PASS beta
+UNRELATED_DATA_PASS
+PASS: changed SYSTEM globally, detected stale SYSTEM cache, updated only SYSTEM; unchanged SYS and both independent APEX REST accounts authenticate privately; sentinels/original workspace/unrelated data intact.

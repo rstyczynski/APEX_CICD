@@ -154,6 +154,8 @@ def cache_tests():
             with c.lock():
                 d = c.read(); d['stacks']['engine/lab/alpha']['passwords']['ORACLE_PASSWORD'] = 'Synthetic_UPDATED_123456'; c.write(d)
             assert c.read()['stacks']['engine/lab/alpha']['passwords']['ORACLE_PASSWORD'] == 'Synthetic_UPDATED_123456'
+            assert c.read()['stacks']['engine/lab/alpha']['passwords']['SYS_PASSWORD'] == 'Synthetic_TEST_123456'
+            assert c.read()['stacks']['engine/lab/alpha']['passwords']['APEX_REST_PUBLIC_USER_PASSWORD'] == 'Synthetic_TEST_123456'
             c.path.chmod(0o644); refuses(c.read); c.path.chmod(0o600)
             link = home / 'link'; link.symlink_to(c.path); refuses(lambda: lab.Cache(link))
             outside = home / '../escaped.json'; refuses(lambda: lab.Cache(outside))
@@ -175,12 +177,53 @@ def cache_tests():
                     except BlockingIOError: pass
                     else: raise AssertionError('Lock did not exclude a second owner')
                 finally: os.close(fd)
+    # Manual credentials are data at the shell boundary, including metacharacters.
+    literal = "Synthetic_'$()&;`literal` Ω"
+    lab.safe_password(literal,'APEX_ADMIN_PASSWORD');lab.safe_password("short$&'()",'ORACLE_PASSWORD')
+    refuses(lambda:lab.safe_password('line\nbreak','APEX_ADMIN_PASSWORD'))
+    args=lab.parser().parse_args(['init'])
+    passwords={k:'Synthetic_TEST_123456' for k in lab.PASSWORD_KEYS};passwords['APEX_ADMIN_PASSWORD']=literal
+    with lab.credential_env(args,{'passwords':passwords}) as environment:
+        checked=subprocess.run(['bash','-c','source "$APEX_CREDENTIALS_FILE"; printf "%s" "$APEX_ADMIN_PASSWORD"'],env=environment,capture_output=True,text=True,check=True)
+        assert checked.stdout==literal and not checked.stderr
     secret = 'Synthetic_SECRET_123456'
     failed = subprocess.CompletedProcess([], 1, 'rejected ' + secret, '')
     with patch.object(lab.subprocess, 'run', return_value=failed):
         try: lab.private_run(['native'], {'test': secret})
-        except RuntimeError as err: assert secret not in str(err) and '[REDACTED]' in str(err)
+        except RuntimeError as err: assert secret not in str(err) and 'omitted' in str(err)
         else: raise AssertionError('Failed private command was accepted')
+    # Native verification consumes private results before exposing an allowlist.
+    for private_values,output,status,expected,error in [
+        ({'x':"Hidden_'quote"},"select 'Hidden_''quote' from dual;\nORA-01017: private diagnostic\n",1,(),True),
+        ({'x':'SyntheticPrefix','y':'SyntheticPrefixDistinctSuffix'},'SyntheticPrefixDistinctSuffix\n',1,(),True),
+        ({'x':'PRIVATE_ADMIN_OK'},'PRIVATE_ADMIN_OK\n',0,('PRIVATE_ADMIN_OK',),False),
+        ({'x':'ORA'},'ORA-01017: private diagnostic\n',0,(),True)]:
+        response=subprocess.CompletedProcess([],status,output,'')
+        with patch.object(lab.subprocess,'run',return_value=response):
+            try:result=lab.private_run(['native'],private_values,expected_lines=expected)
+            except RuntimeError as err:
+                assert error and 'private diagnostic' not in str(err) and "Hidden_''quote" not in str(err) and 'DistinctSuffix' not in str(err)
+                if 'ORA-01017' in output:assert 'ORA-01017' in str(err)
+            else:assert not error and 'PRIVATE_ADMIN_OK' in result
+    # Checkpoint four-field active/historical caches migrate without blocking recovery.
+    with tempfile.TemporaryDirectory() as temp:
+        home=Path(temp).resolve()
+        with patch.object(lab.Path,'home',return_value=home):
+            c=lab.Cache(home/'private/passwords.json')
+            base_record=dict(active=True,database_version='23.26.3',apex_version='24.2',ords_version='25.3.0',db_port=1521,http_port=8080,workspace=True,passwords={k:'Synthetic_TEST_123456' for k in ('ORACLE_PASSWORD','APEX_ADMIN_PASSWORD','ORDS_PASSWORD','LAB_USER')})
+            historical=copy.deepcopy(base_record);historical['active']=False;historical['workspace']=False
+            with c.lock():c.write({'version':1,'stacks':{'apex-cicd/foundation/default':base_record,'apex-cicd/foundation/old':historical}})
+            with c.lock():
+                d=c.read();assert c.needs_migration
+                assert d['stacks']['apex-cicd/foundation/default']['passwords']['SYS_PASSWORD']=='Synthetic_TEST_123456'
+                assert 'LAB_USER' not in d['stacks']['apex-cicd/foundation/old']['passwords'] and d['stacks']['apex-cicd/foundation/old']['unprovisioned_defaults']['LAB_USER']=='Synthetic_TEST_123456'
+                c.write(d)
+            with patch.object(lab.sys,'stdin',io.StringIO('New$special_value\n')),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                lab.main(['password','--cache',str(c.path),'update','ORACLE_PASSWORD','--stdin'])
+            updated=c.read()['stacks']['apex-cicd/foundation/default']['passwords']
+            assert updated['ORACLE_PASSWORD']=='New$special_value' and updated['SYS_PASSWORD']=='Synthetic_TEST_123456'
+            with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                refuses(lambda:lab.main(['password','--cache',str(c.path),'--stack','old','get','LAB_USER']))
     # Distinct private cache paths still share the canonical engine/lab lock.
     with tempfile.TemporaryDirectory() as temp:
         home = Path(temp).resolve()

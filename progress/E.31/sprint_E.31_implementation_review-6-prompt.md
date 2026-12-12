@@ -1,0 +1,5 @@
+# E.31 privacy/cache recheck
+
+Round: E.31 Phase 3 re-entry, 6, prompt. Revision: 21ff5048b6415b05b79d6e622e769d23fcb1833a plus current working source/tests. Reviewer: independent gpt-6.2-astra high, read-only. Scope: R5-H1/H2/M1 and construction re-entry exit; no credential reads, edits or external actions. Inputs: round-5 report/response, current scripts/apex-lab.py, tests/apex_lab.py and apex_lab_live.py, current manual/design/implementation as relevant. Review only current source and synthetic/native sanitized evidence; no full native acceptance claim yet.
+
+Recheck private-response classification before output, strict safe-only result/error exposure (no echoed SQL), exact private marker/query checks, old/new cache layouts and under-lock migration/correction, direct LAB_USER availability and Foundation provisioning. Four diagnostic synthetic cases pass; current native special-character SYSTEM recovery already passed before tightening and targeted safe-only verification is running. Complete fresh native replay still required. Return exact stable findings/statuses and phase exit disposition/limits.
