@@ -1,6 +1,5 @@
 {
-  "log": "progress/E.31/test_run_A3_integration_20261212_120802.log",
-  "exit_code": 1,
-  "elapsed_seconds": 517.28,
-  "time": "2026-12-12T12:16:40.033506+00:00"
+  "log": "progress/E.31/test_run_A3_integration_20261212_133025.log",
+  "exit_code": 0,
+  "seconds": 1371.34
 }

@@ -2,7 +2,9 @@
 
 ## Current outcome
 
-The first formal A3 failed in its fixture (SYSTEM rotation was attempted from the PDB and Oracle required CDB-wide scope) and its document check (missing archive-method link). Those failures and their corrections are retained. Construction review round 6 closes all three subsequent privacy/cache/account findings. A fresh complete A3 is running on the revised candidate; it is not yet a pass. No regression suite is run, by the explicit E.31 plan. Development checks currently pass the three focused unit groups. The first actual Oracle/APEX/ORDS installation passed; the second 24.1 candidate failed native installation and has been selectively removed. Replacement native 26.1/ORDS 26.1.1 qualification is in progress. No partial result is acceptance of PBI-136.
+A2 passed all 3 groups and the complete A3 at 20261212_133025 passed all 2 groups in 1371.34 seconds on immutable source e4037de7bda69e289300291a3f959e01fee013eb. All five real native phases completed, including final cleanup. [Preserved qualification identity](tests/qualification-e4037de7.json), [exit receipt](tests/A3-e4037de7.json). This is a completed pass for that source, not a pending run or final R8 acceptance.
+
+Independent [Phase 4 review round 1](sprint_E.31_quality_review-1.md) found an omitted installer-provided runtime credential: ORDS_PUBLIC_USER. Construction re-entry adds its independent cache/verification path and checkpoint migration. Focused units pass on the correction. Its fresh formal gates are pending construction recheck; no previous pass qualifies changed source. Regression remains none by explicit PLAN direction. Browser/Pages/handover checks remain separate and pending.
 
 ## What the checks prove
 
@@ -22,7 +24,7 @@ bash tests/run.sh --unit --new-only progress/E.31/new_tests.manifest
 bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
 ```
 
-Expected final success is three unit groups and two integration groups passing, with the live sequence reporting actual native acceptance. The candidate identity and timestamped A2/A3 paths are maintained in [qualification-candidate.json](tests/qualification-candidate.json). A2 passes all three groups; A3 is pending the fresh full run. Earlier gate results do not qualify the revised source. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
+Expected final success is three unit groups and two integration groups passing, with the live sequence reporting actual native acceptance. The candidate identity and timestamped A2/A3 paths are maintained in [qualification-candidate.json](tests/qualification-candidate.json). The preserved e4037de7 record passes A2/A3; the runtime-account correction requires a new candidate and new gates. Earlier gate results do not qualify the revised source. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
 
 ## Artifacts
 
@@ -39,7 +41,7 @@ Expected final success is three unit groups and two integration groups passing, 
 - [A2 first candidate](test_run_A2_unit_20261212_120355.log).
 - [A2 corrected private-account candidate](test_run_A2_unit_20261212_132945.log).
 - [First formal A3 failure](test_run_A3_integration_20261212_120802.log).
-- [Fresh full A3 replay, currently running](test_run_A3_integration_20261212_133025.log).
+- [Completed full A3 for e4037de7](test_run_A3_integration_20261212_133025.log).
 - [Candidate hashes and current gate results](tests/qualification-candidate.json).
 - [Native live alpha handover verification](tests/handover-live-alpha.log).
 - [Contemporaneous preserved-data readback](tests/handover-live-preserved-readback.log).
@@ -54,3 +56,7 @@ Browser/publication inspection remains pending and is not inferred from these re
 [First formal A3](test_run_A3_integration_20261212_120802.log) failed 2/2 groups. It had already verified actual alpha 24.2 and preserved beta 26.1, separate connections/private accounts, retained SQL sentinels, foreign-name refusal, and unrelated-consumer refusal without deletion. SYSTEM is a common user: rotation now uses CDB$ROOT with CONTAINER=ALL. The native [rotation/recovery check](tests/dev-private-account-rotation.log) and [special-character recovery](tests/dev-private-special-password.log) passed. The [tightened safe-only diagnostic verifier](tests/dev-private-safe-diagnostics.log) also passed. The missing chat/export-method.md is fixed. The structural checker accepts a visible, evidenced capture gap rather than inventing a requirement that every run must produce a screenshot despite the PO’s explicit unavailable-capture accommodation.
 
 Round [5](sprint_E.31_implementation_review-5.md) identified diagnostic leakage from naive string replacement, old cache-layout incompatibility, and a nonprovisioned LAB_USER default. Round [6](sprint_E.31_implementation_review-6.md) independently verified all fixes. Private output is classified against raw results and only safe markers/error codes are returned; exact query results remain private. Old four-field caches migrate under lock, sibling account defaults remain separately correctable, and direct initialization exposes no unprovisioned account. These focused checks supplement, rather than replace, the repeated full native acceptance sequence.
+
+## Runtime-account quality correction
+
+Pinned ORDS install help identifies --proxy-user as the ORDS_PUBLIC_USER password. The installer supplied it the initial ORDS value, but earlier cache/verification only covered listener and REST-public-user fields. The new ORDS_PUBLIC_USER_PASSWORD entry retains that runtime default independently; legacy four/five/six-field layouts migrate under lock with an explicit uncertainty warning after any prior listener rotation. Native inputs now name SYS/runtime/REST account fields explicitly while retaining old low-level fallbacks. The preservation fixture adds real listener-only rotation/cache correction, unchanged runtime authentication, wrong-runtime-cache refusal and recovery. Qualification of those additions is pending; the old completed run is retained rather than represented as sufficient.

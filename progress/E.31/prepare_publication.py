@@ -5,6 +5,7 @@ This prepares files only. Native Git staging, review, commit and push stay visib
 from pathlib import Path
 import argparse
 import shutil
+import re
 import subprocess
 
 ROOT=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())
@@ -13,13 +14,17 @@ def section(data,start,end=None):
     value=data[data.index(start):]
     return value[:value.index(end)] if end and end in value else value
 
+def replace_section(data, marker, content):
+    start=data.index(marker)
+    depth=len(marker.split()[0])
+    match=re.search(r'^#{1,'+str(depth)+r'} ',data[start+len(marker):],re.M)
+    end=start+len(marker)+match.start() if match else len(data)
+    suffix=data[end:]
+    return data[:start]+content.rstrip()+'\n'+('\n'+suffix.lstrip('\n') if suffix else '')
+
 def append_once(target,marker,content):
     data=target.read_text()
-    if marker in data:
-        prefix=data[:data.index(marker)]
-        # Every appended E.31 section is the final section except README/PLAN.
-        data=prefix+content
-    else:data=data.rstrip()+'\n\n'+content
+    data=replace_section(data,marker,content) if marker in data else data.rstrip()+'\n\n'+content
     target.write_text(data.rstrip()+'\n')
 
 def main():
@@ -28,7 +33,7 @@ def main():
     assert subprocess.check_output(['git','-C',str(dest),'remote','get-url','origin'],text=True).strip()=='https://github.com/rstyczynski/APEX_CICD.git'
     target=dest/'progress/E.31';target.mkdir(parents=True,exist_ok=True)
     shutil.copytree(ROOT/'progress/E.31',target,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.waiting','node_modules'))
-    files=['scripts/apex-lab.py','scripts/apex-lab-common.sh','scripts/apex-install.sh','scripts/apex-images.env','scripts/apex-db-start.sh','scripts/apex-configure.sh','scripts/apex-ords-install.sh','scripts/apex-start.sh','scripts/apex-verify.sh','scripts/apex-db-verify.sql','scripts/cicd-walkthrough-apex-init.sh','scripts/apex-destroy.sh','docs/training/scripts/setup-apex-lab.sh','docs/training/scripts/provision-apex-workspace.py','docs/training/prerequisites.html','tests/apex_lab.py','tests/apex_lab_live.py','tests/unit/test_apex_lab.sh','tests/integration/test_apex_lab.sh','tests/manifests/component_apex_lab.manifest','.agents/skills/rup-yolo-review/SKILL.md']
+    files=['scripts/apex-lab.py','scripts/apex-lab-common.sh','scripts/apex-install.sh','scripts/apex-images.env','scripts/apex-db-start.sh','scripts/apex-configure.sh','scripts/apex-ords-install.sh','scripts/apex-start.sh','scripts/apex-verify.sh','scripts/apex-db-verify.sql','scripts/cicd-walkthrough-apex-init.sh','scripts/apex-destroy.sh','docs/training/scripts/setup-apex-lab.sh','docs/training/scripts/provision-apex-workspace.py','docs/training/prerequisites.html','docs/training/prerequisites-version-history.md','tests/apex_lab.py','tests/apex_lab_live.py','tests/unit/test_apex_lab.sh','tests/integration/test_apex_lab.sh','tests/manifests/component_apex_lab.manifest','.agents/skills/rup-yolo-review/SKILL.md']
     for name in files:
         (dest/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,dest/name)
     # Copy accepted PBI text verbatim, without publishing unrelated local backlog work.
@@ -42,8 +47,9 @@ def main():
     for filename,marker in [('docs/architecture.md','## Foundation Podman stack lifecycle (E.31)'),('docs/test-profile.md','## Foundation Podman stack installer (E.31)')]:
         append_once(dest/filename,marker,section((ROOT/filename).read_text(),marker))
     srs=(dest/'docs/srs.md').read_text();content=section((ROOT/'docs/srs.md').read_text(),'### FR-26 ','## Quality requirements')
-    if '### FR-26 ' in srs:srs=srs[:srs.index('### FR-26 ')]+srs[srs.index('## Quality requirements',srs.index('### FR-26 ')):]
-    srs=srs.replace('## Quality requirements',content+'## Quality requirements',1);(dest/'docs/srs.md').write_text(srs)
+    if '### FR-26 ' in srs:srs=replace_section(srs,'### FR-26 ',content)
+    else:srs=srs.replace('## Quality requirements',content+'## Quality requirements',1)
+    (dest/'docs/srs.md').write_text(srs)
     readme=(dest/'README.md').read_text();content=section((ROOT/'README.md').read_text(),'## Sprint E.31 ','## Sprint E.30 ')
     if '## Sprint E.31 ' in readme:
         start=readme.index('## Sprint E.31 ');end=readme.find('\n## ',start+1)

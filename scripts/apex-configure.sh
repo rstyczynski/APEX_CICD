@@ -9,7 +9,7 @@ source scripts/apex-lab-common.sh
   printf '%s\n' 'whenever oserror exit failure rollback' 'whenever sqlerror exit failure rollback' \
     'set echo off verify off define off' 'alter session set container=FREEPDB1;'
   printf "begin apex_instance_admin.create_or_update_admin_user(p_username=>'ADMIN',p_email=>'admin@localhost',p_password=>'%s'); commit; end;\n/\n" "$APEX_ADMIN_PASSWORD"
-  printf '@apex_rest_config_core.sql ./ %s %s\n' "$ORDS_PASSWORD" "$ORDS_PASSWORD"
+  printf '@apex_rest_config_core.sql ./ %s %s\n' "$ORDS_PASSWORD" "${APEX_REST_PUBLIC_USER_PASSWORD:-$ORDS_PASSWORD}"
   printf '%s\n' \
     'alter user ANONYMOUS account unlock;' \
     'alter user APEX_PUBLIC_USER account unlock;' 'exit'

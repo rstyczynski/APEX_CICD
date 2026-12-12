@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Users/rstyczynski/projects/APEX_CICD/scripts/apex-lab.py", line 365, in private_run
+    raise RuntimeError('Private native check failed (SQL/input/diagnostics omitted). ' + detail + ('\n' + '\n'.join(known) if known else ''))
+RuntimeError: Private native check failed (SQL/input/diagnostics omitted). Native return code: 125; required native result was not confirmed

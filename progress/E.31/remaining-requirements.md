@@ -4,7 +4,7 @@ This is a live audit, not a declaration that all useful work is blocked. Native 
 
 ## Native acceptance and quality
 
-Authority: PBI-136 Test paragraph, PLAN E.31 unit/integration, accepted design IT-1. The first formal A3 failed in common-user rotation and a missing archive-method link. Exact logs, corrected source, focused native recovery and independent construction recheck are linked from the test record. A2 passes on the new candidate; fresh A3 is running. This is recoverable work and is not classified as an external blocker. Independent Phase 4 review, truthful board updates and final source/evidence reconciliation follow the actual gate result.
+Authority: PBI-136 Test paragraph, PLAN E.31 unit/integration, accepted design IT-1. The first formal A3 failed in common-user rotation and a missing archive-method link; those were corrected. The full e4037de7 A3 then passed 2/2 in 1371.34 seconds, with all five phases and final cleanup. Independent quality review confirmed that completed result but found omitted ORDS_PUBLIC_USER cache/verification coverage (R1-H1). The source is corrected; focused units pass, and independent construction recheck/fresh full gates remain required. This is active implementation work, not an external blocker. The exact old pass is preserved in qualification-e4037de7.json/A3-e4037de7.json. No historical pass is applied to changed source.
 
 ## Application and local HTML browser inspection
 
@@ -19,3 +19,5 @@ Authority: accepted E.31 design Documentation and delivery, docs/tutorial-qualit
 ## Finalization
 
 Authority: PO completion conditions and RUP P8/P9. Required independent reviews, final deck rendering, documentation audit, archive refresh, scoped commits and allowed origin publication continue while access is pending. PLAN stays Progress; no closure or PBI Done will be recorded before all mandatory outcomes. No Product Owner satisfaction is inferred from silence. Later sections will record final attempts/results and the exact remaining external dependency after every independent activity has finished.
+
+Publishing safeguard: native inspection of gh-pages baseline 7025ac7d shows an old --install retry and platform.env credential instructions while its clone block tracks main. The resumable checkpoint will use origin/sprint-e31-delivery, keeping current main behavior aligned with that live page. Final main/Pages promotion depends on the same pending browser review; it is not blocked by missing Git permissions or a routine approval request. [Publication record](sprint_E.31_publication.md)

@@ -1,0 +1,10 @@
+RUN unit:test_apex_lab.sh:test_lab_selection
+UT-1 PASS: selection, early refusal, version expectations and nested selected-target routing
+PASS test_lab_selection
+RUN unit:test_apex_lab.sh:test_lab_cache
+UT-2 PASS: home path, permissions, atomic update, symlink/Git/malformed refusal, lock exclusion, redaction
+PASS test_lab_cache
+RUN unit:test_apex_lab.sh:test_lab_ownership
+UT-3 PASS: selected/all isolation, legacy recognition/refusal, foreign collision, consumer guard and failure stop
+PASS test_lab_ownership
+Tests: 3; failed: 0

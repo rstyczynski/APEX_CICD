@@ -156,6 +156,9 @@ def cache_tests():
             assert c.read()['stacks']['engine/lab/alpha']['passwords']['ORACLE_PASSWORD'] == 'Synthetic_UPDATED_123456'
             assert c.read()['stacks']['engine/lab/alpha']['passwords']['SYS_PASSWORD'] == 'Synthetic_TEST_123456'
             assert c.read()['stacks']['engine/lab/alpha']['passwords']['APEX_REST_PUBLIC_USER_PASSWORD'] == 'Synthetic_TEST_123456'
+            with c.lock():
+                d=c.read(); d['stacks']['engine/lab/alpha']['passwords']['ORDS_PASSWORD']='Listener_CHANGED_123'; c.write(d)
+            assert c.read()['stacks']['engine/lab/alpha']['passwords']['ORDS_PUBLIC_USER_PASSWORD']=='Synthetic_TEST_123456'
             c.path.chmod(0o644); refuses(c.read); c.path.chmod(0o600)
             link = home / 'link'; link.symlink_to(c.path); refuses(lambda: lab.Cache(link))
             outside = home / '../escaped.json'; refuses(lambda: lab.Cache(outside))
@@ -224,6 +227,24 @@ def cache_tests():
             assert updated['ORACLE_PASSWORD']=='New$special_value' and updated['SYS_PASSWORD']=='Synthetic_TEST_123456'
             with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
                 refuses(lambda:lab.main(['password','--cache',str(c.path),'--stack','old','get','LAB_USER']))
+    # The five/six-field checkpoint layouts migrate runtime defaults separately.
+    with tempfile.TemporaryDirectory() as temp:
+        home=Path(temp).resolve()
+        with patch.object(lab.Path,'home',return_value=home):
+            c=lab.Cache(home/'private/passwords.json')
+            old=dict(active=True,database_version='23.26.3',apex_version='26.1',ords_version='26.1.1',db_port=1522,http_port=8081,workspace=True,passwords={k:'Synthetic_RUNTIME_123' for k in lab.PASSWORD_KEYS if k!='ORDS_PUBLIC_USER_PASSWORD'})
+            historical=copy.deepcopy(old);historical.update(active=False,workspace=False);historical['passwords'].pop('LAB_USER')
+            with c.lock():c.write({'version':1,'stacks':{'apex-cicd/foundation/default':old,'apex-cicd/foundation/old':historical}})
+            with c.lock():
+                d=c.read();assert c.needs_migration
+                for r in d['stacks'].values():
+                    assert r['passwords']['ORDS_PUBLIC_USER_PASSWORD']=='Synthetic_RUNTIME_123'
+                    assert 'earlier manual rotation' in r['account_migration']
+                c.write(d)
+            with patch.object(lab.sys,'stdin',io.StringIO('Listener$changed\n')),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                lab.main(['password','--cache',str(c.path),'update','ORDS_PASSWORD','--stdin'])
+            got=c.read()['stacks']['apex-cicd/foundation/default']['passwords']
+            assert got['ORDS_PASSWORD']=='Listener$changed' and got['ORDS_PUBLIC_USER_PASSWORD']=='Synthetic_RUNTIME_123'
     # Distinct private cache paths still share the canonical engine/lab lock.
     with tempfile.TemporaryDirectory() as temp:
         home = Path(temp).resolve()

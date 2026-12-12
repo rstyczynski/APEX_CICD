@@ -1,6 +1,9 @@
 {
-  "time": "2026-12-12T12:11:56.957026+00:00",
-  "files_scanned": 81,
-  "current_cached_values_exposed": false,
-  "limits": "Checks current generated cache values. It does not claim exhaustive detection of arbitrary unknown secrets; execution redaction and archive token patterns are separate controls."
+  "time": "2026-12-12T12:42:42.800813+00:00",
+  "files_checked": 122,
+  "known_private_values_checked": 8,
+  "representations": "raw, HTML-escaped, JSON-escaped, shell-quoted, SQL-apostrophe-escaped",
+  "result": "pass",
+  "matching_files": [],
+  "limits": "Checks known E.31 private cache values only; not a claim that arbitrary unknown secrets can be detected. No values are emitted."
 }

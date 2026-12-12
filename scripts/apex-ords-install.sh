@@ -10,7 +10,7 @@ if [[ ${APEX_REUSE_SHARED_RESOURCES:-} != 1 ]]; then
 fi
 # Install as the normal image user, so wallet/config permissions match serving.
 # Podman populates this new volume with the image directory's oracle ownership.
-printf '%s\n%s\n' "$ORACLE_PASSWORD" "$ORDS_PASSWORD" |
+printf '%s\n%s\n' "${SYS_PASSWORD:-$ORACLE_PASSWORD}" "${ORDS_PUBLIC_USER_PASSWORD:-$ORDS_PASSWORD}" |
   p run --rm -i "${APEX_LABEL_ARGS[@]}" --name ${APEX_ORDS_CONTAINER}-install --network ${APEX_NETWORK} \
     -v ${APEX_CONFIG_VOLUME}:/etc/ords/config:z \
     -v ${APEX_IMAGES_VOLUME}:/opt/oracle/apex/images:ro,z \

@@ -26,7 +26,7 @@ ORDS_IMAGE = 'container-registry.oracle.com/database/ords@sha256:1551b5c51faf47a
 APEX_PINS = {'24.2': 'a7ad0ba94f70b2d581f7dde97fe27cd07afc98c32ecc146d89fd70cce9b76456',
              '26.1': '06df14e7c8465747ee45c36c5a0b09821bf2b244db0e201d3cc44abb0403f023'}
 ORDS_CATALOG = {'24.2': ('25.3.0', ORDS_IMAGE), '26.1': ('26.1.1', 'container-registry.oracle.com/database/ords@sha256:e5e8a592e9e1845681b79a99784d443fe788332c1471da3a631c91cb1ebef4b0')}
-PASSWORD_KEYS = ('ORACLE_PASSWORD', 'SYS_PASSWORD', 'APEX_ADMIN_PASSWORD', 'ORDS_PASSWORD', 'APEX_REST_PUBLIC_USER_PASSWORD', 'LAB_USER')
+PASSWORD_KEYS = ('ORACLE_PASSWORD', 'SYS_PASSWORD', 'APEX_ADMIN_PASSWORD', 'ORDS_PASSWORD', 'APEX_REST_PUBLIC_USER_PASSWORD', 'ORDS_PUBLIC_USER_PASSWORD', 'LAB_USER')
 
 
 def require(condition, message):
@@ -64,7 +64,7 @@ def validate_versions(database, apex):
 
 def safe_password(value, account=None):
     require(isinstance(value,str) and 0 < len(value.encode('utf-8')) <= 4096 and not any(ord(c)<32 or ord(c)==127 for c in value), 'Use a nonempty single-line password without control characters. Cache update does not change the server password.')
-    if account in ('ORACLE_PASSWORD','SYS_PASSWORD','ORDS_PASSWORD','APEX_REST_PUBLIC_USER_PASSWORD'):
+    if account in ('ORACLE_PASSWORD','SYS_PASSWORD','ORDS_PASSWORD','APEX_REST_PUBLIC_USER_PASSWORD','ORDS_PUBLIC_USER_PASSWORD'):
         require('"' not in value, 'Oracle database account passwords cannot contain a double quote.')
     return value
 
@@ -113,6 +113,7 @@ class Cache:
         require(isinstance(data, dict) and data.get('version') == 1 and isinstance(data.get('stacks'), dict), 'Malformed password cache; inspect privately before retrying.')
         base = {'ORACLE_PASSWORD','APEX_ADMIN_PASSWORD','ORDS_PASSWORD'}
         separate = {'SYS_PASSWORD','APEX_REST_PUBLIC_USER_PASSWORD'}
+        runtime = {'ORDS_PUBLIC_USER_PASSWORD'}
         for value in data['stacks'].values():
             require(isinstance(value, dict) and isinstance(value.get('passwords'), dict), 'Malformed cache record.')
             require(bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', str(value.get('database_version')))) and bool(re.fullmatch(r'[0-9]{2}\.[0-9]{1,2}', str(value.get('apex_version')))), 'Invalid historical cache version fields.')
@@ -122,13 +123,18 @@ class Cache:
             require(isinstance(value.get('unprovisioned_defaults',{}),dict), 'Malformed unavailable-account history.')
             provided = set(value['passwords'])
             legacy = base | {'LAB_USER'}
-            current = base | separate | ({'LAB_USER'} if value['workspace'] else set())
-            require(provided in (legacy, current, base | separate | {'LAB_USER'}), 'Malformed account layout; expected checkpoint shared defaults or current available accounts.')
+            current = base | separate | runtime | ({'LAB_USER'} if value['workspace'] else set())
+            layouts = (legacy, base | separate, base | separate | {'LAB_USER'}, base | separate | runtime, base | separate | runtime | {'LAB_USER'})
+            require(provided in layouts, 'Malformed account layout; expected checkpoint shared defaults or current available accounts.')
             for k, v in value['passwords'].items(): safe_password(v, k)
             if provided == legacy:
                 value['passwords']['SYS_PASSWORD'] = value['passwords']['ORACLE_PASSWORD']
                 value['passwords']['APEX_REST_PUBLIC_USER_PASSWORD'] = value['passwords']['ORDS_PASSWORD']
                 value['account_migration'] = 'Copied prior shared defaults; independently verify/correct sibling values after any earlier manual rotation.'
+                self.needs_migration = True
+            if 'ORDS_PUBLIC_USER_PASSWORD' not in value['passwords']:
+                value['passwords']['ORDS_PUBLIC_USER_PASSWORD'] = value['passwords']['ORDS_PASSWORD']
+                value['account_migration'] = 'Copied prior shared defaults; independently verify/correct sibling values after any earlier manual rotation, including ORDS_PUBLIC_USER after listener rotation.'
                 self.needs_migration = True
             if not value['workspace'] and 'LAB_USER' in value['passwords']:
                 value.setdefault('unprovisioned_defaults', {})['LAB_USER'] = value['passwords'].pop('LAB_USER')
@@ -363,7 +369,7 @@ def private_run(command, passwords, expected_lines=(), **kwargs):
         detail = 'Native codes: ' + ', '.join(codes) if codes else 'Native return code: ' + str(result.returncode)
         if missing: detail += '; required native result was not confirmed'
         raise RuntimeError('Private native check failed (SQL/input/diagnostics omitted). ' + detail + ('\n' + '\n'.join(known) if known else ''))
-    allowed = re.compile(r'(?:APEX_REGISTRY_VALID|DATABASE_RELEASE=[0-9.]+|[0-9]+(?:\.[0-9]+){1,5}|APEX_HTTP_READY http://127\.0\.0\.1:[0-9]+/ords/apex_admin APEX=[0-9.]+|APEX_TRAINING_WORKSPACE_READY(?:: E1_DEV_C / LAB_USER)?|APEX_TRAINING_LAB_READY|PRIVATE_(?:ADMIN|USER|DATABASE_VERSION)_OK|SYS|APEX_LISTENER|APEX_REST_PUBLIC_USER)')
+    allowed = re.compile(r'(?:APEX_REGISTRY_VALID|DATABASE_RELEASE=[0-9.]+|[0-9]+(?:\.[0-9]+){1,5}|APEX_HTTP_READY http://127\.0\.0\.1:[0-9]+/ords/apex_admin APEX=[0-9.]+|APEX_TRAINING_WORKSPACE_READY(?:: E1_DEV_C / LAB_USER)?|APEX_TRAINING_LAB_READY|PRIVATE_(?:ADMIN|USER|DATABASE_VERSION)_OK|SYS|APEX_LISTENER|APEX_REST_PUBLIC_USER|ORDS_PUBLIC_USER)')
     safe = [line for line in lines if allowed.fullmatch(line)]
     if expected_lines: safe.append('PRIVATE_EXPECTED_RESULT_OK')
     return '\n'.join(safe) + ('\n' if safe else '')
@@ -404,10 +410,11 @@ def verify(args, record):
     checks = "alter session set container=FREEPDB1;\ndeclare valid_password boolean; begin\n apex_util.set_security_group_id(10);\n valid_password := apex_util.is_login_password_valid('ADMIN','" + record['passwords']['APEX_ADMIN_PASSWORD'].replace("'", "''") + "'); if valid_password is null or not valid_password then raise_application_error(-20450,'Cached APEX ADMIN password rejected'); end if;\nend;\n/\nprompt PRIVATE_ADMIN_OK"
     require('PRIVATE_ADMIN_OK' in sql_private(args, record, checks, expected_lines=('PRIVATE_ADMIN_OK',)), 'APEX ADMIN authentication not confirmed.')
     # Keep initially shared defaults separate when an operator changes one account.
-    for account, cache_key, role in (('SYS','SYS_PASSWORD',' as sysdba'), ('APEX_LISTENER','ORDS_PASSWORD',''), ('APEX_REST_PUBLIC_USER','APEX_REST_PUBLIC_USER_PASSWORD','')):
+    for account, cache_key, role in (('SYS','SYS_PASSWORD',' as sysdba'), ('APEX_LISTENER','ORDS_PASSWORD',''), ('APEX_REST_PUBLIC_USER','APEX_REST_PUBLIC_USER_PASSWORD',''), ('ORDS_PUBLIC_USER','ORDS_PUBLIC_USER_PASSWORD','')):
         command = 'connect ' + account + '/"' + record['passwords'][cache_key] + '"@//host.containers.internal:' + str(args.db_port) + '/FREEPDB1' + role + '\nselect user from dual;'
         output = private_run(['podman', '--connection', args.connection, 'exec', '-i', stack_env(args)['APEX_DB_CONTAINER'], 'sqlplus', '-s', '/nolog'], record['passwords'], input='whenever sqlerror exit failure\nset define off\n' + command + '\nexit\n', timeout=60, expected_lines=(account,))
-        require(account in output, 'Cached REST account authentication not confirmed.')
+        require(account in output, 'Cached database account authentication not confirmed.')
+        print('PRIVATE_CACHED_ACCOUNT_OK ' + account, flush=True)
     if record.get('workspace'):
         password = record['passwords']['LAB_USER'].replace("'", "''")
         sql = "alter session set container=FREEPDB1;\ndeclare valid_password boolean; begin\n apex_util.set_security_group_id(apex_util.find_security_group_id('E1_DEV_C'));\n valid_password := apex_util.is_login_password_valid('LAB_USER','" + password + "'); if valid_password is null or not valid_password then raise_application_error(-20451,'Cached LAB_USER password rejected'); end if;\nend;\n/\nprompt PRIVATE_USER_OK"
@@ -538,6 +545,7 @@ def main(argv=None):
                       passwords={k: 'Aa1_' + secrets.token_hex(18) for k in PASSWORD_KEYS if k != 'LAB_USER' or args.workspace})
         record['passwords']['SYS_PASSWORD'] = record['passwords']['ORACLE_PASSWORD']
         record['passwords']['APEX_REST_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
+        record['passwords']['ORDS_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
         data['stacks'][key(args)] = record; cache.write(data)
         with credential_env(args, record) as env:
             env['APEX_ARCHIVE'] = str(archive)

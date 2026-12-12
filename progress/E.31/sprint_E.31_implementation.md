@@ -2,7 +2,7 @@
 
 ## Current increment
 
-PBI-136 is under construction. No acceptance or closure claim. Native installer and cache/cleanup adapter are implemented. Independent construction review round 6 closes all findings, and the fresh A2 passes. Full final-candidate native integration is running; browser rendering and publication remain pending. [Design](sprint_E.31_design.md) and [requirement checklist](sprint_E.31_requirements_evidence.md) define scope.
+PBI-136 is under construction. No acceptance or closure claim. Native installer and cache/cleanup adapter are implemented. Independent construction review round 6 closes all findings, and the fresh A2 passes. The full e4037de7 native replay passed, but independent quality review found an omitted ORDS runtime credential. Construction round 7 verifies the correction and fresh A2 passes; repeated complete native integration is next. Browser rendering and publication remain pending. [Design](sprint_E.31_design.md) and [requirement checklist](sprint_E.31_requirements_evidence.md) define scope.
 
 ## Implementation
 
@@ -45,3 +45,7 @@ IT-2 does not impose an arbitrary minimum screenshot count because the Product O
 ## Construction exit after privacy recheck
 
 Round [6](sprint_E.31_implementation_review-6.md) reports no new findings and verifies R5-H1/H2/M1 in source. Native output is evaluated privately before an allowlist emits only safe status/version fields and native error codes. Exact private query expectations never return arbitrary output. The cache reader recognizes the exact checkpoint layout and migrates it atomically under lock; independent sibling values remain privately correctable. Unprovisioned LAB_USER history is unavailable to get/update. Actual special-character SYSTEM rotation/recovery and unchanged sibling-account checks passed, followed by tightened native verification. See [test execution](sprint_E.31_tests.md) and [candidate hashes](tests/qualification-candidate.json). Source checkpoint acc8a1781c5c98f81dd21173d30c7a3f4308039c records this reviewed fix bunch, not sprint acceptance.
+
+## Runtime-account quality re-entry
+
+Quality [R1-H1](sprint_E.31_quality_review-1.md) identifies ORDS_PUBLIC_USER as another installer-supplied default. The native --proxy-user contract and completed A3 pool configuration establish the account mapping. It now has its own ORDS_PUBLIC_USER_PASSWORD cache field, selected-port native identity check and independent update path. Existing checkpoint layouts migrate with an uncertainty notice after any earlier independent listener rotation. Native shell inputs map SYS/runtime/REST fields explicitly with low-level legacy fallbacks. [Construction round 7](sprint_E.31_implementation_review-7.md) independently verifies source, ten migration variants and exact-identity/error synthetic cases with no new findings. Fresh A2 passes; the full repeated A3 includes listener-only server/cache rotation plus unchanged runtime authentication, wrong-runtime-cache refusal and correction. Native wallet state remains ORDS’s responsibility; cache edits change no server or wallet.

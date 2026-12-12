@@ -40,6 +40,12 @@ def init(stack, apex, preserve=False, workspace=True):
     run(command)
 
 
+
+def update_password(stack, account, value):
+    result = subprocess.run(['python3','scripts/apex-lab.py','password',*BASE,'--stack',stack,'update',account,'--stdin'],input=value+'\n',text=True,capture_output=True,cwd=ROOT)
+    assert result.returncode == 0 and value not in result.stdout + result.stderr
+
+
 def record(stack):
     c = lab.Cache(CACHE)
     data = c.read()['stacks']['apex-cicd/e31lab/' + stack]
@@ -139,6 +145,23 @@ def main():
             result = subprocess.run(['python3', 'scripts/apex-lab.py', 'password', *BASE, '--stack', 'beta', 'update', 'ORACLE_PASSWORD', '--stdin'], input=changed+'\n', text=True, capture_output=True, cwd=ROOT)
             assert result.returncode == 0 and changed not in result.stdout + result.stderr
             run(['python3', 'scripts/apex-lab.py', 'verify', *BASE, '--stack', 'beta'])
+            # The native ORDS runtime account has an independent supplied default.
+            a,r=record('beta');runtime=r['passwords']['ORDS_PUBLIC_USER_PASSWORD']
+            listener='Aa1_'+lab.secrets.token_hex(12)+"$&'()"
+            lab.sql_private(a,r,'alter session set container=FREEPDB1;\nalter user APEX_LISTENER identified by "'+listener+'";',redact=(listener,))
+            stale_listener=run(['python3','scripts/apex-lab.py','verify',*BASE,'--stack','beta'],expected=1)
+            assert 'ORA-01017' in stale_listener
+            update_password('beta','ORDS_PASSWORD',listener)
+            assert record('beta')[1]['passwords']['ORDS_PUBLIC_USER_PASSWORD']==runtime
+            run(['python3','scripts/apex-lab.py','verify',*BASE,'--stack','beta'])
+            print('PRIVATE_LISTENER_ROTATION_PASS: runtime default retained and authenticated independently',flush=True)
+            wrong_runtime='Aa1_'+lab.secrets.token_hex(18)
+            update_password('beta','ORDS_PUBLIC_USER_PASSWORD',wrong_runtime)
+            bad_runtime=run(['python3','scripts/apex-lab.py','verify',*BASE,'--stack','beta'],expected=1)
+            assert 'ORA-01017' in bad_runtime
+            update_password('beta','ORDS_PUBLIC_USER_PASSWORD',runtime)
+            run(['python3','scripts/apex-lab.py','verify',*BASE,'--stack','beta'])
+            print('PRIVATE_RUNTIME_CACHE_RECOVERY_PASS: wrong runtime cache refused; correction authenticated',flush=True)
             assert lab.Cache(CACHE).path.stat().st_mode & 0o777 == 0o600
             unrelated_check(); capture_pause('preserved')
         elif phase == 'selective':
