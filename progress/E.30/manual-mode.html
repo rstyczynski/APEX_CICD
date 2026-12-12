@@ -1,35 +1,11 @@
 <style>
-html[data-mode="cli"] .vscode, html[data-mode="vscode"] .cli { display: none }
-.training-mode { position: sticky; top: 0; z-index: 3; background: #f1f6fa; color: #173e5a; border-bottom: 1px solid #91adc2; padding: .5em 1em; }
-.training-mode select { margin-left: .5em; font: inherit }
+div.sourceCode.manual-code-copy-host:has(.manual-code-copy[data-feedback])::before {
+  color: transparent;
+}
 h2,h3,section.level2,section.level3 { scroll-margin-top: 4rem }
-div.sourceCode:has(.editor-input)::before { content: 'Editor · SQL' }
-@media print { .training-mode {position:static} }
 </style>
 <dialog id="image-view"><button type="button">Close image</button><img alt=""></dialog>
 <script>
-const pageUrl = new URL(location.href);
-const modeParam = pageUrl.searchParams.get('mode');
-const initialMode = ['cli','vscode'].includes(modeParam) ? modeParam :
-  (location.pathname.endsWith('E.27.1_user_manual.html') ? 'vscode' : 'cli');
-const toolbar = document.createElement('div');
-toolbar.className = 'training-mode';
-toolbar.innerHTML = '<label>Follow this lesson in <select><option value="cli">CLI</option><option value="vscode">VS Code</option></select></label>';
-document.body.prepend(toolbar);
-const select = toolbar.querySelector('select');
-select.value = initialMode;
-const chapterLinks = [...document.querySelectorAll('a[href^="#"]')]
-  .map(link => [link, link.getAttribute('href')]);
-function setLessonMode(mode) {
-  document.documentElement.dataset.mode = mode;
-  for (const [link, fragment] of chapterLinks) {
-    const url = new URL(location.href);
-    url.searchParams.set('mode', mode);
-    url.hash = fragment;
-    link.href = url.href;
-  }
-}
-setLessonMode(initialMode);
 function headingForFragment(selector) {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (target?.classList.contains('chapter-anchor-alias')) {
@@ -37,23 +13,11 @@ function headingForFragment(selector) {
   }
   return target?.matches(selector) ? target : target?.querySelector(selector);
 }
-// The toolbar is inserted after native fragment positioning. Re-align the
-// named shared heading after embedded images finish loading.
+// Keep legacy chapter aliases positioned below their chapter heading.
 if (location.hash) window.addEventListener('load', () => {
   const heading = headingForFragment('h2,h3');
   heading?.scrollIntoView({behavior: 'instant', block: 'start'});
 }, {once: true});
-select.addEventListener('change', () => {
-  const firstHeading = document.querySelector('h2');
-  const edge = Math.max(toolbar.getBoundingClientRect().bottom, parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0);
-  const sharedHeading = headingForFragment('h2');
-  const heading = sharedHeading || [...document.querySelectorAll('h2')].filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= edge + 1).pop();
-  setLessonMode(select.value);
-  pageUrl.hash = location.hash;
-  pageUrl.searchParams.set('mode', select.value);
-  try { history.replaceState(null, '', pageUrl); } catch { /* Local file readers can restrict history updates. */ }
-  if (heading) heading.scrollIntoView({behavior: 'instant', block: 'start'});
-});
 const viewer = document.getElementById('image-view');
 document.querySelectorAll('figure img').forEach(img => img.addEventListener('click', () => {
   viewer.querySelector('img').src = img.src;
@@ -109,7 +73,7 @@ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close();
 
     button.addEventListener('click', async () => {
       const url = new URL(location.href);
-      url.searchParams.set('mode', document.documentElement.dataset.mode);
+      url.searchParams.delete('mode');
       url.hash = anchor;
       try {
         await navigator.clipboard.writeText(url.href);

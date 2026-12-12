@@ -54,13 +54,6 @@ sql_sources = re.findall(r"<<'SQL'\n(.*?)\nSQL\n", verification, re.S)
 script = check.read_text().rstrip()
 if sql_sources != [script]:
  fail.append({'source':str(check.relative_to(project)),'reason':'displayed verification SQL is missing or differs'})
-worksheet = '\n'.join(
- line for line in script.splitlines()
- if not line.startswith('whenever ') and line != 'exit success'
-)
-worksheet_sources = re.findall(r'```\{\.sql \.editor-input\}\n(.*?)\n```', verification, re.S)
-if worksheet_sources != [worksheet]:
- fail.append({'source':str(check.relative_to(project)),'reason':'worksheet verification SQL is missing or differs'})
 ledger=json.loads((r/'screenshots/captures.json').read_text())
 for x in ledger:
  if not (r/'screenshots'/x['file']).exists():fail.append({'source':'capture ledger','reason':'missing image','link':x['file']})
@@ -68,6 +61,6 @@ for x in ledger:
 for x in ledger:
  for raw in re.findall(r'raw/[\w.\-]+?\.(?:png|jpg|jpeg)',x.get('framing','')):
   if not (r/'screenshots'/raw).exists():fail.append({'source':'capture framing provenance','reason':'missing raw frame','link':raw})
-result={'scope':'E.30 local HTML, full readable chat archive, screenshot gallery, local series index and synchronized complete SQL','html_files':len(files),'local_links_checked':checked,'displayed_SQL_sources':len(sql_sources)+len(worksheet_sources),'gallery_captures':len(ledger),'failures':fail,'pass':not fail}
+result={'scope':'E.30 local HTML, full readable chat archive, screenshot gallery, local series index and synchronized complete SQL','html_files':len(files),'local_links_checked':checked,'displayed_SQL_sources':len(sql_sources),'gallery_captures':len(ledger),'failures':fail,'pass':not fail}
 (r/'tests/document-static-check.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2)[:7000]);raise SystemExit(bool(fail))

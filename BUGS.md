@@ -1197,3 +1197,15 @@ Defects found after sprint closure are registered here under [local RUP policy P
 
 - **Symptom.** The VS Code mode relies on shared command blocks and a few overview captures. Learners lack adjacent editor views for cloning, review, branch creation, cherry-pick, release, and cleanup.
 - **Fix and replay.** Rebuilt the editor route with the built-in Git and Source Control Graph, GitHub inside the integrated browser, and Oracle SQL Developer for VS Code. Captured the connected SQLcl panel for native PROJECT operations and SQL Worksheet for query and script results. [Git and PR rehearsal](progress/E.30/tests/vscode-release-rehearsal.md), [hosted CI and extension replay](progress/E.30/tests/sqlcl-25.4.2-qualification.md#hosted-ci-and-oracle-sql-developer-replay)
+
+
+## BUG-189 — E.30 fresh runs compete for one training schema
+
+- **Originating sprint** [E.30](PLAN.md#sprint-e30---introduce-branches-for-partner-transfers-and-releases)
+- **Item** PBI-130, CLI fresh-run database setup
+- **Severity** high
+- **Status** fixed locally
+- **Discovered** 2026-12-11, learner replay
+- **Symptom and cause.** A new exercise folder still requests `E30_LEARNER` and app `830016`. With that target in use, setup stops at `ORA-20401`.
+- **Fix.** Allocate a free app and matching schema per run. Use the run’s own saved mapping and retain cleanup support for the legacy target. [E.30 changelog](progress/E.30/sprint_E.30_version_history.md#version-history)
+- **Verification.** Two fresh exercise targets installed the baseline on the occupied local PDB. Each cleanup preserved the other live app. [Replay](progress/E.30/tests/independent-learner-targets.md)
