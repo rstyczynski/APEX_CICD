@@ -33,7 +33,11 @@ class FakePodman:
             return subprocess.CompletedProcess(args, 0, '\n'.join(n for (k, n) in self.objects if k == 'container'), '')
         self.mutations.append(args)
         if args[0] == 'stop': pass
-        elif args[1] == 'rm': del self.objects[args[0], args[2]]
+        elif args[1] == 'rm':
+            target = args[-1]
+            name = next((name for (kind, name), obj in self.objects.items()
+                         if kind == args[0] and (name == target or obj.get('Id') == target)), target)
+            del self.objects[args[0], name]
         else: raise AssertionError(args)
         return subprocess.CompletedProcess(args, 0, '', '')
 
@@ -58,6 +62,25 @@ def fixture(labname='e31test', stack='alpha', labelled=True):
 
 
 def selection():
+    # Selection is explicit: preservation inspects only its target, overwrite
+    # replaces that target, and plain initialization retains all-stack semantics.
+    class PlanBoundary(Exception): pass
+    with patch.object(lab, 'Cache') as cache, patch.object(lab, 'Podman') as engine, \
+         patch.object(lab, 'ensure_engine'), patch.object(lab, 'lifecycle_state') as state, \
+         patch.object(lab, 'cleanup_plan', side_effect=PlanBoundary) as plan:
+        cache.return_value.needs_migration = False
+        cache.return_value.read.return_value = {'version': 1, 'stacks': {}}
+        state.return_value.read.return_value = {'version': 1, 'stacks': {}}
+        refuses(lambda: lab.main(['init', '--overwrite']))
+        engine.assert_not_called()
+        for flags, scope, removal in [(['--preserve-existing'], {'another'}, False),
+                                      (['--preserve-existing', '--overwrite'], {'another'}, True),
+                                      ([], None, True)]:
+            try: lab.main(['init', '--stack', 'another', *flags])
+            except PlanBoundary: pass
+            else: raise AssertionError('Expected to reach the ownership planner')
+            assert plan.call_args.kwargs['selected'] == scope
+            assert plan.call_args.kwargs['removal'] is removal
     default = lab.parser().parse_args(['init'])
     assert default.preserve_existing is False and default.database_version == '23.26.3' and default.apex_version == '24.2'
     selected = lab.parser().parse_args(['init', '--lab', 'e31test', '--stack', 'beta', '--db-port', '31522', '--http-port', '38081', '--apex-version', '26.1', '--preserve-existing', '--workspace'])
@@ -308,6 +331,48 @@ with state.lock():
 
 
 def ownership():
+    # Native force-removal is limited to the exact selected ID after stop failure.
+    broken = FakePodman(fixture())
+    original_run = broken.run
+    def failed_stop(*args, **kwargs):
+        if args[0] == 'stop':
+            broken.mutations.append(args)
+            return subprocess.CompletedProcess(args, 125, '', 'network not found')
+        return original_run(*args, **kwargs)
+    broken.run = failed_stop
+    owned = broken.objects.copy()
+    with contextlib.redirect_stdout(io.StringIO()): lab.apply_cleanup(broken, owned)
+    assert not broken.objects
+    forced = [a for a in broken.mutations if a[:3] == ('container', 'rm', '--force')]
+    assert len(forced) == 2 and all(a[-1].startswith('synthetic-e31test-alpha-') for a in forced)
+    # A missing original ORDS container must not hide a surviving owned DB.
+    partial = fixture('foundation', 'default', labelled=False)
+    del partial['container', 'apex-ords']
+    engine = FakePodman(partial)
+    chosen, _ = lab.cleanup_plan(engine, 'foundation')
+    assert set(chosen) == set(partial) and not engine.mutations
+    expected = {(kind, name) for kind, ns in lab.names('foundation', 'default').items() for name in ns}
+    removal = FakePodman(partial)
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output): lab.apply_cleanup(removal, chosen, expected=expected)
+    assert 'ALREADY ABSENT container apex-ords' in output.getvalue()
+    assert 'DELETED container apex-db' in output.getvalue() and not removal.objects
+    # A separate preserved target does not inspect that unrelated default topology.
+    chosen, _ = lab.cleanup_plan(engine, 'foundation', {'another'}, removal=False)
+    assert not chosen and not engine.mutations
+    # Matching names alone still cannot authorize deleting unlabelled orphan data.
+    orphans = {k: v for k, v in partial.items() if k[0] != 'container'}
+    refuses(lambda: lab.cleanup_plan(FakePodman(orphans), 'foundation'))
+    foreign = copy.deepcopy(partial)
+    foreign['container', 'apex-db']['ImageName'] = 'foreign-image'
+    refuses(lambda: lab.cleanup_plan(FakePodman(foreign), 'foundation'))
+    # Explicit selected overwrite leaves the original default byte-for-byte intact.
+    selected_stack = fixture('foundation', 'another')
+    engine = FakePodman(partial | selected_stack)
+    chosen, _ = lab.cleanup_plan(engine, 'foundation', {'another'}, shared_networks={})
+    assert set(chosen) == set(selected_stack)
+    with contextlib.redirect_stdout(io.StringIO()): lab.apply_cleanup(engine, chosen)
+    assert engine.objects == partial
     alpha = fixture(); beta = fixture(stack='beta'); unrelated = fixture('otherlab', 'unrelated')
     p = FakePodman(alpha | beta | unrelated)
     selected, _ = lab.cleanup_plan(p, 'e31test', {'beta'})

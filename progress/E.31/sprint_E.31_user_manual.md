@@ -1,6 +1,6 @@
 # Install or replace a Foundation Podman stack
 
-Status: post-closure corrections for BUG-193–BUG-195 are implemented locally but have not been executed or tested, by Product Owner instruction. Earlier qualification applies to its recorded source revision, not this changed revision. E.31 / PBI-136.
+Status: post-closure corrections through BUG-198 have not been executed or tested, by Product Owner instruction. Earlier qualification applies to its recorded source revision, not this changed revision. E.31 / PBI-136.
 
 ## What the installer does
 
@@ -56,7 +56,7 @@ Creating or starting the VM does not install Oracle, APEX or ORDS. Continue with
 
 ## Inspect an existing lab before choosing replacement
 
-The adapter's list action inspects native Podman labels, names and recorded ownership. It changes no Oracle/Podman resources. It may create the private cache lock/parent if absent. For an original unlabelled lab it recognizes the complete pinned topology, rather than treating a name as proof of ownership. Consumer protection is applied when planning removal; inventory alone does not establish that a resource can be removed.
+The adapter's list action inspects native Podman labels, names and recorded ownership. It changes no Oracle/Podman resources. It may create the private cache lock/parent if absent. For an original unlabelled lab, a surviving pinned DB or ORDS container and its exact recorded mount/network/secret topology establish the legacy stack identity. Missing pieces do not require manual recreation. Names alone cannot establish ownership when no container or prior native identity record survives. Consumer protection is applied when planning removal; inventory alone does not establish that a resource can be removed.
 
 ```bash
 python3 scripts/apex-lab.py list --connection apex-cicd --lab foundation
@@ -107,7 +107,7 @@ podman --connection apex-cicd system df
 
 Before removing stack data or creating the database, the initializer checks native VM CPU count, Linux `MemAvailable`, free container-storage space and local download space. The admission budgets are 4 VM CPUs, 5 GiB of available installation memory, 10 GiB of VM storage and 2 GiB of checkout-filesystem space. These are implementation planning budgets, not a reservation or a guarantee against other workloads growing afterward.
 
-Default replacement can count memory and storage that its selected owned containers/volumes will release. It does not count unrelated workloads. Preservation counts no existing stack's memory or data as reclaimable. File cache already represented by `MemAvailable` is not counted twice. If a pinned image is missing, the VM must have the 10-GiB storage budget available now: future volume removal cannot supply space for an image pull that precedes cleanup. Measurements repeat after image downloads, before cleanup; available memory is checked again immediately before the ORDS Java installer, which requires 2 GiB of headroom then.
+Default replacement can count memory and storage that its selected owned containers/volumes will release. It does not count unrelated workloads. Preservation alone counts no existing stack's memory or data as reclaimable. With --preserve-existing --overwrite, only the explicitly selected stack contributes replacement reclaim. File cache already represented by `MemAvailable` is not counted twice. If a pinned image is missing, the VM must have the 10-GiB storage budget available now: future volume removal cannot supply space for an image pull that precedes cleanup. Measurements repeat after image downloads, before cleanup; available memory is checked again immediately before the ORDS Java installer, which requires 2 GiB of headroom then.
 
 Expected admission output is `PREFLIGHT ...` followed by `PREFLIGHT_PASS`. A refusal names the limiting resource, the available/reclaimable amounts and the required budget, before stack cleanup starts. Inspect the VM using the commands above. Choose which workloads may be stopped or increase native VM capacity through Podman; the installer does not stop unrelated workloads or resize the VM automatically. Do not select `--preserve-existing` as a workaround for insufficient memory: retaining more databases increases total demand.
 
@@ -250,6 +250,40 @@ bash docs/training/scripts/setup-apex-lab.sh --install \
 
 The first stack stays at `//127.0.0.1:1521/FREEPDB1` and `http://127.0.0.1:8080/ords/`. The second is `//127.0.0.1:1522/FREEPDB1` and `http://127.0.0.1:8081/ords/`. Use the SYSTEM cache entry for the selected stack for explicit platform work. Lesson schemas and saved connections are created separately by each lesson; a removed stack invalidates their saved endpoints and data.
 
+## Overwrite one named stack while keeping the others
+
+There are three installation modes. Plain `--install` replaces every owned stack and its data in the selected lab. `--preserve-existing` installs only into an unused selected name. `--preserve-existing --overwrite` discards and reinstalls only the selected `--stack`, keeping all other stacks. `--overwrite` requires `--preserve-existing` so its meaning cannot silently expand to all-stack replacement.
+
+To discard `foundation/another`, including its remaining volumes and Podman secret from a failed or partially deleted installation, and install it again while retaining the default stack:
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --install \
+  --preserve-existing --overwrite --stack another \
+  --database-version 23.26.3 --apex-version 24.2 \
+  --db-port 1523 --http-port 8082
+```
+
+This deletes `another`'s existing database data; it is not a data-preserving upgrade. Capacity, native ownership, consumer and port checks still happen before deletion. The other stacks are not cleanup targets. An incomplete unrelated original stack does not block this selected operation. To replace every owned stack instead, omit both flags; `--stack another` names the replacement stack but does not narrow default all-stack cleanup.
+
+## Partial external deletion and cleanup enumeration
+
+If you deleted some original containers, volumes or secrets manually, the installer inspects what remains through native Podman. Default replacement can recognize a partial legacy installation from a surviving pinned container's native topology; it removes the remaining owned pieces and does not require the missing ones to be recreated. Unlabelled orphan resources with no surviving ownership proof still refuse rather than being adopted by name.
+
+Cleanup enumerates each expected resource. `DELETED` means native removal completed and absence was checked. `ALREADY ABSENT` means that piece was not present when cleanup reached it: it may have been deleted outside this run or never created by an earlier failed installation. `RETAINED` identifies a validated shared network still used by unrelated containers. Dry runs use `WOULD REMOVE` instead of deleting existing objects. Example output labels:
+
+```text
+ALREADY ABSENT container apex-ords (removed outside this cleanup or never created; no action).
+REMOVE container apex-db
+DELETED container apex-db
+RETAINED network apex-net (shared network; unrelated consumers preserved).
+```
+
+These are explanatory examples, not a claim that this correction has been executed. A changed native identity or unexpected foreign resource still stops cleanup. No password value is printed.
+
+If native stop or ordinary removal fails, for example because a container still references a network deleted outside the installer, cleanup rechecks the selected container's immutable native identity and attempts native force-removal for that ID. It prints `FORCE REMOVE` with the native failure category, checks that the container is absent, then reports `DELETED` and continues. This fallback applies only to the already approved container-removal selection; named volumes are handled separately through the normal guarded cleanup. If force-removal also fails, the script stops and retains its cleanup receipt for retry. You do not need to issue a separate manual kill command.
+
+The resource inventory is read live. Download archives in `.local-apex/` are caches; the private home cache stores passwords, and the home lifecycle files store locks and cleanup/native identity evidence. They are not a cached container inventory. Removing download caches does not repair partial stack deletion.
+
 ## Verify and open APEX
 
 The verification action uses native SQL/ORDS and HTTP against the selected target. It privately checks cached passwords and queries actual releases instead of trusting cache metadata. It fails on an expected-release mismatch, invalid registry objects, unavailable service or rejected credentials.
@@ -342,8 +376,8 @@ The observed failure on 2026-12-13 was exit 137 in `apex-another-ords-install`; 
 
 ### Interrupted installation and restart
 
-If the error says `Selected volume exists and is not scheduled for cleanup: apex-another-data`, it identifies a **persistent Podman volume**, not a container. The volume can remain after its container is deleted and will appear in Podman Desktop's **Volumes** view rather than its Containers view. `--preserve-existing` keeps that existing data; the error does not delete it. Inspect the named object with `podman --connection apex-cicd volume inspect apex-another-data` before deciding what to keep or remove.
+If the error lists `volume apex-another-data`, it identifies a **persistent Podman volume**, not a container. The volume can remain after its container is deleted and will appear in Podman Desktop's **Volumes** view rather than its Containers view. `--preserve-existing` keeps that existing data; the error does not delete it. Inspect the named object with `podman --connection apex-cicd volume inspect apex-another-data` before deciding what to keep or remove.
 
-Inspect with `list`, then use `verify` for a completed stack. If installation failed before completion, retain the cache and diagnose the last native stage. Selectively clean only that failed stack, then install it again with `--preserve-existing` so other stacks remain. Reusing an occupied selected name refuses. If all stack data is disposable, plain initialization performs the default full replacement. After replacement, recreate lesson schemas/apps and saved connections according to the lesson. If registry authentication is required, log in with native Podman's private prompt, then inspect state before choosing preservation or replacement.
+Inspect with `list`, then use `verify` for a completed stack. If installation failed before completion, retain the cache and diagnose the last native stage. Selectively clean only that failed stack, then install it again with `--preserve-existing` so other stacks remain. Reusing an occupied selected name with preservation alone refuses. Add --overwrite to --preserve-existing only when intentionally discarding that selected stack's data and reinstalling it while keeping other stacks. If all stack data is disposable, plain initialization performs the default full replacement. After replacement, recreate lesson schemas/apps and saved connections according to the lesson. If registry authentication is required, log in with native Podman's private prompt, then inspect state before choosing preservation or replacement.
 
 The E.31 [walkthrough](sprint_E.31_increment_demo.md), [gallery](screenshots/index.html), [requirement evidence](sprint_E.31_requirements_evidence.md) and [handover](sprint_E.31_handover.md) distinguish current verification from pending work.

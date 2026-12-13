@@ -1261,3 +1261,29 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Root cause.** The collision guard knows the native resource kind but omits it from its error text. Refusing to overwrite an existing volume under preservation is intentional; the defect is the explanation, not the data protection.
 - **Fix.** Include container/volume/network/secret in the error. For a volume, explain that it is persistent, survives deletion of a container, and is not overwritten by --preserve-existing. The manual identifies Podman Desktop's Volumes view and the read-only volume inspection command. By explicit PO clarification, no replacement option or automatic cleanup is added; preservation behavior is unchanged.
 - **Verification.** Source inspection only; no tests, installer or cleanup execution. Runtime verification remains pending under the no-tests instruction. Prior E.31 native passes do not qualify this message change.
+
+## BUG-197 — Partial external deletion blocks preserved installation and default overwrite
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, partial-stack ownership, overwrite and cleanup reporting
+- **Severity** high
+- **Status** open — source correction implemented; verification not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** The PO partly deleted the original stack. Both preserved installation of another and plain default overwrite reported Ambiguous partial legacy lab; inspect canonical-name objects before cleanup. Read-only native ps showed apex-db still present without apex-ords. Earlier read-only inspection also found a labelled apex-another-data volume with no selected container; a later user run found the surviving apex-another-db-password native secret. The PO requested replacement of remaining owned resources and an enumeration of deleted versus already absent pieces.
+- **Root cause.** Preservation inspected every stack, including an unrelated incomplete legacy default. Legacy recognition required all seven original objects even when a surviving pinned container's native topology provided ownership evidence. Occupied-target errors stopped at the first object, and cleanup did not enumerate previously removed pieces. The resource inspection was live; this was not stale download/password-cache data.
+- **Fix.** Preservation scopes ownership inventory to its selected stack. Legacy recognition accepts the surviving pinned DB/ORDS image with the exact native mounts/network/secret references, allowing missing pieces while retaining metadata, foreign-consumer and identity checks. Names alone still do not authorize unlabelled orphan deletion. Added the explicitly PO-approved --preserve-existing --overwrite mode to replace only the chosen stack and its data; plain initialization keeps all-owned-stack replacement. Collision messages list all conflicting object kinds/names, distinguishing volumes and native secrets. Cleanup reports DELETED, ALREADY ABSENT and RETAINED for each expected resource, tolerates confirmed external absence, and rechecks native identity before removal. [Manual](progress/E.31/sprint_E.31_user_manual.md#partial-external-deletion-and-cleanup-enumeration).
+- **Verification.** No tests, syntax/compile check, installer or cleanup run executed, as instructed. Focused routing/partial-ownership assertions are prepared but unrun. Required future checks: preserved new target alongside partial default, default partial overwrite, selected overwrite retaining other stacks, deleted/absent/retained enumeration, identity replacement and unanchored/foreign refusal. Do not apply previous E.31 native gate results to this changed source.
+
+## BUG-198 — Cleanup stops at a container whose referenced network was deleted
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, native cleanup of a partially deleted stack
+- **Severity** high
+- **Status** open — script fallback implemented; tests not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** Replacement passed capacity admission and reported apex-ords already absent, but native stop of apex-db failed: unable to find network with name or ID apex-net: network not found. The container still referenced the externally deleted network. The PO explicitly requested force termination/removal and then clarified that the installer must perform it itself.
+- **Root cause.** Cleanup treated every native stop failure as terminal and never attempted Podman's native force-removal path for an already selected, identity-verified container.
+- **Fix.** Try graceful stop/removal using the immutable selected container ID. If that fails, re-inspect and verify the same native identity, report the native failure category, and invoke container rm --force --time 0 for that ID only. Verify absence before reporting DELETED and proceeding to the remaining resources. This does not force-remove volumes, delete unrelated containers or reset the VM.
+- **Verification.** At the PO's explicit immediate-removal instruction, read-only inspect showed dff30a14db734f81261b6c96479dec295eb54e56944e21fbe5ede66b9a3b9807 already exited. A direct native container rm --force for that exact ID then returned success. That one-off authorized recovery is evidence that the native force operation can handle this container; it is not a test of the changed installer. The scripted fallback and its focused assertions remain unexecuted under the no-tests instruction.
