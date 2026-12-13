@@ -1,96 +1,76 @@
-# E.31 installation and cleanup walkthrough
+# E.31 current installation and replacement walkthrough
 
-Status: native rehearsal and actual browser sign-in verified; final release state is in the handover. Goal: install requested supported Oracle/APEX stacks, explicitly preserve two usable stacks, verify actual versions/private defaults and remove selected/all owned data. PBI-136 / [FR-26](../../docs/srs.md#fr-26--select-and-replace-local-oracleapex-stacks).
+This current walkthrough follows the [29-slide editable deck](sprint_E.31_increment_demo.pptx) and [operating manual](sprint_E.31_user_manual.md). The [PO decision](replace-contract-20261213.md) supersedes the earlier implicit all-stack replacement contract. The original source03960549 qualification remains in its [test record](sprint_E.31_tests.md); it does not qualify this revision. Tests and installer execution were not run at the PO’s request. The [gallery](screenshots/index.html) retains actual original browser and user-provided Desktop captures, with their recorded limits.
 
-The [manual](sprint_E.31_user_manual.md) explains the scripts, private input, complete project-authored SQL, prerequisites and recovery before invocation. Use it alongside this sequence. The [gallery](screenshots/index.html) contains only actual available captures and records gaps. The [29-slide handover deck](sprint_E.31_increment_demo.pptx) follows the same sequence; slides 17–19 show the user-provided Podman Desktop observations, and slide 20 retains the original authenticated browser outcome. Each has a textual evidence reference.
+## 1. Select the VM and inspect (slides 6–8)
 
-## 1. Start with a known lab (slides 6–8)
-
-Use a qualified Apple Silicon Bash/Podman host and an APEX_CICD checkout. The default foundation lab is destructive when initialized. The acceptance replay instead uses e31lab, separate high loopback ports and synthetic data; retained apex-db/apex-ords and earlier experiment containers remain outside its removal selection. Read the actual starting inventory and workspace fingerprint in the [test record](sprint_E.31_tests.md).
-
-The list helper reads native resource identities/labels and changes no Podman/Oracle resources. It may create private lock state. Run from the checkout root:
+The manual explains VM creation/startup and native read-only inventory before this helper. Use a private Bash terminal at the checkout root; code must be on PATH for its viewer commands. The list helper reads native labels/names and ownership without installing or deleting resources; private lock state may be created.
 
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-python3 scripts/apex-lab.py list --lab e31lab \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+python3 scripts/apex-lab.py list --connection apex-cicd --lab foundation
 ```
 
-Expected: the selected native resources followed by READ_ONLY_INVENTORY. On an empty qualification lab the count is zero. Resolve ownership or unavailable-engine errors before proceeding.
+Expected: native resources and READ_ONLY_INVENTORY. Inspect VM CPU/memory/storage as described in the manual. Starting the VM alone does not install Oracle/APEX/ORDS.
 
-## 2. Install alpha (slides 9–10)
+## 2. Create or report the selected stack (slides 9–12)
 
-The Foundation wrapper reuses the native clients/Oracle/APEX/ORDS installation and workspace SQL explained in the manual. The adapter validates pins/ownership/ports, selects default all-stack removal within e31lab, saves generated defaults privately and starts independent native resources. This command deletes any existing owned e31lab stack data.
+The Foundation wrapper prepares/checks pinned clients, then invokes the native stack adapter and workspace provisioner explained with full SQL in the manual. If another has any surviving selected resource, the adapter prints STACK_EXISTS, native properties and available cached connection/password hints, explains --replace and returns successfully without installation or cleanup. If absent, it checks supported pins, ownership, ports and capacity, saves defaults privately, installs native Database/APEX/ORDS and provisions E1_DEV_C/LAB_USER. Other stacks remain.
 
 ```bash
 bash docs/training/scripts/setup-apex-lab.sh --install \
-  --lab e31lab --stack alpha \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json" \
+  --stack another --database-version 23.26.3 --apex-version 24.2 \
+  --db-port 1523 --http-port 8082
+```
+
+Existing output is informative, not readiness. Cached version/port/password hints can be stale; a missing selected cache record is explicitly reported. Successful new installation instead includes native verification and INSTANCE_SUMMARY. Never send HTTP to the database listener: browser HTTP is http://127.0.0.1:8082/ords/; SQLcl/SQL*Plus uses //127.0.0.1:1523/FREEPDB1. The summary identifies the private file and record and provides exact selected-instance retrieval commands without printing passwords.
+
+## 3. Replace only the named stack (slide 13)
+
+The same installer now receives explicit deletion authority for another through --replace. The owned database data, APEX static assets, ORDS configuration and secret are discarded/recreated. Other stacks remain. Ownership/identity, foreign-consumer, capacity and port checks precede deletion. This is a separate destructive choice, not an instruction to run after every informative report.
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --install \
+  --replace --stack another \
   --database-version 23.26.3 --apex-version 24.2 \
-  --db-port 31521 --http-port 38080
+  --db-port 1523 --http-port 8082
 ```
 
-Expected: native versions, APEX registry VALID/no invalid objects, PRIVATE_PASSWORDS_OK, workspace readiness and STACK_READY. The actual first development result is in [dev-first-install.log](tests/dev-first-install.log). The final replay must use the final candidate and an empty disposable namespace.
+The removed --preserve-existing and --overwrite flags are rejected. To create a second independent stack, choose another unused name and free ports without either old flag. A different pending cleanup selection must first be resumed through its original complete standalone cleanup.
 
-## 3. Preserve a second stack (slides 11–20)
+## 4. Access and inspect (slides 14–20)
 
-The same initializer takes explicit preservation, another stack name and unused ports. Its separate volumes prevent APEX static/configuration/data sharing. The 26.1/26.1.1 pair below passed native qualification and actual browser sign-in; the earlier 24.1 failure remains a separate experiment result.
+The manual explains the native SQL/HTTP/private authentication performed by verify. Use it when an actual readiness result is needed; it is separate from cached existing-stack reporting.
 
 ```bash
-bash docs/training/scripts/setup-apex-lab.sh --install \
-  --lab e31lab --stack beta --preserve-existing \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json" \
-  --database-version 23.26.3 --apex-version 26.1 \
-  --db-port 31522 --http-port 38081
+python3 scripts/apex-lab.py verify --connection apex-cicd \
+  --lab foundation --stack another
 ```
 
-Verify both selected targets using the adapter's native SQL/HTTP/private checks. Actual ADMIN sign-in succeeded on both endpoints; the gallery records their starting and authenticated views. Do not copy secret output into a recording or chat. Alpha uses http://127.0.0.1:38080/ords/ and //127.0.0.1:31521/FREEPDB1; beta uses 38081 and 31522 respectively. The manual identifies ADMIN/LAB_USER and private cache retrieval.
+Use the selected instance’s private password retrieval only in an unrecorded interactive terminal; see the full explanation and commands in the manual. ADMIN belongs to INTERNAL, LAB_USER to E1_DEV_C. The new summary handles a custom --cache selection consistently. No password values belong in this demonstration recording.
+
+Podman Desktop is an optional native Podman management GUI. Select the intended engine, then inspect Containers, Volumes and Networks. Slides17–19 show the user-provided another views with ports1523/8082 and named persisted resources. [Observed scope and provenance](tests/podman-desktop-user-observation.html) are explicit; the GUI’s podman label alone does not prove the VM name. Slide20 retains the original qualified beta browser sign-in, a different execution from the supplied Desktop views.
+
+## 5. Cleanup and evidence (slides 21–29)
+
+The cleanup helper independently validates selected native resources and consumers. Its dry-run form reports the plan without removal. This is optional preparation for a deliberate deletion, not a required step after inspection.
 
 ```bash
-python3 scripts/apex-lab.py verify --lab e31lab --stack alpha \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
-python3 scripts/apex-lab.py verify --lab e31lab --stack beta \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+bash scripts/apex-destroy.sh --stack another --dry-run
 ```
 
-## 4. Check deletion and recovery (slides 21–24)
-
-The standalone cleanup helper validates the complete selected native set and consumers before removal. A dry-run prints that plan. A real selected cleanup removes its containers and persisted data, keeping the other stack and unrelated workload. The acceptance helper asserts exact SQL sentinels and native identities before/after; its tests are evidence rather than a substitute for the visible operating commands.
+After reviewing the intended scope, selected cleanup removes another and its data only:
 
 ```bash
-bash scripts/apex-destroy.sh --lab e31lab --stack beta --dry-run \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
-bash scripts/apex-destroy.sh --lab e31lab --stack beta \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+bash scripts/apex-destroy.sh --stack another
 ```
 
-A native refusal stops the operation. If removal began, retry the entire original selection or --all so saved native identities can be checked; different selections and replacement objects refuse before further mutation. A stale password is repaired with a hidden cache update after the real server change, followed by verification, never destructive reinitialization. The [24.1 failure record](tests/apex-24.1-compatibility-failure.md) explains the rejected native candidate.
-
-## 5. Exercise default and all cleanup (slides 22, 25–29)
-
-Plain initialization always uses default all-stack cleanup in the selected lab. The final acceptance sequence recreates beta, then initializes gamma without preservation and verifies alpha/beta resources/data are absent. It preserves delta next, verifies independent sentinels on gamma/delta, then runs the standalone all cleanup below and checks both are gone while unrelated data remains.
+A separate explicit all-stack alternative, explained in the manual, removes every owned foundation stack and its data:
 
 ```bash
-bash scripts/apex-destroy.sh --lab e31lab --all \
-  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+bash scripts/apex-destroy.sh --lab foundation --all
 ```
 
-The final live helper performs the precise data/identity and private-password checks specified in the design. It refuses a nonempty starting qualification namespace. It is a destructive test fixture, not the user-facing platform initializer; no GitHub Actions or SQLcl PROJECT pipeline is hidden inside it.
+Cleanup enumerates DELETED, ALREADY ABSENT and RETAINED, and rechecks the same selected container identity before native force removal after a graceful failure. Foreign objects/shared data remain guarded. The original APEX24.1 failure and later26.1 qualification are historical, revision-specific evidence, not a current replay. The [handover](sprint_E.31_handover.md), [checklist](sprint_E.31_requirements_evidence.md) and [current decision](replace-contract-20261213.md) distinguish completed delivery from the explicitly unrun runtime checks.
 
-```bash
-bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
-```
-
-The complete native rehearsal passed on 03960549 (A3 2/2), followed by actual browser sign-in and local navigation checks. Use the [handover](sprint_E.31_handover.md) and [checklist](sprint_E.31_requirements_evidence.md) for final results, current limits and actual decisions. PBI-137/138/139 are outside E.31; no extra future sprint is started by this walkthrough.
-
-## Current operating additions — 13 December 2026
-
-Slide 7 explains creating the apex-cicd VM only if absent, or starting an existing stopped VM. Inspect its memory and storage before adding databases; machine allocation is shared across workloads. The manual provides native read-only commands for containers, volumes, networks, memory and disk.
-
-Slide 13 distinguishes default all-owned-stack replacement from preservation and selected overwrite. Slide 23 explains per-object deletion/absence enumeration and the guarded native force-removal fallback for a selected container. These post-closure changes were not executed or tested by the agent, as instructed.
-
-Slides 15–16 explain the new instance summary. For the another example, browser HTTP is http://127.0.0.1:8082/ords/ and the SQLcl/SQL*Plus database connection is //127.0.0.1:1523/FREEPDB1. Curl sends HTTP and cannot check an Oracle Net listener on1523. The summary identifies the private password file, exact instance record and account-specific retrieval commands, including custom cache selection, without printing values. The location is also printed before native installation for partial-failure diagnosis.
-
-Slides 17–19 and the [gallery](screenshots/index.html) reuse the Product Owner’s actual Podman Desktop screenshots for containers, volumes and networks. [Observation/provenance and limits](tests/podman-desktop-user-observation.html) distinguish supplied evidence from agent execution and original qualification. These are inspection views, not proof of every functional criterion. The GUI’s podman label alone does not identify its VM. The complete slide sequence is cover/agenda 1–2, native responsibilities 3–5, selection/VM/inventory/first install 6–10, preservation/overwrite/access/private defaults/Desktop/browser 11–20, cleanup/recovery 21–24, and evidence/scope/discussion 25–29.
-
-No installer execution, unit/integration/regression tests or source syntax/compile checks were run for this update. Rendering, PPTX packaging/layout/import and local documentation link checks concern only the requested artifacts. Historical test commands and results above retain their original scope; they were not rerun.
+Slide map: cover/agenda1–2; native responsibilities/current PO contract3–5; versions/VM/inventory/create-or-report6–10; additional stack/selected replacement/access/private defaults/Desktop/browser11–20; cleanup/recovery21–24; evidence/scope/discussion25–29. All29 slides are rendered and inspected as documentation artifacts. Original test commands are not being rerun.

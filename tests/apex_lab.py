@@ -62,8 +62,7 @@ def fixture(labname='e31test', stack='alpha', labelled=True):
 
 
 def selection():
-    # Selection is explicit: preservation inspects only its target, overwrite
-    # replaces that target, and plain initialization retains all-stack semantics.
+    # New PO contract: no implicit removal; --replace targets only one stack.
     class PlanBoundary(Exception): pass
     with patch.object(lab, 'Cache') as cache, patch.object(lab, 'Podman') as engine, \
          patch.object(lab, 'ensure_engine'), patch.object(lab, 'lifecycle_state') as state, \
@@ -71,19 +70,26 @@ def selection():
         cache.return_value.needs_migration = False
         cache.return_value.read.return_value = {'version': 1, 'stacks': {}}
         state.return_value.read.return_value = {'version': 1, 'stacks': {}}
-        refuses(lambda: lab.main(['init', '--overwrite']))
-        engine.assert_not_called()
-        for flags, scope, removal in [(['--preserve-existing'], {'another'}, False),
-                                      (['--preserve-existing', '--overwrite'], {'another'}, True),
-                                      ([], None, True)]:
+        engine.return_value.inspect.return_value = None
+        for flags, removal in [([], False), (['--replace'], True)]:
             try: lab.main(['init', '--stack', 'another', *flags])
             except PlanBoundary: pass
             else: raise AssertionError('Expected to reach the ownership planner')
-            assert plan.call_args.kwargs['selected'] == scope
+            assert plan.call_args.kwargs['selected'] == {'another'}
             assert plan.call_args.kwargs['removal'] is removal
+        # Any surviving canonical object produces informative output, never a
+        # destructive plan or download without explicit replacement.
+        plan.reset_mock()
+        engine.return_value.inspect.side_effect = lambda kind, name: ({'Name': name} if kind == 'volume' else None)
+        with patch.object(lab, 'archive_file') as archive, patch.object(lab, 'capacity_preflight') as capacity, contextlib.redirect_stdout(io.StringIO()) as output:
+            lab.main(['init', '--stack', 'another'])
+        assert 'STACK_EXISTS apex-cicd/foundation/another' in output.getvalue()
+        assert 'Persistent Podman volume' in output.getvalue() and '--replace' in output.getvalue()
+        assert 'No password record' in output.getvalue()
+        plan.assert_not_called(); archive.assert_not_called(); capacity.assert_not_called()
     default = lab.parser().parse_args(['init'])
-    assert default.preserve_existing is False and default.database_version == '23.26.3' and default.apex_version == '24.2'
-    selected = lab.parser().parse_args(['init', '--lab', 'e31test', '--stack', 'beta', '--db-port', '31522', '--http-port', '38081', '--apex-version', '26.1', '--preserve-existing', '--workspace'])
+    assert default.replace is False and default.database_version == '23.26.3' and default.apex_version == '24.2'
+    selected = lab.parser().parse_args(['init', '--lab', 'e31test', '--stack', 'beta', '--db-port', '31522', '--http-port', '38081', '--apex-version', '26.1', '--workspace'])
     env = lab.stack_env(selected)
     assert env['DB_IMAGE']==lab.DB_IMAGE and env['ORDS_IMAGE']==lab.ORDS_CATALOG['26.1'][1]
     assert env['APEX_DB_CONTAINER'] == 'e31test-beta-db' and env['APEX_HTTP_PORT'] == '38081' and env['APEX_VERSION'] == '26.1'

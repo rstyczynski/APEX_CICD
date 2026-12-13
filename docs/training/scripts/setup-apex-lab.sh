@@ -58,7 +58,7 @@ case "$1" in
     exec python3 scripts/apex-lab.py verify --workspace "$@"
     ;;
   --rebuild)
-    fail 'The historical prepared-host --rebuild route is retired. It will not read or replace retained credentials. Inspect with apex-lab.py list, then choose explicit preservation or replacement through --install.'
+    fail 'The historical prepared-host --rebuild route is retired. It will not read or replace retained credentials. Inspect with apex-lab.py list, then inspect an existing selected stack through --install, or explicitly replace it with --install --replace.'
     ;;
   *) fail 'Usage: setup-apex-lab.sh --install [stack options]|--check [stack options]|--tools' ;;
 esac

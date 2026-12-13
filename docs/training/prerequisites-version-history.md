@@ -1,6 +1,14 @@
 # Foundation prerequisites version history
 
-1.3.0 records the E.31 lifecycle update; deployment and live verification are recorded in progress/E.31/sprint_E.31_publication.md. Earlier editions retain their recorded history.
+2.0.0 records the PO’s explicit-replacement CLI revision; 1.3.0 retains original E.31 qualification; deployment and live verification are recorded in progress/E.31/sprint_E.31_publication.md. Earlier editions retain their recorded history.
+
+## 2.0.0
+
+Updated 2026-12-13 10:45 UTC
+
+1. Replace implicit all-stack initialization and the preservation/overwrite flags with informative existing-stack reporting and explicit selected --replace.
+2. Retain other stacks automatically; identify cached endpoint/password hints as unverified.
+3. Runtime tests were not run at the Product Owner’s request; source/document checks do not qualify runtime behavior.
 
 ## 1.3.0
 

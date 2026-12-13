@@ -616,6 +616,40 @@ def connection_summary(args, record):
     print('  Run retrieval commands from this checkout root; never record, redirect or share their secret output.', flush=True)
 
 
+def existing_stack_summary(args, objects, record, pending):
+    print('STACK_EXISTS ' + key(args) + ': no stack resources changed; installation skipped.', flush=True)
+    for (kind, name), obj in sorted(objects.items()):
+        print('  Existing ' + kind + ': ' + name, flush=True)
+        if kind == 'container':
+            status = obj.get('State', {}).get('Status', 'unknown')
+            image = obj.get('Config', {}).get('Image') or obj.get('ImageName') or obj.get('Image', 'unknown')
+            print('    Native status: ' + str(status) + '; image: ' + str(image), flush=True)
+            bindings = obj.get('HostConfig', {}).get('PortBindings') or {}
+            for port, values in sorted(bindings.items()):
+                for value in values or []:
+                    print('    Native published port: ' + str(value.get('HostIp') or '*') + ':' +
+                          str(value.get('HostPort', '?')) + ' -> ' + port, flush=True)
+        elif kind == 'volume':
+            print('    Persistent Podman volume; survives container deletion.', flush=True)
+        elif kind == 'secret':
+            print('    Podman secret; separate from the private home password file.', flush=True)
+    if record:
+        print('  Cached properties (not live-verified): Database=' + record['database_version'] +
+              ' APEX=' + record['apex_version'] + ' ORDS=' + record['ords_version'] +
+              '; active flag=' + str(record['active']) + '; workspace=' + str(record.get('workspace', False)), flush=True)
+        print('  Connection/password hints below are cached; partial installation or external changes may invalidate them.', flush=True)
+        connection_summary(args, record)
+    else:
+        print('  No password record for this instance in ' + password_location(args) +
+              '; connection ports/passwords cannot be inferred from requested install options.', flush=True)
+    if pending:
+        print('  Pending cleanup selection: ' + ', '.join(sorted(pending)) +
+              '. Resume that original selection; no pending cleanup was resumed by this inspection.', flush=True)
+    print('  To discard and reinstall ONLY ' + args.lab + '/' + args.stack +
+          ', rerun the installation command with --replace. Other stacks remain.', flush=True)
+    print('  --replace still requires verified ownership; it does not delete foreign resources.', flush=True)
+
+
 def verify(args, record):
     # Metadata selects expectations; all success claims come from native readback.
     require(record['active'], 'Selected stack was removed; cached values are historical.')
@@ -665,9 +699,8 @@ def parser():
             p.add_argument('--apex-version', default='24.2')
             p.add_argument('--db-port', type=int, default=1521)
             p.add_argument('--http-port', type=int, default=8080)
-            p.add_argument('--preserve-existing', action='store_true')
-            p.add_argument('--overwrite', action='store_true',
-                           help='With --preserve-existing, replace only --stack, including its volumes and secret; keep other stacks.')
+            p.add_argument('--replace', action='store_true',
+                           help='Replace only the selected --stack and its data. Without this option, report an existing stack and leave it unchanged.')
             p.add_argument('--workspace', action='store_true')
         elif command == 'cleanup':
             which = p.add_mutually_exclusive_group(required=True)
@@ -686,10 +719,6 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
-    if args.command == 'init':
-        require(not args.overwrite or args.preserve_existing,
-                '--overwrite requires --preserve-existing to replace only the selected --stack. '
-                'Without either flag, initialization replaces all owned stacks in the selected lab.')
     cache = Cache(args.cache)
     if args.command == 'init':
         validate_versions(args.database_version, args.apex_version)
@@ -741,38 +770,47 @@ def main(argv=None):
                 deactivate(data, args, removed); cache.write(data)
                 finish_cleanup(state, state_data)
             return
+        # Inspect the selected native names before any cleanup planning/download.
+        # An existing or partially deleted stack is informative unless --replace
+        # explicitly authorizes replacement of this one stack.
+        n = names(args.lab, args.stack)
+        n['container'] += [n['container'][1] + '-install', n['container'][1] + '-config']
+        existing = {}
+        for kind, ns in n.items():
+            for name in ns:
+                obj = podman.inspect(kind, name)
+                if obj is not None: existing[kind, name] = obj
+        if receipt:
+            require(isinstance(receipt, dict) and all(isinstance(value, dict) and 'stack' in value and 'identity' in value for value in receipt.values()), 'Malformed cleanup receipt.')
+        pending = {value['stack'] for value in (receipt or {}).values()}
+        if not args.replace and (existing or pending):
+            existing_stack_summary(args, existing, data['stacks'].get(key(args)), pending)
+            return
         shared_networks = {}
-        replacing = not args.preserve_existing or args.overwrite
-        require(not (args.preserve_existing and receipt and not args.overwrite),
-                'Finish the pending cleanup before a preservation install; --overwrite can resume the same selected-stack removal.')
-        # Preservation never removes other stacks: validate only the requested target.
-        # An unrelated incomplete legacy default must not block a new stack.
-        inventory_scope = {args.stack} if args.preserve_existing else None
-        all_objects, all_stacks = cleanup_plan(podman, args.lab, selected=inventory_scope,
+        replacing = args.replace
+        all_objects, all_stacks = cleanup_plan(podman, args.lab, selected={args.stack},
                                                removal=replacing, receipt=receipt,
                                                retained_networks=state_data.get('retained_networks'),
                                                shared_networks=shared_networks if replacing else None)
         selected = all_objects if replacing else {}
-        n = names(args.lab, args.stack)
-        n['container'] += [n['container'][1] + '-install', n['container'][1] + '-config']
-        collisions = []
+        # Re-read after ownership planning: external native clients do not take
+        # our lock. Never rely on the earlier reporting snapshot for mutation.
+        current = {}
         for kind, ns in n.items():
             for name in ns:
                 obj = podman.inspect(kind, name)
-                kept = (shared_networks | state_data.get('retained_networks', {})).get(name) if kind == 'network' and replacing else None
-                reuse = obj is not None and kept is not None and native_identity(kind, obj) == kept['identity']
-                if obj is not None and (kind, name) not in selected and not reuse: collisions.append((kind, name))
-        if collisions:
-            message = 'Selected resources exist and are not scheduled for cleanup: ' + ', '.join(kind + ' ' + name for kind, name in collisions) + '.'
-            if any(kind == 'volume' for kind, _ in collisions):
-                message += ' Volumes are persistent Podman data, not containers; deleting a container does not delete its named volumes.'
-            if any(kind == 'secret' for kind, _ in collisions):
-                message += ' A Podman secret is a separate native object, not the home password cache; it can remain after container deletion.'
-            if args.preserve_existing and not args.overwrite and all(item in all_objects for item in collisions):
-                message += ' To discard and reinstall ONLY ' + args.lab + '/' + args.stack + ', add --overwrite to --preserve-existing; other stacks remain.'
-            else:
-                message += ' Inspect native ownership; overwrite never authorizes deleting a foreign resource.'
-            raise ValueError(message + ' No stack cleanup was started.')
+                if obj is not None: current[kind, name] = obj
+        if current and not args.replace:
+            existing_stack_summary(args, current, data['stacks'].get(key(args)), pending)
+            return
+        collisions = []
+        for (kind, name), obj in current.items():
+            kept = (shared_networks | state_data.get('retained_networks', {})).get(name) if kind == 'network' and replacing else None
+            reuse = kept is not None and native_identity(kind, obj) == kept['identity']
+            if (kind, name) not in selected and not reuse: collisions.append((kind, name))
+        require(not collisions, 'Selected resources have unproven ownership: ' +
+                ', '.join(kind + ' ' + name for kind, name in collisions) +
+                '. --replace never authorizes deleting a foreign resource. No stack cleanup was started.')
         # Existing published ports are allowed only when their container is selected.
         released_ports = set()
         for (kind, name), obj in selected.items():
@@ -799,10 +837,10 @@ def main(argv=None):
             state.write(state_data)
             for name in sorted(shared_networks):
                 print('RETAIN_SHARED_NETWORK ' + name + ': unrelated consumers keep their existing connection; owned stack data will be replaced.', flush=True)
-        if args.overwrite:
+        if args.replace:
             print('REPLACE_SELECTED_STACK ' + args.lab + '/' + args.stack + ': deleting its containers, volumes and secret; other stacks preserved.', flush=True)
         else:
-            print('PRESERVE_EXISTING' if args.preserve_existing else 'DEFAULT_REPLACE_ALL: deleting owned stacks/data in ' + args.lab, flush=True)
+            print('CREATE_SELECTED_STACK ' + args.lab + '/' + args.stack + ': selected name is unused; other stacks preserved.', flush=True)
         if selected or receipt:
             cleanup_with_receipt(podman, state, state_data, selected, all_stacks, lab_id=args.lab)
             removed = set(all_stacks.values()) | {value['stack'] for value in state_data.get('cleanup_receipt', {}).values()}

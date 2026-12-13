@@ -1,24 +1,24 @@
 {
-  "time": "2026-12-13T10:10:03.412720+00:00",
-  "deck_sha256": "8a11fbe8dead764af2317d2b417c0443610b7187c04789e6741e3700c3a7d15e",
+  "time": "2026-12-13T10:50:52.488722+00:00",
+  "deck_sha256": "a670f33c3477ae106e7770e809862696f675a9bd88c9e5c7d73c7483afcd71be",
   "slides": [
     {
       "slide": 1,
-      "render_sha256": "a35575b6939b4c6e9257d0005f2ab361d91266a8308ded9a80fda2fb3630d06b",
+      "render_sha256": "d285a9ec209444c74b6a23df578c3182bc2461db40d4c90dc56d51de1745a082",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 2,
-      "render_sha256": "3fd098fd349c2d58f73869b33c90292431434b70239446c3219f25bd7e5f8e77",
+      "render_sha256": "a156a8b276875221de61294e7cd04805d571f81e5920140abedf7e0a92849ab1",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 3,
@@ -27,16 +27,16 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 4,
-      "render_sha256": "63a472182fdf814b62a81a8ec2834aa2b88bf428a3bdeb124188d05320633670",
+      "render_sha256": "d75b751568d1ca14fd9a307d329bbaa38ddc90b57c9c6ef4b997eb9fdc5c83c7",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 5,
@@ -45,7 +45,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 6,
@@ -54,7 +54,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 7,
@@ -63,7 +63,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 8,
@@ -72,16 +72,16 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 9,
-      "render_sha256": "fa6c7028ccfdb25c3c4c58c6ed145f9f64d6eaedda1b885213ddf9f9b503056c",
+      "render_sha256": "1683ce5157129ababec0dcbb57471aac91996f59a12c96124f38a14890cebfd9",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 10,
@@ -90,7 +90,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 11,
@@ -99,25 +99,25 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 12,
-      "render_sha256": "4c2a1909bd687b8a31c2fb27c3884d9af1be44268cfcbe6f6bd13d63fc2828a1",
+      "render_sha256": "dfd324a0045ec6e8640b02a9229cd7a9e9ef3d0ffd1b4cdba1d682d2a98329b7",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 13,
-      "render_sha256": "d53329e2a3a5902810c5865132df7ca3c18a4e68d11b6fc40594e6d88eeded74",
+      "render_sha256": "e4409117f6701e8dffb23bd9a99150b8dfceb4939d48543707047ac9ffa6100d",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 14,
@@ -126,7 +126,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 15,
@@ -135,7 +135,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 16,
@@ -144,7 +144,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 17,
@@ -153,7 +153,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 18,
@@ -162,7 +162,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 19,
@@ -171,7 +171,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 20,
@@ -180,7 +180,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 21,
@@ -189,7 +189,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 22,
@@ -198,7 +198,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 23,
@@ -207,7 +207,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 24,
@@ -216,7 +216,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 25,
@@ -225,25 +225,25 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 26,
-      "render_sha256": "8d6941c7ba7538063f4ef3f39395a0b33f9f260fa2cdd54cd66fbbe3b0401682",
+      "render_sha256": "668b70423e4e17c923a8e585624bde3d79a92232f800ad96b997d3c522e6e106",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 27,
-      "render_sha256": "a92da271f731b70c9aaee124ac8733ddd490eea51313c5700597b8b23800eddd",
+      "render_sha256": "565b7eec08c788f3ab6c4371362dbf976fe3c91b4f291fae7741638b8f62c96c",
       "inspected_pixels": [
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 28,
@@ -252,7 +252,7 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     },
     {
       "slide": 29,
@@ -261,9 +261,19 @@
         1280,
         720
       ],
-      "result": "Visually inspected; readable; no clipping or overlap. Titles16/17 shortened and re-rendered after initial overlap."
+      "result": "Current changed render visually inspected at1280x720; unchanged render hash reuses prior inspection. No clipping/overlap observed."
     }
   ],
-  "limits": "First-party Artifact Tool rendering, not native PowerPoint execution. All29 slides inspected at1280x720. User-supplied Desktop crops are slides17\u201319; original authenticated browser image is slide20. Textual evidence references do not imply clickable PPTX hyperlinks. No installer/tests executed.",
-  "package_receipt": "presentation-validation.json"
+  "limits": "Changed slides1,2,4,9,12,13,26,27 individually inspected at1280x720. Other21 renders are byte-identical to prior inspected edition. Artifact Tool rendering only, not native PowerPoint execution. No installer/tests executed.",
+  "package_receipt": "presentation-validation.json",
+  "changed_slides": [
+    1,
+    2,
+    4,
+    9,
+    12,
+    13,
+    26,
+    27
+  ]
 }

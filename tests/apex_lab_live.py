@@ -31,12 +31,12 @@ def run(command, expected=0):
     return ''.join(lines)
 
 
-def init(stack, apex, preserve=False, workspace=True):
+def init(stack, apex, replace=False, workspace=True):
     port = {'alpha': (31521, 38080), 'beta': (31522, 38081), 'gamma': (31523, 38082), 'delta': (31524, 38083)}[stack]
     entry = ['bash','docs/training/scripts/setup-apex-lab.sh','--install'] if workspace else ['bash','scripts/cicd-walkthrough-apex-init.sh']
     command = [*entry, *BASE, '--stack', stack,
                '--database-version', '23.26.3', '--apex-version', apex, '--db-port', str(port[0]), '--http-port', str(port[1])]
-    if preserve: command += ['--preserve-existing']
+    if replace: command += ['--replace']
     run(command)
 
 
@@ -118,8 +118,8 @@ def main():
         elif phase == 'preserve':
             sentinel('alpha')
             P.run('volume','create','e31lab-collision-data')
-            refusal=run(['bash','scripts/cicd-walkthrough-apex-init.sh',*BASE,'--stack','collision','--preserve-existing','--db-port','31529','--http-port','38089'],expected=1)
-            assert 'Selected resource exists and is not scheduled for cleanup' in refusal
+            refusal=run(['bash','scripts/cicd-walkthrough-apex-init.sh',*BASE,'--stack','collision','--db-port','31529','--http-port','38089'])
+            assert 'STACK_EXISTS' in refusal and 'Persistent Podman volume' in refusal and '--replace' in refusal
             assert P.inspect('volume','e31lab-collision-data') is not None
             P.run('volume','rm','e31lab-collision-data')
             P.run('network', 'connect', 'e31lab-alpha-net', 'e31-unrelated')
@@ -130,7 +130,7 @@ def main():
                 for name in ns: assert lab.native_identity(kind,P.inspect(kind,name)) == lab.native_identity(kind,before[name])
             sentinel('alpha'); unrelated_check()
             run(['python3','scripts/apex-lab.py','list',*BASE])
-            init('beta', '26.1', True)
+            init('beta', '26.1')
             P.run('network', 'disconnect', 'e31lab-alpha-net', 'e31-unrelated')
             sentinel('alpha'); sentinel('beta', create=True)
             run(['python3', 'scripts/apex-lab.py', 'verify', *BASE, '--stack', 'alpha'])
@@ -167,22 +167,32 @@ def main():
         elif phase == 'selective':
             run(['bash', 'scripts/apex-destroy.sh', *BASE, '--stack', 'beta'])
             absent('beta'); sentinel('alpha'); unrelated_check(); capture_pause('selective')
-            # Recreate a second actual Oracle/APEX target before default replacement.
-            init('beta', '26.1', True); sentinel('beta', create=True)
+            # Recreate a second native target before existing-stack reporting and selected replacement.
+            init('beta', '26.1'); sentinel('beta', create=True)
         elif phase == 'default':
             old = {stack: P.inspect('volume', lab.names('e31lab', stack)['volume'][0])['CreatedAt'] for stack in ('alpha', 'beta')}
-            sentinel('alpha'); sentinel('beta'); init('gamma', '24.2', workspace=False)
+            sentinel('alpha'); sentinel('beta')
+            info=run(['bash','docs/training/scripts/setup-apex-lab.sh','--install',*BASE,'--stack','alpha'])
+            assert 'STACK_EXISTS apex-cicd/e31lab/alpha' in info and '--replace' in info
+            sentinel('alpha'); sentinel('beta')
+            for stack in ('alpha','beta'):
+                assert P.inspect('volume',lab.names('e31lab',stack)['volume'][0])['CreatedAt']==old[stack]
+            init('gamma', '24.2', workspace=False)
             absent_user=run(['python3','scripts/apex-lab.py','password',*BASE,'--stack','gamma','get','LAB_USER'],expected=1)
             assert 'not provisioned' in absent_user
             needs_workspace=run(['bash','docs/training/scripts/setup-apex-lab.sh','--check',*BASE,'--stack','gamma'],expected=1)
             assert 'no Foundation workspace' in needs_workspace
-            absent('alpha'); absent('beta')
+            sentinel('alpha'); sentinel('beta')
+            init('alpha', '24.2', replace=True)
+            sql('alpha', "select count(*) from dba_tables where owner='SYSTEM' and table_name='E31_RETAINED_DATA';", expected_lines=('0',))
+            sentinel('beta')
+            assert P.inspect('volume',lab.names('e31lab','beta')['volume'][0])['CreatedAt']==old['beta']
             sql('gamma', "select count(*) from dba_tables where owner='SYSTEM' and table_name='E31_RETAINED_DATA';", expected_lines=('0',))
             sentinel('gamma', create=True); unrelated_check(); capture_pause('default')
         elif phase == 'all':
-            init('delta', '26.1', True); sentinel('delta', create=True); sentinel('gamma')
+            init('delta', '26.1'); sentinel('delta', create=True); sentinel('gamma')
             run(['bash', 'scripts/apex-destroy.sh', *BASE, '--all'])
-            absent('gamma'); absent('delta'); unrelated_check(); capture_pause('all')
+            absent('alpha'); absent('beta'); absent('gamma'); absent('delta'); unrelated_check(); capture_pause('all')
             P.run('stop', 'e31-unrelated'); P.run('rm', 'e31-unrelated'); P.run('volume', 'rm', 'e31-unrelated-data')
         assert retained() == initial, 'Retained original workspace fingerprint changed.'
         (EVIDENCE / ('live-' + phase + '-' + STAMP + '.json')).write_text(json.dumps({'phase': phase, 'time': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'result': 'pass', 'retained_workspace_unchanged': True, 'type': 'real Podman/Oracle execution', 'development_step_only': bool(args.phase)}, indent=2)+'\n')
