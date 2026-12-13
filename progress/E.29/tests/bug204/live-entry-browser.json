@@ -1,0 +1,30 @@
+[
+  {
+    "edition": "local",
+    "mode": "cli",
+    "oneVisibleEntry": true,
+    "cloneBeforeRepositoryDiscovery": true,
+    "sameCopyBlock": true
+  },
+  {
+    "edition": "local",
+    "mode": "vscode",
+    "oneVisibleEntry": true,
+    "cloneBeforeRepositoryDiscovery": true,
+    "sameCopyBlock": true
+  },
+  {
+    "edition": "hosted",
+    "mode": "cli",
+    "oneVisibleEntry": true,
+    "cloneBeforeRepositoryDiscovery": true,
+    "sameCopyBlock": true
+  },
+  {
+    "edition": "hosted",
+    "mode": "vscode",
+    "oneVisibleEntry": true,
+    "cloneBeforeRepositoryDiscovery": true,
+    "sameCopyBlock": true
+  }
+]

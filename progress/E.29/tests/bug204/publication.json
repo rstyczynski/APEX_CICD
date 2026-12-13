@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "2ce1a1f2d4fbdd343a62c542e20595d623f5cfc9",
+  "sourceTag": "training/e29/walkthrough-v3.3.2",
+  "pagesCommit": "e0154d0ddf8d7e093e7fb5503d30961d547af27b",
+  "version": "3.3.2",
+  "run": "https://github.com/rstyczynski/APEX_CICD/actions/runs/49165755048",
+  "deployment": "success",
+  "candidateSha256": "9b6f3214adb208055b16f6d9dee8d60598eba357c73da4be5487f3b51a2f3aaa",
+  "liveBytes": "both canonical modes equal candidate",
+  "liveBrowser": "both modes and local/hosted clone-first entry passed",
+  "pr16NativeCheck": "success at 3d305b963e402628d1b46204119fbd7674bb214f",
+  "pipelineAnalysisTodo": "PBI-142 Proposed",
+  "cliValidation": "Product Owner reported validated and instructed commit/push",
+  "originalDirtyCheckoutHeadUnchanged": true
+}

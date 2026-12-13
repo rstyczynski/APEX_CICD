@@ -1311,7 +1311,7 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129, CLI and VS Code baseline/update sign-in
 - **Severity** medium
-- **Status** fixed locally; publication verification pending
+- **Status** fixed
 - **Discovered** 2026-12-13, Product Owner execution of lesson 3.3.0
 - **Symptom.** The displayed LAB_USER password command fails with Python Errno 2 because `$HOME/apex-cicd-training-progress/scripts/apex-lab.py` is absent.
 - **Cause.** The lesson's E.32 entry acquires `$HOME/foundation-setup`, but password lookup introduced a different assumed lab setup checkout.
@@ -1337,7 +1337,7 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129, receiving PR and native release ordering
 - **Severity** high
-- **Status** fixed locally; live lesson publication pending
+- **Status** fixed
 - **Discovered** 2026-12-13, genuine receiving-native run after BUG-203 repair
 - **Symptom.** PR #16 now runs its required check but native PROJECT verification returns Errors: 1, stageapex / apexinsrcmatchesdist: application f829001 under dist does not match src.
 - **Root cause.** The exercise cherry-picks the Home source and merges its PR before staging the native distribution in Chapter 4. The required native verify checks source/distribution consistency before that merge.
@@ -1359,7 +1359,7 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129, fresh learner entry in both modes
 - **Severity** high
-- **Status** fixed locally; fresh-home checks pass; live publication pending
+- **Status** fixed
 - **Discovered** 2026-12-13, Product Owner execution from a fresh home-directory Bash terminal
 - **Symptom.** The local HTML begins with E29_SOURCE_ROOT=$(git rev-parse --show-toplevel) and fails Not a git repository before acquiring the progress checkout.
 - **Root cause.** A local-preview-only entry assumed the learner was already in the source repository; only the hosted version showed the actual initial clone.
