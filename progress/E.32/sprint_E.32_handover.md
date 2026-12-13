@@ -25,3 +25,5 @@ Current formal A2 passes nineteen methods. Current native A3 passes both qualifi
 ## Resumable source and publication
 
 The reviewed functional checkpoint is9d4f43c33e747ac706ef11cad819e7f6347dbde6. The final archival follow-up is on [APEX_CICD branch codex/e32-execution](https://github.com/rstyczynski/APEX_CICD/tree/codex/e32-execution); it preserves all current source/evidence while leaving main’s tutorial release unchanged. Scoped changes are mirrored into the primary working checkout without resetting its unrelated work; its original HEAD is preserved. The local execution clone remains available for continuing the current-source tests. The fixed companion candidate-v2 tag is the verified prepublication acquisition route; it is not sprint closure or a released tutorial edition.
+
+The [same-chat continuation record](sprint_E.32_continuation_20261213T1453.md) preserves the preceding result/new request, verifies source/evidence freshness and records fresh native-window/browser failures plus the still-failing delivery selector. Closure remains pending on restored access and actual observations.

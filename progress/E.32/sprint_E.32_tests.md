@@ -31,3 +31,7 @@ Two actual isolated VS Code window captures are retained. The capture host subse
 ## Requalification history
 
 Initial formal A2/A3 at142614/142942 and the143554 recheck remain historical logs. Independent quality review found one-record unit evidence and missing same-token review authority; both were corrected. Expanded hosted review reproduced BUG-200, then construction rounds4–5 verified actual PR access and malformed-response handling. The current formal A2/A3 above requalify that changed source; no obsolete receipt substitutes for them. Current source-tag bootstrap and exact no-clobber learner descriptor checks are [acquisition](tests/acquisition-binding-v2.json) and [descriptor](tests/descriptor-no-clobber.json).
+
+## Same-chat continuation recheck
+
+The [2026-12-13 continuation](sprint_E.32_continuation_20261213T1453.md) verifies the unchanged current product hash against both qualified native/hosted receipts. It reruns only the affected approved delivery selector: [timestamped A3 delivery log](test_run_A3_integration_delivery_20261213_145327.log), actual exit1 at the missing genuine UI observations after static checks. Fresh VS Code/native Chrome/IAB attempts confirm that the external window/browser host is still unavailable. No passing native test or prior process exit closes that mandatory gate. No product changes trigger a repeated A2/native acceptance or excluded regression.
