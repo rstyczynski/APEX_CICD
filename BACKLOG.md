@@ -1083,4 +1083,4 @@ Provide a standalone cleanup command that removes all Oracle/APEX stacks in the 
 
 Test: Demonstrate selective cleanup, all-stack cleanup, and default initialization, verifying that targeted stacks and data are removed and untargeted stacks and unrelated Podman workloads remain, then verify that explicit preservation keeps both stacks usable at their requested versions with separate connections, intact retained data, APEX access through ORDS, and working passwords cached with mode 0600 and verified privately.
 
-Status: Proposed
+Status: Done

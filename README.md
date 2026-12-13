@@ -1,8 +1,8 @@
 # Oracle APEX CI/CD Laboratory
 
-## Sprint E.31 Oracle/APEX stack installation (in progress)
+## Sprint E.31 Oracle/APEX stack installation
 
-E.31 is executing PBI-136 in YOLO mode. The installer now selects pinned native versions, supports selected/all-stack cleanup and explicit preservation, and keeps generated defaults in a private home cache. Native development checks passed for Oracle 23.26.3 with APEX 24.2/ORDS 25.3 and APEX 26.1/ORDS 26.1.1; the 24.1 candidate failed and is excluded. The final native integration passes, independent quality review closes its findings, and both actual browser ADMIN logins pass. Release/closure are tracked in the handover. [Evidence checklist](progress/E.31/sprint_E.31_requirements_evidence.md), [manual](progress/E.31/sprint_E.31_user_manual.md), [walkthrough](progress/E.31/sprint_E.31_increment_demo.md), [gallery](progress/E.31/screenshots/index.html), [handover](progress/E.31/sprint_E.31_handover.md) and [chat archive](progress/E.31/chat/index.html).
+E.31 completed PBI-136 in the authorized YOLO mode. The installer now selects pinned native versions, supports selected/all-stack cleanup and explicit preservation, and keeps generated defaults in a private home cache. Native development checks passed for Oracle 23.26.3 with APEX 24.2/ORDS 25.3 and APEX 26.1/ORDS 26.1.1; the 24.1 candidate failed and is excluded. The final native integration passes, independent quality review closes its findings, and both actual browser ADMIN logins pass. Prerequisites1.3.0 is live-verified; [closure](progress/E.31/sprint_E.31_closure.md) records the final review and scope limits. [Evidence checklist](progress/E.31/sprint_E.31_requirements_evidence.md), [manual](progress/E.31/sprint_E.31_user_manual.md), [walkthrough](progress/E.31/sprint_E.31_increment_demo.md), [gallery](progress/E.31/screenshots/index.html), [handover](progress/E.31/sprint_E.31_handover.md) and [chat archive](progress/E.31/chat/index.html).
 
 ## Sprint E.30 partner branches and native releases
 

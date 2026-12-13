@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-12T12:32:26.650399+00:00",
-  "pages_checked": 13,
+  "time": "2026-12-13T00:31:32.023961+00:00",
+  "pages": 23,
   "result": "pass",
-  "proves": "No executable script/embed/event-handler or external src assets in actual generated HTML; parser/link checks are not a browser visual/navigation test."
+  "checks": "No active script/embed/iframe/object/event handlers or external src assets in readable archive/gallery/browser record"
 }

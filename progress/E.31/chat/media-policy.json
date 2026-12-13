@@ -263,6 +263,18 @@
       "sha256": "b12d12db36076a2db4399248f25064f73a7e7b0f024149ed0f27bd5c8349ed6e",
       "pixelIdentity": "(1280, 720)4b5af0b70fa5d0fb57c24b7697bca91cc05f668feb44b9737b30d1eed8aba747",
       "source": "Generated slide15 re-inspected at1280\u00d7720 after separating cleanup alternatives; presentation material, not UI evidence."
+    },
+    {
+      "file": "prerequisites-live-initialization.png",
+      "sha256": "6599917aacc89eda1cdf397b758b07a3f7da21fa297c0e257243e4bea021d978",
+      "pixelIdentity": "(2908, 1656)97343578244cfd6b8a681761d9e19d5b6eeaed23ccde6ec8b41ab6b320cefdb1",
+      "source": "Actual published prerequisites viewport, visually inspected; inspection suffix denotes resize. No credentials/session/browser toolbar/desktop."
+    },
+    {
+      "file": "prerequisites-live-inspection.png",
+      "sha256": "3f2fb73cc21d908a77bb0d901d2d53edc218b1f290e8ee9c13b296b59fc1fcfd",
+      "pixelIdentity": "(1264, 720)c30bd59aabbd71064a5393e10d4e635985de86be411f35e5c7849a5bdbeb61ec",
+      "source": "Actual published prerequisites viewport, visually inspected; inspection suffix denotes resize. No credentials/session/browser toolbar/desktop."
     }
   ]
 }

@@ -790,7 +790,7 @@ Closed on 2026-12-08 under the Product Owner's explicit YOLO completion authoriz
 
 ## Sprint E.31 - Install and replace Foundation Oracle/APEX stacks on Podman
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Review: gpt-6.2-astra high
 Test: unit, integration
@@ -801,3 +801,5 @@ Deliver and verify PBI-136, including the requested stack versions, selective an
 Backlog Items:
 
 * PBI-136. Install selected Oracle Database and APEX versions on Podman
+
+Closed on2026-12-13 under the Product Owner's explicit end-to-end YOLO authorization after the complete real native acceptance, actual two-target browser demonstration, independent phase reviews, final audit and live prerequisites1.3.0 verification. [Closure](progress/E.31/sprint_E.31_closure.md), [handover](progress/E.31/sprint_E.31_handover.md) and [requirement evidence](progress/E.31/sprint_E.31_requirements_evidence.md) record outcomes and limits. This closes the installer increment, not a broader Lifecycle Architecture or clean-desktop acceptance.

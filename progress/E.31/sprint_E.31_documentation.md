@@ -2,7 +2,7 @@
 
 ## Validation scope
 
-Validated analysis, accepted design, implementation, tests, operating manual, walkthrough/deck, requirement evidence, handover, gallery and native-history archive against PBI-136, FR-26 and applicable NFRs. PBI-136 is implemented/tested; PLAN remains Progress until release verification, independent documentation review and closure. Historical round reports/logs retain their original dated claims and failures; this summary and the checklist identify current evidence.
+Validated analysis, accepted design, implementation, tests, operating manual, walkthrough/deck, requirement evidence, handover, gallery and native-history archive against PBI-136, FR-26 and applicable NFRs. PBI-136 is implemented/tested; PLAN is Done after release verification, independent final documentation review and recorded closure. Historical round reports/logs retain their original dated claims and failures; this summary and the checklist identify current evidence.
 
 ## Documentation and examples
 
@@ -24,4 +24,12 @@ Decision: integrate scoped files through an isolated origin-based worktree, pres
 
 ## Quality assessment and phase exit
 
-The evidence distinguishes implementation choices from mandatory outcomes and records earlier failed attempts. Remaining finalization checks are listed in the requirement checklist. Independent Phase 5 review and final publication results must close before this phase is declared complete. No minor exception waives required native behavior, publishing checks or review.
+The evidence distinguishes implementation choices from mandatory outcomes and records earlier failed attempts. Remaining finalization checks are listed in the requirement checklist. Independent documentation round2 verified all findings, and live publication results now pass. Independent round3 confirms final Phase5 exit; closure records the lifecycle decision. No minor exception waives required native behavior, publishing checks or review.
+
+## Final release checks
+
+[Publication verification](tests/publication-verification.json) records exact served-source equality and successful Pages build; actual native browser footer/changelog/index navigation is in browser-interactions.html#live-prerequisites. [Current static check](tests/document-static-check.json), [offline HTML safety](tests/html-safety-check.json), [private-data scan](tests/privacy-audit.json), deck validation and inspection receipts identify their exact boundaries. Both readable archive formats retain native coverage and linked tools; latest snapshot is in chat/index.html. No clipboard or clean-desktop replay is inferred.
+
+## Final phase disposition
+
+[Round3 independent exit](sprint_E.31_documentation_review-3.md) found no new findings and verified all prior corrections. Documentation phase complete under YOLO authority. All five traceability links resolve; README and lifecycle records agree. [Closure](sprint_E.31_closure.md).

@@ -1,9 +1,10 @@
 {
-  "time": "2026-12-12T12:48:15.476283+00:00",
-  "top_level_markdown_files": 30,
-  "local_file_links_resolved": 156,
-  "bash_blocks_syntax_checked": 16,
+  "time": "2026-12-13T00:31:32.441743+00:00",
+  "markdown_files": 6,
+  "local_file_links_resolved": 88,
+  "bash_blocks_syntax_checked": 20,
   "complete_sql_blocks_compared": 3,
+  "traceability_links": 5,
   "result": "pass",
-  "limits": "Source navigation, Bash syntax and exact SQL-copy checks only. Does not claim clipboard execution, fresh desktop, browser rendering or UI navigation."
+  "limits": "Syntax/source/link checks, not clipboard execution or fresh desktop."
 }

@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-13T00:29:09.608811+00:00",
+  "source_repository": "rstyczynski/APEX_CICD",
+  "commit": "e65986f06182644faaaa72c3910d3b385235c154",
+  "sparse_paths": [
+    "/scripts/",
+    "/docs/training/scripts/"
+  ],
+  "qualified_native_files_matched": 14,
+  "all16_primary_and_publication_hashes_matched": true,
+  "unsupported_request_refused_before_engine": true,
+  "result": "pass",
+  "limits": "Fresh remote sparse acquisition and pre-engine refusal only; no clean-OS/tools or protected default initialization replay."
+}

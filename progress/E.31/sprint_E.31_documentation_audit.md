@@ -2,7 +2,7 @@
 
 ## Current audit
 
-PBI-136 is implemented/tested on exact immutable source 039605493c3614f089c338c2602a81589952825f. A2 3/3 and complete A3 2/2 pass; all 16 source/test hashes match. Construction round 7 and quality round 2 verify corrections. Independent Phase 5 review, live publication and final lifecycle recording remain the exit gates. [Summary](sprint_E.31_documentation.md), [checklist](sprint_E.31_requirements_evidence.md).
+PBI-136 is implemented/tested on exact immutable source 039605493c3614f089c338c2602a81589952825f. A2 3/3 and complete A3 2/2 pass; all 16 source/test hashes match. Construction round 7 and quality round 2 verify corrections. Documentation round2 independently verifies all corrections; live publication/source equality and browser navigation pass. Final independent documentation round3 confirms exit, and closure is recorded. [Summary](sprint_E.31_documentation.md), [checklist](sprint_E.31_requirements_evidence.md).
 
 Reconciled the PBI Test paragraph, PLAN focused unit/integration and Regression:none, accepted design, FR-26 and local method. No stricter fixed-version/fresh-desktop or new production SLA is invented. Native Podman owns resources, Oracle/APEX owns installation, ORDS owns its install/wallet/runtime. Scripts support selection, input/privacy and ownership; no native Git/GitHub Actions/SQLcl PROJECT control plane is replaced. No PROJECT operation or toolchain upgrade is in scope.
 
@@ -15,3 +15,11 @@ Manual SQL/source matching, Bash parsing and local references are checked; actua
 Primary historical HEAD ec5356ae has extensive unrelated dirty work; isolated sprint-e31-delivery worktree preserves it. Origin de8d7614 was integrated with concurrent E.30 origin 0fddbbfb by native merge e4037de7. Only installer dependencies, scoped tests/E.31 artifacts and E.31 sections of shared files/managed artifacts are copied. Existing origin FR-25 is preserved; installer is FR-26. Submodule is unchanged. Backlog traceability links are included. Before push, inspect native diff/stat/check and fetch origin again; never force remote history. Shared prerequisite release must agree with the new destructive default and must be live-verified.
 
 Historical checkpoint audits and intermediate statements remain in native commit history and original review/attempt evidence. This current audit supersedes their current-state descriptions without claiming they were complete at the time.
+
+## Final evidence bunch
+
+Main e65986f0 publishes the reviewed source and handover bunch; private sprint companion bfd567b snapshots exact native03960549. Pages a5864de3 built successfully and serves source-identical prerequisites1.3.0. Actual browser chapter/footer/changelog/index navigation passes. Current deck/package/render hashes agree and the cleanup alternatives are visibly separated; all5 symlinks in both checkouts resolve. Fresh remote sparse acquisition and pre-engine unsupported-version refusal check the published source without touching retained targets. check_delivery.py and audit_delivery.py pass, with receipt counts/coverage. Current archive refreshed after live verification, before final closure; no complete-history claim. No source changes invalidate native gates.
+
+## Closure audit
+
+Reviewed PLAN E.31 Done/YOLO/unit+integration/Regression:none, PBI136 Done, matching four-column board, README, immutable native source/tests, SRS FR26, architecture/test profile, setup/design/implementation/quality/documentation/handover, final review reports, live publication and complete delivery evidence. No mandatory criterion remains unchecked. All5 required independent phase reviews passed before closure. Current primary/native/published file hashes match the qualified16-file identity. Final native Git closure/archive commit and push preserve origin; their actual hashes are added in the subsequent wrap-up. Prior unrelated dirty work is excluded.

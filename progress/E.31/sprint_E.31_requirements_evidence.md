@@ -15,11 +15,11 @@ Acceptance authority: [PBI-136 definition and Test paragraph](../../BACKLOG.md#p
 
 ## Mandatory delivery/process evidence
 
-- [ ] P1 — Configured independent review after every executed phase, findings resolved/rechecked before advance (RUP_patch P5.1).
+- [x] P1 — Configured independent review after every executed phase, findings resolved/rechecked before advance (RUP_patch P5.1).
 - [x] P2 — Unit and integration gates with timestamped logs, no regression runs (PLAN; P15 validation design).
-- [ ] P3 — Demonstration, manual, presentation, screenshot evidence/index/gallery, inspected rendering/navigation and truthful coverage (PO instructions; P8/P9; tutorial quality guide where applicable).
-- [ ] P4 — Timestamped readable Markdown/HTML conversation and separate tools, coverage limits, local index/navigation verified and archive refreshed (PO instructions).
-- [ ] P5 — Documentation audit, scoped local commits, recorded closure only after all applicable gates, final origin publication preserving remote history (PO instructions; P8; sprint close procedure).
+- [x] P3 — Demonstration, manual, presentation, screenshot evidence/index/gallery, inspected rendering/navigation and truthful coverage (PO instructions; P8/P9; tutorial quality guide where applicable).
+- [x] P4 — Timestamped readable Markdown/HTML conversation and separate tools, coverage limits, local index/navigation verified and archive refreshed (PO instructions).
+- [x] P5 — Documentation audit, scoped local commits, recorded closure only after all applicable gates, final origin publication preserving remote history (PO instructions; P8; sprint close procedure).
 
 ## Applicable product constraints
 
@@ -29,4 +29,4 @@ NFR-1 requires loopback services and secret privacy. NFR-2 requires pinned input
 
 A labelled namespace, catalog format, generated stack names, selected test ports, locking and private cache format are implementation decisions. Tests may use fast doubles to check refusal/selection logic, but doubles cannot satisfy R1–R8's real-behavior checks. No extra production availability or performance service level is introduced.
 
-All R1–R8 native checks were repeated successfully on immutable 03960549; [qualification identity](tests/qualification-03960549.json). The older e4037de7 pass is preserved separately. Independent quality round 2 passed. Actual browser sign-ins and local gallery/archive navigation passed separately. Final documentation review, live publication and closure remain open.
+All R1–R8 native checks were repeated successfully on immutable 03960549; [qualification identity](tests/qualification-03960549.json). The older e4037de7 pass is preserved separately. Independent quality round 2 passed. Actual browser sign-ins and local gallery/archive navigation passed separately. Documentation round2 independently verifies corrections; live1.3.0 source equality, build and actual footer/changelog/index navigation pass. Final independent documentation round3 passes and [closure](sprint_E.31_closure.md) records the lifecycle decision. Final evidence commits preserve this result.

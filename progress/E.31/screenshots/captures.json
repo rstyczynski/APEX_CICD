@@ -82,5 +82,19 @@
     ],
     "sha256": "83e0a7687a5057c435f00fe2a7268e0a5cb28a6c61365cdce57e1a8383a8225e",
     "framing": "Native Chrome direct browser viewport, inspected at 1264\u00d7720; no desktop or browser toolbar."
+  },
+  {
+    "file": "prerequisites-live-initialization.png",
+    "interaction": "Prerequisites1.3.0: live initialization warning and guarded clone block",
+    "observed": "Actual published Pages chapter shows the default all-stack/data deletion warning before the guarded clone/sparse/install block, qualified catalog and private-cache explanation.",
+    "requirements": "P3 affected edition live rendered verification; default-deletion safety",
+    "evidence": "../tests/browser-interactions.html#live-prerequisites",
+    "captured_utc": "2026-12-13T00:23:57.532879+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "6599917aacc89eda1cdf397b758b07a3f7da21fa297c0e257243e4bea021d978",
+    "framing": "Native Chrome direct browser viewport, inspected at1264\u00d7720; readable warning and code, no browser toolbar/desktop."
   }
 ]

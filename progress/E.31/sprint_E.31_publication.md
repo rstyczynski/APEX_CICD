@@ -1,21 +1,19 @@
-# E.31 publication preparation
+# E.31 prerequisite publication
 
-## Current state
+## Released edition
 
-The revised Foundation prerequisites are **unpublished 1.3.0-draft**. GitHub Pages still serves its existing branch; no new edition is claimed released or live-verified. The source's version-only footer points to the matching [version history](../../docs/training/prerequisites-version-history.md). PBI-136 / FR-26 and the accepted design require the affected instructions to agree with the new installer and receive live publication verification.
+Foundation prerequisites1.3.0 is live at https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/. Main source commit e65986f06182644faaaa72c3910d3b385235c154 and Pages commit a5864de35fe7e178c375b228a092c617d06f3fba preserve prior native history. Pages build completed2026-12-13 00:22:40 UTC. Served HTML exactly equals the reviewed source: SHA2566f3141494b5be5a262abc4ab766c0bda0da20e06481a64b633d18fb2ba151044. [Build](tests/pages-build.json), [verification](tests/publication-verification.json).
 
-## Prepared review copy
+## Review and real verification
 
-Read-only GitHub Pages configuration identifies branch gh-pages, path /, URL https://rstyczynski.github.io/APEX_CICD/. Fetched native branch baseline 7025ac7d95682087e917844d0013bbfd2bf897c3 (E.30 4.0.1 independent-target publication) into an isolated detached worktree at .local-apex/e31-pages. Copied only docs/training/prerequisites.html to training/foundation/prerequisites/index.html. Native git status shows exactly that modified file; git diff --check passes. No Pages commit or push was made. This scratch worktree is a reproducible publication preview, not authoritative configuration.
+Independent documentation round2 verified all corrections and declared content ready for coordinated main/Pages publication. The local browser preview preceded release; only final version/date/banner and reviewed corrections changed. Native source and complete acceptance remain03960549, unchanged by documentation. Published source/footer history are in the same main commit. Pages changes only training/foundation/prerequisites/index.html, based on7025ac7d; concurrent E.30 pages remain unchanged.
 
-## Required release checks still pending
+Native Chrome opened the actual live page, followed its local-lab chapter, rendered the deletion warning before install, and captured the readable real viewport. The version-only footer1.3.0 opened the matching rendered GitHub#130 changelog and date. Back to training index and Prerequisites return both worked. [Actual UI observation](tests/browser-interactions.html#live-prerequisites), [capture gallery](screenshots/index.html). The same page serves both lesson modes; its shared setup is not a mode-switching tutorial. No copy buttons exist on this page and no clipboard execution is claimed.
 
-Open the local preview in the actual supported browser. Inspect desktop readability, destructive warning before initialization, selected/preserved endpoints, private-cache instructions, version footer/changelog, source acquisition and recovery/navigation. Record exact clipboard or manual command coverage, retaining the prepared-host/native-replay boundary rather than claiming a clean desktop. The browser access host is unavailable and the isolated-window request is pending. Structural checks cannot establish those rendered results. [Unfinished requirement audit](remaining-requirements.md)
+## Scope and coverage
 
-After required review and corrections, set a release version/date and remove the explicit draft notice only when the edition is ready. Update the changelog/footer together. Recopy the exact reviewed HTML into a newly fetched clean Pages baseline, inspect the one-file scope, commit and push through native Git, wait for the Pages build and verify the actual served bytes/revision, index navigation and footer/changelog in the browser. Preserve concurrent Pages history. Do not publish this draft merely to complete a checklist.
+The accepted design requires affected initialization, preservation, cache, sparse dependencies and recovery to agree with the new installer, with live publication verified. Complete real native e31lab replay qualifies the affected behavior; scoped fresh sparse acquisition checks source dependencies, not a clean operating-system/client-tool or external-PDB learner run. The old custom helper/config-in-scratch recipe was retired in favor of official Podman repair, conditional named startup and inspection before destructive initialization. No retained VM was stopped/restarted to manufacture a recovery result.
 
-The main APEX_CICD source/evidence commits and the private APEX_CICD_E.31 candidate repository are separate from releasing the Pages edition. A source push does not prove the revised tutorial is live.
+## Release handling
 
-## Coordinated-release decision
-
-The actual Pages baseline still tells learners to rerun --install after registry login (line 86), describes hidden LAB_USER setup and platform.env (lines 87/97), and clones main. Publishing the new destructive initializer on main while leaving that page live would give learners incompatible retry and credential instructions. Therefore an incomplete checkpoint is published to origin/sprint-e31-delivery in the authorized APEX_CICD progress repository. Main and Pages remain a coordinated release after the pending rendered checks. This satisfies the authorized origin checkpoint push without claiming production release or weakening the required final publication. No force push or remote-history rewrite is selected.
+Incomplete checkpoints stayed local while old live instructions still recommended --install retry and platform.env. After independent content readiness and complete native/UI evidence, source and Pages were pushed as one coordinated release. Main push completed to e65986f0; Pages immediately followed to a5864de3, then the actual build/served bytes/navigation were checked. No force push or history rewrite. The short build/cache propagation interval is not represented as instant atomic publication. Final lifecycle/evidence commits follow separately; source push alone was never treated as proof of live publication.
