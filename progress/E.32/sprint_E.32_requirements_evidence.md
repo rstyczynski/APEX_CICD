@@ -8,7 +8,7 @@ Source: PBI-137 Test; PLAN E.32 tool installation.
 
 Fresh Bash, latest stable native setup, explicit versions and compatible existing tools; actual paths/release/build; useful unavailable/incompatible refusal.
 
-Status: Native functional evidence passes: [formal A3 log](test_run_A3_integration_20261213_144323.log) covers latest setup, pinned and retained compatible selections, unavailable version and actual next E.29/E.30 tools. Fresh minimal-PATH shell on the prepared Mac; prepared-host UI replay now passes; clean OS learner acceptance is not claimed.
+Status: Native functional evidence passes: [formal A3 log](test_run_A3_integration_20261213_144323.log) covers latest setup, pinned and retained compatible selections, unavailable version and actual next E.29/E.30 tools. Fresh minimal-PATH shell on the prepared Mac; prepared-host UI replay now passes; separate clean macOS execution is not required by the [PO decision](sprint_E.32_scope_change_clean_macos.md) and is not claimed.
 
 ## R2 — mandatory
 
@@ -56,7 +56,7 @@ Source: PBI-138 Test; PLAN E.32 output paragraph.
 
 Clear terminal and default standalone printable HTML for completed runs; selected platform/tools/requests/resolutions/paths/config/results/next steps, applicable endpoints/password retrieval without values; disable and regeneration tested.
 
-Status: Partial: real terminal/JSON/default HTML, disable and offline regeneration pass native checks. Actual report rendering, native print preview and six-page saved PDF now pass visual inspection; see [UI record](tests/ui-execution-20261213.md). Prepared-host integrated-terminal standard/compatible/refusal/recovery and disable/regenerate interactions now pass; see the latest UI record. [Remaining acceptance](sprint_E.32_acceptance_remaining.md#report-terminal-and-print-interaction--r7r8).
+Status: Passed: real terminal/JSON/default HTML, disable and offline regeneration pass native checks. Actual report rendering, native print preview and six-page saved PDF now pass visual inspection; see [UI record](tests/ui-execution-20261213.md). Prepared-host integrated-terminal standard/compatible/refusal/recovery and disable/regenerate interactions now pass; see the latest UI record. [Remaining acceptance](sprint_E.32_acceptance_remaining.md#report-terminal-and-print-interaction--r7r8).
 
 ## R8 — mandatory
 
@@ -64,7 +64,7 @@ Source: PLAN E.32 learner journey; tutorial quality guide; FR-14/15 as applicabl
 
 Self-contained concise learner instructions consistent with actual CLI and VS Code Bash route; real standard/compatible-tool and refusal/recovery demos; any published tutorial qualified live.
 
-Status: Partial: self-contained [manual](sprint_E.32_user_manual.md), exact SQL bodies, paired walkthrough/deck and actual fresh-shell source/tool checks prepared. Standard/compatible/refusal GUI replay now passes on the prepared Mac. The clean-desktop learner replay and prerequisites2.1.0 release/live checks remain pending. Source remains draft.
+Status: Partial: self-contained [manual](sprint_E.32_user_manual.md), exact SQL bodies, paired walkthrough/deck and actual fresh-shell source/tool checks prepared. Standard/compatible/refusal GUI replay now passes on the prepared Mac. The separate clean-desktop gate was [removed by the PO](sprint_E.32_scope_change_clean_macos.md). Prerequisites2.1.0 release/live verification and final dependent reviews remain pending. Final release source is qualified locally; coordinated publication/live verification is next.
 
 ## R9 — mandatory
 
@@ -72,7 +72,7 @@ Source: PO execution instructions; RUP P8/P9/P15/P5.1.
 
 Sprint remote work uses APEX_CICD_E.32; final progress publication uses APEX_CICD. Focused A2/A3; no regression; every executed phase independently reviewed; audits, commits, handover/deck, closure then final origin push.
 
-Status: Partial: required repositories, local checkpoints, independent setup/design/construction reviews, including corrections, A2 pass and A3 native pass recorded. Actual Code replay evidence now passes the [affected A3 delivery selector](test_run_A3_integration_delivery_20261213_recovered.log). dependent quality/documentation exit, handover acceptance and closure remain open. No regression required.
+Status: Partial: required repositories, local checkpoints, independent setup/design/construction reviews, including corrections, A2 pass and A3 native pass recorded. Actual Code replay evidence now passes the [affected A3 delivery selector](test_run_A3_integration_delivery_20261213_recovered.log). Quality3 accepts Phase4; final documentation exit, handover and closure remain open. No regression required.
 
 ## R10 — mandatory
 
@@ -80,7 +80,7 @@ Source: PO screenshot/gallery instructions.
 
 Capture major actual UI states as they occur, readable window/viewport captures and indexed offline gallery with working navigation/evidence links; use captures in demo/deck.
 
-Status: Partial: twenty-two actual window captures and readable crops indexed in [gallery](screenshots/index.html) and slides. Report/print and gallery/archive navigation are now observed; terminal outcome captures13–22 now record real actions/results. Exact failures and alternatives in [audit](sprint_E.32_acceptance_remaining.md#major-interaction-screenshots-and-gallery--r10).
+Status: Passed for current local evidence: twenty-nine actual window captures and readable crops indexed in [gallery](screenshots/index.html) and slides. Report/print and gallery/archive navigation are now observed; terminal outcome captures13–22 now record real actions/results. Exact failures and alternatives in [audit](sprint_E.32_acceptance_remaining.md#major-interaction-screenshots-and-gallery--r10).
 
 ## R11 — mandatory
 

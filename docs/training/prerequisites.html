@@ -19,7 +19,7 @@
   <main>
     <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
     <h1>Foundation training prerequisites</h1>
-    <p>Start here on a new desktop. Install the tools for your mode and verify GitHub access. For database exercises, choose the <a href="#apex-lab-setup">local Podman lab</a> or the <a href="#existing-oracle-database">existing Oracle database route</a>.</p>
+    <p>Start here to prepare or verify your desktop. Install the tools for your mode and verify GitHub access. For database exercises, choose the <a href="#apex-lab-setup">local Podman lab</a> or the <a href="#existing-oracle-database">existing Oracle database route</a>.</p>
 
     <h2 id="database-requirements">Which tutorials need a database?</h2>
     <ul>
@@ -44,13 +44,13 @@ python3 --version</code></pre>
     <pre><code>podman --version</code></pre>
 
     <h3 id="macos-tools">Install and select tools on macOS</h3>
-    <p>This E.32 source edition is pending final visual/publication acceptance. The fixed candidate tag below is for prepublication Foundation rehearsal only; final APEX_CICD tutorial acquisition remains unqualified. Use supported macOS with Apple Command Line Tools. If Homebrew is absent, follow the official <a href="https://brew.sh/">Homebrew installation</a> and its shell instructions. On Apple Silicon its native command is /opt/homebrew/bin/brew; Intel installations normally use /usr/local/bin/brew. The checksum-pinned historical vendor downloads below support Apple Silicon. Windows/Linux setup execution remains deferred.</p>
+    <p>This edition uses the immutable, qualified E.32 tool snapshot below. Existing compatible tools and an existing selected lab are supported; a separate clean macOS desktop is not required. Use supported macOS with Apple Command Line Tools. If Homebrew is absent, follow the official <a href="https://brew.sh/">Homebrew installation</a> and its shell instructions. On Apple Silicon its native command is /opt/homebrew/bin/brew; Intel installations normally use /usr/local/bin/brew. The checksum-pinned historical vendor downloads below support Apple Silicon. Windows/Linux setup execution remains deferred.</p>
     <pre><code>xcode-select --install</code></pre>
     <p>Install the native bootstrap tools if absent. This installs tools only, without creating a VM or database.</p>
     <pre><code>/opt/homebrew/bin/brew install git gh python
 export PATH="/opt/homebrew/bin:$PATH"</code></pre>
     <p>Start anywhere in a fresh Bash session. Choose an unused home checkout. The adapter discovers native Homebrew with a minimal PATH, asks it for current stable releases, and installs new selections. Existing explicit selections remain until you change them. The final summary shows requested/resolved/actual releases, full builds and executable paths, plus a keepable printable HTML page.</p>
-    <p>The prepublication candidate repository is private. Accept the owner’s invitation using your existing authorized GitHub account first. Native GitHub CLI is installed above and its Homebrew bin directory is explicitly on PATH. On Intel use /usr/local/bin for both commands. Authenticate and configure Git HTTPS before cloning; these steps do not grant missing repository access. Do not put tokens in URLs or files.</p>
+    <p>The versioned E.32 tool repository is private. Accept the owner’s invitation using your existing authorized GitHub account first. Native GitHub CLI is installed above and its Homebrew bin directory is explicitly on PATH. On Intel use /usr/local/bin for both commands. Authenticate and configure Git HTTPS before cloning; these steps do not grant missing repository access. Do not put tokens in URLs or files.</p>
     <pre><code>gh auth login --hostname github.com --git-protocol https --web
 gh auth setup-git --hostname github.com</code></pre>
     <pre><code>FOUNDATION_CHECKOUT="$HOME/foundation-setup"
@@ -280,7 +280,7 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
-    <h3>2.1.0 · Source draft, 2026-12-13 UTC</h3><ol><li>Add native macOS tool setup, explicit/retained versions and private environment handoff.</li><li>Replace both prepared-cache PATH reconstructions with validated selected-tool exports. Final live visual/publication verification remains pending.</li></ol>
+    <h3>2.1.0 · 2026-12-13 UTC</h3><ol><li>Add native macOS tool setup, explicit/retained versions and private environment handoff.</li><li>Replace both prepared-cache PATH reconstructions with validated selected-tool exports, retaining the exact lesson-qualified Java and SQLcl builds.</li></ol>
     <h3>2.0.0 · Updated 2026-12-13 10:45 UTC</h3>
     <ol><li>Require explicit --replace for selected-stack recreation; existing resources are reported unchanged and other stacks remain.</li><li>Remove the former preservation/overwrite flags and distinguish cached access hints from verified readiness. Runtime checks were not run at the Product Owner’s request.</li></ol>
     <h3>1.3.0 · Updated 2026-12-13 01:15 UTC+01:00</h3>

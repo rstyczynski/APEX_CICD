@@ -4,7 +4,7 @@
 
 ## 2.1.0
 
-Source draft updated 2026-12-13 UTC. Publication and final visual verification pending.
+Updated 2026-12-13 UTC. E.32 qualifies native setup/readiness and real terminal/browser/report interactions on the documented existing Mac; the Product Owner removed the separate clean macOS prerequisite. Coordinated source/Pages publication and live verification are recorded in [E.32 publication](../../progress/E.32/sprint_E.32_publication.md).
 
 1. Add native macOS latest-stable/explicit/retained tool selections with private home configuration and printable reports.
 2. Replace both prepared-cache PATH handoffs with validated selected executable exports and preserve the lesson’s exact Java/SQLcl builds. [E.32 verification](../../progress/E.32/sprint_E.32_tests.md).

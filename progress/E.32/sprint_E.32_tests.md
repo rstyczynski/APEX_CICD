@@ -1,6 +1,8 @@
 # E.32 functional and quality verification
 
-Construction review passed after five rounds. Formal A2 passes; A3 native selector passes and the affected A3 delivery selector now passes after actual Code UI replay. The clean-desktop learner release checklist remains open. Regression:none is explicit PLAN/PO scope, not an omitted completion gate. [Design/test specification](sprint_E.32_design.md#test-specification) owns the exact selectors; [requirements](sprint_E.32_requirements_evidence.md) owns acceptance coverage.
+Current scope: the Product Owner [removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md) on13 December2026. Existing-host native/UI evidence remains valid within its recorded limits. Any clean-desktop blocker statements below are historical and superseded; final release/live verification and configured phase/closure checks continue.
+
+Construction review passed after five rounds. Formal A2 passes; A3 native selector passes and the affected A3 delivery selector now passes after actual Code UI replay. Independent quality3 accepts Phase4; remaining Phase5 release/live/documentation checks are recorded separately. Regression:none is explicit PLAN/PO scope, not an omitted completion gate. [Design/test specification](sprint_E.32_design.md#test-specification) owns the exact selectors; [requirements](sprint_E.32_requirements_evidence.md) owns acceptance coverage.
 
 ## Development observations
 
@@ -22,7 +24,7 @@ The native environment is the prepared Apple Silicon Mac with explicit home priv
 
 ## Visual and handover checks
 
-Twenty-two actual isolated application captures are retained. Following the dated capture outage, Code recovered through Finder; standard/compatible/refusal/recovery terminal and disable/regenerate interactions now pass. Report HTML/print/PDF and gallery/archive navigation also pass. All new terminal previews and changed slide renders were visually inspected. These are prepared-host observations; the clean macOS learner acquisition/bootstrap replay and dependent tutorial release/final handover remain required. [Capture gap](screenshots/capture-gap.md).
+Twenty-nine actual isolated application captures are retained. Following the dated capture outage, Code recovered through Finder; standard/compatible/refusal/recovery terminal and disable/regenerate interactions now pass. Report HTML/print/PDF and gallery/archive navigation also pass. All new terminal previews and changed slide renders were visually inspected. These are existing-host observations accepted by the PO scope decision. The exact final acquisition/bootstrap replay now passes; release/live verification and final documentation acceptance remain pending. [Capture gap](screenshots/capture-gap.md).
 
 ## Artifacts
 
@@ -66,3 +68,7 @@ This closes the prepared-host integrated-terminal access/replay gap. It does not
 `tests/run.sh --integration --new-only /private/tmp/e32-delivery-only.manifest` passed the unchanged test_readiness_delivery selector (1 test,0 failures), resolving25,266 local links at execution. [Formal A3 delivery log](test_run_A3_integration_delivery_20261213_recovered.log). The remaining clean-desktop learner release checklist is outside this narrower selector and remains mandatory. A2/native/hosted results remain source-bound because product code and qualified inputs are unchanged; regression remains excluded. New archive links are checked separately after the final refresh.
 
 Final preservation checks: [current archive/privacy/credential/reference audit](tests/recovered-ui-preservation-audit.log) verifies150 native and151 persisted complete unreviewed CUA omissions (the exact one-call difference is documented),27 retained reviewed results,484 changed/new files without credential matches and10,955 affected local references/anchors. The earlier full unchanged baseline and formal recovered delivery pass remain separately identified. [Documentation8](sprint_E.32_documentation_review-8.md) independently rechecks the corrected evidence claims. The final history snapshot163356638298Z covers142 accessible conversation messages and1,271 tool records with48 reviewed accessible images; later validation/commit/final-reply records require a subsequent continuation export. Complete coverage is not claimed.
+
+## Phase4 accepted after scope change
+
+[Independent quality3](sprint_E.32_quality_review-3.md) accepts all selected A2/A3 evidence and confirms no other mandatory Phase4 criterion was waived. The separate clean macOS prerequisite is removed by the PO. Source and functional inputs are unchanged; actual native/UI qualification retains its recorded proof limits. Phase5 release/live/documentation/handover checks continue. Board rows now record tested, with PLAN still Progress.

@@ -178,5 +178,68 @@
     "observed": "The no-html check passes, test confirms no HTML file, and report regenerates a historical HTML from JSON; HTML_DISABLE_REGENERATE_OK is visible.",
     "evidence": "../tests/ui-execution-20261213.md",
     "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "23-release-fresh-bash-entry.png",
+    "preview": "23-release-fresh-bash-entry-framed.png",
+    "scenario": "Final learner fresh Bash entry",
+    "observed": "A new Code Bash terminal begins in the home directory with explicitly minimal PATH=/usr/bin:/bin. This is the documented existing Mac, not an unrun clean OS.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact content crop(100, 70, 2035, 390); full app original retained."
+  },
+  {
+    "file": "24-release-immutable-acquisition.png",
+    "preview": "24-release-immutable-acquisition-framed.png",
+    "scenario": "Final immutable tool acquisition",
+    "observed": "Native bootstrap finds installed Git/GitHub CLI/Python; the displayed clone route acquires the fixed E.32 source17dff0380da3f78acebeb7376d93153aa87cda56 in a new learner-owned home checkout.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact content crop(100, 70, 2035, 1735); full app original retained."
+  },
+  {
+    "file": "25-release-acquired-setup-ready.png",
+    "preview": "25-release-acquired-setup-ready-framed.png",
+    "scenario": "Setup passes from the acquired checkout",
+    "observed": "Actual latest-stable setup from the newly acquired immutable source passes15 checks/seven clients and emits default JSON/HTML/FOUNDATION_READY, with a separate private configuration.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact content crop(100, 70, 2035, 1735); full app original retained."
+  },
+  {
+    "file": "26-release-next-check-path-refused.png",
+    "preview": "26-release-next-check-path-refused-framed.png",
+    "scenario": "Additional next-check uses a wrong test path",
+    "observed": "The qualified Java/SQLcl setup and native versions pass, then an extra maintainer verification command points to a source-only receiver directory without the helper and returns No such file or directory. This is preserved as an actual execution error, not a product/manual success.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact content crop(100, 70, 2035, 1735); full app original retained."
+  },
+  {
+    "file": "27-release-qualified-handoff-recovered.png",
+    "preview": "27-release-qualified-handoff-recovered-framed.png",
+    "scenario": "Correct lesson helper verifies handoff",
+    "observed": "The actual E.29 helper from the progress checkout receives explicit public loopback selection variables, verifies10 tools/authentication conditions, prints E29_TOOLCHAIN_READY and exits0. No lab is replaced.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact content crop(100, 70, 2035, 1735); full app original retained."
+  },
+  {
+    "file": "28-release-local-prerequisites.png",
+    "preview": "28-release-local-prerequisites.png",
+    "scenario": "Final prerequisite edition local inspection",
+    "observed": "Actual local page introduction and tool overview. The address contains a macOS fragment, but the section is outside this viewport; capture29 supplies targeted section evidence.",
+    "requirement": "R1/R7/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact application-window crop x0\u20131464/y0\u2013950 from the supported capture; unrelated monitor padding excluded before versioning."
+  },
+  {
+    "file": "29-release-local-macos-section.png",
+    "preview": "29-release-local-macos-section.png",
+    "scenario": "Revised macOS condition and native bootstrap",
+    "observed": "After Find positions the macOS heading, the actual viewport shows existing compatible tools/lab supported, separate clean macOS not required, and the native Homebrew bootstrap. The immutable acquisition is separately evidenced by capture24.",
+    "requirement": "R1/R8/R10",
+    "evidence": "../tests/release-entry-execution.md",
+    "framing": "Exact application-window crop (0,0,1464,950); monitor padding removed before versioning."
   }
 ]

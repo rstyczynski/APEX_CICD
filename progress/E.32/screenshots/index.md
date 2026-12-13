@@ -133,3 +133,45 @@ Requirements R7/R8/R10. [Image](21-code-recovered-e29-ready.png) · [Evidence](.
 The no-html check passes, test confirms no HTML file, and report regenerates a historical HTML from JSON; HTML_DISABLE_REGENERATE_OK is visible.
 
 Requirements R7/R8/R10. [Image](22-code-html-disable-regenerate.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 23. Final learner fresh Bash entry
+
+A new Code Bash terminal begins in the home directory with explicitly minimal PATH=/usr/bin:/bin. This is the documented existing Mac, not an unrun clean OS.
+
+Requirements R1/R7/R8/R10. [Image](23-release-fresh-bash-entry.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 24. Final immutable tool acquisition
+
+Native bootstrap finds installed Git/GitHub CLI/Python; the displayed clone route acquires the fixed E.32 source17dff0380da3f78acebeb7376d93153aa87cda56 in a new learner-owned home checkout.
+
+Requirements R1/R7/R8/R10. [Image](24-release-immutable-acquisition.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 25. Setup passes from the acquired checkout
+
+Actual latest-stable setup from the newly acquired immutable source passes15 checks/seven clients and emits default JSON/HTML/FOUNDATION_READY, with a separate private configuration.
+
+Requirements R1/R7/R8/R10. [Image](25-release-acquired-setup-ready.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 26. Additional next-check uses a wrong test path
+
+The qualified Java/SQLcl setup and native versions pass, then an extra maintainer verification command points to a source-only receiver directory without the helper and returns No such file or directory. This is preserved as an actual execution error, not a product/manual success.
+
+Requirements R1/R7/R8/R10. [Image](26-release-next-check-path-refused.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 27. Correct lesson helper verifies handoff
+
+The actual E.29 helper from the progress checkout receives explicit public loopback selection variables, verifies10 tools/authentication conditions, prints E29_TOOLCHAIN_READY and exits0. No lab is replaced.
+
+Requirements R1/R7/R8/R10. [Image](27-release-qualified-handoff-recovered.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 28. Final prerequisite edition local inspection
+
+Actual local page introduction and tool overview. The address contains a macOS fragment, but the section is outside this viewport; capture29 supplies targeted section evidence.
+
+Requirements R1/R7/R8/R10. [Image](28-release-local-prerequisites.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 29. Revised macOS condition and native bootstrap
+
+After Find positions the macOS heading, the actual viewport shows existing compatible tools/lab supported, separate clean macOS not required, and the native Homebrew bootstrap. The immutable acquisition is separately evidenced by capture24.
+
+Requirements R1/R8/R10. [Image](29-release-local-macos-section.png) · [Evidence](../tests/release-entry-execution.md)

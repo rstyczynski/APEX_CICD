@@ -1,6 +1,6 @@
 # Prepare Foundation tools and check your lesson
 
-Draft E.32 learner reference. Native functional qualification and prepared-host terminal/browser interaction checks pass. Clean macOS learner acquisition/bootstrap qualification and tutorial publication/live verification remain pending.
+Draft E.32 learner reference. Native functional qualification and prepared-host terminal/browser interaction checks pass. A separate clean macOS desktop is not required. Final tutorial publication/live verification remains pending.
 
 [Walkthrough](sprint_E.32_increment_demo.md) · [Foundation prerequisites](../../docs/training/prerequisites.html) · [Requirement evidence](sprint_E.32_requirements_evidence.md)
 
@@ -19,7 +19,7 @@ On an Intel Mac with native Homebrew, use `/usr/local/bin/brew` and `/usr/local/
 
 ### Acquire the setup checkout
 
-For this prepublication rehearsal, the fixed E.32 candidate tag supplies Foundation and its runtime helpers. It is not a released tutorial edition. Final acquisition from APEX_CICD remains pending release qualification.
+The immutable qualified E.32 tool snapshot supplies Foundation and its runtime helpers. Its fixed tag and source identity are retained in the release evidence; the tag name is historical. The shared prerequisites use the same acquisition route.
 
 Start anywhere in a new Bash terminal. The following sequence creates a new named directory under your home and gets the setup code; choose another unused directory if it already exists. The fixed candidate repository is private. The preceding native bootstrap installs GitHub CLI and explicitly exposes native Homebrew tools in this fresh terminal. First accept the owner’s invitation using your existing authorized GitHub account, then authenticate/configure Git HTTPS below before cloning. These commands do not grant repository access; ask the owner if the invitation or access is absent. Do not copy tokens into remote URLs or files.
 
@@ -254,7 +254,7 @@ Open the HTML in your browser to use Print / Save PDF. Select a fresh output nam
 
 ## Use the same route in VS Code
 
-Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains actual fresh-shell/setup captures and the recovered Code standard, retained-compatible, wrong-build refusal and recovery outcomes in captures13–22. Report rendering, print/PDF and gallery/archive navigation were also exercised. These prepared-host interactions support the native checks; the separate clean macOS learner acquisition/bootstrap replay and tutorial release remain pending.
+Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains actual fresh-shell/setup captures and the recovered Code standard, retained-compatible, wrong-build refusal and recovery outcomes in captures13–22. Report rendering, print/PDF and gallery/archive navigation were also exercised. These prepared-host interactions support the native checks; the separate clean macOS desktop requirement has been removed; tutorial release/live verification remains pending.
 
 ## Supporting evidence and limits
 

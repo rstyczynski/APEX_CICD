@@ -1,6 +1,8 @@
 # E.32 resumable handover
 
-Sprint E.32 remains in Progress. The implementation and evidence below are a reviewable candidate; prepared-host integrated-terminal standard/compatible/refusal/recovery, report/print and gallery/archive navigation now pass. Clean-desktop learner qualification, tutorial publication and final handover acceptance remain open. PBI-137 and PBI-138 are not declared complete.
+Current scope: the Product Owner [removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md) on13 December2026. Existing-host native/UI evidence remains valid within its recorded limits. Any clean-desktop blocker statements below are historical and superseded; final release/live verification and configured phase/closure checks continue.
+
+Sprint E.32 remains in Progress. The implementation and evidence below are a reviewable candidate; prepared-host integrated-terminal standard/compatible/refusal/recovery, report/print and gallery/archive navigation now pass. Tutorial publication/live verification and final handover acceptance remain open. PBI-137 and PBI-138 are not declared complete.
 
 ## Deliverables
 
@@ -14,19 +16,19 @@ Native checks exercise the existing selected local stack and fresh minimal-PATH 
 
 ## Resume acceptance
 
-Code control and all three prepared-host terminal journeys now pass; see the latest section below. Provide a clean macOS learner desktop for the mandatory fresh-desktop replay, qualify the tutorial release, verify publication live, and complete final dependent audits/reviews and closure. Gallery, screenshots and formal delivery evidence are refreshed after the recovered UI run.
+Code control and all three prepared-host terminal journeys now pass; see the latest section below. The separate clean macOS requirement has been removed. The current tutorial entry points pass on the documented existing host. Verify publication live and complete final dependent audits/reviews and closure. Gallery, screenshots and formal delivery evidence are refreshed after the recovered UI run.
 
-See the [capture failure evidence](screenshots/capture-gap.md) and [documentation audit](sprint_E.32_documentation_audit.md). An unavailable convenience tool is not treated as a blocker: native tools, hosted checks, artifact generation, static validation and archival work continue independently. Code control has recovered and actual prepared-host UI acceptance passes. The separate clean-desktop learner prerequisite is now the confirmed external dependency.
+See the [capture failure evidence](screenshots/capture-gap.md) and [documentation audit](sprint_E.32_documentation_audit.md). An unavailable convenience tool is not treated as a blocker: native tools, hosted checks, artifact generation, static validation and archival work continue independently. Code control has recovered and actual prepared-host UI acceptance passes. No separate clean-desktop access is required after the PO scope decision.
 
 ## Verification and review decision
 
-Current formal A2 passes nineteen methods. Current native A3 passes both qualified lesson routes, actual repository access, read-only refusals, selected executable handoff and preserved workload/private-record observations. Hosted run49123086806 proves actual PR1 review access and publication refusal with the same full read-only token; a contents-only token cannot substitute for PR access. The [recovered A3 delivery selector](test_run_A3_integration_delivery_20261213_recovered.log) now passes1/1 with actual UI observations and25,266 resolved local references. [Quality review2](sprint_E.32_quality_review-2.md) finds no further independently fixable quality gap. [Documentation review2](sprint_E.32_documentation_review-2.md) verifies all preflight corrections and the supplied25-slide package; those older decisions describe the earlier candidate; the latest documentation review covers current recovered UI evidence. Final clean-desktop/live release handover remains open. These decisions preserve PLAN Progress and board implemented_partially/unit_tested. Neither assigned PBI is closed.
+Current formal A2 passes nineteen methods. Current native A3 passes both qualified lesson routes, actual repository access, read-only refusals, selected executable handoff and preserved workload/private-record observations. Hosted run49123086806 proves actual PR1 review access and publication refusal with the same full read-only token; a contents-only token cannot substitute for PR access. The [recovered A3 delivery selector](test_run_A3_integration_delivery_20261213_recovered.log) now passes1/1 with actual UI observations and25,266 resolved local references. [Quality review2](sprint_E.32_quality_review-2.md) finds no further independently fixable quality gap. [Documentation review2](sprint_E.32_documentation_review-2.md) verifies all preflight corrections and the supplied25-slide package; those older decisions describe the earlier candidate; the latest documentation review covers current recovered UI evidence. Final live release handover remains open. Quality review3 accepts Phase4. PLAN remains Progress and both assigned board rows are tested. Neither assigned PBI is closed until final release/documentation/closure.
 
 ## Resumable source and publication
 
 The reviewed functional checkpoint is9d4f43c33e747ac706ef11cad819e7f6347dbde6. The final archival follow-up is on [APEX_CICD branch codex/e32-execution](https://github.com/rstyczynski/APEX_CICD/tree/codex/e32-execution); it preserves all current source/evidence while leaving main’s tutorial release unchanged. Scoped changes are mirrored into the primary working checkout without resetting its unrelated work; its original HEAD is preserved. The local execution clone remains available for continuing the current-source tests. The fixed companion candidate-v2 tag is the verified prepublication acquisition route; it is not sprint closure or a released tutorial edition.
 
-The [same-chat continuation record](sprint_E.32_continuation_20261213T1453.md) preserves the preceding result/new request, verifies source/evidence freshness and records dated access failures followed by verified Code recovery, actual terminal outcomes and the passing delivery selector. Closure remains pending on the clean-desktop learner replay and dependent release/final acceptance.
+The [same-chat continuation record](sprint_E.32_continuation_20261213T1453.md) preserves the preceding result/new request, verifies source/evidence freshness and records dated access failures followed by verified Code recovery, actual terminal outcomes and the passing delivery selector. Closure remains pending on release/live verification and final acceptance.
 
 
 ## Latest access state — sixth continuation, 2026-12-13

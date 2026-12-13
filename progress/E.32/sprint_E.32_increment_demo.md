@@ -1,6 +1,8 @@
 # E.32 increment demonstration and slide walkthrough
 
-This is a resumable demonstration candidate. It distinguishes verified prepared-host native/UI execution from the pending clean-desktop learner qualification. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
+Scope update: [the PO removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md). Existing-host native/UI verification is accepted; historical blocker sections below are superseded for that requirement.
+
+This is a resumable demonstration candidate. It distinguishes verified prepared-host native/UI execution from the remaining release/live verification. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
 
 ## Goal and native responsibilities — slides 1–5
 
@@ -8,7 +10,7 @@ The cover and agenda introduce PBI-137 tool installation/selection and PBI-138 l
 
 ## Start a fresh shell and select tools — slides 6–10
 
-Follow the learner manual from acquisition, native prerequisites and setup, then explicitly select the source-qualified Java/SQLcl build. The manual explains the installer and environment adapter before invocation; use its full executable sequence. Slide 7 includes the actual minimal-PATH Bash starting state; slide 9 lists observed native latest-stable versions. E.29 and E.30 keep distinct qualified SQLcl builds. The standard and retained-compatible commands and visible outcomes are now recorded in the UI execution record and gallery captures13–22. These prepared-host interactions do not establish clean-desktop acquisition/bootstrap.
+Follow the learner manual from acquisition, native prerequisites and setup, then explicitly select the source-qualified Java/SQLcl build. The manual explains the installer and environment adapter before invocation; use its full executable sequence. Slide 7 includes the actual minimal-PATH Bash starting state; slide 9 lists observed native latest-stable versions. E.29 and E.30 keep distinct qualified SQLcl builds. The standard and retained-compatible commands and visible outcomes are now recorded in the UI execution record and gallery captures13–22. These actual existing-host interactions are accepted under the PO scope decision; no clean-OS execution is claimed.
 
 Before the dependent lesson command, use checked assignment followed by evaluation. A failed/missing provider must prevent the next command. Never use an unchecked `eval "$(...)"` sequence. The negative native handoff tests inspect exit codes and absence of the next-step marker.
 
@@ -24,11 +26,11 @@ The manual explains the safe snapshot and HTML regeneration adapter before the c
 
 ## Timings, reviews and remaining acceptance — slides 21–25
 
-Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality exit and documentation acceptance remain open while the clean-desktop learner replay and dependent live tutorial release remain unverified. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
+Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality3 accepts Phase4. Phase5 final release/live verification and documentation acceptance remain open. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
 
 ## Ordered executable rehearsal
 
-These stages rehearse PBI-137/R1–R3 and PBI-138/R4–R8 on the prepared Mac. The native harness runs equivalent commands using unique private configuration/output paths and the fixed lesson refs; actual Code GUI inspection now passes with explicit maintainer test paths, while the exact home-path acquisition/bootstrap and clean-desktop learner replay remain pending. Run from a fresh Bash with an unused setup checkout. Keep commands in this order; E.30 has its own independent selection below. Do not copy test-maintainer temporary paths from evidence.
+These stages rehearse PBI-137/R1–R3 and PBI-138/R4–R8 on the prepared Mac. The native harness runs equivalent commands using unique private configuration/output paths and the fixed lesson refs; actual Code GUI inspection now passes with explicit maintainer test paths, while the current acquisition/bootstrap now passes the actual final learner-entry replay on the accepted existing host; no separate clean macOS desktop is required. Run from a fresh Bash with an unused setup checkout. Keep commands in this order; E.30 has its own independent selection below. Do not copy test-maintainer temporary paths from evidence.
 
 ### Stage A — acquire and install, slides 6–9
 
@@ -174,7 +176,7 @@ Expect exit1, FOUNDATION_ACTION_REQUIRED and SQLcl mismatch with blocked Oracle;
 
 ### Stage F — retain and inspect reports, slides 16–20
 
-Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay now passes on the prepared Mac; the exact clean-desktop learner replay remains pending.
+Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay now passes on the prepared Mac; the clean macOS gate has been removed and final live release verification remains pending.
 
 ## Presentation verification
 

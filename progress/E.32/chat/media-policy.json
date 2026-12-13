@@ -395,6 +395,61 @@
       "file": ".local-apex/e32/presentation/renders/slide-15.png",
       "sha256": "ba6f082bf55d4ea14b63655f86783f0bf764fa12644090f8455eef3c641ff446",
       "pixelIdentity": "(1280, 720)204f82a2ab0f2085631faf3aadb6a0359fbdaeb79c53def06812fa36cc8f773a"
+    },
+    {
+      "file": "progress/E.32/screenshots/26-release-next-check-path-refused.png",
+      "sha256": "94a1b4fa4bf8811a2bcf2260ed5f97d6dfb9625f42473460c1dc9323318b590c",
+      "pixelIdentity": "(2880, 1800)68b2805e54ecd4364ffe9bcabfc62a688cf5799ba881fe196a98ffef9e53c1ed"
+    },
+    {
+      "file": "progress/E.32/screenshots/27-release-qualified-handoff-recovered.png",
+      "sha256": "3e18ca9019e6eb5899746d7a53bf0082e4cf81e3427ac3a0f8dc520f4947ad86",
+      "pixelIdentity": "(2880, 1800)fcccd5da20b2e87ee59358c71c68e8fb2765f6c39c18e088b8eda88abd0ea240"
+    },
+    {
+      "file": "progress/E.32/screenshots/24-release-immutable-acquisition.png",
+      "sha256": "f40a72a9ab1a0765adb42a1c45ca88bd312ef50686032c6392f28d7803959be9",
+      "pixelIdentity": "(2880, 1800)9fe3d43977c64daf679bdf454b01a38480f09805a67b52a93f6c472568a009b1"
+    },
+    {
+      "file": "progress/E.32/screenshots/26-release-next-check-path-refused-framed.png",
+      "sha256": "1a38f2e3cbed6330cdfb1ea650cee825c6f278e02ba8a43f649f8d5a6e4e3024",
+      "pixelIdentity": "(1935, 1665)765f01b07da4d87f40ac85b05444a1baa78549983d4e6cf293b7c6063112d3d7"
+    },
+    {
+      "file": "progress/E.32/screenshots/23-release-fresh-bash-entry-framed.png",
+      "sha256": "4e77ba3cd0346142b3b32c0bd7462be5e3616b03e1c2634dce0e5c838e7dc0ef",
+      "pixelIdentity": "(1935, 320)cdffef6c9db4a268b6c553a56a14a9b275f3cbec14f08f400b34d2d2c6c31445"
+    },
+    {
+      "file": "progress/E.32/screenshots/25-release-acquired-setup-ready-framed.png",
+      "sha256": "17babbd5dbecf2ec75bca54178aad9fff0c3d4cc4e35aa70ab95b07b115f5447",
+      "pixelIdentity": "(1935, 1665)a46e8f27d7c3caa24efaab1c38a6fd3c694ea533fa147d31b230541df12d8f15"
+    },
+    {
+      "file": "progress/E.32/screenshots/23-release-fresh-bash-entry.png",
+      "sha256": "87536485953a74c42aed4792d63f3e2515f9836cb2fa616054e934acff6342b4",
+      "pixelIdentity": "(2880, 1800)43de89f06394a9e20763d3f8310c2105659ab75be662920a461f0034ef8be41b"
+    },
+    {
+      "file": "progress/E.32/screenshots/24-release-immutable-acquisition-framed.png",
+      "sha256": "8a4f833e2ef9365fb4b218322cd5c25fcb3e99f7afee97ffeb51d3e97fc632fd",
+      "pixelIdentity": "(1935, 1665)2f7b54f09c2c7ba5a899f893edddbf872d593abaaa84c64863bddcbb84dea06f"
+    },
+    {
+      "file": "progress/E.32/screenshots/27-release-qualified-handoff-recovered-framed.png",
+      "sha256": "0ba01986a39f42d455843e7f1a9ed001b717fdbf5004f2c391a22f79f45d5069",
+      "pixelIdentity": "(1935, 1665)48d8a84c7e117468aaf2233cac3cafa9cdce70fe73d822647aa98999351a359b"
+    },
+    {
+      "file": "progress/E.32/screenshots/28-release-local-prerequisites.png",
+      "sha256": "448d54f9e6400c5c1b2dc07b3a050cfa6a1385b6557302e1b9293160980c86db",
+      "pixelIdentity": "(1464, 950)0c3174bd4b3ebf71776eec075ca8d78df59475ac39a4d71bad7304f1095d9986"
+    },
+    {
+      "file": "progress/E.32/screenshots/25-release-acquired-setup-ready.png",
+      "sha256": "78fcebdd7e6226076c9d26691a7212ca82712970acd87141b3da094854f41ebe",
+      "pixelIdentity": "(2880, 1800)8bd1bc090dfe971663c45c1b80ab90b95ec33dc5a93a6292bc7a054f56e7f108"
     }
   ]
 }

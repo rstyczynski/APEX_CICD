@@ -1,6 +1,6 @@
 # Sprint E.32 implementation
 
-Status: construction reviewed in rounds1–5; formal A2 and native A3 pass, delivery/visual acceptance pending. [Design](sprint_E.32_design.md) · [Requirements](sprint_E.32_requirements_evidence.md) · [Operating reference](sprint_E.32_user_manual.md).
+Status: construction reviewed in rounds1–5; formal A2, native A3 and recovered delivery/UI acceptance pass. Phase4 accepted by quality3; final release/documentation/closure remains pending. [Design](sprint_E.32_design.md) · [Requirements](sprint_E.32_requirements_evidence.md) · [Operating reference](sprint_E.32_user_manual.md).
 
 ## PBI-137
 
@@ -24,6 +24,6 @@ Implementation decisions: retain configured versions by default and require expl
 
 ## Validation and remaining work
 
-Nineteen focused unit methods pass formal A2; their doubles establish contracts only. Native latest/default setup, qualified E.29 selection and selected target checks pass separately. The complete native harness and delivery selector are implemented for the formal A2/A3 sequence. [Test record](sprint_E.32_tests.md) owns formal results, source freshness and limits. [Capture gap](screenshots/capture-gap.md) records the current external UI access failure. Every rendered deck slide has been inspected offline, including changed commands, screenshots and ending; package/font/bullet/import checks pass. No native PowerPoint/browser/print acceptance, PBI completion or sprint closure is claimed. Token accounting is not exposed and is not invented.
+Nineteen focused unit methods pass formal A2; their doubles establish contracts only. Native latest/default setup, qualified E.29 selection and selected target checks pass separately. The complete native harness and delivery selector are implemented for the formal A2/A3 sequence. [Test record](sprint_E.32_tests.md) owns formal results, source freshness and limits. [Capture history](screenshots/capture-gap.md) records dated failures and verified recovery. Every rendered deck slide has been inspected offline, including changed commands, screenshots and ending; package/font/bullet/import checks pass. Actual native-browser/report/print and Code terminal acceptance now passes. No native PowerPoint playback, PBI completion or sprint closure is claimed at this prepublication checkpoint. Token accounting is not exposed and is not invented.
 
-The sixth continuation also fixes [BUG-201](sprint_E.32_bugs.md#bug-201-per-string-chat-redaction-can-leave-sibling-browser-metadata) in the sprint's required archival tooling. A shared whole-result privacy boundary and reviewed result identities replace per-string trust for unverified CUA responses; isolated privacy tests and independent documentary recheck qualify the correction. Core Foundation source/native qualification is unchanged, and actual UI acceptance remains open.
+The sixth continuation also fixes [BUG-201](sprint_E.32_bugs.md#bug-201-per-string-chat-redaction-can-leave-sibling-browser-metadata) in the sprint's required archival tooling. A shared whole-result privacy boundary and reviewed result identities replace per-string trust for unverified CUA responses; isolated privacy tests and independent documentary recheck qualify the correction. Core Foundation source/native qualification is unchanged, and actual UI acceptance subsequently passed.
