@@ -1209,3 +1209,42 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** A new exercise folder still requests `E30_LEARNER` and app `830016`. With that target in use, setup stops at `ORA-20401`.
 - **Fix.** Allocate a free app and matching schema per run. Use the run’s own saved mapping and retain cleanup support for the legacy target. [E.30 changelog](progress/E.30/sprint_E.30_version_history.md#version-history)
 - **Verification.** Two fresh exercise targets installed the baseline on the occupied local PDB. Each cleanup preserved the other live app. [Replay](progress/E.30/tests/independent-learner-targets.md)
+
+## BUG-193 — Installer starts database work without checking VM capacity
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, native Oracle/APEX/ORDS installation and VM inspection manual
+- **Severity** high
+- **Status** open — correction implemented locally; verification not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** The preserved another installation reached ORDS before the 12-GiB apex-cicd VM killed Java under global memory pressure. Five database containers and retained services shared that VM. The manual did not provide a clear sequence for reading VM/container memory and storage before installation. [Observed evidence and correction boundary](progress/bugs/e31-installer-corrections-20261213.md).
+- **Root cause.** Initialization checked pins, ownership and ports but did not admit against available CPU/memory/storage or account for retained versus selected replacement workloads.
+- **Fix.** Added native capacity admission before database work/cleanup, repeated storage/memory measurement after downloads, selected-only conservative reclaim accounting, and an immediate available-memory guard before ORDS Java startup. Added VM/container/volume/network/storage inspection instructions to the [manual](progress/E.31/sprint_E.31_user_manual.md#read-what-is-inside-the-apex-cicd-vm).
+- **Verification.** Not executed, as explicitly instructed. Focused assertions are prepared. Remains open until low-capacity refusal before mutation, replacement reclaim accounting and the affected real native paths are verified. No prior E.31 gate is claimed for this changed source.
+
+## BUG-194 — Native installation failure hides the failed stage and confirmed OOM cause
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, native installer diagnostics
+- **Severity** high
+- **Status** open — correction implemented locally; verification not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** ORDS Java was killed; the adapter reported only Native install failed; cached defaults retained. Native container events later proved exit137 and the VM journal identified OOM in that exact installer container. [Evidence](progress/bugs/e31-installer-corrections-20261213.md#observed-failures-before-correction).
+- **Root cause.** The native pipeline did not emit stage boundaries and the adapter discarded the nonzero exit detail without consulting native events/kernel evidence for the automatically removed installer container.
+- **Fix.** Added named native stages and stage/exit failure messages; correlate bounded Podman events with kernel OOM evidence before identifying the cause. Exit137 without matching evidence remains unconfirmed SIGKILL. No credential/raw kernel dump is emitted.
+- **Verification.** Assertions for matching and unrelated OOM evidence are prepared but not run. Remains open pending diagnostic verification under the explicit no-tests instruction.
+
+## BUG-195 — Default overwrite refuses the legacy shared network instead of replacing owned APEX data
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, default all-owned-stack/data replacement with unrelated workload retention
+- **Severity** high
+- **Status** open — correction implemented locally; verification not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** Default --install refused with Untargeted container uses selected network: e12-regression-db. Advising a new preserved stack avoided the required overwrite and contributed additional memory demand. [Observed command and evidence](progress/bugs/e31-installer-corrections-20261213.md#observed-failures-before-correction).
+- **Root cause.** The removal planner treated a shared network like shared database storage and made network deletion mandatory for replacement, even though native Podman can retain the network while replacing the owned containers and volumes.
+- **Fix.** Default replacement retains only a network required by an untargeted consumer, records/verifies its native identity in the existing home lifecycle record, and replaces the selected owned DB/ORDS/data/config/static resources. It does not switch to preservation or remove/disconnect e12-regression-db. Shared volume/secret consumers and standalone network removal remain guarded. The manual separates default overwrite from optional two-stack preservation.
+- **Verification.** Focused network-retention, owned-data selection and identity/retry assertions are added but not executed. Real legacy replacement and unrelated data/connectivity retention remain unverified for this correction. Keep open until verified; the closed sprint's earlier evidence is not retroactively changed.

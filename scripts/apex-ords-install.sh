@@ -4,6 +4,16 @@ cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 source "${APEX_CREDENTIALS_FILE:-.local-apex/credentials.env}"
 source scripts/apex-images.env
 source scripts/apex-lab-common.sh
+# Recheck immediately before the Java installer: workloads may grow after admission.
+available_kib=$(podman machine ssh "$APEX_PODMAN_CONNECTION" cat /proc/meminfo | awk '/^MemAvailable:/ {print $2}')
+if [[ ! $available_kib =~ ^[0-9]+$ ]]; then
+  echo 'ERROR: Cannot read VM available memory before ORDS installation.' >&2
+  exit 1
+fi
+if (( available_kib < 2097152 )); then
+  printf 'ERROR: Insufficient VM memory before ORDS installation: %s KiB available; need 2097152 KiB. Inspect VM workloads before retrying.\n' "$available_kib" >&2
+  exit 1
+fi
 # Keep matching static files in a named volume in the same VM.
 if [[ ${APEX_REUSE_SHARED_RESOURCES:-} != 1 ]]; then
   p exec --user root ${APEX_DB_CONTAINER} bash -c 'cp -r /tmp/apex/images/. /opt/apex-images/ && chmod -R a+rX /opt/apex-images'

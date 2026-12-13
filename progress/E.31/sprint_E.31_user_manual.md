@@ -1,6 +1,6 @@
 # Install or replace a Foundation Podman stack
 
-Status: native qualification and actual browser sign-in verified; see handover for release state. E.31 / PBI-136.
+Status: post-closure corrections for BUG-193–BUG-195 are implemented locally but have not been executed or tested, by Product Owner instruction. Earlier qualification applies to its recorded source revision, not this changed revision. E.31 / PBI-136.
 
 ## What the installer does
 
@@ -8,7 +8,17 @@ Use this platform installer from an APEX_CICD checkout on the qualified Apple Si
 
 **Initialization replaces every owned Oracle/APEX stack and its persisted data in the selected lab by default.** Choose `--preserve-existing` with a different stack name and unused ports when retaining an installation. Standalone cleanup deletes selected containers, database data, APEX static files, ORDS configuration, network and secret. It retains image downloads, private password cache and historical evidence. Ambiguous canonical names, foreign labels or unrelated resource consumers cause refusal before cleanup.
 
-Prerequisites are Bash, Python 3.11 or later, Git, curl, unzip, shasum and a running Podman machine/connection. Allow enough memory/disk for each independent database, in addition to retained workloads. This sprint qualifies the prepared apex-cicd engine with 4 CPUs, 12 GiB and a 50-GiB disk. The native bootstrap creates 6 GiB/30 GiB only when that engine is absent; the smaller bootstrap configuration is not the two-stack qualification environment. Review native VM capacity before adding another database. This sprint does not establish a fresh operating-system tool installation or vendor production support. The Foundation setup wrapper reuses its existing pinned Java/SQLcl tool download function. Native PROJECT operations are outside this installer, and lesson use still requires its exact SQLcl release/build.
+Prerequisites are Bash, Python 3.11 or later, Git, curl, unzip, shasum and installed Podman. Prepare the running Podman machine/connection as described below before inspecting the lab. Allow enough memory/disk for each independent database, in addition to retained workloads. This sprint qualifies the prepared apex-cicd engine with 4 CPUs, 12 GiB and a 50-GiB disk. This sprint does not establish a fresh operating-system tool installation or vendor production support. The Foundation setup wrapper reuses its existing pinned Java/SQLcl tool download function. Native PROJECT operations are outside this installer, and lesson use still requires its exact SQLcl release/build.
+
+### Where the installation lives
+
+On macOS, Oracle Database and ORDS run in containers inside the selected Podman machine, normally `apex-cicd`. APEX is installed into the Oracle database's `FREEPDB1` pluggable database. Persistent database files, APEX static files and ORDS configuration live in named Podman volumes managed inside that machine's disk. They are not database directories inside your APEX_CICD checkout.
+
+For `--lab foundation --stack default`, the containers are `apex-db` and `apex-ords`; the volumes are `apex-data`, `apex-images` and `apex-ords-config`, with network `apex-net`. For `--lab foundation --stack another`, the containers are `apex-another-db` and `apex-another-ords`; its separate volumes are `apex-another-data`, `apex-another-images` and `apex-another-ords-config`, with network `apex-another-net`. Changing the stack name changes these resource names, not the Podman machine. Both stacks can run in the same machine while retaining separate database data and service ports.
+
+The checkout holds installer source and disposable download/tool caches under `.local-apex/`. The private password cache is outside the checkout at `~/.config/apex-cicd/passwords.json` unless you select another home-directory path with `--cache`. Browser and database clients connect through the printed loopback ports; for the `another` recovery example below these are HTTP 8082 and database port 1523.
+
+### Terminal and checkout
 
 Use a private Bash terminal. Never enable tracing, record password retrieval or paste secret output into chat. The `code` command must be on PATH to view files. Find the checkout root first:
 
@@ -17,15 +27,89 @@ cd "$(git rev-parse --show-toplevel)"
 code progress/E.31/
 ```
 
+## Create or start the apex-cicd Podman VM
+
+On macOS, the installation target is the **`apex-cicd` Podman VM** by default. Create or start that machine before the read-only lab inventory. First inspect the native machine list:
+
+```bash
+podman machine list
+```
+
+If `apex-cicd` is absent, the following command creates and starts it with the capacity used for this sprint's two-stack qualification: 4 CPUs, 12 GiB RAM and a 50-GiB disk. Run this creation command only when the machine does not already exist:
+
+```bash
+podman machine init --cpus 4 --memory 12288 --disk-size 50 \
+  --now --update-connection=false apex-cicd
+```
+
+If `apex-cicd` already exists but is stopped, start it instead. This starts its existing VM and retains its stacks and data:
+
+```bash
+podman machine start --update-connection=false apex-cicd
+```
+
+If it is already running, skip both creation and startup. These commands leave the default Podman connection unchanged; the installer selects `apex-cicd` explicitly. Do not remove or recreate an existing machine to change its capacity. Review its native settings and retained workloads before adding another database.
+
+The initializer can also create a missing `apex-cicd` machine automatically on macOS, or start a stopped one. Its automatic creation defaults are smaller: 4 CPUs, 6 GiB RAM and a 30-GiB disk. It does not resize an existing machine. That automatic starting configuration is not the two-stack qualification environment; use the explicit creation step above when preparing a new machine for the two-stack walkthrough. The `list` and `verify` actions require a reachable engine and do not create or start the VM.
+
+Creating or starting the VM does not install Oracle, APEX or ORDS. Continue with the read-only inventory below, then choose the installation or preservation command for the intended stack.
+
 ## Inspect an existing lab before choosing replacement
 
-The adapter's list action inspects native Podman labels, names and resource consumers. It changes no Oracle/Podman resources. It may create the private cache lock/parent if absent. For an original unlabelled lab it recognizes the complete pinned topology, rather than treating a name as proof of ownership.
+The adapter's list action inspects native Podman labels, names and recorded ownership. It changes no Oracle/Podman resources. It may create the private cache lock/parent if absent. For an original unlabelled lab it recognizes the complete pinned topology, rather than treating a name as proof of ownership. Consumer protection is applied when planning removal; inventory alone does not establish that a resource can be removed.
 
 ```bash
 python3 scripts/apex-lab.py list --connection apex-cicd --lab foundation
 ```
 
 Expected: each selected native resource with its stack ID and `READ_ONLY_INVENTORY`. If the engine is unavailable, start its machine explicitly and retry inspection. If ownership is ambiguous, inspect the named native objects and identify the correct lab. There is no blind force option.
+
+### Read what is inside the apex-cicd VM
+
+These are inspection commands. They do not install, stop or delete workloads. Keep `--connection apex-cicd` on container commands so another default connection cannot change the target.
+
+List all containers, including stopped ones, with images and published ports:
+
+```bash
+podman --connection apex-cicd ps -a \
+  --format '{{.Names}}\t{{.Status}}\t{{.Image}}\t{{.Ports}}'
+```
+
+Read live per-container memory use. Include earlier sprint containers when deciding how much capacity is available; different lab names do not give them separate VM memory:
+
+```bash
+podman --connection apex-cicd stats --no-stream
+```
+
+Read VM CPU/memory/disk allocation, then actual VM free memory and filesystem space. An allocated 12-GiB VM is not a promise that 12 GiB is available to another installation:
+
+```bash
+podman machine inspect apex-cicd --format '{{json .Resources}}'
+podman machine ssh apex-cicd free -h
+podman machine ssh apex-cicd df -h
+```
+
+List persistent volumes and networks, and inspect the consumers of the original shared network:
+
+```bash
+podman --connection apex-cicd volume ls
+podman --connection apex-cicd network ls
+podman --connection apex-cicd network inspect apex-net
+```
+
+Read the native storage-usage summary. This reports usage by images, containers and volumes; use the VM's `df` output above for filesystem free space:
+
+```bash
+podman --connection apex-cicd system df
+```
+
+### Capacity checks before installation
+
+Before removing stack data or creating the database, the initializer checks native VM CPU count, Linux `MemAvailable`, free container-storage space and local download space. The admission budgets are 4 VM CPUs, 5 GiB of available installation memory, 10 GiB of VM storage and 2 GiB of checkout-filesystem space. These are implementation planning budgets, not a reservation or a guarantee against other workloads growing afterward.
+
+Default replacement can count memory and storage that its selected owned containers/volumes will release. It does not count unrelated workloads. Preservation counts no existing stack's memory or data as reclaimable. File cache already represented by `MemAvailable` is not counted twice. If a pinned image is missing, the VM must have the 10-GiB storage budget available now: future volume removal cannot supply space for an image pull that precedes cleanup. Measurements repeat after image downloads, before cleanup; available memory is checked again immediately before the ORDS Java installer, which requires 2 GiB of headroom then.
+
+Expected admission output is `PREFLIGHT ...` followed by `PREFLIGHT_PASS`. A refusal names the limiting resource, the available/reclaimable amounts and the required budget, before stack cleanup starts. Inspect the VM using the commands above. Choose which workloads may be stopped or increase native VM capacity through Podman; the installer does not stop unrelated workloads or resize the VM automatically. Do not select `--preserve-existing` as a workaround for insufficient memory: retaining more databases increases total demand.
 
 ## Understand the installation before running it
 
@@ -151,6 +235,8 @@ bash docs/training/scripts/setup-apex-lab.sh --install \
 
 Expected final output includes `PRIVATE_PASSWORDS_OK`, actual release/build values, `APEX_TRAINING_WORKSPACE_READY`, and `STACK_READY ... http://127.0.0.1:8080/ords/ //127.0.0.1:1521/FREEPDB1`. Oracle/APEX initialization can take several minutes. Do not retry destructive initialization merely because it is still running.
 
+Default initialization replaces all owned stacks and their persisted data in the selected lab, including an earlier partial `another` installation in `foundation`. It retains a shared network still used by unrelated containers and reports `RETAIN_SHARED_NETWORK`; it does not retain the old owned database or its data. See [Shared networks and default replacement](#shared-networks-and-default-replacement). `--preserve-existing` is only for deliberately keeping the old stack alongside a different new stack.
+
 ## Keep a second stack and its own connection
 
 The same initializer takes `--preserve-existing`. Choose a different name and free ports. It creates separate data/static/configuration volumes and never shares mutable APEX static files. This is the explicit two-stack option.
@@ -215,6 +301,46 @@ bash scripts/apex-destroy.sh --lab foundation --all
 Expected: named native resources followed by `CLEANUP_PASS`. Images, home password cache and host historical evidence remain. A native failure stops the sequence; inspect the reported object before retrying. Resume the entire original removal selection (or `--all`) so the saved native identities can be checked. A different selective retry refuses and preserves the pending receipt. Foreign replacements also refuse. The receipt clears only after native absence and private-cache bookkeeping are durable. An unrelated container using a selected volume/network/secret blocks the plan before any removal.
 
 ## Recover or restart
+
+<a id="shared-network-cleanup-refusal"></a>
+
+### Shared networks and default replacement
+
+The earlier installer could refuse default replacement when another container used the original Foundation network:
+
+```text
+ERROR: Untargeted container uses selected network: e12-regression-db
+```
+
+This means `e12-regression-db` uses `apex-net` but is outside the cleanup selection. BUG-195 corrects default initialization: it replaces the owned APEX database, ORDS container and their data/configuration/static volumes, while retaining that shared network and its unrelated consumers. A native network identity record outside the checkout permits safe reuse after interrupted replacement; a changed/foreign identity refuses. It does not disconnect or delete the other container. The Java/SQLcl archive `OK` messages preceding the old failure confirm download checks only.
+
+The read-only inventory can still list the default stack's seven resources and finish with `READ_ONLY_INVENTORY`. That output does not establish that cleanup is safe: the other container is not a selected stack resource, and the cleanup preflight checks its dependency separately. To inspect the shared network without changing it, run:
+
+```bash
+podman --connection apex-cicd network inspect apex-net
+```
+
+For the required default overwrite, use the normal installation command without `--preserve-existing` after reviewing the selected lab and capacity. To deliberately keep the old stack instead, choose `--preserve-existing`, a new stack name and unused database/HTTP ports. The following example is that separate preservation choice, not a substitute for overwrite. Use it only if `another` is unused and ports 1523 and 8082 are free; otherwise choose different values:
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --install \
+  --connection apex-cicd --lab foundation \
+  --preserve-existing --stack another \
+  --database-version 23.26.3 --apex-version 24.2 \
+  --db-port 1523 --http-port 8082
+```
+
+The new stack owns a separate network and volumes. On successful completion its endpoints are `//127.0.0.1:1523/FREEPDB1` and `http://127.0.0.1:8082/ords/`; its private cache entries are selected with `--stack another`. Existing stack endpoints remain unchanged. The installer still performs its normal ownership, port and prerequisite checks.
+
+Standalone cleanup still refuses removal of a network used by an untargeted container. An untargeted consumer of a selected data volume or secret also continues to block replacement: that data/access cannot safely be discarded. Do not delete the other workload or force-remove shared data to bypass a refusal.
+
+### Native failure and out-of-memory diagnostics
+
+`NATIVE_STAGE` identifies database startup, APEX extraction/installation/configuration, ORDS installation, service startup or verification. A failure includes its stage and native exit code. For ORDS installation, the initializer consults Podman events even when the temporary installer container was automatically removed, then correlates its exact container ID with the VM kernel's OOM record. Matching evidence produces `VM OUT OF MEMORY`; exit 137 without matching evidence is reported as SIGKILL with OOM unconfirmed. Permission or diagnostic-access failures are stated rather than guessed.
+
+The observed failure on 2026-12-13 was exit 137 in `apex-another-ords-install`; the kernel killed Java in that same container while multiple Oracle databases shared the 12-GiB VM. Inspect memory and containers before retrying. Partial resources and private cached defaults remain for diagnosis. Default initialization replaces the selected lab's owned partial installation; selective cleanup followed by preservation is a separate choice when other owned stacks must remain.
+
+### Interrupted installation and restart
 
 Inspect with `list`, then use `verify` for a completed stack. If installation failed before completion, retain the cache and diagnose the last native stage. Selectively clean only that failed stack, then install it again with `--preserve-existing` so other stacks remain. Reusing an occupied selected name refuses. If all stack data is disposable, plain initialization performs the default full replacement. After replacement, recreate lesson schemas/apps and saved connections according to the lesson. If registry authentication is required, log in with native Podman's private prompt, then inspect state before choosing preservation or replacement.
 

@@ -1,5 +1,7 @@
 # E.31 requirement-to-evidence checklist
 
+This is the historical acceptance checklist for source 03960549. Post-closure BUG-193–BUG-195 have local source/manual corrections, with tests and installer execution explicitly prohibited by the Product Owner. The passes below do not qualify that changed source; current defect status and pending verification are in [the correction record](../bugs/e31-installer-corrections-20261213.md) and the root bug register. The closed sprint lifecycle is not silently reopened.
+
 Acceptance authority: [PBI-136 definition and Test paragraph](../../BACKLOG.md#pbi-136-install-selected-oracle-database-and-apex-versions-on-podman), [E.31 plan](../../PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman), the Product Owner execution instructions, and [local method policy](../../RUP_patch.md). Pending means no verified claim.
 
 ## Mandatory PBI acceptance

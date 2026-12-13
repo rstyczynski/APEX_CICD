@@ -14,7 +14,13 @@ if [[ ${APEX_REUSE_SHARED_RESOURCES:-} == 1 ]]; then
   p volume exists ${APEX_IMAGES_VOLUME}
   images_mount=${APEX_IMAGES_VOLUME}:/opt/apex-images:ro
 else
-  p network create "${APEX_LABEL_ARGS[@]}" ${APEX_NETWORK}
+  if [[ ${APEX_REUSE_NETWORK:-} == 1 ]]; then
+    : "${APEX_REUSE_NETWORK_ID:?A retained native network identity is required}"
+    actual_network_id=$(p network inspect --format '{{.ID}}' "$APEX_NETWORK")
+    [[ $actual_network_id == "$APEX_REUSE_NETWORK_ID" ]] || { echo 'Retained shared network identity changed.' >&2; exit 1; }
+  else
+    p network create "${APEX_LABEL_ARGS[@]}" ${APEX_NETWORK}
+  fi
   p volume create "${APEX_LABEL_ARGS[@]}" ${APEX_IMAGES_VOLUME}
 fi
 p volume create "${APEX_LABEL_ARGS[@]}" ${APEX_DATA_VOLUME}

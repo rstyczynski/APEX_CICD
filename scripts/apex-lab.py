@@ -2,6 +2,7 @@
 """Select, replace and verify owned Podman training stacks using native installers."""
 import argparse
 import contextlib
+import datetime
 import fcntl
 import getpass
 import hashlib
@@ -11,6 +12,7 @@ from pathlib import Path
 import re
 import secrets
 import shlex
+import shutil
 import socket
 import stat
 import subprocess
@@ -27,6 +29,9 @@ APEX_PINS = {'24.2': 'a7ad0ba94f70b2d581f7dde97fe27cd07afc98c32ecc146d89fd70cce9
              '26.1': '06df14e7c8465747ee45c36c5a0b09821bf2b244db0e201d3cc44abb0403f023'}
 ORDS_CATALOG = {'24.2': ('25.3.0', ORDS_IMAGE), '26.1': ('26.1.1', 'container-registry.oracle.com/database/ords@sha256:e5e8a592e9e1845681b79a99784d443fe788332c1471da3a631c91cb1ebef4b0')}
 PASSWORD_KEYS = ('ORACLE_PASSWORD', 'SYS_PASSWORD', 'APEX_ADMIN_PASSWORD', 'ORDS_PASSWORD', 'APEX_REST_PUBLIC_USER_PASSWORD', 'ORDS_PUBLIC_USER_PASSWORD', 'LAB_USER')
+# Admission budgets, not a reservation or a guarantee against concurrent growth.
+INSTALL_MEMORY_BYTES = 5 * 1024**3
+INSTALL_DISK_BYTES = 10 * 1024**3
 
 
 def require(condition, message):
@@ -213,7 +218,7 @@ def legacy_owned(objects):
         require(set(ls) <= allowed, 'Unexpected legacy ownership metadata: ' + name)
 
 
-def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None):
+def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None, retained_networks=None, shared_networks=None):
     """Read and validate the entire deletion set, including consumers, before writes."""
     if receipt:
         require(isinstance(receipt, dict) and all(isinstance(value, dict) and 'stack' in value and 'identity' in value for value in receipt.values()), 'Malformed cleanup receipt.')
@@ -229,6 +234,18 @@ def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None):
             require(name in expected, 'Receipt name does not match canonical stack ownership.')
             current = podman.inspect(kind,name)
             require(current is None or native_identity(kind,current) == value['identity'], 'Resource identity changed since cleanup began: ' + name)
+    retained_networks = retained_networks or {}
+    require(isinstance(retained_networks, dict), 'Malformed retained-network identity record.')
+    known_networks = {}
+    for name, value in retained_networks.items():
+        require(isinstance(value, dict) and value.get('stack') and isinstance(value.get('identity'), dict) and value['identity'].get('id') and
+                name in names(lab, value['stack'])['network'], 'Invalid retained-network identity record.')
+        if selected is not None and value['stack'] not in selected: continue
+        obj = podman.inspect('network', name)
+        if obj is None: continue
+        require(native_identity('network', obj) == value['identity'],
+                'Retained shared network identity changed: ' + name)
+        known_networks['network', name] = obj
     objects = {}; stack_for = {}
     for kind in ('container', 'volume', 'network', 'secret'):
         for name in podman.discovered(kind, lab):
@@ -242,15 +259,23 @@ def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None):
         for kind, ns in names(lab, 'default').items():
             for name in ns:
                 obj = podman.inspect(kind, name)
+                if (kind, name) in known_networks: continue
                 if obj is not None and not ({LAB_LABEL, STACK_LABEL} & labels(kind, obj).keys()): legacy[kind, name] = obj
                 elif obj is not None:
                     require(labels(kind, obj).get(LAB_LABEL) == lab and labels(kind, obj).get(STACK_LABEL) == 'default', 'Foreign canonical-name object: ' + name)
         if legacy:
             if not receipt:
-                legacy_owned(legacy)
+                legacy_owned(legacy | {k: v for k, v in known_networks.items() if k[1] == 'apex-net'})
             else:
                 require(all((k + '/' + n) in receipt for k, n in legacy), 'Unrecognized partial legacy resources.')
             objects.update(legacy); stack_for.update({key: 'default' for key in legacy})
+    # Kept shared networks are outside an interrupted deletion receipt.
+    for item in known_networks:
+        if receipt and '/'.join(item) not in receipt:
+            objects.pop(item, None); stack_for.pop(item, None)
+        elif not receipt:
+            objects[item] = known_networks[item]
+            stack_for[item] = retained_networks[item[1]]['stack']
     if receipt:
         require(all((kind + '/' + name) in receipt for kind, name in objects), 'Finish the pending cleanup before selecting new resources.')
         for (kind, name), obj in objects.items():
@@ -265,10 +290,116 @@ def cleanup_plan(podman, lab, selected=None, removal=True, receipt=None):
         for mount in obj.get('Mounts', []):
             require(('volume', mount.get('Name')) not in objects, 'Untargeted container uses selected volume: ' + name)
         for network in obj.get('NetworkSettings', {}).get('Networks', {}):
-            require(('network', network) not in objects, 'Untargeted container uses selected network: ' + name)
+            if ('network', network) in objects:
+                require(shared_networks is not None, 'Untargeted container uses selected network: ' + name)
+                shared_networks[network] = {'stack': stack_for['network', network],
+                                           'identity': native_identity('network', objects['network', network])}
         for secret in obj.get('Config', {}).get('Secrets', []):
             require(('secret', secret.get('Name')) not in objects, 'Untargeted container uses selected secret: ' + name)
+    if shared_networks is not None:
+        for network in shared_networks:
+            objects.pop(('network', network), None); stack_for.pop(('network', network), None)
     return objects, stack_for
+
+
+def machine_read(podman, command):
+    """Use native Podman machine SSH for read-only VM resource evidence."""
+    result = subprocess.run(['podman', 'machine', 'ssh', podman.connection, command],
+                            capture_output=True, text=True, timeout=30)
+    require(result.returncode == 0, 'Cannot read VM capacity/diagnostics through podman machine ssh ' +
+            podman.connection + '; inspect that machine before installation. No stack cleanup was started.')
+    return result.stdout
+
+
+def capacity_preflight(podman, selected, images=()):
+    """Admit before cleanup using native availability and conservative reclaim."""
+    info = json.loads(podman.run('info', '--format', 'json').stdout)
+    host = info.get('host', {})
+    require(int(host.get('cpus', 0)) >= 4, 'Installation requires at least 4 VM CPUs; inspect podman machine inspect ' + podman.connection)
+    graph = info.get('store', {}).get('graphRoot', '')
+    require(graph.startswith('/') and '..' not in graph.split('/'), 'Native container-storage path unavailable.')
+    mem = dict(re.findall(r'^(MemTotal|MemAvailable):\s+(\d+) kB$', machine_read(podman, 'cat /proc/meminfo'), re.M))
+    require('MemAvailable' in mem and 'MemTotal' in mem, 'VM MemAvailable is unavailable; cannot admit installation safely.')
+    available = int(mem['MemAvailable']) * 1024
+    disk_lines = machine_read(podman, 'df -Pk -- ' + shlex.quote(graph)).splitlines()
+    require(len(disk_lines) >= 2 and len(disk_lines[-1].split()) >= 4, 'VM free-storage measurement unavailable.')
+    disk_free = int(disk_lines[-1].split()[3]) * 1024
+    missing_images = []
+    for image in images:
+        present = podman.run('image', 'exists', image, check=False)
+        require(present.returncode in (0, 1), 'Cannot determine pinned image availability before installation.')
+        if present.returncode: missing_images.append(image)
+    require(not missing_images or disk_free >= INSTALL_DISK_BYTES,
+            'Insufficient current VM storage for missing pinned image downloads: need 10 GiB before cleanup. '
+            'Future replacement-volume reclaim cannot stage images that must be pulled first.')
+    memory_reclaim = disk_reclaim = 0
+    for (kind, name), obj in selected.items():
+        if kind == 'container' and obj.get('State', {}).get('Running'):
+            cgroup = obj.get('State', {}).get('CgroupPath', '')
+            require(cgroup.startswith('/') and '..' not in cgroup.split('/'), 'Selected container cgroup unavailable: ' + name)
+            # File cache is already represented by MemAvailable: do not count it twice.
+            path = '/sys/fs/cgroup' + cgroup + '/memory.stat'
+            stats = dict(re.findall(r'^(anon|shmem)\s+(\d+)$', machine_read(podman, 'cat -- ' + shlex.quote(path)), re.M))
+            require('anon' in stats and 'shmem' in stats, 'Selected container memory measurement unavailable: ' + name)
+            memory_reclaim += int(stats['anon']) + int(stats['shmem'])
+        elif kind == 'volume':
+            mount = obj.get('Mountpoint', '')
+            require(mount.startswith('/') and '..' not in mount.split('/'), 'Selected volume storage path unavailable: ' + name)
+            used = machine_read(podman, 'sudo -n du -sk -- ' + shlex.quote(mount)).split()
+            require(used and used[0].isdigit(), 'Selected volume storage measurement unavailable: ' + name)
+            disk_reclaim += int(used[0]) * 1024
+    gib = lambda value: f'{value / 1024**3:.2f} GiB'
+    print('PREFLIGHT VM=' + podman.connection + ' available_memory=' + gib(available) +
+          ' selected_reclaim_memory=' + gib(memory_reclaim) + ' free_storage=' + gib(disk_free) +
+          ' selected_reclaim_storage=' + gib(disk_reclaim), flush=True)
+    require(available + memory_reclaim >= INSTALL_MEMORY_BYTES,
+            'Insufficient VM memory before installation: ' + gib(available) + ' available + ' + gib(memory_reclaim) +
+            ' reclaimable from the selected replacement; need ' + gib(INSTALL_MEMORY_BYTES) +
+            '. Inspect podman --connection ' + podman.connection + ' stats --no-stream and VM memory. '
+            'Stop only workloads you choose or increase native VM capacity; no stack cleanup was started.')
+    require(disk_free + disk_reclaim >= INSTALL_DISK_BYTES,
+            'Insufficient VM storage before installation: need ' + gib(INSTALL_DISK_BYTES) +
+            ' after selected cleanup; inspect VM df and podman system df. No stack cleanup was started.')
+    require(shutil.disk_usage(ROOT).free >= 2 * 1024**3,
+            'Insufficient checkout-filesystem space for APEX downloads: need 2 GiB free before installation.')
+    print('PREFLIGHT_PASS: CPU, memory, VM storage and download space; selected replacement reclaim only.', flush=True)
+
+
+def install_failure(podman, args, stage, returncode, started):
+    """Correlate native events/kernel OOM evidence without printing raw diagnostics."""
+    end = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    db, ords = names(args.lab, args.stack)['container']
+    targets = (db, ords, ords + '-install', ords + '-config')
+    ids = set(); native_exit = None; oom = False; detail = ''
+    try:
+        for target in targets:
+            result = podman.run('events', '--since', started, '--until', end, '--filter', 'container=' + target,
+                                '--format', '{{.ID}}|{{.Name}}|{{.Status}}|{{.ContainerExitCode}}', check=False)
+            if result.returncode:
+                detail = ' Some native container events were unavailable.'
+                continue
+            for line in result.stdout.splitlines():
+                fields = line.split('|')
+                if len(fields) == 4 and fields[1] == target and re.fullmatch(r'[a-f0-9]{64}', fields[0]):
+                    ids.add(fields[0])
+                    if fields[2] == 'died' and fields[3].isdigit() and int(fields[3]): native_exit = int(fields[3])
+        utc_time = lambda value: datetime.datetime.fromisoformat(value).strftime('%Y-%m-%d %H:%M:%S UTC')
+        kernel = machine_read(podman, 'sudo -n journalctl -k --since ' + shlex.quote(utc_time(started)) +
+                              ' --until ' + shlex.quote(utc_time(end)) + ' --no-pager -o cat')
+        oom = any('oom-kill:' in line and any(identity in line for identity in ids) for line in kernel.splitlines())
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
+        detail = ' Native VM event/kernel diagnostics were unavailable.'
+    exit_text = str(returncode)
+    if native_exit is not None: exit_text += ' native_container_exit=' + str(native_exit)
+    if oom:
+        reason = 'VM OUT OF MEMORY: kernel OOM evidence matches a container from this installation.'
+    elif native_exit == 137 or returncode in (137, -9):
+        reason = 'SIGKILL (exit 137); out-of-memory is possible but was not confirmed by matching kernel evidence.'
+    else:
+        reason = 'Native command failed; inspect the preceding native error and the recorded stage.'
+    return ('Native install failed at stage=' + stage + ' exit=' + exit_text + '. ' + reason + detail +
+            ' Partial stack and private cached defaults retained. Inspect VM capacity and the selected stack before retrying; '
+            'do not use preservation to bypass an occupied failed stack.')
 
 
 def native_identity(kind, obj):
@@ -302,6 +433,12 @@ def ensure_engine(podman):
 
 
 def cleanup_with_receipt(podman, state, state_data, objects, stacks, dry_run=False):
+    if not dry_run:
+        # Downloads and admission probes may take time: reject native replacements.
+        for (kind, name), original in objects.items():
+            current = podman.inspect(kind, name)
+            require(current is not None and native_identity(kind, current) == native_identity(kind, original),
+                    'Selected resource changed since preflight; inspect again before cleanup: ' + name)
     if not dry_run and not state_data.get('cleanup_receipt'):
         receipt = {kind + '/' + name: {'identity': native_identity(kind, obj), 'stack': stacks[kind, name]} for (kind, name), obj in objects.items()}
         state_data['cleanup_receipt'] = receipt; state.write(state_data)
@@ -310,6 +447,9 @@ def cleanup_with_receipt(podman, state, state_data, objects, stacks, dry_run=Fal
 
 def finish_cleanup(state, state_data):
     # Call only after native absence and credential-cache bookkeeping are durable.
+    for resource in state_data.get('cleanup_receipt', {}):
+        kind, _, name = resource.partition('/')
+        if kind == 'network': state_data.get('retained_networks', {}).pop(name, None)
     state_data.pop('cleanup_receipt', None); state.write(state_data)
 
 
@@ -377,7 +517,9 @@ def private_run(command, passwords, expected_lines=(), **kwargs):
 
 @contextlib.contextmanager
 def credential_env(args, record):
-    env = os.environ.copy(); env.update(stack_env(args)); env.pop('APEX_REUSE_SHARED_RESOURCES', None)
+    env = os.environ.copy(); env.update(stack_env(args))
+    for option in ('APEX_REUSE_SHARED_RESOURCES', 'APEX_REUSE_NETWORK', 'APEX_REUSE_NETWORK_ID'):
+        env.pop(option, None)
     with tempfile.TemporaryDirectory(prefix='apex-private-') as directory:
         file = Path(directory) / 'credentials.env'
         file.write_text(''.join(k + '=' + shlex.quote(v) + '\n' for k, v in record['passwords'].items()))
@@ -467,7 +609,6 @@ def main(argv=None):
         validate_versions(args.database_version, args.apex_version)
         args.ords_version, args.ords_image = ORDS_CATALOG[args.apex_version]
         require(1024 <= args.db_port <= 65535 and 1024 <= args.http_port <= 65535 and args.db_port != args.http_port, 'Select distinct unprivileged ports 1024–65535.')
-        archive = archive_file(args.apex_version)
     podman = Podman(args.connection)
     if args.command == 'init': ensure_engine(podman)
     elif args.command != 'password': podman.run('info')
@@ -503,7 +644,8 @@ def main(argv=None):
             verify(args, record); return
         if args.command in ('list', 'cleanup'):
             selected = set(args.stack) if args.command == 'cleanup' and args.stack else None
-            objects, stacks = cleanup_plan(podman, args.lab, selected, removal=args.command == 'cleanup', receipt=receipt)
+            objects, stacks = cleanup_plan(podman, args.lab, selected, removal=args.command == 'cleanup', receipt=receipt,
+                                           retained_networks=state_data.get('retained_networks'))
             if args.command == 'list':
                 for (kind, name), stack in sorted(stacks.items()): print(stack + ' ' + kind + ' ' + name)
                 print('READ_ONLY_INVENTORY: ' + str(len(objects)) + ' resources'); return
@@ -513,7 +655,10 @@ def main(argv=None):
                 deactivate(data, args, removed); cache.write(data)
                 finish_cleanup(state, state_data)
             return
-        all_objects, all_stacks = cleanup_plan(podman, args.lab, removal=not args.preserve_existing, receipt=receipt)
+        shared_networks = {}
+        all_objects, all_stacks = cleanup_plan(podman, args.lab, removal=not args.preserve_existing, receipt=receipt,
+                                               retained_networks=state_data.get('retained_networks'),
+                                               shared_networks=None if args.preserve_existing else shared_networks)
         require(not (args.preserve_existing and receipt), 'Finish the pending cleanup before a preservation install.')
         selected = {} if args.preserve_existing else all_objects
         n = names(args.lab, args.stack)
@@ -521,7 +666,9 @@ def main(argv=None):
         for kind, ns in n.items():
             for name in ns:
                 obj = podman.inspect(kind, name)
-                require(obj is None or (kind, name) in selected, 'Selected resource exists and is not scheduled for cleanup: ' + name)
+                kept = (shared_networks | state_data.get('retained_networks', {})).get(name) if kind == 'network' and not args.preserve_existing else None
+                reuse = obj is not None and kept is not None and native_identity(kind, obj) == kept['identity']
+                require(obj is None or (kind, name) in selected or reuse, 'Selected resource exists and is not scheduled for cleanup: ' + name)
         # Existing published ports are allowed only when their container is selected.
         released_ports = set()
         for (kind, name), obj in selected.items():
@@ -532,8 +679,22 @@ def main(argv=None):
             with socket.socket() as test:
                 occupied = test.connect_ex(('127.0.0.1', port)) == 0
             require(not occupied or port in released_ports, 'Loopback port is in use by an untargeted workload: ' + str(port))
+        # Admission precedes downloads, resource deletion and database creation.
+        capacity_preflight(podman, selected, (DB_IMAGE, args.ords_image))
+        archive = archive_file(args.apex_version)
         # Download/pull before destructive cleanup. Pins are immutable and verified.
         podman.run('pull', DB_IMAGE); podman.run('pull', args.ords_image)
+        # Pulls/downloads can consume space; remeasure before any removal.
+        capacity_preflight(podman, selected, (DB_IMAGE, args.ords_image))
+        if shared_networks:
+            for name, value in shared_networks.items():
+                obj = podman.inspect('network', name)
+                require(obj is not None and native_identity('network', obj) == value['identity'],
+                        'Shared network identity changed during preflight; no cleanup started: ' + name)
+            state_data.setdefault('retained_networks', {}).update(shared_networks)
+            state.write(state_data)
+            for name in sorted(shared_networks):
+                print('RETAIN_SHARED_NETWORK ' + name + ': unrelated consumers keep their existing connection; owned stack data will be replaced.', flush=True)
         print('PRESERVE_EXISTING' if args.preserve_existing else 'DEFAULT_REPLACE_ALL: deleting owned stacks/data in ' + args.lab, flush=True)
         if selected or receipt:
             cleanup_with_receipt(podman, state, state_data, selected, all_stacks)
@@ -548,15 +709,28 @@ def main(argv=None):
         record['passwords']['ORDS_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
         data['stacks'][key(args)] = record; cache.write(data)
         with credential_env(args, record) as env:
+            network_name = names(args.lab, args.stack)['network'][0]
+            kept = state_data.get('retained_networks', {}).get(network_name) if not args.preserve_existing else None
+            if kept:
+                obj = podman.inspect('network', network_name)
+                require(obj is not None and native_identity('network', obj) == kept['identity'], 'Shared network identity changed before installation.')
+                env['APEX_REUSE_NETWORK'] = '1'
+                env['APEX_REUSE_NETWORK_ID'] = kept['identity']['id']
             env['APEX_ARCHIVE'] = str(archive)
             logdir = ROOT / '.local-apex' / 'install-logs'; logdir.mkdir(exist_ok=True)
             env['APEX_INSTALL_LOG'] = str(logdir / (args.lab + '-' + args.stack + '-apex.log'))
             print('NATIVE_INSTALL ' + key(args), flush=True)
+            stage = 'starting-native-installer'
+            started = datetime.datetime.now(datetime.timezone.utc).isoformat()
             with subprocess.Popen(['bash', 'scripts/apex-install.sh'], env=env, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as process:
                 for line in process.stdout:
+                    marker = re.fullmatch(r'NATIVE_STAGE=([a-z-]+)\s*', line)
+                    if marker: stage = marker[1]
                     for password in record['passwords'].values(): line = line.replace(password, '[REDACTED]')
                     print(line, end='', flush=True)
-                require(process.wait() == 0, 'Native install failed; cached defaults retained. Inspect selected resources before retrying.')
+                returncode = process.wait()
+                if returncode:
+                    raise RuntimeError(install_failure(podman, args, stage, returncode, started))
             if args.workspace:
                 print(private_run(['python3', 'docs/training/scripts/provision-apex-workspace.py', '--password-stdin'], record['passwords'], input=record['passwords']['LAB_USER'] + '\n', env=env, cwd=ROOT, timeout=120, expected_lines=('APEX_TRAINING_WORKSPACE_READY: E1_DEV_C / LAB_USER',)).strip())
         verify(args, record)

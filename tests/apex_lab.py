@@ -129,7 +129,43 @@ def selection():
         with patch.object(lab.sys, 'platform', 'darwin'), patch.object(lab.subprocess, 'run', side_effect=[subprocess.CompletedProcess([],0,'apex-cicd' if existing else '', ''), subprocess.CompletedProcess([],0,'','')]) as run:
             lab.ensure_engine(fake)
             assert run.call_args_list[1].args[0][2] == ('start' if existing else 'init')
-    print('UT-1 PASS: selection, early refusal, version expectations and nested selected-target routing')
+    capacity_and_diagnostics()
+    print('UT-1 PASS: selection, early refusal, version expectations, capacity and native failure diagnostics')
+
+
+def capacity_and_diagnostics():
+    gib = 1024**3
+    native = type('CapacityEngine', (), {'connection': 'apex-cicd', 'run': lambda self, *a, **k:
+        subprocess.CompletedProcess(a, 0, json.dumps({'host': {'cpus': 4}, 'store': {'graphRoot': '/native/storage'}}), '')})()
+    selected = {('container', 'owned-db'): {'State': {'Running': True, 'CgroupPath': '/owned'}},
+                ('volume', 'owned-data'): {'Mountpoint': '/native/owned-data'}}
+    evidence = {'available': 2*gib, 'free_disk': 20*gib, 'anon': 4*gib, 'shmem': 0}
+    def read_vm(_native, command):
+        if command == 'cat /proc/meminfo':
+            return f"MemTotal: {12*gib//1024} kB\nMemAvailable: {evidence['available']//1024} kB\n"
+        if command.startswith('df '): return f"Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/vda 99999999 0 {evidence['free_disk']//1024} 0% /var\n"
+        if 'memory.stat' in command: return f"anon {evidence['anon']}\nshmem {evidence['shmem']}\nfile {100*gib}\n"
+        if command.startswith('sudo -n du '): return '1024 /native/owned-data\n'
+        raise AssertionError(command)
+    with patch.object(lab, 'machine_read', side_effect=read_vm), patch.object(lab.shutil, 'disk_usage', return_value=type('Disk', (), {'free': 20*gib})()), contextlib.redirect_stdout(io.StringIO()):
+        refuses(lambda: lab.capacity_preflight(native, {}))  # preservation cannot credit retained workloads
+        lab.capacity_preflight(native, selected)  # default replacement credits only selected anonymous/shared memory
+        evidence['anon'] = 0
+        refuses(lambda: lab.capacity_preflight(native, selected))  # available file cache is not counted twice
+        evidence['available'] = 6*gib
+        lab.capacity_preflight(native, {})
+        evidence['free_disk'] = gib
+        refuses(lambda: lab.capacity_preflight(native, {}))
+    args = lab.parser().parse_args(['init'])
+    identity = 'a'*64
+    target = lab.names(args.lab, args.stack)['container'][1]+'-install'
+    events = type('EventEngine', (), {'connection': 'apex-cicd', 'run': lambda self, *a, **k:
+        subprocess.CompletedProcess(a, 0, identity+'|'+target+'|died|137\n', '')})()
+    with patch.object(lab, 'machine_read', return_value='oom-kill: task_memcg=/libpod-'+identity+'.scope/container,task=java'):
+        assert 'VM OUT OF MEMORY' in lab.install_failure(events, args, 'ords-install', 137, '2026-12-13T07:56:39+00:00')
+    with patch.object(lab, 'machine_read', return_value='oom-kill: task_memcg=/libpod-'+('b'*64)+'.scope/container,task=java'):
+        message = lab.install_failure(events, args, 'ords-install', 137, '2026-12-13T07:56:39+00:00')
+        assert 'VM OUT OF MEMORY' not in message and 'not confirmed' in message and 'stage=ords-install exit=137' in message
 
 
 def cache_tests():
@@ -293,6 +329,26 @@ def ownership():
     p = FakePodman(shared); refuses(lambda: lab.cleanup_plan(p, 'e31test')); assert not p.mutations
     shared['container', 'unrelated']['Mounts'] = []; shared['container', 'unrelated']['NetworkSettings']['Networks'] = {'e31test-alpha-net': {}}
     p = FakePodman(shared); refuses(lambda: lab.cleanup_plan(p, 'e31test')); assert not p.mutations
+    # Default replacement keeps only the shared network, not the owned DB/data.
+    p = FakePodman(shared); retained = {}
+    chosen, stacks = lab.cleanup_plan(p, 'e31test', shared_networks=retained)
+    assert ('network', 'e31test-alpha-net') not in chosen
+    assert ('volume', 'e31test-alpha-data') in chosen and ('container', 'e31test-alpha-db') in chosen
+    assert retained['e31test-alpha-net']['identity'] == lab.native_identity('network', shared['network', 'e31test-alpha-net'])
+    assert not p.mutations
+    with contextlib.redirect_stdout(io.StringIO()): lab.apply_cleanup(p, chosen)
+    assert set(p.objects) == {('network', 'e31test-alpha-net'), ('container', 'unrelated')}
+    # An interrupted legacy replacement can recognize its kept network alone.
+    legacy = fixture('foundation', 'default', labelled=False)
+    network = legacy['network', 'apex-net']
+    remembered = {'apex-net': {'stack': 'default', 'identity': lab.native_identity('network', network)}}
+    p = FakePodman({('network', 'apex-net'): network})
+    objects, _ = lab.cleanup_plan(p, 'foundation', removal=False, retained_networks=remembered)
+    assert set(objects) == {('network', 'apex-net')}
+    objects, _ = lab.cleanup_plan(p, 'foundation', {'different'}, removal=False, retained_networks=remembered)
+    assert not objects
+    p.objects['network', 'apex-net']['Id'] = 'replacement'
+    refuses(lambda: lab.cleanup_plan(p, 'foundation', retained_networks=remembered))
     p = FakePodman(fixture())
     def fail(*args, **kw): p.mutations.append(args); raise RuntimeError('Native refusal')
     p.run = fail
