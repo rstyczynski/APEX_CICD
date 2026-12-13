@@ -1,15 +1,15 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
-  "byteCount": 506150,
+  "finalSha256": "8a11fbe8dead764af2317d2b417c0443610b7187c04789e6741e3700c3a7d15e",
+  "byteCount": 787483,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
     "finding_count": 0,
     "findings": [],
-    "notes_parts_skipped": 21,
-    "relationship_part_count": 54,
-    "slide_count": 21,
+    "notes_parts_skipped": 29,
+    "relationship_part_count": 70,
+    "slide_count": 29,
     "status": "pass",
     "exitCode": 0,
     "findingCount": 0,
@@ -20,15 +20,15 @@
     "findings": [],
     "font_policy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 162,
+      "checked_text_script_count": 232,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 137,
-        "Courier": 25
+        "Arial": 189,
+        "Courier": 43
       },
       "passed": true,
       "performed": true,
@@ -53,27 +53,35 @@
       "7": 2,
       "8": 2,
       "9": 2,
-      "10": 1,
-      "11": 2,
+      "10": 2,
+      "11": 1,
       "12": 2,
       "13": 2,
-      "14": 1,
+      "14": 2,
       "15": 2,
       "16": 2,
-      "17": 1,
+      "17": 2,
       "18": 2,
       "19": 2,
       "20": 2,
-      "21": 2
+      "21": 1,
+      "22": 2,
+      "23": 2,
+      "24": 2,
+      "25": 1,
+      "26": 2,
+      "27": 2,
+      "28": 2,
+      "29": 2
     },
-    "slide_count": 21,
+    "slide_count": 29,
     "slide_size_in": [
       13.3333,
       7.5
     ],
-    "speaker_notes_slides_checked": 21,
+    "speaker_notes_slides_checked": 29,
     "subtitle_rules": {
-      "checked_slides": 21,
+      "checked_slides": 29,
       "matched_rules": [],
       "passed": true,
       "performed": true,
@@ -97,34 +105,34 @@
         "kind": "empty_text_placeholder",
         "object_id": "2",
         "placeholder_type": "subTitle",
-        "slide": 10
+        "slide": 11
       },
       {
         "kind": "empty_text_placeholder",
         "object_id": "2",
         "placeholder_type": "subTitle",
-        "slide": 14
+        "slide": 21
       },
       {
         "kind": "empty_text_placeholder",
         "object_id": "2",
         "placeholder_type": "subTitle",
-        "slide": 17
+        "slide": 25
       }
     ],
     "exitCode": 0,
     "findingCount": 0,
     "fontPolicy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 162,
+      "checked_text_script_count": 232,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 137,
-        "Courier": 25
+        "Arial": 189,
+        "Courier": 43
       },
       "passed": true,
       "performed": true,
@@ -151,15 +159,15 @@
     "referenceSha256": null,
     "referenceFontsVerifiedInEncodedText": false,
     "chart_workbook_text_uses": {},
-    "checked_text_script_count": 162,
+    "checked_text_script_count": 232,
     "native_font_rendering_verified": false,
     "observed_font_families": [
       "Arial",
       "Courier"
     ],
     "observed_font_use_counts": {
-      "Arial": 137,
-      "Courier": 25
+      "Arial": 189,
+      "Courier": 43
     },
     "passed": true,
     "performed": true,
@@ -177,8 +185,8 @@
   "firstPartyImport": {
     "performed": true,
     "passed": true,
-    "slideCount": 21,
-    "sha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
+    "slideCount": 29,
+    "sha256": "8a11fbe8dead764af2317d2b417c0443610b7187c04789e6741e3700c3a7d15e",
     "runtimeNodeModules": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -194,7 +202,7 @@
     "passed": true,
     "schema_version": "presentation-native-table-arithmetic.v1",
     "skipped_tables": [],
-    "slide_count": 21,
+    "slide_count": 29,
     "warning_count": 0,
     "warnings": []
   },
@@ -206,10 +214,10 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
+    "presentation_sha256": "8a11fbe8dead764af2317d2b417c0443610b7187c04789e6741e3700c3a7d15e",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
-    "slide_count": 21,
+    "slide_count": 29,
     "source_text_emitted": false,
     "unresolved_linked_title_count": 0
   },

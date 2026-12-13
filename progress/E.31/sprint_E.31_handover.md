@@ -6,7 +6,7 @@ Native acceptance and browser demonstration are verified. Independent documentat
 
 ## Navigation
 
-Use the [operating manual](sprint_E.31_user_manual.md), [walkthrough](sprint_E.31_increment_demo.md), [editable 21-slide deck](sprint_E.31_increment_demo.pptx), [offline screenshot gallery](screenshots/index.html), [conversation archive index](chat/index.html), [test record](sprint_E.31_tests.md) and [publication record](sprint_E.31_publication.md).
+Use the [operating manual](sprint_E.31_user_manual.md), [walkthrough](sprint_E.31_increment_demo.md), [editable 29-slide deck](sprint_E.31_increment_demo.pptx), [offline screenshot gallery](screenshots/index.html), [conversation archive index](chat/index.html), [test record](sprint_E.31_tests.md) and [publication record](sprint_E.31_publication.md).
 
 ## Verified demonstration
 
@@ -45,3 +45,7 @@ The developer-led native/UI journey was operated in this session with real outco
 ## Handover decision
 
 Documentation accepted autonomously under the explicit YOLO authorization after independent Phase5 exit review, all mandatory acceptance/native/UI/publication checks and audit. No human acceptance statement or satisfaction is invented. [Closure](sprint_E.31_closure.md) records the actual lifecycle decision and remaining scope limits.
+
+## Post-closure operating update — 13 December 2026
+
+The updated [manual](sprint_E.31_user_manual.md) and [29-slide deck](sprint_E.31_increment_demo.pptx) explain the apex-cicd VM, default versus selected overwrite, partial cleanup/force-removal recovery, Podman Desktop inspection, browser versus database ports, and each instance’s private password location/retrieval. The [gallery](screenshots/index.html) preserves three new user-provided captures and their [provenance and limits](tests/podman-desktop-user-observation.html). The PO reported success; no complete replay or authentication claim is inferred from those views. The new connection/password summary is source-inspected only. No installer or tests ran for this change by explicit instruction. Original closure and qualification remain revision-specific. The [chat index](chat/index.html) retains the refreshed accessible-history archive and coverage limitations.

@@ -1,0 +1,498 @@
+{
+  "time": "2026-12-13T10:10:37.690647+00:00",
+  "method": "Static HTML parsing and filesystem/fragment resolution only; no application execution or tests.",
+  "links": [
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../sprint_E.31_handover.md",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../sprint_E.31_increment_demo.md",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../sprint_E.31_requirements_evidence.md",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../chat/index.html",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "capture-gap.md",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-1",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-2",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "gallery-overview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-3",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-4",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-5",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-6",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-local-preview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-7",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-initialization.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-8",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-containers.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-9",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-volumes.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-10",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-networks.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#alpha-start",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-10",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-2",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "gallery-overview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "gallery-overview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#gallery-first-render",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "gallery-overview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-1",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-3",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#alpha-authenticated",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "alpha-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-2",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-4",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#beta-start",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-start.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-3",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-5",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#beta-authenticated",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "beta-administration-authenticated.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-4",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-6",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-local-preview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-local-preview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#prerequisites-local-preview",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-local-preview.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-5",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-7",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-initialization.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-initialization.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/browser-interactions.html#live-prerequisites",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-initialization.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-6",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-8",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-containers.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-containers.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/podman-desktop-user-observation.html#containers",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-containers.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-7",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-9",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-volumes.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-volumes.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/podman-desktop-user-observation.html#volumes",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-volumes.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-8",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-10",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-networks.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-networks.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "../tests/podman-desktop-user-observation.html#networks",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "podman-desktop-networks.png",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-9",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#capture-1",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/tests/podman-desktop-user-observation.html",
+      "link": "../screenshots/index.html",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/tests/podman-desktop-user-observation.html",
+      "link": "../sprint_E.31_user_manual.md",
+      "resolves": true
+    },
+    {
+      "page": "progress/E.31/tests/podman-desktop-user-observation.html",
+      "link": "../screenshots/podman-desktop-provenance.json",
+      "resolves": true
+    }
+  ],
+  "errors": [],
+  "browser_limit": "CUA rejected file:// navigation: browser URL policy permits http/https only and forbids alternate-route circumvention. Updated local gallery was not browser-rendered or clicked. Historical gallery rendering is separate; new screenshot crops and deck renders were visually inspected."
+}

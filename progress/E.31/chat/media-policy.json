@@ -275,6 +275,198 @@
       "sha256": "3f2fb73cc21d908a77bb0d901d2d53edc218b1f290e8ee9c13b296b59fc1fcfd",
       "pixelIdentity": "(1264, 720)c30bd59aabbd71064a5393e10d4e635985de86be411f35e5c7849a5bdbeb61ec",
       "source": "Actual published prerequisites viewport, visually inspected; inspection suffix denotes resize. No credentials/session/browser toolbar/desktop."
+    },
+    {
+      "file": "podman-desktop-volumes.png",
+      "sha256": "701ce6fdfc96489cde1021743ac72e61463005184f871fd03166de06b4baa351",
+      "pixelIdentity": "(2100, 629)3e7d4d7e47efc6bbe12e68f8837dd7ed48adb5c623db291a6aae5fff5ef24732",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-networks.png",
+      "sha256": "7f0d8c7159ae05367b49088248263709fc5888cbe9b7ada6875233f2f6df9c7d",
+      "pixelIdentity": "(2100, 499)9cc1bbff5c2ac6cc385268b0b07f035191300258c20348208a649efcf84c8af3",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-volumes-preview.png",
+      "sha256": "4178752b890adac260b8e1e6a8d19bf8ed79953b7b87e976b71c19a53826b951",
+      "pixelIdentity": "(1200, 359)33637fe64f32e9e52541810a12c3c23f21799ef237951d9030b2f39fe7dc10fc",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-networks-preview.png",
+      "sha256": "58af97910238ec54588bbeeda0b440c49f75bb986e753f52ddaf263ac8637510",
+      "pixelIdentity": "(1200, 285)e3f7f83bf44b0ea7487521738a0c23aad5c34647a928a8727800795b24972dfb",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-containers.png",
+      "sha256": "75b2444a2f4f00c4007db37640526572496da897c41bf69c0950b9596ce1c5e8",
+      "pixelIdentity": "(2100, 569)570ae33e30a7b6727523ce68fe90a01db11b3177a84eb6207c468f3d3e99b453",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-containers-preview.png",
+      "sha256": "21fe09192154885f02f91476cb9e8f598a56eeece01299854223c31e01e380d9",
+      "pixelIdentity": "(1200, 325)869a84ab3a326010c40610cf7cdf0bd81c916452e9b8c2aadc197a19332191d2",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-networks-user.png",
+      "sha256": "462889882bd6cf436700215195f251e5a79ed99fe0b8ee6adc7052e855e06d7f",
+      "pixelIdentity": "(2324, 1624)1d84a9e5d194d7313099154dc041b40ffd8971091965cf1a41fac7ba4eede7a9",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-volumes-user.png",
+      "sha256": "02833d3dacfeb2a680f0b5165b2f2cf9835b83fbb6de16a366350b1b9fa732a5",
+      "pixelIdentity": "(2324, 1624)8509d41fdf0f3d31dafd7113b673037a20e23656ed49a7a793d98e8f051e461d",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "podman-desktop-containers-user.png",
+      "sha256": "295e2765da51b5a088f2d45141c47ed0af3cdc254264924337cb3a6eff1b6056",
+      "pixelIdentity": "(2324, 1624)141e50bfa2d5a61e86ba8926a7ad85ab3e925a30c1f3bc26126fc4e544a198b5",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-22.png",
+      "sha256": "ac59283d9360f1e472b805a12c09b87864c706af8f9b3a466c71c251cdc04b70",
+      "pixelIdentity": "(1280, 720)d814e949582175bedf40f364a5ca1fa9d56f57ce4819eb469f37b7784f64f9cd",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-23.png",
+      "sha256": "8e6264eaeb5c50efb1c0066322385ba376ec335d09b99f533793cfefdc4004ec",
+      "pixelIdentity": "(1280, 720)6d365116e21daad94d97f8b15738adae0af3dac3d1359bfe7520217c7d1de6a9",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-21.png",
+      "sha256": "25460ee2dd1ff2efa380a61e447601833f47f88ba6c86ed1af2fe0ba8a95097d",
+      "pixelIdentity": "(1280, 720)8ce8719490e7b247940a710181cda19d705cef481d29dfc06d5204f3e8470af6",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-09.png",
+      "sha256": "fa6c7028ccfdb25c3c4c58c6ed145f9f64d6eaedda1b885213ddf9f9b503056c",
+      "pixelIdentity": "(1280, 720)ac12a732e4073cf47fb65af4881c038eca5e735dabd2a2f68bb4cb67d3609382",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-08.png",
+      "sha256": "6efe0ea2a59eb6b16e87e50b02f8d3f9b90fd53a5814d234ad09542a7edd8210",
+      "pixelIdentity": "(1280, 720)e3c9c85b956d37c00ab063e52533898ea76a5895291f7c526d11e4ac15f9f9c2",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-20.png",
+      "sha256": "6da8cf6eb437a2f10efb2b6fc05995ea2c3e0b157b0b51487c80e1302a3128e9",
+      "pixelIdentity": "(1280, 720)2bc188dff20425234e240d928a9586f89c1a7276bc15e9206f3d5e0d0f514ab0",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-18.png",
+      "sha256": "dd235fb18067900f1b65ad2188cec92d02fc73095cacec368100196517b4d016",
+      "pixelIdentity": "(1280, 720)9a347e6ada7a8564d50974744c76c9856cf16a63cf4709ab3294375ce7242e57",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-24.png",
+      "sha256": "159d5ada3a7219e5d1a712ef5818c2f7c98e8b111a0cbedfc82f1f5b5c664bac",
+      "pixelIdentity": "(1280, 720)940cffb9777e643eb36711549fc5470236bc55421311aec61894955de718bf28",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-25.png",
+      "sha256": "1bbeb03fe8b595ba10474f66a3ff90fda568b13a25727cf5c3841918725a6f04",
+      "pixelIdentity": "(1280, 720)b15545cf653341cbdbb776280181be41b12cfb127dffa86b030610bd9ffd31c9",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-19.png",
+      "sha256": "567f9d6f340bf133d73985a0db30ee04a61f70882f0b878d84693c8d45361ba5",
+      "pixelIdentity": "(1280, 720)106b93b5168663fa07f1eacddfb21122463309753fa88ec4cf731601b773c0f0",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-27.png",
+      "sha256": "a92da271f731b70c9aaee124ac8733ddd490eea51313c5700597b8b23800eddd",
+      "pixelIdentity": "(1280, 720)08a37555783a7f724ee1ace70c0be277f75d2094856eb4b584b21f63cc459ac9",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-26.png",
+      "sha256": "8d6941c7ba7538063f4ef3f39395a0b33f9f260fa2cdd54cd66fbbe3b0401682",
+      "pixelIdentity": "(1280, 720)101670eb54c87c90e4d6a6dcc9145ea9aa84e0c7025a3a536a5b88dcdc00da77",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-17.png",
+      "sha256": "89c95ef8777ec133b4f1c2913797bc5980891d88cb526eb1fd862cab45c855ec",
+      "pixelIdentity": "(1280, 720)fda6a9da0fb8ed199d560d92811304462840776ccf45a829e6a5c2b9b39c4f79",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-16.png",
+      "sha256": "8d6d44148ab3f46647fdff266d5bda52c9fed5069c625858c4d46c9334de40a6",
+      "pixelIdentity": "(1280, 720)75c173e79f099edc1da53568887c1450628ad8da045407d7d564a2461f760885",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-14.png",
+      "sha256": "084886c39104566fd53c4fba159f53bf5863c4188c7992c0a51033d0dc5e6435",
+      "pixelIdentity": "(1280, 720)f979b971e6df970060713a3b92026483525bd758bfb8c3adc769961bbf81cb15",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-28.png",
+      "sha256": "5992b436860dd7c5f03bfb799c57d7b49a714627d97bfd5600e1837c5981c4f0",
+      "pixelIdentity": "(1280, 720)3897a76bc1b1f3c7a38692e346a1484e180d2eec4426bbf88bf422b479807d98",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-29.png",
+      "sha256": "5243e7b1525809c93b5fcc19a201397688f6a2a3ffc7b39f7c07117f62f62d17",
+      "pixelIdentity": "(1280, 720)3be9eef78ff80f4afad3f8fd365a62132baeb88254ec421b162ff58cbcd0f132",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-15.png",
+      "sha256": "65c050abf2b1d63679b53e99d5a7fedcd05e99f51a3ca57e829f94e31a0e269d",
+      "pixelIdentity": "(1280, 720)f68b651029a4376c7817589b778915dc200fa4d2e0653b235ca5d8359a33e0a8",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-11.png",
+      "sha256": "6fa75bb807e714928a131dd98a35b775498019110bbb17a7f80ca313c2ccfdb3",
+      "pixelIdentity": "(1280, 720)0a0c993caee18e9cb8d58315ee680d32bba4b4b646a171b88345160c92a41db8",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-10.png",
+      "sha256": "c2bef8013fea3c3e51a486db204f260d116a0f1595f24fd1123382e8d5c09b21",
+      "pixelIdentity": "(1280, 720)a22b35dc0e53e38ef492579510c5267f98f4103a4658d862bdd1e6b00bbb1a8b",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-12.png",
+      "sha256": "4c2a1909bd687b8a31c2fb27c3884d9af1be44268cfcbe6f6bd13d63fc2828a1",
+      "pixelIdentity": "(1280, 720)25d4cc7e4f2d2086e3cc591c51745b1560193eafcccb7bfcf39813c816d7bada",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-07.png",
+      "sha256": "7f69787cac5ca6e38aaa4c93cbab634f1ad93c93f0421e358e95e20debb12158",
+      "pixelIdentity": "(1280, 720)344fd3311e7f4496c59fe7de1e0e005e6b5e55a36430f41e3af0ae2c9013996a",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
+    },
+    {
+      "file": "slide-13.png",
+      "sha256": "d53329e2a3a5902810c5865132df7ca3c18a4e68d11b6fc40594e6d88eeded74",
+      "pixelIdentity": "(1280, 720)5dc92074ea56f106a7ef4514bfaa5b64b2451aabf6b05074f462f166d895ff7b",
+      "source": "Visually inspected current E.31 slide render (presentation material) or user-provided Podman Desktop original/pixel crop/1200px inspection preview. No password values."
     }
   ]
 }

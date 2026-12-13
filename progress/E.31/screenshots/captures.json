@@ -96,5 +96,32 @@
     ],
     "sha256": "6599917aacc89eda1cdf397b758b07a3f7da21fa297c0e257243e4bea021d978",
     "framing": "Native Chrome direct browser viewport, inspected at1264\u00d7720; readable warning and code, no browser toolbar/desktop."
+  },
+  {
+    "file": "podman-desktop-containers.png",
+    "interaction": "User-provided Podman Desktop: containers",
+    "observed": "apex-another-db RUNNING on port 1523; apex-another-ords RUNNING on port 8082; capture time unavailable; received 2026-12-13",
+    "requirements": "PBI-136 / FR-26 operating guidance; user observation only, no new functional qualification",
+    "evidence": "../tests/podman-desktop-user-observation.html#containers",
+    "provenance": "podman-desktop-provenance.json",
+    "captured_utc": null
+  },
+  {
+    "file": "podman-desktop-volumes.png",
+    "interaction": "User-provided Podman Desktop: volumes",
+    "observed": "Three named another volumes are present; sizes N/A; capture time unavailable; received 2026-12-13",
+    "requirements": "PBI-136 / FR-26 operating guidance; user observation only, no new functional qualification",
+    "evidence": "../tests/podman-desktop-user-observation.html#volumes",
+    "provenance": "podman-desktop-provenance.json",
+    "captured_utc": null
+  },
+  {
+    "file": "podman-desktop-networks.png",
+    "interaction": "User-provided Podman Desktop: networks",
+    "observed": "apex-another-net and bridge are present with bridge driver; capture time unavailable; received 2026-12-13",
+    "requirements": "PBI-136 / FR-26 operating guidance; user observation only, no new functional qualification",
+    "evidence": "../tests/podman-desktop-user-observation.html#networks",
+    "provenance": "podman-desktop-provenance.json",
+    "captured_utc": null
   }
 ]

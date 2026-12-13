@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "containers",
+    "original": "originals/podman-desktop-containers-user.png",
+    "image": "podman-desktop-containers.png",
+    "original_size": [
+      2324,
+      1624
+    ],
+    "crop_box": [
+      112,
+      151,
+      2212,
+      720
+    ],
+    "sha256_original": "295e2765da51b5a088f2d45141c47ed0af3cdc254264924337cb3a6eff1b6056",
+    "sha256_crop": "75b2444a2f4f00c4007db37640526572496da897c41bf69c0950b9596ce1c5e8",
+    "provenance": "User-supplied Podman Desktop screenshot; capture timestamp unavailable; received in this conversation on 2026-12-13. Pixel crop only; no UI modification."
+  },
+  {
+    "scenario": "volumes",
+    "original": "originals/podman-desktop-volumes-user.png",
+    "image": "podman-desktop-volumes.png",
+    "original_size": [
+      2324,
+      1624
+    ],
+    "crop_box": [
+      112,
+      151,
+      2212,
+      780
+    ],
+    "sha256_original": "02833d3dacfeb2a680f0b5165b2f2cf9835b83fbb6de16a366350b1b9fa732a5",
+    "sha256_crop": "701ce6fdfc96489cde1021743ac72e61463005184f871fd03166de06b4baa351",
+    "provenance": "User-supplied Podman Desktop screenshot; capture timestamp unavailable; received in this conversation on 2026-12-13. Pixel crop only; no UI modification."
+  },
+  {
+    "scenario": "networks",
+    "original": "originals/podman-desktop-networks-user.png",
+    "image": "podman-desktop-networks.png",
+    "original_size": [
+      2324,
+      1624
+    ],
+    "crop_box": [
+      112,
+      151,
+      2212,
+      650
+    ],
+    "sha256_original": "462889882bd6cf436700215195f251e5a79ed99fe0b8ee6adc7052e855e06d7f",
+    "sha256_crop": "7f0d8c7159ae05367b49088248263709fc5888cbe9b7ada6875233f2f6df9c7d",
+    "provenance": "User-supplied Podman Desktop screenshot; capture timestamp unavailable; received in this conversation on 2026-12-13. Pixel crop only; no UI modification."
+  }
+]

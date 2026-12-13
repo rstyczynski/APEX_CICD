@@ -592,6 +592,30 @@ def sql_private(args, record, sql, system=False, redact=(), expected_lines=()):
     return private_run(['podman', '--connection', args.connection, 'exec', '-i', env['APEX_DB_CONTAINER'], 'sqlplus', '-s', *auth], record['passwords'] | {str(i): value for i, value in enumerate(redact)}, input=content, timeout=120, expected_lines=expected_lines)
 
 
+def password_location(args):
+    return os.path.abspath(os.path.expanduser(args.cache))
+
+
+def connection_summary(args, record):
+    print('INSTANCE_SUMMARY ' + key(args), flush=True)
+    print('  Podman connection: ' + args.connection, flush=True)
+    print('  Browser/HTTP: http://127.0.0.1:' + str(record['http_port']) + '/ords/', flush=True)
+    print('  Database connection for SQLcl or SQL*Plus: //127.0.0.1:' + str(record['db_port']) + '/FREEPDB1', flush=True)
+    print('  Database listener uses Oracle Net; do not use HTTP/curl on the database port.', flush=True)
+    print('  Password file (private, mode 0600): ' + password_location(args), flush=True)
+    print('  Password record: stacks[' + repr(key(args)) + '].passwords', flush=True)
+    print('  Retrieve a password only in a private interactive terminal (values omitted here):', flush=True)
+    accounts = [('APEX ADMIN / INTERNAL', 'APEX_ADMIN_PASSWORD'), ('database SYSTEM', 'ORACLE_PASSWORD'),
+                ('database SYS (SYSDBA)', 'SYS_PASSWORD'), ('APEX_LISTENER', 'ORDS_PASSWORD'),
+                ('APEX_REST_PUBLIC_USER', 'APEX_REST_PUBLIC_USER_PASSWORD'), ('ORDS_PUBLIC_USER', 'ORDS_PUBLIC_USER_PASSWORD')]
+    if record.get('workspace'): accounts.insert(1, ('APEX LAB_USER / E1_DEV_C', 'LAB_USER'))
+    for label, account in accounts:
+        command = ['python3', 'scripts/apex-lab.py', 'password', '--connection', args.connection,
+                   '--lab', args.lab, '--stack', args.stack, '--cache', password_location(args), 'get', account]
+        print('    ' + label + ': ' + shlex.join(command), flush=True)
+    print('  Run retrieval commands from this checkout root; never record, redirect or share their secret output.', flush=True)
+
+
 def verify(args, record):
     # Metadata selects expectations; all success claims come from native readback.
     require(record['active'], 'Selected stack was removed; cached values are historical.')
@@ -624,6 +648,7 @@ def verify(args, record):
     print('PRIVATE_PASSWORDS_OK (values omitted); ORDS=' + version[1])
     if record.get('workspace'): print('APEX_TRAINING_LAB_READY')
     print('STACK_READY ' + key(args) + ' Database=' + record['database_version'] + ' APEX=' + record['apex_version'] + ' ORDS=' + record['ords_version'] + ' http://127.0.0.1:' + str(args.http_port) + '/ords/ //127.0.0.1:' + str(args.db_port) + '/FREEPDB1', flush=True)
+    connection_summary(args, record)
 
 
 def parser():
@@ -790,6 +815,7 @@ def main(argv=None):
         record['passwords']['APEX_REST_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
         record['passwords']['ORDS_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
         data['stacks'][key(args)] = record; cache.write(data)
+        print('PASSWORDS_SAVED: private file ' + password_location(args) + '; record ' + key(args) + '; values omitted. Retained even if native installation fails.', flush=True)
         with credential_env(args, record) as env:
             network_name = names(args.lab, args.stack)['network'][0]
             kept = state_data.get('retained_networks', {}).get(network_name) if replacing else None

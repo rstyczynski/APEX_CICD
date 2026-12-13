@@ -1,6 +1,6 @@
 # Install or replace a Foundation Podman stack
 
-Status: post-closure corrections through BUG-198 have not been executed or tested, by Product Owner instruction. Earlier qualification applies to its recorded source revision, not this changed revision. E.31 / PBI-136.
+Status: post-closure corrections and the connection/password summary have not been executed or tested by the agent, by Product Owner instruction. The Product Owner subsequently reported success and supplied the Podman Desktop observations below. Earlier formal qualification applies to its recorded source revision. E.31 / PBI-136.
 
 ## What the installer does
 
@@ -102,6 +102,24 @@ Read the native storage-usage summary. This reports usage by images, containers 
 ```bash
 podman --connection apex-cicd system df
 ```
+
+### Manage and inspect with Podman Desktop
+
+Podman Desktop is an optional graphical tool for managing Podman. Select the Podman engine connected to the intended `apex-cicd` VM before inspecting or changing resources. The screenshots display the environment label `podman`; that label alone does not establish the VM name. The explicit `--connection apex-cicd` inspection commands above identify the CLI target independently.
+
+Open **Containers** and search for the stack name. The supplied observation shows `apex-another-db` running with host port **1523**, and `apex-another-ords` running with host port **8082**. A running status does not establish SQL authentication or APEX browser readiness. Select a container to inspect its details and native logs; use its stop/start actions to manage that container when appropriate.
+
+![Podman Desktop shows the another database and ORDS containers running on ports 1523 and 8082](screenshots/podman-desktop-containers.png)
+
+Open **Volumes** to find persisted resources that remain after a container is removed. `apex-another-data` holds database files, `apex-another-images` holds APEX static assets, and `apex-another-ords-config` holds ORDS configuration. The shown `N/A` sizes do not establish free VM storage. Removing only a container leaves these volumes behind; deleting the data volume discards the database. Use the installer’s scoped replacement for a complete reinstall.
+
+![Podman Desktop Volumes lists the three another stack volumes](screenshots/podman-desktop-volumes.png)
+
+Open **Networks** to inspect `apex-another-net`. The separate `bridge` row is also visible; its presence does not make it an installer cleanup target. Deleting a network independently can leave container references pointing to a missing network. The installer enumerates already absent objects and uses guarded native force removal for its selected container when graceful removal fails.
+
+![Podman Desktop Networks lists apex-another-net and bridge](screenshots/podman-desktop-networks.png)
+
+These are user-supplied screenshots received on 13 December 2026 after the Product Owner reported successful installation. Capture timestamps were not supplied. Only margins and unused content were cropped; originals, crop coordinates and hashes are preserved. See the [observation and evidence limits](tests/podman-desktop-user-observation.html), [provenance](screenshots/podman-desktop-provenance.json) and [offline gallery](screenshots/index.html). They do not prove the revised summary, capacity checks or every cleanup/recovery branch.
 
 ### Capacity checks before installation
 
@@ -233,7 +251,7 @@ bash docs/training/scripts/setup-apex-lab.sh --install \
   --database-version 23.26.3 --apex-version 24.2
 ```
 
-Expected final output includes `PRIVATE_PASSWORDS_OK`, actual release/build values, `APEX_TRAINING_WORKSPACE_READY`, and `STACK_READY ... http://127.0.0.1:8080/ords/ //127.0.0.1:1521/FREEPDB1`. Oracle/APEX initialization can take several minutes. Do not retry destructive initialization merely because it is still running.
+Expected final output includes `PRIVATE_PASSWORDS_OK`, actual release/build values, `APEX_TRAINING_WORKSPACE_READY`, and `STACK_READY ...` followed by the labeled `INSTANCE_SUMMARY` described below. Oracle/APEX initialization can take several minutes. Do not retry destructive initialization merely because it is still running.
 
 Default initialization replaces all owned stacks and their persisted data in the selected lab, including an earlier partial `another` installation in `foundation`. It retains a shared network still used by unrelated containers and reports `RETAIN_SHARED_NETWORK`; it does not retain the old owned database or its data. See [Shared networks and default replacement](#shared-networks-and-default-replacement). `--preserve-existing` is only for deliberately keeping the old stack alongside a different new stack.
 
@@ -283,6 +301,35 @@ These are explanatory examples, not a claim that this correction has been execut
 If native stop or ordinary removal fails, for example because a container still references a network deleted outside the installer, cleanup rechecks the selected container's immutable native identity and attempts native force-removal for that ID. It prints `FORCE REMOVE` with the native failure category, checks that the container is absent, then reports `DELETED` and continues. This fallback applies only to the already approved container-removal selection; named volumes are handled separately through the normal guarded cleanup. If force-removal also fails, the script stops and retains its cleanup receipt for retry. You do not need to issue a separate manual kill command.
 
 The resource inventory is read live. Download archives in `.local-apex/` are caches; the private home cache stores passwords, and the home lifecycle files store locks and cleanup/native identity evidence. They are not a cached container inventory. Removing download caches does not repair partial stack deletion.
+
+## Read the connection and password summary
+
+After successful native verification, installation and the separate `verify` action print `INSTANCE_SUMMARY` for the selected connection/lab/stack. Ports come from that instance’s record, including nondefault ports. For `apex-cicd/foundation/another` installed on ports 1523 and 8082, the summary identifies:
+
+- **Browser/HTTP:** `http://127.0.0.1:8082/ords/`
+- **Database connection for SQLcl or SQL*Plus:** `//127.0.0.1:1523/FREEPDB1`
+- **Password file:** `~/.config/apex-cicd/passwords.json` by default, printed as its resolved absolute path; a custom `--cache` path is printed instead when selected.
+- **Password record:** `stacks['apex-cicd/foundation/another'].passwords` inside that private file.
+
+Port **1523** is the Oracle Net database listener. Sending an HTTP request with curl to it can return `Empty reply from server`; that is a protocol mismatch and does not diagnose APEX installation. Open the **8082** URL in a browser for APEX. Use the database connection address in SQLcl or SQL*Plus; enter the password privately when prompted.
+
+The summary lists copyable password-retrieval commands for the selected instance with its explicit connection, lab, stack and cache. It never prints password values. ADMIN in INTERNAL uses `APEX_ADMIN_PASSWORD`; LAB_USER in E1_DEV_C uses `LAB_USER` when the workspace was provisioned. SYSTEM uses `ORACLE_PASSWORD` and SYS uses `SYS_PASSWORD`. The summary also identifies the independent REST/pool account keys described in the cache section below. Repeat verification with each instance’s stack and cache selection to obtain its own summary; do not reuse another stack’s password.
+
+The password helper below reads the selected cached ADMIN value. Run from the checkout root in a private interactive terminal, without recording or redirecting its output. Use the same `--cache` argument as installation if you chose a custom path. This command displays a secret, so exclude it from screenshots and shared logs:
+
+```bash
+python3 scripts/apex-lab.py password --connection apex-cicd \
+  --lab foundation --stack another get APEX_ADMIN_PASSWORD
+```
+
+For the ordinary Foundation workspace user, the same private read selects its separate account key:
+
+```bash
+python3 scripts/apex-lab.py password --connection apex-cicd \
+  --lab foundation --stack another get LAB_USER
+```
+
+Passwords are saved before native resource creation. `PASSWORDS_SAVED` prints their private file location and instance record even if native installation later fails; it is not a readiness claim. A failed or removed instance may retain historical credentials. Cleanup retains the cache; replacement of the same instance key writes fresh defaults. The revised output is documented from source inspection and has not been executed under the no-tests instruction.
 
 ## Verify and open APEX
 
