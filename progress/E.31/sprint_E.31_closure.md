@@ -18,7 +18,7 @@ Prerequisites1.3.0 is live: main e65986f06182644faaaa72c3910d3b385235c154, Pages
 
 ## Audit, commits and limits
 
-Existing local checkpoints21ff5048/acc8a178/0fcf2d7e, native merge e4037de7, corrected native03960549 and reviewed delivery e65986f0 preserve staged work and origin history. Final closure/archive commits follow this record through native Git; the subsequent wrap-up identifies their actual hashes. Primary historical checkout and unrelated dirty work are preserved. No force push, submodule change or protected credential-record mutation occurred.
+Existing local checkpoints21ff5048/acc8a178/0fcf2d7e, native merge e4037de7, corrected native03960549 and reviewed delivery e65986f0 preserve staged work and origin history. Closure commit9820df4b3c7aef1fcb7fe8e39c3f78071bd5c0e0 is pushed to origin/main. The [wrap-up](sprint_E.31_wrapup.md) identifies final archive coverage and publication. Primary historical checkout and unrelated dirty work are preserved. No force push, submodule change or protected credential-record mutation occurred.
 
 Native Podman/Oracle/APEX/ORDS own their operations; the adapter supplies selection, ownership checks and private input only. No GitHub Actions/SQLcl PROJECT control plane is replaced, and no PROJECT compatibility claim is made. Current syntax/source/link, safe offline HTML and known-secret scans pass with explicit receipt coverage. Chat exports preserve accessible native records, chronological readable conversation and separate tools, original structured sources, redactions and truncation limits; no full unavailable history is invented. Later messages after the final refresh belong to the next continuation by the PO archive rule.
 

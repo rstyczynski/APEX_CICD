@@ -15,7 +15,7 @@ class SafeHTML(HTMLParser):
 pages=list((R/'chat').glob('*.html'))+[R/'screenshots/index.html',R/'tests/browser-interactions.html']
 for p in pages:SafeHTML().feed(p.read_text())
 (R/'tests/html-safety-check.json').write_text(json.dumps(dict(time=now(),pages=len(pages),result='pass',checks='No active script/embed/iframe/object/event handlers or external src assets in readable archive/gallery/browser record'),indent=2)+'\n')
-files=[R/f'sprint_E.31_{x}.md' for x in ('implementation','tests','user_manual','increment_demo','handover','documentation')]
+files=[R/f'sprint_E.31_{x}.md' for x in ('implementation','tests','user_manual','increment_demo','handover','documentation','closure','wrapup','requirements_evidence')]
 blocks=0;links=0
 for p in files:
  s=p.read_text()
