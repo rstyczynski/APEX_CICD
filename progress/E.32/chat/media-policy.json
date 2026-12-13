@@ -450,6 +450,86 @@
       "file": "progress/E.32/screenshots/25-release-acquired-setup-ready.png",
       "sha256": "78fcebdd7e6226076c9d26691a7212ca82712970acd87141b3da094854f41ebe",
       "pixelIdentity": "(2880, 1800)8bd1bc090dfe971663c45c1b80ab90b95ec33dc5a93a6292bc7a054f56e7f108"
+    },
+    {
+      "file": "progress/E.32/screenshots/36-live-keyboard-prerequisites-return.png",
+      "sha256": "7c24eec7fba6263971513504814ccf81e1fffc0ad3680ac59feab6622be1a2e2",
+      "pixelIdentity": "(2914, 1898)7dc5421bdd9ce90633e376d230b60c8df0493735ad91101e17017c40004360a7"
+    },
+    {
+      "file": "progress/E.32/screenshots/35-live-safari-index-preview.png",
+      "sha256": "cb8c045ae8adf9694d4c9a408bb3977034f92389a96e19d42f2d860fc0ffe02a",
+      "pixelIdentity": "(1100, 716)7896c9acc6aa741189a1ec91197000279a16ae10ab7102b50b1ab6330a0de0d1"
+    },
+    {
+      "file": "progress/E.32/screenshots/31-live-210-footer.png",
+      "sha256": "b147a2ba6d0bd78c4f2cea7cf82a17b5528aae0c5662ca6023206d30cde4eedb",
+      "pixelIdentity": "(1464, 950)3f49a665c70f040a5b13136c5055d4279cdfba61b3baed0254bfdd38a68c0884"
+    },
+    {
+      "file": "progress/E.32/screenshots/35-live-safari-index.png",
+      "sha256": "8c9d500a3bca102342e513631b3d4616042dda480ba1c1700efc5fd632bd600d",
+      "pixelIdentity": "(2914, 1898)3e62408237b2d4c71de89bb1a07398a0bf348bee9eaa4125bc5c476a798a3993"
+    },
+    {
+      "file": "progress/E.32/screenshots/36-live-keyboard-prerequisites-return-preview.png",
+      "sha256": "9615fe75a0dae8b40c9682e528418b050d1dcbcbdfd090a5363fb35dc66f873c",
+      "pixelIdentity": "(1100, 716)ba81fd575bdaf2324d1aecee63de07487a0dfa2d55c20864fe084caf186847ea"
+    },
+    {
+      "file": "progress/E.32/screenshots/29-release-local-macos-section.png",
+      "sha256": "7eb0aaccfd918acbbf7713496944c45d06c3bde53e24ec2529fff1db27373336",
+      "pixelIdentity": "(1464, 950)55b4ff0d8da79b6013c30dc8d5f17adb63f4747c543a3a95f66aaf5e5ff4308a"
+    },
+    {
+      "file": "progress/E.32/screenshots/30-live-previous-edition-propagating.png",
+      "sha256": "d8e2064e0c19ce11166ed3a7740ce2d3d11b4e69181c638ef76a02bb8568df0a",
+      "pixelIdentity": "(1464, 950)6a696ed84c7be6babc9c5a106747356ddd9209eac3469610aae750745ce12447"
+    },
+    {
+      "file": "progress/E.32/screenshots/34-live-safari-lab.png",
+      "sha256": "7d6f8ada30b3f0877c7176baaceae83eb13b4bf4926a37c2fd5bf0914bfd2c07",
+      "pixelIdentity": "(2914, 1898)d073f28ac26272951220f87cbf2509e786aa3836d65e475401278f3f41e48841"
+    },
+    {
+      "file": "progress/E.32/screenshots/34-live-safari-lab-preview.png",
+      "sha256": "8d241a7ff8a8b9605aebe8cced75ed3bb29686259dd62c5436e4e1809f2422b6",
+      "pixelIdentity": "(1100, 716)6cbe22ebd5fa1d9ac404dd1cf2eff9512daf4139bb060edbc02bcdfd4b4138a1"
+    },
+    {
+      "file": "progress/E.32/screenshots/33-live-macos-section.png",
+      "sha256": "a62e528c71c6bc5ebb78f293d34d28a1c2e151a4614f9be67e81d6914564736a",
+      "pixelIdentity": "(1464, 950)b1815df69046bf6a63373f87eb495503b6f26c703599809300c2f9e7350e451e"
+    },
+    {
+      "file": "progress/E.32/screenshots/32-live-210-changelog.png",
+      "sha256": "c1bfc3de8c5ed38bb92fbe49b5e5b0ea4b65d5bac07458152df72f16e73e127b",
+      "pixelIdentity": "(1464, 950)0d5900ab1b5b2d7530232d02d4aafa271f594fe5013665a24caa0d00a1121635"
+    },
+    {
+      "file": ".local-apex/e32/presentation/renders/slide-01.png",
+      "sha256": "76306e7d591241981391b97347d29d0a4501ea2469acfcc9cfcb2ee07fa9ed87",
+      "pixelIdentity": "(1280, 720)6efacc33f0bf2fa4d24ba3bdab9e254558129107c338aa09bb2c9302f8052450"
+    },
+    {
+      "file": ".local-apex/e32/presentation/renders/slide-22.png",
+      "sha256": "605850067f85f8c6eee57b96d7c11e6434e67811e9525f6b9d50e942d3ab19d7",
+      "pixelIdentity": "(1280, 720)fc855caeb76d116eb8b5a29642c0013e85c233f7c5546aa3ac2b5d0d1fe8e80b"
+    },
+    {
+      "file": ".local-apex/e32/presentation/renders/slide-23.png",
+      "sha256": "d6162e7abbb6b532e767a78ef8f51bbae89c9222e8a8bb65f0ef474b2419d4da",
+      "pixelIdentity": "(1280, 720)c11e72466252f9bd93a873a5c4e853e343e72e36bd793b7d4896347b60d2c57e"
+    },
+    {
+      "file": ".local-apex/e32/presentation/renders/slide-24.png",
+      "sha256": "e617ade94b04e09f523db127f5c3455eb89c2d46f2df81e79adc88c3948384df",
+      "pixelIdentity": "(1280, 720)27de81801db3922fc61f1356821f764b4c4ec8381557a0cd6135f1aa754965f2"
+    },
+    {
+      "file": ".local-apex/e32/presentation/renders/slide-25.png",
+      "sha256": "2097e3c512dbf65cee54438c81e7c45a7653ada6c1e6e28d49e01ae4f18746aa",
+      "pixelIdentity": "(1280, 720)d3e70d207a291f7bd20cb05d2c5471f0b72dd5fa2fb6b149edeba1368fc5b5c9"
     }
   ]
 }

@@ -175,3 +175,45 @@ Requirements R1/R7/R8/R10. [Image](28-release-local-prerequisites.png) · [Evide
 After Find positions the macOS heading, the actual viewport shows existing compatible tools/lab supported, separate clean macOS not required, and the native Homebrew bootstrap. The immutable acquisition is separately evidenced by capture24.
 
 Requirements R1/R8/R10. [Image](29-release-local-macos-section.png) · [Evidence](../tests/release-entry-execution.md)
+
+## 30. Deployment propagation starting state
+
+After pushing the new Pages commit, the actual live page still serves the old 2.0.0 footer while GitHub reports building. This is recorded as pending propagation, not a successful 2.1.0 verification.
+
+Requirements R8/R9/R10. [Image](30-live-previous-edition-propagating.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 31. Published version footer
+
+After hard reload the live prerequisite page displays the sole linked version2.1.0; served-byte equality is recorded separately.
+
+Requirements R8/R9/R10. [Image](31-live-210-footer.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 32. Live footer opens matching changelog
+
+Actual footer activation opens GitHub main version history at#210 with the2.1.0 heading and removed clean Mac condition.
+
+Requirements R8/R9/R10. [Image](32-live-210-changelog.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 33. Published macOS requirement change
+
+Native Find positions the actual macOS section on the live2.1.0 page; existing-host support and native setup are visible.
+
+Requirements R8/R9/R10. [Image](33-live-macos-section.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 34. Published retained lab section
+
+The explicit live #apex-lab-setup destination renders the selected-stack/replace contract and native installer block in Safari. Native accessibility/coordinate link activation did not navigate, so this is destination rendering, not a passed link-click claim.
+
+Requirements R8/R10. [Image](34-live-safari-lab.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 35. Published training index
+
+The live training index renders its prerequisites link and lesson routes in Safari. Direct URL navigation and its actual link destination were inspected; Safari link-click attempts produced no navigation and are not credited as successful.
+
+Requirements R8/R10. [Image](35-live-safari-index.png) · [Evidence](../sprint_E.32_publication.md)
+
+## 36. Live index keyboard navigation succeeds
+
+After pointer/AX activation did not navigate, native Option-Tab/Return activates the live index Prerequisites link and returns to the real prerequisites page; subsequent Option-Tab/Return activates Back to training index. Both resulting URLs are observed.
+
+Requirements R8/R10. [Image](36-live-keyboard-prerequisites-return.png) · [Evidence](../sprint_E.32_publication.md)

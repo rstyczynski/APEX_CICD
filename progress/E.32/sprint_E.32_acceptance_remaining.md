@@ -8,7 +8,7 @@ Passed on the documented existing Mac: latest setup, qualified selections, retai
 
 ## Major interaction screenshots and gallery — R10
 
-Twenty-nine actual application captures and exact readable crops are indexed in the [offline gallery](screenshots/index.html). Its updated Next/Previous/Full resolution paths and readability passed. Captures support the functional receipts; they do not replace them.
+Thirty-six actual application captures and exact readable crops are indexed in the [offline gallery](screenshots/index.html). Its updated Next/Previous/Full resolution paths and readability passed. Captures support the functional receipts; they do not replace them.
 
 ## Archive navigation — R11
 
@@ -16,4 +16,4 @@ Supported native thread/read plus accessible persisted records supply timestamp/
 
 ## Tutorial release and live handover — R8/R9
 
-Remaining useful work is executable on the accepted prepared host: the exact current acquisition/instruction entry points pass, prerequisites2.1.0 source/history is finalized and quality3 accepts Phase4. Complete final documentation review against the revised scope, publish through the existing main/Pages process, verify served bytes and actual live navigation/footer/assets, reconcile the presentation and final evidence, then record truthful closure and final commits/push. No external clean-desktop access is needed. No independent publication or phase exit is inferred from this requirement removal.
+Actual final entry qualification and prerequisites2.1.0 source/main/Pages/live verification pass. [Publication](sprint_E.32_publication.md) records exact commits, built status, served bytes and native-browser navigation. Quality3 accepts Phase4. The reconciled final deck ce0967a9 passes validation and visual inspection. Documentation11 accepts Phase5 and the supported archive/privacy/link audit passes. [Closure](sprint_E.32_closure.md) records Done transitions; final commits/push verification preserves this decision. No unmet in-scope functional acceptance or external blocker remains.

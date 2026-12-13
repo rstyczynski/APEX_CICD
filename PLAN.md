@@ -806,7 +806,7 @@ Closed on2026-12-13 under the Product Owner's explicit end-to-end YOLO authoriza
 
 ## Sprint E.32 - Prepare macOS Foundation tools and verify lesson readiness
 
-Status: Progress
+Status: Done
 Mode: YOLO
 Review: gpt-6.2-astra high
 Test: unit, integration
@@ -834,3 +834,5 @@ Backlog Items:
 
 * PBI-137. Install Foundation CLI tools on macOS with version control
 * PBI-138. Verify Foundation lab readiness before running a lesson
+
+Closed on13 December2026 after the Product Owner removed separate clean macOS access, unchanged-source functional/native/hosted/UI acceptance passed, prerequisites2.1.0 was published and verified live, and independent Phase5 review11 accepted handover with no material findings. [Closure](progress/E.32/sprint_E.32_closure.md), [handover](progress/E.32/sprint_E.32_handover.md) and [requirement evidence](progress/E.32/sprint_E.32_requirements_evidence.md) record outcomes and limits. Only PBI-137/138 close; PBI-139/140/141 remain unscheduled.

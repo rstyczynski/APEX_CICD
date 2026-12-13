@@ -2,7 +2,7 @@
 
 Scope update: [the PO removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md). Existing-host native/UI verification is accepted; historical blocker sections below are superseded for that requirement.
 
-This is a resumable demonstration candidate. It distinguishes verified prepared-host native/UI execution from the remaining release/live verification. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
+This is the delivered demonstration and handover pair. It distinguishes verified existing-host native/UI execution, actual published2.1.0 verification and the final documentation/closure decision. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
 
 ## Goal and native responsibilities — slides 1–5
 
@@ -26,7 +26,7 @@ The manual explains the safe snapshot and HTML regeneration adapter before the c
 
 ## Timings, reviews and remaining acceptance — slides 21–25
 
-Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality3 accepts Phase4. Phase5 final release/live verification and documentation acceptance remain open. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
+Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality3 accepts Phase4. Phase5 final release/live verification passes; independent documentation11 accepts Phase5 and [closure](sprint_E.32_closure.md) records completion. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
 
 ## Ordered executable rehearsal
 
@@ -176,7 +176,7 @@ Expect exit1, FOUNDATION_ACTION_REQUIRED and SQLcl mismatch with blocked Oracle;
 
 ### Stage F — retain and inspect reports, slides 16–20
 
-Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay now passes on the prepared Mac; the clean macOS gate has been removed and final live release verification remains pending.
+Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay now passes on the prepared Mac; the clean macOS gate has been removed and final live release verification now passes.
 
 ## Presentation verification
 
@@ -200,3 +200,7 @@ Code is now visibly responsive. The [startup investigation](tests/code-startup-i
 The manager executed latest-stable setup, explicit qualified Java/SQLcl selection, live standard E.29 readiness, explicit compatible path retention, live compatible readiness, wrong-build refusal and corrected readiness in the recovered Code Bash terminal. Standard, compatible and corrected checks each pass all19 actual checks against source HEADf9692bf561ee2c9865efe8b939861a1beeb71741 and the existing selected stack. Wrong SQLcl26.3.2.330.1443 refuses the required25.4.1.022.0618, blocks Oracle and returns exit1; the dependent-step marker is not executed. Default reports are produced; --no-html absence and historical regeneration pass visibly. [Actual execution and limits](tests/ui-execution-20261213.md), [gallery captures13–22](screenshots/index.html) and source JSONs preserve this new evidence.
 
 This closes the prepared-host integrated-terminal access/replay gap. It does not qualify the guide's separate clean-desktop learner release checklist. The exact displayed acquisition/bootstrap instructions still require a macOS desktop with no prepared tools, credentials or running services. Existing native/GUI replays reused the prepared host, installed vendor distributions, authenticated account, acquired source and selected private target. No such separate clean macOS desktop is supplied or identified. Publishing prerequisites2.1.0, final dependent phase acceptance and sprint closure remain pending on that replay and live release verification; no lifecycle or backlog completion is claimed. Historical access-failure sections remain dated observations, superseded by this current result.
+
+## Delivered release and closing discussion — slides22–25
+
+[Actual2.1.0 publication](sprint_E.32_publication.md) verifies served/source equality, footer/changelog and live index keyboard roundtrip. [Current handover](sprint_E.32_handover.md) records the actual same-chat demonstration and PO feedback without inventing satisfaction. The final gallery contains36 actual captures. Slide24 summarizes delivered outcomes and unscheduled follow-on scope; slide25 opens Q&A. Native PowerPoint playback is not claimed; edited deck package/render/import inspection is separately recorded. Independent documentation11 accepted this material before the [canonical closure transition](sprint_E.32_closure.md).

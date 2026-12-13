@@ -1,8 +1,8 @@
 # E.32 functional and quality verification
 
-Current scope: the Product Owner [removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md) on13 December2026. Existing-host native/UI evidence remains valid within its recorded limits. Any clean-desktop blocker statements below are historical and superseded; final release/live verification and configured phase/closure checks continue.
+Current scope: the Product Owner [removed the separate clean macOS requirement](sprint_E.32_scope_change_clean_macos.md) on13 December2026. Existing-host native/UI evidence remains valid within its recorded limits. Any clean-desktop blocker statements below are historical and superseded; final release/live verification passes. Independent documentation11 accepts Phase5 and canonical closure is recorded; final Git publication preserves the decision. Dated checkpoint sections retain their execution-time observations; the final release/audit sections below supersede earlier states.
 
-Construction review passed after five rounds. Formal A2 passes; A3 native selector passes and the affected A3 delivery selector now passes after actual Code UI replay. Independent quality3 accepts Phase4; remaining Phase5 release/live/documentation checks are recorded separately. Regression:none is explicit PLAN/PO scope, not an omitted completion gate. [Design/test specification](sprint_E.32_design.md#test-specification) owns the exact selectors; [requirements](sprint_E.32_requirements_evidence.md) owns acceptance coverage.
+Construction review passed after five rounds. Formal A2 passes; A3 native selector passes and the affected A3 delivery selector now passes after actual Code UI replay. Independent quality3 accepts Phase4; Phase5 release/live checks and independent documentation11 pass; canonical closure is recorded separately. Regression:none is explicit PLAN/PO scope, not an omitted completion gate. [Design/test specification](sprint_E.32_design.md#test-specification) owns the exact selectors; [requirements](sprint_E.32_requirements_evidence.md) owns acceptance coverage.
 
 ## Development observations
 
@@ -14,7 +14,7 @@ The first hosted read-token workflow run is real native macOS and confirms a con
 
 A2 unit passes both selectors, nineteen methods, zero failures: [timestamped log](test_run_A2_unit_20261213_144244.log). Candidate base7140ac0e318b1a2139c5bc0a0d4223146e102c7c plus the independently reviewed PR-access/source corrections; product blob equals fixed companion candidate17dff0380da3f78acebeb7376d93153aa87cda56.
 
-A3 actual command `bash tests/run.sh --integration --new-only progress/E.32/new_tests.manifest` exits1: [timestamped log](test_run_A3_integration_20261213_144323.log). One of two selectors passes. The native selector completes every assertion including E.29/E.30 real next checks. The delivery selector resolves local links and finds all required deliverables, then fails exactly because actual browser/print/VS Code/gallery/archive visual observations are unavailable. This is the historical initial gate result. The later recovered UI selector below passes on the unchanged product; it supersedes the earlier missing-UI result, not the separate clean-desktop release criterion. No A1 or B gates selected; regression:none remains explicit PO/PLAN scope. No repeated costly native run is needed for evidence-only edits; changed product/native inputs repeat affected qualification.
+A3 actual command `bash tests/run.sh --integration --new-only progress/E.32/new_tests.manifest` exits1: [timestamped log](test_run_A3_integration_20261213_144323.log). One of two selectors passes. The native selector completes every assertion including E.29/E.30 real next checks. The delivery selector resolves local links and finds all required deliverables, then fails exactly because actual browser/print/VS Code/gallery/archive visual observations are unavailable. This is the historical initial gate result. The later recovered UI selector below passes on the unchanged product; it supersedes the earlier missing-UI result. The later explicit PO scope decision removes the separate clean-desktop criterion. No A1 or B gates selected; regression:none remains explicit PO/PLAN scope. No repeated costly native run is needed for evidence-only edits; changed product/native inputs repeat affected qualification.
 
 ## Native coverage and limits
 
@@ -24,7 +24,7 @@ The native environment is the prepared Apple Silicon Mac with explicit home priv
 
 ## Visual and handover checks
 
-Twenty-nine actual isolated application captures are retained. Following the dated capture outage, Code recovered through Finder; standard/compatible/refusal/recovery terminal and disable/regenerate interactions now pass. Report HTML/print/PDF and gallery/archive navigation also pass. All new terminal previews and changed slide renders were visually inspected. These are existing-host observations accepted by the PO scope decision. The exact final acquisition/bootstrap replay now passes; release/live verification and final documentation acceptance remain pending. [Capture gap](screenshots/capture-gap.md).
+Thirty-six actual isolated application captures are retained. Following the dated capture outage, Code recovered through Finder; standard/compatible/refusal/recovery terminal and disable/regenerate interactions now pass. Report HTML/print/PDF and gallery/archive navigation also pass. All new terminal previews and changed slide renders were visually inspected. These are existing-host observations accepted by the PO scope decision. The exact final acquisition/bootstrap replay now passes; release/live verification passes; final documentation review and closure follow. [Capture gap](screenshots/capture-gap.md).
 
 ## Artifacts
 
@@ -72,3 +72,9 @@ Final preservation checks: [current archive/privacy/credential/reference audit](
 ## Phase4 accepted after scope change
 
 [Independent quality3](sprint_E.32_quality_review-3.md) accepts all selected A2/A3 evidence and confirms no other mandatory Phase4 criterion was waived. The separate clean macOS prerequisite is removed by the PO. Source and functional inputs are unchanged; actual native/UI qualification retains its recorded proof limits. Phase5 release/live/documentation/handover checks continue. Board rows now record tested, with PLAN still Progress.
+
+## Final release checks
+
+[Entry replay](tests/release-entry-execution.md) passes immutable acquisition/native bootstrap/latest and qualified setup plus10-condition corrected next-tool execution. [Published2.1.0 verification](sprint_E.32_publication.md) passes actual built commit, exact served-byte equality, real footer/changelog, macOS/lab rendering and native keyboard live index roundtrip. Final36-entry gallery uses the already observed previous/next/full-resolution/wraparound generator; final links and captions are audited. No product/native input changed, so formal A2/native A3 and hosted source-bound receipts remain applicable; no excluded regression was run.
+
+The final affected formal command `bash tests/run.sh --integration --new-only progress/E.32/delivery_tests.manifest` exits0: [final log](test_run_A3_integration_delivery_final.log),1selector,0failures,31,458 local references. It proves artifact/link/required-observation completeness at that point; independent review inspects the actual UI receipts, not merely their booleans. Later review/closure/archive files receive the separate final affected-link/privacy audit; unchanged native product qualification is not rerun.

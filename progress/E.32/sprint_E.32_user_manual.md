@@ -1,6 +1,6 @@
 # Prepare Foundation tools and check your lesson
 
-Draft E.32 learner reference. Native functional qualification and prepared-host terminal/browser interaction checks pass. A separate clean macOS desktop is not required. Final tutorial publication/live verification remains pending.
+E.32 learner reference. Native functional qualification and actual terminal/browser interactions pass on the documented existing Mac. A separate clean macOS desktop is not required. Prerequisites2.1.0 is published and verified live; see the [publication evidence](sprint_E.32_publication.md).
 
 [Walkthrough](sprint_E.32_increment_demo.md) · [Foundation prerequisites](../../docs/training/prerequisites.html) · [Requirement evidence](sprint_E.32_requirements_evidence.md)
 
@@ -254,7 +254,7 @@ Open the HTML in your browser to use Print / Save PDF. Select a fresh output nam
 
 ## Use the same route in VS Code
 
-Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains actual fresh-shell/setup captures and the recovered Code standard, retained-compatible, wrong-build refusal and recovery outcomes in captures13–22. Report rendering, print/PDF and gallery/archive navigation were also exercised. These prepared-host interactions support the native checks; the separate clean macOS desktop requirement has been removed; tutorial release/live verification remains pending.
+Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains actual fresh-shell/setup captures and the recovered Code standard, retained-compatible, wrong-build refusal and recovery outcomes in captures13–22. Report rendering, print/PDF and gallery/archive navigation were also exercised. These prepared-host interactions support the native checks; the separate clean macOS desktop requirement has been removed; tutorial2.1.0 release/live verification now passes; see the [publication record](sprint_E.32_publication.md).
 
 ## Supporting evidence and limits
 
