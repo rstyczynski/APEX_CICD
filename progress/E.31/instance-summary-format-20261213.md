@@ -1,0 +1,7 @@
+# INSTANCE_SUMMARY terminal readability update
+
+The Product Owner requested clear sections for connection details, the private password file/record and retrieval; each account label above its full copyable command; all seven Foundation account entries; and retained Oracle Net/private-terminal guidance without password values.
+
+The connection_summary presentation now separates CONNECTION DETAILS, PASSWORD FILE AND RECORD and PASSWORD RETRIEVAL with blank lines. Each account label has its own line, followed by the same full shell-quoted command. The seven provisioned Foundation entries remain ADMIN/INTERNAL, LAB_USER/E1_DEV_C, SYSTEM, SYS/SYSDBA, APEX_LISTENER, APEX_REST_PUBLIC_USER and ORDS_PUBLIC_USER. Direct stacks without a provisioned workspace retain the existing omission of the unavailable LAB_USER entry. Oracle Net/HTTP guidance and private-terminal/no-recording guidance remain. Password values are never read or printed by this summary. Instance/cache/port selection and native behavior are unchanged.
+
+Source inspection only. No tests, syntax/compile checks, formatter preview execution, installer or Podman/Oracle operation was run, at the Product Owner’s standing request. Untested: actual terminal rendering/line wrapping and runtime output of the revised layout. This delivery is complete with that explicit untested scope; historical qualification/lifecycle states are unchanged.

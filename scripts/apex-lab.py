@@ -597,14 +597,18 @@ def password_location(args):
 
 
 def connection_summary(args, record):
-    print('INSTANCE_SUMMARY ' + key(args), flush=True)
+    print('\nINSTANCE_SUMMARY ' + key(args), flush=True)
+    print('\nCONNECTION DETAILS', flush=True)
     print('  Podman connection: ' + args.connection, flush=True)
     print('  Browser/HTTP: http://127.0.0.1:' + str(record['http_port']) + '/ords/', flush=True)
     print('  Database connection for SQLcl or SQL*Plus: //127.0.0.1:' + str(record['db_port']) + '/FREEPDB1', flush=True)
     print('  Database listener uses Oracle Net; do not use HTTP/curl on the database port.', flush=True)
+    print('\nPASSWORD FILE AND RECORD', flush=True)
     print('  Password file (private, mode 0600): ' + password_location(args), flush=True)
     print('  Password record: stacks[' + repr(key(args)) + '].passwords', flush=True)
-    print('  Retrieve a password only in a private interactive terminal (values omitted here):', flush=True)
+    print('\nPASSWORD RETRIEVAL', flush=True)
+    print('  Retrieve a password only in a private interactive terminal (values omitted here).', flush=True)
+    print('  Run retrieval commands from this checkout root; never record, redirect or share their secret output.', flush=True)
     accounts = [('APEX ADMIN / INTERNAL', 'APEX_ADMIN_PASSWORD'), ('database SYSTEM', 'ORACLE_PASSWORD'),
                 ('database SYS (SYSDBA)', 'SYS_PASSWORD'), ('APEX_LISTENER', 'ORDS_PASSWORD'),
                 ('APEX_REST_PUBLIC_USER', 'APEX_REST_PUBLIC_USER_PASSWORD'), ('ORDS_PUBLIC_USER', 'ORDS_PUBLIC_USER_PASSWORD')]
@@ -612,8 +616,9 @@ def connection_summary(args, record):
     for label, account in accounts:
         command = ['python3', 'scripts/apex-lab.py', 'password', '--connection', args.connection,
                    '--lab', args.lab, '--stack', args.stack, '--cache', password_location(args), 'get', account]
-        print('    ' + label + ': ' + shlex.join(command), flush=True)
-    print('  Run retrieval commands from this checkout root; never record, redirect or share their secret output.', flush=True)
+        print('\n  ' + label, flush=True)
+        print('    ' + shlex.join(command), flush=True)
+    print('', flush=True)
 
 
 def existing_stack_summary(args, objects, record, pending):
