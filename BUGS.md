@@ -1337,9 +1337,31 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
 - **Item** PBI-129, receiving PR and native release ordering
 - **Severity** high
-- **Status** open
+- **Status** fixed locally; live lesson publication pending
 - **Discovered** 2026-12-13, genuine receiving-native run after BUG-203 repair
 - **Symptom.** PR #16 now runs its required check but native PROJECT verification returns Errors: 1, stageapex / apexinsrcmatchesdist: application f829001 under dist does not match src.
 - **Root cause.** The exercise cherry-picks the Home source and merges its PR before staging the native distribution in Chapter 4. The required native verify checks source/distribution consistency before that merge.
-- **Pending fix.** Reconcile native staging/verification and PR candidate ordering, preserving SQLcl PROJECT's responsibilities and the final reviewed merge-to-package identity. Do not synthesize success, weaken protection or hand-edit distribution to bypass verification. The existing app candidate is not changed by the trigger repair.
-- **Verification needed.** Replay a fresh actual practice PR with native PROJECT stage/verify in the accepted order; require the genuine check to pass, inspect the candidate/distribution, and validate the reviewed merge's package and app outcome. [Exact failing evidence](progress/E.29/tests/bug203-practice-ci.md#native-results).
+- **Fix.** Run native stage/verify and commit generated distribution before PR creation. After the reviewed merge, release, commit native release metadata, and generate the artifact without an explicit second stage.
+- **Verification.** PR #16 receiving-native passes after the generated distribution commit. A fresh mapped target accepted the 1.2.1 package from the checked merge candidate, changed the button, preserved history/configuration/entries and repeated with zero changesets; scoped cleanup passed. [Full receipts](progress/E.29/tests/bug204-staging-before-pr.md).
+
+## BUG-205 — Native SQLcl installer XML is rejected for template whitespace
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, native staged distribution and receiving check
+- **Severity** medium
+- **Status** fixed
+- **Symptom.** The staged PR #16 candidate failed Git diff --check on SQLcl-generated XML line-end spaces before reaching PROJECT verification.
+- **Fix.** Preserve native output with a path-scoped Git whitespace attribute disabling only blank-at-eol for dist/releases/apex/**/*.xml. Retain all other source diagnostics and native checks. Immutable CI-support tag v2 supplies it to historical snapshots; protected main PR #18 passed and merged.
+- **Verification.** PR #16 receiving-native run 49163357798 passes at head 3d305b963e402628d1b46204119fbd7674bb214f. [Staging evidence](progress/E.29/tests/bug204-staging-before-pr.md).
+
+## BUG-206 — E.29 local entry runs repository discovery before cloning
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, fresh learner entry in both modes
+- **Severity** high
+- **Status** fixed locally; fresh-home checks pass; live publication pending
+- **Discovered** 2026-12-13, Product Owner execution from a fresh home-directory Bash terminal
+- **Symptom.** The local HTML begins with E29_SOURCE_ROOT=$(git rev-parse --show-toplevel) and fails Not a git repository before acquiring the progress checkout.
+- **Root cause.** A local-preview-only entry assumed the learner was already in the source repository; only the hosted version showed the actual initial clone.
+- **Fix.** Use one shared clone-first block in local and hosted editions. Discover E29_PROGRESS only after cloning and entering the new checkout. Remove stale local-preview app shortcuts so a new run always uses its printed app URL.
+- **Verification.** Fresh Bash from home and empty outside-repository directories must execute the exact rendered first block; no existing E29 variables or checkout are required. [Release qualification](progress/E.29/tests/bug204-staging-before-pr.md).

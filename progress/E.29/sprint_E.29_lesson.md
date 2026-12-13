@@ -1,20 +1,19 @@
 # Transfer and run the Hello/World partner update
 
-> **Unpublished 3.3.2 draft:** The practice-branch trigger is repaired. The native run now exposes an existing APEX source/distribution mismatch on the two-file Home candidate (BUG-204). The complete receiving/build sequence needs qualification before this edition can be published. [Observed native result](tests/bug203-practice-ci.md#native-results).
 
 Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver.
 
 1. **Install the baseline.** On a fresh target, deploy the prebuilt **1.1.4 ZIP**. Sign in as `LAB_USER` and confirm your app shows **Create greeting**. If the baseline is already installed on your exercise target, go straight to the browser check.
-2. **Receive the change.** Fetch the partner’s commit, cherry-pick it, then open, review, and merge your practice PR.
-3. **Build and deploy the update.** Use SQLcl PROJECT to build **1.2.1** from your exact PR merge commit. Deploy that ZIP to the same app and confirm it now shows **Save partner greeting**.
+2. **Receive the change.** Fetch and cherry-pick the partner’s commit, stage and verify its distribution with SQLcl, then commit the generated files before opening your practice PR.
+3. **Build and deploy the update.** Use SQLcl PROJECT to release and package the merged, reviewed distribution as **1.2.1**. Deploy that ZIP to the same app and confirm it now shows **Save partner greeting**.
 
 Choose CLI or VS Code with the mode switch and start at Chapter 1.
 
 ## From partner pull request to running app {#reviewed-release-path}
 
-A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick. The base starts at the partner’s 1.1.4 baseline tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
+A **pull request (PR)** proposes merging changes from a **head branch** into a **base branch**. In both modes, you cherry-pick the 2.x Home page change into the 1.x receiver, publish two branches for your run, then open and review your own PR. The head holds your cherry-pick and the matching SQLcl-generated distribution. The base starts at the partner’s 1.1.4 baseline tag and receives the change when you merge. This follows the [E.28 receiving PR exercise](https://rstyczynski.github.io/APEX_CICD/training/foundation/receiving-pull-requests/).
 
-![E.29 branching diagram. Fetch the baseline and Home page tags from the partner. The 1.1.4 baseline ZIP is an asset on the partner’s GitHub Release. Push the baseline as the PR base and the cherry-picked commit as the PR head. Review and merge the PR, then build the 1.2.1 ZIP from the merge commit.](receiving-pr-workflow.png)
+![E.29 branching diagram. Fetch the baseline and Home page tags from the partner. The 1.1.4 baseline ZIP is an asset on the partner’s GitHub Release. Stage and commit the distribution before pushing the PR head. Review the source and distribution, wait for the native check, and merge the PR. Release and package 1.2.1 from that merged distribution.](receiving-pr-workflow.png)
 
 A **Git tag** names a specific commit. We use **GitHub Releases** to share deployment ZIPs as assets attached to a tagged release. In E.29, you download the partner’s prebuilt 1.1.4 baseline asset. You build 1.2.1 from your own PR merge and deploy it locally. A GitHub Release can also host that ZIP if you need to share it.
 
@@ -46,20 +45,9 @@ To resume a run, [reopen its exercise folder](#reopen-owning-exercise). For a fr
 
 On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, and the pinned Java and SQLcl builds. Open Bash and use Git to get the progress checkout.
 
-The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
+The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. This edition reuses the fixed `training/e29/walkthrough-v3.3.0` setup helpers; the corrected SQLcl sequence is shown below. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
 
-::: {.local-preview}
-
-This local preview uses the lab scripts in your project checkout.
-
-```bash
-E29_SOURCE_ROOT=$(git rev-parse --show-toplevel) &&
-  source "$E29_SOURCE_ROOT/sprint-work/E.29/checkout-local.sh"
-```
-
-:::
-
-::: {.hosted-lesson}
+Run this block from **any directory, including `~`**, in a new Bash terminal. It clones the fixed helper snapshot before asking Git for the checkout root. The local HTML and GitHub Pages editions use this same block.
 
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
@@ -71,8 +59,6 @@ git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '
 E29_PROGRESS=$(git rev-parse --show-toplevel) &&
 printf 'Exercise folder: %s\n' "$E29_WORK"
 ```
-
-:::
 
 ::: {.vscode}
 
@@ -420,8 +406,6 @@ Operation completed successfully.
 On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. Continue to the baseline check.
 
 ### Confirm the baseline
-
-<p class="local-preview" hidden><a data-e29-app target="_blank" rel="noopener">Open your E.29 app</a></p>
 
 Sign in as `LAB_USER`. For the E.31 default stack, retrieve only that account from the private home cache in a private interactive terminal. Use the same E.32 setup checkout selected in [Set up Java and SQLcl](#check-the-tools-before-you-start). The command reuses `FOUNDATION_CHECKOUT`, defaulting to `$HOME/foundation-setup` in a new terminal. If you chose another directory, set `FOUNDATION_CHECKOUT` to that existing checkout first. It prints the selected cached value and refuses redirected output. Do not record the terminal or paste the value into chat.
 
@@ -867,9 +851,93 @@ git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" --no-pager diff --e
 
 ::: {.cli}
 
-Continue to Chapter 3 with your cherry-pick on `receive-e29-<suffix>`.
+Continue below with your cherry-pick on `receive-e29-<suffix>`, before opening the PR.
 
 :::
+
+### Stage and verify the received update {#stage-the-received-update}
+
+Do this **before opening the PR**. The Home cherry-pick has changed `src`; SQLcl PROJECT must generate the matching deployment files under `dist`. Git's `git add` is a separate operation that prepares those generated files for a commit.
+
+Use the same Bash session and saved `e29_target` connection from Chapter 1. In VS Code, use the integrated Bash terminal for these native SQLcl commands. Keep the approved E.29 Java/SQLcl environment selected.
+
+#### Create the local comparison branch
+
+Run in the receiver checkout. This local branch stays at the partner's 1.1.4 baseline throughout the build; the PR later advances its remote counterpart.
+
+```bash
+cd "$E29_WORK/APEX_CICD_E.29"
+git branch "main-e29-$suffix" training-bug69-legacy
+```
+
+#### Include the practice-branch CI correction
+
+The frozen baseline includes the earlier workflow, which listens only for PRs targeting `main`. Fetch the receiver's immutable correction tag from `origin` and cherry-pick its single CI-support commit. It includes the practice trigger and a scoped Git whitespace attribute for SQLcl-generated APEX XML.
+
+```bash
+git fetch origin tag training/e29/practice-check-trigger-v2
+```
+
+```bash
+git cherry-pick training/e29/practice-check-trigger-v2
+```
+
+It adds `main-e29-*` to the native pull-request branch filter and preserves native template line-end spaces only for `dist/releases/apex/**/*.xml`. Hand-authored source and other whitespace diagnostics remain checked. The required job, SQLcl build, PROJECT verification and branch protections remain unchanged.
+
+#### Check the toolchain and generate the distribution
+
+The compatibility check compares project metadata with the actual SQLcl release/build. Continue only with **25.4.1.0, build 25.4.1.022.0618**.
+
+```bash
+e29_check_project
+```
+
+`project stage` compares this receiving branch with the local baseline and generates the APEX deployment copy, its native installer XML, and the next-release changeset directory. `project verify` then checks the source, distribution and project against the same baseline. These commands prepare and inspect files; they do not deploy the Home update. The existing per-run mapping is still supplied at deployment.
+
+The block records the native output in this exercise's private log. `e29_check_log` displays it, rejects SQLcl/Oracle failure diagnostics even when SQLcl returns success, and requires the completion marker.
+
+```bash
+sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target \
+  > "$E29_WORK/private/pre-pr-stage-verify.log" 2>&1 <<SQL
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+project stage -branch-name main-e29-$suffix
+project verify -compared-branch-name main-e29-$suffix -verbose
+prompt E29_NATIVE_COMPLETE
+exit
+SQL
+e29_check_log "$E29_WORK/private/pre-pr-stage-verify.log"
+```
+
+```text
+Stage processing completed, please review and commit your changes to repository
+Errors:     0
+E29_NATIVE_COMPLETE
+```
+
+#### Review and commit the generated files
+
+Inspect the generated distribution before adding it to the PR. Expect the updated APEX SQL/XML under `dist/releases/apex/f829001` and a changeset directory under `dist/releases/next`. Existing numbered release directories and the project's SQLcl version remain unchanged.
+
+```bash
+git status --short
+git --no-pager diff -- dist/releases
+```
+
+Git-stage the generated files, then review the complete staged diff, including new files.
+
+```bash
+git add -- dist/releases
+git --no-pager diff --cached -- dist/releases
+```
+
+Commit the reviewed SQLcl output on your receiving branch.
+
+```bash
+git commit -m "build: stage the received Home page update"
+```
+
+Continue to Chapter 3. Your PR will contain both the received source and its matching generated distribution, allowing `receiving-native` to verify the actual proposed merge.
 
 ## 3. Open and review a receiving pull request {#review-the-current-candidate-and-native-refusalrecovery}
 
@@ -881,46 +949,17 @@ cd "$E29_WORK/APEX_CICD_E.29"
 
 ### 1. Push the PR base
 
-The receiver’s shared `main` already contains the Home page change. Create your own `main-e29-<suffix>` at the 1.1.4 tag and push it as the PR base.
+The receiver’s shared `main` already contains the Home page change. Push the local `main-e29-<suffix>` comparison branch created before staging as your PR base. It still points at the 1.1.4 tag.
 
 ```bash
-git branch "main-e29-$suffix" training-bug69-legacy &&
-  git push origin "main-e29-$suffix"
+git push origin "main-e29-$suffix"
 ```
 
 GitHub will advance this branch when you merge the PR. Your local copy stays at 1.1.4 for SQLcl’s build comparison.
 
-### 2. Prepare and push the PR head {#push-your-cherry-pick-as-the-pr-head}
+### 2. Push the prepared PR head {#push-your-cherry-pick-as-the-pr-head}
 
-The frozen 1.1.4 baseline includes the earlier CI workflow, which listens only for PRs targeting `main`. Apply the receiver's tagged workflow-only correction to your `receive-e29-<suffix>` branch so GitHub can run the required check for your practice base. This adds one CI commit after the Home page cherry-pick.
-
-#### Fetch the workflow correction
-
-Run in the receiver checkout. This fetches the fixed correction tag from `origin`, the 1.x receiver.
-
-```bash
-git fetch origin tag training/e29/practice-check-trigger-v1
-```
-
-#### Apply the workflow correction
-
-Cherry-pick the tag's single commit. It changes only `.github/workflows/receiving.yml`, adding `main-e29-*` to the native pull-request branch filter; the job, pinned SQLcl build and verification commands remain the same.
-
-```bash
-git cherry-pick training/e29/practice-check-trigger-v1
-```
-
-If this correction is already present in an existing run, skip this cherry-pick. For an empty cherry-pick already in progress, use Git's `git cherry-pick --skip` in its own copyable block below, then continue with the push.
-
-```bash
-git cherry-pick --skip
-```
-
-Run the skip command only when Git reports that this cherry-pick is empty; it is not part of a fresh run.
-
-#### Publish the PR head
-
-Push `receive-e29-<suffix>` to GitHub. It becomes the PR head.
+Push `receive-e29-<suffix>`, including the Home source, generated distribution and CI correction. It becomes the PR head.
 
 ```bash
 git push origin "receive-e29-$suffix"
@@ -955,9 +994,9 @@ Select **Files changed**, then choose `p00001.yaml` in the file list. In the dif
 
 ![Files changed on the same practice PR, with the file list and both APEX diffs visible.](screenshots/pr-web-files-changed.png){style="--preview-width: 100%"}
 
-The earlier example screenshots predate the workflow correction. Your PR also includes `.github/workflows/receiving.yml`; confirm that its only change adds the practice-branch filter. The two APEX source files retain the Home page changes reviewed above.
+The earlier example screenshots predate the workflow correction. Your PR also includes `.github/workflows/receiving.yml`; confirm that its only change adds the practice-branch filter. Also review `.gitattributes`: its scoped rule accepts SQLcl-generated XML line-end spaces. Review the two APEX source files and their matching generated `dist/releases/apex/f829001` SQL/XML. The new `dist/releases/next` changeset directory belongs to this update. Existing numbered release directories should not change.
 
-Wait for **receiving-native** to pass before merging. It runs GitHub's PR merge candidate through the pinned SQLcl PROJECT verification in a temporary Oracle service. **Queued** or **In progress** has a run link. **Expected — Waiting for status to be reported** without a run means the required result has not been produced; check that the head includes the workflow correction rather than bypassing protection. [PR #16](https://github.com/rstyczynski/APEX_CICD_E.29/pull/16) records the repaired practice route.
+Wait for **receiving-native** to pass before merging. It starts a disposable Oracle Free service on the GitHub runner to provide the native verification connection; the image download is normal setup for that job. It validates the candidate rather than deploying your lesson app. It runs GitHub's PR merge candidate through the pinned SQLcl PROJECT verification in a temporary Oracle service. **Queued** or **In progress** has a run link. **Expected — Waiting for status to be reported** without a run means the required result has not been produced; check that the head includes the workflow correction rather than bypassing protection.
 
 ### 5. Merge the reviewed practice PR
 
@@ -975,7 +1014,7 @@ Use the PR merge commit to build the 1.2.1 ZIP. Deploy it to the same app you co
 
 ### Check out your merged PR {#select-the-verified-receiving-release}
 
-After merging your PR, pull GitHub’s merged `main-e29-<suffix>` into your local `receive-e29-<suffix>` branch. `--ff-only` stops if Git cannot advance your receive branch directly to the merge. Your local `main-e29-<suffix>` stays at 1.1.4 for SQLcl staging.
+After merging your PR, pull GitHub’s merged `main-e29-<suffix>` into your local `receive-e29-<suffix>` branch. `--ff-only` stops if Git cannot advance your receive branch directly to the merge. Your local `main-e29-<suffix>` stays at 1.1.4 for comparison; the distribution was already staged and reviewed in the PR.
 
 ```bash
 cd "$E29_WORK/APEX_CICD_E.29" &&
@@ -985,7 +1024,7 @@ cd "$E29_WORK/APEX_CICD_E.29" &&
 
 ### Recheck the merged source and local lab
 
-For the E.31 local route, repeat the read-only check explained in [Chapter 1](#check-foundation-readiness), this time selecting the receiver checkout containing your merged PR. Use the same `FOUNDATION_CHECKOUT`, descriptor and Bash environment. This validates the source you are about to stage; the earlier baseline check covered the partner checkout. For the operator-supplied PDB route, continue with the E.29 compatibility check below.
+For the E.31 local route, repeat the read-only check explained in [Chapter 1](#check-foundation-readiness), this time selecting the receiver checkout containing your merged PR. Use the same `FOUNDATION_CHECKOUT`, descriptor and Bash environment. This validates the merged source and distribution you are about to release; the earlier baseline check covered the partner checkout. For the operator-supplied PDB route, continue with the E.29 compatibility check below.
 
 ```bash
 bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" check --lesson E29 --operation database \
@@ -1007,35 +1046,58 @@ e29_check_project
 
 Continue when the check reports SQLcl **25.4.1.0, build 25.4.1.022.0618** and exits successfully.
 
-### Build the 1.2.1 update ZIP {#download-and-verify-the-home-page-update}
+### Release the reviewed distribution {#download-and-verify-the-home-page-update}
 
-Build from the merged commit on your local `receive-e29-<suffix>` branch. `project stage` compares it with your local `main-e29-<suffix>` at 1.1.4 to stage the Home page change. `project release` records it as version 1.2.1. `project gen-artifact` writes the ZIP into the receiver’s `artifact` directory.
+The PR already contains the native staged distribution. From its merged commit, `project release` moves the reviewed next-release work into version **1.2.1** and updates release metadata. There is no second `project stage` here.
 
 ```bash
-sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
+sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target \
+  > "$E29_WORK/private/release-1.2.1.log" 2>&1 <<SQL
 whenever sqlerror exit failure rollback
-project stage -branch-name main-e29-$suffix
+whenever oserror exit failure rollback
 project release -version 1.2.1
-project gen-artifact -name e29-page -version 1.2.1 -format zip
+prompt E29_NATIVE_COMPLETE
 exit
 SQL
-```
-
-```text
-Stage processing completed, please review and commit your changes to repository
-Your artifact has been generated e29-page-1.2.1.zip
+e29_check_log "$E29_WORK/private/release-1.2.1.log"
 ```
 
 ### Commit the generated release locally
 
-The build changes the project’s release metadata and generates files under `dist/releases`. That is why `git status` shows changes after SQLcl finishes. Commit those files on your local `receive-e29-<suffix>` branch. The ZIP stays in the ignored `artifact` directory for deployment.
+Review the native changes: the staged next-release directory is now under `dist/releases/1.2.1`, release changelogs are updated, and project metadata records 1.2.1. Commit these native release changes before generating the archive, so packaging starts from a clean Git state descended directly from your reviewed merge.
 
 ```bash
-git add -- .dbtools/project.config.json dist/releases &&
-  git commit -m "build: record the 1.2.1 Home page release"
+git status --short
+git --no-pager diff -- .dbtools/project.config.json dist/releases
 ```
 
-In a fresh exercise, `git status --short` now prints nothing. Keep the release commit local and continue to deployment.
+```bash
+git add -- .dbtools/project.config.json dist/releases
+git commit -m "build: record the 1.2.1 Home page release"
+```
+
+### Generate the 1.2.1 update ZIP
+
+`project gen-artifact` packages the committed release into the receiver's ignored `artifact` directory. It does not restage or deploy the app. Keep the release commit local and deploy the resulting ZIP in the next step.
+
+```bash
+sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target \
+  > "$E29_WORK/private/package-1.2.1.log" 2>&1 <<SQL
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+project gen-artifact -name e29-page -version 1.2.1 -format zip
+prompt E29_NATIVE_COMPLETE
+exit
+SQL
+e29_check_log "$E29_WORK/private/package-1.2.1.log"
+```
+
+```text
+Your artifact has been generated e29-page-1.2.1.zip
+E29_NATIVE_COMPLETE
+```
+
+In a fresh exercise, `git status --short` now prints nothing. The archive is generated from the committed native release, whose parent is the reviewed PR merge.
 
 ### Deploy the Home page update
 
@@ -1067,8 +1129,6 @@ python3 "$FOUNDATION_CHECKOUT/scripts/apex-lab.py" password \
 ```
 
 For an operator-supplied PDB, use the `LAB_USER` password you saved during [workspace initialization](#run-initialization) or received from your lab operator.
-
-<p class="local-preview" hidden><a data-e29-app target="_blank" rel="noopener">Open your updated E.29 app</a></p>
 
 <p class="e29-app-fallback">Reload the same app you opened for the baseline.</p>
 
@@ -1110,9 +1170,14 @@ cd "$E29_WORK/.." &&
 
 ## Version history
 
-### 3.3.2 · Updated 2026-12-13 21:45 UTC+0100
+### 3.3.2 · Updated 2026-12-13 22:00 UTC+0100
 
-1. Include the receiver's pinned workflow-only CI correction on practice heads created from the historical baseline. The native receiving check now matches both `main` and `main-e29-*` PR targets, including PR #16. Require its successful result before merging. [BUG-203](../../BUGS.md#bug-203--e29-practice-pr-requires-a-check-that-does-not-trigger) · [Verification](tests/bug203-practice-ci.md)
+1. Move native SQLcl stage and verification before PR creation in both modes. Review and commit the generated distribution with the received source, then require receiving-native to pass. Release, commit the native release metadata, and package the reviewed distribution after merging, without restaging. [BUG-204](../../BUGS.md#bug-204--e29-practice-source-is-merged-before-its-native-distribution-is-staged) · [Verification](tests/bug204-staging-before-pr.md)
+2. Include the receiver's pinned CI-support correction on practice heads created from the historical baseline. The native receiving check matches both `main` and `main-e29-*` PR targets. [BUG-203](../../BUGS.md#bug-203--e29-practice-pr-requires-a-check-that-does-not-trigger)
+
+3. Restore a shared clone-first entry that runs from `~` in both local and hosted editions, before repository discovery. Remove the local-preview entry that assumed an existing checkout. [BUG-206](../../BUGS.md#bug-206--e29-local-entry-runs-repository-discovery-before-cloning)
+
+4. Preserve native SQLcl APEX XML template line-end spaces with a scoped Git attribute, retaining all other source diagnostics and native verification. [BUG-205](../../BUGS.md#bug-205--native-sqlcl-installer-xml-is-rejected-for-template-whitespace)
 
 ### 3.3.1 · Updated 2026-12-13 21:12 UTC+0100
 

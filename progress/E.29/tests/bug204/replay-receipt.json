@@ -1,0 +1,13 @@
+{
+  "baselineRows": 2,
+  "updatedRows": 3,
+  "allOriginalHistoryRowsPreserved": true,
+  "exactConfigAndEntriesPreserved": true,
+  "repeatAppliedChangesets": 0,
+  "repeatPreservesAllBusinessRows": true,
+  "testedMergeCandidate": "7d63e9eb8e7fa18739c41d9e1b85ab7f0710ed1b",
+  "releaseCommit": "cde1f92ebacc6cbefe0f7cf530e18d04cf581a5b",
+  "cleanPackageGitState": true,
+  "packageSha256": "9f2529328ae7b005d878f09afeba8a657cdee3f1bd6e4bd882685fad2539a189",
+  "noPostMergeStage": true
+}

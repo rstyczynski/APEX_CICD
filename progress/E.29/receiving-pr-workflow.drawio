@@ -53,14 +53,14 @@
         <mxCell id="baseline-caption" value="&lt;code&gt;training-bug69-legacy&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="356" y="158" width="220" height="28" />
         </mxCell>
-        <mxCell id="merge-caption" value="Build the 1.2.1 ZIP from this merge" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
+        <mxCell id="merge-caption" value="Release/package 1.2.1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="600" y="158" width="258" height="28" />
         </mxCell>
         <mxCell id="local-caption" value="Local &lt;code&gt;rehearse-page&lt;/code&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="131" y="427" width="160" height="25" />
         </mxCell>
-        <mxCell id="picked-caption" value="Picked commit pushed as PR head" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="678" y="459" width="242" height="25" />
+        <mxCell id="picked-caption" value="Stage, verify and commit dist; push PR head" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="678" y="459" width="242" height="40" />
         </mxCell>
         <mxCell id="pr-32" connectable="0" parent="1" style="group;fontSize=13;" value="" vertex="1">
           <mxGeometry height="80" width="120" x="791" y="247" as="geometry" />

@@ -1,0 +1,3 @@
+# Preserve SQLcl's generated APEX XML verbatim, including template line-end spaces.
+# Other whitespace diagnostics and hand-authored source remain checked.
+/dist/releases/apex/**/*.xml whitespace=-blank-at-eol

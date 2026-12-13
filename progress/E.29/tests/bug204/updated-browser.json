@@ -1,0 +1,8 @@
+{
+  "phase": "updated",
+  "app": "http://127.0.0.1:8080/ords/f?p=829126:1",
+  "ordinaryUser": "LAB_USER",
+  "button": "Save partner greeting",
+  "submittedText": "Hello World",
+  "result": "passed"
+}

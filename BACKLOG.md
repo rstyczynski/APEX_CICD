@@ -1124,3 +1124,11 @@ Provide user-friendly installation and selection of the Foundation CLI tools on 
 Test: Replay setup and readiness in a fresh learner session on each declared supported Linux distribution with default and explicit version selections and compatible existing tools, verify actionable refusal for incompatible tools, permissions and targets before mutation, and verify terminal/HTML reporting and its disable/regenerate options.
 
 Status: Proposed
+
+### PBI-142. Assess pipeline verification and Oracle runner costs
+
+Assess whether native SQLcl verification should run in the pipeline and whether creating an Oracle database on each runner is justified. Evaluate confidence, execution time, resource cost, isolation and reproducibility before recommending an approach. Retain the current required checks until the Product Owner accepts the analysis.
+
+Test: Present an evidence-backed comparison and recommendation covering verification coverage, runner startup cost, isolation and reproducibility for a Product Owner decision.
+
+Status: Proposed
