@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/APEX_CICD_E32/progress/E.32/check_delivery.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/APEX_CICD_E32/progress/E.32/check_delivery.py", line 65, in main
+    assert observations.get(key,{}).get('passed') is True,'Unverified required UI behavior: '+key
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unverified required UI behavior: terminal_standard

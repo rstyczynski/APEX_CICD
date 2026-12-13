@@ -56,7 +56,7 @@ Source: PBI-138 Test; PLAN E.32 output paragraph.
 
 Clear terminal and default standalone printable HTML for completed runs; selected platform/tools/requests/resolutions/paths/config/results/next steps, applicable endpoints/password retrieval without values; disable and regeneration tested.
 
-Status: Partial: real terminal/JSON/default HTML, disable and offline regeneration pass native checks. Browser readability and Print / Save PDF remain unverified due to inaccessible viewer host. [Remaining acceptance](sprint_E.32_acceptance_remaining.md#report-terminal-and-print-interaction--r7r8).
+Status: Partial: real terminal/JSON/default HTML, disable and offline regeneration pass native checks. Actual report rendering, native print preview and six-page saved PDF now pass visual inspection; see [UI record](tests/ui-execution-20261213.md). Integrated-terminal UI replay remains pending. [Remaining acceptance](sprint_E.32_acceptance_remaining.md#report-terminal-and-print-interaction--r7r8).
 
 ## R8 — mandatory
 
@@ -80,7 +80,7 @@ Source: PO screenshot/gallery instructions.
 
 Capture major actual UI states as they occur, readable window/viewport captures and indexed offline gallery with working navigation/evidence links; use captures in demo/deck.
 
-Status: Partial: two actual window captures and readable crops embedded in [gallery](screenshots/index.html) and slides. Significant later outcomes and browser gallery navigation remain unavailable; exact failures and alternatives in [audit](sprint_E.32_acceptance_remaining.md#major-interaction-screenshots-and-gallery--r10).
+Status: Partial: twelve actual window captures and readable crops indexed in [gallery](screenshots/index.html) and slides. Report/print and gallery/archive navigation are now observed; terminal outcome captures remain missing. Exact failures and alternatives in [audit](sprint_E.32_acceptance_remaining.md#major-interaction-screenshots-and-gallery--r10).
 
 ## R11 — mandatory
 
@@ -88,4 +88,4 @@ Source: PO chat archive instructions.
 
 Timestamp/thread snapshots using native read/export, readable actual conversation + separate tools, coverage/redactions/local navigation; refresh before final response.
 
-Status: partially evidenced. [Native history snapshot](chat/20261213T134739832989Z_01a26fa6-db74-7371-b8d3-9152f88bae8f.html) cross-checks actual accessible messages against native thread/read; initial sandbox fallback is retained. Subsequent native exports retain exact accessible turns/tools and explicit privacy/coverage limitations. Final refresh/local checks continue; actual rendered navigation remains pending until viewer access returns.
+Status: partially evidenced. [Native history snapshot](chat/20261213T134739832989Z_01a26fa6-db74-7371-b8d3-9152f88bae8f.html) cross-checks actual accessible messages against native thread/read; initial sandbox fallback is retained. Subsequent native exports retain exact accessible turns/tools and explicit privacy/coverage limitations. Final refresh/local checks continue; actual conversation/tool/index navigation passed in native Chrome; [UI record](tests/ui-execution-20261213.md). Coverage limits remain explicit.

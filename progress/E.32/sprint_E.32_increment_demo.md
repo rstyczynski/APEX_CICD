@@ -20,11 +20,11 @@ For refusal/recovery, select an incompatible installed Java/SQLcl, observe the n
 
 ## Keep reports and recover from refusal — slides 16–20
 
-The manual explains the safe snapshot and HTML regeneration adapter before the commands. A normal completed run emits terminal, JSON and offline HTML; `--no-html` suppresses new HTML, and `report` renders the saved timestamped observation without probing the lab. Browser Print / Save PDF and visual readability still require actual interaction. Slide 19 explains the reproduced token/role defect BUG-200, its native correction and read-only positive/negative outcomes. Slide 18 records BUG-199 and the independent Homebrew helper conflict without claiming a VM-creation check. Slide 20 uses the actual setup-in-progress capture, not a reconstruction of completion.
+The manual explains the safe snapshot and HTML regeneration adapter before the commands. A normal completed run emits terminal, JSON and offline HTML; `--no-html` suppresses new HTML, and `report` renders the saved timestamped observation without probing the lab. Actual report/historical-snapshot rendering and browser Print / Save PDF now pass the linked observations. Slide 19 explains the reproduced token/role defect BUG-200, its native correction and read-only positive/negative outcomes. Slide 18 records BUG-199 and the independent Homebrew helper conflict without claiming a VM-creation check. Slide20 shows the actual compatible-report capture03, with print-preview04 and the genuine six-page saved PDF referenced in its notes.
 
 ## Timings, reviews and remaining acceptance — slides 21–25
 
-Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality exit and documentation acceptance remain open while mandatory UI checks cannot execute. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
+Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality exit and documentation acceptance remain open while the mandatory integrated-terminal and clean-desktop replay is unverified. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
 
 ## Ordered executable rehearsal
 
@@ -174,8 +174,19 @@ Expect exit1, FOUNDATION_ACTION_REQUIRED and SQLcl mismatch with blocked Oracle;
 
 ### Stage F — retain and inspect reports, slides 16–20
 
-Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. This actual UI/print stage and its capture remain pending until supported window access returns; native serialization/regeneration alone does not pass it.
+Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay remains pending.
 
 ## Presentation verification
 
 The deck is generated with editable text/native bullets and embedded real captures. Package integrity, geometry, font policy (Arial prose/Courier code), bullet geometry and artifact-tool reimport are checked by the recorded validator. Every rendered slide is inspected at 1280×720; corrected slides are rendered and inspected again. This offline artifact inspection does not establish PowerPoint application behavior or completion of the live handover. The runtime uses the already installed bundled artifact tool because the dependency-loader tool is absent; no substitute package was installed. See [validation receipt](tests/presentation-validation.json).
+
+
+## Latest actual UI results — seventh continuation, 13 December 2026
+
+Native Safari rendered the actual compatible E.29 report and its six-page A4 print preview. Native Chrome then recovered independently. Its report Print / Save PDF action produced a genuine six-page PDF in the previous default E.31 screenshots folder; that newly created file was moved to [E.32 evidence](tests/e32-compatible-report.pdf), preserving unrelated E.31 files. All six pages were rendered with native Poppler26.12.0 and visually inspected at1100px: report identity/timestamp/READY, selected clients, all nineteen outcomes, private-location-only guidance and wrapped long paths remain legible. No physical printing or fresh database probe is claimed by this rendering check.
+
+Chrome also exercised the updated gallery thumbnail, Next, Previous and Full resolution routes, and the actual conversation → separate expanded tool activity → index journey. Captures03–07 and [execution record](tests/ui-execution-20261213.md) preserve observed outcomes. These results supersede the earlier blanket browser/print/navigation outage descriptions; historical failure records remain dated evidence.
+
+VS Code still fails its initial accessibility read after30 seconds. A supported Chrome `vscode://file/...` launch of the isolated training README was accepted, but the subsequent VS Code state read again timed out. Native Terminal remains tool-disallowed and is not retried. Standard/compatible/refusal-recovery integrated-terminal UI replay and its major captures remain unverified. The connected IAB host still reports unavailable; native Chrome is a working browser alternative. No inference is made from the unanswered Safari-availability question.
+
+The tutorial fresh learner checklist also still lacks a desktop with no prepared tools, credentials or running services. Existing native minimal-PATH/isolated-config checks prove only the explicitly recorded prepared-host boundary. This sprint has not been given access to a separate clean macOS desktop; deleting or replacing the user's prepared host or private configuration is outside its scope. A clean supported macOS test desktop and restored supported VS Code control are required for that remaining replay. Browser and static evidence do not replace these criteria. Publication, final dependent phase exits and closure remain pending.

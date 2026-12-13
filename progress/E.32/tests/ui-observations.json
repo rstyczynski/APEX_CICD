@@ -1,0 +1,37 @@
+{
+  "terminal_standard": {
+    "passed": false,
+    "evidence": "ui-execution-20261213.md",
+    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+  },
+  "terminal_compatible": {
+    "passed": false,
+    "evidence": "ui-execution-20261213.md",
+    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+  },
+  "refusal_recovery": {
+    "passed": false,
+    "evidence": "ui-execution-20261213.md",
+    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+  },
+  "html": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "print": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "gallery_navigation": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "archive_navigation": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  }
+}

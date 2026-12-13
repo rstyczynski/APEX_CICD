@@ -1,6 +1,6 @@
 # E.32 resumable handover
 
-Sprint E.32 remains in Progress. The implementation and evidence below are a reviewable candidate; mandatory UI/report/print/tutorial publication and final handover acceptance are open. PBI-137 and PBI-138 are not declared complete.
+Sprint E.32 remains in Progress. The implementation and evidence below are a reviewable candidate; report/print and gallery/archive navigation now pass, while integrated-terminal replay, clean-desktop qualification, tutorial publication and final handover acceptance remain open. PBI-137 and PBI-138 are not declared complete.
 
 ## Deliverables
 
@@ -14,7 +14,7 @@ Native checks exercise the existing selected local stack and fresh minimal-PATH 
 
 ## Resume acceptance
 
-Restore the supported desktop/browser access host, then replay standard and retained-compatible terminal routes, refusal/recovery, safe HTML and Print / Save PDF. Capture each significant actual UI outcome as it occurs, inspect readable framing, extend the gallery, and record direct UI references. Exercise gallery previous/next/full-resolution and archive conversation/tool navigation. Run the exact affected delivery selector and independent review. Qualify prerequisites2.1.0 through the tutorial checklist before publication, then verify the published page live. Complete the remaining RUP phase reviews, material audit, local closure commits and final origin publication only after all mandatory requirements pass.
+Restore supported VS Code control and provide a clean macOS learner desktop, then replay standard and retained-compatible terminal routes and refusal/recovery. The actual live-check and regenerated historical HTML, native print/PDF and gallery/archive browser checks are recorded in the latest UI evidence. Capture each significant actual UI outcome as it occurs, inspect readable framing, extend the gallery, and record direct UI references. Retain the passing gallery previous/next/full-resolution and archive conversation/tool navigation evidence; repeat affected paths if their content changes. Run the exact affected delivery selector and independent review. Qualify prerequisites2.1.0 through the tutorial checklist before publication, then verify the published page live. Complete the remaining RUP phase reviews, material audit, local closure commits and final origin publication only after all mandatory requirements pass.
 
 See the [capture failure evidence](screenshots/capture-gap.md) and [documentation audit](sprint_E.32_documentation_audit.md). An unavailable convenience tool is not treated as a blocker: native tools, hosted checks, artifact generation, static validation and archival work continue independently. The inaccessible application windows prevent only the genuine UI acceptance and activities that depend on it.
 
@@ -34,3 +34,14 @@ The [same-chat continuation record](sprint_E.32_continuation_20261213T1453.md) p
 Native Safari became accessible and a separate task window was opened, while the connected browser host remains unavailable. Navigation to the real readiness report was not completed: the tool reported concurrent user changes, and both the attempted navigation and subsequent window selection were blocked despite a fresh state read. No report/print/gallery/archive observation or new capture passed. An asynchronous request for an undisturbed task-window interval is pending; silence does not establish availability.
 
 The next permissible Safari step is to re-query its actual current state and select the task-owned window once uninterrupted authorized control is available, then navigate to the actual report and perform/capture the pending checks. Restoring the connected browser host is another supported route. Existing VS Code/Chrome failures remain dated evidence rather than a claim that native Safari is wholly unavailable. [Detailed continuation](sprint_E.32_continuation_20261213T1453.md) records exact outcomes, privacy remediation and remaining criteria.
+
+
+## Latest actual UI results — seventh continuation, 13 December 2026
+
+Native Safari rendered the actual compatible E.29 report and its six-page A4 print preview. Native Chrome then recovered independently. Its report Print / Save PDF action produced a genuine six-page PDF in the previous default E.31 screenshots folder; that newly created file was moved to [E.32 evidence](tests/e32-compatible-report.pdf), preserving unrelated E.31 files. All six pages were rendered with native Poppler26.12.0 and visually inspected at1100px: report identity/timestamp/READY, selected clients, all nineteen outcomes, private-location-only guidance and wrapped long paths remain legible. No physical printing or fresh database probe is claimed by this rendering check.
+
+Chrome also exercised the updated gallery thumbnail, Next, Previous and Full resolution routes, and the actual conversation → separate expanded tool activity → index journey. Captures03–07 and [execution record](tests/ui-execution-20261213.md) preserve observed outcomes. These results supersede the earlier blanket browser/print/navigation outage descriptions; historical failure records remain dated evidence.
+
+VS Code still fails its initial accessibility read after30 seconds. A supported Chrome `vscode://file/...` launch of the isolated training README was accepted, but the subsequent VS Code state read again timed out. Native Terminal remains tool-disallowed and is not retried. Standard/compatible/refusal-recovery integrated-terminal UI replay and its major captures remain unverified. The connected IAB host still reports unavailable; native Chrome is a working browser alternative. No inference is made from the unanswered Safari-availability question.
+
+The tutorial fresh learner checklist also still lacks a desktop with no prepared tools, credentials or running services. Existing native minimal-PATH/isolated-config checks prove only the explicitly recorded prepared-host boundary. This sprint has not been given access to a separate clean macOS desktop; deleting or replacing the user's prepared host or private configuration is outside its scope. A clean supported macOS test desktop and restored supported VS Code control are required for that remaining replay. Browser and static evidence do not replace these criteria. Publication, final dependent phase exits and closure remain pending.

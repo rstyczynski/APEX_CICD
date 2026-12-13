@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "d1377479175ae189230f8d49fb6277eaef17ab1fddc4ba39184c43afc47b982f",
-  "byteCount": 534368,
+  "finalSha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
+  "byteCount": 472981,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -230,7 +230,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 25,
-    "sha256": "d1377479175ae189230f8d49fb6277eaef17ab1fddc4ba39184c43afc47b982f",
+    "sha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
     "runtimeNodeModules": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -258,7 +258,7 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "d1377479175ae189230f8d49fb6277eaef17ab1fddc4ba39184c43afc47b982f",
+    "presentation_sha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 25,

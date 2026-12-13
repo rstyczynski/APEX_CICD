@@ -1,0 +1,6 @@
+Native CUA whole-unit privacy:85 omitted,27 reviewed retained.
+Changed/new credential scan:206 files, zero matches.
+Local image/evidence/archive links and anchors:17117 resolved.
+Source unchanged; delivery selector actual exit1 at terminal_standard.
+Initial audit wrapper incorrectly unpacked the integer link count after the actual link check succeeded; corrected wrapper records the supported return type.
+Persisted structured export independently counted85 complete response-unit redactions, matching native representation. All12 gallery entries and current archive navigation targets passed static checks; actual final12-entry browser navigation separately recorded.

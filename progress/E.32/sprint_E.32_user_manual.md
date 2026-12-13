@@ -254,7 +254,7 @@ Open the HTML in your browser to use Print / Save PDF. Select a fresh output nam
 
 ## Use the same route in VS Code
 
-Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains the actual fresh-shell starting state and setup-in-progress terminal capture; later report/print interactions remain pending; screenshots support native checks rather than replace them.
+Open this setup checkout in VS Code, choose **Terminal → New Terminal**, and select Bash from the terminal profile menu. Apply the same `foundation.sh env` block in this terminal; it does not inherit another terminal’s variables. Run the same check and inspect its visible terminal result before switching to the lesson’s checkout. The [gallery](screenshots/index.html) contains the actual fresh-shell starting state and setup-in-progress terminal capture; actual live-check/historical report rendering, print/PDF and browser navigation are now captured; integrated-terminal outcome replay remains pending; screenshots support native checks rather than replace them.
 
 ## Supporting evidence and limits
 

@@ -16,5 +16,77 @@
     "evidence": "../tests/dev-latest.log",
     "preview": "02-native-setup-running-framed.png",
     "framing": "Exact top 650px application-window crop for gallery/slides; full original retained. No output text removed from the observed state."
+  },
+  {
+    "file": "03-compatible-report-safari.png",
+    "scenario": "Compatible E.29 report rendered in Safari",
+    "requirement": "R7/R10",
+    "observed": "The actual saved native E.29 readiness report displays READY, its timestamp, selected tools and Print / Save PDF. This is rendering of recorded observations, not a new live probe.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "preview": "03-compatible-report-framed.png",
+    "framing": "Exact application-content crop, y100\u2013820 of original2772\u00d71898 capture; report heading, timestamp, READY and print control remain visible. Original retained."
+  },
+  {
+    "file": "04-report-native-print-preview.png",
+    "scenario": "Native six-page print preview",
+    "requirement": "R7/R10",
+    "observed": "Clicking the actual report Print / Save PDF button opens the native A4 preview with six pages. No physical print or saved PDF is claimed.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "05-gallery-report-navigation.png",
+    "scenario": "Gallery opens report scenario",
+    "requirement": "R10",
+    "observed": "Actual updated four-capture gallery opened the report thumbnail at #capture-2; caption, requirement/evidence links and report image were legible. Next moved to #capture-3, Previous returned to #capture-2 and Full resolution opened the actual2772\u00d71898 PNG.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "06-readable-chat-conversation.png",
+    "scenario": "Offline conversation renders readably",
+    "requirement": "R11",
+    "observed": "Actual chronological conversation HTML displays distinct User heading, timestamp, original instructions, navigation and explicit coverage limits.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "07-readable-tool-activity.png",
+    "scenario": "Separate tool activity expands",
+    "requirement": "R11",
+    "observed": "Conversation Tool activity link opened the separate offline tool page. The first recorded exec call expanded to readable command source; Index returned to the local archive index.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "08-saved-report-pdf.png",
+    "scenario": "Saved report PDF opens in Chrome",
+    "requirement": "R7/R10",
+    "observed": "Actual browser-saved six-page PDF opens at page1,100% in Chrome; report identity, timestamp, READY and selected tools are legible. All six pages were independently rendered and visually inspected.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "09-prerequisites-local-route.png",
+    "scenario": "Draft prerequisites local route navigation",
+    "requirement": "R8/R10",
+    "observed": "The local Podman link selected #apex-lab-setup; after an upward scroll, adjacent GitHub access instructions remain readable. This is draft document navigation, not executed setup.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "10-prerequisites-macos-selection.png",
+    "scenario": "Draft macOS bootstrap instructions",
+    "requirement": "R8/R10",
+    "observed": "Browser Find brought the macOS heading into view; source-draft limitation, native Homebrew bootstrap and supported Apple Silicon scope are readable.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "11-prerequisites-draft-version-footer.png",
+    "scenario": "Draft prerequisites version footer",
+    "requirement": "R8/R10",
+    "observed": "The local draft footer shows only the linked2.1.0 version. The live GitHub changelog and publication are still pending.",
+    "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "12-regenerated-historical-report.png",
+    "scenario": "Regenerated historical snapshot renders",
+    "requirement": "R7/R10",
+    "observed": "Actual regenerated E.28 report shows saved timestamp, READY and explicit Historical snapshot: no checks rerun; this is not current readiness.",
+    "evidence": "../tests/ui-execution-20261213.md"
   }
 ]
