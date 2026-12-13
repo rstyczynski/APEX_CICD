@@ -1,13 +1,14 @@
 """Prepare and clean the E.29 APEX target through its Oracle PDB service."""
 
 import argparse
-from functools import partial
+from functools import cache, partial
 from getpass import getpass
 import json
 import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,8 @@ SCHEMA = 'E29_QUALIFIED'
 APP = 829003
 READY = 'FRESH_TRAINING_TARGET_PREPARED'
 OWNER_PREFIX = 'E29_OWNER_ID='
+SLOT_BASE = 829100
+SLOT_LAST = 829199
 PODMAN_ENDPOINTS = {'service': '//127.0.0.1:1521/FREEPDB1',
                     'ords': 'http://127.0.0.1:8080/ords/'}
 
@@ -33,11 +36,15 @@ def selected_endpoints():
     return endpoints
 
 
+def uses_local_podman(endpoints, get_admin):
+    return get_admin is administrator and not os.environ.get('E29_DB_ROUTE') and endpoints == PODMAN_ENDPOINTS
+
+
 def admin_runner(toolchain, endpoints, get_admin=administrator):
     route = os.environ.get('E29_DB_ROUTE', '')
     if route not in ('', 'existing'):
         raise SystemExit('Set E29_DB_ROUTE=existing for your own PDB, or unset it for local Podman')
-    if get_admin is administrator and not route and endpoints == PODMAN_ENDPOINTS:
+    if uses_local_podman(endpoints, get_admin):
         return run_podman_sql
     return partial(run_sql, toolchain, endpoints, get_admin(), sysdba=True, verify_identity=False)
 
@@ -105,7 +112,24 @@ end;
     check_apex_with(execute)
 
 
-def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator):
+def select_slot(execute):
+    output = execute(f"""select 'E29_SLOT=' || app_id from (
+  select app_id from (
+    select {SLOT_BASE} + level - 1 app_id from dual connect by level <= {SLOT_LAST - SLOT_BASE + 1}
+  ) slots
+  where not exists (select 1 from dba_users where username = 'E29_RUN_' || slots.app_id)
+    and not exists (select 1 from apex_applications where application_id = slots.app_id)
+  order by dbms_random.value
+) where rownum = 1;
+""", 'E29_SLOT_SELECTED')
+    matches = re.findall(r'^\s*E29_SLOT=(\d+)\s*$', output, re.M)
+    if len(matches) != 1 or not SLOT_BASE <= int(matches[0]) <= SLOT_LAST:
+        raise SystemExit('No E.29 exercise app IDs are free in this PDB. Clean up a finished exercise and retry.')
+    app = int(matches[0])
+    return f'E29_RUN_{app}', app
+
+
+def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator, allocate=False):
     private = work / 'private'
     marker = private / f'{schema}.owned'
     sqlcl_home = private / 'sqlcl'
@@ -113,11 +137,16 @@ def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator)
         raise SystemExit('Choose an exercise folder with a private SQLcl directory')
     if marker.exists():
         raise SystemExit('This exercise already has a target. Use its saved connection or run Cleanup before retrying.')
+    if allocate and any((private / name).exists() or (private / name).is_symlink()
+                        for name in ('e29-mapping.properties', 'e29-app-url')):
+        raise SystemExit('This exercise folder contains an earlier mapping. Run Cleanup before retrying.')
 
     toolchain = qualified_sqlcl(from_path=True)
     admin = admin_runner(toolchain, endpoints, get_admin)
     target = identify_pdb(admin, endpoints)
     execute = bound_admin(admin, target)
+    if allocate:
+        schema, app = select_slot(execute)
     prepare_workspace(execute, target, admin is run_podman_sql, schema, app)
     print('APEX_TRAINING_LAB_READY')
     account = {'user': schema, 'password': 'Aa1_' + secrets.token_hex(18)}
@@ -127,21 +156,36 @@ def prepare(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator)
         f'set define on\ndefine e29_schema = {schema}\ndefine e29_app = {app}\n'
         f'define e29_password = {account["password"]}\n'
     )
-    owner_query = (
-        f"\nselect '{OWNER_PREFIX}' || user_id from dba_users where username = '{schema}';\n"
-    )
-    output = execute(definitions + sql + owner_query, READY, redact=(account['password'],))
-    ids = [line.strip().removeprefix(OWNER_PREFIX) for line in output.splitlines()
-           if line.strip().startswith(OWNER_PREFIX)]
-    if len(ids) != 1 or not ids[0].isdigit():
+    def record_owner(output):
+        ids = re.findall(rf'^\s*{OWNER_PREFIX}(\d+)\s*$', output, re.M)
+        if len(ids) != 1:
+            return False
+        with marker.open('x') as owned:
+            json.dump({'target': target, 'owner_id': int(ids[0]),
+                       'local_podman': admin is run_podman_sql, 'schema': schema, 'app': app}, owned)
+            owned.write('\n')
+        return True
+
+    try:
+        output = execute(definitions + sql, READY, redact=(account['password'],))
+    except SystemExit as error:
+        record_owner(str(error))
+        raise
+    if not record_owner(output):
         raise SystemExit('Oracle did not report the exercise schema identity')
-    with marker.open('x') as output:
-        json.dump({'target': target, 'owner_id': int(ids[0]),
-                   'local_podman': admin is run_podman_sql}, output)
-        output.write('\n')
     run_sql(toolchain, target, account, '', 'E29_CONNECTION_SAVED',
             sqlcl_home=sqlcl_home, save_as='e29_target')
+    if allocate:
+        mapping = private / 'e29-mapping.properties'
+        with mapping.open('x') as output:
+            output.write(
+                f'apex.829001.schema:{schema}\napex.829001.workspace:E1_DEV_C\n'
+                f'apex.829001.appId:{app}\napex.829001.alias:E29-RUN-{app}\n'
+            )
+        with (private / 'e29-app-url').open('x') as output:
+            output.write(f'{target["ords"]}f?p={app}:1\n')
     print(f'Saved SQLcl connection e29_target for {schema}.')
+    return app
 
 
 def remove(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator):
@@ -149,6 +193,10 @@ def remove(work, endpoints, schema=SCHEMA, app=APP, *, get_admin=administrator):
     try:
         binding = json.loads(marker.read_text())
         target, owner_id = binding['target'], binding['owner_id']
+        if (schema, app) == (SCHEMA, APP) and binding.get('schema', SCHEMA) != SCHEMA:
+            schema, app = binding['schema'], binding['app']
+            if type(app) is not int or not SLOT_BASE <= app <= SLOT_LAST or schema != f'E29_RUN_{app}':
+                raise ValueError('Invalid E.29 exercise slot')
         if type(owner_id) is not int or owner_id <= 0:
             raise ValueError('Invalid schema identity')
         for key in ('database', 'pdb'):
@@ -170,7 +218,7 @@ begin
 end;
 /
 """
-    local_podman = get_admin is administrator and not os.environ.get('E29_DB_ROUTE') and endpoints == PODMAN_ENDPOINTS
+    local_podman = uses_local_podman(endpoints, get_admin)
     if 'local_podman' in binding and binding['local_podman'] is not local_podman:
         raise SystemExit('Use the same database route that created this exercise before running cleanup.')
     admin = admin_runner(qualified_sqlcl(from_path=True), endpoints, get_admin)
@@ -181,16 +229,54 @@ end;
     print(removed)
 
 
+def start(work, endpoints):
+    """Start an empty exercise, recovering the target owned by this folder."""
+    private = work / 'private'
+    binding = private / f'{SCHEMA}.owned'
+    sqlcl_home = private / 'sqlcl'
+    generated = (private / 'e29-mapping.properties', private / 'e29-app-url')
+    if any(path.is_symlink() for path in (private, binding, sqlcl_home, *generated)):
+        raise SystemExit('Refusing to restart through a symlink in the private exercise paths.')
+    get_admin = administrator if uses_local_podman(endpoints, administrator) else cache(administrator)
+    def reset():
+        check_ords(endpoints)
+        print('Resetting the training target owned by this exercise folder.')
+        remove(work, endpoints, get_admin=get_admin)
+        if sqlcl_home.exists():
+            shutil.rmtree(sqlcl_home)
+        for path in generated:
+            path.unlink(missing_ok=True)
+        binding.unlink()
+
+    if binding.exists():
+        reset()
+    try:
+        return prepare(work, endpoints, get_admin=get_admin, allocate=True)
+    except SystemExit:
+        if not binding.exists():
+            raise
+        print('Training setup stopped after creating the schema. Cleaning up and retrying once.', file=sys.stderr)
+        reset()
+    return prepare(work, endpoints, get_admin=get_admin, allocate=True)
+
+
+
 def main(schema=SCHEMA, app=APP, *, get_admin=administrator):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('prepare', 'remove'))
+    parser.add_argument('action', choices=('prepare', 'remove', 'start'))
     parser.add_argument('work', type=Path)
     args = parser.parse_args()
     os.umask(0o077)
     endpoints = selected_endpoints()
-    if args.action == 'prepare':
+    if args.action in ('prepare', 'start'):
         print(f'Oracle service: {endpoints["service"]}')
-        prepare(args.work, endpoints, schema, app, get_admin=get_admin)
+        if args.action == 'start':
+            if (schema, app) != (SCHEMA, APP):
+                parser.error('Automatic restart is available for E.29 only')
+            app = start(args.work, endpoints)
+        else:
+            app = prepare(args.work, endpoints, schema, app, get_admin=get_admin,
+                          allocate=(schema, app) == (SCHEMA, APP))
         print(f'APEX app after deployment: {endpoints["ords"]}f?p={app}:1')
     else:
         remove(args.work, endpoints, schema, app, get_admin=get_admin)

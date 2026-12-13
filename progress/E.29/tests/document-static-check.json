@@ -1,10 +1,11 @@
 {
-  "utc": "2026-12-09T10:55:32.163021+00:00",
-  "static_links_checked": 80355,
-  "documents_checked": 232,
-  "manual_sql_expansions": 37,
-  "embedded_javascript_blocks_syntax_checked": 4,
-  "prepared_pages_javascript_blocks": 0,
+  "utc": "2026-12-13T19:44:15.360948+00:00",
+  "static_links_checked": 80016,
+  "documents_checked": 236,
+  "manual_sql_expansions": 2,
+  "learner_bash_blocks_checked": 58,
+  "embedded_javascript_blocks_syntax_checked": 8,
+  "prepared_pages_javascript_blocks": 3,
   "static_checks": "PASS",
   "browser_render_mode_navigation_capture_and_submission": "NOT ASSESSED BY STATIC VALIDATOR; actual evidence in browser-results.json and manual-gallery-ui.md"
 }

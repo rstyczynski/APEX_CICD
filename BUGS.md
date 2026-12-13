@@ -1287,3 +1287,21 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Root cause.** Cleanup treated every native stop failure as terminal and never attempted Podman's native force-removal path for an already selected, identity-verified container.
 - **Fix.** Try graceful stop/removal using the immutable selected container ID. If that fails, re-inspect and verify the same native identity, report the native failure category, and invoke container rm --force --time 0 for that ID only. Verify absence before reporting DELETED and proceeding to the remaining resources. This does not force-remove volumes, delete unrelated containers or reset the VM.
 - **Verification.** At the PO's explicit immediate-removal instruction, read-only inspect showed dff30a14db734f81261b6c96479dec295eb54e56944e21fbe5ede66b9a3b9807 already exited. A direct native container rm --force for that exact ID then returned success. That one-off authorized recovery is evidence that the native force operation can handle this container; it is not a test of the changed installer. The scripted fallback and its focused assertions remain unexecuted under the no-tests instruction.
+
+
+## BUG-183 — A fresh E.29 run collides with an existing target
+
+- **Item** PBI-129, CLI and VS Code initialization and restart
+- **Status** fixed locally
+- **Symptom and cause.** A new exercise folder still selects the same schema and app ID as the previous run. Initialization stops with ORA-20401 and the new folder has no connection.
+- **Fix.** Allocate a free app ID and matching schema for each new run. Save the mapping and app URL in the run folder. Cleanup validates database, schema and app ownership for that run. [E.29 restart](progress/E.29/sprint_E.29_lesson.md#reopen-owning-exercise)
+- **Verification.** On the local PDB containing the original app 829003, created app 829167 through the displayed setup, deployed baseline 1.1.4 and update 1.2.1 to it, and checked both button labels while app 829003 retained its baseline label. Cleanup removed the new target. Replayed the same start command after a failed SQLcl connection save and after a baseline deployment. The owning schema and app were removed before reprovisioning, and app 829003 remained present.
+
+
+## BUG-184 — E.29 local preview points to an unpublished tag
+
+- **Item** PBI-129, local CLI and VS Code checkout
+- **Status** fixed locally
+- **Symptom and cause.** The local preview displayed the future release tag. The clone stopped before setting the progress path, causing initialization to look for scripts at the filesystem root.
+- **Fix.** The local page calls the checkout helper, which seeds an isolated checkout from the published tag and applies the current lab scripts. The hosted checkout block keeps the release pin. Initialization reports a missing progress path directly.
+- **Verification.** Replayed checkout, all ten tool checks, initialization and scoped cleanup from an empty Bash session on local Podman.

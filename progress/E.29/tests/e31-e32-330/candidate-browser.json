@@ -1,0 +1,28 @@
+[
+  {
+    "mode": "cli",
+    "viewports": [
+      1440,
+      390
+    ],
+    "footer": "3.3.0",
+    "images": "pass",
+    "commandClipboard": "pass",
+    "chapterClipboardFreshTab": "pass",
+    "modeSwitch": "pass",
+    "errors": []
+  },
+  {
+    "mode": "vscode",
+    "viewports": [
+      1440,
+      390
+    ],
+    "footer": "3.3.0",
+    "images": "pass",
+    "commandClipboard": "pass",
+    "chapterClipboardFreshTab": "pass",
+    "modeSwitch": "pass",
+    "errors": []
+  }
+]

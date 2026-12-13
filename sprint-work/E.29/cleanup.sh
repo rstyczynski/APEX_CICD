@@ -41,13 +41,17 @@ if [[ -f $marker ]]; then
       unset APEX_TRAINING_TARGET
       python3 "$progress/docs/training/scripts/cleanup_target.py" e29-migration
     fi
-  ) > "$log" 2>&1 && grep -Fx 'TUTORIAL_TARGET_REMOVED E29_QUALIFIED 829003' "$log" || {
+  ) > "$log" 2>&1 && grep -Ex 'TUTORIAL_TARGET_REMOVED (E29_QUALIFIED 829003|E29_RUN_8291[0-9]{2} 8291[0-9]{2})' "$log" || {
     printf 'Target cleanup did not complete. See %s\n' "$log" >&2
     exit 1
   }
   rm -f -- "$marker" || exit 1
 else
   printf 'This exercise folder has no recorded training target.\n'
+fi
+
+if [[ -f $private/e29-mapping.properties ]]; then
+  rm -f -- "$private/e29-mapping.properties" "$private/e29-app-url" || exit 1
 fi
 
 if [[ -d $private/sqlcl ]]; then

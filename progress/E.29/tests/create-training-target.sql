@@ -8,9 +8,8 @@ declare
 begin
   if not (('&e29_schema' = 'E29_QUALIFIED' and &e29_app = 829003)
        or ('&e29_schema' = 'E29_VISUAL' and &e29_app = 829004)
-       or ('&e29_schema' = 'E30_LEARNER' and &e29_app = 830016)
-       or ('&e29_schema' = 'E30_RUN_' || to_char(&e29_app) and &e29_app between 830100 and 830199)) then
-    raise_application_error(-20404, 'Select a supported training schema and app ID pair');
+       or ('&e29_schema' = 'E29_RUN_' || to_char(&e29_app) and &e29_app between 829100 and 829199)) then
+    raise_application_error(-20404, 'Select an E.29 tutorial schema and app ID pair');
   end if;
   select count(*) into matches from dba_users where username = '&e29_schema';
   if matches <> 0 then raise_application_error(-20401, 'Training schema already exists'); end if;
@@ -21,6 +20,7 @@ begin
 end;
 /
 create user &e29_schema identified by "&e29_password" quota 200m on users;
+select 'E29_OWNER_ID=' || user_id from dba_users where username = '&e29_schema';
 grant create session, create table, create view, create sequence, create procedure,
       create trigger, create type, create synonym to &e29_schema;
 grant execute on sys.dbms_lock to &e29_schema;

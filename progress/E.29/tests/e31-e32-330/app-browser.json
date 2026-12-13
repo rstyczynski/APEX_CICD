@@ -1,0 +1,6 @@
+{
+  "app": "http://127.0.0.1:8080/ords/f?p=829139:1",
+  "ordinaryUser": "LAB_USER",
+  "baselineButton": "Create greeting",
+  "result": "passed"
+}

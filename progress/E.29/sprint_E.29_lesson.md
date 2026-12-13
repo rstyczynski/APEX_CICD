@@ -2,7 +2,7 @@
 
 Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver.
 
-1. **Install the baseline.** On a fresh target, deploy the prebuilt **1.1.4 ZIP**. Sign in as `LAB_USER` and confirm app `829003` shows **Create greeting**. If the baseline is already installed on your exercise target, go straight to the browser check.
+1. **Install the baseline.** On a fresh target, deploy the prebuilt **1.1.4 ZIP**. Sign in as `LAB_USER` and confirm your app shows **Create greeting**. If the baseline is already installed on your exercise target, go straight to the browser check.
 2. **Receive the change.** Fetch the partner’s commit, cherry-pick it, then open, review, and merge your practice PR.
 3. **Build and deploy the update.** Use SQLcl PROJECT to build **1.2.1** from your exact PR merge commit. Deploy that ZIP to the same app and confirm it now shows **Save partner greeting**.
 
@@ -16,35 +16,53 @@ A **pull request (PR)** proposes merging changes from a **head branch** into a *
 
 A **Git tag** names a specific commit. We use **GitHub Releases** to share deployment ZIPs as assets attached to a tagged release. In E.29, you download the partner’s prebuilt 1.1.4 baseline asset. You build 1.2.1 from your own PR merge and deploy it locally. A GitHub Release can also host that ZIP if you need to share it.
 
+If you removed the local Podman database, start with [Rebuild the local Podman lab](#rebuild-the-local-podman-lab).
+
 ## 1. Prepare the lab and install the baseline {#prepare-the-exact-application-and-toolchain}
 
 The receiver is [APEX_CICD_E.29](https://github.com/rstyczynski/APEX_CICD_E.29); the partner is [APEX_CICD_E.29_Foundation_2x](https://github.com/rstyczynski/APEX_CICD_E.29_Foundation_2x). Both are public synthetic training repositories. Progress stays in APEX_CICD. The E.28 handoff uses the merged [1.x receiving PR #1](https://github.com/rstyczynski/APEX_CICD_E.28/pull/1) and [2.x source PR #2](https://github.com/rstyczynski/APEX_CICD_E.28_Foundation_2x/pull/2). The new native source derives from the actual root app/schema, rather than relabeling E.28's plain SQL fixture as a deployed APEX app.
 
 Native replay uses the local Oracle 23.26.3/APEX 24.2 host, Java 21 and qualified SQLcl **25.4.1.0, build 25.4.1.022.0618**. The selected Git state's `.dbtools/project.config.json` must agree with the executing release. Read the actual release/build before every native operation. A newer executable or manually edited version field does not qualify it. [Oracle PROJECT documentation](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/25.4/sqcug/project.html) defines native export, stage, verify, release, packaging and deployment. Use slashless staging branches because this pinned client has an observed slash-path verification defect.
 
-Use the [local Podman lab](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) or your own disposable Oracle PDB with APEX 24.2, a `USERS` tablespace, and ORDS serving the same PDB. The Chapter 1 setup command prepares the workspace and exercise schema. The baseline ZIP installs app `829003` and its lab data.
+Use the [local Podman lab](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup) or your own disposable Oracle PDB with APEX 24.2, a `USERS` tablespace, and ORDS serving the same PDB. Chapter 1 assigns each exercise folder its own schema and app ID. The baseline ZIP installs the app and its lab data into that target.
 
-### Select the database {#check-the-local-lab}
+### Rebuild the local Podman lab
 
-Run this in your lab’s Bash terminal. Use these values for the local Podman lab, or replace them with the Oracle service and ORDS URL for your own training PDB. Use private loopback forwarding if your PDB is hosted elsewhere.
+Complete the [shared macOS tool setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools), then the [local lab installation](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). Keep the setup checkouts at the paths you chose there. E.32 supplies tool selection and read-only readiness; E.31 supplies the Oracle/APEX/ORDS stack and private instance record. Tool setup alone does not install a database. The E.32 setup snapshot is private: accept the owner's invitation and configure GitHub HTTPS authentication before cloning it.
 
-```bash
-export E29_DB_CONNECT="//127.0.0.1:1521/FREEPDB1"
-export E29_ORDS_URL="http://127.0.0.1:8080/ords/"
-```
+For this lesson select the **default** Foundation stack: Podman connection `apex-cicd`, database port **1521**, HTTP port **8080**, Oracle **23.26.3**, APEX **24.2** and ORDS **25.3**. E.29's local helper uses `apex-db` on this connection. The installer also supports other stack names and APEX 26.1, but those are separate selections; this lesson's local route requires the default APEX 24.2 stack.
 
-Set both values again if you open a new terminal. The [setup command](#create-the-migration-schema-and-save-its-sqlcl-connection) prints the browser link for app `829003` using this ORDS base URL. [Existing PDB prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database)
+Initialization creates an absent stack. If selected resources already exist, including a partial installation, it reports `STACK_EXISTS` and leaves them unchanged. Inspect the result and follow the shared prerequisites' verification/recovery instructions. Use `--replace` only when intentionally discarding that stack's data; replacement also discards existing lesson apps and saved connections must be recreated. Other stacks remain. A running container or cached instance page alone does not establish readiness.
+
+Generated passwords belong in `~/.config/apex-cicd/passwords.json` (or your explicitly selected private home cache), and tool selections in `~/.config/apex-cicd/foundation.json`. Keep both outside checkout scratch. The instance guide provides endpoint and password retrieval hints without publishing values. Do not copy the former `.local-apex/e1-secrets.json` record to a fresh setup. An older prepared lab without an E.31 instance record must use the operator-supplied existing-PDB route below, or be deliberately replaced through the installer; a missing readiness record is not a reason to reset it automatically.
+
+The [E.31 installer reference](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.31/sprint_E.31_user_manual.md) owns stack lifecycle and recovery. The [E.32 tools and readiness reference](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.32/sprint_E.32_user_manual.md) owns tool configuration and reports. Continue below once your chosen APEX 24.2 lab is running.
 
 ### Get the progress checkout
+
+To resume a run, [reopen its exercise folder](#reopen-owning-exercise). For a fresh run, create a new folder below. Setup will allocate a separate app and schema on the same PDB.
 
 On macOS, follow the [Foundation installation steps](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#macos-tools) for Git, GitHub CLI, Python, and the pinned Java and SQLcl builds. Open Bash and use Git to get the progress checkout.
 
 The progress repository supplies the SQL and validation helpers. The two Foundation repositories supply the application sources. The walkthrough tag pins the scripts to this edition. The sparse checkout retrieves the operating files without the archived chat. For the pull request exercise, sign in with a GitHub account that has write access to the E.29 receiver. Choose a new exercise folder for each replay.
 
+::: {.local-preview}
+
+This local preview uses the lab scripts in your project checkout.
+
+```bash
+E29_SOURCE_ROOT=$(git rev-parse --show-toplevel) &&
+  source "$E29_SOURCE_ROOT/sprint-work/E.29/checkout-local.sh"
+```
+
+:::
+
+::: {.hosted-lesson}
+
 ```bash
 E29_WORK=$(mktemp -d "${TMPDIR:-/tmp}/e29-lesson.XXXXXX") &&
 git clone --depth 1 --filter=blob:none --sparse \
-  --branch training/e29/walkthrough-v3.2.1 \
+  --branch training/e29/walkthrough-v3.3.0 \
   https://github.com/rstyczynski/APEX_CICD.git "$E29_WORK/progress" &&
 cd "$E29_WORK/progress" &&
 git sparse-checkout set --no-cone '/sprint-work/E.29/' '/progress/E.29/tests/' '/docs/training/scripts/' &&
@@ -52,29 +70,7 @@ E29_PROGRESS=$(git rev-parse --show-toplevel) &&
 printf 'Exercise folder: %s\n' "$E29_WORK"
 ```
 
-### Check the tools before you start
-
-In the Bash session you’ll use for the lesson, put the pinned Java and SQLcl on PATH. The first line uses the default setup checkout from the prerequisites. If you installed the lab in a different checkout, change that line to point to its `.local-apex/tools` directory.
-
-```bash
-export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"
-export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
-export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"
-```
-
-Run the check below. It checks your GitHub CLI sign-in and uses `java` and `sql` from PATH. You’ll see a numbered result for each tool. Resolve missing or incompatible items through the prerequisites before continuing.
-
-::: {.vscode}
-
-If you use VS Code, open it before continuing. In **Extensions**, search for `@builtin git` and confirm **Git — Git SCM Integration** is enabled. If you plan to open VS Code from Bash, follow the prerequisites to enable and check the launcher.
-
 :::
-
-```bash
-bash "$E29_PROGRESS/sprint-work/E.29/check-tools.sh"
-```
-
-Continue when you see `E29_TOOLCHAIN_READY`. Keep this Bash session open through Chapter 4.
 
 ::: {.vscode}
 
@@ -126,7 +122,7 @@ E29_WORK=$(dirname "$E29_PROGRESS") &&
 printf '%s\n' "$E29_PROGRESS"
 ```
 
-[Select the same database](#check-the-local-lab), set PATH, and rerun the [startup tool check](#check-the-tools-before-you-start) in the integrated terminal before continuing.
+Run the remaining Chapter 1 commands in the Bash terminal you’ll keep open through Chapter 4.
 
 ![The actual integrated Bash terminal shows the progress-root check and resulting checkout path.](screenshots/steps/e29-bash-ready.png)
 
@@ -134,11 +130,45 @@ printf '%s\n' "$E29_PROGRESS"
 
 ### Initialize the training database {#create-the-migration-schema-and-save-its-sqlcl-connection}
 
-Run this once in your lab’s Bash terminal. With the default local Podman URLs, the script uses Oracle OS authentication inside the running `apex-db` container. It uses the `E1_DEV_C` workspace and `LAB_USER` from local lab setup.
+Complete these steps in the Bash terminal you’ll use for the exercise. After initialization, you’ll install the baseline.
 
-For your own Oracle PDB, enter the SYS password from your lab operator at the hidden prompt. If your own PDB uses **both** of the sample loopback URLs, first run `export E29_DB_ROUTE=existing`. If its workspace is missing, choose and save the new `LAB_USER` password when prompted.
+#### 1. Set the database and ORDS URLs {#check-the-local-lab}
 
-Setup creates the `E29_QUALIFIED` schema and saves the SQLcl connection for both deployments.
+Run this in your lab’s Bash terminal. Use these values for the local Podman lab, or replace them with the Oracle service and ORDS URL for your own training PDB. Use private loopback forwarding if your PDB is hosted elsewhere.
+
+```bash
+export E29_DB_CONNECT="//127.0.0.1:1521/FREEPDB1"
+export E29_ORDS_URL="http://127.0.0.1:8080/ords/"
+```
+
+Set both values again if you open a new terminal. Initialization prints your app link using this ORDS base URL. [Existing PDB prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#existing-oracle-database)
+
+#### 2. Set up Java and SQLcl {#check-the-tools-before-you-start}
+
+The shared prerequisites create `FOUNDATION_CHECKOUT` (normally `$HOME/foundation-setup`). Run the following in that setup checkout to select E.29's checksum-pinned Java and SQLcl builds. Setup installs tools only; it retains its selection outside Git. Latest Homebrew SQLcl and E.30's 25.4.2 build do not match this lesson. An unavailable selection refuses rather than substituting another build.
+
+```bash
+FOUNDATION_CHECKOUT="$HOME/foundation-setup"
+bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" setup --tools java,sqlcl \
+  --select java=21.0.12.1+1 --select sqlcl=25.4.1.022.0618
+```
+
+Use your actual setup path if you chose another directory. The environment command reads the private selection and emits quoted PATH/JAVA_HOME exports without installing anything. Apply it in the Bash terminal used for this lesson, including each new VS Code terminal. Keep this environment for the lesson's tool check and native SQLcl commands.
+
+```bash
+FOUNDATION_ENV=$(bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" env) &&
+  eval "$FOUNDATION_ENV"
+```
+
+Do not put a prepared-cache PATH block over these selections. Fix a mismatch by selecting the required build and reapplying `env`; never change the project's version field to bypass it.
+
+#### Run initialization {#run-initialization}
+
+Run this in the same Bash terminal to start with an empty target. With the local Podman endpoints, the helper prepares the schema through the running `apex-db` container and uses the existing `E1_DEV_C` workspace and `LAB_USER` from local lab setup.
+
+For your own Oracle PDB, enter the SYS password from your lab operator at the hidden prompt. If your own PDB uses **both** of the sample loopback URLs, first run `export E29_DB_ROUTE=existing` in Bash. If the external workspace is missing, choose and save the new `LAB_USER` password when prompted.
+
+Setup creates an exercise schema in a free app slot and saves the SQLcl connection and deployment mapping for both releases. Rerunning this start step removes the app, schema and lab data owned by this exercise folder before preparing a clean target.
 
 <details>
 <summary>View the initialization SQL</summary>
@@ -150,17 +180,39 @@ Setup creates the `E29_QUALIFIED` schema and saves the SQLcl connection for both
 </details>
 
 ```bash
-source "$E29_PROGRESS/progress/E.29/tests/create-training-target.sh"
+bash "${E29_PROGRESS:?Complete Get the progress checkout first}/sprint-work/E.29/check-tools.sh" &&
+  source "$E29_PROGRESS/progress/E.29/tests/create-training-target.sh"
 ```
 
-Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target for E29_QUALIFIED.` If you already ran setup for this exercise, continue to the baseline. If the schema was created but the connection could not be saved, run [Cleanup](#cleanup) with the same two endpoint values before retrying.
+If the tool check fails, resolve the reported item using the [Foundation prerequisites](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/) and rerun the block. Continue when you see `APEX_TRAINING_LAB_READY` and `Saved SQLcl connection e29_target`. If initialization stops after creating a schema, it uses the ownership record to clean up and retry once. If it still stops, use the reported error before rerunning with the same endpoints.
+
+#### Reopen an existing exercise {#reopen-owning-exercise}
+
+> **Returning to the same run?** Reopen its exercise folder and saved connection. To start a new run, create a new exercise folder and let setup allocate its own app and schema.
+
+<details>
+<summary>Reopen your existing E.29 exercise</summary>
+
+Replace the example path with the exercise folder printed when you first ran setup. If you have several exercise folders, select the one that contains the saved connection for this PDB.
+
+```bash
+E29_WORK="/path/to/earlier/e29-lesson.XXXXXX"
+export E29_PROGRESS="$E29_WORK/progress"
+export E29_SQL_HOME="$E29_WORK/private/sqlcl"
+E29_MAPPING="$E29_WORK/private/e29-mapping.properties"
+source "$E29_PROGRESS/sprint-work/E.29/checks.sh"
+```
+
+For a run started with E.29 3.2.1 or earlier, use the app link you saved and set `E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"`. For a newer run, use the URL in `$E29_WORK/private/e29-app-url`. Resume at the checkpoint that matches your app. **Create greeting** is the [baseline](#confirm-the-baseline). **Save partner greeting** is the [completed update](#confirm-the-home-page-update). If the app has not been installed, continue with [Get the baseline ready](#get-the-baseline-ready).
+
+</details>
 
 ### Get the baseline ready
 
-Set the mapping for both deployments. It sends the package to the training workspace and app `829003`.
+Set the mapping for both deployments. The mapping generated during setup sends both packages to the same exercise app.
 
 ```bash
-E29_MAPPING="$E29_PROGRESS/progress/E.29/tests/qualified-mapping.properties"
+E29_MAPPING="$E29_WORK/private/e29-mapping.properties"
 ```
 
 On an empty target, install the partner’s prebuilt 1.1.4 ZIP. If your exercise target already has the baseline, skip the partner clone, download, and install steps and go to [Confirm the baseline](#confirm-the-baseline). If the app already shows **Save partner greeting**, go to [Confirm the Home page update](#confirm-the-home-page-update).
@@ -224,6 +276,100 @@ git -C "$E29_WORK/APEX_CICD_E.29_Foundation_2x" switch --detach training-bug69-l
 
 :::
 
+### Check the selected lab and baseline source {#check-foundation-readiness}
+
+For the E.31 default local stack, create the E.32 descriptor below at an unused path in your private home directory. It references the existing instance record; it contains no password. Confirm `FREE/FREEPDB1`, both ports and the password cache against the instance guide. The subshell refuses to overwrite an existing descriptor. To reuse a correct descriptor, skip creation and retain its path in `E29_READINESS_TARGET`. This descriptor is for E.32; do not export it as `APEX_TRAINING_TARGET`, whose existing-PDB helper uses a different format.
+
+```bash
+E29_READINESS_TARGET="$HOME/.config/apex-cicd/foundation-target-e29.json"
+mkdir -p "$HOME/.config/apex-cicd"
+(umask 077; set -C; cat > "$E29_READINESS_TARGET" <<JSON
+{
+  "service": "$E29_DB_CONNECT",
+  "ords": "$E29_ORDS_URL",
+  "database": "FREE",
+  "pdb": "FREEPDB1",
+  "password_file": "$HOME/.config/apex-cicd/passwords.json",
+  "password_record": "apex-cicd/foundation/default",
+  "podman_connection": "apex-cicd"
+}
+JSON
+)
+```
+
+#### Understand the read-only readiness check
+
+The check reads the selected tools, committed SQLcl metadata, GitHub API permissions and Git HTTPS access, the native Podman instance binding, Oracle identity/APEX registry/workspace, ORDS and static assets. It uses the private SYS credential for read-only SQL, removes its temporary connection script, and performs no installation, DDL, DML or deployment. The following expandable explanation shows the complete SQL wrapper and both bodies used by E.32 before the invocation.
+
+<details>
+<summary>View the E.32 readiness SQL</summary>
+
+Before the readiness invocation below, the adapter validates the selected tools, Git metadata and local instance binding. Only then does it read the existing private SYS credential and connect to the selected PDB as SYSDBA. It writes a mode0600 temporary SQLcl script, disables history/updates and removes that script afterward. No DDL, DML, commit, installation or PROJECT operation occurs. Both invocations use the following wrapper. Angle-bracket fields below are runtime substitutions, never literal credentials: the service/database/PDB come from the validated descriptor; the password stays private; the body and marker are shown immediately afterward.
+
+```sql
+set echo off verify off define off
+whenever sqlerror exit failure rollback
+whenever oserror exit failure rollback
+connect SYS/"<private-password>"@<selected-service> as sysdba
+begin
+  if nvl(upper(sys_context('USERENV','DB_UNIQUE_NAME')), '-') <> '<expected-database>'
+    or nvl(upper(sys_context('USERENV','CON_NAME')), '-') <> '<expected-pdb>'
+    or nvl(sys_context('USERENV','SESSION_USER'), '-') <> 'SYS'
+  then raise_application_error(-20440, 'Unexpected training database, PDB or user'); end if;
+end;
+/
+<body-below>
+prompt <marker-below>
+exit success
+```
+
+The first body records the native database release and actual identity, and requires one VALID APEX24.2 registry entry. Its marker is `FOUNDATION_NATIVE_READY`.
+
+```sql
+set heading off feedback off pages 0 serveroutput on
+select 'FOUNDATION_DATABASE_RELEASE=' || version_full from v$instance;
+select 'FOUNDATION_DB=' || upper(sys_context('USERENV','DB_UNIQUE_NAME')) || '/' || upper(sys_context('USERENV','CON_NAME')) from dual;
+declare n number; begin
+  select count(*) into n from dba_registry where comp_id='APEX' and status='VALID' and version like '24.2.%';
+  if n <> 1 then raise_application_error(-20441,'Expected APEX24.2 VALID'); end if;
+end;
+/
+```
+
+The second complete body confirms the selected APEX release and exactly one unlocked ordinary LAB_USER in E1_DEV_C. Its marker is `APEX_TRAINING_WORKSPACE_READY`. Any SQL/native error, missing marker or timeout fails the check; private diagnostics are reduced to safe native error codes in the report. Independent HTTP checks still report their own observations.
+
+```sql
+declare
+  matches number;
+begin
+  select count(*) into matches from apex_release where version_no like '24.2.%';
+  if matches <> 1 then raise_application_error(-20441, 'Expected APEX 24.2'); end if;
+  select count(*) into matches from apex_workspace_apex_users
+    where workspace_name = 'E1_DEV_C' and user_name = 'LAB_USER'
+    and is_admin = 'No' and is_application_developer = 'No' and account_locked = 'No';
+  if matches <> 1 then raise_application_error(-20442, 'Expected an unlocked ordinary LAB_USER'); end if;
+end;
+/
+```
+
+Source: `scripts/foundation.py` queries and `docs/training/scripts/existing_target.py` connection_sql, identity_sql, run_sql and check_apex_with. The fenced bodies reproduce those sources; the wrapper explicitly shows every runtime substitution rather than exposing the generated credential file.
+
+</details>
+
+Run from the exercise's Bash terminal. The partner baseline checkout supplies the actual metadata for this first deployment; the receiver needs write access for your later PR and the partner needs read access.
+
+```bash
+bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" check --lesson E29 --operation database \
+  --repo rstyczynski/APEX_CICD_E.29:write \
+  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x:read \
+  --project "$E29_WORK/APEX_CICD_E.29_Foundation_2x" \
+  --target "$E29_READINESS_TARGET"
+```
+
+Continue only after `FOUNDATION_READY`. `FOUNDATION_ACTION_REQUIRED` returns nonzero: correct the named tool, repository, credential or endpoint problem and repeat. Setup and checks print timestamped JSON and HTML report paths; keep the reports as observations of that run. Readiness does not push and cannot promise a future branch-protection decision. Repeat the check after changing the source checkout, tools or target.
+
+**Operator-supplied PDB:** E.32 database readiness currently supports the E.31 local Podman instance record. It does not qualify a separately hosted or unregistered PDB. For that explicit route, skip the descriptor and E.32 database check, retain `E29_DB_ROUTE=existing`, and use E.29's endpoint/identity/workspace guards and pinned tool checks. Keep your operator's supplied password; do not manufacture a local instance record to pass readiness.
+
 ### Deploy the baseline only on the prepared replay target
 
 Run this once on the empty training schema. If SQLcl reports `Unknown connection e29_target`, finish [schema and connection setup](#create-the-migration-schema-and-save-its-sqlcl-connection) in this Bash session, then retry the deploy.
@@ -273,14 +419,26 @@ On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. C
 
 ### Confirm the baseline
 
-Open the app URL printed when you prepared the schema ([app 829003 on the local lab](http://127.0.0.1:8080/ords/f?p=829003:1)) and sign in as `LAB_USER`. If you are using the already prepared lab with `~/projects/APEX_CICD/.local-apex/e1-secrets.json`, run this in a private terminal to display the saved `LAB_USER` password.
+<p class="local-preview" hidden><a data-e29-app target="_blank" rel="noopener">Open your E.29 app</a></p>
+
+Sign in as `LAB_USER`. For the E.31 default stack, retrieve only that account from the private home cache in a private interactive terminal. The command below uses the lab setup checkout from the shared prerequisites (normally `$HOME/apex-cicd-training-progress`); replace this path if you chose another directory. It prints the selected cached value and refuses redirected output. Do not record the terminal or paste the value into chat.
 
 ```bash
-cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
-  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
+python3 "$APEX_TRAINING_CHECKOUT/scripts/apex-lab.py" password \
+  --connection apex-cicd --lab foundation --stack default get LAB_USER
 ```
 
-Use the password you entered during [lab initialization](#create-the-migration-schema-and-save-its-sqlcl-connection) or [Podman lab setup](https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/#apex-lab-setup). If a lab operator supplied your workspace, use the password they gave you.
+Use the same `--cache` path if you selected a custom home cache. If the password was changed on the server, update the cache using the hidden prompt described in the E.31 reference and verify it; the cache update does not change the server password. For an operator-supplied PDB, use the password supplied by your operator or the one you saved during [workspace initialization](#run-initialization).
+
+<p class="e29-app-fallback">Open the app URL shown by initialization.</p>
+
+On macOS, you can also print the app URL and open it in your default browser.
+
+```bash
+cat "$E29_WORK/private/e29-app-url"
+open "$(cat "$E29_WORK/private/e29-app-url")"
+```
 
 Confirm that the Home page title is **APEX Delivery Laboratory** and the button reads **Create greeting** before preparing the update.
 
@@ -499,12 +657,16 @@ git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" fetch partner tag t
 
 #### 5. Create the receiving exercise branch
 
-Start from `training-bug69-legacy` in your receiver checkout.
+Start your local `receive-e29-<suffix>` branch at `training-bug69-legacy`. The suffix comes from the exercise folder name. The diagram calls this suffix `<run>`. Both GitHub branches use it to give each run its own PR.
+
+```bash
+suffix=${E29_WORK##*.}
+```
 
 ::: {.cli}
 
 ```bash
-git switch -c rehearse-page training-bug69-legacy
+git switch -c "receive-e29-$suffix" training-bug69-legacy
 ```
 
 :::
@@ -518,9 +680,9 @@ Select **Source Control: Focus on Graph View**. In the Graph reference picker, s
 Select the baseline row and open its context menu (Shift+F10 or right-click). Confirm that the row carries the `training-bug69-legacy` tag. On that same row select **Create Branch…**.
 
 
-Name the branch **receive-partner-page** and press Enter.
+Name the branch `receive-e29-<suffix>` using your run’s suffix and press Enter. The screenshots in this chapter show the earlier example name `receive-partner-page`.
 
-![The new receiving branch name.](screenshots/steps/branch-name.png){style="--preview-width: 55.74%"}
+![The branch name prompt in the earlier VS Code replay.](screenshots/steps/branch-name.png){style="--preview-width: 55.74%"}
 
 Check the branch label on the baseline before picking.
 
@@ -533,7 +695,7 @@ Check the branch label on the baseline before picking.
 git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" branch --show-current
 ```
 
-Expect `receive-partner-page`. Before continuing, confirm the branch points to the starting tag. A successful check prints nothing.
+Expect `receive-e29-<suffix>`. Before continuing, confirm the branch points to the starting tag. A successful check prints nothing.
 
 ```bash
 training_start=$(git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" rev-parse HEAD) &&
@@ -654,9 +816,9 @@ git --no-pager diff training-bug69-legacy HEAD -- src
 
 ::: {.vscode}
 
-In the Graph reference picker select **receive-partner-page** and confirm.
+In the Graph reference picker select your `receive-e29-<suffix>` branch and confirm.
 
-![Select the receiving rehearsal branch.](screenshots/steps/receiver-filter.png){style="--preview-width: 55.74%"}
+![Select the receiving branch.](screenshots/steps/receiver-filter.png){style="--preview-width: 55.74%"}
 
 Expand the commit carrying the receiving branch label. Inspect its two files.
 
@@ -703,7 +865,7 @@ git -C "${E29_WORK:?Set the exercise folder}/APEX_CICD_E.29" --no-pager diff --e
 
 ::: {.cli}
 
-Continue to Chapter 3 with your cherry-pick on `rehearse-page`.
+Continue to Chapter 3 with your cherry-pick on `receive-e29-<suffix>`.
 
 :::
 
@@ -717,24 +879,21 @@ cd "$E29_WORK/APEX_CICD_E.29"
 
 ### 1. Push the PR base
 
-The receiver’s shared `main` already contains the Home page change. Push the commit tagged `training-bug69-legacy` as your PR base. The `refs/heads/` prefix tells Git to create a branch from the tag.
+The receiver’s shared `main` already contains the Home page change. Create your own `main-e29-<suffix>` at the 1.1.4 tag and push it as the PR base.
 
 ```bash
-suffix=${E29_WORK##*.}
-
-git push origin \
-  "training-bug69-legacy:refs/heads/main-e29-$suffix"
+git branch "main-e29-$suffix" training-bug69-legacy &&
+  git push origin "main-e29-$suffix"
 ```
 
-`${E29_WORK##*.}` takes the part of the exercise folder path after the last dot and stores it in `suffix`. For a folder named `e29-lesson.BTrc2N`, both practice branches end in `BTrc2N`.
+GitHub will advance this branch when you merge the PR. Your local copy stays at 1.1.4 for SQLcl’s build comparison.
 
 ### 2. Push your cherry-pick as the PR head
 
-From your receiving exercise branch, push its current commit to the PR head for this run.
+Push `receive-e29-<suffix>` to GitHub. It becomes the PR head.
 
 ```bash
-git push origin \
-  "HEAD:refs/heads/receive-e29-$suffix"
+git push origin "receive-e29-$suffix"
 ```
 
 ### 3. Create your receiving PR
@@ -784,30 +943,46 @@ Use the PR merge commit to build the 1.2.1 ZIP. Deploy it to the same app you co
 
 ### Check out your merged PR {#select-the-verified-receiving-release}
 
-Return to the receiver checkout. Fetch your practice base branch and start a local build branch at the exact merge commit reported by GitHub.
+After merging your PR, pull GitHub’s merged `main-e29-<suffix>` into your local `receive-e29-<suffix>` branch. `--ff-only` stops if Git cannot advance your receive branch directly to the merge. Your local `main-e29-<suffix>` stays at 1.1.4 for SQLcl staging.
 
 ```bash
 cd "$E29_WORK/APEX_CICD_E.29" &&
-  git fetch origin "main-e29-$suffix" &&
-  git switch -c build-page-update "$(gh pr view "$E29_PR_URL" --json mergeCommit --jq '.mergeCommit.oid')"
+  git switch "receive-e29-$suffix" &&
+  git pull --ff-only origin "main-e29-$suffix"
 ```
 
-Give SQLcl a local branch to compare against. It points to the 1.1.4 tag you pushed as the PR base. If your PR used the starting tag from an earlier E.29 edition, use that edition to finish or start a fresh run in Chapter 1.
+### Recheck the merged source and local lab
+
+For the E.31 local route, repeat the read-only check explained in [Chapter 1](#check-foundation-readiness), this time selecting the receiver checkout containing your merged PR. Use the same `FOUNDATION_CHECKOUT`, descriptor and Bash environment. This validates the source you are about to stage; the earlier baseline check covered the partner checkout. For the operator-supplied PDB route, continue with the E.29 compatibility check below.
 
 ```bash
-git branch release-baseline training-bug69-legacy
+bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" check --lesson E29 --operation database \
+  --repo rstyczynski/APEX_CICD_E.29:write \
+  --repo rstyczynski/APEX_CICD_E.29_Foundation_2x:read \
+  --project "$E29_WORK/APEX_CICD_E.29" \
+  --target "$E29_READINESS_TARGET"
 ```
+
+Continue only after `FOUNDATION_READY` for the local route.
+
+### Check SQLcl compatibility
+
+Use the same approved SQLcl release and build throughout the local build and in the CI pipeline. Staging, verification, packaging, and deployment must all use the toolchain qualified for the selected project revision. This check compares the project’s declared release with the SQLcl executable on your PATH and checks the full build number.
+
+```bash
+e29_check_project
+```
+
+Continue when the check reports SQLcl **25.4.1.0, build 25.4.1.022.0618** and exits successfully.
 
 ### Build the 1.2.1 update ZIP {#download-and-verify-the-home-page-update}
 
-Run this in the receiver checkout after confirming the baseline. `project stage` compares the PR merge with `release-baseline` and stages the Home page change. `project release` records it as version 1.2.1. `project gen-artifact` writes the ZIP into the receiver’s `artifact` directory.
+Build from the merged commit on your local `receive-e29-<suffix>` branch. `project stage` compares it with your local `main-e29-<suffix>` at 1.1.4 to stage the Home page change. `project release` records it as version 1.2.1. `project gen-artifact` writes the ZIP into the receiver’s `artifact` directory.
 
 ```bash
-git merge-base --is-ancestor training-bug69-legacy HEAD &&
-  e29_check_project &&
-  sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<'SQL'
+sql -nohistory -noupdates -home "$E29_SQL_HOME" -S -L -name e29_target <<SQL
 whenever sqlerror exit failure rollback
-project stage -branch-name release-baseline
+project stage -branch-name main-e29-$suffix
 project release -version 1.2.1
 project gen-artifact -name e29-page -version 1.2.1 -format zip
 exit
@@ -821,18 +996,18 @@ Your artifact has been generated e29-page-1.2.1.zip
 
 ### Commit the generated release locally
 
-The build changes the project’s release metadata and generates files under `dist/releases`. That is why `git status` shows changes after SQLcl finishes. Commit those files on `build-page-update` in the receiver checkout. The ZIP stays in the ignored `artifact` directory for deployment.
+The build changes the project’s release metadata and generates files under `dist/releases`. That is why `git status` shows changes after SQLcl finishes. Commit those files on your local `receive-e29-<suffix>` branch. The ZIP stays in the ignored `artifact` directory for deployment.
 
 ```bash
 git add -- .dbtools/project.config.json dist/releases &&
   git commit -m "build: record the 1.2.1 Home page release"
 ```
 
-In a fresh exercise, `git status --short` now prints nothing. Keep this release commit on your local build branch and continue to deployment.
+In a fresh exercise, `git status --short` now prints nothing. Keep the release commit local and continue to deployment.
 
 ### Deploy the Home page update
 
-Deploy the ZIP you just built to app `829003`. Continue after SQLcl reports `Liquibase: Update has been successful`.
+Deploy the ZIP you just built to the same exercise app. Continue after SQLcl reports `Liquibase: Update has been successful`.
 
 ```bash
 (
@@ -851,14 +1026,25 @@ SQL
 
 ### Confirm the Home page update
 
-Reload the same app you opened for the baseline. If prompted, sign in as `LAB_USER` with the password you used for [the baseline](#confirm-the-baseline). On the prepared lab Mac, run this in a private terminal to display it.
+If prompted, sign in as `LAB_USER` with the password you used for [the baseline](#confirm-the-baseline). For the E.31 default stack, repeat the private-cache lookup from that step in your private interactive terminal; keep the same setup checkout and any custom `--cache` selection.
 
 ```bash
-cat "$HOME/projects/APEX_CICD/.local-apex/e1-secrets.json" |
-  python3 -c 'import json, sys; print(json.load(sys.stdin)["LAB_USER"])'
+python3 "$APEX_TRAINING_CHECKOUT/scripts/apex-lab.py" password \
+  --connection apex-cicd --lab foundation --stack default get LAB_USER
 ```
 
-Use the `LAB_USER` password you set during [lab initialization](#create-the-migration-schema-and-save-its-sqlcl-connection) or received from your lab operator.
+For an operator-supplied PDB, use the `LAB_USER` password you saved during [workspace initialization](#run-initialization) or received from your lab operator.
+
+<p class="local-preview" hidden><a data-e29-app target="_blank" rel="noopener">Open your updated E.29 app</a></p>
+
+<p class="e29-app-fallback">Reload the same app you opened for the baseline.</p>
+
+On macOS, you can also print the app URL and open it in your default browser.
+
+```bash
+cat "$E29_WORK/private/e29-app-url"
+open "$(cat "$E29_WORK/private/e29-app-url")"
+```
 
 Confirm the browser tab title is **Hello/World - partner update** and the Home page button reads **Save partner greeting**.
 
@@ -870,7 +1056,7 @@ Once you see **Save partner greeting**, you have finished E.29.
 
 ## Cleanup
 
-Run this with the same two endpoint values to remove the exercise app and schema. The workspace and `LAB_USER` remain available for your next run. Cleanup uses the database route selected during initialization. For your own PDB, enter its SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
+Run this with the same two endpoint values to remove the exercise app and schema. The workspace and `LAB_USER` remain available for your next run. Cleanup uses the same database route as [initialization](#run-initialization). It retains the E.31 stack, its private password cache, the E.32 tool selections, setup checkouts and readiness descriptor/reports outside the exercise folder. It does not invoke stack replacement or destruction. For your own PDB, enter its SYS password at the hidden prompt. Keep the target if you plan to use it for the advanced exercise. After database cleanup, answer `y` to remove the entire exercise folder, including its checkouts and logs, or press Enter to keep it. Save any logs you need before choosing `y`.
 
 ```bash
 cd "$E29_WORK/.." &&
@@ -891,9 +1077,20 @@ cd "$E29_WORK/.." &&
 
 ## Version history
 
+### 3.3.0 · Updated 2026-12-13 20:40 UTC+0100
+
+1. Adopted E.31's default APEX 24.2 stack lifecycle, persistent private password cache and account retrieval, with explicit replacement and existing-PDB boundaries.
+2. Adopted E.32's private tool selections and environment, pinned E.29 builds, and read-only baseline/merged-source readiness checks in both modes. The published exercise helpers use `training/e29/walkthrough-v3.3.0`; the independently acquired E.32 setup supplies the new commands.
+3. Local documentation validation and replay limits are recorded in [the integration check](tests/e31-e32-lesson-update.md). The record distinguishes fresh checks, reused native evidence and publication verification.
+
+
+### 3.2.2 · Reopen an existing exercise
+
+1. Setup allocates a separate schema and app ID for each fresh run. Rerunning the start command resets the target recorded in the current exercise folder. Both deployments use its generated mapping. [BUG-183](../../BUGS.md#bug-183--a-fresh-e29-run-collides-with-an-existing-target)
+
 ### 3.2.1 · Local Podman administration
 
-1. Initialization and cleanup use Oracle OS authentication inside the local Podman container. An external training PDB uses the SYS password supplied by its operator. [BUG-182](../../BUGS.md#bug-182--e29-prompts-for-sys-on-the-local-podman-lab)
+1. Initialization and cleanup use Oracle OS authentication inside the local Podman container. An external training PDB uses the SYS password supplied by its operator. [BUG-176](https://github.com/rstyczynski/APEX_CICD/blob/main/BUGS.md#bug-182--e29-prompts-for-sys-on-the-local-podman-lab)
 
 ### 3.2.0 · Updated 2026-12-10
 
