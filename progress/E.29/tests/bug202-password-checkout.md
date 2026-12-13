@@ -9,3 +9,9 @@ The native helper's password --help command succeeded at the corrected existing 
 ## Local qualification
 
 Markdown expansion, self-contained HTML generation, shell syntax, links/anchors, displayed SQL and complete walkthrough synchronization passed. Isolated Chrome copied both sign-in blocks in each mode. Each copied block executed the real password subcommand with only its final secret-reading action replaced by --help. Default E.32 checkout and a different existing custom checkout both resolved and ran successfully. The custom FOUNDATION_CHECKOUT was preserved. Both viewports and the sole 3.3.1 footer passed. [Structured receipt](bug202/candidate-checks.json). No platform, database or credential state was changed.
+
+## Publication state
+
+Source 2330395 is pushed on codex/e29-lesson-3.3.1 and immutable tag training/e29/walkthrough-v3.3.1. Pages commit a2df5dd9172003116801ebce83cb8b8235f00c3a changes only the canonical lesson HTML. The native build passed; deployment failed after repeated deployment_queued observations with Deployment failed, try again later. Rerunning the failed native jobs was accepted and is currently queued. The correction is not yet verified live; the existing 3.3.0 page may remain visible. [Native run](https://github.com/rstyczynski/APEX_CICD/actions/runs/49158974284) · [First failed attempt](bug202/deployment-attempt-1.json) · [Current queue receipt](bug202/deployment-current.json).
+
+No product/source change was made to work around GitHub's queue. Native 3.3.1 browser validation is prepared but has not run against a deployed edition. GitHub's public status summary did not report a Pages or Actions incident when checked; the run's actual failure/queue receipts own this publication status.

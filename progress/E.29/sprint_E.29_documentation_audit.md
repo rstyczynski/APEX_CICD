@@ -252,3 +252,5 @@ Source c355518b35670c4b0dead504a786d4e3357993e9 and tag training/e29/walkthrough
 ## BUG-202 password checkout correction — 2026-12-13
 
 PBI-129 / FR-11/14/15 and NFR-1/4: checked both learner sign-in points against the E.32 acquisition path and current native password interface. Both now reuse FOUNDATION_CHECKOUT, defaulting to foundation-setup while retaining custom paths. No SRS, architecture, toolchain, setup implementation, SQL, package, mapping, README/index route, sprint setup/design/implementation, PLAN or PROGRESS_BOARD change is needed. Prior 3.3.0 native/cleanup results remain applicable. Source/HTML/walkthrough are synchronized at 3.3.1, and both rendered modes' copied commands resolve default/custom native helpers via --help without retrieving secrets. [Correction evidence](tests/bug202-password-checkout.md). Live receipt follows publication.
+
+The 3.3.1 source/tag and scoped Pages commit are pushed. The native build passed, deployment failed while queued, and the native failed-job retry remains queued. This is not recorded as successful live publication. [Queue/failure evidence](tests/bug202-password-checkout.md#publication-state).
