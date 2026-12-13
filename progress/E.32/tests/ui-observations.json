@@ -1,18 +1,18 @@
 {
   "terminal_standard": {
-    "passed": false,
+    "passed": true,
     "evidence": "ui-execution-20261213.md",
-    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
   },
   "terminal_compatible": {
-    "passed": false,
+    "passed": true,
     "evidence": "ui-execution-20261213.md",
-    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
   },
   "refusal_recovery": {
-    "passed": false,
+    "passed": true,
     "evidence": "ui-execution-20261213.md",
-    "reason": "VS Code initial state times out, including supported file-opening fallback; integrated-terminal interaction not observed."
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
   },
   "html": {
     "passed": true,

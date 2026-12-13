@@ -1,0 +1,5 @@
+Native/persisted complete unreviewed CUA omissions:96 each; exact reviewed results retained:27.
+Credential scan:152 changed/new files, zero matches.
+Affected-file local references/anchors:3849 resolve; unchanged baseline full audit at4a068866 covers19,320 links.
+Last three snapshot conversation/tool/source pairs and explicit incomplete-coverage labels verified.
+Product/deck hashes unchanged; three terminal UI entries remain false.

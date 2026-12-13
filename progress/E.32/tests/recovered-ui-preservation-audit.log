@@ -1,0 +1,5 @@
+Native complete unreviewed CUA omissions:150; persisted:151 (one additional Finder call aborted before dispatch, absent from native API); exact reviewed results retained:27.
+Credential scan:484 changed/new files, zero matches.
+Affected-file local references/anchors:10955 resolve; unchanged baseline full audit at4a068866 covers19,320 links.
+Last three snapshot conversation/tool/source pairs and explicit incomplete-coverage labels verified.
+Product hash unchanged; deck matches current validator; all three terminal UI entries now pass actual captured prepared-host replay.

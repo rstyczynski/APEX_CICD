@@ -31,3 +31,18 @@ The tutorial fresh learner checklist also still lacks a desktop with no prepared
 ## Eighth continuation editor check
 
 The fresh supported `cua.getApp('com.microsoft.VSCode')` read again timed out after30.0125 seconds and reset the kernel. No new UI capture was available. Existing12 actual captures and passing browser/PDF/navigation observations remain valid at their recorded scope. Standard/compatible/refusal-recovery integrated-terminal outcomes remain missing; native Terminal remains tool-disallowed. [Continuation record](../sprint_E.32_continuation_20261213T1453.md) preserves requirements, alternatives and the needed external environment.
+
+## Ninth/tenth recovery attempts
+
+The optional native app launcher was not exposed. Finder selected the existing official editor application; the combined open/state/editor-bind attempt timed out without returning intermediate success. A separate direct editor state read with a60-second limit also timed out. These supported alternatives produced no terminal capture; no unrelated Finder screenshot was retained. Existing12 actual product/document captures remain unchanged. The [continuation record](../sprint_E.32_continuation_20261213T1453.md) distinguishes attempted recovery from verified UI behavior and preserves the intentional interruption.
+
+
+13 December Code investigation: Finder reopen created a new editor renderer and window2 workbench logs, but Code attachment still timed out. No readable Code window could be captured through the supported API. See [diagnostic record](../tests/code-startup-investigation-20261213.md); no screenshot or terminal acceptance pass is inferred from process/log evidence.
+
+## Recovered Code and actual terminal journeys — 13 December 2026
+
+Code is now visibly responsive. The [startup investigation](../tests/code-startup-investigation-20261213.md) established a live main process with no editor renderer; Finder Open created a renderer and supported attachment later recovered. The PO independently confirmed responsiveness. No reinstall, broad process termination, profile deletion or lab reset occurred. The reason the earlier window disappeared remains unknown.
+
+The manager executed latest-stable setup, explicit qualified Java/SQLcl selection, live standard E.29 readiness, explicit compatible path retention, live compatible readiness, wrong-build refusal and corrected readiness in the recovered Code Bash terminal. Standard, compatible and corrected checks each pass all19 actual checks against source HEADf9692bf561ee2c9865efe8b939861a1beeb71741 and the existing selected stack. Wrong SQLcl26.3.2.330.1443 refuses the required25.4.1.022.0618, blocks Oracle and returns exit1; the dependent-step marker is not executed. Default reports are produced; --no-html absence and historical regeneration pass visibly. [Actual execution and limits](../tests/ui-execution-20261213.md), [gallery captures13–22](index.html) and source JSONs preserve this new evidence.
+
+This closes the prepared-host integrated-terminal access/replay gap. It does not qualify the guide's separate clean-desktop learner release checklist. The exact displayed acquisition/bootstrap instructions still require a macOS desktop with no prepared tools, credentials or running services. Existing native/GUI replays reused the prepared host, installed vendor distributions, authenticated account, acquired source and selected private target. No such separate clean macOS desktop is supplied or identified. Publishing prerequisites2.1.0, final dependent phase acceptance and sprint closure remain pending on that replay and live release verification; no lifecycle or backlog completion is claimed. Historical access-failure sections remain dated observations, superseded by this current result.

@@ -1,0 +1,4 @@
+RUN integration:test_foundation_readiness.sh:test_readiness_delivery
+DELIVERY_PASS 25266 resolved local links; direct UI receipts require independent review
+PASS test_readiness_delivery
+Tests: 1; failed: 0

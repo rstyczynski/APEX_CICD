@@ -88,5 +88,95 @@
     "requirement": "R7/R10",
     "observed": "Actual regenerated E.28 report shows saved timestamp, READY and explicit Historical snapshot: no checks rerun; this is not current readiness.",
     "evidence": "../tests/ui-execution-20261213.md"
+  },
+  {
+    "file": "13-code-recovered-terminal.png",
+    "preview": "13-code-recovered-terminal-framed.png",
+    "scenario": "Recovered Code integrated terminal",
+    "requirement": "R10",
+    "observed": "Finder reopen restored a renderer; Code attachment returned Welcome and a Bash terminal executed E32_CODE_RECOVERY_OK. The PO independently confirmed responsiveness.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 310); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "14-code-native-setup-running.png",
+    "preview": "14-code-native-setup-running-framed.png",
+    "scenario": "Native setup runs inside Code",
+    "requirement": "R7/R8/R10",
+    "observed": "Actual latest-stable setup resolves native tools in the recovered integrated terminal, using a separate private home selection file.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 610); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "15-code-latest-setup-ready.png",
+    "preview": "15-code-latest-setup-ready-framed.png",
+    "scenario": "Latest-stable setup completes",
+    "requirement": "R7/R8/R10",
+    "observed": "All seven native clients resolve/probe successfully; default JSON and HTML output paths and FOUNDATION_READY are visible.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "16-code-qualified-e29-ready.png",
+    "preview": "16-code-qualified-e29-ready-framed.png",
+    "scenario": "Qualified E.29 builds selected",
+    "requirement": "R7/R8/R10",
+    "observed": "Explicit Java21.0.12.1+1 and SQLcl25.4.1.022.0618 setup reports actual identities and FOUNDATION_READY.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "17-code-standard-e29-ready.png",
+    "preview": "17-code-standard-e29-ready-framed.png",
+    "scenario": "Standard E.29 live readiness",
+    "requirement": "R7/R8/R10",
+    "observed": "All19 actual read-only checks pass, including source/build, GitHub/Git HTTPS, selected VM/stack, Oracle/PDB/APEX ordinary account and ORDS; FOUNDATION_READY is visible.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "18-code-retained-compatible-ready.png",
+    "preview": "18-code-retained-compatible-ready-framed.png",
+    "scenario": "Explicit compatible selections retained",
+    "requirement": "R7/R8/R10",
+    "observed": "All seven --use paths are probed unchanged; requests are labeled retained explicit executable and setup completes READY.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "19-code-compatible-e29-ready.png",
+    "preview": "19-code-compatible-e29-ready-framed.png",
+    "scenario": "Compatible E.29 live readiness",
+    "requirement": "R7/R8/R10",
+    "observed": "All19 actual read-only checks pass with retained executable paths. The snapshot records ready=true; this capture shows the complete passed-check list and report paths.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "20-code-wrong-build-refused.png",
+    "preview": "20-code-wrong-build-refused-framed.png",
+    "scenario": "Wrong SQLcl refuses dependent work",
+    "requirement": "R7/R8/R10",
+    "observed": "Required25.4.1.022.0618 versus observed26.3.2.330.1443 fails; Oracle is blocked, FOUNDATION_ACTION_REQUIRED and Readiness exit:1 are visible. NEXT_DEPENDENT_STEP appears only in the typed command, never as executed output.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "21-code-recovered-e29-ready.png",
+    "preview": "21-code-recovered-e29-ready-framed.png",
+    "scenario": "Qualified selection recovers readiness",
+    "requirement": "R7/R8/R10",
+    "observed": "Reselecting both qualified clients and applying the checked environment returns all19 live checks and FOUNDATION_READY, without replacing the stack.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
+  },
+  {
+    "file": "22-code-html-disable-regenerate.png",
+    "preview": "22-code-html-disable-regenerate-framed.png",
+    "scenario": "HTML disable and historical regeneration",
+    "requirement": "R7/R8/R10",
+    "observed": "The no-html check passes, test confirms no HTML file, and report regenerates a historical HTML from JSON; HTML_DISABLE_REGENERATE_OK is visible.",
+    "evidence": "../tests/ui-execution-20261213.md",
+    "framing": "Exact application-content crop (100, 70, 2280, 1735); original full window retained. No pixels or text fabricated."
   }
 ]

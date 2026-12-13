@@ -73,3 +73,63 @@ Requirements R8/R10. [Image](11-prerequisites-draft-version-footer.png) · [Evid
 Actual regenerated E.28 report shows saved timestamp, READY and explicit Historical snapshot: no checks rerun; this is not current readiness.
 
 Requirements R7/R10. [Image](12-regenerated-historical-report.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 13. Recovered Code integrated terminal
+
+Finder reopen restored a renderer; Code attachment returned Welcome and a Bash terminal executed E32_CODE_RECOVERY_OK. The PO independently confirmed responsiveness.
+
+Requirements R10. [Image](13-code-recovered-terminal.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 14. Native setup runs inside Code
+
+Actual latest-stable setup resolves native tools in the recovered integrated terminal, using a separate private home selection file.
+
+Requirements R7/R8/R10. [Image](14-code-native-setup-running.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 15. Latest-stable setup completes
+
+All seven native clients resolve/probe successfully; default JSON and HTML output paths and FOUNDATION_READY are visible.
+
+Requirements R7/R8/R10. [Image](15-code-latest-setup-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 16. Qualified E.29 builds selected
+
+Explicit Java21.0.12.1+1 and SQLcl25.4.1.022.0618 setup reports actual identities and FOUNDATION_READY.
+
+Requirements R7/R8/R10. [Image](16-code-qualified-e29-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 17. Standard E.29 live readiness
+
+All19 actual read-only checks pass, including source/build, GitHub/Git HTTPS, selected VM/stack, Oracle/PDB/APEX ordinary account and ORDS; FOUNDATION_READY is visible.
+
+Requirements R7/R8/R10. [Image](17-code-standard-e29-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 18. Explicit compatible selections retained
+
+All seven --use paths are probed unchanged; requests are labeled retained explicit executable and setup completes READY.
+
+Requirements R7/R8/R10. [Image](18-code-retained-compatible-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 19. Compatible E.29 live readiness
+
+All19 actual read-only checks pass with retained executable paths. The snapshot records ready=true; this capture shows the complete passed-check list and report paths.
+
+Requirements R7/R8/R10. [Image](19-code-compatible-e29-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 20. Wrong SQLcl refuses dependent work
+
+Required25.4.1.022.0618 versus observed26.3.2.330.1443 fails; Oracle is blocked, FOUNDATION_ACTION_REQUIRED and Readiness exit:1 are visible. NEXT_DEPENDENT_STEP appears only in the typed command, never as executed output.
+
+Requirements R7/R8/R10. [Image](20-code-wrong-build-refused.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 21. Qualified selection recovers readiness
+
+Reselecting both qualified clients and applying the checked environment returns all19 live checks and FOUNDATION_READY, without replacing the stack.
+
+Requirements R7/R8/R10. [Image](21-code-recovered-e29-ready.png) · [Evidence](../tests/ui-execution-20261213.md)
+
+## 22. HTML disable and historical regeneration
+
+The no-html check passes, test confirms no HTML file, and report regenerates a historical HTML from JSON; HTML_DISABLE_REGENERATE_OK is visible.
+
+Requirements R7/R8/R10. [Image](22-code-html-disable-regenerate.png) · [Evidence](../tests/ui-execution-20261213.md)

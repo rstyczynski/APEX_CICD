@@ -1,6 +1,6 @@
 # E.32 increment demonstration and slide walkthrough
 
-This is a resumable demonstration candidate. It distinguishes real native execution from pending visual acceptance. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
+This is a resumable demonstration candidate. It distinguishes verified prepared-host native/UI execution from the pending clean-desktop learner qualification. [Editable 25-slide deck](sprint_E.32_increment_demo.pptx), [complete learner commands and SQL explanation](sprint_E.32_user_manual.md), [gallery](screenshots/index.html), [tests](sprint_E.32_tests.md), [handover](sprint_E.32_handover.md), [chat archive](chat/index.html).
 
 ## Goal and native responsibilities — slides 1–5
 
@@ -8,7 +8,7 @@ The cover and agenda introduce PBI-137 tool installation/selection and PBI-138 l
 
 ## Start a fresh shell and select tools — slides 6–10
 
-Follow the learner manual from acquisition, native prerequisites and setup, then explicitly select the source-qualified Java/SQLcl build. The manual explains the installer and environment adapter before invocation; use its full executable sequence. Slide 7 includes the actual minimal-PATH Bash starting state; slide 9 lists observed native latest-stable versions. E.29 and E.30 keep distinct qualified SQLcl builds. The standard and retained-compatible native commands are recorded in the test log; later GUI outcomes remain uncaptured because the window host failed.
+Follow the learner manual from acquisition, native prerequisites and setup, then explicitly select the source-qualified Java/SQLcl build. The manual explains the installer and environment adapter before invocation; use its full executable sequence. Slide 7 includes the actual minimal-PATH Bash starting state; slide 9 lists observed native latest-stable versions. E.29 and E.30 keep distinct qualified SQLcl builds. The standard and retained-compatible commands and visible outcomes are now recorded in the UI execution record and gallery captures13–22. These prepared-host interactions do not establish clean-desktop acquisition/bootstrap.
 
 Before the dependent lesson command, use checked assignment followed by evaluation. A failed/missing provider must prevent the next command. Never use an unchecked `eval "$(...)"` sequence. The negative native handoff tests inspect exit codes and absence of the next-step marker.
 
@@ -16,7 +16,7 @@ Before the dependent lesson command, use checked assignment followed by evaluati
 
 Use the manual’s read/review and explicit receiver/write routes. The hosted token test checks actual GitHub permission denial alongside successful Git HTTPS, so an outage cannot satisfy that case. Acquire the released baseline and create the private descriptor before running database readiness. The complete SQL source and connection context are shown in the manual before invocation. Identity guards, registry/workspace checks and native ORDS/pool binding matter independently; a running container or HTTP200 is insufficient.
 
-For refusal/recovery, select an incompatible installed Java/SQLcl, observe the nonzero result and blocked SQL, restore the qualified selection, reapply env and rerun. Native qualification records those observations; a live UI replay and its outcome screenshots remain required. Do not reset or replace the lab to repair tool selection.
+For refusal/recovery, select an incompatible installed Java/SQLcl, observe the nonzero result and blocked SQL, restore the qualified selection, reapply env and rerun. Actual Code UI replay now records wrong-SQLcl refusal, blocked Oracle, exit1 and corrected readiness in captures20–21. Slide15 shows the genuine refusal detail; the formal native harness separately covers the Java mismatch. Do not reset or replace the lab to repair tool selection.
 
 ## Keep reports and recover from refusal — slides 16–20
 
@@ -24,11 +24,11 @@ The manual explains the safe snapshot and HTML regeneration adapter before the c
 
 ## Timings, reviews and remaining acceptance — slides 21–25
 
-Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality exit and documentation acceptance remain open while the mandatory integrated-terminal and clean-desktop replay is unverified. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
+Phase timings are UTC; the source record retains precise timestamps. Independent setup/design/construction rounds and responses are preserved. Quality exit and documentation acceptance remain open while the clean-desktop learner replay and dependent live tutorial release remain unverified. End with the dedicated Q&A slide25 and record actual PO feedback when available; no reaction or satisfaction is inferred from YOLO authority.
 
 ## Ordered executable rehearsal
 
-These stages rehearse PBI-137/R1–R3 and PBI-138/R4–R8 on the prepared Mac. The native harness runs equivalent commands using unique private configuration/output paths and the fixed lesson refs; the home-path presentation replay and actual GUI inspection remain pending. Run from a fresh Bash with an unused setup checkout. Keep commands in this order; E.30 has its own independent selection below. Do not copy test-maintainer temporary paths from evidence.
+These stages rehearse PBI-137/R1–R3 and PBI-138/R4–R8 on the prepared Mac. The native harness runs equivalent commands using unique private configuration/output paths and the fixed lesson refs; actual Code GUI inspection now passes with explicit maintainer test paths, while the exact home-path acquisition/bootstrap and clean-desktop learner replay remain pending. Run from a fresh Bash with an unused setup checkout. Keep commands in this order; E.30 has its own independent selection below. Do not copy test-maintainer temporary paths from evidence.
 
 ### Stage A — acquire and install, slides 6–9
 
@@ -174,7 +174,7 @@ Expect exit1, FOUNDATION_ACTION_REQUIRED and SQLcl mismatch with blocked Oracle;
 
 ### Stage F — retain and inspect reports, slides 16–20
 
-Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay remains pending.
+Follow the exact [disable/regenerate subsection](sprint_E.32_user_manual.md#keep-print-disable-or-regenerate-the-report). It explains that the regeneration command reads a safe historical JSON snapshot without probing or mutating the stack. Expect no HTML for the no-html run, then a new historical standalone HTML file. Open the real page, inspect current tools/results/next actions, activate Print / Save PDF and verify readable content. Actual compatible-report rendering, native six-page print preview and saved PDF inspection now pass; [UI execution record](tests/ui-execution-20261213.md). Standard/compatible/refusal-recovery integrated-terminal replay now passes on the prepared Mac; the exact clean-desktop learner replay remains pending.
 
 ## Presentation verification
 
@@ -190,3 +190,11 @@ Chrome also exercised the updated gallery thumbnail, Next, Previous and Full res
 VS Code still fails its initial accessibility read after30 seconds. A supported Chrome `vscode://file/...` launch of the isolated training README was accepted, but the subsequent VS Code state read again timed out. Native Terminal remains tool-disallowed and is not retried. Standard/compatible/refusal-recovery integrated-terminal UI replay and its major captures remain unverified. The connected IAB host still reports unavailable; native Chrome is a working browser alternative. No inference is made from the unanswered Safari-availability question.
 
 The tutorial fresh learner checklist also still lacks a desktop with no prepared tools, credentials or running services. Existing native minimal-PATH/isolated-config checks prove only the explicitly recorded prepared-host boundary. This sprint has not been given access to a separate clean macOS desktop; deleting or replacing the user's prepared host or private configuration is outside its scope. A clean supported macOS test desktop and restored supported VS Code control are required for that remaining replay. Browser and static evidence do not replace these criteria. Publication, final dependent phase exits and closure remain pending.
+
+## Recovered Code and actual terminal journeys — 13 December 2026
+
+Code is now visibly responsive. The [startup investigation](tests/code-startup-investigation-20261213.md) established a live main process with no editor renderer; Finder Open created a renderer and supported attachment later recovered. The PO independently confirmed responsiveness. No reinstall, broad process termination, profile deletion or lab reset occurred. The reason the earlier window disappeared remains unknown.
+
+The manager executed latest-stable setup, explicit qualified Java/SQLcl selection, live standard E.29 readiness, explicit compatible path retention, live compatible readiness, wrong-build refusal and corrected readiness in the recovered Code Bash terminal. Standard, compatible and corrected checks each pass all19 actual checks against source HEADf9692bf561ee2c9865efe8b939861a1beeb71741 and the existing selected stack. Wrong SQLcl26.3.2.330.1443 refuses the required25.4.1.022.0618, blocks Oracle and returns exit1; the dependent-step marker is not executed. Default reports are produced; --no-html absence and historical regeneration pass visibly. [Actual execution and limits](tests/ui-execution-20261213.md), [gallery captures13–22](screenshots/index.html) and source JSONs preserve this new evidence.
+
+This closes the prepared-host integrated-terminal access/replay gap. It does not qualify the guide's separate clean-desktop learner release checklist. The exact displayed acquisition/bootstrap instructions still require a macOS desktop with no prepared tools, credentials or running services. Existing native/GUI replays reused the prepared host, installed vendor distributions, authenticated account, acquired source and selected private target. No such separate clean macOS desktop is supplied or identified. Publishing prerequisites2.1.0, final dependent phase acceptance and sprint closure remain pending on that replay and live release verification; no lifecycle or backlog completion is claimed. Historical access-failure sections remain dated observations, superseded by this current result.

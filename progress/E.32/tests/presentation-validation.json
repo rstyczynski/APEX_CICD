@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
-  "byteCount": 472981,
+  "finalSha256": "9a8728cacc82ddef2cdb9c67a0babde8fdbf7e1f20b83082632e0f0e0a666bfb",
+  "byteCount": 874456,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -20,14 +20,14 @@
     "findings": [],
     "font_policy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 200,
+      "checked_text_script_count": 197,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 151,
+        "Arial": 148,
         "Courier": 49
       },
       "passed": true,
@@ -58,7 +58,7 @@
       "12": 2,
       "13": 2,
       "14": 1,
-      "15": 1,
+      "15": 2,
       "16": 1,
       "17": 1,
       "18": 1,
@@ -83,7 +83,7 @@
       "performed": true,
       "template_sha256": null
     },
-    "warning_count": 13,
+    "warning_count": 12,
     "warnings": [
       {
         "kind": "empty_text_placeholder",
@@ -131,12 +131,6 @@
         "kind": "empty_text_placeholder",
         "object_id": "2",
         "placeholder_type": "subTitle",
-        "slide": 15
-      },
-      {
-        "kind": "empty_text_placeholder",
-        "object_id": "2",
-        "placeholder_type": "subTitle",
         "slide": 16
       },
       {
@@ -168,14 +162,14 @@
     "findingCount": 0,
     "fontPolicy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 200,
+      "checked_text_script_count": 197,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 151,
+        "Arial": 148,
         "Courier": 49
       },
       "passed": true,
@@ -203,14 +197,14 @@
     "referenceSha256": null,
     "referenceFontsVerifiedInEncodedText": false,
     "chart_workbook_text_uses": {},
-    "checked_text_script_count": 200,
+    "checked_text_script_count": 197,
     "native_font_rendering_verified": false,
     "observed_font_families": [
       "Arial",
       "Courier"
     ],
     "observed_font_use_counts": {
-      "Arial": 151,
+      "Arial": 148,
       "Courier": 49
     },
     "passed": true,
@@ -230,7 +224,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 25,
-    "sha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
+    "sha256": "9a8728cacc82ddef2cdb9c67a0babde8fdbf7e1f20b83082632e0f0e0a666bfb",
     "runtimeNodeModules": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -258,7 +252,7 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "f2505a2d0970d910be3fbf2a617c186261a8f69892bcb7913a71c02b5ae35b93",
+    "presentation_sha256": "9a8728cacc82ddef2cdb9c67a0babde8fdbf7e1f20b83082632e0f0e0a666bfb",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 25,
