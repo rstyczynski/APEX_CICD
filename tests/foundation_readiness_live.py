@@ -74,7 +74,7 @@ def main():
  f.save_private(TARGET,target)
  before=inventory();data_before=persisted(tools,target);cache_before=Path(target['password_file']).read_bytes()
  (OUT/'before-observations.json').write_text(json.dumps({'containers':before,'application_observations':data_before},indent=2)+'\n')
- base=['check','--lesson','E29','--operation','database','--repo','rstyczynski/APEX_CICD_E.32:read','--project',sources['e29'],'--target',TARGET]
+ base=['check','--lesson','E29','--operation','database','--repo','rstyczynski/APEX_CICD_E.29_Foundation_2x:read','--project',sources['e29'],'--target',TARGET]
  assert cli('git-only-e27',['check','--lesson','E27','--operation','transfer','--repo','rstyczynski/APEX_CICD_E.32:read'])['ready']
  refused=cli('unsupported-e27-database',['check','--lesson','E27','--operation','database'],1);assert not refused['ready']
  valid=cli('valid-e29',base);assert valid['ready']
@@ -106,7 +106,7 @@ def main():
  assert any(c['stage']=='podman' and c['status']=='failed' and 'crossed instance' in c['observed'] for c in bad['checks'])
  # Actual API authority can work while the selected Git's HTTPS credentials fail.
  bad_env=ENV|{'GIT_CONFIG_GLOBAL':os.devnull,'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'credential.helper','GIT_CONFIG_VALUE_0':''}
- read=['check','--lesson','E28','--operation','review','--repo','rstyczynski/APEX_CICD_E.32:read']
+ read=['check','--lesson','E28','--operation','review','--review-pr','1','--repo','rstyczynski/APEX_CICD_E.32:read']
  result=cli('api-pass-git-refusal',read,1,env=bad_env)
  assert any(c['stage']=='github' and c['status']=='passed' for c in result['checks'])
  assert any(c['stage']=='git' and c['status']=='failed' for c in result['checks'])
@@ -118,6 +118,14 @@ def main():
  manifests=list(receipt.rglob('readonly-token.json'))
  assert manifests,'Run the current E.32 hosted contents:read token scenario and download its artifact first.'
  denied=json.loads(manifests[0].read_text());assert permission_refusal(denied,'rstyczynski/APEX_CICD_E.32')
+ reviews=list(receipt.rglob('readonly-review.json'));assert reviews,'Same limited-token review snapshot required.'
+ limited=json.loads(reviews[0].read_text());assert limited['ready'] and all(c['status']=='passed' for c in limited['checks'])
+ assert any(c['stage']=='github' and c.get('permission')=='read' and c.get('granted') is True for c in limited['checks'])
+ assert any(c['stage']=='git' and c['status']=='passed' for c in limited['checks'])
+ assert len([c for c in limited['checks'] if c['stage']=='review' and c['status']=='passed'])==3
+ content_only=list(receipt.rglob('contents-only-review.json'));assert content_only
+ content=json.loads(content_only[0].read_text());assert not content['ready'] and any(c['stage']=='review' and c['status']=='failed' for c in content['checks'])
+ assert all(any(c['stage']==stage and c['status']=='passed' for c in content['checks']) for stage in ['github','git'])
  assert (receipt/'source-binding.json').exists(),'Hosted current-source binding receipt required.'
  binding=json.loads((receipt/'source-binding.json').read_text())
  assert binding['foundation_sha256']==hashlib.sha256((ROOT/'scripts/foundation.py').read_bytes()).hexdigest()
@@ -143,7 +151,7 @@ def main():
   if lesson=='e30':
    cfg=PRIVATE/'e30.json';f.save_private(cfg,f.load_config(CFG))
    assert cli('qualified-e30-setup',['setup','--tools','sqlcl','--select','sqlcl=25.4.2.37.1654'],config=cfg)['ready']
-   result=cli('valid-e30',['check','--lesson','E30','--operation','database','--repo','rstyczynski/APEX_CICD_E.32:read','--project',sources['e30'],'--target',TARGET],config=cfg)
+   result=cli('valid-e30',['check','--lesson','E30','--operation','database','--repo','rstyczynski/APEX_CICD_E.30_Name_Limit_Replay:read','--project',sources['e30'],'--target',TARGET],config=cfg)
    assert result['ready']
   import shlex
   body='FOUNDATION_ENV=$('+shlex.join(['/bin/bash',str(ROOT/'scripts/foundation.sh'),'env','--config',str(cfg)])+') && eval "$FOUNDATION_ENV" && '+shlex.join(['/bin/bash',str(source/'sprint-work/E.29/check-tools.sh')])

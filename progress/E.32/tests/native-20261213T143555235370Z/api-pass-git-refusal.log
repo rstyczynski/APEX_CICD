@@ -1,0 +1,18 @@
+
+Foundation check — Darwin arm64 — 2026-12-13T14:37:04.745490+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T143555235370Z/compatible.json
+ 1. PASSED  tools / executable bash: /opt/homebrew/bin/bash — 5.3.20
+ 2. PASSED  tools / executable git: /opt/homebrew/bin/git — 2.56.1
+ 3. PASSED  tools / executable gh: /opt/homebrew/bin/gh — 2.107.0
+ 4. PASSED  tools / executable python: /opt/homebrew/bin/python3 — 3.15.3
+ 5. PASSED  environment / selected command handoff: PATH/JAVA_HOME resolve selected commands to the same executable identities probed above.
+ 6. PASSED  github / repository rstyczynski/APEX_CICD_E.32: Live API confirms read permission; future push/protection outcome is not guaranteed.
+ 7. FAILED  git / HTTPS rstyczynski/APEX_CICD_E.32: Git HTTPS access failed or repository has no HEAD; authentication/network/ref cause unconfirmed.
+    Next: Run gh auth setup-git for your selected GitHub account or repair your HTTPS credential helper; verify the exact URL.
+bash: requested=retained explicit executable resolved=existing observed=5.3.20 build= path=/opt/homebrew/bin/bash
+git: requested=retained explicit executable resolved=existing observed=2.56.1 build= path=/opt/homebrew/bin/git
+gh: requested=retained explicit executable resolved=existing observed=2.107.0 build= path=/opt/homebrew/bin/gh
+python: requested=retained explicit executable resolved=existing observed=3.15.3 build= path=/opt/homebrew/bin/python3
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T143555235370Z/api-pass-git-refusal.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T143555235370Z/api-pass-git-refusal.html
+FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.

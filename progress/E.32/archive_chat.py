@@ -144,7 +144,7 @@ def native_api_snapshot():
    return {k:clean(x) for k,x in v.items() if k not in ('memoryCitation',)}
   if isinstance(v,list):return [clean(x) for x in v if not (isinstance(x,dict) and x.get('type') in ('reasoning','Reasoning'))]
   if isinstance(v,str):
-   if any(x in v for x in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','KeePassXC','ID: DocStage','outline sidebar','.identity.oraclecloud.com/ui/v1/signin')):return '[REDACTED unrelated private browser/process context]'
+   if any(x in v for x in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','ELAPSED ARGS','KeePassXC','ID: DocStage','outline sidebar','.identity.oraclecloud.com/ui/v1/signin')):return '[REDACTED unrelated private browser/process context]'
    return redact(PRIVATE_LINE_PATTERN.sub( '[REDACTED unrelated personal browser tab]',v))
   return v
  kept=[]
@@ -203,7 +203,7 @@ def main():
    if label=='call' and 'cua_repl' in name and 'E31_PRIVATE_INITIAL_BROWSER_SELECTION' in str(value):private_initial_calls.add(p.get('call_id'))
    item={'record':n,'timestamp':stamp,'type':label,'name':name,'call_id':p.get('call_id'),'content':value}
    if label=='result' and p.get('call_id') in private_initial_calls:item['content']='[REDACTED initial existing-browser accessibility state for privacy before opening the isolated task window; no task execution evidence omitted.]'
-   if label=='result' and any(v in str(item['content']) for v in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','KeePassXC','ID: DocStage','outline sidebar','.identity.oraclecloud.com/ui/v1/signin')):item['content']='[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]'
+   if label=='result' and any(v in str(item['content']) for v in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','ELAPSED ARGS','KeePassXC','ID: DocStage','outline sidebar','.identity.oraclecloud.com/ui/v1/signin')):item['content']='[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]'
    if label=='result' and 'cua_repl' in name:
     try:
      value=json.loads(item['content']) if isinstance(item['content'],str) else item['content']

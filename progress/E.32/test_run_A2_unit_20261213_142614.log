@@ -1,0 +1,32 @@
+RUN unit:test_foundation_readiness.sh:test_readiness_selection
+PASS test_readiness_selection
+RUN unit:test_foundation_readiness.sh:test_readiness_contracts
+PASS test_readiness_contracts
+Tests: 2; failed: 0
+test_explicit_and_unavailable_no_substitution (__main__.Selection.test_explicit_and_unavailable_no_substitution) ... ok
+test_export_refuses_shadowed_and_stale_selections (__main__.Selection.test_export_refuses_shadowed_and_stale_selections) ... ok
+test_metadata_authority_and_unknown_release (__main__.Selection.test_metadata_authority_and_unknown_release) ... ok
+test_override_and_safe_environment (__main__.Selection.test_override_and_safe_environment) ... ok
+test_private_state_rejects_checkout_symlink_and_permissions (__main__.Selection.test_private_state_rejects_checkout_symlink_and_permissions) ... ok
+test_setup_readiness_separation (__main__.Selection.test_setup_readiness_separation) ... ok
+test_unsupported_before_any_subprocess (__main__.Selection.test_unsupported_before_any_subprocess) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK
+test_api_permission_and_git_transport_are_independent (__main__.Contracts.test_api_permission_and_git_transport_are_independent) ... ok
+test_crossed_endpoint_same_oracle_names (__main__.Contracts.test_crossed_endpoint_same_oracle_names) ... ok
+test_delivery_missing_anchors_and_archive_targets_fail (__main__.Contracts.test_delivery_missing_anchors_and_archive_targets_fail) ... ok
+test_explicit_unsupported_database_route_refuses (__main__.Contracts.test_explicit_unsupported_database_route_refuses) ... ok
+test_html_escape_and_historical_label (__main__.Contracts.test_html_escape_and_historical_label) ... ok
+test_missing_dependencies_aggregate_not_pass (__main__.Contracts.test_missing_dependencies_aggregate_not_pass) ... ok
+test_no_html_and_regenerate_no_probe (__main__.Contracts.test_no_html_and_regenerate_no_probe) ... ok
+test_permission_acceptance_rejects_api_outage (__main__.Contracts.test_permission_acceptance_rejects_api_outage) ... ok
+test_target_type_and_missing_credential_do_not_hide_http (__main__.Contracts.test_target_type_and_missing_credential_do_not_hide_http) ... ok
+test_wrong_sqlcl_and_java_refusal_blocks_sql (__main__.Contracts.test_wrong_sqlcl_and_java_refusal_blocks_sql) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.028s
+
+OK

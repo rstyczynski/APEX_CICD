@@ -1,0 +1,31 @@
+# E.32 remaining-acceptance audit
+
+This audit identifies unfinished required outcomes, not additional acceptance criteria. Scope and requirement labels come from the [requirement-to-evidence checklist](sprint_E.32_requirements_evidence.md). No integration percentage waives mandatory behavior. The final native result and review responses are tracked separately in [tests](sprint_E.32_tests.md).
+
+## Report, terminal and print interaction — R7/R8
+
+Authority: PBI-138 Test and PLAN E.32 output/demonstration paragraphs explicitly require inspection of terminal and keepable/printable HTML, including disable/regenerate/print behavior and standard/compatible/refusal recovery journeys. Native setup/readiness, serialized HTML and snapshot regeneration can be checked independently and continue. Actual desktop/VS Code terminal outcome inspection and browser Print / Save PDF remain unverified.
+
+Attempts: supported CUA initially captured the actual starting shell and setup-in-progress window, then returned `Computer Use server error -10005: cgWindowNotFound`. Reacquiring by bundle ID, resetting the CUA runtime and selecting the app again did not restore access. Native VS Code and Chrome fail independently with that exact error. Browser inventory and both IAB/Chrome creation routes return `The browser access host is unavailable`. Subsequent continuation reinitialized the kernel and repeated native app selection with the same failures. Direct evidence is the archived tool activity and [capture gap](screenshots/capture-gap.md).
+
+Alternatives: command-line native checks and source/report tests qualify underlying behavior but cannot demonstrate an interactive print dialog. Artifact-tool slide rendering qualifies the deck only. A second native viewer and both supported browser routes were attempted; no window/viewport became available. Fabricated images or a custom browser automation substitute cannot satisfy actual captured interaction through the supported interface. Required external change: restore the connected desktop/browser access host and an accessible application window. No routine PO confirmation or new product permission is missing.
+
+## Major interaction screenshots and gallery — R10
+
+Authority: PO screenshot/gallery instructions require actual major actions/results, readable application framing, scenario ordering, thumbnails, previous/next/full-resolution and local evidence links. Two real starting/in-progress captures and exact crops are preserved; their final-display readability was inspected. The gallery is generated with local assets, captions and requirement/evidence links. Static resolution is checked separately.
+
+Unmet: significant later standard/compatible/refusal/recovery/report/print outcome captures and actual gallery navigation. They were attempted when capture access failed, and cannot be recreated as historical evidence. After access is restored, replay actions and label captures as later repeats. The HTML source and local asset checker can verify link targets, but cannot prove navigation controls and readability in a browser. Required external change and supported alternatives are the same inaccessible UI host as above.
+
+## Archive navigation — R11
+
+Authority: PO archive instructions require native accessible history with timestamp/thread snapshots, readable actual turns, separate tools, coverage/redactions and usable local navigation. Supported Codex app-server `thread/read` plus persisted native records supply accessible actual content; exports, source coverage, HTML escaping and local links can be refreshed and audited without the UI host. These independent activities continue.
+
+Unmet: actual browser navigation between conversation, tools and index at display size. Static link/anchor resolution and source inspection cannot establish rendered interaction. Required external change: restore supported viewer access; then open the current index and a current conversation/tool pair, inspect and capture actual outcomes. The archive is explicitly partial for buffers, later messages and unavailable media; no missing turns are reconstructed.
+
+## Tutorial release and live handover — R8/R9
+
+Authority: tutorial quality guide release checklist; RUP P8/P9; PLAN E.32 learner journey and explicit PO execution instruction. The prerequisites2.1.0 source remains a draft; no new tutorial publication or closure is claimed. Native qualification, source synchronization, self-contained instructions, full SQL explanation, slide generation/inspection, link audits and review preparation proceed independently.
+
+Unmet: rendered lesson replay/copy/navigation checks, affected tutorial release qualification and live publication verification, complete live demonstration/handover acceptance, and the final dependent quality/documentation exit reviews and closure. Publishing an unqualified edition would violate the release checklist, so a remote draft push must not be represented as tutorial release. New-host/clean-desktop coverage is not claimed by the prepared-host fresh-Bash replay; assess the applicable release checklist honestly before edition publication. No unrelated full E.31 or E.27–E.30 regression is required or authorized by this audit.
+
+Supported alternatives tried are native fresh-shell and service/API checks, hosted macOS permissions, offline source/link checks, actual artifact renders and independent review. Those complete useful independent work; they do not prove unavailable UI interactions. Required external change: restore UI access, execute and record the pending visual checks, then complete dependent reviews, publication and truthful closure. PLAN must remain Progress and PBIs must not become Done until those requirements pass.

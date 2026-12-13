@@ -253,6 +253,46 @@ def project_build(project, git):
     return version, QUALIFIED[version], revision
 
 
+def valid_oid(value):
+    return isinstance(value,str) and re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',value) is not None
+
+
+def check_review(report, repositories, number, tools, env):
+    if len(repositories) != 1 or not isinstance(number,int) or number < 1:
+        add(report,'review','pull request selection','failed','Review requires one selected repository and --review-pr NUMBER.','Select the actual lesson PR; repository content access alone cannot prove PR/check visibility.');return
+    repo = repositories[0].rpartition(':')[0]
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo):return
+    gh = tools.get('gh',{}).get('path')
+    if not gh:
+        add(report,'review','pull request '+repo+'#'+str(number),'blocked','GitHub CLI unavailable.','Select GitHub CLI and rerun.');return
+    def read(path):
+        result=invoke([gh,'api','--hostname','github.com','repos/'+repo+'/'+path],env)
+        require(result.returncode == 0,'Selected PR/check API unavailable; permission/network cause unconfirmed.')
+        return json.loads(result.stdout)
+    head=None
+    try:
+        pr=read('pulls/'+str(number))
+        require(isinstance(pr,dict) and pr.get('number') == number and isinstance(pr.get('head'),dict) and valid_oid(pr['head'].get('sha')),'Selected PR API identity/head is malformed or different.')
+        head=pr['head']['sha']
+        add(report,'review','pull request '+repo+'#'+str(number),'passed','Native API reads selected pull request metadata and head.')
+    except (ValueError,OSError,subprocess.SubprocessError) as e:
+        add(report,'review','pull request '+repo+'#'+str(number),'failed',str(e),'Grant required read-only pull-request access or correct the PR identity.')
+    try:
+        files=read('pulls/'+str(number)+'/files?per_page=1')
+        require(isinstance(files,list) and all(isinstance(v,dict) and isinstance(v.get('filename'),str) for v in files),'Selected PR diff-file API response is malformed.')
+        add(report,'review','pull request diff access','passed','Native API reads selected PR diff-file data; this is access qualification, not a complete diff review.')
+    except (ValueError,OSError,subprocess.SubprocessError) as e:
+        add(report,'review','pull request diff access','failed',str(e),'Confirm read-only pull-request permission before the lesson review.')
+    if head is None:
+        add(report,'review','pull request checks access','blocked','Selected PR head unconfirmed.','Correct PR metadata access first.');return
+    try:
+        checks=read('commits/'+head+'/check-runs?per_page=1')
+        require(isinstance(checks,dict) and isinstance(checks.get('total_count'),int) and not isinstance(checks['total_count'],bool) and checks['total_count'] >= 0 and isinstance(checks.get('check_runs'),list),'Selected PR check-run API response is malformed.')
+        add(report,'review','pull request checks access','passed','Native API reads check-run data for the selected PR head; no passing check conclusion is asserted.')
+    except (ValueError,OSError,subprocess.SubprocessError) as e:
+        add(report,'review','pull request checks access','failed',str(e),'Grant checks:read visibility; successful content access alone is insufficient.')
+
+
 def check_repositories(report, repositories, operation, tools, env):
     require(repositories, 'Select the actual lesson repositories with --repo OWNER/REPO:read (sender/review) or :write (receiver publication).')
     if operation == 'publish': require(any(v.endswith(':write') for v in repositories), 'Publication requires an explicit receiver :write repository selection.')
@@ -266,8 +306,18 @@ def check_repositories(report, repositories, operation, tools, env):
                 p = invoke([gh,'api','--hostname','github.com','repos/'+repo],env)
                 require(p.returncode == 0, 'Repository API access unavailable: missing permission, sign-in or network; exact cause unconfirmed.')
                 d = json.loads(p.stdout); key = 'pull' if permission == 'read' else 'push'
+                require(isinstance(d,dict) and isinstance(d.get('permissions',{}),dict),'Repository API response is malformed; authority unconfirmed.')
                 require(str(d.get('full_name','')).lower() == repo.lower(),'Repository API identity differs from the selected owner/name.')
                 granted = d.get('permissions',{}).get(key)
+                if permission == 'read' and granted is not True:
+                    # Installation tokens may expose false repository-role flags despite Contents:read.
+                    branch = d.get('default_branch')
+                    require(isinstance(branch,str) and branch,'Repository default branch unavailable; API content-read authority unconfirmed.')
+                    ref = invoke([gh,'api','--hostname','github.com','repos/'+repo+'/git/ref/heads/'+urllib.parse.quote(branch,safe='')],env)
+                    require(ref.returncode == 0,'Repository content-read API unavailable; permission/network cause unconfirmed.')
+                    observed = json.loads(ref.stdout)
+                    require(isinstance(observed,dict) and observed.get('ref') == 'refs/heads/'+branch and isinstance(observed.get('object'),dict) and valid_oid(observed['object'].get('sha')),'Repository content-read API returned no matching branch identity.')
+                    granted = True
                 if granted is True:
                     add(report,'github','repository '+repo,'passed','Live API confirms '+permission+' permission; future push/protection outcome is not guaranteed.',api_response='success',repository=repo,permission=permission,granted=True)
                 elif granted is False:
@@ -280,7 +330,7 @@ def check_repositories(report, repositories, operation, tools, env):
         if git:
             try:
                 p = invoke([git,'ls-remote','--exit-code','https://github.com/'+repo+'.git','HEAD'],env)
-                require(p.returncode == 0 and re.match(r'[0-9a-f]{40,64}\s+HEAD',p.stdout), 'Git HTTPS access failed or repository has no HEAD; authentication/network/ref cause unconfirmed.')
+                require(p.returncode == 0 and re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\s+HEAD\s*',p.stdout), 'Git HTTPS access failed or repository has no HEAD; authentication/network/ref cause unconfirmed.')
                 add(report,'git','HTTPS '+repo,'passed','Selected Git reads the repository HEAD without prompts.')
             except (ValueError,OSError,subprocess.SubprocessError) as e:
                 add(report,'git','HTTPS '+repo,'failed',str(e),'Run gh auth setup-git for your selected GitHub account or repair your HTTPS credential helper; verify the exact URL.')
@@ -426,6 +476,7 @@ def check(args, config, tools):
     except (ValueError,OSError) as e: add(report,'environment','selected command handoff','failed',str(e),'Select tool bin directories that can coexist on PATH, then rerun.')
     try: check_repositories(report,args.repo,args.operation,tools,env)
     except ValueError as e: add(report,'github','repository selection','failed',str(e),'Select actual sender/review/receiver repositories explicitly.')
+    if args.operation == 'review': check_review(report,args.repo,getattr(args,'review_pr',None),tools,env)
     if args.lesson in ('E29','E30'):
         compatible = False
         metadata = None
@@ -512,6 +563,7 @@ def main(argv=None):
     parser.add_argument('--lesson',choices=('E27','E28','E29','E30'),default='E27')
     parser.add_argument('--operation',choices=('transfer','review','publish','database'),default='transfer')
     parser.add_argument('--repo',action='append',default=[],metavar='OWNER/REPO:read|write')
+    parser.add_argument('--review-pr',type=int,help='Actual selected pull request number for review readiness.')
     parser.add_argument('--project',type=Path); parser.add_argument('--target',type=Path)
     parser.add_argument('--output'); parser.add_argument('--no-html',action='store_true')
     parser.add_argument('--snapshot',type=Path); parser.add_argument('--html',type=Path)

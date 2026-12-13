@@ -1,0 +1,19 @@
+Cloning into '/private/tmp/APEX_CICD_E32/.local-apex/e32/sources/e30'...
+warning: refs/tags/training/e30/standalone-baseline-v5 d9bb84fcfe8e647d8860b9df122111d3ba57d9b1 is not a commit!
+Note: switching to '107f7dceb703c190623bf2176d33b8683d3729aa'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+

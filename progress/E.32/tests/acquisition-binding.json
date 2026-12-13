@@ -1,0 +1,14 @@
+{
+  "repository": "rstyczynski/APEX_CICD_E.32",
+  "tag": "training/e32/readiness-candidate-v1",
+  "head": "20a4e4eccf33c842f5fac85b2c6ac64a13a35ca6",
+  "required_files": {
+    "scripts/foundation.sh": "e687fb4bfc30d858a0a80e76f9e5009aafc8623cd99524ffee9a4665b3e51b4a",
+    "scripts/foundation.py": "9c6728836709a664faab9010f54ebaa011a37f0e71426f246917998a7499080a",
+    "scripts/apex-lab.py": "3e95ce490b9ac978ca273e51474a605590ce401d5c7622364cc955c858349531",
+    "docs/training/scripts/existing_target.py": "224bd809ac9300ef1e74473bf92a77258a2984e18646b424096537fe2111ebd5",
+    "sprint-work/E.30/install-sqlcl.sh": "10a4ed6ed66c595d743437a8985f3c62c667360439b3c54cadd468d68342209a"
+  },
+  "bootstrap_ready": true,
+  "scope": "Fixed prepublication Foundation candidate bootstrap in fresh minimal-PATH Bash; final APEX_CICD tutorial release route is not qualified."
+}

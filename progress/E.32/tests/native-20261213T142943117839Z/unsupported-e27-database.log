@@ -1,0 +1,8 @@
+
+Foundation check — Darwin arm64 — 2026-12-13T14:30:09.860499+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T142943117839Z/compatible.json
+ 1. FAILED  route / explicit database selection: Database readiness for E.27/E.28 is not implemented in this increment; no database checks were silently skipped.
+    Next: Use the supported Git transfer/review/publication route without target options, or select E29/E30 for the supported local database check.
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T142943117839Z/unsupported-e27-database.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T142943117839Z/unsupported-e27-database.html
+FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.

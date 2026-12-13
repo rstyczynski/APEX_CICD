@@ -1,0 +1,8 @@
+{
+  "actual_documented_block": true,
+  "first_exit": 0,
+  "mode": "0o600",
+  "repeat_exit": 1,
+  "bytes_and_permissions_unchanged": true,
+  "error": "/bin/bash: line 1: <isolated-home>/.config/apex-cicd/foundation-target-e32.json: cannot overwrite existing file"
+}

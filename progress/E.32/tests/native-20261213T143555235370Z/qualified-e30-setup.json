@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:37:17.992072+00:00",
+  "action": "setup",
+  "platform": "Darwin arm64",
+  "lesson": "",
+  "config": "/Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T143555235370Z/e30.json",
+  "tools": {
+    "sqlcl": {
+      "requested": "25.4.2.37.1654",
+      "resolved": "25.4.2.37.1654",
+      "source": "qualified Oracle/Temurin vendor distribution",
+      "path": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.2.37.1654/bin/sql",
+      "version": "25.4.2.0",
+      "build": "25.4.2.37.1654",
+      "realpath": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.2.37.1654/bin/sql"
+    }
+  },
+  "checks": [
+    {
+      "stage": "installation",
+      "resource": "tool sqlcl",
+      "status": "passed",
+      "observed": "Native installer completed; requested 25.4.2.37.1654 resolved 25.4.2.37.1654",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable sqlcl",
+      "status": "passed",
+      "observed": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.2.37.1654/bin/sql \u2014 25.4.2.0 build 25.4.2.37.1654",
+      "action": ""
+    },
+    {
+      "stage": "configuration",
+      "resource": "private tool selections",
+      "status": "passed",
+      "observed": "Saved explicit paths outside checkout scratch; use foundation.sh env in each Bash terminal.",
+      "action": ""
+    }
+  ],
+  "next": [
+    "Tool setup does not create/start a database. Choose lesson/source-compatible versions before native PROJECT work; newest SQLcl/Java can coexist with qualified versions.",
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": null,
+  "ready": true
+}

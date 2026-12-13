@@ -1,0 +1,8 @@
+{
+  "source_sha256": "9c6728836709a664faab9010f54ebaa011a37f0e71426f246917998a7499080a",
+  "timestamp": "20261213T142943117839Z",
+  "native": true,
+  "result": "passed",
+  "evidence": "progress/E.32/tests/native-20261213T142943117839Z",
+  "limits": "Prepared macOS host/fresh minimal-PATH shells, existing selected local stack. Crossed-port native refusal plus two-record unit contract; no two-stack native replay. Inventory and listed Oracle observations are narrower than every database row. Browser/print/VS Code visual interaction is a separate required check."
+}

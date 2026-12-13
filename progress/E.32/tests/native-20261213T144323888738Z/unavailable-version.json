@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:44:08.009937+00:00",
+  "action": "setup",
+  "platform": "Darwin arm64",
+  "lesson": "",
+  "config": "/Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T144323888738Z/compatible.json",
+  "tools": {
+    "git": {
+      "path": "/opt/homebrew/bin/git",
+      "requested": "0.0.1",
+      "resolved": "unavailable",
+      "source": "learner selection",
+      "version": "2.56.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/git/2.56.1/bin/git"
+    }
+  },
+  "checks": [
+    {
+      "stage": "selection",
+      "resource": "tool git",
+      "status": "failed",
+      "observed": "Requested 0.0.1 is unavailable; native git resolves 2.56.1. Select that exact release explicitly or use an existing compatible path; nothing was substituted.",
+      "action": "Choose an available exact version or compatible retained executable."
+    },
+    {
+      "stage": "tools",
+      "resource": "executable git",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/git \u2014 2.56.1",
+      "action": ""
+    },
+    {
+      "stage": "configuration",
+      "resource": "private tool selections",
+      "status": "blocked",
+      "observed": "Configuration preserved because setup did not fully validate.",
+      "action": "Resolve every failed selection and rerun."
+    }
+  ],
+  "next": [
+    "Tool setup does not create/start a database. Choose lesson/source-compatible versions before native PROJECT work; newest SQLcl/Java can coexist with qualified versions.",
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": null,
+  "ready": false
+}

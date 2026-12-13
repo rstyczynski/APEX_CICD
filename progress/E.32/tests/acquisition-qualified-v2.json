@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:42:45.059086+00:00",
+  "action": "setup",
+  "platform": "Darwin arm64",
+  "lesson": "",
+  "config": "/Users/rstyczynski/.config/apex-cicd/e32-acquisition-qualified-v2.json",
+  "tools": {
+    "bash": {
+      "requested": "latest-stable",
+      "resolved": "5.3.20",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/bash/bin/bash",
+      "version": "5.3.20",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/bash/5.3.20/bin/bash"
+    },
+    "git": {
+      "requested": "latest-stable",
+      "resolved": "2.56.1",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/git/bin/git",
+      "version": "2.56.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/git/2.56.1/bin/git"
+    },
+    "gh": {
+      "requested": "latest-stable",
+      "resolved": "2.107.0",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/gh/bin/gh",
+      "version": "2.107.0",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/gh/2.107.0/bin/gh"
+    },
+    "python": {
+      "requested": "latest-stable",
+      "resolved": "3.15.3",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/python@3.15/bin/python3",
+      "version": "3.15.3",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/bin/python3.15"
+    },
+    "java": {
+      "requested": "latest-stable",
+      "resolved": "27.0.1.1",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "version": "27.0.1.1",
+      "build": "27.0.1.1",
+      "realpath": "/opt/homebrew/Cellar/openjdk/27.0.1.1/libexec/openjdk.jdk/Contents/Home/bin/java"
+    },
+    "podman": {
+      "requested": "latest-stable",
+      "resolved": "6.2.1",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/opt/podman/bin/podman",
+      "version": "6.2.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/podman/6.2.1/bin/podman-remote"
+    },
+    "sqlcl": {
+      "requested": "latest-stable",
+      "resolved": "26.3.2.330.1443",
+      "source": "Homebrew stable metadata",
+      "path": "/opt/homebrew/Caskroom/sqlcl/26.3.2.330.1443/sqlcl/bin/sql",
+      "version": "26.3.2.0",
+      "build": "26.3.2.330.1443",
+      "realpath": "/opt/homebrew/Caskroom/sqlcl/26.3.2.330.1443/sqlcl/bin/sql"
+    }
+  },
+  "checks": [
+    {
+      "stage": "installation",
+      "resource": "tool bash",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 5.3.20",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool git",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 2.56.1",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool gh",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 2.107.0",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool python",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 3.15.3",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool java",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 27.0.1.1",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool podman",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 6.2.1",
+      "action": ""
+    },
+    {
+      "stage": "installation",
+      "resource": "tool sqlcl",
+      "status": "passed",
+      "observed": "Native installer completed; requested latest-stable resolved 26.3.2.330.1443",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable bash",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/bash/bin/bash \u2014 5.3.20",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable git",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/git/bin/git \u2014 2.56.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable gh",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/gh/bin/gh \u2014 2.107.0",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable python",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/python@3.15/bin/python3 \u2014 3.15.3",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable java",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home/bin/java \u2014 27.0.1.1 build 27.0.1.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable podman",
+      "status": "passed",
+      "observed": "/opt/homebrew/opt/podman/bin/podman \u2014 6.2.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable sqlcl",
+      "status": "passed",
+      "observed": "/opt/homebrew/Caskroom/sqlcl/26.3.2.330.1443/sqlcl/bin/sql \u2014 26.3.2.0 build 26.3.2.330.1443",
+      "action": ""
+    },
+    {
+      "stage": "configuration",
+      "resource": "private tool selections",
+      "status": "passed",
+      "observed": "Saved explicit paths outside checkout scratch; use foundation.sh env in each Bash terminal.",
+      "action": ""
+    }
+  ],
+  "next": [
+    "Tool setup does not create/start a database. Choose lesson/source-compatible versions before native PROJECT work; newest SQLcl/Java can coexist with qualified versions.",
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": null,
+  "ready": true
+}

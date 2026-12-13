@@ -71,6 +71,24 @@ class Contracts(unittest.TestCase):
   r=f.report_base('check','/private/config')
   with patch.object(f,'invoke',side_effect=[completed('{"full_name":"owner/repo","permissions":{"pull":true,"push":false}}'),completed('a'*40+'\tHEAD\n')]):f.check_repositories(r,['owner/repo:write'],'publish',tools,{})
   self.assertEqual([x['status'] for x in r['checks']],['failed','passed'])
+ def test_limited_token_content_read_without_repository_role_flag(self):
+  tools={'gh':{'path':'/gh'},'git':{'path':'/git'}}
+  metadata=completed('{"full_name":"owner/repo","default_branch":"main","permissions":{"pull":false,"push":false}}')
+  for ref,expected in [(completed(json.dumps({'ref':'refs/heads/main','object':{'sha':'a'*40}})),'passed'),(completed('{"ref":"refs/heads/other","object":{"sha":"bad"}}'),'failed'),(completed('',403),'failed'),*[(completed(json.dumps(value)),'failed') for value in [[],{'ref':'refs/heads/main','object':None},{'ref':'refs/heads/main','object':{'sha':42}},{'ref':'refs/heads/main','object':{'sha':'a'*41}}]]]:
+   report=f.report_base('check','/private/config')
+   with patch.object(f,'invoke',side_effect=[metadata,ref,completed('a'*40+'\tHEAD\n')]) as native:
+    f.check_repositories(report,['owner/repo:read'],'review',tools,{})
+    self.assertIn('/git/ref/heads/main',native.call_args_list[1].args[0][-1])
+   self.assertEqual(report['checks'][0]['status'],expected);self.assertEqual(report['checks'][1]['status'],'passed')
+ def test_review_requires_actual_pr_diff_and_check_access(self):
+  tools={'gh':{'path':'/gh'}}
+  for payloads,expected in [([completed(json.dumps({'number':1,'head':{'sha':'a'*40}})),completed('[{"filename":"readme.md"}]'),completed('{"total_count":0,"check_runs":[]}')],['passed','passed','passed']),([completed('',403),completed('',403)],['failed','failed','blocked']),([completed(json.dumps({'number':1,'head':{'sha':'a'*40}})),completed('[]'),completed('',403)],['passed','passed','failed'])]:
+   report=f.report_base('check','/private/config')
+   with patch.object(f,'invoke',side_effect=payloads):f.check_review(report,['owner/repo:read'],1,tools,{})
+   self.assertEqual([x['status'] for x in report['checks']],expected)
+  report=f.report_base('check','/private/config')
+  with patch.object(f,'invoke') as call:f.check_review(report,['owner/repo:read'],None,tools,{});call.assert_not_called()
+  self.assertEqual(report['checks'][0]['status'],'failed')
  def test_missing_dependencies_aggregate_not_pass(self):
   r=f.report_base('check','/private/config');f.probe_tools(r,{},['java','sqlcl','git']);self.assertEqual(len(r['checks']),3);self.assertTrue(all(c['status']=='failed' for c in r['checks']))
  def test_html_escape_and_historical_label(self):
@@ -86,16 +104,30 @@ class Contracts(unittest.TestCase):
     f.main(['report','--snapshot',str(Path(d)/'one.json'),'--html',str(Path(d)/'saved.html')]);call.assert_not_called()
    self.assertIn('Historical snapshot',(Path(d)/'saved.html').read_text())
  def test_crossed_endpoint_same_oracle_names(self):
-  # Two instances can have identical Oracle/APEX names; ports/record binding are separate authority.
-  record={'active':True,'db_port':1521,'http_port':8080}
-  cache=type('Cache',(),{'read':lambda s:{'stacks':{'engine/lab/alpha':record}}})()
-  lab=type('Lab',(),{'Cache':lambda s,p:cache})()
-  target={'password_file':'/private/cache','password_record':'engine/lab/alpha','podman_connection':'engine','service':'//127.0.0.1:1521/FREEPDB1','ords':'http://127.0.0.1:8082/ords/','database':'FREE','pdb':'FREEPDB1'}
-  other=dict(target,password_record='engine/lab/beta',service='//127.0.0.1:1523/FREEPDB1')
-  self.assertEqual(target['database'],other['database']);self.assertEqual(target['pdb'],other['pdb'])
-  with patch.object(f,'module_at',return_value=lab),patch.object(f,'invoke') as native:
-   with self.assertRaisesRegex(ValueError,'crossed instance'):f.instance_binding(target,{},{} )
-   native.assert_not_called()
+  # Two real fixture records share Oracle names; both native-binding directions are exercised.
+  records={'engine/lab/alpha':{'active':True,'db_port':1521,'http_port':8080},'engine/lab/beta':{'active':True,'db_port':1523,'http_port':8082}}
+  cache=type('Cache',(),{'read':lambda s:{'stacks':records}})()
+  lab=type('Lab',(),{'Cache':lambda s,p:cache,'names':lambda s,l,stack:{'container':[stack+'-db',stack+'-ords']}})()
+  targets=[]
+  for identity,record in records.items():
+   targets.append({'password_file':'/private/cache','password_record':identity,'podman_connection':'engine','service':'//127.0.0.1:'+str(record['db_port'])+'/FREEPDB1','ords':'http://127.0.0.1:'+str(record['http_port'])+'/ords/','database':'FREE','pdb':'FREEPDB1'})
+  def native(args,env):
+   if args[-2:]==['config','list']:
+    stack=args[4].split('-')[0]
+    return completed('db.hostname '+stack+'-db\ndb.port 1521\ndb.servicename FREEPDB1\n')
+   name=args[-1];stack=name.split('-')[0];record=records['engine/lab/'+stack];db=name.endswith('-db')
+   obj={'Config':{'Labels':{'io.apex-cicd.lab':'lab','io.apex-cicd.stack':stack}},'State':{'Running':True},'NetworkSettings':{'Ports':{('1521/tcp' if db else '8080/tcp'):[{'HostIp':'127.0.0.1','HostPort':str(record['db_port' if db else 'http_port'])}]},'Networks':{stack:{'NetworkID':'native-'+stack}}}}
+   return completed(json.dumps([obj]))
+  with patch.object(f,'module_at',return_value=lab),patch.object(f,'invoke',side_effect=native) as calls:
+   for target in targets:
+    record,observed=f.instance_binding(target,{'podman':{'path':'/podman'}},{},machine='fixture-vm')
+    self.assertIs(record,records[target['password_record']]);self.assertIn('actual loopback ports/pool match',observed)
+   self.assertEqual(calls.call_count,6)
+   calls.reset_mock()
+   for index,target in enumerate(targets):
+    crossed=dict(target,ords=targets[1-index]['ords'])
+    with self.assertRaisesRegex(ValueError,'crossed instance'):f.instance_binding(crossed,{'podman':{'path':'/podman'}},{},machine='fixture-vm')
+   calls.assert_not_called()
  def test_wrong_sqlcl_and_java_refusal_blocks_sql(self):
   args=type('Args',(),{'config':'/private/config','lesson':'E29','repo':['owner/repo:read'],'operation':'database','project':Path('/project'),'target':None})()
   def probe(r,t,n):r['tools']={'sqlcl':{'version':'26.3.2.0','build':'26.3.2.330.1443'},'java':{'build':'27+1'}};return {}

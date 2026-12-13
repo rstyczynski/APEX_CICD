@@ -1,0 +1,13 @@
+Resolving native tool git request 0.0.1
+
+Foundation setup — Darwin arm64 — 2026-12-13T14:36:39.268211+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T143555235370Z/compatible.json
+ 1. FAILED  selection / tool git: Requested 0.0.1 is unavailable; native git resolves 2.56.1. Select that exact release explicitly or use an existing compatible path; nothing was substituted.
+    Next: Choose an available exact version or compatible retained executable.
+ 2. PASSED  tools / executable git: /opt/homebrew/bin/git — 2.56.1
+ 3. BLOCKED configuration / private tool selections: Configuration preserved because setup did not fully validate.
+    Next: Resolve every failed selection and rerun.
+git: requested=0.0.1 resolved=unavailable observed=2.56.1 build= path=/opt/homebrew/bin/git
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T143555235370Z/unavailable-version.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T143555235370Z/unavailable-version.html
+FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.
