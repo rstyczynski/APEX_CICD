@@ -1,0 +1,33 @@
+{
+  "default": "Redact the entire unreviewed CUA result, including metadata/attachments, while preserving call arguments, identity, timestamp and chronology.",
+  "reviewed_results": [
+    {
+      "call_id": "call_cede894a89084f63b70360c559b0433f",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_349ded3c2c3a4358936e170591e831ae",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_b211940d76d14eef86b1fd53b5fb6171",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_3ddb544322ef4c2e8212163865587535",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_253796c33f1d431a8dab6f818ade4d11",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_179454946a124d129f1af9779d6f4953",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_9a90ab5c060a4c779fe7e0dfd8e8ebc7",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+test_reviewed_task_result_and_other_tools_remain_available (__main__.PrivacyBoundary.test_reviewed_task_result_and_other_tools_remain_available) ... ok
+test_unverified_result_siblings_and_unfamiliar_labels_are_absent (__main__.PrivacyBoundary.test_unverified_result_siblings_and_unfamiliar_labels_are_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
