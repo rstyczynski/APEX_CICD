@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "7a17000ef46755e016774ba34cd53b3ad16e4c65e8813826481cd0bb6f8212af",
-  "byteCount": 84536,
+  "finalSha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
+  "byteCount": 506150,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -20,14 +20,14 @@
     "findings": [],
     "font_policy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 168,
+      "checked_text_script_count": 162,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 143,
+        "Arial": 137,
         "Courier": 25
       },
       "passed": true,
@@ -116,14 +116,14 @@
     "findingCount": 0,
     "fontPolicy": {
       "chart_workbook_text_uses": {},
-      "checked_text_script_count": 168,
+      "checked_text_script_count": 162,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial",
         "Courier"
       ],
       "observed_font_use_counts": {
-        "Arial": 143,
+        "Arial": 137,
         "Courier": 25
       },
       "passed": true,
@@ -151,14 +151,14 @@
     "referenceSha256": null,
     "referenceFontsVerifiedInEncodedText": false,
     "chart_workbook_text_uses": {},
-    "checked_text_script_count": 168,
+    "checked_text_script_count": 162,
     "native_font_rendering_verified": false,
     "observed_font_families": [
       "Arial",
       "Courier"
     ],
     "observed_font_use_counts": {
-      "Arial": 143,
+      "Arial": 137,
       "Courier": 25
     },
     "passed": true,
@@ -178,7 +178,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 21,
-    "sha256": "7a17000ef46755e016774ba34cd53b3ad16e4c65e8813826481cd0bb6f8212af",
+    "sha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
     "runtimeNodeModules": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/rstyczynski/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -206,7 +206,7 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "7a17000ef46755e016774ba34cd53b3ad16e4c65e8813826481cd0bb6f8212af",
+    "presentation_sha256": "d82f111ac2bb0aa1343ad1ec6ecb3ef2f2d9742dcd8427b117a8d1fd5307d686",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 21,

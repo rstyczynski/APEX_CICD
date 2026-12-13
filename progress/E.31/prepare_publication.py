@@ -33,6 +33,14 @@ def main():
     assert subprocess.check_output(['git','-C',str(dest),'remote','get-url','origin'],text=True).strip()=='https://github.com/rstyczynski/APEX_CICD.git'
     target=dest/'progress/E.31';target.mkdir(parents=True,exist_ok=True)
     shutil.copytree(ROOT/'progress/E.31',target,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.waiting','node_modules'))
+    trace=dest/'progress/backlog/PBI-136';trace.mkdir(parents=True,exist_ok=True)
+    for link in (ROOT/'progress/backlog/PBI-136').iterdir():
+        target=trace/link.name
+        if target.is_symlink():
+            if target.readlink()==link.readlink():continue
+            target.unlink()
+        assert not target.exists(), 'Refuse replacing a non-symlink traceability artifact'
+        target.symlink_to(link.readlink())
     files=['scripts/apex-lab.py','scripts/apex-lab-common.sh','scripts/apex-install.sh','scripts/apex-images.env','scripts/apex-db-start.sh','scripts/apex-configure.sh','scripts/apex-ords-install.sh','scripts/apex-start.sh','scripts/apex-verify.sh','scripts/apex-db-verify.sql','scripts/cicd-walkthrough-apex-init.sh','scripts/apex-destroy.sh','docs/training/scripts/setup-apex-lab.sh','docs/training/scripts/provision-apex-workspace.py','docs/training/prerequisites.html','docs/training/prerequisites-version-history.md','tests/apex_lab.py','tests/apex_lab_live.py','tests/unit/test_apex_lab.sh','tests/integration/test_apex_lab.sh','tests/manifests/component_apex_lab.manifest','.agents/skills/rup-yolo-review/SKILL.md']
     for name in files:
         (dest/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,dest/name)

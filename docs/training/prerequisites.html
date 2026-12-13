@@ -19,7 +19,6 @@
   <main>
     <nav aria-label="Training"><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/">Back to training index</a></nav>
     <h1>Foundation training prerequisites</h1>
-    <p><strong>Unpublished E.31 draft.</strong> The revised stack lifecycle instructions await final qualification and rendered-page review.</p>
     <p>Start here on a new desktop. Install the tools for your mode and verify GitHub access. For database exercises, choose the <a href="#apex-lab-setup">local Podman lab</a> or the <a href="#existing-oracle-database">existing Oracle database route</a>.</p>
 
     <h2 id="database-requirements">Which tutorials need a database?</h2>
@@ -84,7 +83,7 @@ git ls-remote --exit-code https://github.com/rstyczynski/APEX_CICD_E.27_Foundati
     <p>If the login is wrong, check the selected GitHub CLI account and whether a token is overriding it. If Git reports “repository not found” or an authentication error, confirm you accepted both invitations and that your HTTPS credential helper is using the invited account. Ask the repository owner to verify access if either remote still fails.</p>
     <h2 id="apex-lab-setup">4. Provision the local Oracle and APEX lab</h2>
     <p>The qualified native setup uses Apple Silicon macOS, Podman, Oracle Free 23.26.3, the <code>FREEPDB1</code> service, APEX 24.2, ORDS 25.3, Java 21 and SQLcl <strong>25.4.1.0, build 25.4.1.022.0618</strong>. The same setup serves CLI and VS Code. For another host, use a qualified Apple Silicon lab environment for this native route. For the Podman VM, allow 4 CPUs, 6 GiB RAM and 30 GiB disk, plus room for the tool downloads and extracted caches. Have at least 10 GiB of free space on the filesystem where Podman stores the VM. Leave local ports 1521 and 8080 free. Allow downloads from GitHub, Oracle and the image registries.</p>
-    <p>The bootstrap checks download SHA-256 values and uses image digests from <code>scripts/apex-images.env</code>. If Oracle Container Registry requires access, accept the image terms with your authorized account and sign in using <code>podman --connection apex-cicd login container-registry.oracle.com</code>. Use the registry prompt or your approved credential store. After signing in, inspect the lab with <code>python3 scripts/apex-lab.py list</code>. Plain <code>--install</code> deletes all owned stacks and data in the selected lab. To retain an existing stack, choose a new stack name and free ports with <code>--preserve-existing</code>, as shown below.</p>
+    <p>The bootstrap checks download SHA-256 values and selects image digests and APEX archive hashes from the qualified catalog in <code>scripts/apex-lab.py</code>; <code>scripts/apex-images.env</code> supplies low-level defaults. If Oracle Container Registry requires access, accept the image terms with your authorized account and sign in using <code>podman --connection apex-cicd login container-registry.oracle.com</code>. Use the registry prompt or your approved credential store. After signing in, inspect the lab with <code>python3 scripts/apex-lab.py list</code>. Plain <code>--install</code> deletes all owned stacks and data in the selected lab. To retain an existing stack, choose a new stack name and free ports with <code>--preserve-existing</code>, as shown below.</p>
     <p><strong>Default initialization deletes every owned Oracle/APEX stack and its persisted data in the selected lab.</strong> Inspect existing resources before running it. Use the explicit preservation option below when keeping two stacks. Choose an unused setup checkout. From a private interactive Bash terminal, run the following block. The setup creates or starts the <code>apex-cicd</code> Podman machine, then uses the repository's native installers to create the Oracle and ORDS containers and install APEX. The initializer generates separate Oracle, APEX ADMIN, APEX REST and ordinary LAB_USER defaults and saves them in the private home cache. Do not record password retrieval or enable shell tracing.</p>
     <pre><code>APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
 test ! -e "$APEX_TRAINING_CHECKOUT" &amp;&amp;
@@ -95,7 +94,7 @@ git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/' &amp;&am
 bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
     <p>The setup saves generated defaults in <code>$HOME/.config/apex-cicd/passwords.json</code> with mode 0600 and a mode 0700 parent, outside Git. Keep that file private. At a private terminal, retrieve only the required account with <code>python3 scripts/apex-lab.py password --stack default get LAB_USER</code>. Retrieval refuses redirected output. After changing a server password, use <code>python3 scripts/apex-lab.py password --stack default update LAB_USER</code> at its hidden prompt, then run verification. The cache update changes no server password. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for its pinned tool cache.</p>
     <h3 id="preserve-second-stack">Keep a second Oracle/APEX stack</h3>
-    <p>The same installer can retain the existing default stack and its data. It requires a different name and unused loopback ports. This example keeps the first connection at port 1521 and APEX at 8080, then creates a second connection at 1522 and APEX 26.1 at 8081. Each stack owns separate database, static-file and ORDS configuration volumes. The two-stack native replay uses a 4-CPU, 12-GiB, 50-GiB Podman VM in addition to retained workloads. The bootstrap creates a 6-GiB, 30-GiB VM when none exists; that smaller starting configuration is not the two-stack qualification environment. Review your native Podman machine capacity before adding a second database. The qualified catalog is Oracle Free 23.26.3, APEX 24.2 with ORDS 25.3, or APEX 26.1 with ORDS 26.1.1 (qualification in progress).</p>
+    <p>The same installer can retain the existing default stack and its data. It requires a different name and unused loopback ports. This example keeps the first connection at port 1521 and APEX at 8080, then creates a second connection at 1522 and APEX 26.1 at 8081. Each stack owns separate database, static-file and ORDS configuration volumes. The two-stack native replay uses a 4-CPU, 12-GiB, 50-GiB Podman VM in addition to retained workloads. The bootstrap creates a 6-GiB, 30-GiB VM when none exists; that smaller starting configuration is not the two-stack qualification environment. Review your native Podman machine capacity before adding a second database. The qualified catalog is Oracle Free 23.26.3, APEX 24.2 with ORDS 25.3, or APEX 26.1 with ORDS 26.1.1.</p>
     <pre><code>bash docs/training/scripts/setup-apex-lab.sh --install \
   --stack second --preserve-existing \
   --database-version 23.26.3 --apex-version 26.1 \
@@ -104,7 +103,7 @@ python3 scripts/apex-lab.py verify --stack second</code></pre>
     <p>Expect actual version readback, <code>PRIVATE_PASSWORDS_OK</code> and <code>STACK_READY</code>. Use <code>http://127.0.0.1:8081/ords/</code> and <code>//127.0.0.1:1522/FREEPDB1</code> for second. To remove only it, run <code>bash scripts/apex-destroy.sh --stack second</code>. To delete all owned Foundation stacks and persisted data, run <code>bash scripts/apex-destroy.sh --all</code>. Use <code>--dry-run</code> with cleanup first to inspect the full removal plan. Unrelated workloads and host history remain. If an untargeted consumer uses a selected resource, cleanup refuses before removal.</p>
     <details>
       <summary>Review the complete workspace provisioning SQL</summary>
-      <p>The helper supplies the browser password to SQL*Plus over standard input. The displayed placeholder stands for the value you enter at the hidden prompt.</p>
+      <p>The helper supplies the browser password to SQL*Plus over standard input. The displayed placeholder stands for the generated LAB_USER value retained in the private home cache; it is not entered at a setup prompt.</p>
       <pre><code>whenever oserror exit failure rollback
 whenever sqlerror exit failure rollback
 set echo off verify off define off
@@ -140,12 +139,13 @@ end;
 prompt APEX_TRAINING_WORKSPACE_READY
 exit success</code></pre>
     </details>
-    <h3 id="podman-helper-recovery">If Homebrew Podman reports a krunkit startup error</h3>
-    <p>On Podman 6.0 with the older Homebrew <code>krunkit</code>, the machine can exit before creating any containers. Install the standalone Command Line Tools if needed. From the same setup checkout, build the repository’s checksum-pinned helper then inspect the lab with its checkout-local Podman configuration. After inspection, choose default replacement or a new stack with preservation. Never rerun destructive initialization merely to check readiness.</p>
-    <pre><code>bash scripts/apex-helper-setup.sh
-CONTAINERS_CONF_OVERRIDE="$PWD/.local-apex/containers.conf" \
-  python3 scripts/apex-lab.py list</code></pre>
-    <p>Use the same <code>CONTAINERS_CONF_OVERRIDE</code> when starting this lab again with this Podman and <code>krunkit</code> combination.</p>
+    <h3 id="podman-helper-recovery">If the Podman machine does not start</h3>
+    <p>A failed <code>krunkit</code> launch can leave the machine stopped. Repair the native Podman installation using the <a href="https://podman.io/docs/installation#macos">official macOS installation instructions</a>, then inspect the native machine inventory. Do not retry destructive initialization to test whether the engine starts. The old checkout-local helper/configuration workaround is not the current setup.</p>
+    <pre><code>podman machine list</code></pre>
+    <p>If <code>apex-cicd</code> exists and is stopped, start that named machine. Starting it does not initialize or replace database stacks. If it is already running, skip this command. If the machine is absent, there is no reachable lab engine to inspect; return to the initialization section only after choosing whether to create a fresh lab. Do not remove or recreate an existing machine as a recovery shortcut.</p>
+    <pre><code>podman machine start --update-connection=false apex-cicd</code></pre>
+    <p>After the engine is running, inspect owned stacks before choosing replacement or preservation:</p>
+    <pre><code>python3 scripts/apex-lab.py list --connection apex-cicd --lab foundation</code></pre>
     <h2 id="apex-lab-check">5. Verify the lab before opening the tutorial</h2>
     <p>Expect <code>APEX_TRAINING_WORKSPACE_READY</code> and <code>APEX_TRAINING_LAB_READY</code>, with actual installed platform releases. Separately check the pinned SQLcl release and full build for lesson work. The check reads actual Oracle/APEX/ORDS versions, registry validity, ORDS and static files, and privately authenticates the cached platform/ordinary accounts in the selected stack. It confirms the unlocked ordinary <code>LAB_USER</code> account in <code>E1_DEV_C</code>. It changes no database objects. Add the pinned Java and SQLcl to PATH in each Bash session you use for a tutorial. Adjust the setup checkout path if you chose a different directory. SQLcl’s command is <code>sql</code>.</p>
     <pre><code>export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"
@@ -272,10 +272,10 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
-    <h3>1.3.0-draft · Updated 2026-12-12 13:33 UTC+01:00</h3>
+    <h3>1.3.0 · Updated 2026-12-13 01:15 UTC+01:00</h3>
     <ol>
       <li>Document default owned-stack/data replacement, explicit two-stack preservation, selected/all cleanup and the private home password cache.</li>
-      <li>Keep this edition unpublished until final native qualification and rendered-page checks pass.</li>
+      <li>Qualify the revised lifecycle on real native targets and verify rendered prerequisites, recovery and private-cache instructions.</li>
     </ol>
     <h3>1.2.1 · Updated 2026-12-10 17:13 UTC+01:00</h3>
     <ol>
@@ -300,7 +300,7 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
       <li>Documented how learners create and retain separate platform, browser and exercise credentials.</li>
       <li>Added recovery for the older Homebrew krunkit helper and the applicable Apple Command Line Tools requirement.</li>
     </ol>
-    <footer><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/training/prerequisites-version-history.md#130-draft">1.3.0-draft</a></footer>
+    <footer><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/training/prerequisites-version-history.md#130">1.3.0</a></footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-12T23:38:19.319182+00:00",
+  "containers": [
+    {
+      "name": "e12-regression-db",
+      "id_prefix": "0930d27d8bbc",
+      "retained_same_identity": true,
+      "running": true
+    },
+    {
+      "name": "e12-reg-ac7b3d41fe3c",
+      "id_prefix": "7bdbd90f8167",
+      "retained_same_identity": true,
+      "running": false
+    },
+    {
+      "name": "e12-reg-ad2632578c8a",
+      "id_prefix": "5188fce1c4bc",
+      "retained_same_identity": true,
+      "running": false
+    },
+    {
+      "name": "e24-ords",
+      "id_prefix": "3b4d2275e6f4",
+      "retained_same_identity": true,
+      "running": true
+    },
+    {
+      "name": "e25-ords",
+      "id_prefix": "840f2e478f2e",
+      "retained_same_identity": true,
+      "running": true
+    },
+    {
+      "name": "apex-db",
+      "id_prefix": "dff30a14db73",
+      "retained_same_identity": true,
+      "running": true
+    },
+    {
+      "name": "apex-ords",
+      "id_prefix": "6e8fc73c8376",
+      "retained_same_identity": true,
+      "running": true
+    }
+  ],
+  "scope": "Same native identities for all seven pre-existing containers; not a full data comparison. Workspace fingerprint and SQL sentinel evidence remain separate."
+}

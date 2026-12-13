@@ -109,4 +109,4 @@
 | Sprint E.28 | Done | PBI-131 | Done |
 | Sprint E.29 | Done | PBI-129 | Done |
 | Sprint E.30 | Done | PBI-130 | Done |
-| Sprint E.31 | under_construction | PBI-136 | unit_tested |
+| Sprint E.31 | implemented | PBI-136 | tested |

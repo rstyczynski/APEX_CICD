@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "file": "alpha-administration-start.png",
+    "interaction": "Alpha: rendered Administration Services starting state",
+    "observed": "Actual alpha ORDS/APEX sign-in page rendered with blank Username/Password fields. No authenticated browser login is claimed.",
+    "requirements": "R7 native APEX access; P3 actual UI starting state and readable screenshot",
+    "evidence": "../tests/browser-interactions.html#alpha-start",
+    "captured_utc": "2026-12-12T23:23:41.090422+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "86b91e34e05bfbd924b0adc04c7a9c5d42b581282780c2f721b89c605970cd19",
+    "framing": "Native Chrome DevTools Capture screenshot: direct browser viewport; toolbar/address/session token and desktop excluded. No generated or mocked UI."
+  },
+  {
+    "file": "gallery-overview.png",
+    "interaction": "Gallery: first capture rendered",
+    "observed": "The offline gallery displayed its navigation, thumbnail and first actual capture. This historical screenshot precedes the remaining captures.",
+    "requirements": "P3 readable gallery",
+    "evidence": "../tests/browser-interactions.html#gallery-first-render",
+    "captured_utc": "2026-12-12T23:43:06.525984+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "56a491aa9673cb222a657b410f80aebcb67e91bf594a27e9cc7a0e8df345fb29",
+    "framing": "Native Chrome DevTools Capture screenshot: direct browser viewport; toolbar/address/session token and desktop excluded. Inspected at 1264\u00d7720; readable headings, controls and observed result."
+  },
+  {
+    "file": "alpha-administration-authenticated.png",
+    "interaction": "Alpha: authenticated Administration Services",
+    "observed": "ADMIN sign-in succeeded on alpha port 38080; Administration Services displayed management controls and workspace summary. AX independently read Oracle APEX 24.2.0.",
+    "requirements": "R7 usable APEX access; P3 actual authenticated outcome",
+    "evidence": "../tests/browser-interactions.html#alpha-authenticated",
+    "captured_utc": "2026-12-12T23:59:37.848394+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "e45e7ce0b749d67aaad4216e62a4e71dca382d13a6c0a11570024ae2217fd22c",
+    "framing": "Native Chrome DevTools Capture screenshot: direct browser viewport; toolbar/address/session token and desktop excluded. Inspected at 1264\u00d7720; readable headings, controls and observed result."
+  },
+  {
+    "file": "beta-administration-start.png",
+    "interaction": "Beta: rendered Administration Services starting state",
+    "observed": "Beta port 38081 displayed the APEX 26.1 Administration Services sign-in page with empty fields.",
+    "requirements": "R7 usable independent second target; P3 starting state",
+    "evidence": "../tests/browser-interactions.html#beta-start",
+    "captured_utc": "2026-12-13T00:04:13.737002+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "35d907f240317e2d484741767268c6afba5756fba05ca8926da9d9d817cab8e1",
+    "framing": "Native Chrome DevTools Capture screenshot: direct browser viewport; toolbar/address/session token and desktop excluded. Inspected at 1264\u00d7720; readable headings, controls and observed result."
+  },
+  {
+    "file": "beta-administration-authenticated.png",
+    "interaction": "Beta: authenticated Administration Services",
+    "observed": "ADMIN sign-in succeeded on beta port 38081; Administration Services displayed workspace summary and Oracle APEX 26.1.0 footer.",
+    "requirements": "R7 usable independent second target; P3 actual authenticated outcome",
+    "evidence": "../tests/browser-interactions.html#beta-authenticated",
+    "captured_utc": "2026-12-13T00:09:57.260556+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "a5583611b131bf7e9b17df91f4f7d26baf16f5c786caa5602e6579a4e165c894",
+    "framing": "Native Chrome DevTools Capture screenshot: direct browser viewport; toolbar/address/session token and desktop excluded. Inspected at 1264\u00d7720; readable headings, controls and observed result."
+  },
+  {
+    "file": "prerequisites-local-preview.png",
+    "interaction": "Prerequisites: local pre-release desktop preview",
+    "observed": "Actual local Pages preview displayed readable desktop prerequisites, backlink and the truthful unpublished-draft banner before release. Detailed warning/preservation/cache headings were read back separately; this viewport is the page start.",
+    "requirements": "P3 affected prerequisites rendered inspection; draft is not live-release evidence",
+    "evidence": "../tests/browser-interactions.html#prerequisites-local-preview",
+    "captured_utc": "2026-12-13T00:12:31.006195+00:00",
+    "dimensions": [
+      2908,
+      1656
+    ],
+    "sha256": "83e0a7687a5057c435f00fe2a7268e0a5cb28a6c61365cdce57e1a8383a8225e",
+    "framing": "Native Chrome direct browser viewport, inspected at 1264\u00d7720; no desktop or browser toolbar."
+  }
+]

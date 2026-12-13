@@ -2,9 +2,9 @@
 
 ## Current outcome
 
-A2 passed all 3 groups and the complete A3 at 20261212_133025 passed all 2 groups in 1371.34 seconds on immutable source e4037de7bda69e289300291a3f959e01fee013eb. All five real native phases completed, including final cleanup. [Preserved qualification identity](tests/qualification-e4037de7.json), [exit receipt](tests/A3-e4037de7.json). This is a completed pass for that source, not a pending run or final R8 acceptance.
+Corrected immutable candidate 039605493c3614f089c338c2602a81589952825f passes A2 3/3 groups and complete A3 2/2 groups. A3 took 1592.25 seconds and completed all five native phases and final fixture cleanup. Its ORDS runtime-account, listener-only rotation and wrong-runtime-cache recovery observations close the previously missing R8 coverage in engineering validation. [Current immutable identity](tests/qualification-03960549.json), [native exit receipt](tests/A3-03960549.json), [A2](test_run_A2_unit_20261212_230815.log), [A3](test_run_A3_integration_20261212_230956.log). Independent [quality round 2](sprint_E.31_quality_review-2.md) verifies both findings resolved and allows native quality exit; no browser/publication/closure result is inferred.
 
-Independent [Phase 4 review round 1](sprint_E.31_quality_review-1.md) found an omitted installer-provided runtime credential: ORDS_PUBLIC_USER. Construction re-entry adds its independent cache/verification path and checkpoint migration. Focused units pass on the correction. Its fresh formal gates are pending construction recheck; no previous pass qualifies changed source. Regression remains none by explicit PLAN direction. Browser/Pages/handover checks remain separate and pending.
+The earlier e4037de7 full A3 also passed for its exact source, and its omitted account prompted the correction. Its [separate identity](tests/qualification-e4037de7.json) and [exit receipt](tests/A3-e4037de7.json) remain historical evidence. The first formal A3 failure is preserved too. Regression:none is explicit PO direction. These are distinct attempts, not repeated claims applied to changed source.
 
 ## What the checks prove
 
@@ -24,7 +24,7 @@ bash tests/run.sh --unit --new-only progress/E.31/new_tests.manifest
 bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
 ```
 
-Expected final success is three unit groups and two integration groups passing, with the live sequence reporting actual native acceptance. The candidate identity and timestamped A2/A3 paths are maintained in [qualification-candidate.json](tests/qualification-candidate.json). The preserved e4037de7 record passes A2/A3; the runtime-account correction requires a new candidate and new gates. Earlier gate results do not qualify the revised source. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
+These commands completed successfully on 03960549: three unit groups and two integration groups passed, with the live sequence reporting actual native acceptance. Rerun affected gates after a functional source change. The candidate identity and timestamped A2/A3 paths are maintained in [qualification-candidate.json](tests/qualification-candidate.json). The preserved e4037de7 record passes A2/A3; the runtime-account correction is now qualified by the current 03960549 candidate and its fresh completed gates. Earlier gate results do not qualify the revised source. A working development helper invocation with `--phase` is explicitly a development step and not the full gate.
 
 ## Artifacts
 
@@ -49,7 +49,7 @@ Expected final success is three unit groups and two integration groups passing, 
 - [21-slide package/layout/import validation](tests/presentation-validation.json) and [individual visual inspection](tests/slide-inspection.json).
 - [Static HTML escaping and local-asset inspection](tests/html-safety-check.json).
 
-Browser/publication inspection remains pending and is not inferred from these records.
+These native records do not themselves prove browser or publication behavior; later actual observations are linked below.
 
 ## Failed qualification and correction
 
@@ -59,4 +59,15 @@ Round [5](sprint_E.31_implementation_review-5.md) identified diagnostic leakage 
 
 ## Runtime-account quality correction
 
-Pinned ORDS install help identifies --proxy-user as the ORDS_PUBLIC_USER password. The installer supplied it the initial ORDS value, but earlier cache/verification only covered listener and REST-public-user fields. The new ORDS_PUBLIC_USER_PASSWORD entry retains that runtime default independently; legacy four/five/six-field layouts migrate under lock with an explicit uncertainty warning after any prior listener rotation. Native inputs now name SYS/runtime/REST account fields explicitly while retaining old low-level fallbacks. The preservation fixture adds real listener-only rotation/cache correction, unchanged runtime authentication, wrong-runtime-cache refusal and recovery. Qualification of those additions is pending; the old completed run is retained rather than represented as sufficient.
+Pinned ORDS install help identifies --proxy-user as the ORDS_PUBLIC_USER password. The installer supplied it the initial ORDS value, but earlier cache/verification only covered listener and REST-public-user fields. The new ORDS_PUBLIC_USER_PASSWORD entry retains that runtime default independently; legacy four/five/six-field layouts migrate under lock with an explicit uncertainty warning after any prior listener rotation. Native inputs now name SYS/runtime/REST account fields explicitly while retaining old low-level fallbacks. The preservation fixture adds real listener-only rotation/cache correction, unchanged runtime authentication, wrong-runtime-cache refusal and recovery. Fresh A3 verifies those additions: PRIVATE_CACHED_ACCOUNT_OK ORDS_PUBLIC_USER, PRIVATE_LISTENER_ROTATION_PASS and PRIVATE_RUNTIME_CACHE_RECOVERY_PASS. All seven pre-existing container identities remain unchanged after qualification; this is separate from the narrower workspace-user fingerprint and sentinel checks.
+
+## Current gate and retained-state artifacts
+
+- [Corrected-candidate formal A2](test_run_A2_unit_20261212_230815.log).
+- [Corrected-candidate complete formal A3](test_run_A3_integration_20261212_230956.log).
+- [Immutable current qualification](tests/qualification-03960549.json) and [current exit receipt](tests/A3-03960549.json).
+- [All seven pre-existing container identities retained](tests/retained-native-identities-after.json).
+- [Actual native browser observations](tests/browser-interactions.html) and [first direct viewport](screenshots/alpha-administration-start.png).
+- [Post-gate fresh handover target preparation](tests/handover-target-preparation.log), distinct from the completed cleanup test.
+
+Native Chrome control recovered browser access in an isolated Incognito window. Both actual ADMIN sign-ins passed: alpha APEX 24.2.0 and beta APEX 26.1.0. Starting forms and authenticated outcomes were captured directly, inspected at 1264×720, and indexed chronologically. Gallery thumbnail/previous/next/full-resolution/evidence links and latest chat HTML/tool navigation were clicked successfully. The local prerequisites preview rendered with its warning and separate preservation/cache instructions. [Actual observation record](tests/browser-interactions.html). Earlier unavailable captures remain explicit historical gaps; later views are not backdated. Final live prerequisite publication is separate.

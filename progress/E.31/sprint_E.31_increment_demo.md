@@ -1,8 +1,8 @@
 # E.31 installation and cleanup walkthrough
 
-Status: working walkthrough, final rehearsal and slide references pending qualification. Goal: install requested supported Oracle/APEX stacks, explicitly preserve two usable stacks, verify actual versions/private defaults and remove selected/all owned data. PBI-136 / [FR-26](../../docs/srs.md#fr-26--select-and-replace-local-oracleapex-stacks).
+Status: native rehearsal and actual browser sign-in verified; final release state is in the handover. Goal: install requested supported Oracle/APEX stacks, explicitly preserve two usable stacks, verify actual versions/private defaults and remove selected/all owned data. PBI-136 / [FR-26](../../docs/srs.md#fr-26--select-and-replace-local-oracleapex-stacks).
 
-The [manual](sprint_E.31_user_manual.md) explains the scripts, private input, complete project-authored SQL, prerequisites and recovery before invocation. Use it alongside this sequence. The [gallery](screenshots/index.html) contains only actual available captures and records gaps. The [21-slide working deck](sprint_E.31_increment_demo.pptx) follows the same sequence; it remains a draft until the final evidence and slide inspection agree.
+The [manual](sprint_E.31_user_manual.md) explains the scripts, private input, complete project-authored SQL, prerequisites and recovery before invocation. Use it alongside this sequence. The [gallery](screenshots/index.html) contains only actual available captures and records gaps. The [21-slide handover deck](sprint_E.31_increment_demo.pptx) follows the same sequence; its actual screenshot on slide 13 has a textual evidence reference to the captured browser outcome.
 
 ## 1. Start with a known lab (slides 6–7)
 
@@ -34,7 +34,7 @@ Expected: native versions, APEX registry VALID/no invalid objects, PRIVATE_PASSW
 
 ## 3. Preserve a second stack (slides 10–13)
 
-The same initializer takes explicit preservation, another stack name and unused ports. Its separate volumes prevent APEX static/configuration/data sharing. The replacement candidate below is still being qualified; earlier 24.1 failure remains a separate experiment result.
+The same initializer takes explicit preservation, another stack name and unused ports. Its separate volumes prevent APEX static/configuration/data sharing. The 26.1/26.1.1 pair below passed native qualification and actual browser sign-in; the earlier 24.1 failure remains a separate experiment result.
 
 ```bash
 bash docs/training/scripts/setup-apex-lab.sh --install \
@@ -44,7 +44,7 @@ bash docs/training/scripts/setup-apex-lab.sh --install \
   --db-port 31522 --http-port 38081
 ```
 
-Verify both selected targets using the adapter's native SQL/HTTP/private checks. Actual browser inspection/captures are pending available isolated access. Do not copy secret output into a recording or chat. Alpha uses http://127.0.0.1:38080/ords/ and //127.0.0.1:31521/FREEPDB1; beta uses 38081 and 31522 respectively. The manual identifies ADMIN/LAB_USER and private cache retrieval.
+Verify both selected targets using the adapter's native SQL/HTTP/private checks. Actual ADMIN sign-in succeeded on both endpoints; the gallery records their starting and authenticated views. Do not copy secret output into a recording or chat. Alpha uses http://127.0.0.1:38080/ords/ and //127.0.0.1:31521/FREEPDB1; beta uses 38081 and 31522 respectively. The manual identifies ADMIN/LAB_USER and private cache retrieval.
 
 ```bash
 python3 scripts/apex-lab.py verify --lab e31lab --stack alpha \
@@ -81,4 +81,4 @@ The final live helper performs the precise data/identity and private-password ch
 bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
 ```
 
-This full rehearsal remains pending. Use the [handover](sprint_E.31_handover.md) and [checklist](sprint_E.31_requirements_evidence.md) for final results, current limits and actual decisions. PBI-137/138/139 are outside E.31; no extra future sprint is started by this walkthrough.
+The complete native rehearsal passed on 03960549 (A3 2/2), followed by actual browser sign-in and local navigation checks. Use the [handover](sprint_E.31_handover.md) and [checklist](sprint_E.31_requirements_evidence.md) for final results, current limits and actual decisions. PBI-137/138/139 are outside E.31; no extra future sprint is started by this walkthrough.

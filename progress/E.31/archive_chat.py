@@ -21,7 +21,7 @@ for history_path in (Path.home()/'.codex/sessions').rglob('*'+os.environ['CODEX_
 PRIVATE_LABELS=tuple(private_labels)
 if not PRIVATE_LABELS or not all(isinstance(x,str) and x for x in PRIVATE_LABELS):
  raise ValueError('APEX_ARCHIVE_PRIVATE_LABELS must be a nonempty JSON array of nonempty strings')
-PRIVATE_LINE_PATTERN=re.compile(r'(?im)^.*(?:'+'|'.join(map(re.escape,PRIVATE_LABELS))+r').*$')
+PRIVATE_LINE_PATTERN=re.compile(r'(?im)^.*(?:youtube\.com|YouTube|'+'|'.join(map(re.escape,PRIVATE_LABELS))+r').*$')
 
 ROOT=Path(__file__).parent/'chat'
 THREAD=os.environ['CODEX_THREAD_ID']
@@ -60,6 +60,10 @@ def text(v):
   if v.get('type') in ('image','input_image','image_url'):return '[Image attachment; accessible reference retained in structured source.]'
  return ''
 
+
+def is_environment_state(body):
+ return bool(re.fullmatch(r'\s*<environment_context>[\s\S]*</environment_context>\s*',body))
+
 def pretty(v):
  if isinstance(v,str):
   try:return pretty(json.loads(v))
@@ -96,6 +100,7 @@ def redact(s):
  s=re.sub(r"https?://login\.microsoftonline\.com/[^\s<>\"\']+", "[REDACTED unrelated authentication URL]",s)
  s=re.sub(r'(?i)([?&](?:cs|dialogCs)=)[A-Za-z0-9_%+/.=-]+',r'\1[REDACTED APEX checksum token]',s)
  s=re.sub(r'Aa1_[a-fA-F0-9]{24,64}', '[REDACTED transient generated secret]', s)
+ s=re.sub(r'QWExX[A-Za-z0-9+/]{32,}={0,2}', '[REDACTED encoded transient generated secret]', s)
  s=re.sub(r'(?i)(session=)[0-9]+',r'\1[REDACTED APEX session token]',s)
  s=re.sub(r'(f\?p=[0-9]+:[^: <>]*:)[0-9]+',r'\1[REDACTED APEX session token]',s)
  # Unrelated document titles/customer/personal folder labels surfaced in Office
@@ -148,6 +153,10 @@ def native_api_snapshot():
   for item in turn.get('items',[]):
    kind=item.get('type')
    if kind in ('reasoning','contextCompaction'):continue
+   if kind=='userMessage' and is_environment_state(text(item.get('content',[]))):
+    counts['excludedStateContext']+=1;continue
+   if kind=='mcpToolCall' and 'cua' in str(item.get('server','')) and 'E31_PRIVATE_INITIAL_BROWSER_SELECTION' in str(item.get('arguments',{})):
+    item=dict(item);item['result']={'redacted':'Initial existing-browser accessibility state omitted for privacy before opening the isolated task window; no task execution evidence omitted.'}
    counts[kind]+=1
    if kind=='agentMessage':api_texts.add(('assistant',item.get('text','').strip()))
    if kind=='userMessage':api_texts.add(('user',text(item.get('content',[])).strip()))
@@ -169,7 +178,7 @@ def main():
    try:records.append(json.loads(line))
    except ValueError:bad+=1
  # Retain message/tool source only: internal instructions/reasoning/accounting/state are excluded.
- retained=[];turns=[];tools=[];calls={};seen=set()
+ retained=[];turns=[];tools=[];calls={};seen=set();state_contexts=0;private_initial_calls=set()
  canonical={(p.get('role'),text(p.get('content',[])).strip()) for r in records if r.get('type')=='response_item' and (p:=r.get('payload',{})).get('type')=='message'}
  for n,r in enumerate(records,1):
   p=r.get('payload',{});kind=p.get('type');stamp=r.get('timestamp','timestamp unavailable');role=None;body=''
@@ -182,6 +191,8 @@ def main():
    item=p.get('item',{});role={'UserMessage':'user','AgentMessage':'assistant'}.get(item.get('type'))
    body=text(item.get('content',[])) or item.get('text','')
    if (role,body.strip()) in canonical:role=None
+  if role=='user' and is_environment_state(body):
+   state_contexts+=1;continue
   if role and body:
    retained.append({'record':n,'timestamp':stamp,'type':'message','role':role,'phase':p.get('phase',''),'text':redact(body)})
    turns.append((n,stamp,role.capitalize(),p.get('phase',''),redact(body)));continue
@@ -189,7 +200,9 @@ def main():
    if kind in ('function_call','custom_tool_call'):
     name=(p.get('namespace','')+'.' if p.get('namespace') else '')+p.get('name','Tool');calls[p.get('call_id')]=name;label='call';value=p.get('arguments',p.get('input',''))
    else:name=calls.get(p.get('call_id'),'Tool');label='result';value=p.get('output','')
+   if label=='call' and 'cua_repl' in name and 'E31_PRIVATE_INITIAL_BROWSER_SELECTION' in str(value):private_initial_calls.add(p.get('call_id'))
    item={'record':n,'timestamp':stamp,'type':label,'name':name,'call_id':p.get('call_id'),'content':value}
+   if label=='result' and p.get('call_id') in private_initial_calls:item['content']='[REDACTED initial existing-browser accessibility state for privacy before opening the isolated task window; no task execution evidence omitted.]'
    if label=='result' and any(v in str(item['content']) for v in PRIVATE_LABELS+('code_challenge','Verify your identity','PID COMMAND','KeePassXC','ID: DocStage','outline sidebar','.identity.oraclecloud.com/ui/v1/signin')):item['content']='[REDACTED unrelated private browser/process context; no sprint evidence removed from the separate product execution records]'
    if label=='result' and 'cua_repl' in name:
     try:
@@ -247,7 +260,7 @@ def main():
  method=('Supported native thread/read snapshot, with '+', '.join(str(v)+' '+k for k,v in api_counts.items())+' accessible non-reasoning items, plus supplemental native persisted records for original tool arguments/results and initial project-instructions context.' if api is not None else 'Native thread/read unavailable: '+str(api_error)+'. Supplemental persisted-record fallback only.')
  message_range=(f'Conversation messages 1–{len(turns)}, user messages 1–{sum(t[2]=="User" for t in turns)}, assistant messages 1–{sum(t[2]=="Assistant" for t in turns)}; message timestamps {turns[0][1] if turns else "unavailable"} through {turns[-1][1] if turns else "unavailable"}. Upstream tool-output truncation notices are retained as received; omitted tool text is not reconstructed.')
  crosscheck='cross-checked against the API' if api is not None else 'read from persisted records only (API unavailable)'
- coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use actual message text and available persisted timestamps, {crosscheck}. Native UI question cards found only in the API are associated with their exact tool call and explicitly have no invented message timestamp. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded. Credential-shaped tokens and unrelated private Office document/folder metadata are explicitly redacted. This archive is not claimed complete. {message_range}'
+ coverage=f'Thread {THREAD}; exported {STAMP}; {CONTEXT}. {method} Canonical readable turns use actual message text and available persisted timestamps, {crosscheck}. Native UI question cards found only in the API are associated with their exact tool call and explicitly have no invented message timestamp. {len(files)} matching files, accessible source records 1–{len(records)}; {len(turns)} user/assistant messages and {len(tools)} tool records. {bad} partial/unreadable records skipped. Writer buffers, unavailable history and later messages are excluded. Internal instructions, reasoning and duplicate state/accounting records are excluded; {state_contexts} standalone generated environment-context records are excluded from conversation turns. Credential-shaped tokens and unrelated private Office document/folder metadata are explicitly redacted. This archive is not claimed complete. {message_range}'
  coverage+=' Reviewed accessible sprint tool images are linked as separate local assets ('+str(len(list(MEDIA.glob('*'))) if MEDIA.exists() else 0)+' unique files); unreviewed/private or inaccessible media is explicitly omitted. This does not restore images absent from the source history.'
  api_nav=(f' · <a href="{BASE}-api.json">Native history API source</a>' if api is not None else '')
  nav=f'<nav><a href="index.html">Snapshot index</a> · <a href="{BASE}-tools.html">Tool activity</a> · <a href="{BASE}.md">Markdown</a> · <a href="{BASE}.jsonl">Structured source</a>{api_nav}</nav>'

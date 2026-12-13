@@ -167,6 +167,102 @@
       "pixelIdentity": "(1280, 720)4a29a2bfedbb6d24aa3e23108378240c1c0f93147a6fd9ff76ec42da0ced82a8",
       "source": "E.31 generated presentation slide, individually inspected at 1280x720; not an application screenshot",
       "file": "slide-20.png"
+    },
+    {
+      "sha256": "86b91e34e05bfbd924b0adc04c7a9c5d42b581282780c2f721b89c605970cd19",
+      "pixelIdentity": "(2908, 1656)01234691e75a287114a0a754c4220ce62f0e0823b7ea4ad5f53cf031cdbb14f0",
+      "source": "Actual native Chrome viewport, individually inspected; no credentials/session token/browser toolbar/desktop",
+      "file": "alpha-administration-start.png"
+    },
+    {
+      "sha256": "57096763d9bfba7d15a7a9eb6c107135a7812c7bcc76a245ffc3588e83c8e817",
+      "pixelIdentity": "(1264, 720)3f61f0b0cc047c50e4338b35b1b8eaa086e1d7fad70ee08623ad28be971a197f",
+      "source": "Inspection-size resize of the actual native Chrome viewport, inspected at 1264x720; original remains separate",
+      "file": "alpha-gallery-preview.png"
+    },
+    {
+      "sha256": "56a491aa9673cb222a657b410f80aebcb67e91bf594a27e9cc7a0e8df345fb29",
+      "pixelIdentity": "(2908, 1656)e6af5e4295c7e4bdb82c59768434b7636f38aa8020ced7cb97730ba862c726d8",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "gallery-overview.png"
+    },
+    {
+      "sha256": "4f8b06d889c14b7bfed8effd9e0b9cd437fc66ab361ec46f3de507eeb785ea9f",
+      "pixelIdentity": "(1264, 720)24eeb153bbbfff65bbe1fb781e82aa255795b3e19f83e54952ffd9a6813efe47",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "gallery-overview-preview.png"
+    },
+    {
+      "sha256": "e45e7ce0b749d67aaad4216e62a4e71dca382d13a6c0a11570024ae2217fd22c",
+      "pixelIdentity": "(2908, 1656)853bb626af9eceace435a1263e325f480c573fa48559388c96f8d346ec3d3526",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "alpha-administration-authenticated.png"
+    },
+    {
+      "sha256": "9be42a988c6f9dc589d4998204a9d84ca50077cf61bb70b0729f309570f2ec32",
+      "pixelIdentity": "(1264, 720)28fcabd1db2f67fd818c54cc3e89a7d2360614176dd2d6860bb02057127f6f61",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "alpha-administration-authenticated-preview.png"
+    },
+    {
+      "sha256": "35d907f240317e2d484741767268c6afba5756fba05ca8926da9d9d817cab8e1",
+      "pixelIdentity": "(2908, 1656)5826b777b045b1aec5e80a9d223774b833d036157630e750edf624c44ae98b1d",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "beta-administration-start.png"
+    },
+    {
+      "sha256": "14952822dca8f40ab44345bdddad1f071ecf1dfbb295cccc2ba2c0d1c87b2070",
+      "pixelIdentity": "(1264, 720)94b406c4c569fa2e060d56849fbe284e1d0eb58cb3cbb6221dfa0c8ccc5b0bcb",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "beta-administration-start-preview.png"
+    },
+    {
+      "sha256": "a5583611b131bf7e9b17df91f4f7d26baf16f5c786caa5602e6579a4e165c894",
+      "pixelIdentity": "(2908, 1656)46f98e0881d6eef14753f7438c170711207ccf3b6ec94b6af0a43409ccb92810",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "beta-administration-authenticated.png"
+    },
+    {
+      "sha256": "265ebeb047d354b3241991f53e23c749681c5fc75b6332888e2e2c532072c7d8",
+      "pixelIdentity": "(1264, 720)56eac7572a1b73ac2b3fb3b1239375aa6ef701d41df55d438aaf7fe8b37ae540",
+      "source": "Actual native Chrome viewport, visually inspected; preview suffix denotes inspection-size resize. No credentials, session token, browser toolbar or desktop.",
+      "file": "beta-administration-authenticated-preview.png"
+    },
+    {
+      "sha256": "83e0a7687a5057c435f00fe2a7268e0a5cb28a6c61365cdce57e1a8383a8225e",
+      "pixelIdentity": "(2908, 1656)03fcfa9064b3dff19070cd426169af6ac06efe5c267f978978d577f43c99e2b2",
+      "file": "prerequisites-local-preview.png",
+      "source": "Visually inspected E.31 artifact; slide renders are presentation material, named prerequisites image is actual native browser viewport."
+    },
+    {
+      "sha256": "995d22de6b2b00c35de642e32bc0638be95536cde7a36f379c3b8f4e3a7d3b7c",
+      "pixelIdentity": "(1264, 720)d6502488ab1761301d3f842e50f90082ff9f148ec749c5ec92db17b9890ef134",
+      "file": "prerequisites-local-preview-inspection.png",
+      "source": "Visually inspected E.31 artifact; slide renders are presentation material, named prerequisites image is actual native browser viewport."
+    },
+    {
+      "sha256": "a35575b6939b4c6e9257d0005f2ab361d91266a8308ded9a80fda2fb3630d06b",
+      "pixelIdentity": "(1280, 720)714d0afd3b129af58d6b44be541f001db5ed4b8ae4ce6d170ef95cd59c79c5a2",
+      "file": "slide-01.png",
+      "source": "Visually inspected E.31 artifact; slide renders are presentation material, named prerequisites image is actual native browser viewport."
+    },
+    {
+      "sha256": "6d534f2534e64a18fed69111cf456997f97aef811edc769b92166778e853bc30",
+      "pixelIdentity": "(1280, 720)69da0575a52be2a01662fc63196a8ffa8f833791e69f10a19a45c6d0de17a3af",
+      "file": "slide-13.png",
+      "source": "Visually inspected E.31 artifact; slide renders are presentation material, named prerequisites image is actual native browser viewport."
+    },
+    {
+      "sha256": "13c959ecefe46b764bc5785f18245fe92a5d61d091ddc8df92372b9738b16106",
+      "pixelIdentity": "(1280, 720)2f5228e795dce846a11e2e7918a8a51554a35ccfbde75f90da965937ee8ade8b",
+      "file": "slide-19.png",
+      "source": "Visually inspected E.31 artifact; slide renders are presentation material, named prerequisites image is actual native browser viewport."
+    },
+    {
+      "file": "slide-15.png",
+      "sha256": "b12d12db36076a2db4399248f25064f73a7e7b0f024149ed0f27bd5c8349ed6e",
+      "pixelIdentity": "(1280, 720)4b5af0b70fa5d0fb57c24b7697bca91cc05f668feb44b9737b30d1eed8aba747",
+      "source": "Generated slide15 re-inspected at1280\u00d7720 after separating cleanup alternatives; presentation material, not UI evidence."
     }
   ]
 }

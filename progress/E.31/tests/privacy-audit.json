@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-13T00:17:37.234988+00:00",
+  "text_sources_scanned": 177,
+  "current_cache_values_checked": 15,
+  "representations": [
+    "raw",
+    "HTML escaped",
+    "JSON escaped",
+    "Base64"
+  ],
+  "generated_secret_patterns_checked": true,
+  "result": "pass",
+  "limits": "Does not prove absence of all unknown secrets or privacy in unreviewed inaccessible media; only inspected media is allowed in archive."
+}

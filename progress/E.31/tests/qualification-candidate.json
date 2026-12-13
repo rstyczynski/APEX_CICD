@@ -21,6 +21,8 @@
   },
   "A2_log": "progress/E.31/test_run_A2_unit_20261212_230815.log",
   "A2_result": "pass",
-  "A3_result": "pending",
-  "time_basis": "UTC for this new candidate"
+  "A3_result": "pass",
+  "time_basis": "UTC for this new candidate",
+  "committed_source": "039605493c3614f089c338c2602a81589952825f",
+  "A3_log": "progress/E.31/test_run_A3_integration_20261212_230956.log"
 }

@@ -1,13 +1,13 @@
 # Foundation prerequisites version history
 
-1.3.0-draft is unpublished; earlier editions retain their recorded history.
+1.3.0 records the E.31 lifecycle update; deployment and live verification are recorded in progress/E.31/sprint_E.31_publication.md. Earlier editions retain their recorded history.
 
-## 1.3.0-draft
+## 1.3.0
 
-Updated 2026-12-12 13:33 UTC+01:00
+Updated 2026-12-13 01:15 UTC+01:00
 
 - Document default owned-stack/data replacement, explicit two-stack preservation, selected/all cleanup and the private home password cache.
-- Keep this edition unpublished until final native qualification and rendered-page checks pass.
+- Qualify the revised lifecycle on real native targets and verify rendered prerequisites, recovery and private-cache instructions.
 
 ## 1.2.1
 

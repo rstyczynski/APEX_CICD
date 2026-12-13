@@ -2,18 +2,36 @@
 
 ## State
 
-Handover is pending. Sprint remains Progress and PBI-136 remains under construction. No Product Owner satisfaction or acceptance is inferred. The [requirement checklist](sprint_E.31_requirements_evidence.md) is the current acceptance account.
+Native acceptance and browser demonstration are verified. Sprint remains Progress pending final documentation review, release verification and closure. No Product Owner reaction or satisfaction is inferred. The [requirement checklist](sprint_E.31_requirements_evidence.md) carries the current mandatory union.
 
 ## Navigation
 
-Use the [operating manual](sprint_E.31_user_manual.md), [walkthrough](sprint_E.31_increment_demo.md), [working deck](sprint_E.31_increment_demo.pptx), [offline screenshot gallery](screenshots/index.html), [conversation archive index](chat/index.html) and [test record](sprint_E.31_tests.md).
+Use the [operating manual](sprint_E.31_user_manual.md), [walkthrough](sprint_E.31_increment_demo.md), [editable 21-slide deck](sprint_E.31_increment_demo.pptx), [offline screenshot gallery](screenshots/index.html), [conversation archive index](chat/index.html), [test record](sprint_E.31_tests.md) and [publication record](sprint_E.31_publication.md).
 
-## Observed outcomes and remaining work
+## Verified demonstration
 
-A real first stack passed native release, registry, HTTP and private-account checks. APEX 24.1 failed native validation and was selectively removed; 26.1/ORDS 26.1.1 is under qualification. Formal final gates, the complete live sequence and independent phase reviews remain required. Browser automation reports an unavailable browser access host. An isolated window/reconnection request is pending; no private desktop or mock UI capture is used. The gallery records the cause and no capture claim.
+Final source 039605493c3614f089c338c2602a81589952825f passes A2 3/3 and complete A3 2/2 (1592.25 seconds): two usable independent stacks and retained SQL sentinels, selected removal, default all-stack replacement, standalone all removal, unrelated persistent data and seven pre-existing container identities retained, and all cached native accounts including independent ORDS runtime authentication. Actual SYSTEM/listener stale-password failures and cache recovery were tested. APEX 24.1's native validation failure is retained, and that unsupported combination is excluded. No undocumented grant or substitute native installer was introduced.
 
-The 21-slide deck has passed first-party package/layout/import checks and every rendered slide has been visually inspected at 1280×720. Its labels preserve the pending UI/handover state; these presentation images are not application screenshots. See [slide inspection](tests/slide-inspection.json). Publication of the revised shared prerequisites and its live verification remain pending. A local/source checkpoint alone cannot close this sprint.
+During native replay the developer explained destructive replacement, explicit preservation, consumer refusal and private verification. Contemporaneous alpha readback showed APEX 24.2.0 VALID and retained-alpha while beta installed: [live observation](tests/handover-live-preserved-readback.log). After the formal cleanup sequence, the same committed source prepared fresh alpha/beta targets for UI demonstration. Native Chrome in an isolated Incognito window accepted actual ADMIN sign-in on both: alpha APEX 24.2.0/port 38080 and beta APEX 26.1.0/port 38081. Starting forms and authenticated management pages are readable direct viewport captures in the gallery. Slide 13 uses beta's actual authenticated outcome with its evidence reference.
 
-## Live demonstration observation
+Gallery thumbnail, previous/next, full-resolution and evidence navigation were exercised. Chat index, readable conversation and separate tools opened in Chrome. The local prerequisites preview rendered with default deletion warning, preservation, private-cache instructions and history. [Browser observations](tests/browser-interactions.html). Slides are inspected at 1280×720 and independently package/layout/import checked; these checks remain distinct from native functional proof.
 
-During the fresh final-candidate replay, the developer explained default replacement, explicit preservation, native consumer refusal and private verification in chat. At 2026-12-12 12:34:47 UTC the developer operated the actual alpha database while native beta installation was running: APEX release read back 24.2.0, registry VALID and the retained SQL sentinel remained retained-alpha. [Direct live readback](tests/handover-live-preserved-readback.log). The public adapter verifier serializes against the lifecycle operation, so its independent verification runs after the beta initializer releases the lock; the direct readback above is the contemporaneous observation. This partial native demonstration does not claim that a rendered UI was shown or that the full handover was accepted. No Product Owner reaction has been received or invented.
+## Limits and retained state
+
+Earlier missing UI captures remain documented in capture-gap.md; later repeats are not presented as those earlier events. Chat archive covers only accessible native history, retains exact coverage/truncation and explicit private-content redactions, and is not claimed complete. Prepared-host qualification does not establish a fresh operating-system/client-tool or independent-operator NFR-4 replay. Generic default Foundation examples were not run against protected existing stacks; exact disposable e31lab equivalents are recorded. No production service-level or SQLcl PROJECT compatibility claim is made. Regression:none is explicit in PLAN. PBI-137/138/139 remain out of scope.
+
+Fresh e31lab alpha and beta are intentionally retained for handover at loopback-only ports 31521/38080 and 31522/38081. Their home private cache is mode 0600; no password is in the gallery or deck. They contain newly prepared handover data, not the pre-cleanup sentinels. To discard only this sprint's retained handover stacks and their data, use the exact qualification lab/cache, after inspecting its dry run:
+
+```bash
+bash scripts/apex-destroy.sh --lab e31lab --all --dry-run \
+  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+```
+
+After reviewing that plan, this separate command removes them:
+
+```bash
+bash scripts/apex-destroy.sh --lab e31lab --all \
+  --cache "$HOME/.config/apex-cicd-e31/passwords.json"
+```
+
+ Existing protected workloads and the temporary e1-secrets.json accommodation remain unchanged.

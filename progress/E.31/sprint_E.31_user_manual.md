@@ -1,10 +1,10 @@
 # Install or replace a Foundation Podman stack
 
-Status: working instructions under verification. E.31 / PBI-136.
+Status: native qualification and actual browser sign-in verified; see handover for release state. E.31 / PBI-136.
 
 ## What the installer does
 
-Use this platform installer from an APEX_CICD checkout on the qualified Apple Silicon macOS Podman host. It installs the requested catalog release through the existing Oracle SQL*Plus/APEX and ORDS installers. Oracle Free 23.26.3 supports APEX 24.2 with ORDS 25.3, or the native 26.1/ORDS 26.1.1 candidate currently undergoing qualification. APEX 24.1 failed installation validation and is excluded from new initialization. The catalog pins image digests and APEX archive SHA-256 values. An unsupported request fails before cleanup. Additional releases require a reviewed catalog change and actual qualification.
+Use this platform installer from an APEX_CICD checkout on the qualified Apple Silicon macOS Podman host. It installs the requested catalog release through the existing Oracle SQL*Plus/APEX and ORDS installers. Oracle Free 23.26.3 supports APEX 24.2 with ORDS 25.3, or qualified APEX 26.1 with ORDS 26.1.1. APEX 24.1 failed installation validation and is excluded from new initialization. The catalog pins image digests and APEX archive SHA-256 values. An unsupported request fails before cleanup. Additional releases require a reviewed catalog change and actual qualification.
 
 **Initialization replaces every owned Oracle/APEX stack and its persisted data in the selected lab by default.** Choose `--preserve-existing` with a different stack name and unused ports when retaining an installation. Standalone cleanup deletes selected containers, database data, APEX static files, ORDS configuration, network and secret. It retains image downloads, private password cache and historical evidence. Ambiguous canonical names, foreign labels or unrelated resource consumers cause refusal before cleanup.
 
@@ -198,8 +198,18 @@ The standalone cleanup command uses native Podman removal in dependency order. I
 
 ```bash
 bash scripts/apex-destroy.sh --stack second --dry-run
+```
+
+After reviewing that selected plan, remove only `second`:
+
+```bash
 bash scripts/apex-destroy.sh --stack second
-bash scripts/apex-destroy.sh --all
+```
+
+Separate destructive alternative: discard **every** owned stack and its data in `foundation`, including `default`:
+
+```bash
+bash scripts/apex-destroy.sh --lab foundation --all
 ```
 
 Expected: named native resources followed by `CLEANUP_PASS`. Images, home password cache and host historical evidence remain. A native failure stops the sequence; inspect the reported object before retrying. Resume the entire original removal selection (or `--all`) so the saved native identities can be checked. A different selective retry refuses and preserves the pending receipt. Foreign replacements also refuse. The receipt clears only after native absence and private-cache bookkeeping are durable. An unrelated container using a selected volume/network/secret blocks the plan before any removal.

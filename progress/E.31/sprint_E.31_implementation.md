@@ -2,7 +2,7 @@
 
 ## Current increment
 
-PBI-136 is under construction. No acceptance or closure claim. Native installer and cache/cleanup adapter are implemented. Independent construction review round 6 closes all findings, and the fresh A2 passes. The full e4037de7 native replay passed, but independent quality review found an omitted ORDS runtime credential. Construction round 7 verifies the correction and fresh A2 passes; repeated complete native integration is next. Browser rendering and publication remain pending. [Design](sprint_E.31_design.md) and [requirement checklist](sprint_E.31_requirements_evidence.md) define scope.
+PBI-136 is implemented and native-tested on immutable source 039605493c3614f089c338c2602a81589952825f. Fresh A2 passes 3/3 and complete A3 passes 2/2; independent construction round 7 and quality round 2 close their findings. Both actual browser ADMIN logins and offline gallery/archive navigation are verified. Final publication/documentation review and lifecycle closure are tracked separately in the [requirement checklist](sprint_E.31_requirements_evidence.md).
 
 ## Implementation
 
@@ -20,7 +20,7 @@ Live acceptance order is alpha install, preserved beta install, selective beta c
 
 ## User documentation
 
-Operating instructions and recovery will be delivered in [user manual](sprint_E.31_user_manual.md) and the [walkthrough](sprint_E.31_increment_demo.md). Until their copyable blocks and live evidence are verified, they remain pending. Supported host: existing Apple Silicon Podman lab, Bash/Python and pinned native images/archives. No independent clean-desktop acceptance is claimed. Private password values are never demonstration or test-log content.
+Operating instructions and recovery are delivered in [user manual](sprint_E.31_user_manual.md) and the [walkthrough](sprint_E.31_increment_demo.md). Their native replay and scoped static checks are recorded in the test record. Supported host: existing Apple Silicon Podman lab, Bash/Python and pinned native images/archives. No independent clean-desktop acceptance is claimed. Private password values are never demonstration or test-log content.
 
 ## Construction review corrections
 

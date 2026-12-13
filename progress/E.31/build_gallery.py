@@ -13,6 +13,7 @@ body='<h1>E.31 application screenshot gallery</h1><nav><a href="../sprint_E.31_h
 if not captures:
  body+='<section class="gap"><h2>Application captures pending</h2><p>No image is presented as execution evidence. Browser control reported an unavailable browser access host. Native SQL/HTTP results are separate functional evidence.</p><p><a href="capture-gap.md">Capture attempt and limitation</a></p></section>'
 else:
+ body+='<p><a href="capture-gap.md">Earlier unavailable captures and the later native recovery</a>. Actual images below retain their own execution times.</p>'
  body+='<h2>Thumbnail overview in execution order</h2><div class="overview">'
  for i,c in enumerate(captures):body+=f'<a href="#capture-{i+1}"><img src="{esc(c["file"])}" alt="{esc(c["interaction"])}">{i+1}. {esc(c["interaction"])}</a>'
  body+='</div>'
