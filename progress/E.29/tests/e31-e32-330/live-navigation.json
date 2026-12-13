@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "cli",
+    "versionFooterChangelogPopup": "passed",
+    "indexBacklinkAndModeEntry": "passed",
+    "legacyAliasModeAndChapter": "passed",
+    "clipboardDeniedChapterFallback": "passed"
+  },
+  {
+    "mode": "vscode",
+    "versionFooterChangelogPopup": "passed",
+    "indexBacklinkAndModeEntry": "passed",
+    "legacyAliasModeAndChapter": "passed",
+    "clipboardDeniedChapterFallback": "passed"
+  }
+]

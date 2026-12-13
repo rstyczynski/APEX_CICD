@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-13T19:45:23.614543+00:00",
+  "version": "3.3.0",
+  "sourceCommit": "c355518b35670c4b0dead504a786d4e3357993e9",
+  "sourceBranch": "codex/e29-lesson-3.3.0",
+  "sourceTag": "training/e29/walkthrough-v3.3.0",
+  "pagesCommit": "5b80778fe6ad0d8325019089c9e2429091bc1071",
+  "pagesChangedPaths": [
+    "training/foundation/apex-page-transfer-and-migration/index.html"
+  ],
+  "htmlSha256": "f62ed47ed9f21cb5c299c1ecb8a7554f0e114bd94f6e7e32724ef021662a553a",
+  "deploymentRun": "https://github.com/rstyczynski/APEX_CICD/actions/runs/49155148050",
+  "tagCloneQualifiedHelperEquality": "passed",
+  "freshMinimalPathCopiedCommandModes": [
+    "cli",
+    "vscode"
+  ],
+  "nativeBaselineChangesets": 36,
+  "nativeRepeatChangesets": 0,
+  "ordinaryBrowserLogin": "passed",
+  "restartAndOwnedCleanup": "passed",
+  "peerApplicationInventory": "preserved",
+  "liveStatus": "built; both canonical mode responses byte-identical",
+  "liveModeBrowser": "passed",
+  "pagesRunConclusion": "success",
+  "liveNavigation": "passed: changelog, index mode links, legacy redirects and clipboard-denied fallback in both modes"
+}

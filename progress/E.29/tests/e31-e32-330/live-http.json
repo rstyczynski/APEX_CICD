@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "cli",
+    "status": 200,
+    "exactBytes": true,
+    "sha256": "f62ed47ed9f21cb5c299c1ecb8a7554f0e114bd94f6e7e32724ef021662a553a"
+  },
+  {
+    "mode": "vscode",
+    "status": 200,
+    "exactBytes": true,
+    "sha256": "f62ed47ed9f21cb5c299c1ecb8a7554f0e114bd94f6e7e32724ef021662a553a"
+  }
+]
