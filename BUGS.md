@@ -1248,3 +1248,16 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Root cause.** The removal planner treated a shared network like shared database storage and made network deletion mandatory for replacement, even though native Podman can retain the network while replacing the owned containers and volumes.
 - **Fix.** Default replacement retains only a network required by an untargeted consumer, records/verifies its native identity in the existing home lifecycle record, and replaces the selected owned DB/ORDS/data/config/static resources. It does not switch to preservation or remove/disconnect e12-regression-db. Shared volume/secret consumers and standalone network removal remain guarded. The manual separates default overwrite from optional two-stack preservation.
 - **Verification.** Focused network-retention, owned-data selection and identity/retry assertions are added but not executed. Real legacy replacement and unrelated data/connectivity retention remain unverified for this correction. Keep open until verified; the closed sprint's earlier evidence is not retroactively changed.
+
+## BUG-196 — Existing-volume refusal does not identify the resource type
+
+- **Originating sprint** [E.31](PLAN.md#sprint-e31---install-and-replace-foundation-oracleapex-stacks-on-podman)
+- **Item** PBI-136, preservation-install error message
+- **Severity** medium
+- **Status** open — message correction implemented; tests not run by Product Owner instruction
+- **Discovered** 2026-12-13, post-closure Product Owner execution
+
+- **Symptom.** Repeating --install --preserve-existing --stack another reports Selected resource exists and is not scheduled for cleanup: apex-another-data. The Containers view does not show that persistent volume, making the error unclear. [User-provided view](progress/bugs/BUG-196-user-container-view.png). A read-only native volume inspection confirmed foundation/another ownership labels; the corresponding selected-container inventory was empty.
+- **Root cause.** The collision guard knows the native resource kind but omits it from its error text. Refusing to overwrite an existing volume under preservation is intentional; the defect is the explanation, not the data protection.
+- **Fix.** Include container/volume/network/secret in the error. For a volume, explain that it is persistent, survives deletion of a container, and is not overwritten by --preserve-existing. The manual identifies Podman Desktop's Volumes view and the read-only volume inspection command. By explicit PO clarification, no replacement option or automatic cleanup is added; preservation behavior is unchanged.
+- **Verification.** Source inspection only; no tests, installer or cleanup execution. Runtime verification remains pending under the no-tests instruction. Prior E.31 native passes do not qualify this message change.

@@ -668,7 +668,10 @@ def main(argv=None):
                 obj = podman.inspect(kind, name)
                 kept = (shared_networks | state_data.get('retained_networks', {})).get(name) if kind == 'network' and not args.preserve_existing else None
                 reuse = obj is not None and kept is not None and native_identity(kind, obj) == kept['identity']
-                require(obj is None or (kind, name) in selected or reuse, 'Selected resource exists and is not scheduled for cleanup: ' + name)
+                detail = (' This is a persistent Podman volume, not a container. Deleting a container does not delete its named volumes; '
+                          '--preserve-existing does not overwrite existing stack data.') if kind == 'volume' else ''
+                require(obj is None or (kind, name) in selected or reuse,
+                        'Selected ' + kind + ' exists and is not scheduled for cleanup: ' + name + '.' + detail)
         # Existing published ports are allowed only when their container is selected.
         released_ports = set()
         for (kind, name), obj in selected.items():

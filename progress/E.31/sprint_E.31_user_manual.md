@@ -342,6 +342,8 @@ The observed failure on 2026-12-13 was exit 137 in `apex-another-ords-install`; 
 
 ### Interrupted installation and restart
 
+If the error says `Selected volume exists and is not scheduled for cleanup: apex-another-data`, it identifies a **persistent Podman volume**, not a container. The volume can remain after its container is deleted and will appear in Podman Desktop's **Volumes** view rather than its Containers view. `--preserve-existing` keeps that existing data; the error does not delete it. Inspect the named object with `podman --connection apex-cicd volume inspect apex-another-data` before deciding what to keep or remove.
+
 Inspect with `list`, then use `verify` for a completed stack. If installation failed before completion, retain the cache and diagnose the last native stage. Selectively clean only that failed stack, then install it again with `--preserve-existing` so other stacks remain. Reusing an occupied selected name refuses. If all stack data is disposable, plain initialization performs the default full replacement. After replacement, recreate lesson schemas/apps and saved connections according to the lesson. If registry authentication is required, log in with native Podman's private prompt, then inspect state before choosing preservation or replacement.
 
 The E.31 [walkthrough](sprint_E.31_increment_demo.md), [gallery](screenshots/index.html), [requirement evidence](sprint_E.31_requirements_evidence.md) and [handover](sprint_E.31_handover.md) distinguish current verification from pending work.
