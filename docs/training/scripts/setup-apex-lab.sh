@@ -50,6 +50,13 @@ case "$1" in
     ;;
   --install)
     shift
+    # Deletion uses existing native cleanup and needs neither client downloads
+    # nor Oracle/APEX installation. Let the Python parser validate all options.
+    for option in "$@"; do
+      case "$option" in
+        --delete|--destroy) exec python3 scripts/apex-lab.py init --workspace "$@" ;;
+      esac
+    done
     install_tools
     exec python3 scripts/apex-lab.py init --workspace "$@"
     ;;

@@ -1,5 +1,13 @@
 # E.31 operating manual version history
 
+## 1.1.0
+
+Updated 2026-12-13 11:54 UTC
+
+1. Add default local printable HTML instance pages alongside the terminal summary, --no-html opt-out and offline summary regeneration.
+2. Add --delete/--destroy aliases for guarded selected-stack cleanup through the setup wrapper, with optional --dry-run and no reinstall.
+3. Record actual cached document generation and document-layout inspection separately from unrun installer, deletion and browser-control checks.
+
 ## 1.0.0
 
 Updated 2026-12-13 10:45 UTC

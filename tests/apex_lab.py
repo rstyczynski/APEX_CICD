@@ -82,7 +82,7 @@ def selection():
         plan.reset_mock()
         engine.return_value.inspect.side_effect = lambda kind, name: ({'Name': name} if kind == 'volume' else None)
         with patch.object(lab, 'archive_file') as archive, patch.object(lab, 'capacity_preflight') as capacity, contextlib.redirect_stdout(io.StringIO()) as output:
-            lab.main(['init', '--stack', 'another'])
+            lab.main(['init', '--stack', 'another', '--no-html'])
         assert 'STACK_EXISTS apex-cicd/foundation/another' in output.getvalue()
         assert 'Persistent Podman volume' in output.getvalue() and '--replace' in output.getvalue()
         assert 'No password record' in output.getvalue()

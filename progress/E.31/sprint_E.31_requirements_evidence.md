@@ -42,3 +42,7 @@ The manual/deck/Desktop additions satisfy the requested operating explanations a
 ## Current --replace contract
 
 The Product Owner’s later 13 December 2026 request supersedes implicit all-stack initialization and --preserve-existing/--overwrite. Normal installation reports an existing/partial selected stack with native properties and cached connection/password hints, explains --replace and leaves stack resources unchanged. An absent selected stack is created; explicit --replace recreates only that stack, retaining others. Historical qualification and closure stay unchanged. Current source, unrun fixture definitions, manual1.0.0/deck and shared prerequisites2.0.0 follow the [recorded PO decision](replace-contract-20261213.md). The update is delivered complete; runtime checks remain explicitly unrun at the PO’s request, with each untested path enumerated in that decision. Document artifact checks are separate.
+
+## HTML guide and deletion alias update
+
+The [manual1.1.0](sprint_E.31_user_manual.md) now explains default printable local HTML instance pages, --no-html, offline summary regeneration, and --delete/--destroy aliases for selected guarded cleanup without reinstalling. Existing terminal output is retained. [Source scope, actual document-generation observation and explicitly untested runtime paths](html-delete-update-20261213.md). No installer or native deletion/tests ran; no qualification or lifecycle transition is inferred.

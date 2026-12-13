@@ -1,0 +1,26 @@
+{
+  "inspected_utc": "2026-12-13T11:57:36.004024+00:00",
+  "document_sha256": "85ea99391574429ac4cc9c95928c8ae96b6eb58a622548bdb2cf4295e77871ef",
+  "instance": "apex-cicd/foundation/another",
+  "accounts": 7,
+  "copy_targets_resolve": true,
+  "password_values_present": false,
+  "file_mode": "0o600",
+  "directory_mode": "0o700",
+  "external_asset_count": 0,
+  "print_render": {
+    "renderer": "WeasyPrint70.0 with external assets disabled; temporary dependencies under /tmp",
+    "pages": 3,
+    "inspected_page_images": 3,
+    "observed": "Field labels and values remain together; account labels/commands legible; no clipping/overlap observed.",
+    "native_browser_or_printer": false
+  },
+  "observation": "Actual requested cached-summary document generation and regeneration, not an installer/test run.",
+  "untested": [
+    "--delete/--destroy runtime routing and native cleanup, including --dry-run",
+    "Automatic HTML integration during installation and verification",
+    "--no-html, alternate-cache, missing-cache, partial/removed-record and file-error variants",
+    "Native browser responsive layout, copy/fallback and print dialog/printer",
+    "Live instance readiness and authentication"
+  ]
+}

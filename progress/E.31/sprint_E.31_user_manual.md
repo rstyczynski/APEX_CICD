@@ -1,8 +1,8 @@
 # Install or replace a Foundation Podman stack
 
-Status: post-closure corrections and the connection/password summary have not been executed or tested by the agent, by Product Owner instruction. The Product Owner subsequently reported success and supplied the Podman Desktop observations below. Earlier formal qualification applies to its recorded source revision. E.31 / PBI-136.
+Status: post-closure installer/deletion behavior remains untested at the Product Owner’s request. The offline cached-summary command was executed only to create the requested HTML document; it contacted no engine or database. The Product Owner subsequently reported success and supplied the Podman Desktop observations below. Earlier formal qualification applies to its recorded source revision. E.31 / PBI-136.
 
-Version 1.0.0. [Changes and verification scope](manual-version-history.md).
+Version 1.1.0. [Changes and verification scope](manual-version-history.md).
 
 ## What the installer does
 
@@ -331,7 +331,37 @@ python3 scripts/apex-lab.py password --connection apex-cicd \
   --lab foundation --stack another get LAB_USER
 ```
 
-Passwords are saved before native resource creation. `PASSWORDS_SAVED` prints their private file location and instance record even if native installation later fails; it is not a readiness claim. A failed or removed instance may retain historical credentials. Cleanup retains the cache; replacement of the same instance key writes fresh defaults. The revised output is documented from source inspection and has not been executed under the no-tests instruction.
+Passwords are saved before native resource creation. `PASSWORDS_SAVED` prints their private file location and instance record even if native installation later fails; it is not a readiness claim. A failed or removed instance may retain historical credentials. Cleanup retains the cache; replacement of the same instance key writes fresh defaults. The offline cached-summary output and requested HTML generation were observed during document authoring. Installer and native verification/deletion behavior were not executed or tested.
+
+## Keep or print the HTML instance page
+
+The installer now keeps its terminal summary and also generates a standalone HTML reference page by default. It includes APEX links, Oracle Net connection details, the private password file/record and the same account labels above full copyable retrieval commands. It includes all seven Foundation accounts when the workspace is provisioned. No password values are included. Print styles and a Print / save as PDF button support keeping a paper copy; copy controls have a select-text fallback when the browser denies clipboard access. The page has no external assets or server dependency.
+
+The terminal prints `HTML_SUMMARY`, its full local file path and an open/print file URL. By default pages live in `~/.config/apex-cicd/instance-pages/`. A custom cache places them in the `instance-pages/` sibling directory beside that cache. The filename combines the lab/stack and a stable hash of the instance/cache selection. Pages are private mode0600, under a mode0700 parent, outside Git. Saving again replaces that selected page atomically. Keep or print your own copies as needed. The generated document is a snapshot, never authoritative configuration or a password store.
+
+New installation saves a cached-metadata page after saving generated defaults, before native installation. Successful verification refreshes it with the verification outcome and timestamp. Existing-stack reporting also saves a cached-hints page; missing-cache reports do not invent credentials or endpoint addresses. A failed install can therefore leave a useful cached page, without claiming readiness. Cleanup retains saved pages; older copies can become stale, so regenerate them after changes. A page-write warning does not roll back or restart a successful native installation.
+
+### Regenerate the page without installing
+
+The new summary action reads the selected private cache, prints the terminal summary and saves a fresh HTML page. It does not contact Podman or Oracle, verify live state, reinstall or remove anything. Run at an APEX_CICD checkout root. Select the same connection/lab/stack and custom `--cache` as the original installation:
+
+```bash
+python3 scripts/apex-lab.py summary --connection apex-cicd \
+  --lab foundation --stack another
+```
+
+The page is explicitly labeled as cached metadata. A missing selected cache record stops this regeneration request. The page itself includes its exact regeneration command with the selected cache path.
+
+### Disable automatic HTML generation
+
+Add `--no-html` to `--install`, `--check`, direct `init`/`verify`, or `summary`. This skips saving HTML and retains existing pages; it does not delete them. The following offline summary invocation prints only the selected cached information without contacting the VM or writing a page:
+
+```bash
+python3 scripts/apex-lab.py summary --connection apex-cicd \
+  --lab foundation --stack another --no-html
+```
+
+Tests were not run at the Product Owner’s request. The requested page for another was actually generated from cached metadata, and its print-layout document was inspected separately. Automatic creation during install/verify, the disable switch, browser copy/print controls, unavailable-cache/error/permission variants and native instance readiness are not established by that document-generation observation.
 
 ## Verify and open APEX
 
@@ -360,6 +390,27 @@ python3 scripts/apex-lab.py verify --stack second
 ```
 
 If verification reports a stale password, correct the cache using the actual server value and retry verification. Do not rerun initialization to repair a cache entry. `--stdin` exists for private automation input; do not put password values in command arguments or logs.
+
+## Delete a stack through the setup wrapper
+
+`--delete` and `--destroy` are equivalent aliases after `--install`. Either selects the existing guarded standalone cleanup for only `--stack` in the chosen connection/lab, rather than installing or recreating it. Database/APEX version and port options can remain on the command, but deletion does not use them. The wrapper skips client downloads. The Podman engine must already be reachable; deletion does not create/start a VM. Ownership, consumers, native identity and pending-cleanup guards still apply. Persistent database data, APEX static assets, ORDS configuration and the selected secret are removed; unrelated stacks remain. Password cache, saved HTML pages and image downloads remain. `--replace` cannot be combined with either deletion alias.
+
+The following is the user’s selected-stack deletion form. It discards another’s persisted data and does not install it afterward:
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --install \
+  --stack another --database-version 23.26.3 --apex-version 24.2 \
+  --db-port 1523 --http-port 8082 --delete
+```
+
+Use `--destroy` in place of `--delete` for the same operation. To inspect its removal plan without deletion, add `--dry-run`; it uses the same native ownership/consumer planning as standalone cleanup:
+
+```bash
+bash docs/training/scripts/setup-apex-lab.sh --install \
+  --stack another --destroy --dry-run
+```
+
+These aliases have not been executed or tested. No deletion was performed while implementing them.
 
 ## Remove selected stacks or the whole lab
 
@@ -428,4 +479,4 @@ If the error lists `volume apex-another-data`, it identifies a **persistent Podm
 
 Inspect with `list`, or rerun installation without `--replace` to read the selected native properties and cached connection/password hints. Use `verify` for an actual readiness/authentication check. If installation failed before completion, retain the cache and diagnose the last native stage. Add `--replace` only when intentionally discarding that selected stack’s data and reinstalling it while keeping other stacks. For all-stack removal, the standalone cleanup still requires `--all`. After replacement, recreate lesson schemas/apps and saved connections according to the lesson. If registry authentication is required, log in with native Podman’s private prompt, then inspect state before choosing replacement.
 
-[1.0.0](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.31/manual-version-history.md#100)
+[1.1.0](https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.31/manual-version-history.md#110)

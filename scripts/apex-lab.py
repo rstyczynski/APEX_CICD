@@ -6,6 +6,7 @@ import datetime
 import fcntl
 import getpass
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ import shlex
 import shutil
 import socket
 import stat
+from string import Template
 import subprocess
 import sys
 import tempfile
@@ -596,7 +598,83 @@ def password_location(args):
     return os.path.abspath(os.path.expanduser(args.cache))
 
 
-def connection_summary(args, record):
+
+def password_commands(args, record):
+    accounts = [('APEX ADMIN / INTERNAL', 'APEX_ADMIN_PASSWORD'), ('database SYSTEM', 'ORACLE_PASSWORD'),
+                ('database SYS (SYSDBA)', 'SYS_PASSWORD'), ('APEX_LISTENER', 'ORDS_PASSWORD'),
+                ('APEX_REST_PUBLIC_USER', 'APEX_REST_PUBLIC_USER_PASSWORD'), ('ORDS_PUBLIC_USER', 'ORDS_PUBLIC_USER_PASSWORD')]
+    if record.get('workspace'): accounts.insert(1, ('APEX LAB_USER / E1_DEV_C', 'LAB_USER'))
+    for label, account in accounts:
+        command = ['python3', 'scripts/apex-lab.py', 'password', '--connection', args.connection,
+                   '--lab', args.lab, '--stack', args.stack, '--cache', password_location(args), 'get', account]
+        yield label, shlex.join(command)
+
+
+def summary_command(args, *options):
+    return shlex.join(['python3', 'scripts/apex-lab.py', 'summary', '--connection', args.connection,
+                       '--lab', args.lab, '--stack', args.stack, '--cache', password_location(args), *options])
+
+
+def write_instance_page(args, record, verified=False, objects=None):
+    # Generated metadata snapshot only: never serialize the private record or its
+    # passwords. Cache supplies the existing home/path/permission/atomicity guard.
+    cache_path = Path(password_location(args))
+    suffix = hashlib.sha256((str(cache_path) + '\0' + key(args)).encode()).hexdigest()[:16]
+    page = Cache(cache_path.parent / 'instance-pages' / (args.lab + '-' + args.stack + '-' + suffix + '.html'))
+    esc = lambda value: html.escape(str(value), quote=True)
+    generated = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+    if record:
+        browser = 'http://127.0.0.1:' + str(record['http_port']) + '/ords/'
+        database = '//127.0.0.1:' + str(record['db_port']) + '/FREEPDB1'
+        links = '<a class="button primary" target="_blank" rel="noopener noreferrer" href="' + esc(browser) + '">Open APEX</a><a class="button" target="_blank" rel="noopener noreferrer" href="' + esc(browser + 'apex_admin') + '">Administration Services</a>'
+        versions = 'Recorded selection: Database ' + record['database_version'] + ' / APEX ' + record['apex_version'] + ' / ORDS ' + record['ords_version']
+        state = ('Native SQL/HTTP/private-account verification passed during this command. This is a timestamped snapshot, not a live health monitor.' if verified else
+                 'Cached connection details only. This command did not verify the VM, installed versions, service readiness or passwords. Partial installation and external changes can make these hints stale.')
+        if not record['active']: state += ' The cache marks this instance removed; credentials are historical.'
+        accounts = ''.join('<article class="account"><h3>' + esc(label) + '</h3><button class="copy" data-copy="password-' + str(i) + '">Copy command</button><pre><code id="password-' + str(i) + '">' + esc(command) + '</code></pre></article>' for i, (label, command) in enumerate(password_commands(args, record)))
+        cache_record = "stacks[" + repr(key(args)) + "].passwords"
+    else:
+        browser = database = 'Unavailable: no cached instance record'
+        links = ''; versions = 'Installed versions are not established'
+        state = 'Native resources exist, but this cache has no record for the instance. Requested installation ports do not establish its actual endpoints or credentials.'
+        accounts = '<p>No selected credential record is available. Inspect the instance and select its original cache; no password values or credentials were inferred.</p>'
+        cache_record = 'No record for ' + key(args)
+    inventory = ''
+    if objects:
+        inventory = '<section><h2>Resources observed during this command</h2><ul>' + ''.join('<li><strong>' + esc(kind) + '</strong> ' + esc(name) + '</li>' for kind, name in sorted(objects)) + '</ul><p>Names and presence alone do not prove ownership or readiness.</p></section>'
+    template = Template((ROOT / 'scripts/apex-instance-page.html').read_text())
+    content = template.substitute(instance=esc(key(args)),connection=esc(args.connection),lab=esc(args.lab),stack=esc(args.stack),generated=esc(generated),
+                                  state=esc(state),versions=esc(versions),browser=esc(browser),database=esc(database),links=links,
+                                  cache=esc(cache_path),cache_record=esc(cache_record),accounts=accounts,inventory=inventory,
+                                  regenerate=esc(summary_command(args)),no_html=esc(summary_command(args, '--no-html')),checkout=esc(ROOT))
+    with page.lock():
+        fd, pending = tempfile.mkstemp(prefix='.instance-page-', dir=page.path.parent)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                stream.write(content); stream.flush(); os.fsync(stream.fileno())
+            os.replace(pending, page.path)
+        finally:
+            if os.path.exists(pending): os.unlink(pending)
+    return page.path
+
+
+def instance_page(args, record, verified=False, objects=None):
+    if getattr(args, 'no_html', False):
+        print('HTML_SUMMARY_DISABLED: existing saved pages are retained.', flush=True)
+        return
+    try:
+        page = write_instance_page(args, record, verified=verified, objects=objects)
+    except (OSError, ValueError, KeyError) as error:
+        message = 'HTML summary could not be saved: ' + str(error) + '. Stack state is unchanged by this document failure; regenerate with: ' + summary_command(args)
+        if args.command == 'summary': raise RuntimeError(message) from error
+        print('HTML_SUMMARY_WARNING: ' + message, file=sys.stderr, flush=True)
+        return
+    print('HTML_SUMMARY: ' + str(page), flush=True)
+    print('  Open or print: ' + page.as_uri(), flush=True)
+    print('  Regenerate without installing: ' + summary_command(args), flush=True)
+
+
+def connection_summary(args, record, verified=False):
     print('\nINSTANCE_SUMMARY ' + key(args), flush=True)
     print('\nCONNECTION DETAILS', flush=True)
     print('  Podman connection: ' + args.connection, flush=True)
@@ -609,16 +687,11 @@ def connection_summary(args, record):
     print('\nPASSWORD RETRIEVAL', flush=True)
     print('  Retrieve a password only in a private interactive terminal (values omitted here).', flush=True)
     print('  Run retrieval commands from this checkout root; never record, redirect or share their secret output.', flush=True)
-    accounts = [('APEX ADMIN / INTERNAL', 'APEX_ADMIN_PASSWORD'), ('database SYSTEM', 'ORACLE_PASSWORD'),
-                ('database SYS (SYSDBA)', 'SYS_PASSWORD'), ('APEX_LISTENER', 'ORDS_PASSWORD'),
-                ('APEX_REST_PUBLIC_USER', 'APEX_REST_PUBLIC_USER_PASSWORD'), ('ORDS_PUBLIC_USER', 'ORDS_PUBLIC_USER_PASSWORD')]
-    if record.get('workspace'): accounts.insert(1, ('APEX LAB_USER / E1_DEV_C', 'LAB_USER'))
-    for label, account in accounts:
-        command = ['python3', 'scripts/apex-lab.py', 'password', '--connection', args.connection,
-                   '--lab', args.lab, '--stack', args.stack, '--cache', password_location(args), 'get', account]
+    for label, command in password_commands(args, record):
         print('\n  ' + label, flush=True)
-        print('    ' + shlex.join(command), flush=True)
+        print('    ' + command, flush=True)
     print('', flush=True)
+    instance_page(args, record, verified=verified)
 
 
 def existing_stack_summary(args, objects, record, pending):
@@ -647,6 +720,7 @@ def existing_stack_summary(args, objects, record, pending):
     else:
         print('  No password record for this instance in ' + password_location(args) +
               '; connection ports/passwords cannot be inferred from requested install options.', flush=True)
+        instance_page(args, None, objects=objects)
     if pending:
         print('  Pending cleanup selection: ' + ', '.join(sorted(pending)) +
               '. Resume that original selection; no pending cleanup was resumed by this inspection.', flush=True)
@@ -687,25 +761,31 @@ def verify(args, record):
     print('PRIVATE_PASSWORDS_OK (values omitted); ORDS=' + version[1])
     if record.get('workspace'): print('APEX_TRAINING_LAB_READY')
     print('STACK_READY ' + key(args) + ' Database=' + record['database_version'] + ' APEX=' + record['apex_version'] + ' ORDS=' + record['ords_version'] + ' http://127.0.0.1:' + str(args.http_port) + '/ords/ //127.0.0.1:' + str(args.db_port) + '/FREEPDB1', flush=True)
-    connection_summary(args, record)
+    connection_summary(args, record, verified=True)
 
 
 def parser():
     result = argparse.ArgumentParser(description=__doc__)
     commands = result.add_subparsers(dest='command', required=True)
-    for command in ('init', 'cleanup', 'list', 'verify', 'password'):
+    for command in ('init', 'cleanup', 'list', 'verify', 'password', 'summary'):
         p = commands.add_parser(command)
         p.add_argument('--connection', default='apex-cicd')
         p.add_argument('--lab', type=identifier, default='foundation')
         p.add_argument('--cache', default=str(Path.home() / '.config/apex-cicd/passwords.json'))
-        if command in ('init', 'verify', 'password'): p.add_argument('--stack', type=identifier, default='default')
+        if command in ('init', 'verify', 'password', 'summary'): p.add_argument('--stack', type=identifier, default='default')
+        if command in ('init', 'verify', 'summary'):
+            p.add_argument('--no-html', action='store_true', help='Skip default HTML instance-page generation; leave existing saved pages untouched.')
         if command == 'init':
             p.add_argument('--database-version', default='23.26.3')
             p.add_argument('--apex-version', default='24.2')
             p.add_argument('--db-port', type=int, default=1521)
             p.add_argument('--http-port', type=int, default=8080)
-            p.add_argument('--replace', action='store_true',
-                           help='Replace only the selected --stack and its data. Without this option, report an existing stack and leave it unchanged.')
+            action = p.add_mutually_exclusive_group()
+            action.add_argument('--replace', action='store_true',
+                                help='Replace only the selected --stack and its data. Without this option, report an existing stack and leave it unchanged.')
+            action.add_argument('--delete', '--destroy', dest='delete', action='store_true',
+                                help='Delete only the selected --stack and its persisted data through guarded cleanup; do not install it again.')
+            p.add_argument('--dry-run', action='store_true', help='With --delete/--destroy, print the guarded cleanup plan without deletion.')
             p.add_argument('--workspace', action='store_true')
         elif command == 'cleanup':
             which = p.add_mutually_exclusive_group(required=True)
@@ -724,7 +804,23 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.command == 'init':
+        if args.delete:
+            # The setup wrapper accepts --install ... --delete/--destroy as a
+            # selected cleanup request, never as deletion followed by install.
+            args.command = 'cleanup'
+            args.stack = [args.stack]
+            args.all = False
+        else:
+            require(not args.dry_run, '--dry-run requires --delete/--destroy on initialization; use standalone cleanup for other removal plans.')
     cache = Cache(args.cache)
+    if args.command == 'summary':
+        # Offline regeneration from private cached metadata, not a native check.
+        with cache.lock():
+            record = cache.read()['stacks'].get(key(args))
+            require(record is not None, 'No cached instance; select the original connection/lab/stack/cache before generating a page.')
+            connection_summary(args, record)
+        return
     if args.command == 'init':
         validate_versions(args.database_version, args.apex_version)
         args.ords_version, args.ords_image = ORDS_CATALOG[args.apex_version]
@@ -859,6 +955,7 @@ def main(argv=None):
         record['passwords']['ORDS_PUBLIC_USER_PASSWORD'] = record['passwords']['ORDS_PASSWORD']
         data['stacks'][key(args)] = record; cache.write(data)
         print('PASSWORDS_SAVED: private file ' + password_location(args) + '; record ' + key(args) + '; values omitted. Retained even if native installation fails.', flush=True)
+        instance_page(args, record)
         with credential_env(args, record) as env:
             network_name = names(args.lab, args.stack)['network'][0]
             kept = state_data.get('retained_networks', {}).get(network_name) if replacing else None
