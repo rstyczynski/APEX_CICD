@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "cli",
+    "signInCopyBlocks": 2,
+    "defaultCheckoutHelperHelp": "passed",
+    "customCheckoutPreservedHelperHelp": "passed",
+    "passwordRetrieved": false,
+    "version": "3.3.1",
+    "viewports": [
+      1440,
+      390
+    ]
+  },
+  {
+    "mode": "vscode",
+    "signInCopyBlocks": 2,
+    "defaultCheckoutHelperHelp": "passed",
+    "customCheckoutPreservedHelperHelp": "passed",
+    "passwordRetrieved": false,
+    "version": "3.3.1",
+    "viewports": [
+      1440,
+      390
+    ]
+  }
+]

@@ -812,14 +812,15 @@ were already applied. Continue to the baseline check.</p>
 </p>
 <p>Sign in as <code>LAB_USER</code>. For the E.31 default stack,
 retrieve only that account from the private home cache in a private
-interactive terminal. The command below uses the lab setup checkout from
-the shared prerequisites (normally
-<code>$HOME/apex-cicd-training-progress</code>); replace this path if
-you chose another directory. It prints the selected cached value and
-refuses redirected output. Do not record the terminal or paste the value
-into chat.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">APEX_TRAINING_CHECKOUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/apex-cicd-training-progress&quot;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$APEX_TRAINING_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
+interactive terminal. Use the same E.32 setup checkout selected in <a href="#check-the-tools-before-you-start">Set up Java and SQLcl</a>. The
+command reuses <code>FOUNDATION_CHECKOUT</code>, defaulting to
+<code>$HOME/foundation-setup</code> in a new terminal. If you chose
+another directory, set <code>FOUNDATION_CHECKOUT</code> to that existing
+checkout first. It prints the selected cached value and refuses
+redirected output. Do not record the terminal or paste the value into
+chat.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">FOUNDATION_CHECKOUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${FOUNDATION_CHECKOUT</span><span class="op">:-</span><span class="va">$HOME</span>/foundation-setup<span class="va">}</span><span class="st">&quot;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--connection</span> apex-cicd <span class="at">--lab</span> foundation <span class="at">--stack</span> default get LAB_USER</span></code></pre></div>
 <p>Use the same <code>--cache</code> path if you selected a custom home
 cache. If the password was changed on the server, update the cache using
@@ -1408,10 +1409,12 @@ after SQLcl reports
 <p>If prompted, sign in as <code>LAB_USER</code> with the password you
 used for <a href="#confirm-the-baseline">the baseline</a>. For the E.31
 default stack, repeat the private-cache lookup from that step in your
-private interactive terminal; keep the same setup checkout and any
-custom <code>--cache</code> selection.</p>
-<div class="sourceCode" id="cb64"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$APEX_TRAINING_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--connection</span> apex-cicd <span class="at">--lab</span> foundation <span class="at">--stack</span> default get LAB_USER</span></code></pre></div>
+private interactive terminal; reuse the same E.32
+<code>FOUNDATION_CHECKOUT</code> and any custom <code>--cache</code>
+selection.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="va">FOUNDATION_CHECKOUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${FOUNDATION_CHECKOUT</span><span class="op">:-</span><span class="va">$HOME</span>/foundation-setup<span class="va">}</span><span class="st">&quot;</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--connection</span> apex-cicd <span class="at">--lab</span> foundation <span class="at">--stack</span> default get LAB_USER</span></code></pre></div>
 <p>For an operator-supplied PDB, use the <code>LAB_USER</code> password
 you saved during <a href="#run-initialization">workspace
 initialization</a> or received from your lab operator.</p>
@@ -1460,7 +1463,7 @@ lesson · E.30 Partner branches and releases (CLI)</a></p>
 lesson · E.30 Partner branches and releases (VS Code)</a></p>
 </div>
 </section>
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v3.3.0/progress/E.29/sprint_E.29_lesson.md#version-history">3.3.0</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v3.3.1/progress/E.29/sprint_E.29_lesson.md#version-history">3.3.1</a></footer>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }

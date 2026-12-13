@@ -1305,3 +1305,15 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Symptom and cause.** The local preview displayed the future release tag. The clone stopped before setting the progress path, causing initialization to look for scripts at the filesystem root.
 - **Fix.** The local page calls the checkout helper, which seeds an isolated checkout from the published tag and applies the current lab scripts. The hosted checkout block keeps the release pin. Initialization reports a missing progress path directly.
 - **Verification.** Replayed checkout, all ten tool checks, initialization and scoped cleanup from an empty Bash session on local Podman.
+
+## BUG-202 — E.29 password lookup assumes an uncreated setup checkout
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, CLI and VS Code baseline/update sign-in
+- **Severity** medium
+- **Status** fixed locally; publication verification pending
+- **Discovered** 2026-12-13, Product Owner execution of lesson 3.3.0
+- **Symptom.** The displayed LAB_USER password command fails with Python Errno 2 because `$HOME/apex-cicd-training-progress/scripts/apex-lab.py` is absent.
+- **Cause.** The lesson's E.32 entry acquires `$HOME/foundation-setup`, but password lookup introduced a different assumed lab setup checkout.
+- **Fix.** Reuse the E.32 FOUNDATION_CHECKOUT in both sign-in blocks; default to `$HOME/foundation-setup` only when unset/empty and preserve a custom selection. No lab reinstall or password reset is needed.
+- **Verification.** Confirmed the existing E.32 checkout contains scripts/apex-lab.py and its native password --help subcommand executes. Both rendered-mode copy blocks and publication are checked in [the correction receipt](progress/E.29/tests/bug202-password-checkout.md). No password value is retrieved into tool output.

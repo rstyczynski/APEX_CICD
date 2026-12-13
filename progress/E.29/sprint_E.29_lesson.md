@@ -421,11 +421,11 @@ On a rerun, `Run: 0` means all 36 changesets in this ZIP were already applied. C
 
 <p class="local-preview" hidden><a data-e29-app target="_blank" rel="noopener">Open your E.29 app</a></p>
 
-Sign in as `LAB_USER`. For the E.31 default stack, retrieve only that account from the private home cache in a private interactive terminal. The command below uses the lab setup checkout from the shared prerequisites (normally `$HOME/apex-cicd-training-progress`); replace this path if you chose another directory. It prints the selected cached value and refuses redirected output. Do not record the terminal or paste the value into chat.
+Sign in as `LAB_USER`. For the E.31 default stack, retrieve only that account from the private home cache in a private interactive terminal. Use the same E.32 setup checkout selected in [Set up Java and SQLcl](#check-the-tools-before-you-start). The command reuses `FOUNDATION_CHECKOUT`, defaulting to `$HOME/foundation-setup` in a new terminal. If you chose another directory, set `FOUNDATION_CHECKOUT` to that existing checkout first. It prints the selected cached value and refuses redirected output. Do not record the terminal or paste the value into chat.
 
 ```bash
-APEX_TRAINING_CHECKOUT="$HOME/apex-cicd-training-progress"
-python3 "$APEX_TRAINING_CHECKOUT/scripts/apex-lab.py" password \
+FOUNDATION_CHECKOUT="${FOUNDATION_CHECKOUT:-$HOME/foundation-setup}"
+python3 "$FOUNDATION_CHECKOUT/scripts/apex-lab.py" password \
   --connection apex-cicd --lab foundation --stack default get LAB_USER
 ```
 
@@ -1026,10 +1026,11 @@ SQL
 
 ### Confirm the Home page update
 
-If prompted, sign in as `LAB_USER` with the password you used for [the baseline](#confirm-the-baseline). For the E.31 default stack, repeat the private-cache lookup from that step in your private interactive terminal; keep the same setup checkout and any custom `--cache` selection.
+If prompted, sign in as `LAB_USER` with the password you used for [the baseline](#confirm-the-baseline). For the E.31 default stack, repeat the private-cache lookup from that step in your private interactive terminal; reuse the same E.32 `FOUNDATION_CHECKOUT` and any custom `--cache` selection.
 
 ```bash
-python3 "$APEX_TRAINING_CHECKOUT/scripts/apex-lab.py" password \
+FOUNDATION_CHECKOUT="${FOUNDATION_CHECKOUT:-$HOME/foundation-setup}"
+python3 "$FOUNDATION_CHECKOUT/scripts/apex-lab.py" password \
   --connection apex-cicd --lab foundation --stack default get LAB_USER
 ```
 
@@ -1076,6 +1077,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.3.1 · Updated 2026-12-13 21:12 UTC+0100
+
+1. Both LAB_USER sign-in steps reuse the existing E.32 setup checkout (`FOUNDATION_CHECKOUT`, default `$HOME/foundation-setup`) instead of assuming a second checkout at `$HOME/apex-cicd-training-progress`. Preserve an explicitly selected custom setup path. [BUG-202](../../BUGS.md#bug-202--e29-password-lookup-assumes-an-uncreated-setup-checkout) · [Verification](tests/bug202-password-checkout.md)
 
 ### 3.3.0 · Updated 2026-12-13 20:40 UTC+0100
 
