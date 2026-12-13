@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-13T10:50:52.532576+00:00",
+  "time": "2026-12-13T11:15:26.011316+00:00",
   "method": "Static document link/filesystem/fragment inspection only; no installer execution or tests.",
   "links": [
     {
@@ -129,6 +129,16 @@
     },
     {
       "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "#capture-11",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-replace-2.0.0.png",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
       "link": "alpha-administration-start.png",
       "resolves": true
     },
@@ -149,7 +159,7 @@
     },
     {
       "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
-      "link": "#capture-10",
+      "link": "#capture-11",
       "resolves": true
     },
     {
@@ -469,12 +479,62 @@
     },
     {
       "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "#capture-11",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-replace-2.0.0.png",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-replace-2.0.0.png",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "../tests/replace-publication.html#live-replacement-guidance",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "prerequisites-live-replace-2.0.0.png",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
+      "link": "#capture-10",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
       "link": "#capture-1",
       "resolves": true
     },
     {
       "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/screenshots/index.html",
       "link": "#top",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/tests/replace-publication.html",
+      "link": "../screenshots/index.html",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/tests/replace-publication.html",
+      "link": "../replace-contract-20261213.md",
+      "resolves": true
+    },
+    {
+      "page": "/Users/rstyczynski/projects/APEX_CICD/progress/E.31/tests/replace-publication.html",
+      "link": "replace-publication.json",
       "resolves": true
     },
     {
@@ -514,5 +574,5 @@
     }
   ],
   "unresolved": [],
-  "limits": "Browser gallery rendering/navigation not repeated under the recorded file-URL policy restriction."
+  "limits": "Published prerequisite native browser instructions/footer/changelog observed separately. Local gallery browser preview remains unperformed under its earlier file-URL policy restriction."
 }

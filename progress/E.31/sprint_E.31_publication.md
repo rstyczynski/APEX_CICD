@@ -17,3 +17,9 @@ The accepted design requires affected initialization, preservation, cache, spars
 ## Release handling
 
 Incomplete checkpoints stayed local while old live instructions still recommended --install retry and platform.env. After independent content readiness and complete native/UI evidence, source and Pages were pushed as one coordinated release. Main push completed to e65986f0; Pages immediately followed to a5864de3, then the actual build/served bytes/navigation were checked. No force push or history rewrite. The short build/cache propagation interval is not represented as instant atomic publication. Final lifecycle/evidence commits follow separately; source push alone was never treated as proof of live publication.
+
+## Current prerequisite2.0.0 — explicit --replace contract
+
+The PO superseded implicit all-stack replacement with existing-stack reporting and explicit selected --replace. Main12b9447b publishes source/manual/deck and matching prerequisite2.0.0; Pages645a7a0e changes only the prerequisite index. Pages build completed2026-12-13 11:09:36UTC. Served bytes equal the source exactly. Native Chrome visibly verified the changed local-lab instructions and followed the2.0.0 footer to the matching rendered GitHub#200 changelog. [Publication observation](tests/replace-publication.html), [receipt](tests/replace-publication.json), [gallery](screenshots/index.html).
+
+No installer or tests ran at the PO’s request. Earlier1.3.0/native qualification remains historical. Current runtime paths and intentionally unrun checks are enumerated in [the contract decision](replace-contract-20261213.md). The closed sprint and qualification companion remain unchanged. The final evidence/archive bunch records completed delivery without claiming runtime testing.

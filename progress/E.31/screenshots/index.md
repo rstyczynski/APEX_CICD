@@ -21,3 +21,5 @@
 9. [User-provided Podman Desktop: volumes](podman-desktop-volumes.png) — Three named another volumes are present; sizes N/A; capture time unavailable; received 2026-12-13. Requirements: PBI-136 / FR-26 operating guidance; user observation only, no new functional qualification. [Evidence](../tests/podman-desktop-user-observation.html#volumes)
 
 10. [User-provided Podman Desktop: networks](podman-desktop-networks.png) — apex-another-net and bridge are present with bridge driver; capture time unavailable; received 2026-12-13. Requirements: PBI-136 / FR-26 operating guidance; user observation only, no new functional qualification. [Evidence](../tests/podman-desktop-user-observation.html#networks)
+
+11. [Live prerequisite2.0.0 replacement instructions](prerequisites-live-replace-2.0.0.png) — Actual published page explains existing-stack reporting and explicit selected --replace; no installer was run. Requirements: PO revised operating contract / FR-26 / tutorial publication guidance. [Evidence](../tests/replace-publication.html#live-replacement-guidance)

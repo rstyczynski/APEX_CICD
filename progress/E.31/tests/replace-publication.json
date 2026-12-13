@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-13T11:11:44.934596+00:00",
+  "main_source_commit": "12b9447b4fea9752a58b7b9325b0723341a59a9f",
+  "pages_commit": "645a7a0eed9a0285d14557cc9294c8c8e360abde",
+  "pages_build_status": "built",
+  "pages_build_updated_utc": "2026-12-13T11:09:36Z",
+  "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/",
+  "source_sha256": "213c862874c98b0a9d4d2e42261cb77c92928c47e23e34265e724dfeeff1f92f",
+  "served_sha256": "213c862874c98b0a9d4d2e42261cb77c92928c47e23e34265e724dfeeff1f92f",
+  "source_matches_served": true,
+  "footer_version": "2.0.0",
+  "browser_observations": [
+    "Actual Chrome opened live prerequisite page and clicked local Podman chapter link.",
+    "Visible instructions report existing resources unchanged and require --replace for selected recreation.",
+    "Direct viewport captured, persisted from accessible native tool output.",
+    "Clicked footer2.0.0 and observed GitHub main version history#200 with matching contract change and explicit unrun-runtime note."
+  ],
+  "screenshot": "../screenshots/prerequisites-live-replace-2.0.0.png",
+  "limits": "Documentation publication only. No installer, native stack operation, unit/integration/regression or source syntax/compile checks ran. Local gallery browser preview remains unperformed under its earlier file-URL restriction."
+}

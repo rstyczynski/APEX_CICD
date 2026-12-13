@@ -123,5 +123,13 @@
     "evidence": "../tests/podman-desktop-user-observation.html#networks",
     "provenance": "podman-desktop-provenance.json",
     "captured_utc": null
+  },
+  {
+    "file": "prerequisites-live-replace-2.0.0.png",
+    "interaction": "Live prerequisite2.0.0 replacement instructions",
+    "observed": "Actual published page explains existing-stack reporting and explicit selected --replace; no installer was run",
+    "requirements": "PO revised operating contract / FR-26 / tutorial publication guidance",
+    "evidence": "../tests/replace-publication.html#live-replacement-guidance",
+    "captured_utc": "2026-12-13T11:10:35.827Z"
   }
 ]

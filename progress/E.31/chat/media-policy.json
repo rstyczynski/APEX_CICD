@@ -515,6 +515,12 @@
       "sha256": "565b7eec08c788f3ab6c4371362dbf976fe3c91b4f291fae7741638b8f62c96c",
       "pixelIdentity": "(1280, 720)cf8fcf7ae3b8bc8888c1908a84165fa4607d25db911869bc11e982f02fac258d",
       "source": "Visually inspected updated E.31 --replace slide render, presentation material only; no passwords."
+    },
+    {
+      "file": "prerequisites-live-replace-2.0.0.png",
+      "sha256": "58f2f366e6f6d489ef0f44d3a189354167f12c05c016cd98d431c6275ad9725c",
+      "pixelIdentity": "(1464, 828)aff1ebd8de0398c647baffc7f325c56b2fe1545f48d97b9921fa98e89b3735f8",
+      "source": "Actual native Chrome published prerequisite2.0.0 viewport, visually inspected; explicit --replace instructions, no secrets."
     }
   ]
 }
