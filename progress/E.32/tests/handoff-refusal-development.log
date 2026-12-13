@@ -1,0 +1,7 @@
+stale exit=2 next marker absent
+
+FOUNDATION_REFUSED: Selected git executable is stale or unavailable. Rerun explicit setup/--use before exporting the environment.
+
+missing exit=127 next marker absent
+
+/bin/bash: /private/tmp/foundation-missing-checkout/scripts/foundation.sh: No such file or directory

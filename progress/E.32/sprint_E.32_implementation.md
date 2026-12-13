@@ -1,0 +1,25 @@
+# Sprint E.32 implementation
+
+Status: construction reviewed in rounds1–3; formal quality and visual acceptance pending. [Design](sprint_E.32_design.md) · [Requirements](sprint_E.32_requirements_evidence.md) · [Operating reference](sprint_E.32_user_manual.md).
+
+## PBI-137
+
+`scripts/foundation.sh` starts from its own location, discovers native macOS Homebrew with a minimal PATH, and bootstraps Python only for explicit setup. `foundation.py` uses native Homebrew resolution/install/upgrade and the existing qualified Oracle/Temurin pins, supports latest-stable/explicit version/retained executable selection and stores private mode0600 home configuration. Existing selections remain unless explicitly changed; a failed selection leaves the prior file intact. `env` supplies shell-quoted native bin paths and JAVA_HOME. Newer clients coexist with qualified lesson builds; no project metadata changes.
+
+The first real native run found a cask-path defect and a host libkrun dependency-link conflict. [BUG-199 and operational record](sprint_E.32_bugs.md) distinguish the corrected adapter from native host behavior. Actual latest-stable retry resolves Bash5.3.20, Git2.56.1, gh2.107.0, Python3.15.3, Java27.0.1.1, Podman6.2.1 and SQLcl26.3.2.330.1443. The separate checksum-pinned private vendor selection observes Java21.0.12.1+1-LTS and SQLcl25.4.1.0/build25.4.1.022.0618. These are development observations, not the formal current-candidate quality gate.
+
+## PBI-138
+
+`check` probes selected executables and independently checks repository role/operation API permission and noninteractive Git HTTPS. E.29/E.30 add committed Git metadata versus qualified full SQLcl build and actual Java handoff. Source, SQLcl and Java diagnostics remain separate. Selected local target descriptors refer to an existing E.31 private record; native connection/VM, container ownership, both endpoint bindings, exact network identity and ORDS pool must agree. Existing endpoint/Oracle identity/APEX/workspace checks execute through explicitly selected tools. No database or Podman installation/start/reset/deployment/cleanup is called by readiness. Private Oracle diagnostics are suppressed to safe native codes.
+
+One timestamped safe snapshot feeds the numbered terminal summary and escaped, offline printable HTML. `--no-html` and `report --snapshot ... --html ...` separate display generation from live checks. Reports label historical regeneration and distinguish HTTP from Oracle Net. Configuration/credential references and next steps appear without passwords. [Native development readiness](tests/dev-readiness.log) passes actual Oracle23.26.3.0.0, FREE/FREEPDB1, APEX24.2 VALID and ordinary E1_DEV_C/LAB_USER, with independently bound ORDS/static response. The actual hosted E.32 read-token scenario refuses publication while allowing Git HTTPS. Final exact-source qualification is still required.
+
+## Native boundaries and decisions
+
+Homebrew/vendor installers own tool distribution. Git/GitHub own source/authentication/permissions, SQLcl PROJECT owns all native project operations, and existing E.31 commands own database stack lifecycle/capacity. No second package manager, pipeline or lab control plane is introduced. Existing E.31 code/semantics and historical sprint artifacts are unchanged.
+
+Implementation decisions: retain configured versions by default and require explicit selection to change them; resolve the Homebrew cask to the real vendor sql executable rather than introduce a shim; normalize only Temurin’s `-LTS` build label while preserving the full observed value in reports. Multiple versions can coexist and actual native checks, rather than a cached success, decide readiness.
+
+## Validation and remaining work
+
+Seventeen focused unit methods pass during development; their doubles establish contracts only. Native latest/default setup, qualified E.29 selection and selected target checks pass separately. The complete native harness and delivery selector are implemented for the formal A2/A3 sequence. [Test record](sprint_E.32_tests.md) owns formal results, source freshness and limits. [Capture gap](screenshots/capture-gap.md) records the current external UI access failure. No browser/print acceptance, presentation inspection, PBI completion or sprint closure is claimed. Token accounting is not exposed and is not invented.

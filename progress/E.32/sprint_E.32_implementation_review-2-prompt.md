@@ -1,0 +1,5 @@
+# E.32 construction recheck
+
+Round:E.32 construction2 prompt. Revision:e8d5f96f933bb6c8e84c94dd22e2125246d2302d plus scoped working construction corrections. foundation.py SHA256 9c6728836709a664faab9010f54ebaa011a37f0e71426f246917998a7499080a. Reviewer:gpt-6.2-astra high; read only. Scope:all construction1 findings and phase exit, not final quality/handover acceptance. Inputs:[review1](sprint_E.32_implementation_review-1.md), [response](sprint_E.32_implementation_review-1-response.md), current source/tests/shared prerequisites and changelog, shared existing_target.py explicit-client handoff, check_delivery.py. Unit development selectors pass17 methods. Native full current-candidate/hosted rerun and UI gates remain pending.
+
+Status table:R1-H1/H2/M1/M2/M3/M4 corrected working source; independent recheck pending. Verify each against current code/tests and report any remaining defect or explicit closure. No file edits or external actions. UI host failure is documented and does not excuse implementation defects.

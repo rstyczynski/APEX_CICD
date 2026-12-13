@@ -99,3 +99,9 @@ progress/E.31/tests/*.log whitespace=-blank-at-eol,-blank-at-eof
 progress/E.31/test_run_*.log whitespace=-blank-at-eol,-blank-at-eof
 progress/E.31/*_review-*.md whitespace=-blank-at-eol,-blank-at-eof
 progress/E.31/chat/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# E.32 original independent reviewer Markdown uses intentional hard line breaks.
+progress/E.32/*_review-*.md whitespace=-blank-at-eol
+# Native logs and structured snapshots preserve original line endings and output.
+progress/E.32/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof
+progress/E.32/**/*.jsonl -text

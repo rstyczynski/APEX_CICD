@@ -1,0 +1,11 @@
+test_api_permission_and_git_transport_are_independent (__main__.Contracts.test_api_permission_and_git_transport_are_independent) ... ok
+test_crossed_endpoint_same_oracle_names (__main__.Contracts.test_crossed_endpoint_same_oracle_names) ... ok
+test_html_escape_and_historical_label (__main__.Contracts.test_html_escape_and_historical_label) ... ok
+test_missing_dependencies_aggregate_not_pass (__main__.Contracts.test_missing_dependencies_aggregate_not_pass) ... ok
+test_no_html_and_regenerate_no_probe (__main__.Contracts.test_no_html_and_regenerate_no_probe) ... ok
+test_wrong_sqlcl_and_java_refusal_blocks_sql (__main__.Contracts.test_wrong_sqlcl_and_java_refusal_blocks_sql) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK

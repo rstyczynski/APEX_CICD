@@ -1,0 +1,3 @@
+# E.32 construction round3 recheck
+
+Round:E.32 construction3 prompt. Revision:e8d5f96f933bb6c8e84c94dd22e2125246d2302d plus scoped working corrected caller handoffs. Reviewer:gpt-6.2-astra high; read only. Scope:remaining R1-M1 plus final construction exit. Inputs:round2 original/response, prerequisites HTML all three env handoffs, user manual env block, native selector, actual tests/handoff-refusal-development.log. Status table:R1-M1 corrected working caller; independent recheck pending. Other initial findings verified in round2. Verify missing checkout/stale selection cannot enter dependent command and every standalone block defines required path. No external actions or edits. Formal source-bound native and final UI qualification remain phase4, not waived.

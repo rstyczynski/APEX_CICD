@@ -1,0 +1,11 @@
+test_explicit_and_unavailable_no_substitution (__main__.Selection.test_explicit_and_unavailable_no_substitution) ... ok
+test_metadata_authority_and_unknown_release (__main__.Selection.test_metadata_authority_and_unknown_release) ... ok
+test_override_and_safe_environment (__main__.Selection.test_override_and_safe_environment) ... ok
+test_private_state_rejects_checkout_symlink_and_permissions (__main__.Selection.test_private_state_rejects_checkout_symlink_and_permissions) ... ok
+test_setup_readiness_separation (__main__.Selection.test_setup_readiness_separation) ... ok
+test_unsupported_before_any_subprocess (__main__.Selection.test_unsupported_before_any_subprocess) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK

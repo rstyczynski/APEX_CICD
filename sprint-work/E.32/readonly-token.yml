@@ -1,0 +1,42 @@
+name: Foundation read-only token refusal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readonly-token:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Read exact sprint source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Select native macOS tools
+        run: |
+          brew install bash git gh python
+          for tool in bash git gh python3; do command -v "$tool"; "$tool" --version; done
+      - name: Verify genuine limited-token refusal before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          E32_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          gh auth setup-git
+          set +e
+          bash scripts/foundation.sh check --lesson E28 --operation publish \
+            --config "$HOME/.config/apex-cicd/foundation-readonly.json" \
+            --use bash="$(command -v bash)" --use git="$(command -v git)" \
+            --use gh="$(command -v gh)" --use python="$(command -v python3)" \
+            --repo "$E32_REPOSITORY:write" --output "$RUNNER_TEMP/readonly-token"
+          result=$?
+          set -e
+          test "$result" = 1
+          python3 tests/foundation_readiness_assertions.py "$RUNNER_TEMP/readonly-token.json" "$E32_REPOSITORY"
+      - name: Preserve safe observation snapshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: readonly-token-refusal
+          path: ${{ runner.temp }}/readonly-token.*
+          if-no-files-found: error

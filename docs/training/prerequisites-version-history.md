@@ -2,6 +2,14 @@
 
 2.0.0 records the PO’s explicit-replacement CLI revision; 1.3.0 retains original E.31 qualification; deployment and live verification are recorded in progress/E.31/sprint_E.31_publication.md. Earlier editions retain their recorded history.
 
+## 2.1.0
+
+Source draft updated 2026-12-13 UTC. Publication and final visual verification pending.
+
+1. Add native macOS latest-stable/explicit/retained tool selections with private home configuration and printable reports.
+2. Replace both prepared-cache PATH handoffs with validated selected executable exports and preserve the lesson’s exact Java/SQLcl builds. [E.32 verification](../../progress/E.32/sprint_E.32_tests.md).
+3. Keep tool installation separate from existing stack creation/readiness and preserve the explicit selected --replace/--delete contract.
+
 ## 2.0.0
 
 Updated 2026-12-13 10:45 UTC

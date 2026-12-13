@@ -43,21 +43,27 @@ python3 --version</code></pre>
     <p>For the local lab, also confirm Podman is on PATH.</p>
     <pre><code>podman --version</code></pre>
 
-    <h3 id="macos-tools">Install the tools on macOS</h3>
-    <ul>
-      <li><strong>Git.</strong> If Git is missing, install Apple’s Command Line Tools. macOS already supplies Bash. <a href="https://developer.apple.com/documentation/xcode/installing-the-command-line-tools">Apple installation instructions</a></li>
-      <li><strong>GitHub CLI.</strong> Use the macOS installer or run the Homebrew command below if you already use Homebrew. <a href="https://cli.github.com/">GitHub CLI installation</a></li>
-      <li><strong>Python.</strong> Use the macOS installer for Python 3.11 or later. <a href="https://www.python.org/downloads/macos/">Python downloads</a></li>
-      <li><strong>Podman.</strong> Use the macOS installer. The local lab setup creates the exercise VM. <a href="https://podman.io/docs/installation#macos">Podman installation</a></li>
-      <li><strong>VS Code.</strong> Install the macOS app for VS Code mode and follow the instructions there if you want the terminal launcher. <a href="https://code.visualstudio.com/docs/setup/mac">VS Code installation</a></li>
-    </ul>
+    <h3 id="macos-tools">Install and select tools on macOS</h3>
+    <p>This E.32 source edition is pending final visual/publication acceptance. Use supported macOS with Apple Command Line Tools. If Homebrew is absent, follow the official <a href="https://brew.sh/">Homebrew installation</a> and its shell instructions. On Apple Silicon its native command is /opt/homebrew/bin/brew; Intel installations normally use /usr/local/bin/brew. The checksum-pinned historical vendor downloads below support Apple Silicon. Windows/Linux setup execution remains deferred.</p>
     <pre><code>xcode-select --install</code></pre>
-    <pre><code>brew install gh</code></pre>
-
-    <h4>Install pinned Java and SQLcl on Apple Silicon</h4>
-    <p>The <a href="#apex-lab-setup">local lab installer</a> installs Temurin Java 21.0.12.1+1 and SQLcl 25.4.1.0 build 25.4.1.022.0618. If you already have the lab and only need the clients, run this from the setup checkout. It verifies the downloads and installs the pinned clients without provisioning a lab.</p>
-    <pre><code>bash docs/training/scripts/setup-apex-lab.sh --tools</code></pre>
-    <p>Then <a href="#apex-lab-check">add both clients to PATH and verify them</a> in the Bash session you’ll use for the exercise.</p>
+    <p>Install the native bootstrap tools if absent. This installs tools only, without creating a VM or database.</p>
+    <pre><code>/opt/homebrew/bin/brew install git python</code></pre>
+    <p>Start anywhere in a fresh Bash session. Choose an unused home checkout. The adapter discovers native Homebrew with a minimal PATH, asks it for current stable releases, and installs new selections. Existing explicit selections remain until you change them. The final summary shows requested/resolved/actual releases, full builds and executable paths, plus a keepable printable HTML page.</p>
+    <pre><code>FOUNDATION_CHECKOUT="$HOME/foundation-setup"
+git clone https://github.com/rstyczynski/APEX_CICD.git "$FOUNDATION_CHECKOUT" &amp;&amp;
+  cd "$FOUNDATION_CHECKOUT" &amp;&amp;
+  cd "$(git rev-parse --show-toplevel)" &amp;&amp;
+  bash scripts/foundation.sh setup</code></pre>
+    <p>Latest Java/SQLcl may coexist with the qualified historical clients. For the maintained E.29 route select the following exact vendor builds. For the E.30 standalone v5 source, select SQLcl25.4.2.37.1654 instead. The selected Git state's committed project metadata and qualified full build must agree before PROJECT work; never rewrite metadata to bypass compatibility.</p>
+    <pre><code>bash scripts/foundation.sh setup --tools java,sqlcl \
+  --select java=21.0.12.1+1 --select sqlcl=25.4.1.022.0618</code></pre>
+    <p>In every new Bash terminal, including VS Code, apply the selected environment below. It validates that the native commands resolve to the same executable identities you selected; stale or conflicting selections refuse. Keep this environment for the next lesson tool check. Skip any older lesson block that reconstructs PATH/JAVA_HOME from a prepared .local-apex cache, and use this block instead.</p>
+    <pre><code>FOUNDATION_CHECKOUT="$HOME/foundation-setup"
+FOUNDATION_ENV=$(bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" env) &amp;&amp;
+  eval "$FOUNDATION_ENV" &amp;&amp;
+  java -version &amp;&amp;
+  sql -noupdates -version</code></pre>
+    <p>Selections live in the private mode0600 ~/.config/apex-cicd/foundation.json, outside checkout scratch. To retain an existing compatible executable, use --use TOOL=/absolute/path with setup; --select TOOL=VERSION requires an available exact version, and --select TOOL=latest-stable explicitly changes it back to the current native stable choice. Failed selection never substitutes another release or overwrites the prior configuration. The <a href="https://github.com/rstyczynski/APEX_CICD/blob/main/progress/E.32/sprint_E.32_user_manual.md">complete tool/readiness reference</a> documents partial setup, configuration overrides, read-only checks, report disable/regeneration and recovery. Setup creates no database; follow the separate lab instructions only when your lesson needs one.</p>
 
     <h2>2. Get repository access and sign in</h2>
     <p>Open <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_1x">Foundation 1.x</a> and <a href="https://github.com/rstyczynski/APEX_CICD_E.27_Foundation_2x">Foundation 2.x</a>. For private repositories, use your <a href="https://github.com/signup">GitHub account</a> to request read access from the trainer or owner and accept the invitations with that account. Read access is enough for the local transfer exercise. Public repositories allow anonymous Git clone and fetch. The CLI lesson also checks your GitHub CLI login.</p>
@@ -92,7 +98,7 @@ git clone --depth 1 --filter=blob:none --sparse --branch main \
 cd "$APEX_TRAINING_CHECKOUT" &amp;&amp;
 git sparse-checkout set --no-cone '/scripts/' '/docs/training/scripts/' &amp;&amp;
 bash docs/training/scripts/setup-apex-lab.sh --install</code></pre>
-    <p>The setup saves generated defaults in <code>$HOME/.config/apex-cicd/passwords.json</code> with mode 0600 and a mode 0700 parent, outside Git. Keep that file private. At a private terminal, retrieve only the required account with <code>python3 scripts/apex-lab.py password --stack default get LAB_USER</code>. Retrieval refuses redirected output. After changing a server password, use <code>python3 scripts/apex-lab.py password --stack default update LAB_USER</code> at its hidden prompt, then run verification. The cache update changes no server password. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for its pinned tool cache.</p>
+    <p>The setup saves generated defaults in <code>$HOME/.config/apex-cicd/passwords.json</code> with mode 0600 and a mode 0700 parent, outside Git. Keep that file private. At a private terminal, retrieve only the required account with <code>python3 scripts/apex-lab.py password --stack default get LAB_USER</code>. Retrieval refuses redirected output. After changing a server password, use <code>python3 scripts/apex-lab.py password --stack default update LAB_USER</code> at its hidden prompt, then run verification. The cache update changes no server password. The tutorial target helper makes a separate private per-run SQLcl role file. Each lesson documents where its exercise keeps that file and how to remove it. Checkout scratch contains downloads and sanitized diagnostics. Keep the setup checkout for the commands; tool selections and authoritative configuration stay in your private home directory.</p>
     <h3 id="preserve-second-stack">Keep a second Oracle/APEX stack</h3>
     <p>The same installer can retain the existing default stack and its data. It requires a different name and unused loopback ports. This example keeps the first connection at port 1521 and APEX at 8080, then creates a second connection at 1522 and APEX 26.1 at 8081. Each stack owns separate database, static-file and ORDS configuration volumes. The two-stack native replay uses a 4-CPU, 12-GiB, 50-GiB Podman VM in addition to retained workloads. The bootstrap creates a 6-GiB, 30-GiB VM when none exists; that smaller starting configuration is not the two-stack qualification environment. Review your native Podman machine capacity before adding a second database. The qualified catalog is Oracle Free 23.26.3, APEX 24.2 with ORDS 25.3, or APEX 26.1 with ORDS 26.1.1.</p>
     <pre><code>bash docs/training/scripts/setup-apex-lab.sh --install \
@@ -148,11 +154,11 @@ exit success</code></pre>
     <pre><code>python3 scripts/apex-lab.py list --connection apex-cicd --lab foundation</code></pre>
     <h2 id="apex-lab-check">5. Verify the lab before opening the tutorial</h2>
     <p>Expect <code>APEX_TRAINING_WORKSPACE_READY</code> and <code>APEX_TRAINING_LAB_READY</code>, with actual installed platform releases. Separately check the pinned SQLcl release and full build for lesson work. The check reads actual Oracle/APEX/ORDS versions, registry validity, ORDS and static files, and privately authenticates the cached platform/ordinary accounts in the selected stack. It confirms the unlocked ordinary <code>LAB_USER</code> account in <code>E1_DEV_C</code>. It changes no database objects. Add the pinned Java and SQLcl to PATH in each Bash session you use for a tutorial. Adjust the setup checkout path if you chose a different directory. SQLcl’s command is <code>sql</code>.</p>
-    <pre><code>export E29_PREPARED_TOOLS="$HOME/apex-cicd-training-progress/.local-apex/tools"
-export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
-export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"
-java -version
-sql -noupdates -version</code></pre>
+    <pre><code>FOUNDATION_CHECKOUT="$HOME/foundation-setup"
+FOUNDATION_ENV=$(bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" env) &amp;&amp;
+  eval "$FOUNDATION_ENV" &amp;&amp;
+  java -version &amp;&amp;
+  sql -noupdates -version</code></pre>
     <p>From the setup checkout, confirm the local lab is ready.</p>
     <pre><code>bash docs/training/scripts/setup-apex-lab.sh --check</code></pre>
     <p>At the deployed app sign-in, use <code>LAB_USER</code> from the <code>E1_DEV_C</code> workspace and retrieve the selected <code>LAB_USER</code> cache entry privately as described above. The walkthrough verifies sign-in after it installs the exercise app.</p>
@@ -179,15 +185,12 @@ cat &gt; "$APEX_TRAINING_TARGET" &lt;&lt;'JSON'
 JSON</code></pre>
     <p>Replace the sample values with your target before checking. The SQL-only fixture commands leave the ORDS endpoint unused.</p>
     </details>
-    <p>In the Foundation progress checkout on Apple Silicon macOS, the tools-only setup verifies the pinned Java and SQLcl download checksums and extracts the clients. It uses the setup checkout's tool cache.</p>
-    <pre><code>(
-  set -eu
-  cd "$(git rev-parse --show-toplevel)"
-  bash docs/training/scripts/setup-apex-lab.sh --tools
-)
-export E29_PREPARED_TOOLS="$(git rev-parse --show-toplevel)/.local-apex/tools"
-export JAVA_HOME="$E29_PREPARED_TOOLS/jdk-21.0.12.1+1/Contents/Home"
-export PATH="$JAVA_HOME/bin:$E29_PREPARED_TOOLS/sqlcl-25.4.1.022.0618/sqlcl/bin:$PATH"</code></pre>
+    <p>In the Foundation progress checkout on Apple Silicon macOS, the tools-only setup verifies the pinned Java and SQLcl download checksums and extracts the clients. It stores selected vendor clients under private home application data and carries the explicit selected executable into the existing read-only check.</p>
+    <pre><code>FOUNDATION_CHECKOUT="$HOME/foundation-setup"
+bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" setup --tools java,sqlcl \
+  --select java=21.0.12.1+1 --select sqlcl=25.4.1.022.0618 &amp;&amp;
+FOUNDATION_ENV=$(bash "$FOUNDATION_CHECKOUT/scripts/foundation.sh" env) &amp;&amp;
+  eval "$FOUNDATION_ENV"</code></pre>
     <p>The E.29 page-transfer setup runs the readiness check before creating its schema. For the other APEX routes, run the common check in the lesson terminal. It verifies the SQLcl build, inspects the session identity, checks APEX 24.2 and the ordinary browser account, and checks the loopback ORDS response. The lab operator enters the PDB's SYS password at the hidden prompt. For fixtures alone, the fixture command performs the SQLcl and Oracle identity checks.</p>
     <details>
       <summary>Read the readiness SQL</summary>
@@ -272,6 +275,7 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
     <p>Require <strong>TUTORIAL_TARGET_REMOVED</strong> before discarding the role file. After the authoring cleanup, close the disposable clone and discard its checkout when you have saved your evidence.</p>
 
     <h2 id="version-history">Version history</h2>
+    <h3>2.1.0 · Source draft, 2026-12-13 UTC</h3><ol><li>Add native macOS tool setup, explicit/retained versions and private environment handoff.</li><li>Replace both prepared-cache PATH reconstructions with validated selected-tool exports. Final live visual/publication verification remains pending.</li></ol>
     <h3>2.0.0 · Updated 2026-12-13 10:45 UTC</h3>
     <ol><li>Require explicit --replace for selected-stack recreation; existing resources are reported unchanged and other stacks remain.</li><li>Remove the former preservation/overwrite flags and distinguish cached access hints from verified readiness. Runtime checks were not run at the Product Owner’s request.</li></ol>
     <h3>1.3.0 · Updated 2026-12-13 01:15 UTC+01:00</h3>
@@ -302,7 +306,7 @@ python3 docs/training/scripts/existing_fixture.py "$receiver" --lesson e28</code
       <li>Documented how learners create and retain separate platform, browser and exercise credentials.</li>
       <li>Added recovery for the older Homebrew krunkit helper and the applicable Apple Command Line Tools requirement.</li>
     </ol>
-    <footer><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/training/prerequisites-version-history.md#200">2.0.0</a></footer>
+    <footer><a href="https://github.com/rstyczynski/APEX_CICD/blob/main/docs/training/prerequisites-version-history.md#210">2.1.0</a></footer>
   </main>
 </body>
 </html>

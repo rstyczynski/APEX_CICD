@@ -1,0 +1,20 @@
+[
+  {
+    "file": "01-fresh-bash.png",
+    "scenario": "Fresh Bash starting state",
+    "requirement": "R1/R2/R8/R10",
+    "observed": "Isolated VS Code Bash with PATH=/usr/bin:/bin, before setup; application-window capture.",
+    "evidence": "../sprint_E.32_setup.md",
+    "preview": "01-fresh-bash-framed.png",
+    "framing": "Exact top 650px application-window crop for gallery/slides; full original retained. No output text removed from the observed state."
+  },
+  {
+    "file": "02-native-setup-running.png",
+    "scenario": "Native setup in progress",
+    "requirement": "R1/R7/R10",
+    "observed": "Actual native Homebrew setup log displayed live in isolated integrated terminal, not a completion receipt.",
+    "evidence": "../tests/dev-latest.log",
+    "preview": "02-native-setup-running-framed.png",
+    "framing": "Exact top 650px application-window crop for gallery/slides; full original retained. No output text removed from the observed state."
+  }
+]

@@ -1,0 +1,244 @@
+readonly-token	Set up job	﻿2026-12-13T14:03:46.8772490Z Current runner version: '2.338.2'
+readonly-token	Set up job	2026-12-13T14:03:46.8790760Z ##[group]Runner Image Provisioner
+readonly-token	Set up job	2026-12-13T14:03:46.8791520Z Hosted Compute Agent
+readonly-token	Set up job	2026-12-13T14:03:46.8791920Z Version: 20261111.635
+readonly-token	Set up job	2026-12-13T14:03:46.8792390Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+readonly-token	Set up job	2026-12-13T14:03:46.8792910Z Build Date: 2026-11-11T01:49:01Z
+readonly-token	Set up job	2026-12-13T14:03:46.8793390Z Worker ID: {d9ff084c-53f5-4d15-a07f-867a1054ef89}
+readonly-token	Set up job	2026-12-13T14:03:46.8793860Z Region: westus
+readonly-token	Set up job	2026-12-13T14:03:46.8794230Z Cloud: MacCloud
+readonly-token	Set up job	2026-12-13T14:03:46.8794610Z ##[endgroup]
+readonly-token	Set up job	2026-12-13T14:03:46.8795600Z ##[group]Operating System
+readonly-token	Set up job	2026-12-13T14:03:46.8796040Z macOS
+readonly-token	Set up job	2026-12-13T14:03:46.8796670Z 15.8.3
+readonly-token	Set up job	2026-12-13T14:03:46.8797080Z 24H241
+readonly-token	Set up job	2026-12-13T14:03:46.8797440Z ##[endgroup]
+readonly-token	Set up job	2026-12-13T14:03:46.8797830Z ##[group]Runner Image
+readonly-token	Set up job	2026-12-13T14:03:46.8798250Z Image: macos-15-arm64
+readonly-token	Set up job	2026-12-13T14:03:46.8798670Z Version: 20261207.0585.1
+readonly-token	Set up job	2026-12-13T14:03:46.8799490Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261207.0585/images/macos/macos-15-arm64-Readme.md
+readonly-token	Set up job	2026-12-13T14:03:46.8800900Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261207.0585
+readonly-token	Set up job	2026-12-13T14:03:46.8801600Z ##[endgroup]
+readonly-token	Set up job	2026-12-13T14:03:46.8802380Z ##[group]GITHUB_TOKEN Permissions
+readonly-token	Set up job	2026-12-13T14:03:46.8804210Z Contents: read
+readonly-token	Set up job	2026-12-13T14:03:46.8804600Z Metadata: read
+readonly-token	Set up job	2026-12-13T14:03:46.8804980Z ##[endgroup]
+readonly-token	Set up job	2026-12-13T14:03:46.8806710Z Secret source: Actions
+readonly-token	Set up job	2026-12-13T14:03:46.8807300Z Cache mode: write
+readonly-token	Set up job	2026-12-13T14:03:46.8807780Z Prepare workflow directory
+readonly-token	Set up job	2026-12-13T14:03:46.9096390Z Prepare all required actions
+readonly-token	Set up job	2026-12-13T14:03:46.9154070Z Getting action download info
+readonly-token	Set up job	2026-12-13T14:03:47.3056700Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+readonly-token	Set up job	2026-12-13T14:03:47.5610640Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+readonly-token	Set up job	2026-12-13T14:03:47.8228130Z Complete job name: readonly-token
+readonly-token	Read exact sprint source	﻿2026-12-13T14:03:47.8840280Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8841030Z with:
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8841380Z   persist-credentials: false
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8841780Z   repository: rstyczynski/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8844620Z   token: ***
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8844940Z   ssh-strict: true
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8845270Z   ssh-user: git
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8845590Z   clean: true
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8845920Z   sparse-checkout-cone-mode: true
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8846310Z   fetch-depth: 1
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8846630Z   fetch-tags: false
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8846960Z   show-progress: true
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8847300Z   lfs: false
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8847610Z   submodules: false
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8847940Z   set-safe-directory: true
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8848320Z   allow-unsafe-pr-checkout: false
+readonly-token	Read exact sprint source	2026-12-13T14:03:47.8848820Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2562310Z Syncing repository: rstyczynski/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2564930Z ##[group]Getting Git version info
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2565610Z Working directory is '/Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32'
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2566490Z [command]/opt/homebrew/bin/git version
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2804000Z git version 2.56.1
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2815390Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2824040Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/228f0fae-8c82-46ce-b402-6d5bbaab6cd4/.gitconfig'
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2831010Z Temporarily overriding HOME='/Users/runner/work/_temp/228f0fae-8c82-46ce-b402-6d5bbaab6cd4' before making global git config changes
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2832110Z Adding repository directory to the temporary git global config as a safe directory
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2834510Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2953210Z Deleting the contents of '/Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32'
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2957180Z ##[group]Initializing the repository
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.2960260Z [command]/opt/homebrew/bin/git init /Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3221650Z hint: Using 'master' as the name for the initial branch. This default branch name
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3223620Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3224460Z hint: to use in all of your new repositories, which will suppress this warning,
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3225100Z hint: call:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3225480Z hint:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3261160Z hint: 	git config --global init.defaultBranch <name>
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3261760Z hint:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3262230Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3262950Z hint: 'development'. The just-created branch can be renamed via this command:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3263530Z hint:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3263930Z hint: 	git branch -m <name>
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3264360Z hint:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3265140Z hint: Disable this message with "git config set advice.defaultBranchName false"
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3270520Z Initialized empty Git repository in /Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32/.git/
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3275630Z [command]/opt/homebrew/bin/git remote add origin https://github.com/rstyczynski/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3398450Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3399200Z ##[group]Disabling automatic garbage collection
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3406050Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3489170Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3490790Z ##[group]Setting up auth
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3501220Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.3584210Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.4678440Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.4742920Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.5969920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.6032900Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.7233280Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.7310610Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.7313360Z ##[group]Fetching the repository
+readonly-token	Read exact sprint source	2026-12-13T14:03:48.7317180Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +66da1c23ee55e1a83723d8abd76a2c040d4ea2f4:refs/remotes/origin/main
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1495840Z From https://github.com/rstyczynski/APEX_CICD_E.32
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1511630Z  * [new ref]         66da1c23ee55e1a83723d8abd76a2c040d4ea2f4 -> origin/main
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1527910Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1528880Z ##[group]Determining the checkout info
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1529590Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1530220Z [command]/opt/homebrew/bin/git sparse-checkout disable
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1606300Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1680110Z ##[group]Checking out the ref
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1681260Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1827610Z Switched to a new branch 'main'
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1860630Z branch 'main' set up to track 'origin/main'.
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1863290Z ##[endgroup]
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.1989340Z [command]/opt/homebrew/bin/git log -1 --format=%H
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.2044230Z 66da1c23ee55e1a83723d8abd76a2c040d4ea2f4
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.2048880Z ##[group]Removing auth
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.2053880Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.2169820Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.2982180Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.3040540Z http.https://github.com/.extraheader
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.3044640Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.3107990Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.4075310Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.4148910Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+readonly-token	Read exact sprint source	2026-12-13T14:03:49.4990440Z ##[endgroup]
+readonly-token	Select native macOS tools	﻿2026-12-13T14:03:49.5153930Z ##[group]Run brew install bash git gh python
+readonly-token	Select native macOS tools	2026-12-13T14:03:49.5154440Z ^[[36;1mbrew install bash git gh python^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:49.5154920Z ^[[36;1mfor tool in bash git gh python3; do command -v "$tool"; "$tool" --version; done^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:49.5192550Z shell: /bin/bash -e {0}
+readonly-token	Select native macOS tools	2026-12-13T14:03:49.5192870Z ##[endgroup]
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.0998420Z ^[[33mWarning:^[[0m git 2.56.1 is already installed and up-to-date.
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.0999650Z To reinstall 2.56.1, run:
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1000340Z   brew reinstall git
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1013440Z ^[[33mWarning:^[[0m gh 2.106.1 is already installed and up-to-date.
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1014760Z To reinstall 2.106.1, run:
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1015600Z   brew reinstall gh
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1033460Z ^[[33mWarning:^[[0m python@3.15 3.15.2 is already installed and up-to-date.
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1035410Z To reinstall 3.15.2, run:
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.1035970Z   brew reinstall python@3.15
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.6350350Z ^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.6405830Z ✔︎ Bottle Manifest bash (5.3.20)
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.6994340Z ^[[34m==>^[[0m ^[[1mWould install 1 formula:^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.7006840Z bash 5.3.20 (3.4MB)
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.7009440Z ^[[34m==>^[[0m ^[[1mWould install 1 dependency for bash:^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.7010330Z ncurses 6.6
+readonly-token	Select native macOS tools	2026-12-13T14:03:51.7130330Z ^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mbash^[[39m^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:52.0148410Z ✔︎ Bottle Manifest ncurses (6.6)
+readonly-token	Select native macOS tools	2026-12-13T14:03:53.7419110Z ✔︎ Bottle bash (5.3.20)
+readonly-token	Select native macOS tools	2026-12-13T14:03:54.0050580Z ✔︎ Bottle ncurses (6.6)
+readonly-token	Select native macOS tools	2026-12-13T14:03:54.0161630Z ^[[32m==>^[[0m ^[[1mInstalling bash dependency: ^[[32mncurses^[[39m (6.6)^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:54.0181060Z ^[[34m==>^[[0m ^[[1mPouring ncurses--6.6.arm64_sequoia.bottle.tar.gz^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:56.1626170Z 🍺  /opt/homebrew/Cellar/ncurses/6.6: 4,086 files, 10.3MB
+readonly-token	Select native macOS tools	2026-12-13T14:03:56.1627670Z ^[[32m==>^[[0m ^[[1mInstalling ^[[32mbash^[[39m^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:56.1630320Z ^[[34m==>^[[0m ^[[1mPouring bash--5.3.20.arm64_sequoia.bottle.tar.gz^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6515530Z 🍺  /opt/homebrew/Cellar/bash/5.3.20: 172 files, 13.1MB
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6520900Z ^[[32m==>^[[0m ^[[1mCaveats^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6521420Z ^[[34m==>^[[0m ^[[1mbash^[[0m
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6522310Z DEFAULT_LOADABLE_BUILTINS_PATH: /opt/homebrew/lib/bash:/usr/local/lib/bash:/usr/lib/bash:/opt/local/lib/bash:/usr/pkg/lib/bash:/opt/pkg/lib/bash:.
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6617120Z /opt/homebrew/bin/bash
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6879950Z GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin24.6.0)
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6882200Z Copyright (C) 2025 Free Software Foundation, Inc.
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6907910Z License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6908390Z 
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6909090Z This is free software; you are free to change and redistribute it.
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6910270Z There is NO WARRANTY, to the extent permitted by law.
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.6912070Z /opt/homebrew/bin/git
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.7042920Z git version 2.56.1
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.7044870Z /opt/homebrew/bin/gh
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.8891760Z gh version 2.106.1 (2026-12-03)
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.8892740Z https://github.com/cli/cli/releases/tag/v2.106.1
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.8896500Z /opt/homebrew/bin/python3
+readonly-token	Select native macOS tools	2026-12-13T14:03:57.9697080Z Python 3.15.2
+readonly-token	Verify genuine limited-token refusal before publication	﻿2026-12-13T14:03:57.9812370Z ##[group]Run gh auth setup-git
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9812810Z ^[[36;1mgh auth setup-git^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9813740Z ^[[36;1mset +e^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9814190Z ^[[36;1mbash scripts/foundation.sh check --lesson E28 --operation publish \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9814960Z ^[[36;1m  --config "$HOME/.config/apex-cicd/foundation-readonly.json" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9815830Z ^[[36;1m  --use bash="$(command -v bash)" --use git="$(command -v git)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9816410Z ^[[36;1m  --use gh="$(command -v gh)" --use python="$(command -v python3)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9817010Z ^[[36;1m  --repo "$E32_REPOSITORY:write" --output "$RUNNER_TEMP/readonly-token"^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9817740Z ^[[36;1mresult=$?^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9818110Z ^[[36;1mset -e^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9818690Z ^[[36;1mtest "$result" = 1^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9819850Z ^[[36;1mpython3 - "$RUNNER_TEMP/readonly-token.json" <<'PY'^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9820660Z ^[[36;1mimport json,sys^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9821320Z ^[[36;1md=json.load(open(sys.argv[1]))^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9822570Z ^[[36;1mchecks=[c for c in d['checks'] if c['stage']=='github']^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9823200Z ^[[36;1massert checks and any(c['status']=='failed' and 'permission' in c['observed'] for c in checks), checks^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9824100Z ^[[36;1massert not d['ready']^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9824600Z ^[[36;1mprint('REAL_CONTENTS_READ_TOKEN_PUBLICATION_REFUSED; no push/reset/deploy attempted')^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9825130Z ^[[36;1mPY^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9845380Z shell: /opt/homebrew/bin/bash --noprofile --norc -e -o pipefail {0}
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9846030Z env:
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9849540Z   GH_TOKEN: ***
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9849790Z   E32_REPOSITORY: rstyczynski/APEX_CICD_E.32
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:57.9850230Z ##[endgroup]
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5781410Z 
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5782610Z Foundation check — Darwin arm64 — 2026-12-13T14:03:58.486392+00:00
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5783390Z Private configuration: /Users/runner/.config/apex-cicd/foundation-readonly.json
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5784240Z  1. PASSED  tools / executable bash: /opt/homebrew/bin/bash — 5.3.20
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5784990Z  2. PASSED  tools / executable git: /opt/homebrew/bin/git — 2.56.1
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5785830Z  3. PASSED  tools / executable gh: /opt/homebrew/bin/gh — 2.106.1
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5788470Z  4. PASSED  tools / executable python: /opt/homebrew/bin/python3 — 3.15.2
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5789340Z  5. FAILED  github / repository rstyczynski/APEX_CICD_E.32: Repository write permission is absent or unconfirmed in the live API result.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5790480Z     Next: Use gh auth login/refresh or ask the owner for the required repository access; do not publish yet.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5791190Z  6. PASSED  git / HTTPS rstyczynski/APEX_CICD_E.32: Selected Git reads the repository HEAD without prompts.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5791900Z bash: requested=retained explicit executable resolved=existing observed=5.3.20 build= path=/opt/homebrew/bin/bash
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5792750Z git: requested=retained explicit executable resolved=existing observed=2.56.1 build= path=/opt/homebrew/bin/git
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5793670Z gh: requested=retained explicit executable resolved=existing observed=2.106.1 build= path=/opt/homebrew/bin/gh
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5794700Z python: requested=retained explicit executable resolved=existing observed=3.15.2 build= path=/opt/homebrew/bin/python3
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5795980Z Snapshot: /Users/runner/work/_temp/readonly-token.json
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5799460Z Keep / print HTML: /Users/runner/work/_temp/readonly-token.html
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.5800220Z FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:03:59.6164000Z REAL_CONTENTS_READ_TOKEN_PUBLICATION_REFUSED; no push/reset/deploy attempted
+readonly-token	Preserve safe observation snapshots	﻿2026-12-13T14:03:59.6356560Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6357010Z with:
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6357200Z   name: readonly-token-refusal
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6357500Z   path: /Users/runner/work/_temp/readonly-token.*
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6357800Z   if-no-files-found: error
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6358040Z   compression-level: 6
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6358260Z   overwrite: false
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6358560Z   include-hidden-files: false
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.6358800Z ##[endgroup]
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.8605280Z (node:1484) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.8612290Z (Use `node --trace-deprecation ...` to show where the warning was created)
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.8724790Z With the provided path, there will be 2 files uploaded
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.8725480Z Artifact name is valid!
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:03:59.8727320Z Root directory input is valid!
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.1979740Z Beginning upload of artifact content to blob storage
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.2216280Z (node:1484) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.3694320Z Uploaded bytes 2250
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.4181500Z Finished uploading artifact content to blob storage!
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.4183620Z SHA256 digest of uploaded artifact zip is c8feba3e14265d77218b3b6135c6c59e329c0ee028eadc58f27fae519440eb20
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.4185000Z Finalizing artifact upload
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.7709700Z Artifact readonly-token-refusal.zip successfully finalized. Artifact ID 16677639348
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.7755660Z Artifact readonly-token-refusal has been successfully uploaded! Final size is 2250 bytes. Artifact ID is 16677639348
+readonly-token	Preserve safe observation snapshots	2026-12-13T14:04:00.7783300Z Artifact download URL: https://github.com/rstyczynski/APEX_CICD_E.32/actions/runs/49119032056/artifacts/16677639348
+readonly-token	Post Read exact sprint source	﻿2026-12-13T14:04:00.7963860Z Post job cleanup.
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.8967390Z [command]/opt/homebrew/bin/git version
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9031390Z git version 2.56.1
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9049870Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/f701f9f3-014c-4ee0-89a3-ac5f362acf6e/.gitconfig'
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9055920Z Temporarily overriding HOME='/Users/runner/work/_temp/f701f9f3-014c-4ee0-89a3-ac5f362acf6e' before making global git config changes
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9056730Z Adding repository directory to the temporary git global config as a safe directory
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9059400Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/APEX_CICD_E.32/APEX_CICD_E.32
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9124970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9180950Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:00.9972280Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:01.0045550Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:01.0820090Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+readonly-token	Post Read exact sprint source	2026-12-13T14:04:01.0939960Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+readonly-token	Complete job	﻿2026-12-13T14:04:01.1805690Z Cleaning up orphan processes
+readonly-token	Complete job	2026-12-13T14:04:01.3175200Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
