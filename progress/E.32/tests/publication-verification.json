@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-13T17:39:20.807946+00:00",
+  "mainCommit": "5107fbb28509bf378cbf7a92f808124fe4256680",
+  "pagesCommit": "21eebbf25eb2ca092eff8111a43f23264d3913ad",
+  "pagesStatus": "built",
+  "url": "https://rstyczynski.github.io/APEX_CICD/training/foundation/prerequisites/",
+  "sourceSha256": "f0708a0b94616ff841e61f74b18471b1791e4d89d3f6755cadef71fad248e994",
+  "servedSha256": "f0708a0b94616ff841e61f74b18471b1791e4d89d3f6755cadef71fad248e994",
+  "byteEquality": true,
+  "edition": "2.1.0",
+  "priorLiveSha256": "213c862874c98b0a9d4d2e42261cb77c92928c47e23e34265e724dfeeff1f92f"
+}

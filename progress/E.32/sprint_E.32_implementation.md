@@ -1,6 +1,6 @@
 # Sprint E.32 implementation
 
-Status: construction reviewed in rounds1–5; formal A2, native A3 and recovered delivery/UI acceptance pass. Phase4 accepted by quality3; final release/documentation/closure remains pending. [Design](sprint_E.32_design.md) · [Requirements](sprint_E.32_requirements_evidence.md) · [Operating reference](sprint_E.32_user_manual.md).
+Status: construction reviewed in rounds1–5; formal A2, native A3 and recovered delivery/UI acceptance pass. Phase4 accepted by quality3; actual release/live checks and independent documentation11 pass; [closure](sprint_E.32_closure.md) records accepted completion. [Design](sprint_E.32_design.md) · [Requirements](sprint_E.32_requirements_evidence.md) · [Operating reference](sprint_E.32_user_manual.md).
 
 ## PBI-137
 

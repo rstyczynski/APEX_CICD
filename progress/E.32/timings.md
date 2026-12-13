@@ -9,3 +9,5 @@ Phase2 end / Phase3 start: 2026-12-13T13:54:17.404630+00:00.
 Phase3 end / Phase4 start: 2026-12-13T14:25:59.469403+00:00.
 
 Phase4 end / Phase5 formal start:2026-12-13T17:20:56Z, after the PO removed the separate clean macOS requirement and independent quality3 accepted the complete existing Phase4 evidence. Earlier documentation/UI recovery activity occurred during the open quality phase.
+
+Phase5 end / sprint closure decision:2026-12-13T17:48:19Z, after independent documentation11 accepted handover and the supported archive refresh/privacy/link/whitespace checks passed. Final commit and origin publication preserve this decision afterward; their elapsed runtime is not retroactively called a review phase.

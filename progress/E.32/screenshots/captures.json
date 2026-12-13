@@ -241,5 +241,68 @@
     "requirement": "R1/R8/R10",
     "evidence": "../tests/release-entry-execution.md",
     "framing": "Exact application-window crop (0,0,1464,950); monitor padding removed before versioning."
+  },
+  {
+    "file": "30-live-previous-edition-propagating.png",
+    "preview": "30-live-previous-edition-propagating.png",
+    "scenario": "Deployment propagation starting state",
+    "observed": "After pushing the new Pages commit, the actual live page still serves the old 2.0.0 footer while GitHub reports building. This is recorded as pending propagation, not a successful 2.1.0 verification.",
+    "requirement": "R8/R9/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Exact browser-window crop (0,0,1464,950) excludes unused monitor padding; real supported native capture."
+  },
+  {
+    "file": "31-live-210-footer.png",
+    "preview": "31-live-210-footer.png",
+    "scenario": "Published version footer",
+    "observed": "After hard reload the live prerequisite page displays the sole linked version2.1.0; served-byte equality is recorded separately.",
+    "requirement": "R8/R9/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Exact browser-window crop (0,0,1464,950) excludes unused monitor padding; real supported native capture."
+  },
+  {
+    "file": "32-live-210-changelog.png",
+    "preview": "32-live-210-changelog.png",
+    "scenario": "Live footer opens matching changelog",
+    "observed": "Actual footer activation opens GitHub main version history at#210 with the2.1.0 heading and removed clean Mac condition.",
+    "requirement": "R8/R9/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Exact browser-window crop (0,0,1464,950) excludes unused monitor padding; real supported native capture."
+  },
+  {
+    "file": "33-live-macos-section.png",
+    "preview": "33-live-macos-section.png",
+    "scenario": "Published macOS requirement change",
+    "observed": "Native Find positions the actual macOS section on the live2.1.0 page; existing-host support and native setup are visible.",
+    "requirement": "R8/R9/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Exact browser-window crop (0,0,1464,950) excludes unused monitor padding; real supported native capture."
+  },
+  {
+    "file": "34-live-safari-lab.png",
+    "preview": "34-live-safari-lab-preview.png",
+    "scenario": "Published retained lab section",
+    "observed": "The explicit live #apex-lab-setup destination renders the selected-stack/replace contract and native installer block in Safari. Native accessibility/coordinate link activation did not navigate, so this is destination rendering, not a passed link-click claim.",
+    "requirement": "R8/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Direct application-window screenshot,2914x1898, no monitor padding or desktop. Readable proportional1100px preview; original retained."
+  },
+  {
+    "file": "35-live-safari-index.png",
+    "preview": "35-live-safari-index-preview.png",
+    "scenario": "Published training index",
+    "observed": "The live training index renders its prerequisites link and lesson routes in Safari. Direct URL navigation and its actual link destination were inspected; Safari link-click attempts produced no navigation and are not credited as successful.",
+    "requirement": "R8/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Direct application-window screenshot,2914x1898, no monitor padding or desktop. Readable proportional1100px preview; original retained."
+  },
+  {
+    "file": "36-live-keyboard-prerequisites-return.png",
+    "preview": "36-live-keyboard-prerequisites-return-preview.png",
+    "scenario": "Live index keyboard navigation succeeds",
+    "observed": "After pointer/AX activation did not navigate, native Option-Tab/Return activates the live index Prerequisites link and returns to the real prerequisites page; subsequent Option-Tab/Return activates Back to training index. Both resulting URLs are observed.",
+    "requirement": "R8/R10",
+    "evidence": "../sprint_E.32_publication.md",
+    "framing": "Direct application-window screenshot; proportional1100px preview with full-resolution original."
   }
 ]

@@ -1091,7 +1091,7 @@ Provide a user-friendly macOS installation of the command-line tools required by
 
 Test: Demonstrate macOS setup from a fresh learner shell using latest-stable defaults, explicit version selections and compatible existing tools, report the actual selected paths and releases/builds, and verify that the applicable lesson checks pass with a Git-compatible tool selection while unavailable or incompatible selections produce actionable feedback without silent substitution.
 
-Status: Proposed
+Status: Done
 
 ### PBI-138. Verify Foundation lab readiness before running a lesson
 
@@ -1099,7 +1099,7 @@ Use the existing read-only checks to verify the selected lesson’s actual CLI t
 
 Test: Show that a valid configuration passes and that a wrong SQLcl build, insufficient repository permissions or a wrong database target each produces a specific pre-mutation refusal, then verify consistent user-friendly terminal/HTML summaries and the HTML disable/regenerate behavior.
 
-Status: Proposed
+Status: Done
 
 ### PBI-139. Configure Foundation labs to use a learner-provided Oracle stack
 
