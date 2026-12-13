@@ -806,7 +806,7 @@ Closed on2026-12-13 under the Product Owner's explicit end-to-end YOLO authoriza
 
 ## Sprint E.32 - Prepare macOS Foundation tools and verify lesson readiness
 
-Status: Planned
+Status: Progress
 Mode: YOLO
 Review: gpt-6.2-astra high
 Test: unit, integration

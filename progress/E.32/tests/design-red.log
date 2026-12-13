@@ -1,0 +1,7 @@
+RUN unit:test_foundation_readiness.sh:test_readiness_selection
+RED: Foundation tool setup/readiness implementation pending
+FAIL test_readiness_selection
+RUN unit:test_foundation_readiness.sh:test_readiness_contracts
+RED: Foundation tool setup/readiness implementation pending
+FAIL test_readiness_contracts
+Tests: 2; failed: 2
