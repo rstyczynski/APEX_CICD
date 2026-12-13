@@ -173,6 +173,14 @@ deploy the Home page update</a></li>
 </nav>
 <section id="transfer-and-run-the-helloworld-partner-update" class="level1">
 <h1>Transfer and run the Hello/World partner update</h1>
+<blockquote>
+<p><strong>Unpublished 3.3.2 draft:</strong> The practice-branch trigger
+is repaired. The native run now exposes an existing APEX
+source/distribution mismatch on the two-file Home candidate (BUG-204).
+The complete receiving/build sequence needs qualification before this
+edition can be published. <a href="tests/bug203-practice-ci.md#native-results">Observed native
+result</a>.</p>
+</blockquote>
 <p>Bring a Hello/World Home page update from the 2.x partner into the
 1.x receiver.</p>
 <ol type="1">
@@ -1257,27 +1265,57 @@ page change. Create your own <code>main-e29-&lt;suffix&gt;</code> at the
 copy stays at 1.1.4 for SQLcl’s build comparison.</p>
 </section>
 <section id="push-your-cherry-pick-as-the-pr-head" class="level3">
-<h3>2. Push your cherry-pick as the PR head</h3>
+<h3>2. Prepare and push the PR head</h3>
+<p>The frozen 1.1.4 baseline includes the earlier CI workflow, which
+listens only for PRs targeting <code>main</code>. Apply the receiver&#39;s
+tagged workflow-only correction to your
+<code>receive-e29-&lt;suffix&gt;</code> branch so GitHub can run the
+required check for your practice base. This adds one CI commit after the
+Home page cherry-pick.</p>
+<section id="fetch-the-workflow-correction" class="level4">
+<h4>Fetch the workflow correction</h4>
+<p>Run in the receiver checkout. This fetches the fixed correction tag
+from <code>origin</code>, the 1.x receiver.</p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin tag training/e29/practice-check-trigger-v1</span></code></pre></div>
+</section>
+<section id="apply-the-workflow-correction" class="level4">
+<h4>Apply the workflow correction</h4>
+<p>Cherry-pick the tag&#39;s single commit. It changes only
+<code>.github/workflows/receiving.yml</code>, adding
+<code>main-e29-*</code> to the native pull-request branch filter; the
+job, pinned SQLcl build and verification commands remain the same.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick training/e29/practice-check-trigger-v1</span></code></pre></div>
+<p>If this correction is already present in an existing run, skip this
+cherry-pick. For an empty cherry-pick already in progress, use Git&#39;s
+<code>git cherry-pick --skip</code> in its own copyable block below,
+then continue with the push.</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">--skip</span></span></code></pre></div>
+<p>Run the skip command only when Git reports that this cherry-pick is
+empty; it is not part of a fresh run.</p>
+</section>
+<section id="publish-the-pr-head" class="level4">
+<h4>Publish the PR head</h4>
 <p>Push <code>receive-e29-&lt;suffix&gt;</code> to GitHub. It becomes
 the PR head.</p>
-<div class="sourceCode" id="cb53"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
+</section>
 </section>
 <section id="create-your-receiving-pr" class="level3">
 <h3>3. Create your receiving PR</h3>
 <p>GitHub prints the URL of the PR you just created. Use that URL for
 the remaining steps.</p>
-<div class="sourceCode" id="cb54"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="dt">\</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--head</span> <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive the Hello/World Home page update&#39;</span> <span class="dt">\</span></span>
-<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the tagged Home page change from the Foundation 2.x training partner.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb57"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="va">E29_PR_URL</span><span class="op">=</span><span class="va">$(</span><span class="ex">gh</span> pr create <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="dt">\</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--base</span> <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--head</span> <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--title</span> <span class="st">&#39;Receive the Hello/World Home page update&#39;</span> <span class="dt">\</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--body</span> <span class="st">&#39;Cherry-picks the tagged Home page change from the Foundation 2.x training partner.&#39;</span><span class="va">)</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;%s\n&#39;</span> <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="review-your-pr-in-the-github-web-interface" class="level3">
 <h3>4. Review your PR in the GitHub web interface</h3>
 <p>Use GitHub’s web interface for the review. The <code>--web</code>
 option opens the PR you just created in your browser.</p>
-<div class="sourceCode" id="cb55"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--web</span></span></code></pre></div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--web</span></span></code></pre></div>
 <p>GitHub opens your PR on the <strong>Conversation</strong> tab. Under
 the title, confirm the head branch starts with <code>receive-e29-</code>
 and the base branch starts with <code>main-e29-</code>. Your PR number
@@ -1297,16 +1335,26 @@ label.</p>
 <figcaption aria-hidden="true">Files changed on the same practice PR,
 with the file list and both APEX diffs visible.</figcaption>
 </figure>
-<p>The current <code>receiving-native</code> workflow runs on PRs
-targeting the shared <code>main</code>. On your practice branch, use the
-diff for review. The <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/1">original PR
-#1</a> shows how the native check ran on the shared branch.</p>
+<p>The earlier example screenshots predate the workflow correction. Your
+PR also includes <code>.github/workflows/receiving.yml</code>; confirm
+that its only change adds the practice-branch filter. The two APEX
+source files retain the Home page changes reviewed above.</p>
+<p>Wait for <strong>receiving-native</strong> to pass before merging. It
+runs GitHub&#39;s PR merge candidate through the pinned SQLcl PROJECT
+verification in a temporary Oracle service. <strong>Queued</strong> or
+<strong>In progress</strong> has a run link. <strong>Expected — Waiting
+for status to be reported</strong> without a run means the required
+result has not been produced; check that the head includes the workflow
+correction rather than bypassing protection. <a href="https://github.com/rstyczynski/APEX_CICD_E.29/pull/16">PR #16</a>
+records the repaired practice route.</p>
 </section>
 <section id="merge-the-reviewed-practice-pr" class="level3">
 <h3>5. Merge the reviewed practice PR</h3>
-<p>After reviewing the diff, merge your PR into the base for your run.
-GitHub advances your <code>main-e29-</code> branch.</p>
-<div class="sourceCode" id="cb56"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--merge</span></span></code></pre></div>
+<p>After reviewing the diff and seeing a successful
+<code>receiving-native</code> result on the current candidate, merge
+your PR into the base for your run. GitHub advances your
+<code>main-e29-</code> branch.</p>
+<div class="sourceCode" id="cb59"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr merge <span class="st">&quot;</span><span class="va">$E29_PR_URL</span><span class="st">&quot;</span> <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29 <span class="at">--merge</span></span></code></pre></div>
 <p>Chapter 4 checks out the merge commit from this PR. SQLcl PROJECT
 turns the reviewed Home page source at that commit into the update ZIP
 you deploy.</p>
@@ -1324,9 +1372,9 @@ app you confirmed in <a href="#confirm-the-baseline">Chapter 1</a>.</p>
 stops if Git cannot advance your receive branch directly to the merge.
 Your local <code>main-e29-&lt;suffix&gt;</code> stays at 1.1.4 for SQLcl
 staging.</p>
-<div class="sourceCode" id="cb57"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> pull <span class="at">--ff-only</span> origin <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb60"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> switch <span class="st">&quot;receive-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> pull <span class="at">--ff-only</span> origin <span class="st">&quot;main-e29-</span><span class="va">$suffix</span><span class="st">&quot;</span></span></code></pre></div>
 </section>
 <section id="recheck-the-merged-source-and-local-lab" class="level3">
 <h3>Recheck the merged source and local lab</h3>
@@ -1336,11 +1384,11 @@ the receiver checkout containing your merged PR. Use the same
 validates the source you are about to stage; the earlier baseline check
 covered the partner checkout. For the operator-supplied PDB route,
 continue with the E.29 compatibility check below.</p>
-<div class="sourceCode" id="cb58"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/foundation.sh&quot;</span> check <span class="at">--lesson</span> E29 <span class="at">--operation</span> database <span class="dt">\</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29:write <span class="dt">\</span></span>
-<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x:read <span class="dt">\</span></span>
-<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="dt">\</span></span>
-<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--target</span> <span class="st">&quot;</span><span class="va">$E29_READINESS_TARGET</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/foundation.sh&quot;</span> check <span class="at">--lesson</span> E29 <span class="at">--operation</span> database <span class="dt">\</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29:write <span class="dt">\</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--repo</span> rstyczynski/APEX_CICD_E.29_Foundation_2x:read <span class="dt">\</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="dt">\</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--target</span> <span class="st">&quot;</span><span class="va">$E29_READINESS_TARGET</span><span class="st">&quot;</span></span></code></pre></div>
 <p>Continue only after <code>FOUNDATION_READY</code> for the local
 route.</p>
 </section>
@@ -1351,7 +1399,7 @@ build and in the CI pipeline. Staging, verification, packaging, and
 deployment must all use the toolchain qualified for the selected project
 revision. This check compares the project’s declared release with the
 SQLcl executable on your PATH and checks the full build number.</p>
-<div class="sourceCode" id="cb59"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span></span></code></pre></div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="ex">e29_check_project</span></span></code></pre></div>
 <p>Continue when the check reports SQLcl <strong>25.4.1.0, build
 25.4.1.022.0618</strong> and exits successfully.</p>
 </section>
@@ -1364,13 +1412,13 @@ SQLcl executable on your PATH and checks the full build number.</p>
 change. <code>project release</code> records it as version 1.2.1.
 <code>project gen-artifact</code> writes the ZIP into the receiver’s
 <code>artifact</code> directory.</p>
-<div class="sourceCode" id="cb60"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name main-e29-</span><span class="va">$suffix</span></span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.2.1</span></span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e29-page -version 1.2.1 -format zip</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a><span class="st">project stage -branch-name main-e29-</span><span class="va">$suffix</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a><span class="st">project release -version 1.2.1</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a><span class="st">project gen-artifact -name e29-page -version 1.2.1 -format zip</span></span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span></code></pre></div>
 <pre class="text"><code>Stage processing completed, please review and commit your changes to repository
 Your artifact has been generated e29-page-1.2.1.zip</code></pre>
 </section>
@@ -1381,8 +1429,8 @@ under <code>dist/releases</code>. That is why <code>git status</code>
 shows changes after SQLcl finishes. Commit those files on your local
 <code>receive-e29-&lt;suffix&gt;</code> branch. The ZIP stays in the
 ignored <code>artifact</code> directory for deployment.</p>
-<div class="sourceCode" id="cb62"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the 1.2.1 Home page release&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--</span> .dbtools/project.config.json dist/releases <span class="kw">&amp;&amp;</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;build: record the 1.2.1 Home page release&quot;</span></span></code></pre></div>
 <p>In a fresh exercise, <code>git status --short</code> now prints
 nothing. Keep the release commit local and continue to deployment.</p>
 </section>
@@ -1391,18 +1439,18 @@ nothing. Keep the release commit local and continue to deployment.</p>
 <p>Deploy the ZIP you just built to the same exercise app. Continue
 after SQLcl reports
 <code>Liquibase: Update has been successful</code>.</p>
-<div class="sourceCode" id="cb63"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
-<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
-<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
-<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
-<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
-<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-page-1.2.1.zip</span></span>
-<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
-<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
-<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/APEX_CICD_E.29&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">e29_check_project</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sql</span> <span class="at">-nohistory</span> <span class="at">-noupdates</span> <span class="at">-home</span> <span class="st">&quot;</span><span class="va">$E29_SQL_HOME</span><span class="st">&quot;</span> <span class="at">-S</span> <span class="at">-L</span> <span class="at">-name</span> e29_target <span class="op">&lt;&lt;SQL</span></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a><span class="st">whenever sqlerror exit failure rollback</span></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a><span class="st">whenever oserror exit failure rollback</span></span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="st">set define on</span></span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="st">define DEFAULTS_FILE = &#39;&quot;</span><span class="va">$E29_MAPPING</span><span class="st">&quot;&#39;</span></span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a><span class="st">project deploy -file artifact/e29-page-1.2.1.zip</span></span>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a><span class="st">exit</span></span>
+<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a><span class="op">SQL</span></span>
+<span id="cb66-12"><a href="#cb66-12" aria-hidden="true" tabindex="-1"></a><span class="kw">)</span></span></code></pre></div>
 </section>
 <section id="confirm-the-home-page-update" class="level3">
 <h3>Confirm the Home page update</h3>
@@ -1412,9 +1460,9 @@ default stack, repeat the private-cache lookup from that step in your
 private interactive terminal; reuse the same E.32
 <code>FOUNDATION_CHECKOUT</code> and any custom <code>--cache</code>
 selection.</p>
-<div class="sourceCode" id="cb64"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="va">FOUNDATION_CHECKOUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${FOUNDATION_CHECKOUT</span><span class="op">:-</span><span class="va">$HOME</span>/foundation-setup<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
-<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--connection</span> apex-cicd <span class="at">--lab</span> foundation <span class="at">--stack</span> default get LAB_USER</span></code></pre></div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="va">FOUNDATION_CHECKOUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${FOUNDATION_CHECKOUT</span><span class="op">:-</span><span class="va">$HOME</span>/foundation-setup<span class="va">}</span><span class="st">&quot;</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="st">&quot;</span><span class="va">$FOUNDATION_CHECKOUT</span><span class="st">/scripts/apex-lab.py&quot;</span> password <span class="dt">\</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--connection</span> apex-cicd <span class="at">--lab</span> foundation <span class="at">--stack</span> default get LAB_USER</span></code></pre></div>
 <p>For an operator-supplied PDB, use the <code>LAB_USER</code> password
 you saved during <a href="#run-initialization">workspace
 initialization</a> or received from your lab operator.</p>
@@ -1427,8 +1475,8 @@ Reload the same app you opened for the baseline.
 </p>
 <p>On macOS, you can also print the app URL and open it in your default
 browser.</p>
-<div class="sourceCode" id="cb65"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e29-app-url&quot;</span></span>
-<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="ex">open</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e29-app-url&quot;</span><span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb68"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e29-app-url&quot;</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="ex">open</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/private/e29-app-url&quot;</span><span class="va">)</span><span class="st">&quot;</span></span></code></pre></div>
 <p>Confirm the browser tab title is <strong>Hello/World - partner
 update</strong> and the Home page button reads <strong>Save partner
 greeting</strong>.</p>
@@ -1452,8 +1500,8 @@ to use it for the advanced exercise. After database cleanup, answer
 <code>y</code> to remove the entire exercise folder, including its
 checkouts and logs, or press Enter to keep it. Save any logs you need
 before choosing <code>y</code>.</p>
-<div class="sourceCode" id="cb66"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/..&quot;</span> <span class="kw">&amp;&amp;</span></span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/sprint-work/E.29/cleanup.sh&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">/..&quot;</span> <span class="kw">&amp;&amp;</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bash</span> <span class="st">&quot;</span><span class="va">$E29_PROGRESS</span><span class="st">/sprint-work/E.29/cleanup.sh&quot;</span> <span class="st">&quot;</span><span class="va">$E29_WORK</span><span class="st">&quot;</span></span></code></pre></div>
 <div class="cli">
 <p><a href="https://rstyczynski.github.io/APEX_CICD/training/foundation/branch-and-release-workflow/?mode=cli">Next
 lesson · E.30 Partner branches and releases (CLI)</a></p>
@@ -1463,7 +1511,7 @@ lesson · E.30 Partner branches and releases (CLI)</a></p>
 lesson · E.30 Partner branches and releases (VS Code)</a></p>
 </div>
 </section>
-<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v3.3.1/progress/E.29/sprint_E.29_lesson.md#version-history">3.3.1</a></footer>
+<footer id="version-history"><a href="https://github.com/rstyczynski/APEX_CICD/blob/training/e29/walkthrough-v3.3.2/progress/E.29/sprint_E.29_lesson.md#version-history">3.3.2</a></footer>
 </section>
 <style>
 .manual-copy { cursor: pointer; margin: .2em .45em; font: inherit; font-size: .82em }

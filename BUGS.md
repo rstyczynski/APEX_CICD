@@ -1317,3 +1317,29 @@ Defects found after sprint closure are registered here under [local RUP policy P
 - **Cause.** The lesson's E.32 entry acquires `$HOME/foundation-setup`, but password lookup introduced a different assumed lab setup checkout.
 - **Fix.** Reuse the E.32 FOUNDATION_CHECKOUT in both sign-in blocks; default to `$HOME/foundation-setup` only when unset/empty and preserve a custom selection. No lab reinstall or password reset is needed.
 - **Verification.** Confirmed the existing E.32 checkout contains scripts/apex-lab.py and its native password --help subcommand executes. Both rendered-mode copy blocks and publication are checked in [the correction receipt](progress/E.29/tests/bug202-password-checkout.md). No password value is retrieved into tool output.
+
+
+## BUG-203 — E.29 practice PR requires a check that does not trigger
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, practice receiving pull requests
+- **Severity** high
+- **Status** fixed
+- **Discovered** 2026-12-13, Product Owner execution of PR #16
+- **Symptom.** The required receiving-native result stays Expected with zero check runs on main-e29-xIdhzt.
+- **Root cause.** Protection covers main-e29-* but the historical workflow's pull_request filter matches only main. The old tagged practice snapshots retain that workflow even after default main is updated.
+- **Fix.** Add main-e29-* to the native workflow branch filter. Apply the one-line fix to PR #16's head, submit the shared-main update through protected PR #17, and supply fixed tag training/e29/practice-check-trigger-v1 for lesson heads from the old baseline. Keep required protections and the native job intact.
+- **Verification.** actionlint passed. The new pull_request run for PR #16 executed and reported its real native mismatch (BUG-204). Shared-main PR #17 passed receiving-native and merged normally; the missing-trigger defect is fixed. [Full receipts](progress/E.29/tests/bug203-practice-ci.md).
+
+
+## BUG-204 — E.29 practice source is merged before its native distribution is staged
+
+- **Originating sprint** [E.29](PLAN.md#sprint-e29---transfer-an-apex-page-update-and-demonstrate-the-running-app)
+- **Item** PBI-129, receiving PR and native release ordering
+- **Severity** high
+- **Status** open
+- **Discovered** 2026-12-13, genuine receiving-native run after BUG-203 repair
+- **Symptom.** PR #16 now runs its required check but native PROJECT verification returns Errors: 1, stageapex / apexinsrcmatchesdist: application f829001 under dist does not match src.
+- **Root cause.** The exercise cherry-picks the Home source and merges its PR before staging the native distribution in Chapter 4. The required native verify checks source/distribution consistency before that merge.
+- **Pending fix.** Reconcile native staging/verification and PR candidate ordering, preserving SQLcl PROJECT's responsibilities and the final reviewed merge-to-package identity. Do not synthesize success, weaken protection or hand-edit distribution to bypass verification. The existing app candidate is not changed by the trigger repair.
+- **Verification needed.** Replay a fresh actual practice PR with native PROJECT stage/verify in the accepted order; require the genuine check to pass, inspect the candidate/distribution, and validate the reviewed merge's package and app outcome. [Exact failing evidence](progress/E.29/tests/bug203-practice-ci.md#native-results).

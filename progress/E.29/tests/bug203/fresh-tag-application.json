@@ -1,0 +1,11 @@
+{
+  "baseline": "cbca1452d3fb58f43bb0435e6cacc82d4f2c4f11",
+  "correctionTag": "training/e29/practice-check-trigger-v1",
+  "fixSource": "92fa7219160213cbb7783d9b48f76709dd275a3b",
+  "changedFiles": [
+    ".github/workflows/receiving.yml"
+  ],
+  "allOtherWorkflowBytesUnchanged": true,
+  "actionlint": "passed",
+  "applicationSourceDistributionMetadata": "unchanged"
+}

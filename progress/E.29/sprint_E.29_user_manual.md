@@ -1,5 +1,7 @@
 # Transfer and run the Hello/World partner update
 
+> **Unpublished 3.3.2 draft:** The practice-branch trigger is repaired. The native run now exposes an existing APEX source/distribution mismatch on the two-file Home candidate (BUG-204). The complete receiving/build sequence needs qualification before this edition can be published. [Observed native result](tests/bug203-practice-ci.md#native-results).
+
 Bring a Hello/World Home page update from the 2.x partner into the 1.x receiver.
 
 1. **Install the baseline.** On a fresh target, deploy the prebuilt **1.1.4 ZIP**. Sign in as `LAB_USER` and confirm your app shows **Create greeting**. If the baseline is already installed on your exercise target, go straight to the browser check.
@@ -957,7 +959,35 @@ git branch "main-e29-$suffix" training-bug69-legacy &&
 
 GitHub will advance this branch when you merge the PR. Your local copy stays at 1.1.4 for SQLcl’s build comparison.
 
-### 2. Push your cherry-pick as the PR head
+### 2. Prepare and push the PR head {#push-your-cherry-pick-as-the-pr-head}
+
+The frozen 1.1.4 baseline includes the earlier CI workflow, which listens only for PRs targeting `main`. Apply the receiver's tagged workflow-only correction to your `receive-e29-<suffix>` branch so GitHub can run the required check for your practice base. This adds one CI commit after the Home page cherry-pick.
+
+#### Fetch the workflow correction
+
+Run in the receiver checkout. This fetches the fixed correction tag from `origin`, the 1.x receiver.
+
+```bash
+git fetch origin tag training/e29/practice-check-trigger-v1
+```
+
+#### Apply the workflow correction
+
+Cherry-pick the tag's single commit. It changes only `.github/workflows/receiving.yml`, adding `main-e29-*` to the native pull-request branch filter; the job, pinned SQLcl build and verification commands remain the same.
+
+```bash
+git cherry-pick training/e29/practice-check-trigger-v1
+```
+
+If this correction is already present in an existing run, skip this cherry-pick. For an empty cherry-pick already in progress, use Git's `git cherry-pick --skip` in its own copyable block below, then continue with the push.
+
+```bash
+git cherry-pick --skip
+```
+
+Run the skip command only when Git reports that this cherry-pick is empty; it is not part of a fresh run.
+
+#### Publish the PR head
 
 Push `receive-e29-<suffix>` to GitHub. It becomes the PR head.
 
@@ -994,11 +1024,13 @@ Select **Files changed**, then choose `p00001.yaml` in the file list. In the dif
 
 ![Files changed on the same practice PR, with the file list and both APEX diffs visible.](screenshots/pr-web-files-changed.png){style="--preview-width: 100%"}
 
-The current `receiving-native` workflow runs on PRs targeting the shared `main`. On your practice branch, use the diff for review. The [original PR #1](https://github.com/rstyczynski/APEX_CICD_E.29/pull/1) shows how the native check ran on the shared branch.
+The earlier example screenshots predate the workflow correction. Your PR also includes `.github/workflows/receiving.yml`; confirm that its only change adds the practice-branch filter. The two APEX source files retain the Home page changes reviewed above.
+
+Wait for **receiving-native** to pass before merging. It runs GitHub's PR merge candidate through the pinned SQLcl PROJECT verification in a temporary Oracle service. **Queued** or **In progress** has a run link. **Expected — Waiting for status to be reported** without a run means the required result has not been produced; check that the head includes the workflow correction rather than bypassing protection. [PR #16](https://github.com/rstyczynski/APEX_CICD_E.29/pull/16) records the repaired practice route.
 
 ### 5. Merge the reviewed practice PR
 
-After reviewing the diff, merge your PR into the base for your run. GitHub advances your `main-e29-` branch.
+After reviewing the diff and seeing a successful `receiving-native` result on the current candidate, merge your PR into the base for your run. GitHub advances your `main-e29-` branch.
 
 ```bash
 gh pr merge "$E29_PR_URL" --repo rstyczynski/APEX_CICD_E.29 --merge
@@ -1146,6 +1178,10 @@ cd "$E29_WORK/.." &&
 :::
 
 ## Version history
+
+### 3.3.2 · Updated 2026-12-13 21:45 UTC+0100
+
+1. Include the receiver's pinned workflow-only CI correction on practice heads created from the historical baseline. The native receiving check now matches both `main` and `main-e29-*` PR targets, including PR #16. Require its successful result before merging. [BUG-203](../../BUGS.md#bug-203--e29-practice-pr-requires-a-check-that-does-not-trigger) · [Verification](tests/bug203-practice-ci.md)
 
 ### 3.3.1 · Updated 2026-12-13 21:12 UTC+0100
 
