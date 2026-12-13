@@ -110,3 +110,5 @@
 | Sprint E.29 | Done | PBI-129 | Done |
 | Sprint E.30 | Done | PBI-130 | Done |
 | Sprint E.31 | Done | PBI-136 | Done |
+| Sprint E.32 | Planned | PBI-137 | Planned |
+| Sprint E.32 | Planned | PBI-138 | Planned |

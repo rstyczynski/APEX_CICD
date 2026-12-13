@@ -1084,3 +1084,43 @@ Provide a standalone cleanup command that removes all Oracle/APEX stacks in the 
 Test: Demonstrate selective cleanup, all-stack cleanup, and default initialization, verifying that targeted stacks and data are removed and untargeted stacks and unrelated Podman workloads remain, then verify that explicit preservation keeps both stacks usable at their requested versions with separate connections, intact retained data, APEX access through ORDS, and working passwords cached with mode 0600 and verified privately.
 
 Status: Done
+
+### PBI-137. Install Foundation CLI tools on macOS with version control
+
+Provide a user-friendly macOS installation of the command-line tools required by Foundation lessons E.27 through E.30, including Bash, Git, GitHub CLI, Python, Java, SQLcl and the Podman CLI where applicable. Use native macOS installation techniques such as Homebrew and supported vendor installers, default new selections to the latest stable releases, and let the learner explicitly select or retain tool versions with clear compatibility and availability feedback. Learners can supply compatible existing tools and manage their selections through private home-directory configuration; the installed latest SQLcl release does not waive the selected Git state’s exact release/build requirement before PROJECT operations. Keep shared requirements, version selection and user reporting ready for future Windows and Linux support, with implementation of those platforms deferred to their separate backlog items.
+
+Test: Demonstrate macOS setup from a fresh learner shell using latest-stable defaults, explicit version selections and compatible existing tools, report the actual selected paths and releases/builds, and verify that the applicable lesson checks pass with a Git-compatible tool selection while unavailable or incompatible selections produce actionable feedback without silent substitution.
+
+Status: Proposed
+
+### PBI-138. Verify Foundation lab readiness before running a lesson
+
+Use the existing read-only checks to verify the selected lesson’s actual CLI tool versions and required GitHub access, initially on macOS. For database lessons, also verify the intended Oracle PDB and APEX/ORDS endpoints without installing, resetting or deploying anything. Report independently detectable problems together with specific causes, unchecked dependencies and corrective actions before any push, app reset or deployment. Finish with a clear terminal summary and a keepable, printable HTML summary of selected tools, configuration, readiness and next steps, including applicable database endpoints and password locations without values, with HTML enabled by default and options to disable and regenerate it.
+
+Test: Show that a valid configuration passes and that a wrong SQLcl build, insufficient repository permissions or a wrong database target each produces a specific pre-mutation refusal, then verify consistent user-friendly terminal/HTML summaries and the HTML disable/regenerate behavior.
+
+Status: Proposed
+
+### PBI-139. Configure Foundation labs to use a learner-provided Oracle stack
+
+Expose the existing E.29 and E.30 option to use a learner-provided Oracle Database, APEX, and ORDS stack. Present it alongside local stack installation, before lab schema and app configuration. Let learners supply the Oracle PDB connection string, the ORDS URL, and the required passwords through the private credential entry supported by the lesson.
+
+Test: Follow the published E.29 and E.30 setup from a fresh learner session against a compatible, separately hosted training PDB, verify the supplied connection and credentials, and configure the lab schema and deploy the baseline to the intended app without exposing passwords.
+
+Status: Proposed
+
+### PBI-140. Support Foundation CLI setup and readiness on Windows
+
+Provide a user-friendly Windows-native installation and selection of the Foundation CLI tools, including the Bash environment required by the lessons. Support the same latest-stable defaults, explicit version choices and compatible learner-provided tools through home-directory configuration, while enforcing the selected Git state’s toolchain compatibility before native PROJECT operations. Provide lesson-specific read-only readiness checks and the same terminal and keepable HTML summaries without exposing passwords.
+
+Test: Replay setup and readiness in a fresh supported Windows learner session with default and explicit version selections and compatible existing tools, verify actionable refusal for incompatible tools, permissions and targets before mutation, and verify terminal/HTML reporting and its disable/regenerate options.
+
+Status: Proposed
+
+### PBI-141. Support Foundation CLI setup and readiness on Linux
+
+Provide user-friendly installation and selection of the Foundation CLI tools on explicitly supported Linux distributions using their native installation facilities. Support the same latest-stable defaults, explicit version choices and compatible learner-provided tools through home-directory configuration, while enforcing the selected Git state’s toolchain compatibility before native PROJECT operations. Provide lesson-specific read-only readiness checks and the same terminal and keepable HTML summaries without exposing passwords.
+
+Test: Replay setup and readiness in a fresh learner session on each declared supported Linux distribution with default and explicit version selections and compatible existing tools, verify actionable refusal for incompatible tools, permissions and targets before mutation, and verify terminal/HTML reporting and its disable/regenerate options.
+
+Status: Proposed
