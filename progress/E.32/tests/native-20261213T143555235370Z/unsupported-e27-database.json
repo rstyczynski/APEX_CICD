@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:36:17.241920+00:00",
+  "action": "check",
+  "platform": "Darwin arm64",
+  "lesson": "E27",
+  "config": "/Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T143555235370Z/compatible.json",
+  "tools": {},
+  "checks": [
+    {
+      "stage": "route",
+      "resource": "explicit database selection",
+      "status": "failed",
+      "observed": "Database readiness for E.27/E.28 is not implemented in this increment; no database checks were silently skipped.",
+      "action": "Use the supported Git transfer/review/publication route without target options, or select E29/E30 for the supported local database check."
+    }
+  ],
+  "next": [
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": null,
+  "ready": false
+}

@@ -1,0 +1,15 @@
+Continuation: repeat affected approved delivery selector; native selector reused at unchanged source identity.
+Exact selector: integration:test_foundation_readiness.sh:test_readiness_delivery
+RUN integration:test_foundation_readiness.sh:test_readiness_delivery
+Traceback (most recent call last):
+  File "/private/tmp/APEX_CICD_E32/progress/E.32/check_delivery.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/APEX_CICD_E32/progress/E.32/check_delivery.py", line 62, in main
+    assert ui.is_file(),'Actual browser/print/VS Code/gallery/archive visual observations pending; see screenshots/capture-gap.md'
+           ~~~~~~~~~~^^
+AssertionError: Actual browser/print/VS Code/gallery/archive visual observations pending; see screenshots/capture-gap.md
+FAIL test_readiness_delivery
+Tests: 1; failed: 1
+
+ACTUAL_EXIT=1

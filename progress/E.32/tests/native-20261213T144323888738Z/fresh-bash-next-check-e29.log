@@ -1,0 +1,11 @@
+ 1. Java 21.0.12.1+1       OK
+ 2. SQLcl 25.4.1.022.0618  OK
+ 3. JAVA_HOME              OK
+ 4. Git (with git switch)  OK
+ 5. GitHub CLI             OK
+ 6. GitHub sign-in         OK
+ 7. Python 3.10 or later   OK
+ 8. curl                   OK
+ 9. openssl                OK
+10. System utilities       OK
+E29_TOOLCHAIN_READY

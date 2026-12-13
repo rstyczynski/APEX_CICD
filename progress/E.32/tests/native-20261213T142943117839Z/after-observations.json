@@ -1,0 +1,20 @@
+{
+  "containers": [
+    [
+      "d0ecad0780bba1060b8f9454ae57012316058dd29390fa8b370c9d6a623422bd",
+      [
+        "apex-db"
+      ],
+      "running"
+    ],
+    [
+      "dd955f9edb8549a43e3ccf9a1cf1b51def07774359546f32eafe9338b37779cd",
+      [
+        "apex-ords"
+      ],
+      "running"
+    ]
+  ],
+  "application_observations": "APPS=18\nUSERS=41\nWORKSPACE=E1_DEV_C:LAB_USER:20261213120047:20261213120047:No",
+  "private_password_file_unchanged": true
+}

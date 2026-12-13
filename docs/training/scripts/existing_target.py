@@ -115,7 +115,7 @@ def qualified_sqlcl(project=None, *, from_path=False):
         if version != SQLCL_RELEASE:
             raise SystemExit(f'Selected project must require SQLcl {SQLCL_RELEASE}')
     tools = Path(os.environ.get('E29_PREPARED_TOOLS', ROOT / '.local-apex/tools')).resolve()
-    tool = shutil.which('sql') if from_path else tools / f'sqlcl-{SQLCL_BUILD}/sqlcl/bin/sql'
+    tool = shutil.which('sql') if from_path else (os.environ.get('FOUNDATION_SQLCL_BIN') or tools / f'sqlcl-{SQLCL_BUILD}/sqlcl/bin/sql')
     if not tool:
         raise SystemExit('Put the pinned SQLcl on PATH before selecting a training database')
     env = os.environ.copy()

@@ -1,0 +1,19 @@
+**Phase 4 remains pending.** The formal logs support 17 passing A2 methods, one passing A3 native selector and one failing A3 delivery selector. Delivery stopped at the missing UI receipt after the preceding static checks passed. Two acceptance claims still need evidence that can be obtained independently of the UI host.
+
+**Round** E.32 quality review 1  
+**Revision** `7140ac0e318b1a2139c5bc0a0d4223146e102c7c` plus the working quality records. The Foundation source SHA-256 matched `9c6728836709a664faab9010f54ebaa011a37f0e71426f246917998a7499080a`.  
+**Reviewer** Independent Codex quality reviewer, gpt-6.2-astra, high.  
+**Scope and inputs** Accepted design, test manifests and assertions, formal logs, scenario snapshots, hosted source binding, requirement checklist, remaining-acceptance audit, screenshot gap and progress board. This was a read-only evidence review. I made no external calls or test replays.
+
+| Finding | Severity | Status | Evidence gap |
+|---|---|---|---|
+| R1-M1 | Medium | Open | The claimed two-record isolation contract used one cache record. |
+| R1-M2 | Medium | Open | Successful E.28 review and denied publication were demonstrated with different authority levels. |
+
+**R1-M1.** At `tests/foundation_readiness.py:88`, the mock cache contains only `engine/lab/alpha`. The test constructs a second descriptor and compares its database and PDB strings, but never adds its record to the cache or exercises its selection. The observed refusal proves that a port differs from the selected record. It does not justify the “two-record crossed-instance isolation” claim at `progress/E.32/sprint_E.32_tests.md:21`. Populate both records with distinct endpoint pairs and identical Oracle names. Exercise the selected-record lookup and cross their endpoints in both directions. Rerun the affected unit selector and link the corrected receipt. A second native stack is unnecessary for this contract.
+
+**R1-M2.** At `tests/foundation_readiness_live.py:113`, the local identity passes the E.28 review route. The next assertion confirms that the same identity also has publication authority. The hosted `contents: read` workflow exercises only the publication refusal. Both outcomes are genuine, but neither shows the existing-PR review route reaching READY under an identity demonstrated to lack write authority, as specified by `progress/E.32/sprint_E.32_design.md:41`. In the same hosted job, run E.28 `review` against `:read` and `publish` against `:write` with the same limited token and repository. Retain both source-bound snapshots. Require a successful read check and Git HTTPS transport, followed by confirmed absent write permission and a nonzero publication precheck. No push is needed.
+
+**Verified evidence.** The scope manifests match byte for byte. The local companion commit matches the reported hosted revision, and the workflow, Bash entry point, Python implementation and strict permission assertion have the same Git blobs as the reviewed candidate. The downloaded snapshot shows an explicit `write=false` and successful Git HTTPS. E.29 and E.30 snapshots identify different source commits and the corresponding qualified client builds. The before/after records agree on the two container identities and states, 18 applications, 41 users and the named workspace-account observation. The harness also recorded an unchanged private credential file.
+
+**External blocker.** The retained failures substantiate the missing desktop/browser access. Actual report printing, VS Code outcome and recovery captures, gallery/archive navigation and dependent tutorial release checks remain open. The board correctly retains `implemented_partially` and `unit_tested`. The two findings above should be resolved before treating UI access as the sole remaining quality dependency.

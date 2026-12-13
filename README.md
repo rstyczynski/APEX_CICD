@@ -491,3 +491,7 @@ The [graphical manual](progress/E.27.1/user_manual.md) and [demonstration walkth
 ### Sprint E.28 — Receiving PR review
 
 Both receiving PRs merged after native Oracle checks and receiving review, including a real blocked merge and recovery on the same forward PR. The [switchable CLI/VS Code manual](progress/E.28/sprint_E.28_user_manual.html?mode=cli), [presentation walkthrough](progress/E.28/sprint_E.28_increment_demo.md), [handover](progress/E.28/sprint_E.28_handover.md), [gallery](progress/E.28/screenshots/index.html) and [requirement checklist](progress/E.28/sprint_E.28_requirements_evidence.md) trace the selections and results. All four required gates pass. [Publication](progress/E.28/sprint_E.28_publication.md) links the live lesson; [chat](progress/E.28/chat/index.md) records accessible history. Lifecycle disposition is recorded in PLAN and the sprint wrap-up.
+
+## Sprint E.32 — macOS tools and lesson readiness
+
+In progress. The [operating reference](progress/E.32/sprint_E.32_user_manual.md) explains native latest/explicit/retained tool selections, private home configuration and read-only lesson checks. [Demonstration](progress/E.32/sprint_E.32_increment_demo.md), [requirement evidence](progress/E.32/sprint_E.32_requirements_evidence.md) and [handover](progress/E.32/sprint_E.32_handover.md) distinguish verified native behavior and remaining gates. [Actual screenshot gallery](progress/E.32/screenshots/index.html) · [Accessible chat archive](progress/E.32/chat/index.html). Current work is not a recorded sprint closure.

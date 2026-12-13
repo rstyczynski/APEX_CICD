@@ -1,0 +1,10 @@
+# E.32 quality execution — round 1 prompt
+
+**Round:** E.32 quality, round1, prompt.
+**Revision:** 7140ac0e318b1a2139c5bc0a0d4223146e102c7c plus working E.32 formal logs/evidence/doc updates and PROGRESS_BOARD unit_tested/implemented_partially. scripts/foundation.py unchanged since commit, SHA2569c6728836709a664faab9010f54ebaa011a37f0e71426f246917998a7499080a.
+**Reviewer:** independent gpt-6.2-astra high; read only.
+**Scope:** executed Phase4 quality candidate, including truthful pending exit. No phase advancement or closure is requested. No external actions, installation or test replay. Assess all useful fixable evidence/gate issues, and exact external-blocker audit. No passing fraction waives mandatory criteria.
+**Inputs:** /private/tmp/APEX_CICD_E32: PLAN E.32, RUP_patch P5.1/P8/P9/P15, design test specification, new_tests.manifest and component manifest, tests/foundation_readiness*.py, strict permission assertions, check_delivery.py, formal A2 log20261213_142614, formal A3 log20261213_142942, tests/native-latest.json and scenario artifacts under native-20261213T142943117839Z, current hosted token artifact/source-binding.json, tests.md, requirements_evidence.md, acceptance_remaining.md, screenshot capture-gap.md, current board. Canonical method read from /Users/rstyczynski/projects/APEX_CICD/RUPStrikesBack because isolated submodule is uninitialized.
+**Status table:** No findings yet.
+
+A2 passes seventeen methods. A3 native selector passes including actual next E.29/E.30 checks and preserved observations. A3 delivery fails on unavailable actual UI observations; local links/artifacts pass before that guard. Regression:none is explicit PO scope. Native prepared-host/fresh minimal PATH is not clean OS; no two-native-stack replay/all-row preservation claims. UI tool repeatedly reports cgWindowNotFound and browser access host unavailable; native shell/API/hosted/artifact/archive work has continued. Identify defects with severity/location/observed impact and acceptance correction; distinguish evidence limits and known external UI requirements. Return original full review text; do not edit files.

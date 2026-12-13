@@ -1,0 +1,417 @@
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+cli-printing-press: Generate Go CLIs and MCP servers from OpenAPI specs and API docs
+cloudflare-cli: Official CLI for the Cloudflare API and developer platform
+dogwood: Check, format, and replay Dogwood policies
+effectcraft-cli: Headless EffectCraft motion graphics renderer and scripting tool, with MCP
+figcraft-cli: Headless FigCraft design tool to inspect, export and script files, with MCP
+lux-cli: Luxurious package manager for Lua and Luau
+mddog: GitHub-style terminal Markdown viewer with big headings, diagrams, and math
+multiqc: Aggregate bioinformatics analysis results across many samples into one report
+rungvx: Run unmodified Linux containers and ELF64 binaries in an unprivileged process
+sleepytoken: Schedule overnight tasks for AI coding agents
+soundcraft-cli: Headless SoundCraft CLI and MCP server to edit, convert and bounce audio
+tgv: Terminal genome browser with vim-like motions
+zensical: Modern static site generator by the Material for MkDocs team
+==> New Casks
+claude-duet: Anthropic's AI agent desktop app
+ego-lite: Browser for AI agents to run web automation
+font-google-sans-gurage: Sans serif typeface for Ethiopic and Latin
+font-google-sans-khmer-loopless: Sans serif typeface for Khmer and Latin
+font-google-sans-lao-loopless: Sans serif typeface for Lao and Latin
+font-google-sans-thai-loopless: Sans serif typeface for Thai and Latin
+font-metropolitan-line: Sans serif typeface
+font-sistype: Sans serif typeface by Florencia Sisti
+gwscli: Command-line interface for Google Workspace
+interviewman: AI interview assistant
+kubetail-app: AI-first monitoring and troubleshooting app for Kubernetes
+loomfy: On-device meeting transcription and AI summaries
+lutris: Video game manager and launcher
+pickle-app: Personal AI agent
+protonplus: Compatibility tool manager for Linux gaming
+runcat-neo: Menu bar system monitor using a running cat animation
+snug: Virtual display manager for remote desktop from phones and tablets
+webspace: Site-specific browser for web apps
+
+You have 138 outdated formulae and 8 outdated casks installed.
+
+Warning: bash 5.3.20 is already installed and up-to-date.
+To reinstall 5.3.20, run:
+  brew reinstall bash
+git 2.54.0 is already installed but outdated (so it will be upgraded).
+==> Downloading bottle manifests
+✔︎ Bottle Manifest git (2.56.1)
+==> Would upgrade 1 formula:
+git 2.54.0 -> 2.56.1 (24.2MB)
+==> Would upgrade 2 dependencies for git:
+pcre2         10.47_1 -> 10.49
+libunistring  1.4.2   -> 1.5
+==> Fetching downloads for: git
+✔︎ Bottle Manifest pcre2 (10.49)
+✔︎ Bottle Manifest libunistring (1.5)
+✔︎ Bottle libunistring (1.5)
+✔︎ Bottle pcre2 (10.49)
+✔︎ Bottle git (2.56.1)
+==> Upgrading git
+  2.54.0 -> 2.56.1 
+==> Installing dependencies for git: pcre2 and libunistring
+==> Upgrading git dependency: pcre2 (10.47_1 -> 10.49)
+==> Pouring pcre2--10.49.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.49: 245 files, 7.3MB
+==> Upgrading git dependency: libunistring (1.4.2 -> 1.5)
+==> Pouring libunistring--1.5.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libunistring/1.5: 59 files, 5.8MB
+==> Installing git
+==> Pouring git--2.56.1.arm64_tahoe.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/git/2.56.1: 1,741 files, 66.4MB
+==> Cleanup
+Removing: /opt/homebrew/Cellar/git/2.54.0... (1,720 files, 62.7MB)
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+Bash completion has been installed to:
+  /opt/homebrew/etc/bash_completion.d
+==> git
+The Tcl/Tk GUIs (e.g. gitk, git-gui) are now in the `git-gui` formula.
+Subversion interoperability (git-svn) is now in the `git-svn` formula.
+gh 2.95.0 is already installed but outdated (so it will be upgraded).
+==> Downloading bottle manifests
+✔︎ Bottle Manifest gh (2.107.0)
+==> Fetching downloads for: gh
+✔︎ Bottle gh (2.107.0)
+==> Upgrading gh
+  2.95.0 -> 2.107.0 
+==> Pouring gh--2.107.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gh/2.107.0: 252 files, 40.1MB
+==> Cleanup
+Removing: /opt/homebrew/Cellar/gh/2.95.0... (238 files, 38.7MB)
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+Bash completion has been installed to:
+  /opt/homebrew/etc/bash_completion.d
+==> Downloading bottle manifests
+✔︎ Bottle Manifest python@3.15 (3.15.3)
+==> Would install 1 formula:
+python@3.15 3.15.3 (20.2MB)
+==> Would install 1 dependency for python@3.15:
+openssl@4 4.1.1
+==> Would upgrade 5 dependencies for python@3.15:
+ca-certificates  2026-09-25 -> 2026-12-03
+sqlite           3.53.4     -> 3.55.0
+xz               5.8.4      -> 5.8.5
+lz4              1.10.0     -> 1.11.1
+zstd             1.5.7_1    -> 1.6.0
+==> Fetching downloads for: python@3.15
+✔︎ Bottle Manifest xz (5.8.5)
+✔︎ Bottle Manifest openssl@4 (4.1.1)
+✔︎ Bottle Manifest sqlite (3.55.0)
+✔︎ Bottle Manifest ca-certificates (2026-12-03)
+✔︎ Bottle Manifest zstd (1.6.0)
+✔︎ Bottle Manifest lz4 (1.11.1)
+✔︎ Bottle ca-certificates (2026-12-03)
+✔︎ Bottle lz4 (1.11.1)
+✔︎ Bottle xz (5.8.5)
+✔︎ Bottle zstd (1.6.0)
+✔︎ Bottle sqlite (3.55.0)
+✔︎ Bottle openssl@4 (4.1.1)
+✔︎ Bottle python@3.15 (3.15.3)
+==> Installing dependencies for python@3.15: ca-certificates, openssl@4, sqlite, xz, lz4 and zstd
+==> Upgrading python@3.15 dependency: ca-certificates (2026-09-25 -> 2026-12-03)
+==> Pouring ca-certificates--2026-12-03.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ca-certificates/2026-12-03: 5 files, 186.2KB
+==> Installing python@3.15 dependency: openssl@4 (4.1.1)
+==> Pouring openssl@4--4.1.1.arm64_tahoe.bottle.tar.gz
+Unlinking /opt/homebrew/Cellar/openssl@3/3.5.9... 6529 symlinks removed.
+🍺  /opt/homebrew/Cellar/openssl@4/4.1.1: 6,873 files, 24.7MB
+==> Upgrading python@3.15 dependency: sqlite (3.53.4 -> 3.55.0)
+==> Pouring sqlite--3.55.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sqlite/3.55.0: 13 files, 4.2MB
+==> Upgrading python@3.15 dependency: xz (5.8.4 -> 5.8.5)
+==> Pouring xz--5.8.5.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.5: 96 files, 2.7MB
+==> Upgrading python@3.15 dependency: lz4 (1.10.0 -> 1.11.1)
+==> Pouring lz4--1.11.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lz4/1.11.1: 28 files, 835.7KB
+==> Upgrading python@3.15 dependency: zstd (1.5.7_1 -> 1.6.0)
+==> Pouring zstd--1.6.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/zstd/1.6.0: 35 files, 2.7MB
+==> Installing python@3.15
+==> Pouring python@3.15--3.15.3.arm64_tahoe.bottle.tar.gz
+Warning: These files were overwritten during the `brew link` step:
+/opt/homebrew/bin/idle3
+/opt/homebrew/bin/pip3
+/opt/homebrew/bin/pydoc3
+/opt/homebrew/bin/python3
+/opt/homebrew/bin/python3-config
+/opt/homebrew/share/man/man1/python3.1
+/opt/homebrew/lib/pkgconfig/python3-embed.pc
+/opt/homebrew/lib/pkgconfig/python3.pc
+/opt/homebrew/Frameworks/Python.framework/Headers
+/opt/homebrew/Frameworks/Python.framework/Python
+/opt/homebrew/Frameworks/Python.framework/Resources
+/opt/homebrew/Frameworks/Python.framework/Versions/Current
+
+They have been backed up to: /Users/rstyczynski/Library/Caches/Homebrew/Backup
+==> Summary
+🍺  /opt/homebrew/Cellar/python@3.15/3.15.3: 4,032 files, 80.3MB
+==> Caveats
+==> python@3.15
+Python is installed as
+  /opt/homebrew/bin/python3
+
+Unversioned symlinks `python`, `python-config`, `pip` etc. pointing to
+`python3`, `python3-config`, `pip3` etc., respectively, are installed into
+  /opt/homebrew/opt/python@3.15/libexec/bin
+
+`idle3.15` requires tkinter, which is available separately:
+  brew install python-tk@3.15
+
+`dbm.gnu` is available separately:
+  brew install python-gdbm@3.15
+
+For more information about Homebrew and Python, see: https://docs.brew.sh/Homebrew-and-Python
+openjdk  is already installed but outdated (so it will be upgraded).
+==> Downloading bottle manifests
+✔︎ Bottle Manifest openjdk (27.0.1.1)
+==> Would upgrade 1 formula:
+openjdk 25.0.1 -> 27.0.1.1 (220.9MB)
+==> Would install 1 dependency for openjdk:
+icu4c@79 79.1
+==> Would upgrade 15 dependencies for openjdk:
+brotli       1.2.0   -> 1.2.1
+libpng       1.6.57  -> 1.6.59
+freetype     2.14.3  -> 2.15.0
+giflib       6.1.2   -> 6.1.3
+fontconfig   2.17.1  -> 2.18.4
+glib         2.88.0  -> 2.90.2
+xorgproto    2025.1  -> 2026.1
+libx11       1.8.13  -> 1.8.14
+libxrender   0.9.12  -> 0.9.13
+cairo        1.18.4  -> 1.18.6
+graphite2    1.3.14  -> 1.3.15
+harfbuzz     13.2.1  -> 15.2.0
+jpeg-turbo   3.1.4.1 -> 3.2.1
+libtiff      4.7.1_1 -> 4.7.2
+little-cms2  2.18    -> 2.20
+==> Would upgrade 2 dependents of upgraded formula:
+Disable this behaviour by setting `HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+gradle  9.2.0  -> 9.9.4
+maven   3.9.11 -> 3.10.3
+==> Downloading bottle manifests
+✔︎ Bottle Manifest gradle (9.9.4)
+✔︎ Bottle Manifest maven (3.10.3)
+==> Fetching downloads for: openjdk, gradle and maven
+✔︎ Bottle Manifest brotli (1.2.1)
+✔︎ Bottle Manifest libpng (1.6.59)
+✔︎ Bottle Manifest freetype (2.15.0)
+✔︎ Bottle Manifest giflib (6.1.3)
+✔︎ Bottle Manifest fontconfig (2.18.4)
+✔︎ Bottle Manifest glib (2.90.2)
+✔︎ Bottle Manifest xorgproto (2026.1)
+✔︎ Bottle Manifest libx11 (1.8.14)
+✔︎ Bottle Manifest libxrender (0.9.13)
+✔︎ Bottle Manifest cairo (1.18.6)
+✔︎ Bottle Manifest graphite2 (1.3.15)
+✔︎ Bottle Manifest icu4c@79 (79.1)
+✔︎ Bottle Manifest harfbuzz (15.2.0)
+✔︎ Bottle Manifest jpeg-turbo (3.2.1)
+✔︎ Bottle Manifest libtiff (4.7.2)
+✔︎ Bottle Manifest little-cms2 (2.20)
+✔︎ Bottle giflib (6.1.3)
+✔︎ Bottle libpng (1.6.59)
+✔︎ Bottle Manifest gradle-completion (9.8.0)
+✔︎ Bottle libxrender (0.9.13)
+✔︎ Bottle brotli (1.2.1)
+✔︎ Bottle fontconfig (2.18.4)
+✔︎ Bottle graphite2 (1.3.15)
+✔︎ Bottle xorgproto (2026.1)
+✔︎ Bottle freetype (2.15.0)
+✔︎ Bottle gradle-completion (9.8.0)
+✔︎ Bottle maven (3.10.3)
+✔︎ Bottle cairo (1.18.6)
+✔︎ Bottle little-cms2 (2.20)
+✔︎ Bottle libx11 (1.8.14)
+✔︎ Bottle jpeg-turbo (3.2.1)
+✔︎ Bottle libtiff (4.7.2)
+✔︎ Bottle harfbuzz (15.2.0)
+✔︎ Bottle glib (2.90.2)
+✔︎ Bottle icu4c@79 (79.1)
+✔︎ Bottle gradle (9.9.4)
+✔︎ Bottle openjdk (27.0.1.1)
+==> Installing dependencies for openjdk: brotli, libpng, freetype, giflib, fontconfig, glib, xorgproto, libx11, libxrender, cairo, graphite2, icu4c@79, harfbuzz, jpeg-turbo, libtiff and little-cms2
+==> Upgrading openjdk dependency: brotli (1.2.0 -> 1.2.1)
+==> Pouring brotli--1.2.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/brotli/1.2.1: 33 files, 1.9MB
+==> Upgrading openjdk dependency: libpng (1.6.57 -> 1.6.59)
+==> Pouring libpng--1.6.59.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpng/1.6.59: 28 files, 1.4MB
+==> Upgrading openjdk dependency: freetype (2.14.3 -> 2.15.0)
+==> Pouring freetype--2.15.0.arm64_tahoe.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/freetype/2.15.0: 68 files, 2.9MB
+==> Upgrading openjdk dependency: giflib (6.1.2 -> 6.1.3)
+==> Pouring giflib--6.1.3.arm64_tahoe.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/giflib/6.1.3: 19 files, 517.1KB
+==> Upgrading openjdk dependency: fontconfig (2.17.1 -> 2.18.4)
+==> Pouring fontconfig--2.18.4.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/fontconfig/2.18.4: 102 files, 1.9MB
+==> Upgrading openjdk dependency: glib (2.88.0 -> 2.90.2)
+==> Pouring glib--2.90.2.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/glib/2.90.2: 502 files, 40.1MB
+==> Upgrading openjdk dependency: xorgproto (2025.1 -> 2026.1)
+==> Pouring xorgproto--2026.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xorgproto/2026.1: 268 files, 4.1MB
+==> Upgrading openjdk dependency: libx11 (1.8.13 -> 1.8.14)
+==> Pouring libx11--1.8.14.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libx11/1.8.14: 1,028 files, 7MB
+==> Upgrading openjdk dependency: libxrender (0.9.12 -> 0.9.13)
+==> Pouring libxrender--0.9.13.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxrender/0.9.13: 13 files, 215.8KB
+==> Upgrading openjdk dependency: cairo (1.18.4 -> 1.18.6)
+==> Pouring cairo--1.18.6.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/cairo/1.18.6: 58 files, 4.6MB
+==> Upgrading openjdk dependency: graphite2 (1.3.14 -> 1.3.15)
+==> Pouring graphite2--1.3.15.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/graphite2/1.3.15: 19 files, 257.1KB
+==> Installing openjdk dependency: icu4c@79 (79.1)
+==> Pouring icu4c@79--79.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/icu4c@79/79.1: 279 files, 88.6MB
+==> Upgrading openjdk dependency: harfbuzz (13.2.1 -> 15.2.0)
+==> Pouring harfbuzz--15.2.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/harfbuzz/15.2.0: 96 files, 16.7MB
+==> Upgrading openjdk dependency: jpeg-turbo (3.1.4.1 -> 3.2.1)
+==> Pouring jpeg-turbo--3.2.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/jpeg-turbo/3.2.1: 47 files, 4.1MB
+==> Upgrading openjdk dependency: libtiff (4.7.1_1 -> 4.7.2)
+==> Pouring libtiff--4.7.2.arm64_tahoe.bottle.2.tar.gz
+🍺  /opt/homebrew/Cellar/libtiff/4.7.2: 493 files, 9MB
+==> Upgrading openjdk dependency: little-cms2 (2.18 -> 2.20)
+==> Pouring little-cms2--2.20.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/little-cms2/2.20: 23 files, 1.4MB
+==> Installing openjdk
+==> Pouring openjdk--27.0.1.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openjdk/27.0.1.1: 535 files, 391.3MB
+==> Not upgrading maven: installed runtime dependencies satisfy bottle metadata
+==> Upgrading 1 dependent of upgraded formulae:
+gradle 9.2.0 -> 9.9.4
+==> Upgrading gradle
+  9.2.0 -> 9.9.4 
+==> Installing gradle dependency: gradle-completion (9.8.0)
+==> Pouring gradle-completion--9.8.0.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gradle-completion/9.8.0: 7 files, 84.3KB
+==> Installing gradle
+==> Pouring gradle--9.9.4.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gradle/9.9.4: 11,671 files, 191.1MB
+==> Cleanup
+Removing: /opt/homebrew/Cellar/openjdk/25.0.1... (557 files, 389.7MB)
+Removing: /opt/homebrew/Cellar/gradle/9.2.0... (22,129 files, 493MB)
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> openjdk
+For the system Java wrappers to find this JDK, symlink it with
+  sudo ln -sfn /opt/homebrew/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
+
+openjdk is keg-only, which means it was not symlinked into /opt/homebrew,
+because macOS provides similar software and installing this software in
+parallel can cause all kinds of trouble.
+
+If you need to have openjdk first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/openjdk/bin:\$PATH >> /Users/rstyczynski/.bash_profile
+
+For compilers to find openjdk you may need to set:
+  export CPPFLAGS=-I/opt/homebrew/opt/openjdk/include
+podman 6.0.0 is already installed but outdated (so it will be upgraded).
+==> Downloading bottle manifests
+✔︎ Bottle Manifest podman (6.2.1)
+==> Would upgrade 1 formula:
+podman 6.0.0 -> 6.2.1 (48.7MB)
+==> Would install 2 dependencies for podman:
+libkrunfw  5.6.4
+libkrun    1.19.8
+==> Fetching downloads for: podman
+✔︎ Bottle Manifest libkrunfw (5.6.4)
+✔︎ Bottle Manifest libkrun (1.19.8)
+✔︎ Bottle libkrun (1.19.8)
+✔︎ Bottle libkrunfw (5.6.4)
+✔︎ Bottle podman (6.2.1)
+==> Upgrading podman
+  6.0.0 -> 6.2.1 
+==> Installing dependencies for podman: libkrunfw and libkrun
+==> Installing podman dependency: libkrunfw (5.6.4)
+==> Pouring libkrunfw--5.6.4.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libkrunfw/5.6.4: 8 files, 24.6MB
+==> Installing podman dependency: libkrun (1.19.8)
+==> Pouring libkrun--1.19.8.arm64_tahoe.bottle.1.tar.gz
+Error: The `brew link` step did not complete successfully
+The formula built, but is not symlinked into /opt/homebrew
+Could not symlink include/libkrun.h
+Target /opt/homebrew/include/libkrun.h
+is a symlink belonging to libkrun-efi. You can unlink it:
+  brew unlink libkrun-efi
+
+To force the link and overwrite all conflicting files:
+  brew link --overwrite libkrun
+
+To list all files that would be deleted:
+  brew link --overwrite libkrun --dry-run
+
+Possible conflicting files are:
+/opt/homebrew/include/libkrun.h -> /opt/homebrew/Cellar/libkrun-efi/1.16.0/include/libkrun.h
+/opt/homebrew/include/libkrun_display.h -> /opt/homebrew/Cellar/libkrun-efi/1.16.0/include/libkrun_display.h
+/opt/homebrew/include/libkrun_input.h -> /opt/homebrew/Cellar/libkrun-efi/1.16.0/include/libkrun_input.h
+/opt/homebrew/lib/pkgconfig/libkrun.pc -> /opt/homebrew/Cellar/libkrun-efi/1.16.0/lib/pkgconfig/libkrun.pc
+==> Summary
+🍺  /opt/homebrew/Cellar/libkrun/1.19.8: 13 files, 8.6MB
+==> Installing podman
+==> Pouring podman--6.2.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/podman/6.2.1: 221 files, 98.5MB
+==> Cleanup
+Removing: /opt/homebrew/Cellar/podman/6.0.0... (218 files, 92.4MB)
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+Bash completion has been installed to:
+  /opt/homebrew/etc/bash_completion.d
+==> podman
+In order to run containers locally, podman depends on a Linux kernel.
+One can be started manually using `podman machine` from this package.
+To start a podman VM automatically at login, also install the cask
+"podman-desktop".
+Warning: Not upgrading sqlcl, the latest version is already installed
+
+Foundation setup — Darwin arm64 — 2026-12-13T14:00:19.463279+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-latest.json
+ 1. PASSED  installation / tool bash: Native installer completed; requested latest-stable resolved 5.3.20
+ 2. PASSED  installation / tool git: Native installer completed; requested latest-stable resolved 2.56.1
+ 3. PASSED  installation / tool gh: Native installer completed; requested latest-stable resolved 2.107.0
+ 4. PASSED  installation / tool python: Native installer completed; requested latest-stable resolved 3.15.3
+ 5. PASSED  installation / tool java: Native installer completed; requested latest-stable resolved 27.0.1.1
+ 6. FAILED  installation / tool podman: Native Homebrew installation failed; inspect brew doctor/info and retry explicitly.
+    Next: Inspect the native installer and retry explicitly.
+ 7. PASSED  installation / tool sqlcl: Native installer completed; requested latest-stable resolved 26.3.2.330.1443
+ 8. PASSED  tools / executable bash: /opt/homebrew/opt/bash/bin/bash — 5.3.20
+ 9. PASSED  tools / executable git: /opt/homebrew/opt/git/bin/git — 2.56.1
+10. PASSED  tools / executable gh: /opt/homebrew/opt/gh/bin/gh — 2.107.0
+11. PASSED  tools / executable python: /opt/homebrew/opt/python@3.15/bin/python3 — 3.15.3
+12. PASSED  tools / executable java: /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home/bin/java — 27.0.1.1 build 27.0.1.1
+13. FAILED  tools / executable podman: No selected executable. Run explicit setup or --use podman=/absolute/path.
+    Next: Select a compatible executable, then rerun. No automatic substitution.
+14. FAILED  tools / executable sqlcl: Executable unavailable; select an installed absolute path or run explicit setup.
+    Next: Select a compatible executable, then rerun. No automatic substitution.
+15. BLOCKED configuration / private tool selections: Configuration preserved because setup did not fully validate.
+    Next: Resolve every failed selection and rerun.
+bash: requested=latest-stable resolved=5.3.20 observed=5.3.20 build= path=/opt/homebrew/opt/bash/bin/bash
+git: requested=latest-stable resolved=2.56.1 observed=2.56.1 build= path=/opt/homebrew/opt/git/bin/git
+gh: requested=latest-stable resolved=2.107.0 observed=2.107.0 build= path=/opt/homebrew/opt/gh/bin/gh
+python: requested=latest-stable resolved=3.15.3 observed=3.15.3 build= path=/opt/homebrew/opt/python@3.15/bin/python3
+java: requested=latest-stable resolved=27.0.1.1 observed=27.0.1.1 build=27.0.1.1 path=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home/bin/java
+sqlcl: requested=latest-stable resolved=26.3.2.330.1443 observed=unconfirmed build= path=/opt/homebrew/bin/sql
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/dev-latest.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/dev-latest.html
+FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.

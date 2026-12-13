@@ -1,0 +1,11 @@
+Resolving native tool sqlcl request 25.4.2.37.1654
+
+Foundation setup — Darwin arm64 — 2026-12-13T14:44:52.739564+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T144323888738Z/e30.json
+ 1. PASSED  installation / tool sqlcl: Native installer completed; requested 25.4.2.37.1654 resolved 25.4.2.37.1654
+ 2. PASSED  tools / executable sqlcl: /Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.2.37.1654/bin/sql — 25.4.2.0 build 25.4.2.37.1654
+ 3. PASSED  configuration / private tool selections: Saved explicit paths outside checkout scratch; use foundation.sh env in each Bash terminal.
+sqlcl: requested=25.4.2.37.1654 resolved=25.4.2.37.1654 observed=25.4.2.0 build=25.4.2.37.1654 path=/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.2.37.1654/bin/sql
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T144323888738Z/qualified-e30-setup.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T144323888738Z/qualified-e30-setup.html
+FOUNDATION_READY

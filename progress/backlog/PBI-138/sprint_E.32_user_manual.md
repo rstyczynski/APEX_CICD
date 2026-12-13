@@ -1,0 +1,1 @@
+../../E.32/sprint_E.32_user_manual.md

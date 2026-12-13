@@ -1,0 +1,37 @@
+{
+  "terminal_standard": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
+  },
+  "terminal_compatible": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
+  },
+  "refusal_recovery": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual Code integrated-terminal prepared-host replay, source-bound JSON/HTML and captures13\u201322. This does not establish a clean macOS learner desktop."
+  },
+  "html": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "print": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "gallery_navigation": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  },
+  "archive_navigation": {
+    "passed": true,
+    "evidence": "ui-execution-20261213.md",
+    "scope": "Actual supported native-browser interaction; see exact observations and limits in linked record."
+  }
+}

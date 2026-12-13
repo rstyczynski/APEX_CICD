@@ -1,0 +1,42 @@
+readonly-token	Verify genuine limited-token refusal before publication	﻿2026-12-13T14:37:15.2404450Z ##[group]Run gh auth setup-git
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2404790Z ^[[36;1mgh auth setup-git^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2405110Z ^[[36;1mbash scripts/foundation.sh check --lesson E28 --operation review \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2405540Z ^[[36;1m  --config "$HOME/.config/apex-cicd/foundation-readonly.json" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2405920Z ^[[36;1m  --use bash="$(command -v bash)" --use git="$(command -v git)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2406290Z ^[[36;1m  --use gh="$(command -v gh)" --use python="$(command -v python3)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2406690Z ^[[36;1m  --repo "$E32_REPOSITORY:read" --output "$RUNNER_TEMP/readonly-review"^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2407330Z ^[[36;1mpython3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["ready"] and all(c["status"]=="passed" for c in r["checks"])' "$RUNNER_TEMP/readonly-review.json"^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2407850Z ^[[36;1mset +e^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2408110Z ^[[36;1mbash scripts/foundation.sh check --lesson E28 --operation publish \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2408540Z ^[[36;1m  --config "$HOME/.config/apex-cicd/foundation-readonly.json" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2408950Z ^[[36;1m  --use bash="$(command -v bash)" --use git="$(command -v git)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2409310Z ^[[36;1m  --use gh="$(command -v gh)" --use python="$(command -v python3)" \^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2409760Z ^[[36;1m  --repo "$E32_REPOSITORY:write" --output "$RUNNER_TEMP/readonly-token"^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2410130Z ^[[36;1mresult=$?^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2410330Z ^[[36;1mset -e^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2410550Z ^[[36;1mtest "$result" = 1^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2411030Z ^[[36;1mpython3 tests/foundation_readiness_assertions.py "$RUNNER_TEMP/readonly-token.json" "$E32_REPOSITORY"^[[0m
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2425400Z shell: /opt/homebrew/bin/bash --noprofile --norc -e -o pipefail {0}
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2425860Z env:
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2428340Z   GH_TOKEN: ***
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2428600Z   E32_REPOSITORY: rstyczynski/APEX_CICD_E.32
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:15.2428940Z ##[endgroup]
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6518920Z 
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6528590Z Foundation check — Darwin arm64 — 2026-12-13T14:37:15.668895+00:00
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6530350Z Private configuration: /Users/runner/.config/apex-cicd/foundation-readonly.json
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6531880Z  1. PASSED  tools / executable bash: /opt/homebrew/bin/bash — 5.3.20
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6533410Z  2. PASSED  tools / executable git: /opt/homebrew/bin/git — 2.56.1
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6536120Z  3. PASSED  tools / executable gh: /opt/homebrew/bin/gh — 2.106.1
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6537500Z  4. PASSED  tools / executable python: /opt/homebrew/bin/python3 — 3.15.2
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6539200Z  5. PASSED  environment / selected command handoff: PATH/JAVA_HOME resolve selected commands to the same executable identities probed above.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6541230Z  6. FAILED  github / repository rstyczynski/APEX_CICD_E.32: Live repository API confirms read permission is absent.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6543660Z     Next: Ask the repository owner for the required access; do not publish yet.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6545210Z  7. PASSED  git / HTTPS rstyczynski/APEX_CICD_E.32: Selected Git reads the repository HEAD without prompts.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6546970Z bash: requested=retained explicit executable resolved=existing observed=5.3.20 build= path=/opt/homebrew/bin/bash
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6549850Z git: requested=retained explicit executable resolved=existing observed=2.56.1 build= path=/opt/homebrew/bin/git
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6552000Z gh: requested=retained explicit executable resolved=existing observed=2.106.1 build= path=/opt/homebrew/bin/gh
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6553980Z python: requested=retained explicit executable resolved=existing observed=3.15.2 build= path=/opt/homebrew/bin/python3
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6555430Z Snapshot: /Users/runner/work/_temp/readonly-review.json
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6556760Z Keep / print HTML: /Users/runner/work/_temp/readonly-review.html
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6558320Z FOUNDATION_ACTION_REQUIRED — resolve listed failures/blocked checks before continuing.
+readonly-token	Verify genuine limited-token refusal before publication	2026-12-13T14:37:16.6677620Z ##[error]Process completed with exit code 1.

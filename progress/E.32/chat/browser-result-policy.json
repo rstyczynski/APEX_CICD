@@ -1,0 +1,113 @@
+{
+  "default": "Redact the entire unreviewed CUA result, including metadata/attachments, while preserving call arguments, identity, timestamp and chronology.",
+  "reviewed_results": [
+    {
+      "call_id": "call_cede894a89084f63b70360c559b0433f",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_349ded3c2c3a4358936e170591e831ae",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_b211940d76d14eef86b1fd53b5fb6171",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_3ddb544322ef4c2e8212163865587535",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_253796c33f1d431a8dab6f818ade4d11",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_179454946a124d129f1af9779d6f4953",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_9a90ab5c060a4c779fe7e0dfd8e8ebc7",
+      "basis": "Reviewed task failure text, null structured content and diagnostic duration/error-code metadata; no window content."
+    },
+    {
+      "call_id": "call_e0b895221669402887a99e947f3da4d3",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_53920575350d4382842d8b476137126f",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_1c9ab86bce6a42ef9543b1c34b113c32",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_1477cdb4bc8d4084a5e9fcda6828cf60",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_f464053179c547f898009f957c6cc577",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_155e41db1d784f83a0862eba1452b0b3",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_ae3a0a8d4a6a4cc1b8a99719a763a86f",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_a802b26c72df4e1ba390e59bfd02de46",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_c5bb04d2ac714c95acf52eccf04839b0",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_94b7f02834c14a389c212eb87fc8dddf",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_2187ca8913f94a12933632dbb1bf58e8",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_92392ae01a044e3ea6047395efbd8bc0",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_efdf82412e5644d08ceeb5bdbbbb0680",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_6dc612ccf6f54951a3a2ad5386b66c95",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_06e72ddbb9fe4ddd8ff9a4cfd9f6cb94",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_ae74a65a93b84832898fe10466bbddb2",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_21849acc2f2e4621a2d087fb0b9b3267",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_8db92d7ca0c148b4bc0c1f076b11eb10",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_6831be9e9f7044bb9695a0cd4abe37a5",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    },
+    {
+      "call_id": "call_a0042c7172fa44138900f862e1fe6722",
+      "basis": "Reviewed actual E.32 task-only report, print-preview, gallery/archive, PDF or recovery result. Entire body and envelope reviewed: context/UI null, structured content null, metadata limited to app identity/duration and diagnostic error codes. Any image matches a separately inspected sprint identity. Unrelated-window and Save-dialog responses remain excluded."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+unit:test_foundation_readiness.sh:test_readiness_selection
+unit:test_foundation_readiness.sh:test_readiness_contracts
+integration:test_foundation_readiness.sh:test_readiness_native
+integration:test_foundation_readiness.sh:test_readiness_delivery

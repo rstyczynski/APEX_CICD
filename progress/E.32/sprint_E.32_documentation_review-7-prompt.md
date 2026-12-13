@@ -1,0 +1,14 @@
+# E.32 documentation and recovered UI — review7 prompt
+
+Round: E.32 documentation7, internal independent review.
+Revision: baseline4a0688660df0aade0a928234ec2d05f22d417953 plus working-tree changes under progress/E.32; product scripts unchanged. This matches the execution baseline, with pending archive/gallery/deck/receipt/doc updates.
+Reviewer: independent gpt-6.2-astra, high.
+Scope: read-only audit of recovered Code UI evidence, current requirement claims,22-capture gallery and updated25-slide deck. No external actions, no lifecycle closure approval; the clean macOS learner release requirement remains open.
+Inputs: [prior round6](sprint_E.32_documentation_review-6.md), [response6](sprint_E.32_documentation_review-6-response.md), [requirements](sprint_E.32_requirements_evidence.md), [UI record](tests/ui-execution-20261213.md), [diagnosis](tests/code-startup-investigation-20261213.md), [formal delivery](test_run_A3_integration_delivery_20261213_recovered.log), [gallery](screenshots/index.html), [deck](sprint_E.32_increment_demo.pptx), [remaining](sprint_E.32_acceptance_remaining.md), [handover](sprint_E.32_handover.md), [privacy boundary](archive_privacy.py).
+Findings: no new findings yet. Prior R5-M1/L1 were independently resolved by round6; check for regressions in relevant maintained claims.
+
+Read actual source receipts ui-*.json, direct capture originals/crops, current code versus accepted scope, package validation and relevant rendered slides in .local-apex/e32/presentation/renders (especially1,15,17,22,24,25). Check the claimed prepared-host pass boundaries against real current evidence, readable screenshot framing and requirement authority. Final updated PPTX is rebuilding after a20px crop refinement; builder/source/other evidence are ready. Verify the final validated package before concluding.
+
+Assess whether Code diagnosis carefully separates observed live-process/no-renderer state, verified Finder reopen recovery and unestablished underlying cause. Do not equate process presence or JSON receipts with visible UI; actual native screenshots and supported tool history back the new interactions. Unknown CUA tool results remain omitted whole by existing privacy policy; no privacy exception was added. New chat refresh may still be running when you start; record exact reviewed coverage rather than infer future content.
+
+Return original review text with header, severity/stable IDs/locations/evidence/impact/acceptance fix, or explicit no findings. Distinguish reproduced defects, inspected risks and unverified checks. No need rerun unchanged expensive native tests; do not broaden into excluded regression or browse unrelated/private files. Report phase acceptance as pending if the clean-desktop learner criterion or dependent publication/closure is unmet.

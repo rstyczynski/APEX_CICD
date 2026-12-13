@@ -1,0 +1,25 @@
+Resolving native tool java request 21.0.12.1+1
+Resolving native tool sqlcl request 25.4.1.022.0618
+
+Foundation setup — Darwin arm64 — 2026-12-13T14:43:38.682891+00:00
+Private configuration: /Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T144323888738Z/compatible.json
+ 1. PASSED  installation / tool java: Native installer completed; requested 21.0.12.1+1 resolved 21.0.12.1+1
+ 2. PASSED  installation / tool sqlcl: Native installer completed; requested 25.4.1.022.0618 resolved 25.4.1.022.0618
+ 3. PASSED  tools / executable bash: /opt/homebrew/bin/bash — 5.3.20
+ 4. PASSED  tools / executable git: /opt/homebrew/bin/git — 2.56.1
+ 5. PASSED  tools / executable gh: /opt/homebrew/bin/gh — 2.107.0
+ 6. PASSED  tools / executable python: /opt/homebrew/bin/python3 — 3.15.3
+ 7. PASSED  tools / executable podman: /opt/homebrew/bin/podman — 6.2.1
+ 8. PASSED  tools / executable java: /Users/rstyczynski/.local/share/apex-cicd/tools/java-21.0.12.1+1/jdk-21.0.12.1+1/Contents/Home/bin/java — 21.0.12.1 build 21.0.12.1+1-LTS
+ 9. PASSED  tools / executable sqlcl: /Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql — 25.4.1.0 build 25.4.1.022.0618
+10. PASSED  configuration / private tool selections: Saved explicit paths outside checkout scratch; use foundation.sh env in each Bash terminal.
+java: requested=21.0.12.1+1 resolved=21.0.12.1+1 observed=21.0.12.1 build=21.0.12.1+1-LTS path=/Users/rstyczynski/.local/share/apex-cicd/tools/java-21.0.12.1+1/jdk-21.0.12.1+1/Contents/Home/bin/java
+sqlcl: requested=25.4.1.022.0618 resolved=25.4.1.022.0618 observed=25.4.1.0 build=25.4.1.022.0618 path=/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql
+bash: requested=retained explicit executable resolved=existing observed=5.3.20 build= path=/opt/homebrew/bin/bash
+git: requested=retained explicit executable resolved=existing observed=2.56.1 build= path=/opt/homebrew/bin/git
+gh: requested=retained explicit executable resolved=existing observed=2.107.0 build= path=/opt/homebrew/bin/gh
+python: requested=retained explicit executable resolved=existing observed=3.15.3 build= path=/opt/homebrew/bin/python3
+podman: requested=retained explicit executable resolved=existing observed=6.2.1 build= path=/opt/homebrew/bin/podman
+Snapshot: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T144323888738Z/qualified-setup.json
+Keep / print HTML: /private/tmp/APEX_CICD_E32/progress/E.32/tests/native-20261213T144323888738Z/qualified-setup.html
+FOUNDATION_READY

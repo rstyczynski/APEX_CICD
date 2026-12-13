@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:30:10.041608+00:00",
+  "action": "check",
+  "platform": "Darwin arm64",
+  "lesson": "E29",
+  "config": "/Users/rstyczynski/.config/apex-cicd/e32-qualification-20261213T142943117839Z/compatible.json",
+  "tools": {
+    "bash": {
+      "path": "/opt/homebrew/bin/bash",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "5.3.20",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/bash/5.3.20/bin/bash"
+    },
+    "git": {
+      "path": "/opt/homebrew/bin/git",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "2.56.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/git/2.56.1/bin/git"
+    },
+    "gh": {
+      "path": "/opt/homebrew/bin/gh",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "2.107.0",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/gh/2.107.0/bin/gh"
+    },
+    "python": {
+      "path": "/opt/homebrew/bin/python3",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "3.15.3",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/bin/python3.15"
+    },
+    "java": {
+      "requested": "21.0.12.1+1",
+      "resolved": "21.0.12.1+1",
+      "source": "qualified Oracle/Temurin vendor distribution",
+      "path": "/Users/rstyczynski/.local/share/apex-cicd/tools/java-21.0.12.1+1/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "version": "21.0.12.1",
+      "build": "21.0.12.1+1-LTS",
+      "realpath": "/Users/rstyczynski/.local/share/apex-cicd/tools/java-21.0.12.1+1/jdk-21.0.12.1+1/Contents/Home/bin/java"
+    },
+    "sqlcl": {
+      "requested": "25.4.1.022.0618",
+      "resolved": "25.4.1.022.0618",
+      "source": "qualified Oracle/Temurin vendor distribution",
+      "path": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql",
+      "version": "25.4.1.0",
+      "build": "25.4.1.022.0618",
+      "realpath": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql"
+    },
+    "podman": {
+      "path": "/opt/homebrew/bin/podman",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "6.2.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/podman/6.2.1/bin/podman-remote"
+    }
+  },
+  "checks": [
+    {
+      "stage": "tools",
+      "resource": "executable bash",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/bash \u2014 5.3.20",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable git",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/git \u2014 2.56.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable gh",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/gh \u2014 2.107.0",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable python",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/python3 \u2014 3.15.3",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable java",
+      "status": "passed",
+      "observed": "/Users/rstyczynski/.local/share/apex-cicd/tools/java-21.0.12.1+1/jdk-21.0.12.1+1/Contents/Home/bin/java \u2014 21.0.12.1 build 21.0.12.1+1-LTS",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable sqlcl",
+      "status": "passed",
+      "observed": "/Users/rstyczynski/.local/share/apex-cicd/tools/sqlcl-25.4.1.022.0618/sqlcl/bin/sql \u2014 25.4.1.0 build 25.4.1.022.0618",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable podman",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/podman \u2014 6.2.1",
+      "action": ""
+    },
+    {
+      "stage": "environment",
+      "resource": "selected command handoff",
+      "status": "passed",
+      "observed": "PATH/JAVA_HOME resolve selected commands to the same executable identities probed above.",
+      "action": ""
+    },
+    {
+      "stage": "github",
+      "resource": "repository rstyczynski/APEX_CICD_E.32",
+      "status": "passed",
+      "observed": "Live API confirms read permission; future push/protection outcome is not guaranteed.",
+      "action": "",
+      "api_response": "success",
+      "repository": "rstyczynski/APEX_CICD_E.32",
+      "permission": "read",
+      "granted": true
+    },
+    {
+      "stage": "git",
+      "resource": "HTTPS rstyczynski/APEX_CICD_E.32",
+      "status": "passed",
+      "observed": "Selected Git reads the repository HEAD without prompts.",
+      "action": ""
+    },
+    {
+      "stage": "compatibility",
+      "resource": "selected Git project",
+      "status": "passed",
+      "observed": "HEAD f9692bf561ee2c9865efe8b939861a1beeb71741 requires SQLcl 25.4.1.0; qualified build 25.4.1.022.0618.",
+      "action": ""
+    },
+    {
+      "stage": "compatibility",
+      "resource": "SQLcl release/build",
+      "status": "passed",
+      "observed": "Required 25.4.1.0 build 25.4.1.022.0618; observed 25.4.1.0 build 25.4.1.022.0618",
+      "action": ""
+    },
+    {
+      "stage": "compatibility",
+      "resource": "Java lesson handoff",
+      "status": "passed",
+      "observed": "Required build 21.0.12.1+1; observed 21.0.12.1+1-LTS",
+      "action": ""
+    },
+    {
+      "stage": "target",
+      "resource": "descriptor",
+      "status": "passed",
+      "observed": "Explicit Oracle Net //127.0.0.1:1521/FREEPDB1 and browser HTTP http://127.0.0.1:8080/ords/; expected FREE/FREEPDB1",
+      "action": ""
+    },
+    {
+      "stage": "credentials",
+      "resource": "private instance record file",
+      "status": "passed",
+      "observed": "User-owned mode0600 private file; values omitted.",
+      "action": ""
+    },
+    {
+      "stage": "podman",
+      "resource": "selected connection/VM",
+      "status": "passed",
+      "observed": "apex-cicd maps to native running VM apex-cicd.",
+      "action": ""
+    },
+    {
+      "stage": "podman",
+      "resource": "selected stack binding",
+      "status": "passed",
+      "observed": "connection=apex-cicd; VM=apex-cicd (running); database container=apex-db; ORDS container=apex-ords; shared network=apex-net; actual loopback ports/pool match selected record",
+      "action": ""
+    },
+    {
+      "stage": "http",
+      "resource": "ORDS/APEX static",
+      "status": "passed",
+      "observed": "Live ORDS HTTP and APEX24.2 static response; stack binding is checked separately.",
+      "action": ""
+    },
+    {
+      "stage": "oracle",
+      "resource": "database/PDB/APEX",
+      "status": "passed",
+      "observed": "FOUNDATION_DATABASE_RELEASE=23.26.3.0.0; FOUNDATION_DB=FREE/FREEPDB1; APEX24.2 VALID; E1_DEV_C/LAB_USER ordinary unlocked account confirmed.",
+      "action": ""
+    }
+  ],
+  "next": [
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": {
+    "password_file": "/Users/rstyczynski/.config/apex-cicd/passwords.json",
+    "podman_connection": "apex-cicd",
+    "database": "FREE",
+    "pdb": "FREEPDB1",
+    "service": "//127.0.0.1:1521/FREEPDB1",
+    "password_record": "apex-cicd/foundation/default",
+    "ords": "http://127.0.0.1:8080/ords/"
+  },
+  "ready": true
+}

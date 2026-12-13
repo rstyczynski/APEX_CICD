@@ -1,0 +1,9 @@
+{
+  "foundation_sha256": "038971395afca4f59ea757c3e2ccf8180370f7349516d713e109d0f1cd7991bd",
+  "git_blob_sha": "5c4a7a7859556405164507e8ff5323380cc34dd3",
+  "companion_head": "17dff0380da3f78acebeb7376d93153aa87cda56",
+  "run": "https://github.com/rstyczynski/APEX_CICD_E.32/actions/runs/49123086806",
+  "conclusion": "success",
+  "verified_at": "2026-12-13T14:43:23.521274+00:00",
+  "method": "GitHub contents API blob SHA equals local git hash-object; same native hosted job proves selected PR review with read-only authority and refuses publication; separate contents-only token refuses PR while content/Git pass"
+}

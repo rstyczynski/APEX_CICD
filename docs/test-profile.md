@@ -512,3 +512,14 @@ bash tests/run.sh --integration --new-only progress/E.31/new_tests.manifest
 ```
 
 The integration scenario requires the disposable e31lab namespace in the explicit apex-cicd engine, private home state and available loopback ports. It installs actual Oracle/APEX/ORDS stacks, verifies native versions and passwords, exercises retained sentinels, selected/default/all cleanup, unrelated workload preservation and refusal/recovery. The document selector checks the local delivery set; actual UI/slide inspection is separately recorded and cannot be inferred from link/file checks. Timestamped final-candidate logs and verification limits belong to [E.31 test results](../progress/E.31/sprint_E.31_tests.md). Never run this destructive qualification against a retained teaching lab or treat a development checkpoint as final acceptance.
+
+## Foundation macOS tool setup and readiness (E.32)
+
+The [design](../progress/E.32/sprint_E.32_design.md#testing-strategy) selects only focused new unit/integration acceptance through the foundation_readiness component and [new manifest](../progress/E.32/new_tests.manifest). PLAN explicitly excludes regression; no historical installer/lesson replay is added. A2 validates selection/trust/build/report contracts using doubles. A3 separately runs actual native macOS setup, GitHub/Git permissions and transport, selected-source clients, Oracle/APEX/ORDS, refusal/recovery and unchanged workload observations; its delivery selector also requires real visual/print/gallery/archive receipts. Static links or a receipt file alone never prove UI behavior. [Results](../progress/E.32/sprint_E.32_tests.md) owns actual source identities and verification limits.
+
+```bash
+bash tests/run.sh --unit --new-only progress/E.32/new_tests.manifest
+bash tests/run.sh --integration --new-only progress/E.32/new_tests.manifest
+```
+
+Native acceptance uses private per-run home configuration, an existing identified owned Foundation stack and the explicit E.32 companion repository. Native source/tool/target/authority changes repeat affected qualification. Browser access is a separate dependency; unavailable visual checks remain pending rather than silently passing.

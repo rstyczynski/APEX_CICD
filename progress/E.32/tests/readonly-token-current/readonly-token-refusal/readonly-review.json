@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-13T14:42:45.212970+00:00",
+  "action": "check",
+  "platform": "Darwin arm64",
+  "lesson": "E28",
+  "config": "/Users/runner/.config/apex-cicd/foundation-readonly.json",
+  "tools": {
+    "bash": {
+      "path": "/opt/homebrew/bin/bash",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "5.3.20",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/bash/5.3.20/bin/bash"
+    },
+    "git": {
+      "path": "/opt/homebrew/bin/git",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "2.56.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/git/2.56.1/bin/git"
+    },
+    "gh": {
+      "path": "/opt/homebrew/bin/gh",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "2.106.1",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/gh/2.106.1/bin/gh"
+    },
+    "python": {
+      "path": "/opt/homebrew/bin/python3",
+      "requested": "retained explicit executable",
+      "resolved": "existing",
+      "source": "learner selection",
+      "version": "3.15.2",
+      "build": "",
+      "realpath": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15"
+    }
+  },
+  "checks": [
+    {
+      "stage": "tools",
+      "resource": "executable bash",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/bash \u2014 5.3.20",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable git",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/git \u2014 2.56.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable gh",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/gh \u2014 2.106.1",
+      "action": ""
+    },
+    {
+      "stage": "tools",
+      "resource": "executable python",
+      "status": "passed",
+      "observed": "/opt/homebrew/bin/python3 \u2014 3.15.2",
+      "action": ""
+    },
+    {
+      "stage": "environment",
+      "resource": "selected command handoff",
+      "status": "passed",
+      "observed": "PATH/JAVA_HOME resolve selected commands to the same executable identities probed above.",
+      "action": ""
+    },
+    {
+      "stage": "github",
+      "resource": "repository rstyczynski/APEX_CICD_E.32",
+      "status": "passed",
+      "observed": "Live API confirms read permission; future push/protection outcome is not guaranteed.",
+      "action": "",
+      "api_response": "success",
+      "repository": "rstyczynski/APEX_CICD_E.32",
+      "permission": "read",
+      "granted": true
+    },
+    {
+      "stage": "git",
+      "resource": "HTTPS rstyczynski/APEX_CICD_E.32",
+      "status": "passed",
+      "observed": "Selected Git reads the repository HEAD without prompts.",
+      "action": ""
+    },
+    {
+      "stage": "review",
+      "resource": "pull request rstyczynski/APEX_CICD_E.32#1",
+      "status": "passed",
+      "observed": "Native API reads selected pull request metadata and head.",
+      "action": ""
+    },
+    {
+      "stage": "review",
+      "resource": "pull request diff access",
+      "status": "passed",
+      "observed": "Native API reads selected PR diff-file data; this is access qualification, not a complete diff review.",
+      "action": ""
+    },
+    {
+      "stage": "review",
+      "resource": "pull request checks access",
+      "status": "passed",
+      "observed": "Native API reads check-run data for the selected PR head; no passing check conclusion is asserted.",
+      "action": ""
+    }
+  ],
+  "next": [
+    "Rerun live readiness immediately before the dependent lesson operation; keep its native guards."
+  ],
+  "target": null,
+  "ready": true
+}
